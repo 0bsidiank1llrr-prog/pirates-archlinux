@@ -1,0 +1,36 @@
+name: Rebuild Russian string table
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - localization/ru/strings.tsv
+      - tools/localization/build_string_table.py
+      - .github/workflows/rebuild-russian-stbl.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Rebuild STBL
+        run: python tools/localization/build_string_table.py localization/ru/strings.tsv
+
+      - name: Commit rebuilt table
+        run: |
+          if git diff --quiet -- localization/ru/str_RUS.STR; then
+            echo "Russian string table is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add localization/ru/str_RUS.STR
+          git commit -m "Rebuild Russian string table from catalogue"
+          git push
