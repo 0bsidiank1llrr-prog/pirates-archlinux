@@ -7094,7 +7094,7 @@ hash	source	translation	source_encoding
 4ED66CCD	 поселенческий Большое торговое судно '@SHIPNAME__FEMALE0'	" поселенческий большой торговый корабль ""@SHIPNAME__FEMALE0"""	cp1251
 4ED8F6E5	'Капитан @PCNAME__MALE0, I was so hoping you would return. 	"""Капитан @PCNAME__MALE0, я так надеялась, что вы вернетесь. "	cp1251
 4EDB3B1E	@CITYNAME0 is a Процветающая английский Порт.	@CITYNAME0 - процветающий английский порт.	cp1251
-4EDC9BAF	The shipwright offers to upgrade your ship with Железный набор корпуса (лучше выдерживать повреждения). 	Корабельный мастер предлагает улучшить ваш корабль, установив Железный набор корпуса (лучше выдерживать повреждения). 	cp1251
+4EDC9BAF	The shipwright offers to upgrade your ship with Железный набор корпуса (лучше выдерживать повреждения). 	Корабельный мастер предлагает улучшить ваш корабль: Железный набор корпуса (лучше выдерживать повреждения). 	cp1251
 4EEA9A59	 The ultimatum will be carried by the Военный шлюп '@SHIPNAME__MALE0'.	 Ультиматум доставит боевой шлюп '@SHIPNAME__MALE0'.	cp1251
 4EEC856A	 английский Флейт '@SHIPNAME0'	" английский флейт ""@SHIPNAME0"""	cp1251
 4EED9959	'We're returning to @CITYNAME__FEMALE0.' (индейский Деревня)	'Мы возвращаемся в @CITYNAME__FEMALE0.' (индейская деревня)	cp1251
@@ -8912,7 +8912,7 @@ hash	source	translation	source_encoding
 9012D302	 английский Линейный корабль '@SHIPNAME__FEMALE0'	 английский линейный корабль '@SHIPNAME__FEMALE0'	cp1251
 9027E874	"In fact a juicy индейский Бригантина was seen this morning headed in that direction!
 902923BF	"Which ship shall we attack with our flagship
-9035E2F9	The shipwright offers to upgrade your ship with Цепные ядра (повреждать паруса противника). 	Корабельный мастер предлагает улучшить ваш корабль, установив Цепные ядра (повреждать паруса противника). 	cp1251
+9035E2F9	The shipwright offers to upgrade your ship with Цепные ядра (повреждать паруса противника). 	Корабельный мастер предлагает улучшить ваш корабль: Цепные ядра (повреждать паруса противника). 	cp1251
 9037660B	"I trust you will tend to the Флагманский галеон '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
 903FE0E8	"The bartender motions you over, 'The evil шпион @__CHAR0. @NPCNAME__MALE0 is on his way here, he set sail from @CITYNAME1 1 days ago.'
 9041E7DD	"I trust you will tend to the Флагманский галеон '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
@@ -8942,7 +8942,7 @@ hash	source	translation	source_encoding
 91027EF8	"Which ship shall we attack with our flagship
 911DBE0F	французский Военный бриг '@SHIPNAME0'	Французский военный бриг '@SHIPNAME0'	cp1251
 9126FA8C	иезуитский Королевский шлюп '@SHIPNAME__FEMALE0'	Королевский шлюп иезуитов '@SHIPNAME__FEMALE0'	cp1251
-91288459	The shipwright offers to upgrade your ship with Медная обшивка (быстрее поворачивать). 	Корабельный мастер предлагает улучшить ваш корабль, установив Медная обшивка (быстрее поворачивать). 	cp1251
+91288459	The shipwright offers to upgrade your ship with Медная обшивка (быстрее поворачивать). 	Корабельный мастер предлагает улучшить ваш корабль: Медная обшивка (быстрее поворачивать). 	cp1251
 9129EC55	"As this map will show, the nearest enemy city is the пиратский city of @CITYNAME__FEMALE0, which lies a long distance to the Юго-запад.
 91328E9D	Press <X> to attack пиратский Фрегат	Нажмите <X>, чтобы атаковать пиратский фрегат.	cp1251
 9134E738	"As this map will show, the nearest enemy city is the индейский city of @CITYNAME0, which lies a short distance to the Северо-восток.
@@ -9568,7 +9568,7 @@ A90B599B	"In fact a juicy французский Галеон с сокрови�
 A9101E45	Press <X> to attack испанский Прибрежная барка	Нажмите <X>, чтобы атаковать испанская прибрежная барка.	cp1251
 A912DFC7	"As this map will show, the nearest enemy city is the индейский city of @CITYNAME__FEMALE0, which lies a short distance to the Запад.
 A91BA2E3	@CITYNAME__FEMALE0 is a Скромная поселенческий Поселение.	@CITYNAME__FEMALE0 -- это скромное поселение поселения.	cp1251
-A9261994	The shipwright offers to upgrade your ship with Мелкозернистый порох (стрелять на большее расстояние). 	Корабельный мастер предлагает улучшить ваш корабль, установив Мелкозернистый порох (стрелять на большее расстояние). 	cp1251
+A9261994	The shipwright offers to upgrade your ship with Мелкозернистый порох (стрелять на большее расстояние). 	Корабельный мастер предлагает улучшить ваш корабль: Мелкозернистый порох (стрелять на большее расстояние). 	cp1251
 A929BFF7	" I believe she's испанский Галеон с сокровищами bound for @CITYNAME0', the barmaid whispers.
 A931DC47	@TOP10__MALE0, (the 4-й most notorious pirate in the Caribbean), sails out of the pirate haven '@CITYNAME1' near the city of @CITYNAME2. 	@TOP10__MALE0 (4-й по известности пират Карибского моря) вышел из пиратской гавани «@CITYNAME1» неподалеку от города @CITYNAME2. 	cp1251
 A934AA09	иезуитский Бригантина headed for @CITYNAME0	Под иезуитским флагом идет судно типа Бригантина, направляющееся к @CITYNAME0	cp1251
@@ -9636,7 +9636,7 @@ AB921A06	'We're returning to @CITYNAME__MALE0.' (голландский Горо
 ABA2DF21	@CITYNAME__FEMALE0 is a Скромная английский Крепость.	@CITYNAME__FEMALE0 - скромная английская крепость.	cp1251
 ABBDBDDE	Press keypad '5' to attack пиратский Бригантина	"Нажмите ""5"" на цифровой панели, чтобы атаковать пиратский бригантина"	cp1251
 ABC3AF58	"Which ship shall we attack with our flagship
-ABC6533F	The shipwright offers to upgrade your ship with Тройные гамаки (брать на борт больше команды). 	Корабельный мастер предлагает улучшить ваш корабль, установив Тройные гамаки (брать на борт больше команды). 	cp1251
+ABC6533F	The shipwright offers to upgrade your ship with Тройные гамаки (брать на борт больше команды). 	Корабельный мастер предлагает улучшить ваш корабль: Тройные гамаки (брать на борт больше команды). 	cp1251
 ABD09589	Press keypad '5' to attack испанский Флейт	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать испанский флейт.	cp1251
 ABDF5FA0	@CITYNAME__FEMALE0 is a Бедная испанский Деревня.	@CITYNAME__FEMALE0 - бедная испанская деревня.	cp1251
 ABF0174E	голландский Военный бриг '@SHIPNAME__FEMALE0'	Голландский военный бриг '@SHIPNAME__FEMALE0'	cp1251
@@ -9942,7 +9942,7 @@ B847E888	@CITYNAME__MALE0 is a Бедная пиратский Крепость.
 B867FEF8	The голландский Столица of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - голландская столица (население: @__NUM0). 	cp1251
 B886BB4F	индейский: Адмирал (1/@__NUM0)	Индейцы: Адмирал (1/@__NUM0)	cp1251
 B88826A5	@CITYNAME0 is a Скромная индейский Деревня.	@CITYNAME0 - скромная индейская деревня.	cp1251
-B88A9D60	The shipwright offers to upgrade your ship with Хлопковые паруса (ходить под парусами быстрее). 	Корабельный мастер предлагает улучшить ваш корабль, установив Хлопковые паруса (ходить под парусами быстрее). 	cp1251
+B88A9D60	The shipwright offers to upgrade your ship with Хлопковые паруса (ходить под парусами быстрее). 	Корабельный мастер предлагает улучшить ваш корабль: Хлопковые паруса (ходить под парусами быстрее). 	cp1251
 B88E0884	испанский Бригантина '@SHIPNAME0'	"испанский бригантина ""@SHIPNAME0"""	cp1251
 B89968E9	 индейский Барк '@SHIPNAME__FEMALE0'	 индейский барк '@SHIPNAME__FEMALE0'	cp1251
 B8B6A4C0	@CITYNAME__FEMALE0 is a Процветающая пиратский Деревня.	@CITYNAME__FEMALE0 - процветающая пиратская деревня.	cp1251
@@ -10870,7 +10870,7 @@ DCB8DF50	"Show
 DCC1D3A9	"Which ship shall we attack with our flagship
 DCD02EC9	'We're returning to @CITYNAME__MALE0.' (индейский Торговый пост)	'Мы возвращаемся в @CITYNAME__MALE0.' (индейский торговый пост)	cp1251
 DCD3E7D7	иезуитский Военный бриг '@SHIPNAME__FEMALE0'	Военный бриг иезуитов '@SHIPNAME__FEMALE0'	cp1251
-DCD8864B	The shipwright offers to upgrade your ship with Картечь (наносить урон команде противника). 	Корабельный мастер предлагает улучшить ваш корабль, установив Картечь (наносить урон команде противника). 	cp1251
+DCD8864B	The shipwright offers to upgrade your ship with Картечь (наносить урон команде противника). 	Корабельный мастер предлагает улучшить ваш корабль: Картечь (наносить урон команде противника). 	cp1251
 DCDE6298	"I trust you will tend to the Королевский галеон '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
 DCE1FE5E	 иезуитский Ост-индский торговец '@SHIPNAME__MALE0'	" Иезуитский ист-индийский ""купец"" '@SHIPNAME__MALE0'"	cp1251
 DCFCA20C	"In fact a juicy английский Военный шлюп was seen this morning headed in that direction!
@@ -10975,7 +10975,7 @@ E08EB4FA	Press keypad '5' to attack французский Большой фле
 E09042D0	"Show
 E09F7759	The King has ordered me to dispatch an ultimatum to the голландский city of @CITYNAME__FEMALE0 which will surely lead to war with Пираты.	Король приказал мне направить ультиматум в голландский город @CITYNAME__FEMALE0, что безусловно приведет к войне с пиратами.	cp1251
 E0A32A8B	Процветающая иезуитский Деревня	процветающая иезуитская деревня	cp1251
-E0B73D85	The shipwright offers to upgrade your ship with Бронзовые пушки (стрелять точнее). 	Корабельный мастер предлагает улучшить ваш корабль, установив Бронзовые пушки (стрелять точнее). 	cp1251
+E0B73D85	The shipwright offers to upgrade your ship with Бронзовые пушки (стрелять точнее). 	Корабельный мастер предлагает улучшить ваш корабль: Бронзовые пушки (стрелять точнее). 	cp1251
 E0C909A8	"In fact a juicy иезуитский Прибрежная барка was seen this morning headed in that direction!
 E0D545BF	Процветающая индейский Столица	процветающая индейская столица	cp1251
 E0D63B42	@CITYNAME__MALE0 is a Скромная голландский Крепость.	@CITYNAME__MALE0 - скромная голландская крепость.	cp1251
