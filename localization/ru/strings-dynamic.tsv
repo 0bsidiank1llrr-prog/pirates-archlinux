@@ -74,7 +74,7 @@ hash	source	translation	source_encoding
 015F4E0F	 голландский Боевой галеон '@SHIPNAME__MALE0'	 Голландский Боевой галеон '@SHIPNAME__MALE0'	cp1251
 016608C0	@CITYNAME__FEMALE0 is a Бедная индейский Столица.	@CITYNAME__FEMALE0 - бедная индейская столица.	cp1251
 017D7340	"I trust you will tend to the Военный бриг '@SHIPNAME0' which is delivering an ultimatum to @CITYNAME1.
-"	"Я надеюсь, что вы присмотрите за военным бригом '@SHIPNAME0' который должен доставить ультиматум в город @CITYNAME1.
+"	"Я надеюсь, что вы присмотрите за военным бригом '@SHIPNAME0', который должен доставить ультиматум в город @CITYNAME1.
 "	cp1251
 0181387C	иезуитский Океанская барка '@SHIPNAME__MALE0'	"иезуитский океанский барк ""@SHIPNAME__MALE0"""	cp1251
 0182598F	'We're bound for @CITYNAME__MALE0.' (пиратский Поселение)	'Мы держим курс на @CITYNAME__MALE0.' (пиратское поселение)	cp1251
@@ -93,7 +93,7 @@ hash	source	translation	source_encoding
 "	"Как ясно из этой карты, ближайший вражеский город — английский порт @CITYNAME__FEMALE0, который находится неподалёку к северу.
 "	cp1251
 01B9564B	"I trust you will tend to the Торговый галеон '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за торговым галеоном '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за торговым галеоном '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 01C255E9	"'Father, brave Полковник @PCNAME__MALE0 has rescued me from the evil Colonel Mendoza!'
 "	"«Отец, храбрый Полковник @PCNAME__MALE0 спас меня от злого полковника Мендосы!»
@@ -378,7 +378,7 @@ hash	source	translation	source_encoding
 083DD05A	 пиратский Вест-индский торговец '@SHIPNAME__FEMALE0'	" пиратский вест-индийский ""купец"" '@SHIPNAME__FEMALE0'"	cp1251
 088F455D	 поселенческий Прибрежная барка '@SHIPNAME__FEMALE0'	" поселенческий каботажный барк ""@SHIPNAME__FEMALE0"""	cp1251
 08A624AD	"I trust you will tend to the Барк '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за барком '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за барком '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__MALE1.
 "	cp1251
 08AB8912	" I believe she's английский Ост-индский торговец bound for @CITYNAME0', the barmaid whispers.
 "	" Судно под английским флагом типа Ост-индский торговец направляется в @CITYNAME0, - шепчет служанка.
@@ -516,10 +516,10 @@ Wealth"	"Показать
 0C242F62	английский: Полковник (1/@__NUM0)	Англия: Полковник (1/@__NUM0)	cp1251
 0C311941	@CITYNAME__FEMALE0 is a Богатая голландский Поселение.	@CITYNAME__FEMALE0 это богатое голландское поселение.	cp1251
 0C324AE4	"I trust you will tend to the Военный шлюп '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за боевым шлюпом '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за боевым шлюпом '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 0C336285	"I trust you will tend to the Линейный корабль '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за линейным кораблем '@SHIPNAME__MALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за линейным кораблем '@SHIPNAME__MALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 0C3C5D22	Военный бриг (@__NUM0 tons)	Военный бриг (@__NUM0 т)	cp1251
 0C551831	 испанский Флагманский галеон '@SHIPNAME__FEMALE0'	 Испанский флагманский галеон '@SHIPNAME__FEMALE0'	cp1251
@@ -535,7 +535,7 @@ Wealth"	"Показать
 "	"Оказалось, что превосходное индейский почтовый баркас видели сегодня утром плывущим в этом направлении!
 "	cp1251
 0CD35117	"I trust you will tend to the Линейный корабль '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за линейным кораблем '@SHIPNAME__FEMALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за линейным кораблем '@SHIPNAME__FEMALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 0CDAF37E	@CITYNAME__FEMALE0 is a Скромная голландский Деревня.	@CITYNAME__FEMALE0 - скромная голландская деревня.	cp1251
 0CDB0687	"In fact a juicy испанский Флагманский галеон was seen this morning headed in that direction!
@@ -551,7 +551,7 @@ Wealth"	"Показать
 0D024655	Скромная поселенческий Деревня	скромная поселенческая деревня	cp1251
 0D100D49	The индейский Порт of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - индейский порт (население: @__NUM0). 	cp1251
 0D245FBA	"I trust you will tend to the Королевский шлюп '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за королевским шлюпом '@SHIPNAME__MALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за королевским шлюпом '@SHIPNAME__MALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 0D31A53B	индейский: Барон (1/1)	Индейцы: Барон (1/1)	cp1251
 0D4438B7	 французский Вест-индский торговец '@SHIPNAME__MALE0'	" французский Вест-индийский ""купец"" ""@SHIPNAME__MALE0"""	cp1251
@@ -621,7 +621,7 @@ Wealth"	"Показать
 "	cp1251
 0EA18B4F	@CITYNAME0 is a Процветающая испанский Торговый пост.	@CITYNAME0 -- это процветающая испанская фактория.	cp1251
 0EB300E7	"I trust you will tend to the Пинас '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за пинасом '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за пинасом '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__MALE1.
 "	cp1251
 0EB5B0E7	'It's rumored that there's a skilled Парусный мастер on board the '@SHIPNAME0'. 	«Говорят, умелый специалист Парусный мастер находится на борту корабля «@SHIPNAME0». 	cp1251
 0EBA9B57	 испанский Боевой галеон '@SHIPNAME__FEMALE0'	 Испанский боевой галеон '@SHIPNAME__FEMALE0'	cp1251
@@ -980,7 +980,7 @@ Wealth"	"Показать
 "	"Прекрасная дочь губернатора входит в комнату. 'Господин @PCNAME__MALE0, вы красивый молодой негодяй. Может быть, когда вас можно будет называть маркизом, я разрешу вам сопровождать меня на гранд-бал!'
 "	cp1251
 15D59BA5	"I trust you will tend to the Военный бриг '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за военным бригом '@SHIPNAME__MALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за военным бригом '@SHIPNAME__MALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 15D92CF7	Бедная голландский Миссия	бедная голландская миссия	cp1251
 15DECA00	'We're bound for @CITYNAME__MALE0.' (пиратский Гавань)	'Мы держим курс на @CITYNAME__MALE0.' (пиратская гавань)	cp1251
@@ -1032,7 +1032,7 @@ Wealth"	"Показать
 176194AB	 французский Военный шлюп '@SHIPNAME__FEMALE0'	 французский военный шлюп '@SHIPNAME__FEMALE0'	cp1251
 1778CE1A	The King has ordered me to dispatch an ultimatum to the пиратский city of @CITYNAME__MALE0 which will surely lead to war with Голландия.	Король приказал мне направить ультиматум в пиратский город @CITYNAME__MALE0, что, безусловно, приведет к войне с Голландией.	cp1251
 177BA133	"I trust you will tend to the Барк '@SHIPNAME0' which is delivering a peace treaty to @CITYNAME1.
-"	"Я надеюсь, что вы присмотрите за барком '@SHIPNAME0' который должен доставить предложение мира в город @CITYNAME1.
+"	"Я надеюсь, что вы присмотрите за барком '@SHIPNAME0', который должен доставить предложение мира в город @CITYNAME1.
 "	cp1251
 177C6671	Press keypad '5' to attack пиратский Большой фрегат	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать пиратский большой фрегат.	cp1251
 177FDA8D	@CITYNAME__MALE0 is a Скромная французский Поселение.	@CITYNAME__MALE0 -- это скромное французское поселение.	cp1251
@@ -1123,7 +1123,7 @@ Wealth"	"Показать
 "	"Я доверяю вам заботу о большом торговом корабле ""@SHIPNAME__FEMALE0"", который повезет мирный договор @CITYNAME__FEMALE1.
 "	cp1251
 19926754	"I trust you will tend to the Королевский галеон '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за королевским галеоном '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за королевским галеоном '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__MALE1.
 "	cp1251
 199F53D8	испанский Большой флейт '@SHIPNAME0'	"испанский большой флейт ""@SHIPNAME0"""	cp1251
 19A20B65	 индейский Океанская барка '@SHIPNAME0'	" индейский океанский барк ""@SHIPNAME0"""	cp1251
@@ -1256,7 +1256,7 @@ Wealth"	"Показать
 "	"Оказалось, что превосходный голландский боевой шлюп видели сегодня утром плывущим в этом направлении!
 "	cp1251
 1CA3C9F6	"I trust you will tend to the Торговый галеон '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за торговым галеоном '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за торговым галеоном '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 1CD7BD0C	 поселенческий Ост-индский торговец '@SHIPNAME0'	" поселенческий ист-индийский ""купец"" ""@SHIPNAME0"""	cp1251
 1CE80ECD	"In fact a juicy поселенческий Королевский шлюп was seen this morning headed in that direction!
@@ -1494,7 +1494,7 @@ Wealth"	"Показать
 '@SHIPNAME__MALE0'? (галеон с сокровищами, 1 орудие/@__NUM0 человек)
 "	cp1251
 21F4AAF9	"I trust you will tend to the Быстрый галеон '@SHIPNAME0' which is delivering a peace treaty to @CITYNAME1.
-"	"Я надеюсь, что вы присмотрите за быстрым галеоном '@SHIPNAME0' который должен доставить предложение мира в город @CITYNAME1.
+"	"Я надеюсь, что вы присмотрите за быстрым галеоном '@SHIPNAME0', который должен доставить предложение мира в город @CITYNAME1.
 "	cp1251
 2211025E	"As this map will show, the nearest enemy city is the испанский city of @CITYNAME0, which lies a short distance to the Восток.
 "	"Как ясно из этой карты, ближайший вражеский город это испанский порт @CITYNAME0, который расположен недалеко на востоке.
@@ -1624,7 +1624,7 @@ Wealth"	"Показать
 '@SHIPNAME__MALE0'? (бригантина, @__NUM0 орудий/@__NUM1 экипаж)
 "	cp1251
 246E1122	"I trust you will tend to the Быстрый галеон '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за быстрым галеоном '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за быстрым галеоном '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 24765814	'We're returning to @CITYNAME0.' (пиратский Поселение)	'Мы возвращаемся в @CITYNAME0.' (пиратское поселение)	cp1251
 247661FA	"The bartender scratches his head, 'The evil расхититель казны @NPCNAME__MALE0? Last I heard he was holed up in @CITYNAME1.'
@@ -1797,7 +1797,7 @@ Wealth"	"Показать
 "	cp1251
 2808A203	The голландский Миссия of @CITYNAME__FEMALE0 (pop. @__NUM0). 	@CITYNAME__FEMALE0 - голландская миссия (население: @__NUM0). 	cp1251
 2808BCF3	"I trust you will tend to the Королевский галеон '@SHIPNAME0' which is delivering an ultimatum to @CITYNAME1.
-"	"Я надеюсь, что вы присмотрите за королевским галеоном '@SHIPNAME0' который должен доставить ультиматум в город @CITYNAME1.
+"	"Я надеюсь, что вы присмотрите за королевским галеоном '@SHIPNAME0', который должен доставить ультиматум в город @CITYNAME1.
 "	cp1251
 280B7111	"I trust you will tend to the Торговое судно '@SHIPNAME0' which is delivering a peace treaty to @CITYNAME1.
 "	"Я доверяю вам заботу о торговом корабле ""@SHIPNAME0"", который повезет мирный договор @CITYNAME1.
@@ -2143,7 +2143,7 @@ Wealth"	"Показать
 2E09A20A	@CITYNAME0 is a Богатая иезуитский Колония.	@CITYNAME0 - богатая иезуитская колония.	cp1251
 2E0A28F7	The King has ordered me to dispatch an ultimatum to the французский city of @CITYNAME__MALE0 which will surely lead to war with Пираты.	Король поручил мне направить ультиматум во французский город @CITYNAME__MALE0 что, несомненно, приведет нашу страну к войне с пиратами.	cp1251
 2E124094	"I trust you will tend to the Фрегат '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за фрегатом '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за фрегатом '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 2E32250E	"Which ship shall we attack with our flagship
 '@SHIPNAME__FEMALE0'? (Торговое судно, 1 guns/@__NUM0 men)
@@ -2268,7 +2268,7 @@ Wealth"	"Показать
 30EDC1E5	английский Большое торговое судно '@SHIPNAME0'	"английский большой торговый корабль ""@SHIPNAME0"""	cp1251
 30FB985B	 The offer will be carried by the Флагманский галеон '@SHIPNAME__MALE0'.	 Предложение будет отправлено на флагманском галеоне '@SHIPNAME__MALE0'.	cp1251
 30FBF894	"I trust you will tend to the Военный шлюп '@SHIPNAME0' which is delivering an ultimatum to @CITYNAME1.
-"	"Я надеюсь, что вы присмотрите за боевым шлюпом '@SHIPNAME0' который должен доставить ультиматум в город @CITYNAME1.
+"	"Я надеюсь, что вы присмотрите за боевым шлюпом '@SHIPNAME0', который должен доставить ультиматум в город @CITYNAME1.
 "	cp1251
 310B9637	The поселенческий Поселение of @CITYNAME__FEMALE0 (pop. @__NUM0). 	@CITYNAME__FEMALE0 - поселенческое поселение (население: @__NUM0). 	cp1251
 3111FDBE	'The best place to sell the Товары you're hauling is right here in @CITYNAME0, the merchant's paying 1  per ton.'	'Лучшее место, чтобы продать товар «Товары», - здесь, в городе @CITYNAME0. Купец платит 1  за тонну.'	cp1251
@@ -2915,7 +2915,7 @@ Wealth"	"Показать
 3EBFE2C6	'The best place to sell the Товары you're hauling is a small wealthy city like @CITYNAME0, they're paying 1  per ton.'	'Товар «Товары» выгоднее всего продавать в небольшом богатом городе вроде @CITYNAME0: там дают 1  за тонну.'	cp1251
 3EC420AC	@CITYNAME__MALE0 is a Процветающая французский Крепость.	@CITYNAME__MALE0 - процветающая французская крепость.	cp1251
 3ECB9D90	"I trust you will tend to the Военный бриг '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за военным бригом '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за военным бригом '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 3ECFB44A	"In fact a juicy английский Быстрый галеон was seen this morning headed in that direction!
 "	"Оказалось, что превосходный английский быстрый галеон видели сегодня утром плывущим в этом направлении!
@@ -3020,7 +3020,7 @@ Wealth"	"Показать
 4192D1C7	Friendly иезуитский Поселение	Дружественное иезуитское поселение	cp1251
 4194D97A	@CITYNAME0 is a Скромная французский Торговый пост.	@CITYNAME0 -- это скромная французская фактория.	cp1251
 419C74DA	"I trust you will tend to the Большой флейт '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за большим флейтом '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за большим флейтом '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 419DA66A	Боевая каноэ (@__NUM0 tons)	Боевая каноэ (@__NUM0 т)	cp1251
 419E78A2	"As Искатель приключений captain, your 20 percent share of the loot comes to 1 .
@@ -3282,7 +3282,7 @@ Wealth"	"Показать
 "	" Судно под индейским флагом типа Военный шлюп направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
 465F5432	"I trust you will tend to the Бриг '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за бригом '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за бригом '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 4687D164	@CITYNAME__MALE0 is a Скромная голландский Миссия.	@CITYNAME__MALE0 - скромная голландская миссия.	cp1251
 46881A69	"The governor's привлекательная daughter enters the room, 'My Mr. @PCNAME__MALE0, you are quite a handsome young ruffian. Perhaps when you have achieved the rank of Полковник, you could escort me to the grand ball!'
@@ -3384,7 +3384,7 @@ Wealth"	"Показать
 "	cp1251
 48E64873	испанский Боевая каноэ '@SHIPNAME__FEMALE0'	Испанское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
 48E64FA0	"I trust you will tend to the Военный шлюп '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
-"	"Я доверяю вам управление военным шлюпом '@SHIPNAME__FEMALE0' который должен доставить мирный договор в @CITYNAME__MALE1.
+"	"Я доверяю вам управление военным шлюпом '@SHIPNAME__FEMALE0', который должен доставить мирный договор в @CITYNAME__MALE1.
 "	cp1251
 48E76741	"I trust you will tend to the Линейный корабль '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
 "	"Я доверяю вам заботу о линейном корабле ""@SHIPNAME__MALE0"", который повезет мирный договор в город @CITYNAME__MALE1.
@@ -3545,7 +3545,7 @@ Wealth"	"Показать
 4B6AA707	@CITYNAME__FEMALE0 is a Богатая французский Столица.	@CITYNAME__FEMALE0 - богатая французская столица.	cp1251
 4B6C9C9D	индейский Боевая каноэ '@SHIPNAME0'	индейское боевое каноэ '@SHIPNAME0'	cp1251
 4B760773	"I trust you will tend to the Быстрый галеон '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за быстрым галеоном '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за быстрым галеоном '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__MALE1.
 "	cp1251
 4B970102	The испанский Торговый пост of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - испанский торговый пост (население: @__NUM0). 	cp1251
 4BA08495	испанский Королевский шлюп '@SHIPNAME__MALE0'	"испанский королевский шлюп ""@SHIPNAME__MALE0"""	cp1251
@@ -3681,7 +3681,7 @@ Wealth"	"Показать
 4EA7ECBD	английский Почтовый корабль '@SHIPNAME__FEMALE0'	Английский почтовый баркас '@SHIPNAME__FEMALE0'	cp1251
 4EB00D8D	Богатая пиратский Колония	Богатая пиратская колония	cp1251
 4EB28B92	"I trust you will tend to the Пинас '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за пинасом '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за пинасом '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 4ECB8A13	 The offer will be carried by the Почтовый корабль '@SHIPNAME0'.	" Предложение повезет почтовый баркас ""@SHIPNAME0""."	cp1251
 4ED66CCD	 поселенческий Большое торговое судно '@SHIPNAME__FEMALE0'	" поселенческий большой торговый корабль ""@SHIPNAME__FEMALE0"""	cp1251
@@ -3783,7 +3783,7 @@ Wealth"	"Показать
 '@SHIPNAME0'? (линейный корабль, @__NUM0 орудий/@__NUM1 человек)
 "	cp1251
 5072FD20	"I trust you will tend to the Прибрежная барка '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за каботажным барком '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за каботажным барком '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 5095D75A	 The ultimatum will be carried by the Быстрый галеон '@SHIPNAME0'.	 Ультиматум доставит быстрый галеон '@SHIPNAME0'.	cp1251
 509605CA	@CITYNAME__FEMALE0 is a Скромная испанский Крепость.	@CITYNAME__FEMALE0 - скромная испанская крепость.	cp1251
@@ -3971,7 +3971,7 @@ Wealth"	"Показать
 54908449	английский: Маркиз (1/1)	Англия: Маркиз (1/1)	cp1251
 549B3A61	пиратский: Капитан (1/1)	Пираты: Капитан (1/1)	cp1251
 54A5DAD7	"I trust you will tend to the Вест-индский торговец '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я доверяю вам управление вест-индийским ""купцом"" '@SHIPNAME__MALE0' который должен доставить мирный договор в город @CITYNAME__FEMALE1.
+"	"Я доверяю вам управление вест-индийским ""купцом"" '@SHIPNAME__MALE0', который должен доставить мирный договор в город @CITYNAME__FEMALE1.
 "	cp1251
 54AB0D69	'The best place to sell the Предметы роскоши you're hauling is a large prosperous city like @CITYNAME0, they're paying @__NUM0  per ton.'	'Товар «Предметы роскоши» выгоднее всего продавать в большом процветающем городе вроде @CITYNAME0: там дают @__NUM0  за тонну.'	cp1251
 54AE95C3	@CITYNAME__FEMALE0 is a Скромная английский Поселение.	@CITYNAME__FEMALE0 это скромное английское поселение.	cp1251
@@ -4037,7 +4037,7 @@ Wealth"	"Показать
 5618D8B7	The английский Поселение of @CITYNAME__FEMALE0 (pop. @__NUM0). 	@CITYNAME__FEMALE0 - английское поселение (население: @__NUM0). 	cp1251
 561D56B9	'We're returning to @CITYNAME__MALE0.' (французский Поселение)	'Мы возвращаемся в @CITYNAME__MALE0.' (французское поселение)	cp1251
 562601B0	"I trust you will tend to the Океанская барка '@SHIPNAME0' which is delivering an ultimatum to @CITYNAME1.
-"	"Я надеюсь, что вы присмотрите за океанским барком '@SHIPNAME0' который должен доставить ультиматум в город @CITYNAME1.
+"	"Я надеюсь, что вы присмотрите за океанским барком '@SHIPNAME0', который должен доставить ультиматум в город @CITYNAME1.
 "	cp1251
 5627AB8F	Богатая французский Порт	богатый французский порт	cp1251
 56386B90	пиратский Бригантина '@SHIPNAME__FEMALE0'	Пиратская бригантина '@SHIPNAME__FEMALE0'	cp1251
@@ -4133,7 +4133,7 @@ Wealth"	"Показать
 593D989B	@CITYNAME__MALE0 is a Бедная испанский Форпост.	@CITYNAME__MALE0 - бедный испанский аванпост.	cp1251
 59407B97	@CITYNAME0 is a Процветающая индейский Миссия.	@CITYNAME0 - процветающая индейская миссия.	cp1251
 594EC9F5	"I trust you will tend to the Флейт '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за флейтом '@SHIPNAME__MALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за флейтом '@SHIPNAME__MALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 59542FA1	"Which ship shall we attack with our flagship
 '@SHIPNAME__FEMALE0'? (Фрегат, @__NUM0 guns/@__NUM1 men)
@@ -4141,7 +4141,7 @@ Wealth"	"Показать
 '@SHIPNAME__FEMALE0'? (фрегат, @__NUM0 орудий/@__NUM1 человек)
 "	cp1251
 5957CEB2	"I trust you will tend to the Торговый галеон '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
-"	"Я доверяю вам управление торговым галеоном '@SHIPNAME__FEMALE0' который должен доставить мирный договор в @CITYNAME__MALE1.
+"	"Я доверяю вам управление торговым галеоном '@SHIPNAME__FEMALE0', который должен доставить мирный договор в @CITYNAME__MALE1.
 "	cp1251
 5968FFF3	"In fact a juicy индейский Военный бриг was seen this morning headed in that direction!
 "	"Оказалось, что превосходный индейский военный бриг видели сегодня утром плывущим в этом направлении!
@@ -4284,7 +4284,7 @@ Wealth"	"Показать
 "	"Я доверяю вам заботу о каботажном барке ""@SHIPNAME__MALE0"", который повезет ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 5CA1E357	"I trust you will tend to the Ост-индский торговец '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за ист-индийским ""купцом"" '@SHIPNAME__MALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за ист-индийским ""купцом"" '@SHIPNAME__MALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 5CC5890B	 You're well on your way to the rank of Барон.	 Вы сильно продвинулись на вашем пути к титулу барона.	cp1251
 5CC6E581	" I believe she's французский Боевой галеон bound for @CITYNAME0', the barmaid whispers.
@@ -4456,7 +4456,7 @@ Wealth"	"Показать
 "	cp1251
 6021ADCF	пиратский: Полковник (@__NUM0/1)	Пираты: Полковник (@__NUM0/1)	cp1251
 6025792E	"I trust you will tend to the Бриг '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за бригом '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за бригом '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__MALE1.
 "	cp1251
 60291A7B	индейский Торговый галеон '@SHIPNAME0'	Индийский торговый галеон '@SHIPNAME0'	cp1251
 602DB854	@CITYNAME0 is a Бедная голландский Колония.	@CITYNAME0 это бедная голландская колония.	cp1251
@@ -4543,7 +4543,7 @@ Wealth"	"Показать
 "	cp1251
 611AA390	'We're bound for @CITYNAME__FEMALE0.' (пиратский Город)	'Мы держим курс на @CITYNAME__FEMALE0.' (пиратский город)	cp1251
 612215DE	"I trust you will tend to the Быстрый галеон '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
-"	"Я доверяю вам управление быстрым галеоном '@SHIPNAME__FEMALE0' который должен доставить мирный договор в @CITYNAME__MALE1.
+"	"Я доверяю вам управление быстрым галеоном '@SHIPNAME__FEMALE0', который должен доставить мирный договор в @CITYNAME__MALE1.
 "	cp1251
 612274C5	 The offer will be carried by the Океанская барка '@SHIPNAME__MALE0'.	" Предложение повезет океанский барк ""@SHIPNAME__MALE0""."	cp1251
 61229410	Press <X> to attack индейский Большой фрегат	Нажмите <X>, чтобы атаковать индейский большой фрегат.	cp1251
@@ -4823,7 +4823,7 @@ Wealth"	"Показать
 "	"Я доверяю вам управление фрегатом '@SHIPNAME__MALE0', который должен доставить мирный договор в город @CITYNAME__FEMALE1.
 "	cp1251
 66CA9DA9	"I trust you will tend to the Фрегат '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за фрегатом '@SHIPNAME__MALE0' который должен доставить ультиматум в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за фрегатом '@SHIPNAME__MALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 66CB42BD	испанский: Майор (1/@__NUM0)	Испания: Майор (1/@__NUM0)	cp1251
 66E74C1E	"As Разбойник captain, your 50 percent share of the loot comes to 1 .
@@ -4959,7 +4959,7 @@ Wealth"	"Показать
 "	"Как ясно из этой карты, ближайшим вражеским городом является город поселения @CITYNAME0, расположенный на большом расстоянии к юго-западу отсюда.
 "	cp1251
 69C899C2	"I trust you will tend to the Ост-индский торговец '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за ист-индийским ""купцом"" '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за ист-индийским ""купцом"" '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 69C96C58	"As this map will show, the nearest enemy city is the индейский city of @CITYNAME__FEMALE0, which lies a short distance to the Восток.
 "	"Как ясно из этой карты, ближайший вражеский город это индейский порт @CITYNAME__FEMALE0, который расположен недалеко на востоке.
@@ -5108,7 +5108,7 @@ Wealth"	"Показать
 6C2E97A9	французский Ост-индский торговец '@SHIPNAME__FEMALE0'	"Французский ист-индийский ""купец"" '@SHIPNAME__FEMALE0'"	cp1251
 6C31BDDA	The King has ordered me to dispatch an ultimatum to the пиратский city of @CITYNAME0 which will surely lead to war with Испания.	Король поручил мне направить ультиматум в пиратский город @CITYNAME0 что, несомненно, приведет нашу страну к войне с Испанией.	cp1251
 6C390D34	"I trust you will tend to the Большой фрегат '@SHIPNAME0' which is delivering an ultimatum to @CITYNAME1.
-"	"Я надеюсь, что вы присмотрите за большим фрегатом '@SHIPNAME0' который должен доставить ультиматум в город @CITYNAME1.
+"	"Я надеюсь, что вы присмотрите за большим фрегатом '@SHIPNAME0', который должен доставить ультиматум в город @CITYNAME1.
 "	cp1251
 6C5A836C	'We're returning to @CITYNAME__FEMALE0.' (французский Колония)	'Мы возвращаемся в @CITYNAME__FEMALE0.' (французская колония)	cp1251
 6C605CA5	@CITYNAME__FEMALE0 is a Процветающая голландский Форпост.	@CITYNAME__FEMALE0 - процветающий голландский аванпост.	cp1251
@@ -5497,7 +5497,7 @@ Wealth"	"Показать
 755A87DC	@CITYNAME0 is a Богатая поселенческий Деревня.	@CITYNAME0 - богатая поселенческая деревня.	cp1251
 7566D763	'We're bound for @CITYNAME0.' (пиратский Гавань)	'Мы держим курс на @CITYNAME0.' (пиратская гавань)	cp1251
 756F8695	"I trust you will tend to the Королевский шлюп '@SHIPNAME0' which is delivering an ultimatum to @CITYNAME1.
-"	"Я надеюсь, что вы присмотрите за королевским шлюпом '@SHIPNAME0' который должен доставить ультиматум в город @CITYNAME1.
+"	"Я надеюсь, что вы присмотрите за королевским шлюпом '@SHIPNAME0', который должен доставить ультиматум в город @CITYNAME1.
 "	cp1251
 75781E47	английский Бриг '@SHIPNAME0'	"английский бриг ""@SHIPNAME0"""	cp1251
 7587086D	Press keypad '5' to attack французский Боевая каноэ	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать французское боевое каноэ.	cp1251
@@ -5871,7 +5871,7 @@ Wealth"	"Показать
 7C78A982	'We're bound for @CITYNAME__FEMALE0.' (пиратский Колония)	'Мы держим курс на @CITYNAME__FEMALE0.' (пиратская колония)	cp1251
 7C7B21C6	Press keypad '5' to attack индейский Почтовый корабль	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать индейский почтовый корабль.	cp1251
 7C7D9099	"I trust you will tend to the Большой фрегат '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за большим фрегатом '@SHIPNAME__MALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за большим фрегатом '@SHIPNAME__MALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 7C7E7079	Процветающая французский Столица	процветающая французская столица	cp1251
 7C84AC65	Бедная испанский Гавань	бедная испанская гавань	cp1251
@@ -5985,7 +5985,7 @@ Wealth"	"Показать
 7E8FAE44	The иезуитский Миссия of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - иезуитская миссия (население: @__NUM0). 	cp1251
 7E9A5032	английский Почтовый корабль '@SHIPNAME__MALE0'	Английский почтовый баркас '@SHIPNAME__MALE0'	cp1251
 7E9EAE15	"I trust you will tend to the Океанская барка '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за океанским барком '@SHIPNAME__MALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за океанским барком '@SHIPNAME__MALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 7EABBEAE	"Which ship shall we attack with our flagship
 '@SHIPNAME__FEMALE0'? (Торговое судно, @__NUM0 guns/1 men)
@@ -6304,7 +6304,7 @@ Wealth"	"Показать
 858B6DDA	иезуитский Вест-индский торговец '@SHIPNAME0'	"иезуитский Вест-индийский ""купец"" ""@SHIPNAME0"""	cp1251
 859FB796	 пиратский Фрегат '@SHIPNAME0'	" пиратский фрегат ""@SHIPNAME0"""	cp1251
 85AC1C41	"I trust you will tend to the Большой флейт '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за большим флейтом '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за большим флейтом '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 85B4B3CD	Press <X> to attack поселенческий Боевой галеон	Нажмите <X>, чтобы атаковать поселенческий боевой галеон.	cp1251
 85B6033E	@CITYNAME__FEMALE0 is a Богатая испанский Поселение.	@CITYNAME__FEMALE0 -- это богатое испанское поселение.	cp1251
@@ -6796,7 +6796,7 @@ Events"	"Скрыть
 "	"Оказалось, что превосходный королевский галеон иезуитов видели сегодня утром плывущим в этом направлении!
 "	cp1251
 8F9C1DBA	"I trust you will tend to the Галеон с сокровищами '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за казначейским галеоном '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за казначейским галеоном '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 8F9E73C3	Press keypad '5' to attack испанский Торговое судно	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать испанское торговое судно.	cp1251
 8FB1F32E	@CITYNAME__FEMALE0 is a Бедная испанский Столица.	@CITYNAME__FEMALE0 - бедная испанская столица.	cp1251
@@ -6815,7 +6815,7 @@ Events"	"Скрыть
 ""@SHIPNAME0""? (океанский барк, пушки: 1/экипаж: 1)
 "	cp1251
 9037660B	"I trust you will tend to the Флагманский галеон '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за флагманским галеоном '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за флагманским галеоном '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 903FE0E8	"The bartender motions you over, 'The evil шпион @__CHAR0. @NPCNAME__MALE0 is on his way here, he set sail from @CITYNAME1 1 days ago.'
 "	"Трактирщик подзывает вас: «Злодей шпион @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 1 дней назад».
@@ -6824,7 +6824,7 @@ Events"	"Скрыть
 "	"Я доверяю вам заботу о флагманском галеоне ""@SHIPNAME__FEMALE0"", который повезет мирный договор @CITYNAME__FEMALE1.
 "	cp1251
 904593A6	"I trust you will tend to the Торговый галеон '@SHIPNAME0' which is delivering an ultimatum to @CITYNAME1.
-"	"Я надеюсь, что вы присмотрите за торговым галеоном '@SHIPNAME0' который должен доставить ультиматум в город @CITYNAME1.
+"	"Я надеюсь, что вы присмотрите за торговым галеоном '@SHIPNAME0', который должен доставить ультиматум в город @CITYNAME1.
 "	cp1251
 90472792	"As you approach the town of @CITYNAME0 the harbor batteries open fire! Do you...
  Sail away.
@@ -6970,7 +6970,7 @@ Events"	"Скрыть
 931D3040	 поселенческий Флагманский галеон '@SHIPNAME0'	" поселенческий флагманский галеон ""@SHIPNAME0"""	cp1251
 931F2581	@CITYNAME__FEMALE0 is a Процветающая французский Колония.	@CITYNAME__FEMALE0 -- это процветающая французская колония.	cp1251
 9327F380	"I trust you will tend to the Большой фрегат '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за большим фрегатом '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за большим фрегатом '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 932DF6AC	"Which ship shall we attack with our flagship
 '@SHIPNAME0'? (Океанская барка, 1 guns/@__NUM0 men)
@@ -7004,7 +7004,7 @@ Events"	"Скрыть
 93FB8FDF	@CITYNAME0 is a Бедная испанский Город.	@CITYNAME0 - бедный испанский город.	cp1251
 93FDBAED	Богатая английский Форпост	богатый английский аванпост	cp1251
 940ADEED	"I trust you will tend to the Шлюп '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за шлюпом '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за шлюпом '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 9418C73B	 индейский Пинас '@SHIPNAME0'	" индейский пинас ""@SHIPNAME0"""	cp1251
 941F779F	"Which ship shall we attack with our flagship
@@ -7086,7 +7086,7 @@ Events"	"Скрыть
 96694DCF	'We're bound for @CITYNAME0.' (английский Торговый пост)	'Мы держим курс на @CITYNAME0.' (английский торговый пост)	cp1251
 9671A2B8	 The ultimatum will be carried by the Королевский галеон '@SHIPNAME__MALE0'.	 Ультиматум доставит королевский галеон '@SHIPNAME__MALE0'.	cp1251
 967BC413	"I trust you will tend to the Галеон с сокровищами '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за казначейским галеоном '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за казначейским галеоном '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 967DEA8A	"Which ship shall we attack with our flagship
 '@SHIPNAME0'? (Галеон с сокровищами, @__NUM0 guns/1 men)
@@ -7202,7 +7202,7 @@ Events"	"Скрыть
 992869AC	'We're bound for @CITYNAME__FEMALE0.' (испанский Город)	'Мы держим курс на @CITYNAME__FEMALE0.' (испанский город)	cp1251
 99328D83	поселенческий Флейт headed for @CITYNAME0	Под поселенческим флагом идет судно типа Флейт, направляющееся к @CITYNAME0	cp1251
 9939E3D8	"I trust you will tend to the Шлюп '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за шлюпом '@SHIPNAME__FEMALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за шлюпом '@SHIPNAME__FEMALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 993F7853	While held captive I managed to obtain this piece of a map to the legendary lost city of the Ольмеки! 	В плену мне удалось раздобыть фрагмент карты легендарного затерянного города ольмеков! 	cp1251
 9941DFAC	"Капитан @PCNAME__MALE0, your deeds have not gone unnoticed at court. Would you swear your allegiance to the индейский crown?
@@ -7341,7 +7341,7 @@ Events"	"Скрыть
 "	"Как ясно из этой карты, ближайшим вражеским городом является голландский город @CITYNAME__MALE0, расположенный на небольшом расстоянии к востоку отсюда.
 "	cp1251
 9C0565C7	"I trust you will tend to the Линейный корабль '@SHIPNAME0' which is delivering a peace treaty to @CITYNAME1.
-"	"Я надеюсь, что вы присмотрите за линейным кораблем '@SHIPNAME0' который должен доставить предложение мира в город @CITYNAME1.
+"	"Я надеюсь, что вы присмотрите за линейным кораблем '@SHIPNAME0', который должен доставить предложение мира в город @CITYNAME1.
 "	cp1251
 9C0B4157	"As this map will show, the nearest enemy city is the испанский city of @CITYNAME__MALE0, which lies a long distance to the Юго-восток.
 "	"Как ясно из этой карты, ближайшим вражеским городом является испанский город @CITYNAME__MALE0, расположенный на большом расстоянии к юго-востоку отсюда.
@@ -7661,7 +7661,7 @@ A1F4D15E	испанский Миссия	Испанская миссия	cp1251
 A1FD6247	Процветающая поселенческий Миссия	процветающая поселенческая миссия	cp1251
 A20551FB	'We're bound for @CITYNAME0.' (голландский Торговый пост)	'Мы держим курс на @CITYNAME0.' (голландский торговый пост)	cp1251
 A2065FFC	"I trust you will tend to the Океанская барка '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я доверяю вам управление океанским барком '@SHIPNAME__MALE0' который должен доставить мирный договор в @CITYNAME__FEMALE1.
+"	"Я доверяю вам управление океанским барком '@SHIPNAME__MALE0', который должен доставить мирный договор в @CITYNAME__FEMALE1.
 "	cp1251
 A2153AC0	Вест-индский торговец (1 tons)	Вест-индский торговец (1 т)	cp1251
 A2184B08	 пиратский Бригантина '@SHIPNAME0'	 Пиратская бригантина '@SHIPNAME0'	cp1251
@@ -7729,7 +7729,7 @@ A3E04704	"As this map will show, the nearest enemy city is the пиратски�
 "	cp1251
 A3EA41E9	голландский Колония	Голландская колония	cp1251
 A3ED0172	"I trust you will tend to the Прибрежная барка '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я доверяю вам управление каботажным барком '@SHIPNAME__FEMALE0' который должен доставить мирный договор в город @CITYNAME__FEMALE1.
+"	"Я доверяю вам управление каботажным барком '@SHIPNAME__FEMALE0', который должен доставить мирный договор в город @CITYNAME__FEMALE1.
 "	cp1251
 A409965B	французский Гавань	Французский порт	cp1251
 A4099715	 Soon you will be promoted to Герцог.	 Скоро вы получите титул герцога.	cp1251
@@ -7743,7 +7743,7 @@ A437E8DF	 французский Королевский галеон '@SHIPNAME_
 A43D5946	английский Фрегат '@SHIPNAME__MALE0'	Английский фрегат '@SHIPNAME__MALE0'	cp1251
 A442B73F	 иезуитский Боевая каноэ '@SHIPNAME__FEMALE0'	 Иезуитское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
 A445CE07	"I trust you will tend to the Прибрежная барка '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за каботажным барком '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за каботажным барком '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 A44872AC	пиратский Торговый пост	пиратский торговый пост	cp1251
 A45BD9BA	"Which ship shall we attack with our flagship
@@ -7817,7 +7817,7 @@ A67C9E7E	"I trust you will tend to the Ост-индский торговец '@
 "	"Я доверяю вам управление торговым судном Ост-Индской компании '@SHIPNAME__FEMALE0', которое должно доставить мирный договор в @CITYNAME__MALE1.
 "	cp1251
 A699A13A	"I trust you will tend to the Торговое судно '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за торговым кораблем '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за торговым кораблем '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 A69FF1F0	"As Фехтовальщик captain, your 30 percent share of the loot comes to 1 .
 "	"Как капитан уровня «Фехтовальщик», ваша доля добычи (30%) составляет 1 .
@@ -7865,7 +7865,7 @@ A775A9F4	"The bartender motions you over, 'The evil шантажист @NPCNAME_
 "	"Трактирщик подзывает вас и шепчет: «шантажист @NPCNAME__MALE0 видели в городе; @__NUM0 дней назад он отплыл в сторону @CITYNAME1».
 "	cp1251
 A77CF2AD	"I trust you will tend to the Боевой галеон '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
-"	"Я доверяю вам управление боевым галеоном '@SHIPNAME__MALE0' который должен доставить мирный договор в @CITYNAME__MALE1.
+"	"Я доверяю вам управление боевым галеоном '@SHIPNAME__MALE0', который должен доставить мирный договор в @CITYNAME__MALE1.
 "	cp1251
 A784C08C	Press <X> to attack поселенческий Вест-индский торговец	Нажмите <X>, чтобы атаковать поселенческий вест-индский торговец.	cp1251
 A7896FB9	The английский Порт of @CITYNAME__FEMALE0 (pop. @__NUM0). 	@CITYNAME__FEMALE0 - английский порт (население: @__NUM0). 	cp1251
@@ -7975,7 +7975,7 @@ A9E80D87	Press keypad '5' to attack испанский Галеон с сокр�
 A9ED828A	 поселенческий Флейт '@SHIPNAME0'	 флейт поселения '@SHIPNAME0'	cp1251
 A9F13C60	Бедная иезуитский Миссия	бедная иезуитская миссия	cp1251
 A9FD8B07	"I trust you will tend to the Флагманский галеон '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за флагманским галеоном '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за флагманским галеоном '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__MALE1.
 "	cp1251
 AA008462	"The governor's довольно невзрачная daughter enters the room, 'My Mr. @PCNAME__MALE0, you are quite a handsome young ruffian. Perhaps when you have achieved the rank of Маркиз, you could escort me to the grand ball!'
 "	"В комнату входит некрасивая дочь губернатора, 'Господин @PCNAME__MALE0, вы красивый молодой негодяй. Может быть, когда вас можно будет называть маркизом, я разрешу вам сопровождать меня на гранд-бал!'
@@ -8053,7 +8053,7 @@ AB485E0E	"Which ship shall we attack with our flagship
 AB4C6EA1	Богатая испанский Миссия	богатая испанская миссия	cp1251
 AB660EE1	The иезуитский Поселение of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - иезуитское поселение (население: @__NUM0). 	cp1251
 AB7496BF	Press keypad '5' to attack испанский Пинас	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать испанский пинас.	cp1251
-AB755F46	'The shipwright in @CITYNAME0 can upgrade your ship with Медная обшивка if you like. 	«Корабельный мастер в городе @CITYNAME0 может установить Медная обшивка, если пожелаете. 	cp1251
+AB755F46	'The shipwright in @CITYNAME0 can upgrade your ship with Медная обшивка if you like. 	«Корабельный мастер в городе @CITYNAME0 может установить медную обшивку, если пожелаете. 	cp1251
 AB8249D9	@CITYNAME0 is a Процветающая французский Колония.	@CITYNAME0 - процветающая французская колония.	cp1251
 AB84F480	@CITYNAME__MALE0 is a Богатая поселенческий Город.	@CITYNAME__MALE0 -- это богатый город поселения.	cp1251
 AB921A06	'We're returning to @CITYNAME__MALE0.' (голландский Город)	'Мы возвращаемся в @CITYNAME__MALE0.' (голландский город)	cp1251
@@ -8545,7 +8545,7 @@ B8038BFF	"Are you sure you want to sell this ship and dump @__NUM0 tons of cargo
  'Нет, я передумал.'
 "	cp1251
 B806A0F2	"I trust you will tend to the Вест-индский торговец '@SHIPNAME0' which is delivering a peace treaty to @CITYNAME1.
-"	"Я доверяю вам управление вест-индийским ""купцом"" '@SHIPNAME0' который должен доставить мирный договор в город @CITYNAME1.
+"	"Я доверяю вам управление вест-индийским ""купцом"" '@SHIPNAME0', который должен доставить мирный договор в город @CITYNAME1.
 "	cp1251
 B806C7E7	 французский Флейт '@SHIPNAME__FEMALE0'	 французский флейт '@SHIPNAME__FEMALE0'	cp1251
 B806F50E	"'Г-н @PCNAME__MALE0, I believe you have a very important question to ask my father...'
@@ -8700,7 +8700,7 @@ BBADD3F5	"I trust you will tend to the Большой флейт '@SHIPNAME0' wh
 "	"Я доверяю вам управление большим флейтом '@SHIPNAME0', который доставит ультиматум в город @CITYNAME1.
 "	cp1251
 BBB5715A	"I trust you will tend to the Королевский галеон '@SHIPNAME0' which is delivering a peace treaty to @CITYNAME1.
-"	"Я надеюсь, что вы присмотрите за королевским галеоном '@SHIPNAME0' который должен доставить предложение мира в город @CITYNAME1.
+"	"Я надеюсь, что вы присмотрите за королевским галеоном '@SHIPNAME0', который должен доставить предложение мира в город @CITYNAME1.
 "	cp1251
 BBB6A13D	английский Торговый галеон '@SHIPNAME__MALE0'	"Английский торговый галеон ""@SHIPNAME__MALE0"""	cp1251
 BBBA4245	'We're bound for @CITYNAME__FEMALE0.' (испанский Деревня)	'Мы держим курс на @CITYNAME__FEMALE0.' (испанская деревня)	cp1251
@@ -8857,7 +8857,7 @@ BF32BAC9	"As this map will show, the nearest enemy city is the голландс�
 "	cp1251
 BF33EEC0	Большое торговое судно (1 tons)	Большое торговое судно (1 т)	cp1251
 BF34F087	"I trust you will tend to the Флейт '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я доверяю вам управление флейтом '@SHIPNAME__FEMALE0' который должен доставить мирный договор в @CITYNAME__FEMALE1.
+"	"Я доверяю вам управление флейтом '@SHIPNAME__FEMALE0', который должен доставить мирный договор в @CITYNAME__FEMALE1.
 "	cp1251
 BF3E39E0	@CITYNAME0 is a Бедная поселенческий Поселение.	@CITYNAME0 - бедное поселенческое поселение.	cp1251
 BF49C6C8	английский Большой флейт headed for @CITYNAME0	Под английским флагом идет судно типа Большой флейт, направляющееся к @CITYNAME0	cp1251
@@ -9208,7 +9208,7 @@ C6715A39	@CITYNAME__FEMALE0 is a Процветающая английский �
 C68E91EB	пиратский: Г-н (@__NUM0/1)	Пираты: Г-н (@__NUM0/1)	cp1251
 C695385E	Процветающая французский Порт	процветающий французский порт	cp1251
 C6A43199	"I trust you will tend to the Бриг '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за бригом '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за бригом '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 C6B18E25	индейский Флейт '@SHIPNAME0'	Индейский флейт '@SHIPNAME0'	cp1251
 C6CA4CF3	The иезуитский Деревня of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - иезуитская деревня (население: @__NUM0). 	cp1251
@@ -9512,7 +9512,7 @@ CE38142D	 The offer will be carried by the Бриг '@SHIPNAME__FEMALE0'.	 Пр�
 CE420B35	 английский Почтовый корабль '@SHIPNAME0'	 английский почтовый баркас '@SHIPNAME0'	cp1251
 CE447273	французский Большое торговое судно headed for @CITYNAME0	Под французским флагом идет судно типа Большое торговое судно, направляющееся к @CITYNAME0	cp1251
 CE66193B	"I trust you will tend to the Военный шлюп '@SHIPNAME0' which is delivering a peace treaty to @CITYNAME1.
-"	"Я доверяю вам управление военным шлюпом '@SHIPNAME0' который должен доставить мирный договор в @CITYNAME1.
+"	"Я доверяю вам управление военным шлюпом '@SHIPNAME0', который должен доставить мирный договор в @CITYNAME1.
 "	cp1251
 CE7A12E7	 индейский Большой флейт '@SHIPNAME__MALE0'	 Индейский большой флейт '@SHIPNAME__MALE0'	cp1251
 CE7D753A	голландский Прибрежная барка headed for @CITYNAME0	Под голландским флагом идет судно типа Прибрежная барка, направляющееся к @CITYNAME0	cp1251
@@ -9582,7 +9582,7 @@ D004E591	The King has ordered me to dispatch an ultimatum to the француз�
 D0060A07	'We're returning to @CITYNAME0.' (поселенческий Поселение)	'Мы возвращаемся в @CITYNAME0.' (поселенческое поселение)	cp1251
 D0171084	 пиратский Большой флейт '@SHIPNAME__FEMALE0'	 Пиратский большой флейт '@SHIPNAME__FEMALE0'	cp1251
 D01B7F1A	"I trust you will tend to the Линейный корабль '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за линейный корабль '@SHIPNAME__MALE0' который должен доставить ультиматум в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за линейный корабль '@SHIPNAME__MALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 D0207994	Press <X> to attack пиратский Флагманский галеон	Нажмите <X>, чтобы атаковать пиратский флагманский галеон.	cp1251
 D047CE26	"As this map will show, the nearest enemy city is the испанский city of @CITYNAME0, which lies a short distance to the Северо-восток.
@@ -9634,7 +9634,7 @@ D0FD2630	 французский Бригантина '@SHIPNAME0'	 францу
 D1039527	иезуитский Прибрежная барка '@SHIPNAME__MALE0'	Иезуитский каботажный барк '@SHIPNAME__MALE0'	cp1251
 D1048D6C	'We're bound for @CITYNAME__MALE0.' (английский Торговый пост)	'Мы держим курс на @CITYNAME__MALE0.' (английский торговый пост)	cp1251
 D106B220	"I trust you will tend to the Линейный корабль '@SHIPNAME0' which is delivering an ultimatum to @CITYNAME1.
-"	"Я надеюсь, что вы присмотрите за линейным кораблем '@SHIPNAME0' который должен доставить ультиматум в город @CITYNAME1.
+"	"Я надеюсь, что вы присмотрите за линейным кораблем '@SHIPNAME0', который должен доставить ультиматум в город @CITYNAME1.
 "	cp1251
 D10FF795	поселенческий Прибрежная барка '@SHIPNAME0'	"поселенческий каботажный барк ""@SHIPNAME0"""	cp1251
 D1107DB7	"Which ship shall we attack with our flagship
@@ -9766,7 +9766,7 @@ D3D874D9	"Which ship shall we attack with our flagship
 D3E04BAF	Процветающая английский Колония	процветающая английская колония	cp1251
 D3EC61D7	 английский Большой флейт '@SHIPNAME__FEMALE0'	 английский большой флейт '@SHIPNAME__FEMALE0'	cp1251
 D3EE692B	"I trust you will tend to the Большой фрегат '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за большим фрегатом '@SHIPNAME__FEMALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за большим фрегатом '@SHIPNAME__FEMALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 D3FED3C9	испанский Бриг headed for @CITYNAME0	Под испанским флагом идет судно типа Бриг, направляющееся к @CITYNAME0	cp1251
 D417B8FF	французский Боевая каноэ '@SHIPNAME__FEMALE0'	"французский боевое каноэ ""@SHIPNAME__FEMALE0"""	cp1251
@@ -9952,7 +9952,7 @@ D76014CC	"As this map will show, the nearest enemy city is the голландс�
 "	cp1251
 D764BCD9	@CITYNAME__MALE0 is a Богатая поселенческий Деревня.	@CITYNAME__MALE0 - богатая поселенческая деревня.	cp1251
 D7729184	"I trust you will tend to the Бриг '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я доверяю вам управление бригом'@SHIPNAME__FEMALE0' который должен доставить мирный договор в @CITYNAME__FEMALE1.
+"	"Я доверяю вам управление бригом'@SHIPNAME__FEMALE0', который должен доставить мирный договор в @CITYNAME__FEMALE1.
 "	cp1251
 D7729693	" I believe she's пиратский Флагманский галеон bound for @CITYNAME0', the barmaid whispers.
 "	" Судно под пиратским флагом типа Флагманский галеон направляется в @CITYNAME0, - шепчет служанка.
@@ -10108,7 +10108,7 @@ DA9054A3	"As this map will show, the nearest enemy city is the голландс�
 "	"Как видно на этой карте, ближайший вражеский город это голландский город @CITYNAME0, который находится недалеко к северу отсюда.
 "	cp1251
 DA90B798	"I trust you will tend to the Боевой галеон '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за боевым галеоном '@SHIPNAME__FEMALE0' который должен доставить предложение мира в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за боевым галеоном '@SHIPNAME__FEMALE0', который должен доставить предложение мира в город @CITYNAME__MALE1.
 "	cp1251
 DA9A289B	@CITYNAME__MALE0 is a Бедная поселенческий Крепость.	@CITYNAME__MALE0 - бедная поселенческая крепость.	cp1251
 DAA8D092	 испанский Быстрый галеон '@SHIPNAME__MALE0'	" испанский быстрый галеон ""@SHIPNAME__MALE0"""	cp1251
@@ -10153,7 +10153,7 @@ DBCA2A45	"As this map will show, the nearest enemy city is the английск�
 "	cp1251
 DBCB19DB	пиратский Большой фрегат '@SHIPNAME0'	Пиратский большой фрегат '@SHIPNAME0'	cp1251
 DBD15E6D	"I trust you will tend to the Королевский галеон '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за королевским галеоном '@SHIPNAME__MALE0' который должен доставить ультиматум в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за королевским галеоном '@SHIPNAME__MALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 DBD1F605	Press keypad '5' to attack пиратский Боевая каноэ	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать пиратское боевое каноэ.	cp1251
 DBD7D423	Скромная иезуитский Колония	скромная иезуитская колония	cp1251
@@ -10302,7 +10302,7 @@ DF3FE099	"As this map will show, the nearest enemy city is the французс�
 "	cp1251
 DF4730C4	The французский Поселение of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - французское поселение (население: @__NUM0). 	cp1251
 DF4AE483	"I trust you will tend to the Барк '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за барком '@SHIPNAME__FEMALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за барком '@SHIPNAME__FEMALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 DF5F48B1	"Which ship shall we attack with our flagship
 '@SHIPNAME0'? (Королевский шлюп, @__NUM0 guns/1 men)
@@ -10461,7 +10461,7 @@ E29E429B	'We're bound for @CITYNAME0.' (английский Город)	'Мы �
 E29F39FD	испанский: Майор (@__NUM0/1)	Испания: Майор (@__NUM0/1)	cp1251
 E2A16EFE	испанский Королевский галеон '@SHIPNAME__FEMALE0'	Испанский королевский галеон '@SHIPNAME__FEMALE0'	cp1251
 E2AEF18C	"I trust you will tend to the Военный бриг '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за военным бригом '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за военным бригом '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 E2B4599C	"As Разбойник captain, your 30 percent share of the loot comes to 1 .
 "	"Как капитан уровня «Разбойник», ваша доля добычи (30%) составляет 1 .
@@ -10680,7 +10680,7 @@ E7833C52	"I trust you will tend to the Пинас '@SHIPNAME__FEMALE0' which is 
 E78A8459	Процветающая иезуитский Столица	процветающая иезуитская столица	cp1251
 E78C8178	 The ultimatum will be carried by the Боевая каноэ '@SHIPNAME__FEMALE0'.	 Ультиматум будет отправлен на боевом каноэ '@SHIPNAME__FEMALE0'.	cp1251
 E799F06C	"I trust you will tend to the Линейный корабль '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за линейным кораблем '@SHIPNAME__MALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за линейным кораблем '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 E79A3E88	@CITYNAME__MALE0 is a Скромная индейский Форпост.	@CITYNAME__MALE0 - скромный индейский аванпост.	cp1251
 E79DA20F	'We're returning to @CITYNAME__MALE0.' (французский Город)	'Мы возвращаемся в @CITYNAME__MALE0.' (французский город)	cp1251
@@ -10746,7 +10746,7 @@ E92A80CB	"
 "	cp1251
 E92C0D83	голландский Королевский шлюп '@SHIPNAME__FEMALE0'	Голландский королевский шлюп '@SHIPNAME__FEMALE0'	cp1251
 E92CF3DC	"I trust you will tend to the Флейт '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я доверяю вам управление флейтом '@SHIPNAME__MALE0' который должен доставить мирный договор в город @CITYNAME__FEMALE1.
+"	"Я доверяю вам управление флейтом '@SHIPNAME__MALE0', который должен доставить мирный договор в город @CITYNAME__FEMALE1.
 "	cp1251
 E93456B5	 английский Королевский галеон '@SHIPNAME__FEMALE0'	 английский королевский галеон '@SHIPNAME__FEMALE0'	cp1251
 E936DA61	The индейский Деревня of @CITYNAME__FEMALE0 (pop. @__NUM0). 	@CITYNAME__FEMALE0 - индейская деревня (население: @__NUM0). 	cp1251
@@ -10833,7 +10833,7 @@ EB14BEA1	"I trust you will tend to the Шлюп '@SHIPNAME0' which is delivering
 "	cp1251
 EB1F19E2	французский Королевский галеон '@SHIPNAME0'	Французский королевский галеон '@SHIPNAME0'	cp1251
 EB21ED43	"I trust you will tend to the Королевский галеон '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за королевским галеоном '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за королевским галеоном '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 EB241C1F	The King has ordered me to dispatch an ultimatum to the голландский city of @CITYNAME0 which will surely lead to war with Англия.	Король поручил мне направить ультиматум в голландский город @CITYNAME0 что, несомненно, приведет нашу страну к войне с Англией.	cp1251
 EB286294	"As this map will show, the nearest enemy city is the английский city of @CITYNAME__MALE0, which lies a long distance to the Север.
@@ -10867,7 +10867,7 @@ EBB8C9BE	"I trust you will tend to the Галеон с сокровищами '@
 "	"Я доверяю вам управление казначейским галеоном '@SHIPNAME__FEMALE0', который доставит ультиматум в @CITYNAME__FEMALE1.
 "	cp1251
 EBB9E0CC	"I trust you will tend to the Королевский шлюп '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за королевским шлюпом '@SHIPNAME__FEMALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за королевским шлюпом '@SHIPNAME__FEMALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 EBBB300F	The английский Поселение of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - английское поселение (население: @__NUM0). 	cp1251
 EBBC05C9	иезуитский Ост-индский торговец '@SHIPNAME__FEMALE0'	"Ист-индийский ""купец"" иезуитов '@SHIPNAME__FEMALE0'"	cp1251
@@ -10941,7 +10941,7 @@ ED61C215	The голландский Столица of @CITYNAME__MALE0 (pop. @__
 ED61F324	@CITYNAME__MALE0 is a Богатая испанский Гавань.	@CITYNAME__MALE0 - богатая испанская гавань.	cp1251
 ED759F8F	Скромная голландский Столица	скромная голландская столица	cp1251
 ED768B97	"I trust you will tend to the Вест-индский торговец '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за Вест-индийский ""купец"" '@SHIPNAME__FEMALE0' который должен доставить предложение мира в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за Вест-индийский ""купец"" '@SHIPNAME__FEMALE0', который должен доставить предложение мира в город @CITYNAME__MALE1.
 "	cp1251
 ED78D304	'We're bound for @CITYNAME0.' (французский Торговый пост)	'Мы держим курс на @CITYNAME0.' (французский торговый пост)	cp1251
 ED7B78E2	The King has ordered me to dispatch an ultimatum to the английский city of @CITYNAME__MALE0 which will surely lead to war with Пираты.	Король поручил мне направить ультиматум в английский город @CITYNAME__MALE0 что, несомненно, приведет нашу страну к войне с пиратами.	cp1251
@@ -10956,7 +10956,7 @@ EDFFAD09	@CITYNAME__MALE0 is a Скромная английский Гаван�
 EE04D96A	'We're bound for @CITYNAME__FEMALE0.' (французский Колония)	'Мы держим курс на @CITYNAME__FEMALE0.' (французская колония)	cp1251
 EE125106	@CITYNAME__FEMALE0 is a Процветающая голландский Город.	@CITYNAME__FEMALE0 это процветающий голландский городок.	cp1251
 EE1A64DC	"I trust you will tend to the Барк '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за барком '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за барком '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 EE1B73A3	английский Боевой галеон '@SHIPNAME__MALE0'	Английский боевой галеон '@SHIPNAME__MALE0'	cp1251
 EE1D825F	@CITYNAME__FEMALE0 is a Богатая пиратский Столица.	@CITYNAME__FEMALE0 - богатая пиратская столица.	cp1251
@@ -10999,7 +10999,7 @@ EEC2CF0D	"The governor's привлекательная daughter enters the room
 EECF16D3	@CITYNAME0 is a Богатая испанский Столица.	@CITYNAME0 - богатая испанская столица.	cp1251
 EED05BBA	французский Вест-индский торговец '@SHIPNAME0'	"Французский вест-индийский ""купец"" '@SHIPNAME0'"	cp1251
 EEDFFFB1	"I trust you will tend to the Барк '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за барком '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за барком '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 EEE2CC86	поселенческий Королевский галеон headed for @CITYNAME0	Под поселенческим флагом идет судно типа Королевский галеон, направляющееся к @CITYNAME0	cp1251
 EEEF3596	"I trust you will tend to the Фрегат '@SHIPNAME0' which is delivering a peace treaty to @CITYNAME1.
@@ -11456,7 +11456,7 @@ F804D49F	"As this map will show, the nearest enemy city is the поселенч�
 F80A764D	 The offer will be carried by the Королевский шлюп '@SHIPNAME0'.	 Это предложение отвезет королевский шлюп '@SHIPNAME0'.	cp1251
 F80FE9EC	'We're bound for @CITYNAME__FEMALE0.' (иезуитский Торговый пост)	'Мы держим курс на @CITYNAME__FEMALE0.' (иезуитский торговый пост)	cp1251
 F810FA00	"I trust you will tend to the Почтовый корабль '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за почтовым баркасом '@SHIPNAME__MALE0' который должен доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за почтовым баркасом '@SHIPNAME__MALE0', который должен доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 F815A5B6	Press keypad '5' to attack английский Пинас	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать английский пинас.	cp1251
 F815CB41	The поселенческий Торговый пост of @CITYNAME__FEMALE0 (pop. @__NUM0). 	@CITYNAME__FEMALE0 - поселенческий торговый пост (население: @__NUM0). 	cp1251
@@ -11498,7 +11498,7 @@ F92AC987	"Which ship shall we attack with our flagship
 '@SHIPNAME__FEMALE0'? (королевский шлюп, @__NUM0 орудий/@__NUM1 человек)
 "	cp1251
 F93ABA49	"I trust you will tend to the Быстрый галеон '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за быстрым галеоном '@SHIPNAME__FEMALE0' который должен доставить предложение мира в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за быстрым галеоном '@SHIPNAME__FEMALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 F93E60B7	 The ultimatum will be carried by the Ост-индский торговец '@SHIPNAME__MALE0'.	" Ультиматум будет доставлен на ист-индийском ""купце"" '@SHIPNAME__MALE0'."	cp1251
 F94D0B6D	@CITYNAME__MALE0 is a Процветающая голландский Колония.	@CITYNAME__MALE0 - процветающая голландская колония.	cp1251
@@ -11518,7 +11518,7 @@ F978F42B	"Times are tough in @CITYNAME0. A hardy band of 1 men offers to join yo
  Извините, ребята, свободных мест нет.
 "	cp1251
 F988D66D	"I trust you will tend to the Пинас '@SHIPNAME0' which is delivering a peace treaty to @CITYNAME1.
-"	"Я надеюсь, что вы присмотрите за пинасом '@SHIPNAME0' который должен доставить предложение мира в город @CITYNAME1.
+"	"Я надеюсь, что вы присмотрите за пинасом '@SHIPNAME0', который должен доставить предложение мира в город @CITYNAME1.
 "	cp1251
 F992DE05	 The ultimatum will be carried by the Военный бриг '@SHIPNAME__MALE0'.	 Ультиматум доставит военный бриг '@SHIPNAME__MALE0'.	cp1251
 F99CA364	Процветающая индейский Порт	процветающий индейский порт	cp1251
@@ -11812,7 +11812,7 @@ FF68107B	"Маркиз @PCNAME__MALE0, your deeds have not gone unnoticed at cou
 "	cp1251
 FF6F2B67	английский: Адмирал (1/1)	Англия: Адмирал (1/1)	cp1251
 FF946F3B	"I trust you will tend to the Фрегат '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
-"	"Я надеюсь, что вы присмотрите за фрегатом '@SHIPNAME__FEMALE0' который должен доставить предложение мира в город @CITYNAME__MALE1.
+"	"Я надеюсь, что вы присмотрите за фрегатом '@SHIPNAME__FEMALE0', который должен доставить предложение мира в город @CITYNAME__MALE1.
 "	cp1251
 FFA4733A	Press keypad '5' to attack иезуитский Королевский шлюп	"Нажмите ""5"" на цифровой панели, чтобы атаковать иезуитский королевский шлюп"	cp1251
 FFA660EA	Большой флейт (1 tons)	Большой флейт (1 т)	cp1251
