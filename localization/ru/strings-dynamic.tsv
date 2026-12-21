@@ -8257,3 +8257,146 @@ C7E58FD6	You retire at the age of 1 in ОТЛИЧНОЕ health. 	Вы уходи
 827A6E3B	You retire at the age of 1 in УДОВЛЕТВОРИТЕЛЬНОЕ health. 	Вы уходите на покой в возрасте 1 года, сохранив удовлетворительное здоровье. 	cp1251
 37BE41DC	You retire at the age of 1 in ПЛОХОЕ health. 	Вы уходите на покой в возрасте 1 года, сохранив плохое здоровье. 	cp1251
 F045DF32	You retire at the age of 1 in КРИТИЧЕСКОЕ health. 	Вы уходите на покой в возрасте 1 года, сохранив критическое здоровье. 	cp1251
+054B8609	Военный шлюп (1 tons)	Военный шлюп (1 т)	cp1251
+0C3C5D22	Военный бриг (@__NUM0 tons)	Военный бриг (@__NUM0 т)	cp1251
+0EA129C5	"Are you sure you want to sell this ship and lose 1 crew?
+ 'Yes, I'm sure.'
+ 'On second thought, no.'
+"	"Вы уверены, что хотите продать этот корабль и потерять 1 человека из команды?
+ 'Да, я уверен.'
+ 'Нет, я передумал.'
+"	cp1251
+10048820	"Good day Капитан @PCNAME__MALE0.
+"	"Добрый день, капитан @PCNAME__MALE0.
+"	cp1251
+1029D497	Большой флейт (@__NUM0 tons)	Большой флейт (@__NUM0 т)	cp1251
+1D90DE75	"Good day Маркиз @PCNAME__MALE0.
+"	"Добрый день, маркиз @PCNAME__MALE0.
+"	cp1251
+24AA4224	"Are you sure you want to sell this ship and dump 1 tons of cargo and lose 1 crew?
+ 'Yes, I'm sure.'
+ 'On second thought, no.'
+"	"Вы уверены, что хотите продать этот корабль, выгрузить 1 т груза и потерять 1 человека из команды?
+ 'Да, я уверен.'
+ 'Нет, я передумал.'
+"	cp1251
+24C90CA8	Торговый галеон (@__NUM0 tons)	Торговый галеон (@__NUM0 т)	cp1251
+2558B23C	"Are you sure you want to sell this ship and dump 1 tons of cargo?
+ 'Yes, I'm sure.'
+ 'On second thought, no.'
+"	"Вы уверены, что хотите продать этот корабль и выгрузить 1 т груза?
+ 'Да, я уверен.'
+ 'Нет, я передумал.'
+"	cp1251
+262A04D1	"Are you sure you want to sell this ship and dump @__NUM0 tons of cargo and lose 1 crew?
+ 'Yes, I'm sure.'
+ 'On second thought, no.'
+"	"Вы уверены, что хотите продать этот корабль, выгрузить @__NUM0 т груза и потерять 1 человека из команды?
+ 'Да, я уверен.'
+ 'Нет, я передумал.'
+"	cp1251
+264CDCA3	Бригантина (@__NUM0 tons)	Бригантина (@__NUM0 т)	cp1251
+2AC674E3	"You will need to dispose of @__NUM0 tons of cargo if you sell this ship.
+"	"При продаже этого корабля придется выгрузить @__NUM0 т груза.
+"	cp1251
+2C1F3B92	"Are you sure you want to sell this ship and dump 1 tons of cargo and lose @__NUM1 crew?
+ 'Yes, I'm sure.'
+ 'On second thought, no.'
+"	"Вы уверены, что хотите продать этот корабль, выгрузить 1 т груза и потерять @__NUM1 человек из команды?
+ 'Да, я уверен.'
+ 'Нет, я передумал.'
+"	cp1251
+320C1D35	Военный бриг (1 tons)	Военный бриг (1 т)	cp1251
+33512401	Барк (1 tons)	Барк (1 т)	cp1251
+365AF09B	Пинас (1 tons)	Пинас (1 т)	cp1251
+39472592	"Are you sure you want to sell this ship and lose @__NUM0 crew?
+ 'Yes, I'm sure.'
+ 'On second thought, no.'
+"	"Вы уверены, что хотите продать этот корабль и потерять @__NUM0 человек из команды?
+ 'Да, я уверен.'
+ 'Нет, я передумал.'
+"	cp1251
+3D096347	"Good day Граф @PCNAME__MALE0.
+"	"Добрый день, граф @PCNAME__MALE0.
+"	cp1251
+419DA66A	Боевая каноэ (@__NUM0 tons)	Боевая каноэ (@__NUM0 т)	cp1251
+436846E9	Большой фрегат (1 tons)	Большой фрегат (1 т)	cp1251
+4745203B	Торговый галеон (1 tons)	Торговый галеон (1 т)	cp1251
+4F3CDD73	"Good day Адмирал @PCNAME__MALE0.
+"	"Добрый день, адмирал @PCNAME__MALE0.
+"	cp1251
+4FA7C85F	"Good day Герцог @PCNAME__MALE0.
+"	"Добрый день, герцог @PCNAME__MALE0.
+"	cp1251
+5351C692	Флейт (@__NUM0 tons)	Флейт (@__NUM0 т)	cp1251
+54C413CC	"Good day Барон @PCNAME__MALE0.
+"	"Добрый день, барон @PCNAME__MALE0.
+"	cp1251
+573555CF	Бриг (@__NUM0 tons)	Бриг (@__NUM0 т)	cp1251
+62164CEE	Барк (@__NUM0 tons)	Барк (@__NUM0 т)	cp1251
+63DC99C8	Королевский галеон (1 tons)	Королевский галеон (1 т)	cp1251
+6B45D9EA	Королевский шлюп (1 tons)	Королевский шлюп (1 т)	cp1251
+6C7AAE36	"You will need to dispose of 1 tons of cargo if you sell this ship.
+"	"При продаже этого корабля придется выгрузить 1 т груза.
+"	cp1251
+767CB094	Ост-индский торговец (@__NUM0 tons)	Ост-индский торговец (@__NUM0 т)	cp1251
+775B6A73	"Good day Майор @PCNAME__MALE0.
+"	"Добрый день, майор @PCNAME__MALE0.
+"	cp1251
+796B32A5	Флейт (1 tons)	Флейт (1 т)	cp1251
+7AA414F6	Военный шлюп (@__NUM0 tons)	Военный шлюп (@__NUM0 т)	cp1251
+7C76CDC7	Быстрый галеон (1 tons)	Быстрый галеон (1 т)	cp1251
+7DCADA0E	Боевой галеон (@__NUM0 tons)	Боевой галеон (@__NUM0 т)	cp1251
+7ED1A508	Пинас (@__NUM0 tons)	Пинас (@__NUM0 т)	cp1251
+8A33F9F0	Почтовый корабль (1 tons)	Почтовый корабль (1 т)	cp1251
+8BF00095	Линейный корабль (1 tons)	Линейный корабль (1 т)	cp1251
+8D32864C	Торговое судно (@__NUM0 tons)	Торговое судно (@__NUM0 т)	cp1251
+8E6C2F31	Фрегат (@__NUM0 tons)	Фрегат (@__NUM0 т)	cp1251
+979ED6BD	"Good day Г-н @PCNAME__MALE0.
+"	"Добрый день, господин @PCNAME__MALE0.
+"	cp1251
+98B74327	Ост-индский торговец (1 tons)	Ост-индский торговец (1 т)	cp1251
+998D2405	Океанская барка (1 tons)	Океанская барка (1 т)	cp1251
+9DA2107D	Боевая каноэ (1 tons)	Боевая каноэ (1 т)	cp1251
+9DB50010	Галеон с сокровищами (@__NUM0 tons)	Галеон с сокровищами (@__NUM0 т)	cp1251
+A2153AC0	Вест-индский торговец (1 tons)	Вест-индский торговец (1 т)	cp1251
+A940D950	Прибрежная барка (1 tons)	Прибрежная барка (1 т)	cp1251
+B21BEAED	Большое торговое судно (@__NUM0 tons)	Большое торговое судно (@__NUM0 т)	cp1251
+B26A5921	Боевой галеон (1 tons)	Боевой галеон (1 т)	cp1251
+B8038BFF	"Are you sure you want to sell this ship and dump @__NUM0 tons of cargo and lose @__NUM1 crew?
+ 'Yes, I'm sure.'
+ 'On second thought, no.'
+"	"Вы уверены, что хотите продать этот корабль, выгрузить @__NUM0 т груза и потерять @__NUM1 человек из команды?
+ 'Да, я уверен.'
+ 'Нет, я передумал.'
+"	cp1251
+B93B3FF2	Океанская барка (@__NUM0 tons)	Океанская барка (@__NUM0 т)	cp1251
+BA0D2EDF	Торговое судно (1 tons)	Торговое судно (1 т)	cp1251
+BDC00D97	Королевский шлюп (@__NUM0 tons)	Королевский шлюп (@__NUM0 т)	cp1251
+BF33EEC0	Большое торговое судно (1 tons)	Большое торговое судно (1 т)	cp1251
+C32ABBF5	Королевский галеон (@__NUM0 tons)	Королевский галеон (@__NUM0 т)	cp1251
+C3C636ED	Вест-индский торговец (@__NUM0 tons)	Вест-индский торговец (@__NUM0 т)	cp1251
+C59D0DA3	Шлюп (@__NUM0 tons)	Шлюп (@__NUM0 т)	cp1251
+C6154882	Линейный корабль (@__NUM0 tons)	Линейный корабль (@__NUM0 т)	cp1251
+CE96C0F6	Шлюп (1 tons)	Шлюп (1 т)	cp1251
+D7574FF6	Бригантина (1 tons)	Бригантина (1 т)	cp1251
+E645FDD6	Большой фрегат (@__NUM0 tons)	Большой фрегат (@__NUM0 т)	cp1251
+ECA39A1D	Почтовый корабль (@__NUM0 tons)	Почтовый корабль (@__NUM0 т)	cp1251
+EEA1B334	Быстрый галеон (@__NUM0 tons)	Быстрый галеон (@__NUM0 т)	cp1251
+EEB8A5A3	Галеон с сокровищами (1 tons)	Галеон с сокровищами (1 т)	cp1251
+F0F57721	"Good day Полковник @PCNAME__MALE0.
+"	"Добрый день, полковник @PCNAME__MALE0.
+"	cp1251
+F5C75004	Фрегат (1 tons)	Фрегат (1 т)	cp1251
+F68ABAE9	"Are you sure you want to sell this ship and dump @__NUM0 tons of cargo?
+ 'Yes, I'm sure.'
+ 'On second thought, no.'
+"	"Вы уверены, что хотите продать этот корабль и выгрузить @__NUM0 т груза?
+ 'Да, я уверен.'
+ 'Нет, я передумал.'
+"	cp1251
+F89C0EC8	Флагманский галеон (@__NUM0 tons)	Флагманский галеон (@__NUM0 т)	cp1251
+FA090A5B	Флагманский галеон (1 tons)	Флагманский галеон (1 т)	cp1251
+FB575822	Бриг (1 tons)	Бриг (1 т)	cp1251
+FD72817D	Прибрежная барка (@__NUM0 tons)	Прибрежная барка (@__NUM0 т)	cp1251
+FFA660EA	Большой флейт (1 tons)	Большой флейт (1 т)	cp1251
