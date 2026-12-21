@@ -54,6 +54,20 @@ class NameListBuilderTests(unittest.TestCase):
             self.assertIn("Антигуа".encode("cp1251"), data)
             self.assertNotIn("Ё".encode("cp1251"), data)
 
+            expected_names = {
+                "Location_Names_ENU.txt": "Альбукерке-Нуэво",
+                "PirateNames_ENU.txt": "Кэп Инкогнито",
+                "ShipNames_ENU.txt": "Антонио",
+            }
+            for filename, expected in expected_names.items():
+                runtime_data = (output / filename).read_bytes()
+                self.assertIn(expected.encode("cp1251"), runtime_data)
+                self.assertEqual(
+                    runtime_data.decode("cp1251").encode("cp1251"),
+                    runtime_data,
+                )
+                self.assertFalse(runtime_data.startswith(b"\\xef\\xbb\\xbf"))
+
     def test_allows_russian_grammatical_gender_to_differ_from_english(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
