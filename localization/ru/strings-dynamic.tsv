@@ -11835,3 +11835,20 @@ FFDC5117	Press <X> to attack иезуитский Шлюп	Нажмите <X>, �
 FFEF667D	Процветающая английский Город	Процветающий английский город	cp1251
 FFF7DE08	тетя	тетка	cp1251
 FFFF2259	Мэр	Майор	cp1251
+096888DB	@SHIPTYPE (@NUM tons)	@SHIPTYPE (@NUM тонн)	cp1252
+E7B47597	Sail Damage: @NUM%	Повреждение парусов: @NUM%	cp1252
+4A6617E3	Hull Damage: @NUM%	Повреждение корпуса: @NUM%	cp1252
+060A8FAC	The shipwright offers to upgrade your ship with @UPGRADE (@UPGRADED). 	Корабельный мастер предлагает улучшить ваш корабль: @UPGRADE (@UPGRADED). 	cp1252
+766DB049	The shipwright can upgrade your ships with @UPGRADE (@UPGRADED).	Корабельный мастер может установить на ваши корабли улучшение @UPGRADE (@UPGRADED).	cp1252
+D2E68689	Unfortunately, you need @NUM gold.	К сожалению, для этого требуется @NUM золотых монет.	cp1252
+E81B7DD0	Gold: @NUM	Золото: @NUM	cp1252
+204A6B58	Space in hold: @NUM tons	Свободное место в трюме: @NUM тонн	cp1252
+7474D8EA	Upgrade: @UPGRADE
+@NUM gold	Улучшение: @UPGRADE
+@NUM золотых монет	cp1252
+532FE183	Repair
+@NUM gold	Починить
+@NUM золотых монет	cp1252
+F8DEE9B0	Sell
+@NUM gold	Продать
+@NUM золотых монет	cp1252
