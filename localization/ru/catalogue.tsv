@@ -602,6 +602,39 @@ text.ini	ERAS:1	1620 - The New Colonists	1620 - Новые колонисты
 text.ini	ERAS:2	1640 - War for Profit	1640 - Война ради наживы
 text.ini	ERAS:3	1660 - The Buccaneer Heroes	1660 - Герои буканьеры
 text.ini	ERAS:4	1680 - Pirates' Sunset	1680 - Закат пиратства
+text.ini	SHARE:0	5	5
+text.ini	SHARE:1	10	10
+text.ini	SHARE:2	20	20
+text.ini	SHARE:3	30	30
+text.ini	SHARE:4	50	50
+text.ini	SAVEGAME_SLOT:0	slot1	Сохранение 1
+text.ini	SAVEGAME_SLOT:1	slot2	Сохранение 2
+text.ini	SAVEGAME_SLOT:2	slot3	Сохранение 3
+text.ini	SAVEGAME_SLOT:3	slot4	Сохранение 4
+text.ini	SAVEGAME_SLOT:4	slot5	Сохранение 5
+text.ini	SAVEGAME_SLOT:5	slot6	Сохранение 6
+text.ini	SAVEGAME_SLOT:6	slot7	Сохранение 7
+text.ini	SAVEGAME_SLOT:7	slot8	Сохранение 8
+text.ini	SAVEGAME_SLOT:8	slot9	Сохранение 9
+text.ini	SAVEGAME_SLOT:9	slot10	Сохранение 10
+text.ini	SAVEGAME_SLOT:10	slot11	Сохранение 11
+text.ini	SAVEGAME_SLOT:11	slot12	Сохранение 12
+text.ini	SAVEGAME_SLOT:12	slot13	Сохранение 13
+text.ini	SAVEGAME_SLOT:13	slot14	Сохранение 14
+text.ini	SAVEGAME_SLOT:14	slot15	Сохранение 15
+text.ini	SAVEGAME_SLOT:15	quick	Быстрое сохранение
+text.ini	SAVEGAME_SLOT:16	arrival	Начало
+text.ini	SAVEGAME_SLOT:17	battle	Бой
+text.ini	SAVEGAME_SLOT:18	quit	Выход
+text.ini	KEYBOARD:0	7	7
+text.ini	KEYBOARD:1	8	8
+text.ini	KEYBOARD:2	9	9
+text.ini	KEYBOARD:3	4	4
+text.ini	KEYBOARD:4	5	5
+text.ini	KEYBOARD:5	6	6
+text.ini	KEYBOARD:6	1	1
+text.ini	KEYBOARD:7	2	2
+text.ini	KEYBOARD:8	3	3
 lang0/piratesopening1_enu.txt	3	It began with a celebration.	Всё началось с праздника.
 lang0/piratesopening1_enu.txt	4	Indebted for years to the Marquis de la Montalban,	Семья долгие годы была в долгу у маркиза де ла Монтальбана,
 lang0/piratesopening1_enu.txt	5	a family’s prosperity was soon to be restored.	и вскоре её благополучие должно было вернуться.

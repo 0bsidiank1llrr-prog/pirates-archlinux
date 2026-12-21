@@ -55,27 +55,27 @@ The folder mirrors the resource paths the game requests: for example, `text.ini`
 under `lang0/`.
 
 The current Russian locale lives in `localization/ru/`. The GOG build requests its external text resources using the
-original `_enu` filenames, so Russian copies keep those names (for example, `lang0/opedia_enu.txt`). These loose
-resource paths use lowercase filenames. The compiled Russian string table is the exception: the game requests the
-exact case-sensitive filename `str_RUS.STR` from the root of the locale folder. Other locale tags are `en`, `en-gb`,
-`en-ca`, `de`, `fr`, `it`, `nl`, `pt`, `pt-br` and `es`.
+original `_enu` filenames, so Russian copies keep those names (for example, `lang0/opedia_enu.txt`). The compiled
+Russian string table is the exception: the game requests the exact case-sensitive filename `str_RUS.STR` from the
+root of the locale folder.
 
 The game's code-embedded strings use a separate STBL table. Edit the UTF-8 tab-separated
-`localization/ru/strings.tsv` catalogue and build `str_RUS.STR` with:
+`localization/ru/strings.tsv` catalogue. To rebuild the full table from the Russian 1C string corpus, pass the
+`str_enc.str` file from the companion `pirates-archlinux-rus` repository:
 
 ```bash
-python tools/localization/build_string_table.py localization/ru/strings.tsv
+python tools/localization/build_string_table.py localization/ru/strings.tsv \
+  --base-table /path/to/pirates-archlinux-rus/Assets/ALLFILES/str_enc.str
 ```
 
-The source column must exactly match the string after the game's token expansion, including spaces, line breaks and
-numbered placeholders. The tool uses the game's byte-wise source hash and writes Russian translations as CP1251.
-For another language, pass its three-letter table tag, numeric language ID and target encoding; for example,
-`--language-tag FRA --language-id 13 --translation-encoding cp1252`.
+The builder imports only translated rows from the sparse 1C table, then merges the curated entries in
+`strings.tsv`. Curated entries take precedence. If the output table already exists, ordinary rebuilds preserve its
+imported translations even when `--base-table` is omitted. The output uses the language ID expected by this port
+and stores Russian text as CP1251.
 
-The repository does not ship GOG game data or a completed translation. The Russian folder includes an initial
-translated string table, token catalogue, opening subtitles and matching 1C Cyrillic bitmap font replacements.
-The current string table covers only the main-menu title and options; other hard-coded interface text, credits,
-encyclopedia content and names remain to be translated.
+The Russian locale currently includes the imported string-table corpus, a complete catalogue for the 636 token
+values, opening subtitles and matching 1C Cyrillic bitmap font replacements. Some standalone resources—such as the
+credits, encyclopedia and name lists—are being added separately.
 
 ## Project layout
 
