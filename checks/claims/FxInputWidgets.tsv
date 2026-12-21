@@ -1,0 +1,46 @@
+??0FxListBox@@QAE@XZ	102840	this in ESI
+??_GFxListBox@@UAEPAXI@Z	1028e0	
+??0FxRadioButton@@QAE@XZ	1029b0	this in ESI
+??_GFxRadioButton@@UAEPAXI@Z	102a00	
+?SetChecked@FxRadioButton@@QAEXH@Z	121040	checked in EBX, this in EDI
+?LoadBinary@FxRadioButton@@UAEXAAVNiStream@@@Z	1210e0	
+?SaveBinary@FxRadioButton@@UAEXAAVNiStream@@@Z	121140	
+?LinkObject@FxRadioButton@@UAEXAAVNiStream@@@Z	1211b0	
+?OnEvent@FxRadioButton@@UAE_NPAVFxWidget@@HHH@Z	121220	vtable slot 45
+??0FxEditBox@@QAE@XZ	1212a0	this in ESI
+??_GFxEditBox@@UAEPAXI@Z	1212f0	
+?GetItemText@FxListBox@@QBEHHPAD@Z	122ab0	this in EAX, buffer in EDX
+?RemoveAll@FxListBox@@QAEXXZ	122010	this in EAX
+?Select@FxListBox@@QAEXH@Z	122120	this in EAX, index in ECX
+?ScrollUp@FxListBox@@QAEXH@Z	122190	this in ECX, lines in EAX
+?ScrollDown@FxListBox@@QAEXH@Z	122240	this in ECX, lines in EAX
+?OnKey@FxListBox@@UAE_NH_N@Z	122570	vtable slot 46
+?OnEvent@FxListBox@@UAE_NPAVFxWidget@@HHH@Z	122640	vtable slot 45
+?IsScrollable@FxListBox@@QBE_NXZ	122890	this in EAX; inline at most callers
+?GetVisibleLineCount@FxListBox@@QBEHXZ	1228d0	this in EAX; inline at most callers
+?IsLineVisible@FxListBox@@QBE_NVNiPoint3@@@Z	122900	this in EAX
+?GetNextLinePosition@FxListBox@@QBE?AVNiPoint3@@XZ	122960	this in ECX, the result in EAX
+?Layout@FxListBox@@QAEXXZ	1229d0	this in ESI
+?LoadBinary@FxListBox@@UAEXAAVNiStream@@@Z	122af0	
+?SaveBinary@FxListBox@@UAEXAAVNiStream@@@Z	122c30	
+?LinkObject@FxListBox@@UAEXAAVNiStream@@@Z	122d80	
+?PostLinkObject@FxListBox@@UAEXAAVNiStream@@@Z	122e50	
+?InsertChar@FxEditBox@@QAEXD@Z	121340	this in EDI, c in AL
+?AppendChar@FxEditBox@@QAEXD@Z	1213f0	this in ECX, c in AL
+?Backspace@FxEditBox@@QAEXXZ	1214d0	this in EAX
+?DeleteChar@FxEditBox@@QAEXXZ	121570	this in EAX
+?SetText@FxEditBox@@QAEXPBD@Z	121620	text in EAX, this on the stack
+?Clear@FxEditBox@@QAEXXZ	1217f0	this in EAX
+?SetCursor@FxEditBox@@QAEXH@Z	121840	this in ESI, position in EAX
+?ShiftPunctuation@FxEditBox@@SADD@Z	121960	c in AL
+?ShiftDigit@FxEditBox@@SADD@Z	1219c0	c in AL
+?IsPrintable@FxEditBox@@QBE_ND@Z	121a10	this in ECX, c in AL
+?SetFocus@FxEditBox@@UAEX_N@Z	121a30	vtable slot 47
+?KeyToChar@FxEditBox@@SADH_N@Z	121a70	key in EAX
+?OnKey@FxEditBox@@UAE_NH_N@Z	121b30	vtable slot 46
+?LoadBinary@FxEditBox@@UAEXAAVNiStream@@@Z	121c10	vtable slot 3
+?SaveBinary@FxEditBox@@UAEXAAVNiStream@@@Z	121d10	vtable slot 6
+?LinkObject@FxEditBox@@UAEXAAVNiStream@@@Z	121e00	vtable slot 4
+?AddItem@FxListBox@@QAEHPBDHPBVNiColorA@@@Z	121e70	this in EDI
+?OnMouse@FxListBox@@UAE_NIII@Z	122310	vtable slot 43
+?AttachWidget@FxListBox@@UAEXPAVFxWidget@@@Z	122730	vtable slot 42

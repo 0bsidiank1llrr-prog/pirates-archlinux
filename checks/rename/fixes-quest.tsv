@@ -1,0 +1,7 @@
+# The bug-fix pass's quest renames (format: checks/rename/shared.tsv's header), after CargoStock::goods / luxuries were
+# found swapped: the villain ships' cargo and its trim are luxuries.
+# kind	old	new	owner	evidence	confidence
+#applied function	RemoveExcessGoodsFoodAndCannon	RemoveExcessLuxuriesFoodAndCannon		quest/Missions: drops stock.normal.luxuries first, then food, then cannon, until they fit maxCargo (the field at offset 4, shopGoods[GT_Luxuries] in sailing/MoveShip)	sure
+#applied global	s_mendozaGoods	s_mendozaLuxuries		quest/Missions: CreateMendozaQuest loads it into stock.normal.luxuries	sure
+#applied global	s_raymondoGoods	s_raymondoLuxuries		as s_mendozaLuxuries, for Raymondo	sure
+#applied global	s_montalbanGoods	s_montalbanLuxuries		as s_mendozaLuxuries, for Montalban	sure

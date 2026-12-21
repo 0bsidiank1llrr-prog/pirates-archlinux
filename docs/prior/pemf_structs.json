@@ -1,0 +1,3540 @@
+[
+ {
+  "name": "ShipRecord (overworld ship)",
+  "size": 1116,
+  "instance_va": "8142f8",
+  "count": 256,
+  "image": "gog",
+  "source": "src/core/game.h:169",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 2,
+    "type": "int16",
+    "name": "type",
+    "note": "ship type word; -1 marks a free slot (game.h:990, 1131)"
+   },
+   {
+    "offset": 2,
+    "size": 2,
+    "type": "int16",
+    "name": "purpose (kShipPurpose)",
+    "note": "0 merchant, 1 pirate-hunter, 2 privateer, 3 raider, 4 smuggler, 5/6 unlabelled (game.h:1218)"
+   },
+   {
+    "offset": 4,
+    "size": 2,
+    "type": "int16",
+    "name": "nationality (ShipNationality)",
+    "note": "nationality the vessel is SEEN to be; 84 code sites (game.h:206)"
+   },
+   {
+    "offset": 8,
+    "size": 2,
+    "type": "int16",
+    "name": "target (kShipTarget)",
+    "note": "pursuit target ship slot; 0 = player and also no-target sentinel (game.h:1486)"
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "int32",
+    "name": "x (PlayerX for slot 0)",
+    "note": "milli-units (game.h:166)"
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "type": "int32",
+    "name": "y (PlayerY for slot 0)",
+    "note": "milli-units (game.h:167)"
+   },
+   {
+    "offset": 20,
+    "size": null,
+    "type": "",
+    "name": "heading (current)",
+    "note": "the heading she has, turned toward +0x44 each tick (game.h:1733)"
+   },
+   {
+    "offset": 34,
+    "size": 2,
+    "type": "word",
+    "name": "damage",
+    "note": "damage word; hunter check reads slot 0's at absolute 0x81431A (game.h:1739); offset computed from that address"
+   },
+   {
+    "offset": 42,
+    "size": 2,
+    "type": "int16",
+    "name": "strength (kShipRole)",
+    "note": "hunter STRENGTH 2..4; long misnamed role (game.h:1189, 1278)"
+   },
+   {
+    "offset": 62,
+    "size": 2,
+    "type": "int16",
+    "name": "return port (kShipDestCity / kShipReturnPort)",
+    "note": "named DestCity but is the port she returns to / is leashed to (game.h:1721)"
+   },
+   {
+    "offset": 64,
+    "size": 2,
+    "type": "int16",
+    "name": "bound for (kShipHomeCity / kShipBoundFor)",
+    "note": "named HomeCity but is where she is bound (game.h:1724)"
+   },
+   {
+    "offset": 68,
+    "size": null,
+    "type": "",
+    "name": "desired heading",
+    "note": "the heading she wants (game.h:1732)"
+   },
+   {
+    "offset": 88,
+    "size": 4,
+    "type": "dword",
+    "name": "flags (ShipFlags)",
+    "note": "0x80 going home, 0x200 in port; factories set 0x800 / 0x200 / 0x1400 (game.h:207, 1746)"
+   }
+  ]
+ },
+ {
+  "name": "CityRecord",
+  "size": 32,
+  "instance_va": "860b70",
+  "count": 128,
+  "image": "gog",
+  "source": "src/core/game.h:322",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "unsigned",
+    "name": "flags (CityFlags)",
+    "note": "0x800 = port has a hunter out; line 1290 says flags are at +0x08 -- DISAGREES with line 323 and the address 0x860B70"
+   },
+   {
+    "offset": 4,
+    "size": 1,
+    "type": "signed char",
+    "name": "nation (CityNations) / settlement type",
+    "note": "game.h:345 nation for @NATIONALITY; game.h:751 settlement type 0..4 colonial, 5 native village, 6 mission -- DISAGREES"
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "type": "int",
+    "name": "location type (CityLocTypes)",
+    "note": "village/town/city for @LOCTYPE (game.h:346)"
+   }
+  ]
+ },
+ {
+  "name": "CityPosition",
+  "size": 16,
+  "instance_va": "85b170",
+  "count": 128,
+  "image": "gog",
+  "source": "src/core/game.h:322",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "int",
+    "name": "x",
+    "note": "city units = player milli-units / 1000"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "int",
+    "name": "y",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "CityNameRecord",
+  "size": 12,
+  "instance_va": "8dbd08",
+  "count": 128,
+  "image": "gog",
+  "source": "src/core/game.h:342",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "dword",
+    "name": "word0",
+    "note": "@CITYNAME consumes all three dwords as three args"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "dword",
+    "name": "word1",
+    "note": ""
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "dword",
+    "name": "word2",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "CityAuxRecord",
+  "size": 148,
+  "instance_va": "85bf70",
+  "count": 128,
+  "image": "gog",
+  "source": "src/core/game.h:1283",
+  "fields": [
+   {
+    "offset": 12,
+    "size": 2,
+    "type": "int16",
+    "name": "reputation (CityReputation, 0x85BF7C)",
+    "note": "this port's opinion; += delta by FUN_004051C0"
+   },
+   {
+    "offset": 14,
+    "size": 2,
+    "type": "int16",
+    "name": "reach base (0x85BF7E)",
+    "note": "hunter reach = (this/50 - rep with crown) * ([0x85A158]+2)/2"
+   },
+   {
+    "offset": 18,
+    "size": 2,
+    "type": "int16",
+    "name": "hunter slot (kCityAuxHunterIdx, 0x85BF82)",
+    "note": "slot of the hunter this settlement has at sea"
+   }
+  ]
+ },
+ {
+  "name": "PlayerRecord",
+  "size": 216,
+  "instance_va": "869a70",
+  "count": null,
+  "image": "gog",
+  "source": "src/core/game.h:460",
+  "fields": [
+   {
+    "offset": 8,
+    "size": 8,
+    "type": "int16[4]",
+    "name": "reputation (0x869A78)",
+    "note": "indexed nation*2; offset computed from absolute address"
+   },
+   {
+    "offset": 24,
+    "size": 8,
+    "type": "int16[4]",
+    "name": "rank (0x869A88)",
+    "note": "0..9, 0 = no letter of marque; offset computed from absolute address"
+   },
+   {
+    "offset": 56,
+    "size": 2,
+    "type": "int16",
+    "name": "nation served (0x869AA8)",
+    "note": "record offset 56 stated (game.h:422)"
+   },
+   {
+    "offset": 64,
+    "size": 4,
+    "type": "int32",
+    "name": "crew count (0x869AB0)",
+    "note": "offset computed from absolute address"
+   },
+   {
+    "offset": 68,
+    "size": 4,
+    "type": "int32",
+    "name": "undivided plunder (0x869AB4)",
+    "note": "offset computed"
+   },
+   {
+    "offset": 170,
+    "size": 2,
+    "type": "int16",
+    "name": "months at sea (0x869B1A)",
+    "note": "offset computed"
+   },
+   {
+    "offset": 182,
+    "size": 1,
+    "type": "byte",
+    "name": "storm core byte (0x869B26)",
+    "note": "core radius divisor 2*v+3; offset computed"
+   },
+   {
+    "offset": 183,
+    "size": 1,
+    "type": "int8",
+    "name": "morale (0x869B27)",
+    "note": "offset computed"
+   },
+   {
+    "offset": 196,
+    "size": 4,
+    "type": "int32",
+    "name": "state flags (0x869B34)",
+    "note": "bit 0x80; offset computed"
+   }
+  ]
+ },
+ {
+  "name": "CareerStaging",
+  "size": 184,
+  "instance_va": "72c6b8",
+  "count": null,
+  "image": "gog",
+  "source": "src/core/game.h:458",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 184,
+    "type": "dword[0x2E]",
+    "name": "copied to 0x869A70",
+    "note": "rep movsd 0x2E dwords at 0x401BA6"
+   },
+   {
+    "offset": 40,
+    "size": 144,
+    "type": "dword[0x24]",
+    "name": "copied from 0x72C6E0 to 0x869AA8",
+    "note": "second rep movsd of 0x24 dwords"
+   }
+  ]
+ },
+ {
+  "name": "NationRelations",
+  "size": 256,
+  "instance_va": "85a168",
+  "count": 64,
+  "image": "gog",
+  "source": "src/core/game.h:353",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "int32",
+    "name": "relation[a*8+b]",
+    "note": "1 war, -1 treaty, 0 neutral; 8x8, only 6x6 used"
+   }
+  ]
+ },
+ {
+  "name": "Engine growable array (FlagList / SailList)",
+  "size": null,
+  "instance_va": "726aa8",
+  "count": null,
+  "image": "gog",
+  "source": "src/core/game.h:280",
+  "fields": [
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "char**",
+    "name": "entries",
+    "note": ""
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "int",
+    "name": "capacity",
+    "note": ""
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "int",
+    "name": "count",
+    "note": "SailList instance at 0x726A90"
+   }
+  ]
+ },
+ {
+  "name": "Engine string",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "src/core/game.h:291",
+  "fields": [
+   {
+    "offset": -4,
+    "size": 4,
+    "type": "int",
+    "name": "length",
+    "note": "length dword at -4 of the char pointer"
+   },
+   {
+    "offset": 0,
+    "size": null,
+    "type": "char[]",
+    "name": "chars",
+    "note": "pointer points at the characters"
+   }
+  ]
+ },
+ {
+  "name": "Refcounted engine object (texture etc.)",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "src/core/game.h:1536",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "void**",
+    "name": "vtable",
+    "note": "vtable[0](1) called (thiscall) when refcount reaches zero"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "long",
+    "name": "refcount",
+    "note": "from config-load path 0x429403"
+   }
+  ]
+ },
+ {
+  "name": "Renderer",
+  "size": null,
+  "instance_va": "727c30",
+  "count": null,
+  "image": "gog",
+  "source": "src/core/game.h:531",
+  "fields": [
+   {
+    "offset": 96,
+    "size": 4,
+    "type": "IDirect3DDevice9*",
+    "name": "device",
+    "note": "instance_va is the pointer to the renderer object"
+   }
+  ]
+ },
+ {
+  "name": "Audio manager",
+  "size": null,
+  "instance_va": "8ecd78",
+  "count": null,
+  "image": "gog",
+  "source": "src/core/game.h:47",
+  "fields": [
+   {
+    "offset": 24,
+    "size": null,
+    "type": "method",
+    "name": "is initialised",
+    "note": "'calls its is initialised method at +0x18'; instance_va holds the pointer"
+   }
+  ]
+ },
+ {
+  "name": "FlagMesh tables",
+  "size": 4,
+  "instance_va": "860b40",
+  "count": 5,
+  "image": "gog",
+  "source": "src/core/game.h:235",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "pointer",
+    "name": "prototype[nation]",
+    "note": "Flag_Sp/En/Fr/Du/Pi .nif; live clones at 0x860B54 + nation*4"
+   }
+  ]
+ },
+ {
+  "name": "MessageObject",
+  "size": null,
+  "instance_va": "8e9f58",
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:209",
+  "fields": [
+   {
+    "offset": 104,
+    "size": 4,
+    "type": "char* (engine string, length at ptr-4)",
+    "name": "",
+    "note": "[obj+0x68] is a char* (docs/GAME_API.md:259)"
+   },
+   {
+    "offset": 116,
+    "size": 4,
+    "type": "int",
+    "name": "capacity",
+    "note": "set to 0x1000 by InitEngine"
+   },
+   {
+    "offset": 120,
+    "size": 4,
+    "type": "char*",
+    "name": "destination",
+    "note": "set to 0x00869B48 by InitEngine"
+   },
+   {
+    "offset": 124,
+    "size": 1,
+    "type": "char",
+    "name": "token character",
+    "note": "set to '@' by InitEngine"
+   }
+  ]
+ },
+ {
+  "name": "TextNameRecord",
+  "size": 12,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:184",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "int",
+    "name": "gender",
+    "note": "0 male, 1 female, 2 neuter"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "int",
+    "name": "plural",
+    "note": ""
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "string (char*, length is the int at ptr-4)",
+    "name": "text",
+    "note": "a plain C string is not enough; it would read garbage as the length"
+   }
+  ]
+ },
+ {
+  "name": "CityNameRecord",
+  "size": 12,
+  "instance_va": "8dbd08",
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:139",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "dword",
+    "name": "",
+    "note": "three dwords written as a block, consumed by @CITYNAME"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "dword",
+    "name": "",
+    "note": ""
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "dword",
+    "name": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "CityPosition",
+  "size": 16,
+  "instance_va": "85b170",
+  "count": 128,
+  "image": "gog",
+  "source": "docs/GAME_API.md:397",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "int32",
+    "name": "x",
+    "note": ""
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "int32",
+    "name": "y",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "CityRecord",
+  "size": 32,
+  "instance_va": "860b70",
+  "count": 128,
+  "image": "gog",
+  "source": "docs/GAME_API.md:428",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "dword",
+    "name": "flags",
+    "note": "bits 0x400 relic, 0x10000/0x20000/0x800000 state; excludeFlags of FindNearestCity tested against it"
+   },
+   {
+    "offset": 4,
+    "size": 1,
+    "type": "byte",
+    "name": "nation",
+    "note": "line 398 calls +4 'type' (tested as 1 << type by FindNearestCity); city capture overwrites it"
+   },
+   {
+    "offset": 5,
+    "size": 1,
+    "type": "byte",
+    "name": "population / prosperity",
+    "note": ""
+   },
+   {
+    "offset": 6,
+    "size": 1,
+    "type": "byte",
+    "name": "militia",
+    "note": ""
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "int",
+    "name": "goods",
+    "note": "founding writes rand % 20"
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "int",
+    "name": "economy",
+    "note": "0-200; founding writes 100"
+   },
+   {
+    "offset": 16,
+    "size": null,
+    "type": "",
+    "name": "home nation",
+    "note": "first 44 only"
+   }
+  ]
+ },
+ {
+  "name": "PlayerCargo",
+  "size": 28,
+  "instance_va": "869ab4",
+  "count": 7,
+  "image": "gog",
+  "source": "docs/GAME_API.md:450",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "int32",
+    "name": "Gold",
+    "note": "= undivided plunder"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "int32",
+    "name": "Food",
+    "note": ""
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "int32",
+    "name": "Luxuries",
+    "note": ""
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "int32",
+    "name": "Goods",
+    "note": ""
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "type": "int32",
+    "name": "Spice",
+    "note": ""
+   },
+   {
+    "offset": 20,
+    "size": 4,
+    "type": "int32",
+    "name": "Sugar",
+    "note": ""
+   },
+   {
+    "offset": 24,
+    "size": 4,
+    "type": "int32",
+    "name": "Cannon",
+    "note": "followed by live global 0x00869AD0"
+   }
+  ]
+ },
+ {
+  "name": "EngineGrowableArray (name list)",
+  "size": null,
+  "instance_va": "726aa8",
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1021",
+  "fields": [
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "char**",
+    "name": "entries",
+    "note": ""
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "int",
+    "name": "capacity",
+    "note": ""
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "int",
+    "name": "count",
+    "note": "instances: flag list 0x00726AA8, sail list 0x00726A90"
+   }
+  ]
+ },
+ {
+  "name": "EngineString",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1011",
+  "fields": [
+   {
+    "offset": -4,
+    "size": 4,
+    "type": "int",
+    "name": "length",
+    "note": "dword at -4 of the character pointer"
+   },
+   {
+    "offset": 0,
+    "size": null,
+    "type": "char[]",
+    "name": "characters",
+    "note": "the pointer points here"
+   }
+  ]
+ },
+ {
+  "name": "RefCountedEngineObject",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1026",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "void**",
+    "name": "vtable",
+    "note": "reaching refcount zero calls vtable[0](1)"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "dword",
+    "name": "refcount",
+    "note": "ownership: load -> store -> AddRef(new) -> Release(old)"
+   }
+  ]
+ },
+ {
+  "name": "OverworldShip",
+  "size": 1116,
+  "instance_va": "8142f8",
+  "count": 256,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1060",
+  "fields": [
+   {
+    "offset": 4,
+    "size": 2,
+    "type": "int16",
+    "name": "nationality",
+    "note": "0x008142FC; read by She's flying @NATIONALITY colors.; not the player's flag"
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "int32",
+    "name": "X",
+    "note": "0x00814304, milli-units"
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "type": "int32",
+    "name": "Y",
+    "note": "0x00814308"
+   },
+   {
+    "offset": 20,
+    "size": null,
+    "type": "",
+    "name": "heading",
+    "note": "0x0081430C written after a world-edge bounce (docs/GAME_API.md:559)"
+   },
+   {
+    "offset": 88,
+    "size": 4,
+    "type": "dword",
+    "name": "flags",
+    "note": "0x00814350"
+   }
+  ]
+ },
+ {
+  "name": "NationRelations",
+  "size": 256,
+  "instance_va": "85a168",
+  "count": 64,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1086",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "int32[8][8]",
+    "name": "relation[a*8+b]",
+    "note": "1 at war, -1 treaty, 0 neutral"
+   }
+  ]
+ },
+ {
+  "name": "PlayerStanding",
+  "size": 32,
+  "instance_va": "869a78",
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1101",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 8,
+    "type": "int16[4]",
+    "name": "reputation",
+    "note": "0x00869A78, indexed nation*2"
+   },
+   {
+    "offset": 16,
+    "size": 8,
+    "type": "int16[4]",
+    "name": "rank",
+    "note": "0x00869A88, 0 = no letter of marque, ranks 0..9"
+   }
+  ]
+ },
+ {
+  "name": "PlayerRecord",
+  "size": 216,
+  "instance_va": "869a70",
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1166",
+  "fields": [
+   {
+    "offset": 8,
+    "size": 8,
+    "type": "int16[4]",
+    "name": "reputation",
+    "note": "doc: reputation is inside the 216-byte player record (line 1140); offset from VA 0x00869A78"
+   }
+  ]
+ },
+ {
+  "name": "FlagMeshTables",
+  "size": 40,
+  "instance_va": "860b40",
+  "count": 5,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1041",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 20,
+    "type": "pointer[5]",
+    "name": "prototype",
+    "note": "0x00860B40 + nation*4"
+   },
+   {
+    "offset": 20,
+    "size": 20,
+    "type": "pointer[5]",
+    "name": "live node",
+    "note": "0x00860B54 + nation*4"
+   }
+  ]
+ },
+ {
+  "name": "PlayerSkinTextures",
+  "size": 16,
+  "instance_va": "8e8fb0",
+  "count": 4,
+  "image": "gog",
+  "source": "docs/GAME_API.md:983",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "texture*",
+    "name": "playercolor",
+    "note": "ship_playercolor*"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "texture*",
+    "name": "flag",
+    "note": "flag*"
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "texture*",
+    "name": "sail emblem large",
+    "note": "ship_sail_emblem_lrg*"
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "texture*",
+    "name": "sail emblem small",
+    "note": "ship_sail_emblem_sml*"
+   }
+  ]
+ },
+ {
+  "name": "WeatherSlotPositions",
+  "size": 24,
+  "instance_va": "8b98e4",
+  "count": 3,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1229",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 12,
+    "type": "int32[3]",
+    "name": "x",
+    "note": "0x008B98E4 per table; disassembly at line 1305 labels this store storm Y (DISAGREES)"
+   },
+   {
+    "offset": 12,
+    "size": 12,
+    "type": "int32[3]",
+    "name": "y",
+    "note": "0x008B98F0 per table; disassembly at line 1304 labels it storm X (DISAGREES)"
+   }
+  ]
+ },
+ {
+  "name": "PrefabInstance (weather)",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1205",
+  "fields": [
+   {
+    "offset": 28,
+    "size": 4,
+    "type": "NiAVObject*",
+    "name": "node",
+    "note": "*(int*)(instance + 0x1C); scale written at node+0x68 (docs/GAME_API.md:1333)"
+   }
+  ]
+ },
+ {
+  "name": "NiAVObject (Gamebryo, partial)",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1323",
+  "fields": [
+   {
+    "offset": 40,
+    "size": 12,
+    "type": "NiPoint3",
+    "name": "m_kWorldBound centre",
+    "note": "node + 0x28"
+   },
+   {
+    "offset": 52,
+    "size": 4,
+    "type": "float",
+    "name": "m_kWorldBound radius",
+    "note": "node + 0x34 (docs/GAME_API.md:1331); not scaled by the storm patch, so clouds cull early"
+   },
+   {
+    "offset": 56,
+    "size": 36,
+    "type": "matrix",
+    "name": "m_kLocal rotation",
+    "note": "node + 0x38"
+   },
+   {
+    "offset": 92,
+    "size": 12,
+    "type": "NiPoint3",
+    "name": "m_kLocal translation",
+    "note": "node + 0x5C"
+   },
+   {
+    "offset": 104,
+    "size": 4,
+    "type": "float",
+    "name": "m_kLocal scale",
+    "note": "node + 0x68; written ABS(scale*0.01) by FUN_004BBC80"
+   }
+  ]
+ },
+ {
+  "name": "NiAVObject (partial, from Gamebryo 2.6 headers)",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1323",
+  "fields": [
+   {
+    "offset": 40,
+    "size": 12,
+    "type": "NiPoint3",
+    "name": "m_kWorldBound.centre",
+    "note": "world bound centre, node+0x28"
+   },
+   {
+    "offset": 52,
+    "size": 4,
+    "type": "float",
+    "name": "m_kWorldBound.radius",
+    "note": "world bound radius, node+0x34; Gamebryo recomputes world bounds in update, so writing it after draw may be overwritten"
+   },
+   {
+    "offset": 56,
+    "size": null,
+    "type": "matrix",
+    "name": "m_kLocal.rotation",
+    "note": "m_kLocal at node+0x38"
+   },
+   {
+    "offset": 92,
+    "size": 12,
+    "type": "NiPoint3",
+    "name": "m_kLocal.translation",
+    "note": "+0x5C"
+   },
+   {
+    "offset": 104,
+    "size": 4,
+    "type": "float",
+    "name": "m_kLocal.scale",
+    "note": "+0x68, the field the storm patch writes"
+   }
+  ]
+ },
+ {
+  "name": "PrefabInstance (cloud/weather)",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1342",
+  "fields": [
+   {
+    "offset": 16,
+    "size": null,
+    "type": "list",
+    "name": "instances",
+    "note": "+0x10 list walked by FUN_004BB4B0 (on the prefab)"
+   },
+   {
+    "offset": 28,
+    "size": 4,
+    "type": "NiAVObject*",
+    "name": "node",
+    "note": "node = *(int*)(instance + 0x1C)"
+   },
+   {
+    "offset": 36,
+    "size": null,
+    "type": "flag",
+    "name": "usedThisFrame",
+    "note": "+0x24 set by FUN_004BBC80"
+   },
+   {
+    "offset": 40,
+    "size": 4,
+    "type": "float",
+    "name": "time",
+    "note": "+0x28 = param_8 * 0.001, elapsed ms timer"
+   }
+  ]
+ },
+ {
+  "name": "VolumeSettings",
+  "size": 16,
+  "instance_va": "726388",
+  "count": 4,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1400",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": null,
+    "name": "sound",
+    "note": "channels[0]"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": null,
+    "name": "music",
+    "note": "channels[1], MusicVolume"
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": null,
+    "name": "channel2",
+    "note": "unnamed"
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": null,
+    "name": "channel3",
+    "note": "unnamed"
+   }
+  ]
+ },
+ {
+  "name": "ShipTypeSpeedTable",
+  "size": 68,
+  "instance_va": "723b0c",
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1509",
+  "fields": [
+   {
+    "offset": 0,
+    "size": null,
+    "type": null,
+    "name": "speedFactor",
+    "note": "per-type factor scaling the weather curve in ship speed (0x00723B0C + type*0x44)"
+   }
+  ]
+ },
+ {
+  "name": "OverworldShipRecord (GAME_API table)",
+  "size": 1116,
+  "instance_va": "8142f8",
+  "count": 256,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1845",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 2,
+    "type": "int16",
+    "name": "type",
+    "note": "ship type; -1 = free slot"
+   },
+   {
+    "offset": 2,
+    "size": 2,
+    "type": "int16",
+    "name": "purpose",
+    "note": "what the ship IS: 0 merchant, 1 pirate-hunter, 2 privateer, 3 raider, 4 smuggler, 5/6 unlabelled"
+   },
+   {
+    "offset": 4,
+    "size": 2,
+    "type": "int16",
+    "name": "nationality",
+    "note": "colours she is seen to fly; from the city in FUN_004135F0"
+   },
+   {
+    "offset": 8,
+    "size": 2,
+    "type": "int16",
+    "name": "target",
+    "note": "pursuit target slot; 0 = no target (sentinel)"
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "int32",
+    "name": "x",
+    "note": "milli-units; city pos*1000 on init"
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "type": "int32",
+    "name": "y",
+    "note": ""
+   },
+   {
+    "offset": 20,
+    "size": 4,
+    "type": "int32 angle",
+    "name": "heading",
+    "note": "heading she has, 2^32 = 360"
+   },
+   {
+    "offset": 24,
+    "size": null,
+    "type": null,
+    "name": "",
+    "note": "+0x18 = 0x12C on init"
+   },
+   {
+    "offset": 32,
+    "size": null,
+    "type": null,
+    "name": "damage?",
+    "note": "0x00814318 + i*0x45C: fleet ship takes +1 damage in storm core"
+   },
+   {
+    "offset": 34,
+    "size": 2,
+    "type": "word",
+    "name": "damage word",
+    "note": "0x0081431A slot 0's, read in hunter test; also stale 'role' offset +0x22 used by FUN_00413710 text"
+   },
+   {
+    "offset": 42,
+    "size": 2,
+    "type": "word",
+    "name": "classifier2",
+    "note": "values 1-4, meaning unknown (game.h: strength)"
+   },
+   {
+    "offset": 62,
+    "size": 2,
+    "type": "word",
+    "name": "returnPort",
+    "note": "port she RETURNS to / hunter leash; was 'destination'"
+   },
+   {
+    "offset": 64,
+    "size": 2,
+    "type": "word",
+    "name": "boundFor",
+    "note": "port she is BOUND for; was 'origin'"
+   },
+   {
+    "offset": 68,
+    "size": null,
+    "type": "angle",
+    "name": "wantedHeading",
+    "note": "+0x44 heading she wants"
+   },
+   {
+    "offset": 76,
+    "size": null,
+    "type": null,
+    "name": "",
+    "note": "+0x4C = 0xFFFF on init"
+   },
+   {
+    "offset": 88,
+    "size": 4,
+    "type": "uint32",
+    "name": "flags",
+    "note": "bits seen written 0x10,0x200,0x800,0x1400,0x8000,0x28000,0x400000,0x800000"
+   },
+   {
+    "offset": 92,
+    "size": null,
+    "type": null,
+    "name": "",
+    "note": "+0x5C = 1 on init with city; = 0x96 in engagement path 0x0046A61E"
+   },
+   {
+    "offset": 96,
+    "size": null,
+    "type": null,
+    "name": "engagedWith",
+    "note": "+0x60 = other in engagement path 0x0046A61E"
+   }
+  ]
+ },
+ {
+  "name": "CityAuxRecord (stride 0x94)",
+  "size": 148,
+  "instance_va": "85bf70",
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1563",
+  "fields": [
+   {
+    "offset": 14,
+    "size": 2,
+    "type": "int16",
+    "name": "",
+    "note": "0x0085BF7E: divided by 50 in hunter reach"
+   },
+   {
+    "offset": 68,
+    "size": 14,
+    "type": "int16[7]",
+    "name": "prices",
+    "note": "0x0085BFB4 + city*0x94 + good*2; goods Gold, Food, Luxuries, Goods, Spice, Sugar, Cannon"
+   },
+   {
+    "offset": 134,
+    "size": 2,
+    "type": "int16",
+    "name": "harbourDirection",
+    "note": "0x0085BFF6, 0..23"
+   }
+  ]
+ },
+ {
+  "name": "CityRecord (stride 0x20)",
+  "size": 32,
+  "instance_va": "860b68",
+  "count": 128,
+  "image": "gog",
+  "source": "docs/GAME_API.md:3408",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "int",
+    "name": "x",
+    "note": "thousands of map units"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "int",
+    "name": "y",
+    "note": "0x00860B6C"
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "uint32",
+    "name": "flags",
+    "note": "0x00860B70; bit 2, 0xC0000000 gate AI hops; 0x800 sent hunter"
+   },
+   {
+    "offset": 12,
+    "size": 1,
+    "type": "int8",
+    "name": "kind",
+    "note": "0x00860B74: 0-4 colonial nation, 5 Indian village, 6 Jesuit mission"
+   },
+   {
+    "offset": 13,
+    "size": 1,
+    "type": null,
+    "name": "size",
+    "note": "0x00860B75 town size"
+   },
+   {
+    "offset": 14,
+    "size": null,
+    "type": null,
+    "name": "",
+    "note": "0x00860B76 price input"
+   },
+   {
+    "offset": 20,
+    "size": 4,
+    "type": "int",
+    "name": "wealth/population",
+    "note": "0x00860B7C; /0x32 chooses townback suffix"
+   },
+   {
+    "offset": 24,
+    "size": 4,
+    "type": "int",
+    "name": "",
+    "note": "0x00860B80; seen 5,6,7; doc says '+0xC' (sic) for it; meaning open"
+   }
+  ]
+ },
+ {
+  "name": "BattleShip",
+  "size": 1192,
+  "instance_va": "8bc468",
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:1958",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": null,
+    "name": "flags/type",
+    "note": "1 on init"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": null,
+    "name": "x",
+    "note": "stored x100"
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": null,
+    "name": "y",
+    "note": "stored x100"
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": null,
+    "name": "heading",
+    "note": "drives the wind gauge"
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "type": null,
+    "name": "stat",
+    "note": "300 at init, crew/speed"
+   },
+   {
+    "offset": 44,
+    "size": 4,
+    "type": null,
+    "name": "hullDamage",
+    "note": "100 - value = %"
+   },
+   {
+    "offset": 48,
+    "size": 4,
+    "type": null,
+    "name": "name/id",
+    "note": ""
+   },
+   {
+    "offset": 72,
+    "size": 4,
+    "type": null,
+    "name": "command",
+    "note": "0 fire, 1 board/escort, 2 flee"
+   },
+   {
+    "offset": 96,
+    "size": 4,
+    "type": null,
+    "name": "combatState",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "SoundRecord",
+  "size": 64,
+  "instance_va": "8ed4a0",
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:2199",
+  "fields": []
+ },
+ {
+  "name": "DebrisPiece",
+  "size": 64,
+  "instance_va": "8b99d8",
+  "count": 40,
+  "image": "gog",
+  "source": "docs/GAME_API.md:2899",
+  "fields": []
+ },
+ {
+  "name": "CannonShot",
+  "size": 40,
+  "instance_va": "8ba668",
+  "count": 24,
+  "image": "gog",
+  "source": "docs/GAME_API.md:2900",
+  "fields": []
+ },
+ {
+  "name": "ShotSmokePerSide",
+  "size": 960,
+  "instance_va": "8ba670",
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:2906",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "effect object*",
+    "name": "smoke",
+    "note": "[0x008BA670 + side*0x3C0], one effect per side"
+   }
+  ]
+ },
+ {
+  "name": "TimedEffectNode",
+  "size": 92,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:2903",
+  "fields": [
+   {
+    "offset": 40,
+    "size": 4,
+    "type": "float",
+    "name": "age",
+    "note": "+0x28; game sets 0.5 after blowout"
+   },
+   {
+    "offset": 44,
+    "size": 4,
+    "type": "float",
+    "name": "rate",
+    "note": "+0x2C = rate/100"
+   }
+  ]
+ },
+ {
+  "name": "CameraShake",
+  "size": 28,
+  "instance_va": "8cab70",
+  "count": null,
+  "image": "gog",
+  "source": "docs/GAME_API.md:2902",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 16,
+    "type": "float[4]",
+    "name": "amplitudes",
+    "note": "offsets by order of the doc's list over 0x008CAB70-0x008CAB88"
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "type": null,
+    "name": "start",
+    "note": "clock 0x008C8494"
+   },
+   {
+    "offset": 20,
+    "size": 4,
+    "type": null,
+    "name": "ms",
+    "note": ""
+   },
+   {
+    "offset": 24,
+    "size": 4,
+    "type": null,
+    "name": "active",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "CareerStartRow",
+  "size": 16,
+  "instance_va": null,
+  "count": 20,
+  "image": "gog",
+  "source": "docs/GAME_API.md:2931",
+  "fields": [
+   {
+    "offset": 0,
+    "size": null,
+    "type": null,
+    "name": "ship / crew / ? / gold",
+    "note": "row = (crown + era*4)*16, era = (year-1600)/20; 5 eras x 4 crowns; read at 0x0047226D"
+   }
+  ]
+ },
+ {
+  "name": "FPK archive header",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "unknown",
+  "source": "docs/ASSETS.md:31",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "u32",
+    "name": "version",
+    "note": "always 2"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "u32",
+    "name": "asset_count",
+    "note": "followed by asset_count entries, then file bodies in offset order (gaps preserved verbatim)"
+   }
+  ]
+ },
+ {
+  "name": "FPK asset index entry",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "unknown",
+  "source": "tools/fpk.py:6",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "u32",
+    "name": "filename_length",
+    "note": "bytes; the name field occupies round_up(filename_length, 4) bytes"
+   },
+   {
+    "offset": 4,
+    "size": null,
+    "type": "char[round_up(filename_length,4)]",
+    "name": "filename",
+    "note": "every byte stored +1; padding of n bytes is bytes([n]) then n-1 zeroes; flat namespace, no separators"
+   },
+   {
+    "offset": null,
+    "size": 4,
+    "type": "u32",
+    "name": "checksum",
+    "note": "follows filename; algorithm unidentified, carried through not recomputed; whether engine validates it untested"
+   },
+   {
+    "offset": null,
+    "size": 4,
+    "type": "u32",
+    "name": "tag",
+    "note": "carried through unexamined; meaning unknown"
+   },
+   {
+    "offset": null,
+    "size": 4,
+    "type": "u32",
+    "name": "length",
+    "note": ""
+   },
+   {
+    "offset": null,
+    "size": 4,
+    "type": "u32",
+    "name": "offset",
+    "note": "absolute file offset of body"
+   }
+  ]
+ },
+ {
+  "name": "NiFrustum (as passed to FUN_004CCE40)",
+  "size": 28,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "docs/JOURNAL.md:97",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "float",
+    "name": "l",
+    "note": ""
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "float",
+    "name": "r",
+    "note": ""
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "float",
+    "name": "t",
+    "note": ""
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "float",
+    "name": "b",
+    "note": ""
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "type": "float",
+    "name": "near",
+    "note": "clamped to max(near, far/10000.0, 0.1); entry bytes D9 42 10 load [edx+0x10]"
+   },
+   {
+    "offset": 20,
+    "size": 4,
+    "type": "float",
+    "name": "far",
+    "note": ""
+   },
+   {
+    "offset": 24,
+    "size": 4,
+    "type": "bool/int",
+    "name": "ortho",
+    "note": "UI frustum identified by far/near = 5/3, l/r = -/+0.5"
+   }
+  ]
+ },
+ {
+  "name": "NiCamera (fields used by PEMF/Unbound)",
+  "size": null,
+  "instance_va": "8e9fe0",
+  "count": null,
+  "image": "gog",
+  "source": "docs/JOURNAL.md:98",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "vtable*",
+    "name": "vtable",
+    "note": "checked by PEMF before writing interface cameras (JOURNAL.md:560)"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "int",
+    "name": "refcount",
+    "note": "Gamebryo refcount at +4 (DEVELOPER.md:155)"
+   },
+   {
+    "offset": 296,
+    "size": 28,
+    "type": "NiFrustum",
+    "name": "frustum",
+    "note": "+0x128..+0x140, seven fields stored by set-frustum; culling planes built from it by FUN_005373F0"
+   },
+   {
+    "offset": 348,
+    "size": 4,
+    "type": "ptr[]",
+    "name": "dependents",
+    "note": "+0x15C array; FUN_00536F80 sets bit 0 of +0x20 on each entry"
+   },
+   {
+    "offset": 356,
+    "size": 4,
+    "type": "int",
+    "name": "dependent_count",
+    "note": "+0x164"
+   }
+  ]
+ },
+ {
+  "name": "Renderer (fields from JOURNAL)",
+  "size": null,
+  "instance_va": "727c30",
+  "count": null,
+  "image": "gog",
+  "source": "docs/JOURNAL.md:201",
+  "fields": [
+   {
+    "offset": 96,
+    "size": 4,
+    "type": "IDirect3DDevice9*",
+    "name": "device",
+    "note": "+0x60 (DEVELOPER.md:103); Unbound reads renderer from *(0x008EA08C) instead"
+   },
+   {
+    "offset": 640,
+    "size": null,
+    "type": "D3DDISPLAYMODE*",
+    "name": "modes",
+    "note": "+0x280 -> +0x454: display modes (text: 'modes are D3DDISPLAYMODE* at renderer +0x280 -> +0x454')"
+   },
+   {
+    "offset": 1116,
+    "size": 4,
+    "type": "int",
+    "name": "mode_count",
+    "note": "+0x45C"
+   }
+  ]
+ },
+ {
+  "name": "Display-mode table entry",
+  "size": null,
+  "instance_va": "8cabf0",
+  "count": null,
+  "image": "gog",
+  "source": "docs/JOURNAL.md:200",
+  "fields": [
+   {
+    "offset": null,
+    "size": null,
+    "type": "",
+    "name": "mode",
+    "note": "entries {mode, w, h}; count at 0x00726238"
+   },
+   {
+    "offset": null,
+    "size": null,
+    "type": "",
+    "name": "w",
+    "note": ""
+   },
+   {
+    "offset": null,
+    "size": null,
+    "type": "",
+    "name": "h",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Overworld ship record (fields stated in JOURNAL/SUSPICION)",
+  "size": 1116,
+  "instance_va": "8142f8",
+  "count": null,
+  "image": "gog",
+  "source": "docs/JOURNAL.md:530",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 2,
+    "type": "int16",
+    "name": "type",
+    "note": "type field +0x00 (SUSPICION.md:96)"
+   },
+   {
+    "offset": 2,
+    "size": 2,
+    "type": "int16",
+    "name": "purpose",
+    "note": "1 = pirate-hunter, steers every tick for the player; 3 = raider (SUSPICION.md:193)"
+   },
+   {
+    "offset": 4,
+    "size": 2,
+    "type": "int16",
+    "name": "nationality",
+    "note": "who is nearby and their nationality, verified (SUSPICION.md:174)"
+   },
+   {
+    "offset": 20,
+    "size": 4,
+    "type": "int32 angle",
+    "name": "heading",
+    "note": "+0x14 (0x0081430C) the heading she has; also passed to point-of-sail speed FUN_00477450 in eax"
+   },
+   {
+    "offset": 32,
+    "size": 2,
+    "type": "int16",
+    "name": "damage",
+    "note": "0x00814318 + i*0x45C; storm core +1 max 70 (JOURNAL.md:275). DISAGREES with JOURNAL.md:542 / game.h which put the damage word at 0x0081431A (+0x22)"
+   },
+   {
+    "offset": 34,
+    "size": 2,
+    "type": "int16",
+    "name": "damage word",
+    "note": "0x0081431A, read at an ABSOLUTE address in the hunter test (slot 0's) (JOURNAL.md:542)"
+   },
+   {
+    "offset": 62,
+    "size": 2,
+    "type": "int16",
+    "name": "return port",
+    "note": "+0x3E: port she RETURNS to and is leashed to (JOURNAL.md:545 correction; JOURNAL.md:359 earlier called it destination)"
+   },
+   {
+    "offset": 64,
+    "size": 2,
+    "type": "int16",
+    "name": "bound for",
+    "note": "+0x40: where she is BOUND; in port (flag 0x200) she stays docked while +0x40 == +0x3E (JOURNAL.md:547; JOURNAL.md:360 earlier called it next waypoint city)"
+   },
+   {
+    "offset": 68,
+    "size": 4,
+    "type": "int32 angle",
+    "name": "wanted heading",
+    "note": "+0x44 (0x0081433C); turned toward each tick"
+   },
+   {
+    "offset": 88,
+    "size": 4,
+    "type": "uint32",
+    "name": "flags",
+    "note": "0x80 going home (FUN_0045B740), 0x200 in port"
+   }
+  ]
+ },
+ {
+  "name": "City aux record (stride 0x94, offsets relative to game.h CityAuxRecords 0x0085BF70)",
+  "size": 148,
+  "instance_va": "85bf70",
+  "count": null,
+  "image": "gog",
+  "source": "docs/JOURNAL.md:799",
+  "fields": [
+   {
+    "offset": 14,
+    "size": 2,
+    "type": "int16",
+    "name": "reach source",
+    "note": "0x0085BF7E + c*0x94; reach = (v/50 - reputation[crown]) * ([0x0085A158] + 2) / 2 cells (JOURNAL.md:540)"
+   },
+   {
+    "offset": 68,
+    "size": 14,
+    "type": "int16[7]",
+    "name": "prices",
+    "note": "0x0085BFB4 + city*0x94 + good*2, built by FUN_00428570 (JOURNAL.md:799)"
+   },
+   {
+    "offset": 134,
+    "size": 2,
+    "type": "word",
+    "name": "harbour direction",
+    "note": "0x0085BFF6 + city*0x94, 0..23 (JOURNAL.md:983)"
+   }
+  ]
+ },
+ {
+  "name": "City record (stride 0x20, offsets relative to 0x00860B70)",
+  "size": 32,
+  "instance_va": "860b70",
+  "count": null,
+  "image": "gog",
+  "source": "docs/JOURNAL.md:800",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "uint32",
+    "name": "flags",
+    "note": "bits 2, 0xC0000000 limit AI routing (JOURNAL.md:362); 0xC0000000 clear required for sign-up city (JOURNAL.md:968). game.h says flags are at +0x08 of the record (i.e. record base 0x00860B68, the copy destination at JOURNAL.md:975)"
+   },
+   {
+    "offset": 4,
+    "size": 1,
+    "type": "signed byte",
+    "name": "nation",
+    "note": "0x00860B74; 4 = pirate haven (JOURNAL.md:977)"
+   },
+   {
+    "offset": 5,
+    "size": 1,
+    "type": "byte",
+    "name": "size",
+    "note": "0x00860B75 town size; sign-up city size >= 5"
+   },
+   {
+    "offset": 12,
+    "size": null,
+    "type": "",
+    "name": "wealth",
+    "note": "0x00860B7C; sign-up city economy >= 0x32"
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "type": "int",
+    "name": "location type",
+    "note": "0x00860B80; 5 village, 6 mission"
+   }
+  ]
+ },
+ {
+  "name": "Default settlement records",
+  "size": 4096,
+  "instance_va": "7242d0",
+  "count": 1024,
+  "image": "gog",
+  "source": "docs/JOURNAL.md:975",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4096,
+    "type": "dword[0x400]",
+    "name": "records",
+    "note": "copied to 0x00860B68 at new career"
+   }
+  ]
+ },
+ {
+  "name": "Flying debris pool entry",
+  "size": 64,
+  "instance_va": "8b99d8",
+  "count": 40,
+  "image": "gog",
+  "source": "docs/JOURNAL.md:811",
+  "fields": []
+ },
+ {
+  "name": "Shot table entry",
+  "size": 40,
+  "instance_va": "8ba668",
+  "count": null,
+  "image": "gog",
+  "source": "docs/JOURNAL.md:816",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 40,
+    "type": "",
+    "name": "shot",
+    "note": "24 per ship; side 0 is the player"
+   }
+  ]
+ },
+ {
+  "name": "Battle camera shake",
+  "size": 28,
+  "instance_va": "8cab70",
+  "count": null,
+  "image": "gog",
+  "source": "docs/JOURNAL.md:821",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 16,
+    "type": "float[4]",
+    "name": "amplitudes",
+    "note": ""
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "type": "",
+    "name": "start",
+    "note": "game clock 0x008C8494"
+   },
+   {
+    "offset": 20,
+    "size": 4,
+    "type": "",
+    "name": "duration ms",
+    "note": ""
+   },
+   {
+    "offset": 24,
+    "size": 4,
+    "type": "",
+    "name": "active",
+    "note": "range given as 0x008CAB70..0x008CAB88; field offsets inferred from listed order"
+   }
+  ]
+ },
+ {
+  "name": "Timed effect node",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "docs/JOURNAL.md:993",
+  "fields": [
+   {
+    "offset": 44,
+    "size": 4,
+    "type": "",
+    "name": "rate/100",
+    "note": "+0x2C = rate/100; arg 10 of FUN_004AB290 lifetime, arg 11 rate percent"
+   }
+  ]
+ },
+ {
+  "name": "Gamebryo refcounted object",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "docs/DEVELOPER.md:155",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "vtable*",
+    "name": "vtable",
+    "note": "vtable[0](1) is the destructor, called when count reaches zero"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "int",
+    "name": "refcount",
+    "note": "take a reference with obj[1] += 1"
+   }
+  ]
+ },
+ {
+  "name": "Weather slot position arrays",
+  "size": 24,
+  "instance_va": "8b98e4",
+  "count": 3,
+  "image": "gog",
+  "source": "ROADMAP.md:180",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 12,
+    "type": "int32[3]",
+    "name": "position array A",
+    "note": "0x008B98E4; engine slot 0 coordinate (JOURNAL.md:298 '0x008B98F0/E4')"
+   },
+   {
+    "offset": 12,
+    "size": 12,
+    "type": "int32[3]",
+    "name": "position array B",
+    "note": "0x008B98F0; the two arrays are twelve bytes apart, a 4th slot writes one into the other (ROADMAP.md:180, storms.ini:43)"
+   }
+  ]
+ },
+ {
+  "name": "Career starting-stats table",
+  "size": null,
+  "instance_va": null,
+  "count": 20,
+  "image": "gog",
+  "source": "docs/JOURNAL.md:980",
+  "fields": [
+   {
+    "offset": null,
+    "size": null,
+    "type": "",
+    "name": "row",
+    "note": "starting ship/crew/cannon/gold; indexed (crown + era*4); read at 0x00472264..0x004722D4"
+   }
+  ]
+ },
+ {
+  "name": "NiFrustum",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "src/core/widescreen.h:110",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "float",
+    "name": "l",
+    "note": "left"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "float",
+    "name": "r",
+    "note": "right"
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "float",
+    "name": "t",
+    "note": "top"
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "float",
+    "name": "b",
+    "note": "bottom"
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "type": "float",
+    "name": "n",
+    "note": "near; clamped by FUN_004CCE40 to max(near, far/10000.0, 0.1)"
+   },
+   {
+    "offset": 20,
+    "size": 4,
+    "type": "float",
+    "name": "f",
+    "note": "far"
+   },
+   {
+    "offset": 24,
+    "size": 1,
+    "type": "unsigned char",
+    "name": "ortho",
+    "note": "static_assert offsetof == 0x18"
+   }
+  ]
+ },
+ {
+  "name": "NiCamera (partial)",
+  "size": null,
+  "instance_va": "8e9fe0",
+  "count": null,
+  "image": "gog",
+  "source": "src/core/widescreen.h:116",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "void*",
+    "name": "vtbl",
+    "note": "PEMF checks same vtable before re-fitting a remembered camera (widescreen.h:317)"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "LONG",
+    "name": "refcount",
+    "note": "Gamebryo deletes at zero (widescreen.h:286, 317)"
+   },
+   {
+    "offset": 296,
+    "size": 28,
+    "type": "NiFrustum",
+    "name": "frustum",
+    "note": "camera+0x128..0x140 = l, r, t, b, near, far, ortho, written by FUN_004CCE40 (widescreen.h:21); kCameraFrustum = 0x128. instance_va is the global NiCamera* kUiCamera (pointer, not the object)"
+   }
+  ]
+ },
+ {
+  "name": "ModeEntry (Options resolution list entry)",
+  "size": 12,
+  "instance_va": "8cabf0",
+  "count": null,
+  "image": "gog",
+  "source": "src/core/widescreen.h:498",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "int",
+    "name": "mode",
+    "note": "index into the adapter mode array"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "int",
+    "name": "w",
+    "note": "width"
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "int",
+    "name": "h",
+    "note": "height"
+   }
+  ]
+ },
+ {
+  "name": "Renderer as read by BuildModeList (partial)",
+  "size": null,
+  "instance_va": "8ea08c",
+  "count": null,
+  "image": "gog",
+  "source": "src/core/widescreen.h:499",
+  "fields": [
+   {
+    "offset": 640,
+    "size": 4,
+    "type": "info*",
+    "name": "info",
+    "note": "renderer + 0x280"
+   }
+  ]
+ },
+ {
+  "name": "Renderer display info (partial)",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "src/core/widescreen.h:500",
+  "fields": [
+   {
+    "offset": 1108,
+    "size": 4,
+    "type": "D3DDISPLAYMODE**",
+    "name": "modes",
+    "note": "info + 0x454"
+   },
+   {
+    "offset": 1116,
+    "size": 4,
+    "type": "unsigned",
+    "name": "count",
+    "note": "info + 0x45C"
+   }
+  ]
+ },
+ {
+  "name": "HUD click-region table (struct of arrays)",
+  "size": null,
+  "instance_va": "86bb60",
+  "count": 200,
+  "image": "gog",
+  "source": "docs/WIDESCREEN.md:259",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 2,
+    "type": "int16[]",
+    "name": "y1",
+    "note": "0x0086BB60; offsets here computed from the project's absolute addresses; arrays are 0x190 bytes apart, kRegionMax 200 (hudcorners.h:87)"
+   },
+   {
+    "offset": 400,
+    "size": 2,
+    "type": "int16[]",
+    "name": "x1",
+    "note": "0x0086BCF0"
+   },
+   {
+    "offset": 800,
+    "size": 2,
+    "type": "int16[]",
+    "name": "y0",
+    "note": "0x0086BE80"
+   },
+   {
+    "offset": 1200,
+    "size": 2,
+    "type": "int16[]",
+    "name": "x0",
+    "note": "0x0086C010"
+   },
+   {
+    "offset": 1600,
+    "size": 2,
+    "type": "int16[]",
+    "name": "id",
+    "note": "0x0086C1A0"
+   },
+   {
+    "offset": 2000,
+    "size": 2,
+    "type": "int16",
+    "name": "count",
+    "note": "0x0086C330; add FUN_0042C590, find FUN_0042C5E0, remove FUN_0042C610, hit-test FUN_0042C6F0"
+   }
+  ]
+ },
+ {
+  "name": "Full-screen 2D quad vertex (as classified by PEMF)",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "src/core/widescreen.h:793",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "float",
+    "name": "x",
+    "note": "FVF XYZ|DIFFUSE|TEX1; full-screen layers have |x| = 320 (strips 320 or 321)"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "float",
+    "name": "y",
+    "note": "flat, |y| <= 2"
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "float",
+    "name": "z",
+    "note": "|z| = 240 for a painting; map parchment z -200..240; cinematic bars 642 x 40 at z = 221 / -222 (widescreen.h:782)"
+   }
+  ]
+ },
+ {
+  "name": "FlyingDebrisPool",
+  "size": 64,
+  "instance_va": "8b99d8",
+  "count": 40,
+  "image": "gog",
+  "source": "src/core/combatfx.h:10",
+  "fields": [],
+  "note": ""
+ },
+ {
+  "name": "TimedEffectNode",
+  "size": 92,
+  "instance_va": "7268dc",
+  "count": null,
+  "image": "gog",
+  "source": "src/core/combatfx.h:20",
+  "fields": [
+   {
+    "offset": 44,
+    "size": 4,
+    "type": "float",
+    "name": "rate",
+    "note": "rate/100 (arg 11 percent)"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "name": "CameraShake",
+  "size": 28,
+  "instance_va": "8cab70",
+  "count": null,
+  "image": "gog",
+  "source": "src/core/combatfx.h:31",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 16,
+    "type": "float[4]",
+    "name": "amplitudes",
+    "note": ""
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "type": "int",
+    "name": "start",
+    "note": "game clock 0x008C8494"
+   },
+   {
+    "offset": 20,
+    "size": 4,
+    "type": "int",
+    "name": "ms",
+    "note": "duration ms"
+   },
+   {
+    "offset": 24,
+    "size": 4,
+    "type": "int",
+    "name": "active",
+    "note": ""
+   }
+  ],
+  "note": ""
+ },
+ {
+  "name": "CityRecord (piratestart view, base 0x00860B70)",
+  "size": 32,
+  "instance_va": "860b70",
+  "count": 128,
+  "image": "gog",
+  "source": "src/core/piratestart.h:78",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "uint32",
+    "name": "flags",
+    "note": "& 0xC0000000 -> not intact (skipped)"
+   },
+   {
+    "offset": 4,
+    "size": 1,
+    "type": "signed char",
+    "name": "nation",
+    "note": "4 = pirate haven"
+   },
+   {
+    "offset": 5,
+    "size": 1,
+    "type": "uint8",
+    "name": "size",
+    "note": ">= 5 for a sign-up city"
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "int",
+    "name": "economy",
+    "note": ">= 0x32 for a sign-up city"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "name": "CardCityPos (base 0x00860B68)",
+  "size": 32,
+  "instance_va": "860b68",
+  "count": 128,
+  "image": "gog",
+  "source": "src/core/sailmaster.h:72",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "int",
+    "name": "x",
+    "note": "thousands of map units"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "int",
+    "name": "y",
+    "note": "thousands of map units"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "name": "SettlementRecordsDefault",
+  "size": 4096,
+  "instance_va": "7242d0",
+  "count": null,
+  "image": "gog",
+  "source": "src/core/piratestart.h:10",
+  "fields": [],
+  "note": "0x400 dwords copied to 0x00860B68 at character creation"
+ },
+ {
+  "name": "CityAux.harbourDir (base 0x0085BF70 per game.h; field addressed absolutely)",
+  "size": 148,
+  "instance_va": "85bff6",
+  "count": 128,
+  "image": "gog",
+  "source": "src/core/piratestart.h:79",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 2,
+    "type": "int16",
+    "name": "harbourDir",
+    "note": "0..23; absolute 0x0085BFF6 + city*0x94"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "name": "StartingStatsTable",
+  "size": 16,
+  "instance_va": null,
+  "count": 20,
+  "image": "gog",
+  "source": "src/core/piratestart.h:28",
+  "fields": [],
+  "note": "index = (crown + era*4) * 16; rows of starting ship / crew / cannon / gold"
+ },
+ {
+  "name": "PrefabInstance",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "src/core/storms.h:345",
+  "fields": [
+   {
+    "offset": 16,
+    "size": 4,
+    "type": "PrefabInstance*",
+    "name": "next",
+    "note": "prefab keeps instances on a list at +0x10"
+   },
+   {
+    "offset": 28,
+    "size": 4,
+    "type": "NiNode*",
+    "name": "node",
+    "note": "scene node"
+   },
+   {
+    "offset": 36,
+    "size": null,
+    "type": "flag",
+    "name": "usedThisFrame",
+    "note": "set by FUN_004BBC80"
+   },
+   {
+    "offset": 40,
+    "size": 4,
+    "type": "float",
+    "name": "param8",
+    "note": "param_8 * 0.001; looks like a 0..1000 fade value (unconfirmed)"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "name": "NiNode (Gamebryo, as derived in storms.h)",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "src/core/storms.h:626",
+  "fields": [
+   {
+    "offset": 40,
+    "size": 12,
+    "type": "NiPoint3",
+    "name": "m_kWorldBound.centre",
+    "note": "DERIVED, not read out of this binary"
+   },
+   {
+    "offset": 52,
+    "size": 4,
+    "type": "float",
+    "name": "m_kWorldBound.radius",
+    "note": "derived; measured storm at scale 3.99 radius 1464.28 (367 x scale)"
+   },
+   {
+    "offset": 56,
+    "size": 52,
+    "type": "NiTransform",
+    "name": "m_kLocal",
+    "note": "rotation 36 + translation 12 + scale 4"
+   },
+   {
+    "offset": 104,
+    "size": 4,
+    "type": "float",
+    "name": "m_kLocal.scale",
+    "note": "known: FUN_004C0740 writes param_1[0x1A]; FUN_004BBC80 writes ABS(param_6*0.01)"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "name": "WeatherSlotPositions",
+  "size": 12,
+  "instance_va": "8b98e4",
+  "count": 2,
+  "image": "gog",
+  "source": "src/core/storms.h:231",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 12,
+    "type": "int[3]",
+    "name": "x (per :234) / StormY (per :317) -- DISAGREES",
+    "note": "0x008B98E4"
+   },
+   {
+    "offset": 12,
+    "size": 12,
+    "type": "int[3]",
+    "name": "y (per :235) / StormX (per :316) -- DISAGREES",
+    "note": "0x008B98F0"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "name": "SailKeyIndexTable",
+  "size": 1,
+  "instance_va": "473968",
+  "count": 106,
+  "image": "gog",
+  "source": "src/core/sailkeys.h:69",
+  "fields": [],
+  "note": "byte slot per (VK - 9); slots index the dword jump table at 0x00473934"
+ },
+ {
+  "name": "VolumeSettings",
+  "size": 16,
+  "instance_va": "726388",
+  "count": null,
+  "image": "gog",
+  "source": "src/core/gameaudio.h:12",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "float",
+    "name": "MasterVolume",
+    "note": "0..1"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "float",
+    "name": "MusicVolume",
+    "note": "0..1"
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "float",
+    "name": "SFXVolume",
+    "note": "0..1"
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "float",
+    "name": "DanceVolume",
+    "note": "0..1"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "name": "OutfitLetters",
+  "size": 1,
+  "instance_va": "70d594",
+  "count": 5,
+  "image": "gog",
+  "source": "src/core/piratestart.h:55",
+  "fields": [],
+  "note": "\"SEFD\" then 0 (Pirate slot empty)"
+ },
+ {
+  "name": "TownPriceTable",
+  "size": 148,
+  "instance_va": "85bfb4",
+  "count": 128,
+  "image": "gog",
+  "source": "src/core/market.h:11",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 2,
+    "type": "int16",
+    "name": "Gold",
+    "note": "price of good 0; always 1"
+   },
+   {
+    "offset": 2,
+    "size": 2,
+    "type": "int16",
+    "name": "Food",
+    "note": "price of good 1"
+   },
+   {
+    "offset": 4,
+    "size": 2,
+    "type": "int16",
+    "name": "Luxuries",
+    "note": "price of good 2"
+   },
+   {
+    "offset": 6,
+    "size": 2,
+    "type": "int16",
+    "name": "Goods",
+    "note": "price of good 3"
+   },
+   {
+    "offset": 8,
+    "size": 2,
+    "type": "int16",
+    "name": "Spice",
+    "note": "price of good 4"
+   },
+   {
+    "offset": 10,
+    "size": 2,
+    "type": "int16",
+    "name": "Sugar",
+    "note": "price of good 5"
+   },
+   {
+    "offset": 12,
+    "size": 2,
+    "type": "int16",
+    "name": "Cannon",
+    "note": "price of good 6"
+   }
+  ]
+ },
+ {
+  "name": "CityRecord (market.h / townmenu.h view)",
+  "size": 32,
+  "instance_va": "860b70",
+  "count": 128,
+  "image": "gog",
+  "source": "src/core/market.h:13",
+  "fields": [
+   {
+    "offset": 5,
+    "size": null,
+    "type": "",
+    "name": "size",
+    "note": "the town's size (0x00860B75), input of FUN_00428570"
+   },
+   {
+    "offset": 12,
+    "size": null,
+    "type": "",
+    "name": "wealth",
+    "note": "the town's wealth (0x00860B7C), input of FUN_00428570"
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "type": "int",
+    "name": "locType",
+    "note": "town field 0x00860B80 = 5 or 6 for village / mission (townmenu.h:325)"
+   }
+  ]
+ },
+ {
+  "name": "CareerStats",
+  "size": 28,
+  "instance_va": "861ff8",
+  "count": 10,
+  "image": "gog",
+  "source": "src/core/morale.h:156",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "int32",
+    "name": "goldPlundered",
+    "note": "slot 0 = gold plundered, established; other slots are candidates (Unique Items, Treasures Found, Promotions Earned, Towns Ransacked, Ships Captured, Gold Plundered), mapping not established"
+   }
+  ]
+ },
+ {
+  "name": "InterfaceCamera",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "src/core/content.h:1314",
+  "fields": [
+   {
+    "offset": 296,
+    "size": 4,
+    "type": "float",
+    "name": "frustum.l",
+    "note": "pointer to this object at 0x008E9FE0"
+   },
+   {
+    "offset": 300,
+    "size": 4,
+    "type": "float",
+    "name": "frustum.r",
+    "note": "r * ScreenW = half width on screen"
+   },
+   {
+    "offset": 304,
+    "size": 4,
+    "type": "float",
+    "name": "frustum.t",
+    "note": "t * ScreenW = half height"
+   },
+   {
+    "offset": 308,
+    "size": 4,
+    "type": "float",
+    "name": "frustum.b",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "ShipRecord (suspicion.h view)",
+  "size": 1116,
+  "instance_va": "8142f8",
+  "count": 256,
+  "image": "gog",
+  "source": "src/core/suspicion.h:639",
+  "fields": [
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "int",
+    "name": "x",
+    "note": "divided by 1000 for map position"
+   },
+   {
+    "offset": 16,
+    "size": 4,
+    "type": "int",
+    "name": "y",
+    "note": "divided by 1000 for map position"
+   },
+   {
+    "offset": 20,
+    "size": 4,
+    "type": "uint32 binary angle",
+    "name": "heading",
+    "note": "actual heading; full circle = 2^32 (suspicion.h:642)"
+   },
+   {
+    "offset": 62,
+    "size": 2,
+    "type": "int16",
+    "name": "returnPort",
+    "note": "set to the dispatching port; ship in port stays docked while +0x40 == +0x3E (suspicion.h:715)"
+   },
+   {
+    "offset": 64,
+    "size": 2,
+    "type": "int16",
+    "name": "boundFor",
+    "note": "where she was bound when she left harbour"
+   },
+   {
+    "offset": 68,
+    "size": 4,
+    "type": "uint32 binary angle",
+    "name": "wantedHeading",
+    "note": "heading she wants; full circle = 2^32"
+   }
+  ]
+ },
+ {
+  "name": "PlayerRecord (fields named in gpb slice)",
+  "size": 216,
+  "instance_va": "869a70",
+  "count": null,
+  "image": "gog",
+  "source": "src/core/morale.h:38",
+  "fields": [
+   {
+    "offset": 6,
+    "size": 1,
+    "type": "int8?",
+    "name": "kTermA",
+    "note": "0x00869A76, morale formula term A, role unknown"
+   },
+   {
+    "offset": 68,
+    "size": 4,
+    "type": "int32",
+    "name": "gold",
+    "note": "0x00869AB4 (flagtrader.h kGold)"
+   },
+   {
+    "offset": 176,
+    "size": 17,
+    "type": "uint8[item 0..16]",
+    "name": "itemOwnedLevel",
+    "note": "0x00869B20[item], owned/level byte checked by the tavern trader (flagtrader.h:11); overlaps MoraleByte at +0xB7"
+   },
+   {
+    "offset": 183,
+    "size": 1,
+    "type": "signed char",
+    "name": "MoraleByte",
+    "note": "0x00869B27, one xref (crewmorale.h:26)"
+   },
+   {
+    "offset": 196,
+    "size": 1,
+    "type": "flags byte",
+    "name": "kFlags",
+    "note": "0x00869B34, bit 0x80 shifts the crew divisor by 19"
+   }
+  ]
+ },
+ {
+  "name": "ship_record",
+  "size": 1116,
+  "instance_va": "8142f8",
+  "count": 256,
+  "image": "gog",
+  "source": "re/out/offsets.json:162",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 2,
+    "type": "int16",
+    "name": "type",
+    "note": "-1 = free slot (shipyard/README.md:45)"
+   },
+   {
+    "offset": 2,
+    "size": 2,
+    "type": "int16",
+    "name": "purpose",
+    "note": "0 merchant,1 pirate-hunter,2 privateer,3 raider,4 smuggler,5/6 unlabelled; hover jump table 0x00463CB4"
+   },
+   {
+    "offset": 4,
+    "size": null,
+    "type": "",
+    "name": "nationality",
+    "note": "read by 'She's flying @NATIONALITY colors.' (0x0046BA80); reads 0 for the player in all four careers (flags/README.md:115, nations/README.md:173)"
+   },
+   {
+    "offset": 8,
+    "size": 2,
+    "type": "int16",
+    "name": "pursuit_target",
+    "note": "ship slot index; overrides war-relations check (0x0046A4FC); only writer 0x0044EF0D"
+   },
+   {
+    "offset": 12,
+    "size": null,
+    "type": "",
+    "name": "x",
+    "note": "PlayerX 0x00814304 for slot 0 (flags/README.md:113)"
+   },
+   {
+    "offset": 16,
+    "size": null,
+    "type": "",
+    "name": "y",
+    "note": "PlayerY 0x00814308 for slot 0"
+   },
+   {
+    "offset": 42,
+    "size": 2,
+    "type": "int16",
+    "name": "role",
+    "note": "was mis-recorded as +0x22 (shipyard/README.md:131)"
+   },
+   {
+    "offset": 62,
+    "size": 2,
+    "type": "int16",
+    "name": "dest_city",
+    "note": "THE steering lever; was mis-recorded as +0x36. game.h later says this is the return port: DISAGREES"
+   },
+   {
+    "offset": 64,
+    "size": 2,
+    "type": "int16",
+    "name": "home_city",
+    "note": "was mis-recorded as +0x38. game.h later says this is bound-for: DISAGREES"
+   },
+   {
+    "offset": 88,
+    "size": 4,
+    "type": "uint32",
+    "name": "flags",
+    "note": "bit 0x400000 = spawned because two nations at war (0x0040AFF8)"
+   },
+   {
+    "offset": 92,
+    "size": 2,
+    "type": "int16",
+    "name": "engage_timer",
+    "note": "set to 0x96 by the engagement handshake"
+   },
+   {
+    "offset": 96,
+    "size": 2,
+    "type": "int16",
+    "name": "engage_with",
+    "note": "reciprocal 'who I am fighting'; written at 0x0046A61E"
+   }
+  ]
+ },
+ {
+  "name": "notice_strip",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "re/out/offsets.json:122",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 256,
+    "type": "char[256] at 0x00876BF8",
+    "name": "text",
+    "note": "next referenced global 0x00876CF8"
+   },
+   {
+    "offset": 0,
+    "size": 1,
+    "type": "uint8 at 0x008CA9E8",
+    "name": "ttl",
+    "note": "countdown, set to 100, decremented per tick by FUN_004612B0; separate global, offsets here are not contiguous"
+   }
+  ]
+ },
+ {
+  "name": "player_record",
+  "size": 216,
+  "instance_va": "869a70",
+  "count": null,
+  "image": "gog",
+  "source": "re/experiments/nations/README.md:203",
+  "fields": [
+   {
+    "offset": 8,
+    "size": 8,
+    "type": "word[4]",
+    "name": "reputation",
+    "note": "0x00869A78, index nation*2"
+   },
+   {
+    "offset": 24,
+    "size": 8,
+    "type": "word[4]",
+    "name": "rank",
+    "note": "0x00869A88, 0 = no letter of marque"
+   },
+   {
+    "offset": 56,
+    "size": 2,
+    "type": "int16",
+    "name": "nation_served",
+    "note": "0x00869AA8, nations/README.md:151"
+   },
+   {
+    "offset": 64,
+    "size": 4,
+    "type": "int32",
+    "name": "crew",
+    "note": "reads 40 at career start (nations/README.md:209; shipyard/README.md:150 says +0x40)"
+   },
+   {
+    "offset": 68,
+    "size": 4,
+    "type": "int32",
+    "name": "gold",
+    "note": "reads 600 at career start; slot 0 of the 7-entry cargo-hold array (offsets.json:42)"
+   }
+  ]
+ },
+ {
+  "name": "career_staging",
+  "size": 184,
+  "instance_va": "72c6b8",
+  "count": null,
+  "image": "gog",
+  "source": "re/experiments/nations/README.md:187",
+  "fields": []
+ },
+ {
+  "name": "nation_relations",
+  "size": 256,
+  "instance_va": "85a168",
+  "count": 64,
+  "image": "gog",
+  "source": "re/experiments/nations/README.md:41",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "int32[8][8]",
+    "name": "rel[a*8+b]",
+    "note": "1 war, -1 treaty, 0 neutral"
+   }
+  ]
+ },
+ {
+  "name": "nation_flag_mesh_table",
+  "size": 4,
+  "instance_va": "860b40",
+  "count": 5,
+  "image": "gog",
+  "source": "re/experiments/flags/README.md:73",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "ptr",
+    "name": "prototype[nation]",
+    "note": "0x00860B40 + nation*4"
+   },
+   {
+    "offset": 20,
+    "size": 4,
+    "type": "ptr",
+    "name": "live_node[nation]",
+    "note": "0x00860B54 + nation*4"
+   }
+  ]
+ },
+ {
+  "name": "player_skin_textures",
+  "size": 16,
+  "instance_va": "8e8fb0",
+  "count": null,
+  "image": "gog",
+  "source": "re/experiments/flags/README.md:96",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "texture*",
+    "name": "playercolor",
+    "note": "ship_playercolor*"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "texture*",
+    "name": "flag",
+    "note": "flag*"
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "texture*",
+    "name": "sail_emblem_lrg",
+    "note": "ship_sail_emblem_lrg*"
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "texture*",
+    "name": "sail_emblem_sml",
+    "note": "ship_sail_emblem_sml*"
+   }
+  ]
+ },
+ {
+  "name": "refcounted engine object",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "re/experiments/flags/README.md:137",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "void**",
+    "name": "vtable",
+    "note": "vtable[0](1) = destructor when refcount hits 0"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "dword",
+    "name": "refcount",
+    "note": "AddRef = inc [obj+4]"
+   }
+  ]
+ },
+ {
+  "name": "save_serializer_blocks (FUN_00401400)",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "re/experiments/nations/README.md:200",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 256,
+    "type": "block 0x0085A168",
+    "name": "relations",
+    "note": "0x100"
+   },
+   {
+    "offset": 0,
+    "size": 216,
+    "type": "block 0x00869A70",
+    "name": "player record",
+    "note": "0xD8"
+   },
+   {
+    "offset": 0,
+    "size": 184,
+    "type": "block 0x0072C6B8",
+    "name": "staging",
+    "note": "0xB8, mode word 2 only"
+   },
+   {
+    "offset": 0,
+    "size": 285696,
+    "type": "block 0x008142F8",
+    "name": "ship array",
+    "note": "0x45C00 = 256 slots"
+   },
+   {
+    "offset": 0,
+    "size": 4096,
+    "type": "block 0x00860B68",
+    "name": "settlement records",
+    "note": "0x1000 = 128 records"
+   }
+  ]
+ },
+ {
+  "name": "settlement_record",
+  "size": 32,
+  "instance_va": "860b68",
+  "count": 128,
+  "image": "gog",
+  "source": "re/experiments/nations/README.md:206",
+  "fields": []
+ },
+ {
+  "name": "city_record (map_recon)",
+  "size": 32,
+  "instance_va": "860b70",
+  "count": null,
+  "image": "gog",
+  "source": "re/scripts/map_recon.py:7",
+  "fields": [
+   {
+    "offset": 0,
+    "size": null,
+    "type": "",
+    "name": "flags",
+    "note": ""
+   },
+   {
+    "offset": 4,
+    "size": null,
+    "type": "",
+    "name": "type",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "city_position",
+  "size": 16,
+  "instance_va": "85b170",
+  "count": null,
+  "image": "gog",
+  "source": "re/scripts/map_recon.py:6",
+  "fields": [
+   {
+    "offset": 0,
+    "size": null,
+    "type": "",
+    "name": "x",
+    "note": ""
+   },
+   {
+    "offset": 4,
+    "size": null,
+    "type": "",
+    "name": "y",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "weather_positions",
+  "size": 12,
+  "instance_va": "8b98e4",
+  "count": 3,
+  "image": "gog",
+  "source": "re/out/offsets.json:274",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 12,
+    "type": "int32[3]",
+    "name": "x",
+    "note": "0x008B98E4"
+   },
+   {
+    "offset": 12,
+    "size": 12,
+    "type": "int32[3]",
+    "name": "y",
+    "note": "0x008B98F0; a 4th slot would write x into y"
+   }
+  ]
+ },
+ {
+  "name": "weather prefab / instance (Gamebryo)",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "re/out/offsets.json:325",
+  "fields": [
+   {
+    "offset": 16,
+    "size": null,
+    "type": "list",
+    "name": "prefab.instances",
+    "note": "prefab +0x10 (offsets.json:333)"
+   },
+   {
+    "offset": 28,
+    "size": 4,
+    "type": "node*",
+    "name": "instance.node",
+    "note": "*(int*)(instance+0x1C)"
+   },
+   {
+    "offset": 36,
+    "size": null,
+    "type": "",
+    "name": "instance.used_this_frame",
+    "note": "+0x24, set by FUN_004BBC80"
+   },
+   {
+    "offset": 40,
+    "size": 4,
+    "type": "float",
+    "name": "instance.param8",
+    "note": "= param_8*0.001, elapsed time"
+   }
+  ]
+ },
+ {
+  "name": "NiAVObject node (as used for clouds)",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "re/out/offsets.json:326",
+  "fields": [
+   {
+    "offset": 40,
+    "size": null,
+    "type": "",
+    "name": "world_bound_centre",
+    "note": "node+0x28, derived from Gamebryo 2.6 member order"
+   },
+   {
+    "offset": 52,
+    "size": null,
+    "type": "",
+    "name": "world_bound_radius",
+    "note": "node+0x34"
+   },
+   {
+    "offset": 56,
+    "size": null,
+    "type": "",
+    "name": "m_kLocal",
+    "note": "+0x38, known anchor"
+   },
+   {
+    "offset": 104,
+    "size": 4,
+    "type": "float",
+    "name": "scale",
+    "note": "drawn size = scale*0.01 written to *(node+0x1c)+0x68"
+   }
+  ]
+ },
+ {
+  "name": "audio volume settings",
+  "size": 16,
+  "instance_va": "726388",
+  "count": null,
+  "image": "gog",
+  "source": "re/out/offsets.json:348",
+  "fields": [
+   {
+    "offset": 0,
+    "size": 4,
+    "type": "",
+    "name": "sound",
+    "note": "0x00726388"
+   },
+   {
+    "offset": 4,
+    "size": 4,
+    "type": "",
+    "name": "music_volume",
+    "note": "0x0072638C"
+   },
+   {
+    "offset": 8,
+    "size": 4,
+    "type": "",
+    "name": "c2",
+    "note": "0x00726390"
+   },
+   {
+    "offset": 12,
+    "size": 4,
+    "type": "",
+    "name": "c3",
+    "note": "0x00726394"
+   }
+  ]
+ },
+ {
+  "name": "live audio channel array",
+  "size": 8,
+  "instance_va": "8ed4bc",
+  "count": null,
+  "image": "gog",
+  "source": "re/out/offsets.json:356",
+  "fields": []
+ },
+ {
+  "name": "font object (MeasureText)",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "re/out/offsets.json:84",
+  "fields": [
+   {
+    "offset": 68,
+    "size": null,
+    "type": "",
+    "name": "glyph widths",
+    "note": "+0x44"
+   }
+  ]
+ },
+ {
+  "name": "custom name list (FUN_004B00E0 container)",
+  "size": null,
+  "instance_va": null,
+  "count": null,
+  "image": "gog",
+  "source": "re/experiments/flags/README.md:47",
+  "fields": [
+   {
+    "offset": 0,
+    "size": null,
+    "type": "char*[]",
+    "name": "entries",
+    "note": "resize(n) allocates n*4 + 4"
+   }
+  ]
+ }
+]

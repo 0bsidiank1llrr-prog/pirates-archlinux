@@ -1,0 +1,56 @@
+#rva	kind	name	evidence	old name
+fcbe0	func	AccessibilityKeys::AccessibilityKeys	body: SPI_GET/SETMOUSEKEYS, SPI_GET/SETSTICKYKEYS; caller is a dynamic initializer with atexit	FUN_004fcbe0
+fcc90	func	BufferedStream::ClampPosition	body; called only by Seek	virtualStream1_unk1
+fcd30	func	BufferedStream::AllocateBuffer	vtable 31050c slot 5; frees, then allocates m_bufferSize	virtualStream1_cloneBuffer
+fcd60	func	BufferedStream::FlushBuffer	body	virtualStream1_flushBuffer
+fcdb0	func	BufferedStream::Read	vtable 31050c slot 2	virtualStream1_read
+fceb0	func	BufferedStream::Write	vtable 31050c slot 4	virtualStream1_write
+fcf80	func	BufferedStream::Seek	vtable 31050c slot 3	virtualStream1_seek
+fd020	func	StringTable_Open	body: STBL magic, error codes; caller u109 f5ce0	FUN_004fd020
+fd180	func	StringTable_ReadHeader	body: magic "STBL" then six words	FUN_004fd180
+fd260	func	StringTable_ReadIndex	body: (hash, index) pairs into a NiTMap(101)	FUN_004fd260
+fd340	func	StringTable_Close	body; called by u110's constructor and destructor (FileArchive there)	FUN_004fd340
+fd440	func	StringTable_Lookup	caller u109 f6f40 passes an x*33+c hash of the text	FUN_004fd440
+fd4c0	func	StringTable_ReadEntry	body: seek (entrySize+4)*index+dataOffset, length word, characters	FUN_004fd4c0
+fd5e0	func	StringTable_GetFromBlock	body	FUN_004fd5e0
+fd630	func	StringTable_FillBlock	body: 16 entries from index rounded down	FUN_004fd630
+fd6c0	func	SuspendStringTables	body: locks the file mutex, closes every open table	FUN_004fd6c0
+fd730	func	ResumeStringTables	body: reopens them, unlocks	FUN_004fd730
+fd780	func	??_G?$NiTArray@PAUStringTable@@@@UAEPAXI@Z	engine: NiTArray deleting destructor, vtable 310a4c; not transcribed	FUN_004fd780
+fd7b0	func	StringTableCache_Find	body	FUN_004fd7b0
+fd810	func	StringTableCache_Insert	body	FUN_004fd810
+fd880	func	?AddFirstEmpty@?$NiTArray@PAUStringTable@@@@QAEIABQAUStringTable@@@Z	engine: identical to Gamebryo 1.1.2 NiTArray<T>::AddFirstEmpty; other units call it as struct2_4C3730	struct2_4C3730
+fd930	func	StringCacheSlots_SetAt	engine: NiTArray<T>::SetAt (NiTArray.inl shape); not transcribed	FUN_004fd930
+fda70	func	StringTableCache_EvictOldest	body: 50 slots, evicts the oldest GetTickCount	FUN_004fda70
+fdbe0	func	CheckSingleInstance	body; pvp DEVLOG	FUN_004fdbe0
+fdc60	func	GetModuleVersion	body	FUN_004fdc60
+fdca0	func	GetFileVersion	strings "\VarFileInfo\Translation", "%d.%d.%d.%d"	FUN_004fdca0
+fdf40	func	FpkArchive::OpenArchive	string "FPK"	FUN_004fdf40
+fe030	func	FpkArchive::CloseArchive	body	FUN_004fe030
+fe080	func	FpkArchive::ReadDirectory	body: version <= 2, count, entries	FUN_004fe080
+fe190	func	FpkArchive::ReadEntry	caller u109 asset-stream read f4ea0	FUN_004fe190
+fe220	func	AssetEntry_Seek	caller u109 asset-stream seek f4e80	FUN_004fe220
+fe2a0	func	??_GOwnedHandle@@UAEPAXI@Z	vtable 310aac slot 0, CloseHandle; destructor inline in VirtualStream.h, not emitted (unclaimed)	FUN_004fe2a0
+fe2d0	func	AssetEntry::Set	body	FUN_004fe2d0
+fe360	func	AssetEntry::HashName	body: CRC-32 over the name with table 326c38, no final xor	FUN_004fe360
+fe3a0	func	FpkArchive::ReadEntryHeader	body	FUN_004fe3a0
+fe510	func	Crc32Table::Crc32Table	body; caller a dynamic initializer	FUN_004fe510
+fe5e0	func	FileCopyJob_Construct	stores vtable 310ab0; caller u111 fc0b0	FUN_004fe5e0
+fe720	func	FileCopyJob_Run	vtable 310ab0 slot 1; ';'-separated patterns	FUN_004fe720
+fe7f0	func	FileCopyJob_CopyMatching	body	FUN_004fe7f0
+fe9c0	func	FileCopyJob_CopyFile	body: CopyFileExA with ProgressRoutine	FUN_004fe9c0
+ff020	func	IsFileCopyCurrent	body: size and write time; deletes a stale copy	FUN_004ff020
+ff0d0	func	FileCopyJob_CreateDirs	body	FUN_004ff0d0
+ff290	func	FileCopyJob_DeletingDtor	vtable 310ab0 slot 0	FUN_004ff290
+ff2b0	func	FileCopyJob_Destruct	body	FUN_004ff2b0
+ff350	func	FileCopyJob_Finished	vtable 310ab0 slot 2: deletes itself if deleteWhenDone	FUN_004ff350
+326c28	data	g_threadTlsIndex	body: TLS index of the current worker thread	DWORD_00726c28
+326c2c	data	g_fileMutex	body: guards string tables and copy jobs; a Mutex object, its handle at 326c30 (consolidation)	HANDLE_00726c30
+4cace4	data	g_openAssetStreams	u109: incremented on asset open, InterlockedDecrement on close	DAT_008cace4
+4cacf8	data	g_assetNamesKeepFolders	guess: when set, copied files are named with folder and virtual root	DAT_008cacf8
+4cad00	data	g_openStringTables	body	DAT_008cad00
+4cad04	data	g_currentStringTable	body; u109 f6f40 looks text up in it	INT_008cad04
+326c38	data	g_assetNameCrc	body: the table HashName reads, built by the Crc32Table constructor	DAT_00726c38
+310ab0	data	FileCopyJob_vtable	stored by fe5e0 and ff2b0	PTR_FUN_00710ab0
+310994	data	WorkerThread_vtable	stored by ff2b0 (base destructor inline)	PTR_FUN_00710994
+31050c	type	BufferedStream	vtable 31050c	virtualStream_type1

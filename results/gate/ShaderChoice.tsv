@@ -1,0 +1,32 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0EnvironmentMapShaderChoice@@QAE@XZ	d4720	match	0.737	41/35				
+??0OceanWaterShaderChoice@@QAE@XZ	d48e0	match	0.472	38/34				
+??0SailShaderChoice@@QAE@XZ	d4950	match	0.737	41/35				
+??0ShaderChoice@@QAE@XZ		unclaimed						
+??0ShipHullShaderChoice@@QAE@XZ	d4890	open	0.415	28/25		-0x70dfe4		
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??B?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??B?$NiPointer@VNiShader@@@@QBEPAVNiShader@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Attach@ShaderChoice@@UAE_NPAVNiGeometry@@I@Z	d4790	match	0.769	13/13				
+?AttachAll@ShaderChoice@@UAE_NPAVNiAVObject@@I@Z	d47c0	match	0.769	13/13				
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?Detach@ShaderChoice@@UAE_NPAVNiGeometry@@I@Z	d47f0	identical	1.000	50/50				
+?DetachAll@ShaderChoice@@UAE_NPAVNiAVObject@@I@Z	d4870	identical	1.000	9/9				
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?Get@Renderer@@SAPAV1@XZ		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetShader@NiGeometry@@QBEPAVNiShader@@XZ		unclaimed						
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						

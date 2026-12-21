@@ -1,0 +1,5 @@
+4ea50	func	PickNationAtWarWith	body: draws rand1(4), rand1(5) after ten draws, until g_warPeace[nation * 8 + draw] is WP_War; returns the draw. Callers pick the attacker of a city (MonthlyUpdate) and the hunters of a delivery (TownLeaders)	FUN_0044ea50
+4ea90	func	PlaceShipAtSea	body: random-walks the map cell while g_landCountMap >= 5, then sets the ship's xPosHi / yPosHi from it	UnkPlaceShipNear
+	field	Mission.startTime	body: AddMission (4d140) stores g_elapsedGameTicks at +0x10 of the new mission	treasure
+4f150	func	PlayWeddingScene	body: wed_background.nif, wed_abbott.kfm, wed_swords_petals.kfm, fx_fountain_splashes.nif, wed_cam.kfm; city in EAX, player and bride on the stack (made from pc_govm.kfm and CreateDaughterModel when either is missing); music 0x3d sets 4c7328	FUN_0044f150
+4fa40	func	PlayLostCityScene	body: pc_lost_city.kfm (when no player model is passed), firstmate_lost_city.kfm, two crewmen of kind 8, lost_city.nif, cam_lost_city.kfm, camera animations 101..102	FUN_0044fa40

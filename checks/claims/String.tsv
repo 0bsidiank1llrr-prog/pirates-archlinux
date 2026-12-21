@@ -1,0 +1,75 @@
+?InitFormat@?$BasicString@D@@QAAAAV1@PBDZZ	f17f0
+?AssignWide@?$BasicString@D@@QAEAAV1@PBG@Z	f1810
+?Mid@?$BasicString@D@@QBE?AV1@HH@Z	f1840
+?Tokenize@?$BasicString@D@@QBE?AV1@PAHD@Z	f18c0
+?Between@?$BasicString@D@@QBE?AV1@PAHDD@Z	f1930
+?Extension@?$BasicString@D@@QBE?AV1@XZ	f1a10
+?TrimEnd@?$BasicString@D@@QAEXXZ	f1b10
+?TrimEnd@?$BasicString@D@@QAEXD@Z	f1b70
+?TrimEnd@?$BasicString@D@@QAEXPBD@Z	f1ba0
+?TrimStart@?$BasicString@D@@QAEXXZ	f1c20
+?TrimStart@?$BasicString@D@@QAEXD@Z	f1c80
+?TrimStart@?$BasicString@D@@QAEXPBD@Z	f1cc0
+?Delete@?$BasicString@D@@QAEHHH@Z	f1d50
+?EraseAll@?$BasicString@D@@QAEHPBD@Z	f1dc0
+?Insert@?$BasicString@D@@QAEHHD@Z	f1e40
+?Insert@?$BasicString@D@@QAEHHPBD@Z	f1ec0
+?CollapseRuns@?$BasicString@D@@QAEHD@Z	f1f80
+?Replace@?$BasicString@D@@QAEHDD@Z	f20a0
+?Replace@?$BasicString@D@@QAEHPBD0@Z	f20d0
+?WordWrap@?$BasicString@D@@QAEHH@Z	f22c0
+?Count@?$BasicString@D@@QBEHDH@Z	f24f0
+?FindWord@?$BasicString@D@@QBEHPBDH@Z	f2530
+?Format@?$BasicString@D@@QAAXPBDZZ	f2600
+?FormatV@?$BasicString@D@@QAEXPBDPAD@Z	f2620
+?Unescape@?$BasicString@D@@QAEXXZ	f2aa0
+?GetBuffer@?$BasicString@D@@QAEPADH@Z	f3050
+?ReleaseBuffer@?$BasicString@D@@QAEXH@Z	f30a0
+?AssignSub@?$BasicString@D@@QAEXPBDHH@Z	f30d0
+?AssignWide@?$BasicString@D@@QAEXPBGHH@Z	f3130
+?ParseInt@?$BasicString@D@@QBEHH@Z	f31c0
+?Encrypt@?$BasicString@D@@QAEXXZ	f3270
+?Decrypt@?$BasicString@D@@QAEXXZ	f32b0
+?Reallocate@?$BasicString@D@@QAEXH@Z	f32e0
+?SetLength@?$BasicString@D@@QAEXH@Z	f3350
+?AssignNarrow@?$BasicString@G@@QAEAAV1@PBD@Z	f3390
+?Mid@?$BasicString@G@@QBE?AV1@HH@Z	f33d0
+?TrimEnd@?$BasicString@G@@QAEXPBG@Z	f3450
+?TrimStart@?$BasicString@G@@QAEXPBG@Z	f34c0
+?Format@?$BasicString@G@@QAAXPBGZZ	f3540
+?FormatV@?$BasicString@G@@QAEXPBGPAD@Z	f3560
+?GetBuffer@?$BasicString@G@@QAEPAGH@Z	f3a80
+?ReleaseBuffer@?$BasicString@G@@QAEXH@Z	f3ad0
+?AssignNarrow@?$BasicString@G@@QAEXPBDHH@Z	f3b00
+?AssignSub@?$BasicString@G@@QAEXPBGHH@Z	f3b90
+?Reallocate@?$BasicString@G@@QAEXH@Z	f3bf0
+?SetLength@?$BasicString@G@@QAEXH@Z	f3c60
+??0?$BasicString@D@@QAE@PBDH@Z	f3ca0
+?AppendChar@?$BasicString@G@@QAEAAV1@G@Z	f3d30
+??0LocaleSwitch@@QAE@HPBD@Z	f3d90
+?Clear@?$BasicString@G@@QAEXXZ	f3e10
+??0?$BasicString@G@@QAE@ABV0@@Z	f3e30
+??4?$BasicString@G@@QAEAAV0@ABV0@@Z	f3e90
+??0?$BasicString@G@@QAE@PBGH@Z	f3ee0
+??H@YA?AV?$BasicString@D@@PBDABV0@@Z	129c0	was string_concatCS (game/ShipSpawn); String operator+(const char*, const String&)
+??H@YA?AV?$BasicString@D@@ABV0@PBD@Z	12a60	was string_concatSC (game/ShipSpawn); String operator+(const String&, const char*)
+??1?$BasicString@D@@QAE@XZ	12c90	was string_delete2 (game/ShipSpawn); ~String, inline, emitted out of line here
+??0?$BasicString@D@@QAE@PBD@Z	12cb0	was string_initC (game/ShipSpawn)
+??0?$BasicString@D@@QAE@ABV0@@Z	12df0	was string_setS2 (game/ShipSpawn)
+??Y?$BasicString@D@@QAEAAV0@PBD@Z	12e50	was string_append (game/ShipSpawn)
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z	12ec0	was string_setS (game/ShipSpawn)
+??4?$BasicString@D@@QAEAAV0@PBD@Z	12f10	was string_set (game/ShipSpawn)
+?Clear@?$BasicString@D@@QAEXXZ	12f90	was string_clear (game/ShipSpawn)
+?Free@?$BasicString@D@@QAEXXZ	12fb0	was string_delete (game/ShipSpawn)
+??0?$BasicString@D@@QAE@XZ	12fe0	was string_init (game/ShipSpawn); inline, emitted out of line here
+?AppendChar@?$BasicString@D@@QAEAAV1@D@Z	75ff0	was string_appendChar (u053, battle/BattleShipMotion)
+?Left@?$BasicString@D@@QBE?AV1@H@Z	76050	was FUN_00476050 (u053, battle/BattleShipMotion)
+??Y?$BasicString@D@@QAEAAV0@ABV0@@Z	89300	was string_appendS (u060, town/TownScene)
+??8?$BasicString@D@@QBE_NABV0@@Z	b0fa0	String operator==; in render/HudDraw's range (u078)
+??9?$BasicString@D@@QBE_NABV0@@Z	b0f10	String operator!=; in render/HudDraw's range (u078)
+?Trim@?$BasicString@D@@QAEXD@Z	ccf60	was FUN_004ccf60 (u091, pedia/PediaScreen's range)
+??H@YA?AV?$BasicString@D@@ABV0@D@Z	ccfd0	String operator+(const String&, char); in u091's range
+??H@YA?AV?$BasicString@D@@DABV0@@Z	ccda0	String operator+(char, const String&); in u091's range
+?AssignChar@?$BasicString@D@@QAEAAV1@D@Z	cd0a0	in u091's range
+??H@YA?AV?$BasicString@D@@ABV0@0@Z	b1130	was FUN_004b1130; String operator+(const String&, const String&); in render/HudDraw's range (u078); lhs in EAX
+??0?$BasicString@D@@QAE@DH@Z	89280	was FUN_00489280 (u060, town/TownScene); count copies of a char

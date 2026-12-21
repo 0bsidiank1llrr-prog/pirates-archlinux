@@ -1,0 +1,11 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?DrawMapCellFeatures@@YAXPBH0PAH_N@Z	65db0	open	float			low	counts ours/original: -2 4/5
+?DrawMapCellFeatures@@YAXPBH0PAH_N@Z	65db0	open	small			low	0 55/54 (pushedx54,stored | pushedx53,stored); +11(compared): ours inlines DrawWorldText
+?DrawMapCellFeatures@@YAXPBH0PAH_N@Z	65db0	open	args			low	constant on one side only: struct1_setF#5 ours(*, "@TREASURE @TEMPLE", *, *) orig("@TREASURE @TEMPLE", *, *, "@NUM", *); struct1_setF#2 ours(*, "@TREASURE @ROCK", *, *) orig("@TREASURE @ROCK", *, *, "@NUM", *); struct1_setF#4 ours(*, "@NUM", *) orig(); struct1_setF#1 ours(*, "@NUM", *, 0) orig(); struct1_setF#0 ours(*, "@MAPLEGEND", *, *, *, *, *, *, *, *, *, *, *, *, *, *, *, *, *, *, *, *, *) orig(); ftol2#4 ours(*, 0x2bc, 12, 0) orig(); ftol2#1 ours(*, *, 0xfffffff6, *) orig(); ftol2#0 ours(0, 0, *, 12, 0) orig(); DrawWorldText#2 ours(*, 0xffffffff, *, *, *, 0, *) orig(*, *, *, 0, *, *, 0x2bc, 12, 0, r:0xffffffff); DrawWorldText#0 ours(*, *) orig(*, *, 0xfffffff6, *, 0, 0, *, 12, 0); FUN_004bbc10#10 ours(*, *, *, *, -2|0, 0, 0, 0|0xffffffff, *|0, *) orig(*, *, *, *, *|-2|0, 0, 0, 0|0xffffffff, *|0); FUN_004dadc0#0 ours(*, 0, 0) orig(0, 0, 0)
+?DrawMapShip@@YAXH@Z	67430	open	float			low	width (4 float, 8 double): 1000 ours 8, original 4
+?DrawMapShip@@YAXH@Z	67430	open	small			low	compared 5 against 6 (< against <=); 0 8/9 (comparedx3,pushedx4,stored | comparedx3,pushedx5,stored); 8 6/7 (comparedx6 | comparedx7)
+?EnterPort@@YAXH@Z	66f00	open	small			low	0 3/8 (pushedx2,stored | pushedx3,storedx5); 1 8/9 (pushedx7,stored | compared,pushedx3,regargx4,stored); -100(compared): via FindActivePirateHunter
+?EnterPort@@YAXH@Z	66f00	open	args			low	constant on one side only: UpdateCrewAndCargoAllocation#0 ours(1, 1) orig(r:1); ind+18#0 ours() orig(1, *, *, *, *); OutputSoundRemarksF#0 ours(1, "The audio manager has not been properly initialized yet") orig("The audio manager has not been properly initialized yet", 0, r:1)
+?GetSailTrimTime@@YAHHHHHH@Z	5b770	open	float	0		low	0.0 materialised differently
+?GetSailTrimTime@@YAHHHHHH@Z	5b770	open	small			low	0 3/2 (pushed,storedx2 | regarg,stored)
+?RemoveShipAndCargoFromFleet@@YAXH@Z	67df0	match	args			low	constant on one side only: UpdateCrewAndCargoAllocation#0 ours(0, 1) orig(r:0)

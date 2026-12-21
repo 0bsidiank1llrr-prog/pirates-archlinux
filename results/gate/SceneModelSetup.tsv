@@ -1,0 +1,205 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$NiPointer@VNiKFMTool@@@@QAE@PAVNiKFMTool@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VNiProperty@@@@QAE@PAVNiProperty@@@Z		unclaimed						
+??0?$NiPointer@VSceneModel@@@@QAE@PAVSceneModel@@@Z		unclaimed						
+??0?$NiPointer@VSceneModelAnimation@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VSceneModelAnimation@@@@QAE@PAVSceneModelAnimation@@@Z		unclaimed						
+??0?$NiPointer@VSceneModelName@@@@QAE@PAVSceneModelName@@@Z		unclaimed						
+??0?$NiTArray@PAUSceneModelShadow@@@@QAE@II@Z		unclaimed						
+??0?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QAE@I@Z		unclaimed						
+??0?$NiTPointerMap@IV?$NiPointer@VSceneModelAnimation@@@@@@QAE@I@Z		unclaimed						
+??0NiAlphaProperty@@QAE@XZ		unclaimed						
+??0NiColorA@@QAE@MMMM@Z		unclaimed						
+??0NiMatrix3@@QAE@XZ		unclaimed						
+??0NiPoint2@@QAE@MM@Z		unclaimed						
+??0NiPoint2@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiProperty@@QAE@XZ		unclaimed						
+??0NiRefObject@@QAE@XZ		unclaimed						
+??0NiVertexColorProperty@@QAE@XZ		unclaimed						
+??0SceneModel@@QAE@PBDIPAVNiNode@@HHHHIHHHH@Z		unclaimed						
+??0SceneModelLoad@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiControllerSequence@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiKFMTool@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModel@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModelAnimation@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModelName@@@@QAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@UAE@XZ		unclaimed						
+??1NiProperty@@UAE@XZ		unclaimed						
+??1NiRefObject@@UAE@XZ		unclaimed						
+??4?$NiPointer@VNiKFMTool@@@@QAEAAV0@PAVNiKFMTool@@@Z		unclaimed						
+??4?$NiPointer@VNiNode@@@@QAEAAV0@PAVNiNode@@@Z		unclaimed						
+??4?$NiPointer@VNiProperty@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiTexture@@@@QAEAAV0@PAVNiTexture@@@Z		unclaimed						
+??4?$NiPointer@VSceneModel@@@@QAEAAV0@PAVSceneModel@@@Z		unclaimed						
+??4?$NiPointer@VSceneModelAnimation@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VSceneModelAnimation@@@@QAEAAV0@PAVSceneModelAnimation@@@Z		unclaimed						
+??4?$NiPointer@VSceneModelName@@@@QAEAAV0@PAVSceneModelName@@@Z		unclaimed						
+??8?$NiPointer@VNiNode@@@@QBE_NPAVNiNode@@@Z		unclaimed						
+??9?$NiPointer@VSceneModel@@@@QBE_NPAVSceneModel@@@Z		unclaimed						
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??B?$NiPointer@VNiControllerSequence@@@@QBEPAVNiControllerSequence@@XZ		unclaimed						
+??B?$NiPointer@VNiKFMTool@@@@QBEPAVNiKFMTool@@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??B?$NiPointer@VNiTexture@@@@QBEPAVNiTexture@@XZ		unclaimed						
+??B?$NiPointer@VNiTriShape@@@@QBEPAVNiTriShape@@XZ		unclaimed						
+??C?$NiPointer@VNiKFMTool@@@@QBEPAVNiKFMTool@@XZ		unclaimed						
+??C?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??C?$NiPointer@VSceneModel@@@@QBEPAVSceneModel@@XZ		unclaimed						
+??DNiPoint3@@QBE?AV0@M@Z		unclaimed						
+??GNiPoint3@@QBE?AV0@ABV0@@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_FNiColorA@@QAEXXZ		unclaimed						
+??_G?$NiTArray@PAUSceneModelShadow@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerMap@IV?$NiPointer@VSceneModelAnimation@@@@@@UAEPAXI@Z		unclaimed						
+??_GFFontText@@QAEPAXI@Z		unclaimed						
+??_GFTrail@@QAEPAXI@Z		unclaimed						
+??_GNiAlphaProperty@@UAEPAXI@Z		unclaimed						
+??_GNiProperty@@UAEPAXI@Z		unclaimed						
+??_GNiRefObject@@UAEPAXI@Z		unclaimed						
+??_GNiVertexColorProperty@@UAEPAXI@Z		unclaimed						
+??_GSceneModel@@UAEPAXI@Z		unclaimed						
+??_GSceneModelLoad@@UAEPAXI@Z		unclaimed						
+??_GSceneModelShadow@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Add@?$NiTArray@PAUSceneModelShadow@@@@QAEIABQAUSceneModelShadow@@@Z		unclaimed						
+?AddHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QAEXABV?$NiPointer@VNiProperty@@@@@Z		unclaimed						
+?AddNodeHead@?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@IAEXPAV?$NiTListItem@V?$NiPointer@VNiProperty@@@@@@@Z		unclaimed						
+?AddShadows@SceneModel@@QAEXPAVNiAVObject@@@Z	bd940	inlined	0.627	127/128	+FUN_004bd940	~-0x6c		
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?Allocate@?$NiTPointerAllocator@I@@QAEPAXXZ		unclaimed						
+?ApplyShipOptions@SceneModel@@QAEXI@Z	bc5c0	inlined	0.906	127/127	+FUN_004bc5c0			
+?AttachProperty@NiAVObject@@QAEXPAVNiProperty@@@Z		unclaimed						
+?BlendShadowDirection@SceneModel@@QAEXM@Z	bd7a0	match	0.435	76/71				
+?ClearValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@MAEXPAV?$NiTMapItem@IV?$NiPointer@VSceneModelAnimation@@@@@@@Z		unclaimed						
+?CreateFreeMem@?$NiTAbstractPoolAllocator@I@@SAXXZ		unclaimed						
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DeleteItem@?$NiTPointerMap@IV?$NiPointer@VSceneModelAnimation@@@@@@UAEXPAV?$NiTMapItem@IV?$NiPointer@VSceneModelAnimation@@@@@@@Z		unclaimed						
+?DressPlayerInRags@@YAXPAVSceneModel@@H@Z	bd520	match	0.605	66/63				
+?DressPlayerModel@@YAXPAVSceneModel@@W4eRank@@W4eNation@@H@Z	bcd90	match	0.528	542/557		~-0xc		
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?FindShadowCasters@SceneModel@@QAEXPAVNiAVObject@@@Z	bd880	inlined	0.945	73/73	+FUN_004bd880			
+?GetAllocatedSize@?$NiTArray@PAUSceneModelShadow@@@@QBEIXZ		unclaimed						
+?GetArrayCount@NiNode@@QBEIXZ		unclaimed						
+?GetAt@?$NiTArray@PAUSceneModelShadow@@@@QBEABQAUSceneModelShadow@@I@Z		unclaimed						
+?GetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QBEABQAVMap@NiTexturingProperty@@I@Z		unclaimed						
+?GetAt@?$NiTArray@PAVShaderMap@NiTexturingProperty@@@@QBEABQAVShaderMap@NiTexturingProperty@@I@Z		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEABV?$NiPointer@VNiAVObject@@@@I@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QBE_NIAAV?$NiPointer@VSceneModelAnimation@@@@@Z		unclaimed						
+?GetAt@NiNode@@QBEPAVNiAVObject@@I@Z		unclaimed						
+?GetBaseMap@NiTexturingProperty@@QAEPAVMap@1@XZ		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetDecalMap@NiTexturingProperty@@QAEPAVMap@1@I@Z		unclaimed						
+?GetDecalMapCount@NiTexturingProperty@@QBEIXZ		unclaimed						
+?GetDefaultKFPath@NiKFMTool@@QBEPBDXZ		unclaimed						
+?GetDefaultNIFPath@NiKFMTool@@QBEPBDXZ		unclaimed						
+?GetDefaultPaths@NiKFMTool@@QBE_NXZ		unclaimed						
+?GetFilename@NiSourceTexture@@QBEPBDXZ		unclaimed						
+?GetModelPath@NiKFMTool@@QBEPBDXZ		unclaimed						
+?GetModelRoot@NiKFMTool@@QBEPBDXZ		unclaimed						
+?GetName@NiObjectNET@@QBEPBDXZ		unclaimed						
+?GetParent@NiAVObject@@QAEPAVNiNode@@XZ		unclaimed						
+?GetRTTI@NiAlphaProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiVertexColorProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRotate@NiAVObject@@QBEABVNiMatrix3@@XZ		unclaimed						
+?GetShaderMap@NiTexturingProperty@@QAEPAVShaderMap@1@I@Z		unclaimed						
+?GetSize@?$NiTArray@PAUSceneModelShadow@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAVShaderMap@NiTexturingProperty@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEIXZ		unclaimed						
+?GetTexture@Map@NiTexturingProperty@@QBEPAVNiTexture@@XZ		unclaimed						
+?GetTextureIndex@Map@NiTexturingProperty@@QBEIXZ		unclaimed						
+?GetValue@NiStringExtraData@@QBEPBDXZ		unclaimed						
+?HeadingToRadians@@YAMH@Z		unclaimed						
+?HideNode@SceneModel@@QAE_NPBD_N@Z	bc210	inlined	0.955	22/22	+FUN_004bc210			
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsKeysEqual@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@MBE_NII@Z		unclaimed						
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?IsKindOf@NiObject@@SA_NPBVNiRTTI@@PBV1@@Z		unclaimed						
+?KeyToHashIndex@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@MBEII@Z		unclaimed						
+?Length@NiPoint3@@QBEMXZ		unclaimed						
+?Load@SceneModel@@QAEXPBDIPAVNiNode@@HHHHIHHHH@Z	bdca0	match	0.193	90/86		~-0x28 ~+0x30		
+?LoadAnimations@@YAXPAVSceneModel@@IZZ	be140	match	0.525	210/228				
+?LoadKfmFile@SceneModel@@QAE_NPBD@Z	be0c0	match	0.961	52/50				
+?LoadNifFile@SceneModel@@QAE_NPBD@Z	bdfc0	match	0.717	96/91		~+0x4		
+?LoadQuad@SceneModel@@QAE_NPBDHHHHIEHHHH@Z	be3f0	inlined+	0.503	481/481	-Map -SetAt +FUN_004aad20	~-0x1c		via FUN_004aad20: Map, SetAt; ins 481/481, expected +29
+?LoadText@SceneModel@@QAE_NPBDI@Z	bde20	match	0.621	90/84		~-0x4 ~+0x8		
+?Lock@NiCriticalSection@@QAEXXZ		unclaimed						
+?NewItem@?$NiTPointerMap@IV?$NiPointer@VSceneModelAnimation@@@@@@UAEPAV?$NiTMapItem@IV?$NiPointer@VSceneModelAnimation@@@@@@XZ		unclaimed						
+?NiSqrt@@YAMM@Z		unclaimed						
+?OnBackgroundLoaded@SceneModel@@SAXPAVSceneModelLoad@@@Z	bdf20	match	0.577	50/54				
+?QueueShadows@SceneModel@@QAEXXZ	bdaa0	match	0.510	51/47		~-0x4		
+?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QAEXXZ		unclaimed						
+?RemoveAtAndFill@?$NiTArray@PAUSceneModelShadow@@@@QAEPAUSceneModelShadow@@I@Z		unclaimed						
+?RemoveShadow@FShadowManager@@QAEXPAUSceneModelShadow@@@Z	c30a0	match	0.250	36/36				
+?RemoveShadow@SceneModel@@QAE_NPAVNiAVObject@@@Z	bdb30	match	0.595	57/54				
+?RemoveTrail@SceneModel@@QAE_NPAVNiAVObject@@@Z	bdc40	match	0.620	37/34		~+0x4		
+?SetAlphaBlending@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetAlphaTesting@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetApplyMode@NiTexturingProperty@@QAEXW4ApplyMode@1@@Z		unclaimed						
+?SetAt@?$NiTArray@PAUSceneModelShadow@@@@QAEXIABQAUSceneModelShadow@@@Z		unclaimed						
+?SetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QAEXIABQAVMap@NiTexturingProperty@@@Z		unclaimed						
+?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QAEXIV?$NiPointer@VSceneModelAnimation@@@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAUSceneModelShadow@@@@QAEIIABQAUSceneModelShadow@@@Z		unclaimed						
+?SetBaseClampMode@NiTexturingProperty@@QAEXW4ClampMode@1@@Z		unclaimed						
+?SetBaseFilterMode@NiTexturingProperty@@QAEXW4FilterMode@1@@Z		unclaimed						
+?SetBaseTexture@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetBit@NiAlphaProperty@@AAEX_NG@Z		unclaimed						
+?SetClampMode@Map@NiTexturingProperty@@QAEXW4ClampMode@2@@Z		unclaimed						
+?SetCopperPlating@SceneModel@@QAEXE@Z	bc740	inlined	0.969	32/32	+FUN_004bc740			
+?SetCottonSails@SceneModel@@QAEXE@Z	bc790	inlined	0.966	29/29	+FUN_004bc790			
+?SetCrewNation@SceneModel@@QAEXPBD@Z	bc990	inlined	0.686	18/17	+FUN_004bc990			
+?SetDestBlendMode@NiAlphaProperty@@QAEXW4AlphaFunction@1@@Z		unclaimed						
+?SetDetailMap@NiTexturingProperty@@QAEXPAVMap@1@@Z		unclaimed						
+?SetField@NiAlphaProperty@@AAEXGGG@Z		unclaimed						
+?SetFilterMode@Map@NiTexturingProperty@@QAEXW4FilterMode@2@@Z		unclaimed						
+?SetFlagTexture@SceneModel@@QAEXPBDH@Z	bc950	inlined	0.884	22/21	+FUN_004bc950			
+?SetHullDamage@SceneModel@@QAEXH@Z	bcac0	match	0.389	36/36		~+0x4		
+?SetHullNation@SceneModel@@QAEXPBD@Z	bc9c0	inlined	0.686	18/17	+FUN_004bc9c0			
+?SetHullShader@SceneModel@@QAEX_N@Z	bcd00	inlined	0.941	17/17	+FUN_004bcd00			
+?SetLightingMode@NiVertexColorProperty@@QAEXW4LightingMode@1@@Z		unclaimed						
+?SetLowDetailModel@SceneModel@@QAE_NPBD@Z	bdd90	match	0.368	57/57		~-0x8 ~+0x4		
+?SetModelLightDirection@@YAXPAVSceneModel@@VNiPoint3@@@Z	bd700	match	0.305	51/54		~-0x10		
+?SetNoSorter@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetPennantNation@SceneModel@@QAEXPBD@Z	bc9f0	inlined	0.686	18/17	+FUN_004bc9f0			
+?SetQuadColour@@YAXPAVSceneModel@@I@Z	bd600	match	0.280	26/24				
+?SetQuadTexture@@YAXPAVSceneModel@@PAVNiTexture@@@Z	bd640	match	0.768	73/65		~-0x4		
+?SetSailDamage@SceneModel@@QAEXH@Z	bca60	match	0.559	34/34		~+0x4		
+?SetSailEmblems@SceneModel@@QAEXPBD@Z	bca20	inlined	0.727	23/21	+FUN_004bca20			
+?SetSailSpread@SceneModel@@QAEXH@Z	bcb60	match	0.554	58/54		~+0x4		
+?SetShipNation@SceneModel@@QAEXPBD_N1@Z	bc7e0	inlined	0.773	146/123	+FUN_004bfbf0	~-0x8 ~+0xc		
+?SetSize@?$NiTArray@PAUSceneModelShadow@@@@QAEXI@Z		unclaimed						
+?SetSourceMode@NiVertexColorProperty@@QAEXW4SourceVertexMode@1@@Z		unclaimed						
+?SetSrcBlendMode@NiAlphaProperty@@QAEXW4AlphaFunction@1@@Z		unclaimed						
+?SetTestMode@NiAlphaProperty@@QAEXW4TestFunction@1@@Z		unclaimed						
+?SetTestRef@NiAlphaProperty@@QAEXE@Z		unclaimed						
+?SetTexture@Map@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetUpTrail@SceneModel@@QAEXPAVNiAVObject@@@Z	bdbc0	match	0.505	46/49				
+?SetValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@MAEXPAV?$NiTMapItem@IV?$NiPointer@VSceneModelAnimation@@@@@@IV?$NiPointer@VSceneModelAnimation@@@@@Z		unclaimed						
+?SetWarColours@SceneModel@@QAEX_N@Z	bc450	inlined	0.880	127/123	+FUN_004bc450			
+?SetZRotation@SceneModel@@QAEXH@Z	bcd30	inlined	0.964	28/28	+FUN_004bcd30			
+?ShowRopes@SceneModel@@QAEX_N@Z	bcb20	match	0.711	23/22		~+0x4		
+?TurnSailsWithMainSail@SceneModel@@QAEXXZ	bcc10	match	0.626	85/78				
+?Type@NiAlphaProperty@@UAEHXZ		unclaimed						
+?Type@NiVertexColorProperty@@UAEHXZ		unclaimed						
+?Unitize@NiPoint3@@QAEMXZ		unclaimed						
+?Unlock@NiCriticalSection@@QAEXXZ		unclaimed						
+?sqrt@@YAMM@Z		unclaimed						
+_sqrtf		unclaimed						

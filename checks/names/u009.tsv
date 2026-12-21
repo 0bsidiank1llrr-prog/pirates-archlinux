@@ -1,0 +1,17 @@
+15860	func	Dance	IDA's name; params from the caller dd82 (beauty = daughterBeauty % 4, 1, city) and the body	Dance
+322a50	data	s_dancePatterns	10 x 8 signed bytes read as [pattern * 8 + step] for dancer 0's step; values 0..6	DAT_00722a50
+322aa0	data	s_danceBeatsPerBar	initial 3; 4 for the Spanish practice ballroom or 1 in 3+ on the dice; the modulus of every beat test	INT_00722aa0
+32c778	data	s_bDanceFlourishPending	set by the input loop for the right key early / late in the step; turned into flag 8 of dancers 0 and 1 one beat into the bar	INT_0072c778
+32c780	data	s_dancers	18 x 0x30 bytes cleared by rep stosd 0xd8; role, end x / y, x / y, facing, end facing, step, time, pressed, next step, flags	DAT_0072c780
+4ca910	data	s_bDanceHints	set while score < 5 on difficulty 0 / 1, cleared over 500 / (difficulty + 1); one of the conditions for the keypad highlight	INT_008ca910
+4ca914	data	s_bDanceHideCulled	tracks the culled bit Dance sets / clears on the ballroom's dance_hide_01 by the camera heading	CHAR_00h_008ca914
+4ed510	data	g_musicPositionMs	minus 4ca90c is the dance's music time, compared with the cue times; the start wait waits for it to move	INT_008ed510
+4ca90c	data	g_musicStartMs	only read (Dance); subtracted from 4ed510	INT_008ca90c
+4c7348	data	g_danceMusicSound	the sound handle in the dance music's StartMusicTrack (0x11) and ResumeSoundB (0x1d) commands; FUN_004a7610 stops it	DAT_008c7348
+3268dc	data	g_timedEffects	the list RemoveTimedEffectsOfModel (ab180) walks inline in Dance and SceneModel's destructor; GameGlobals has it as g_pUnkInputDevice	PTR_PTR_007268dc
+325fd8	data	g_bCrewModelHasPirateNation	8 bools {0,1,1,1,1,0,1,0} indexed by CreateCrewModel's kind (82a00); Dance reads [0] (governor) and [7] (butler) for the nation clamp	DAT_00725fd8
+bbea0	func	?BlendAnimation@SceneModel@@QAEPAV1@HHH@Z	body: this in EDI, animation in EAX, time ms and weight % on the stack (ret 8); GetAnimation, fmod of the time by its length, ba4f0 with weight * 0.01; returns this	FUN_004bbea0
+82200	proto	SceneModel* FUN_00482200(int cityIndex, int nation, int a3)	body: nation in EAX (switch over gov_s/e/f/d), city in ECX (variant city % 3 + 1), one stack argument; returns the new SceneModel	FUN_00482200
+826a0	proto	SceneModel* FUN_004826a0(int nation)	body: nation in EAX (switch over butler kfm / dds); returns the new SceneModel	FUN_004826a0
+a77e0	proto	void FUN_004a77e0(int score, int beauty)	body: score in EAX (from 5 up), ECX passed on as FUN_004889c0's last argument	FUN_004a77e0
+be140	proto	void FUN_004be140(SceneModel* model, int a2)	body: cdecl, logs the model's .kfm settings (ModelPath, ModelRoot, DefaultPaths) to the Object3D remarks	FUN_004be140

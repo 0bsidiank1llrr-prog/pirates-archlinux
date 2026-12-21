@@ -1,0 +1,4 @@
+?WordWrap@@YAHHH@Z	879f0	was WordWrap (u060, town/TownScene)
+?TruncateTextToLine@@YA_NH@Z	87ce0	was FUN_00487ce0; width in EAX
+?WordWrapToThreeLines@@YAHH@Z	87e90	was UnkDisplayMessage1; width in ECX
+?TruncateTextToWidth@@YA_NHPAVFFont@@@Z	87fd0	was FUN_00487fd0

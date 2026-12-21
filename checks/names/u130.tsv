@@ -1,0 +1,118 @@
+#rva	kind	name	evidence	old name
+127000	func	OutputSoundRemarksF3	remark in the group at 3265e4 ("Sound")	OutputSoundRemarksF3
+127040	func	AudioSystem::AudioSystem	stores vtable 312e08, settings, vectors, five groups, new driver (vtable 313068), Clear	FUN_00527040
+1271b0	func	AudioSystem::`scalar deleting destructor'	vtable slot 26	FUN_005271b0
+1271d0	func	AudioSystem::~AudioSystem	Shutdown, deletes the driver, member destructors	FUN_005271d0
+127300	func	AudioSystem::Clear	frees the tables, zeroes every list and counter; called by the constructor and Shutdown	FUN_00527300
+127540	func	AudioSystem::Init	slot 0: strings "Initializing audio system...", "Successfully initialized audio system."	FUN_00527540
+1276f0	func	AudioSettings::operator=	compiler-generated copy (String assignment inlined)	FUN_005276f0
+1277f0	func	AudioSystem::InitListener	slot 1: listener slot 0 with default parameters; Init calls it when 3D is used	FUN_005277f0
+1278a0	func	AudioSystem::Shutdown	slot 2: the reverse of Init; AudioManager::Shutdown calls it	FUN_005278a0
+127950	func	AudioSystem::ShutdownListener	slot 3: listener slot 1, then its deleting destructor	FUN_00527950
+127980	func	AudioSystem::Update	slot 4: timeGetTime clock, listener, scapes, music, groups, sounds	FUN_00527980
+127a60	func	AudioSystem::GetTime	slot 5	FUN_00527a60
+127a70	func	AudioSystem::IsInitialised	slot 6	FUN_00527a70
+127a80	func	AudioSystem::GetVoiceStats	slot 7: copies the 0x28 bytes at +0x264	FUN_00527a80
+127ac0	func	AudioSystem::SetRolloffFactor	slot 8: driver slot 7 (12dc30, AIL_set_3D_rolloff_factor)	FUN_00527ac0
+127af0	func	AudioSystem::AcquireSoundData	soundId in EAX: -2 the last loaded, streamed made new, loaded reused, dynamic made new; AddRef (slot 11)	FUN_00527af0
+127cc0	func	AudioSystem::ReleaseSoundData	data slot 12 (Release), marks +0x114 when no loaded context needs it	FUN_00527cc0
+127d30	func	FindSoundFile	copies the name or the asset entry path (FindAsset) into 8ca540	FUN_00527d30
+127db0	func	AudioSystem::FreeCache	walks the cache at +0x56c from the back for data with no references, marks it, until the bytes are freed	FUN_00527db0
+127eb0	func	AudioSystem::MoveToCacheFront	erase from the cache, insert at its front	FUN_00527eb0
+127f40	func	AudioSystem::LoadContext	u069/u071 name; adds the context bit to +0x558	FUN_00527f40
+1280d0	func	AudioSystem::UnloadContexts	u069 name	FUN_005280d0
+128150	func	AudioSystem::ResetMusic	the music player's reset behind the initialised check	FUN_00528150
+1289f0	func	Sound3DParams::~Sound3DParams	releases the NiPointer at +0x98	FUN_005289f0
+128f60	func	AudioSystem::AddSound2D	counts (+0x270 / +0x280 by slot 32), push_back to +0x580; Sound2D 130980 calls it	FUN_00528f60
+128fe0	func	AudioSystem::RemoveSound2D	groups 12c550, erase from +0x580, counts	FUN_00528fe0
+129090	func	AudioSystem::AddSoundData	counts, push_back to +0x55c, AddToCache for load type 1; SharedSoundData::Init (12ca50) calls it	FUN_00529090
+129120	func	AudioSystem::RemoveSoundData	SharedSoundData::Unload (12ccf0) calls it	FUN_00529120
+1291a0	func	AudioSystem::AddToCache	FreeCache past the limit at settings +0x48, insert at the front, +0x57c += size	FUN_005291a0
+129200	func	AudioSystem::RemoveFromCache	erase, +0x57c -= size	FUN_00529200
+129260	func	AudioSystem::AddSound3D	counts (+0x274 / +0x284), push_back to +0x590	FUN_00529260
+1292e0	func	AudioSystem::RemoveSound3D	the groups' 3D lists inline, erase from +0x590, counts	FUN_005292e0
+1293c0	func	AudioSystem::CreateSound2D	slot 9: pool 8ed54c; 1293e0 is its second half	FUN_005293c0
+1293e0	func	AudioSystem::CreateSound2D (second half)	the slot's jump target after the initialised check	FUN_005293e0
+129400	func	AudioSystem::CreateSound3D	slot 10: pool 8ed56c	FUN_00529400
+129420	func	AudioSystem::CreateSound3D (second half)	jump target	FUN_00529420
+129440	func	AudioSystem::DestroyFinishedSounds	slot 11: sounds whose slot 22 is true: scape bookkeeping, music tracks, slot 0	FUN_00529440
+129610	func	AudioSystem::FreeUnloadedSoundData	slot 12: data with +0x114 set and no references: slot 1	FUN_00529610
+129660	func	AudioSystem::CreateSoundData	slot 13: pool 8ed51c	FUN_00529660
+129680	func	AudioSystem::CreateSoundData (second half)	jump target	FUN_00529680
+1296a0	func	AudioSystem::GetListener	slot 14: new AudioListener (0x2c, 130260) on first use	FUN_005296a0
+1296e0	func	AudioSystem::SetVolume	slot 15: clamp to +0x5a0, every sound re-applies its volume (slots 25, 24)	FUN_005296e0
+1297c0	func	AudioSystem::GetVolume	slot 16	FUN_005297c0
+129800	func	AudioSystem::SetSecondaryVolume	slot 17: clamp to +0x5a4	FUN_00529800
+129880	func	AudioSystem::GetSecondaryVolume	slot 18	FUN_00529880
+1298c0	func	AudioSystem::StopSoundScapes	slot 19: 12fee0 on the scapes, slot 11 of every sound	FUN_005298c0
+129940	func	AudioSystem::Pause	slot 20	FUN_00529940
+129a10	func	AudioSystem::Resume	slot 21	FUN_00529a10
+129aa0	func	AudioSystem::GetDopplerFactor	slot 22: settings +0x3c	FUN_00529aa0
+129ab0	func	AudioSystem::SetDopplerFactor	slot 23: driver slot 8 (12dc50, AIL_set_3D_doppler_factor)	FUN_00529ab0
+129ad0	func	AudioSystem::GetDistanceFactor	slot 24: settings +0x40 (u132: what driver slot 6 hands to AIL_set_3D_distance_factor)	FUN_00529ad0
+129ae0	func	AudioSystem::SetDistanceFactor	slot 25: driver slot 6 (12dc10, AIL_set_3D_distance_factor)	FUN_00529ae0
+129b00	func	AudioSystem::AllocSoundMemory	operator new of size + 16, aligned to 16, counted in +0x290	FUN_00529b00
+12bc30	func	??0Sound3DParams@@QAE@XZ	compiler: out-of-line copy of the inline constructor (audio/Sound.h); EAX = this: settings (12bc70), node NULL, Reset (12bd90)	FUN_0052bc30
+12be40	func	??0Sound2DParams@@QAE@XZ	compiler: out-of-line copy of the inline constructor (audio/Sound.h); ESI = this: volume 1, pan 0.5, then 12bea0	FUN_0052be40
+12f5d0	func	?StopAll@MusicPlayer@@QAE_NXZ	EAX = player: slot 23 (Stop, true) of each track still its sound	FUN_0052f5d0
+12f640	func	?Update@MusicPlayer@@QAEXXZ	ESI = player	FUN_0052f640
+12fc20	func	?IsPlaying@MusicPlayer@@QAE_NXZ	EAX = player: slot 16 or 17 of either track	FUN_0052fc20
+12fe10	func	?TaperFor@MusicPlayer@@QAEXM@Z	ESI = player: raises +0x28 to now + seconds + 1	FUN_0052fe10
+12fe60	func	?Reset@SoundScapeSet@@QAE_NXZ	EAX = set: ten instances to empty; returns true	FUN_0052fe60
+12fee0	func	?Clear@SoundScapeSet@@QAEXXZ	the same code as 12fe60	FUN_0052fee0
+12ff60	func	?AudioError@@YA_NPBDZZ	vsnprintf, report; Init returns its result	FUN_0052ff60
+12ffc0	func	?AudioReport@@YAXPBDZZ	vsnprintf, report	FUN_0052ffc0
+130090	func	?clear@?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXXZ	library: list<string>::clear (EDI = list), on 8ed53c	FUN_00530090
+130260	func	??0AudioListener@@QAE@XZ	ESI = this; stores vtable 313238	FUN_00530260
+12ca50	func	?Init@SharedSoundData@@UAE_NHHHPBD@Z	slot 2: calls AddSoundData (129090)	FUN_0052ca50
+12ccf0	func	?Unload@SharedSoundData@@UAEXXZ	slot 3: calls RemoveSoundData (129120)	FUN_0052ccf0
+12d4a0	func	?GetData@SharedSoundData@@UAEPAXH@Z	slot 4: the data of a variant (+8 + 4 * variant)	FUN_0052d4a0
+12cf60	func	?GetSize@SharedSoundData@@UAEIXZ	slot 6: bytes, summed into the cache size	FUN_0052cf60
+12d480	func	?GetSoundId@SharedSoundData@@UAEHXZ	slot 7	FUN_0052d480
+12d470	func	?IsStreamed@SharedSoundData@@UAE_NXZ	slot 8	FUN_0052d470
+12d460	func	?GetLoadType@SharedSoundData@@UAEHXZ	slot 9: compared with 1 (dynamic)	FUN_0052d460
+12d450	func	?GetRefCount@SharedSoundData@@UAEHXZ	slot 10	FUN_0052d450
+12cd80	func	?AddRef@SharedSoundData@@UAEXXZ	slot 11	FUN_0052cd80
+12cd90	func	?Release@SharedSoundData@@UAEXXZ	slot 12	FUN_0052cd90
+3265e4	data	g_soundRemarkGroup	OutputSoundRemarksF3 passes it to OutputRemarksVF	PTR_s_Sound_007265e4
+4ca540	data	g_soundFilePath	FindSoundFile's static result; LoadContext copies file names through it	DAT_008ca540
+4ed51c	data	?g_soundDataPool@@3V?$SoundPool@VSharedSoundData@@@@A	Init grows it by 100, CreateSoundData allocates from it	DAT_008ed51c
+4ed53c	data	?g_audioLog@@3V?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@A	Shutdown clears it (130090); nodes hold a std::string	DAT_008ed53c
+4ed54c	data	?g_sound2DPool@@3V?$SoundPool@VSound2D@@@@A	CreateSound2D	DAT_008ed54c
+4ed56c	data	?g_sound3DPool@@3V?$SoundPool@VSound3D@@@@A	CreateSound3D	DAT_008ed56c
+	field	AudioSystem.m_driver	+4: new AudioDriver (vtable 313068) in the constructor; was the global g_pAudioDriver (4ecd7c)	g_pAudioDriver
+	field	AudioSystem.m_settings	+0x214: Init copies the settings there (1276f0); a1230 resets it	m_unk009 padding
+	field	AudioSystem.m_stats	+0x264: GetVoiceStats copies 10 dwords	m_unk009 padding
+	field	AudioSystem.m_bytesAllocated	+0x290: 64-bit sum in AllocSoundMemory	
+	field	AudioSystem.m_scapes	+0x298: ten 0x40 instances; Update calls 133a60 on each	
+	field	AudioSystem.m_loadedContexts	+0x558: LoadContext adds the bit, UnloadContexts sets the keep mask	m_unk558
+	field	AudioSystem.m_loadedSounds	+0x55c: vector of SoundData	
+	field	AudioSystem.m_cache	+0x56c: dynamic data, most recent first	
+	field	AudioSystem.m_cacheSize	+0x57c	
+	field	AudioSystem.m_sounds2D	+0x580	
+	field	AudioSystem.m_sounds3D	+0x590	
+	field	AudioSystem.m_volume	+0x5a0: slots 15/16	
+	field	AudioSystem.m_unk5A4	+0x5a4: slots 17/18	
+	field	AudioSystem.m_listener	+0x5a8: slot 14	
+	field	AudioSystem.m_groups	+0x5ac: five SoundGroups of 0x4c	
+	field	AudioSettings.m_clock	+0: Update's timeGetTime seconds	m_unk0
+	field	AudioSettings.m_time	+4: GetTime	m_unk4
+	field	AudioSettings.m_use3D	+8: driver Init / Shutdown open and close the 3D provider with it; listener	m_unk8
+	field	AudioSettings.m_bits	+0x2c: driver Init's second argument, 16	m_unk2C
+	field	AudioSettings.m_dopplerFactor	+0x3c: slots 22/23, driver slot 8 is AIL_set_3D_doppler_factor	m_unk3C
+	field	AudioSettings.m_cacheLimit	+0x48: AddToCache's limit	m_unk48
+	field	AudioSettings.m_paused	+0x4c: Pause / Resume, Update	m_unk4C
+	field	SoundGroup.m_active	+0x32	m_unk32
+	field	SoundGroup.m_scape	+0x20: 12c170 stores m_soundScapes + id * 0x5c	
+	field	SoundData.m_unloadPending	+0x114	
+	field	SoundData.m_length	+0x108: AcquireSoundData resets the offset past it	
+	type	SharedSoundData	vtable 312f28 (13 slots), pool 8ed51c	
+	type	AudioDriverBase	vtable 313150	
+	type	SoundScapeSet	+0x298 of the audio system	
+	type	Sound2DParams	12be40	
+	type	Sound3DParams	12bc30	
+	type	Sound3DSettings	12bc70	
+	type	SoundMemory	12be00	
+	type	SoundPool	the pools at 8ed51c, 8ed54c, 8ed56c	
+	type	AudioListenerParams	1277f0	
+	type	eSoundLoadType	LoadContext skips 1 and 2; AcquireSoundData	

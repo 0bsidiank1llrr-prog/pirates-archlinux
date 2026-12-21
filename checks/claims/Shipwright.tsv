@@ -1,0 +1,21 @@
+?OnEvent@ShipwrightListener@@UAE_NPAVFxWidget@@HHH@Z	d5910	u095's range
+??0Shipwright@@QAE@HH@Z	d5a50	u095's range; was VisitShipwrightCore
+??1Shipwright@@QAE@XZ	d5b90	u095's range
+?Open@Shipwright@@QAEXXZ	d5bd0	u095's range
+?Close@Shipwright@@QAEXXZ	d6330	u095's range; d65b4 is its tail (the audio command)
+?Run@Shipwright@@QAEXXZ	d6600	was InteractWithShipwright
+?MoveSelectionDown@Shipwright@@QAEX_N00@Z	d8090	u096
+?MoveSelectionUp@Shipwright@@QAEX_N00@Z	d8270	u096
+?Select@Shipwright@@QAEXH@Z	d84c0	u096
+?SelectShip@Shipwright@@QAEXH@Z	d8570	u096
+?UpdateButtons@Shipwright@@QAEXXZ	d86d0	u096
+?GetShipRepairCost@@YAHHH@Z	d8960	u096
+?GetShipSalePrice@@YAHHH@Z	d8a90	u096
+?GetShipUpgradeCost@@YAHHH@Z	d8b30	u096
+?GetShipwrightButtonModel@@YA?AV?$BasicString@D@@HH@Z	d8ba0	u096
+?GetShipwrightButtonName@@YA?AV?$BasicString@D@@H@Z	d8c30	u096
+?GetShipButtonName@@YA?AV?$BasicString@D@@HH@Z	d8cb0	u096
+?GetShipButtonModel@@YA?AV?$BasicString@D@@H@Z	d8da0	u096
+?GetShipwrightButtonPlace@@YAXHPAH00@Z	d8e70	u096
+?DrawShipwrightScene@@YAXXZ	d9040	u096
+?GetUpgradeButtonModel@@YA?AV?$BasicString@D@@H@Z	d93f0	u096

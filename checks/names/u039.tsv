@@ -1,0 +1,20 @@
+59f80	func	ReadTextAssetLines	body: a TextFileStream on the path, OpenText (Open, DetectEncoding, LoadText), ReadTextLines, Close	FUN_00459f80
+5a120	func	FliesCaptainsFlag	body: false below 8 (the fleet); SF_HasVillain, or SF_HasTopPirate with topPirateOwner 1..9; callers pass it as bc7e0's "skip the nation flag" argument	FUN_0045a120
+5a160	func	UpdateDolphins	body: three records driven by g_dolphinModel (dolphin.kfm, u016) and g_dolphinSplashModel (fx_dolphin_splash.nif); called by the sailing loop	FUN_0045a160
+5a7c0	func	DrawMapBowFroth	body: the world-map twin of battle's DrawBowFroth (76630): "Dummy_bowfroth", scale * 1.5, the bow wave lowered by 3256d8[kind]; skipped for the flagship with GF_InLandingParty	FUN_0045a7c0
+5a940	func	UpdateShipWake	body: Animate, DrawMapBowFroth, then g_shipWakes[ship] (new ShipWake, Update) and g_shipWakeAges[ship]	FUN_0045a940
+5aa10	func	GetShipModel	body: ship type in EAX, % 9 the kind; looks up (assign 0) or assigns (1) a slot of the 20 clones	FUN_0045aa10
+5ac10	func	ReleaseShipModels	body: deletes the slots' models (virtual dtor, 1), clears kinds / owners / models, then the owners -> last owners step	UnkResetDataBeforeShipBattle
+5ac90	func	FireMapShot	body: takes a free slot of the 32 at 477060, heading from the vector, arc test, flight frames = rough distance / 50, sound 2 at 20 high; returns the slot or -1	FUN_0045ac90
+5ae30	func	UpdateMapShots	body: flies, draws (ball, smoke trail, shadow, muzzle fire), tests ships 0..3 with ModelsCollide, then splash / dust / impact by where it came down	FUN_0045ae30
+4b96b8	data	g_shipModelUsedTicks	body: g_sailingFrameCount stored when GetShipModel gives the slot out; a free slot older than g_sailingFrameCount - 40 is reused	DAT_008b96b8
+4b9730	data	g_shipModelLastOwners	body: copy of g_shipModelOwners at the start of each frame (u048, u051 inline the copy)	g_unkShipIndexes2
+4b97a8	data	g_shipModelOwners	body: the ship index GetShipModel gave the slot to, -1	g_unkShipIndexes
+4b9820	data	g_shipModelKinds	body: type % 9 of the slot's clone, -1 empty	g_unkShipClasses
+4b9870	data	g_shipModels	body: g_shipTypeModels[kind].Clone(false), deleted on reuse	INT_ARRAY_008b9870
+4b9900	data	g_dolphins	body: 3 x 36 bytes; UpdateDolphins	DAT_008b9900
+4cc558	data	g_dolphinModel	string: dolphin.kfm (u016's loader)	DAT_008cc558
+4dd280	data	g_dolphinSplashModel	string: fx_dolphin_splash.nif (u048's loader)	DAT_008dd280
+4cdb18	data	g_dustImpactModel	string: fx_dust_impact.nif (u016's loader)	DAT_008cdb18
+3256d8	data	g_sideFrothDepths	body: subtracted from the froth node's z for g_sideFrothModels[kind]; follows g_sideFrothScales	DAT_007256d8
+477060	data	g_mapShots	body: 32 x 36 bytes, FireMapShot / UpdateMapShots; EnterPort and the sailing loop clear it	g_unkPortEntryTable

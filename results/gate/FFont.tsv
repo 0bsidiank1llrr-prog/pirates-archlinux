@@ -1,0 +1,180 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$BasicString@G@@QAE@XZ		unclaimed						
+??0?$NiPointer@VNiAlphaProperty@@@@QAE@PAVNiAlphaProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiProperty@@@@QAE@PAVNiProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiSourceTexture@@@@QAE@PAVNiSourceTexture@@@Z		unclaimed						
+??0?$NiPointer@VNiTexturingProperty@@@@QAE@PAVNiTexturingProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiTriShape@@@@QAE@PAVNiTriShape@@@Z		unclaimed						
+??0?$NiPointer@VNiTriShapeDynamicData@@@@QAE@PAVNiTriShapeDynamicData@@@Z		unclaimed						
+??0?$NiPointer@VNiVertexColorProperty@@@@QAE@PAVNiVertexColorProperty@@@Z		unclaimed						
+??0?$NiTMap@GPAUFontGlyph@@@@QAE@I@Z		unclaimed						
+??0?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@QAE@I@Z		unclaimed						
+??0AssetStream@@QAE@XZ		unclaimed						
+??0FFont@@QAE@XZ	108120	match	0.985	33/32				
+??0FFontText@@QAE@PAVFFont@@HVNiColorA@@@Z	10a2d0	match	0.688	49/44		~-0x10 ~+0x18		
+??0FileStream@@QAE@XZ		unclaimed						
+??0FormatPrefs@NiTexture@@QAE@XZ		unclaimed						
+??0NiAlphaProperty@@QAE@XZ		unclaimed						
+??0NiColorA@@QAE@MMMM@Z		unclaimed						
+??0NiPoint2@@QAE@MM@Z		unclaimed						
+??0NiPoint2@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiProperty@@QAE@XZ		unclaimed						
+??0NiVertexColorProperty@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$BasicString@G@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAlphaProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiSourceTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTexturingProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTriShape@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTriShapeDynamicData@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiVertexColorProperty@@@@QAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@UAE@XZ		unclaimed						
+??1AssetStream@@UAE@XZ		unclaimed						
+??1FFont@@QAE@XZ	108190	match	0.875	135/130				
+??1FFontText@@QAE@XZ	10a350	match	0.959	38/35				
+??1FileStream@@UAE@XZ		unclaimed						
+??1NiProperty@@UAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??4?$NiPointer@VNiAlphaProperty@@@@QAEAAV0@PAVNiAlphaProperty@@@Z		unclaimed						
+??4?$NiPointer@VNiProperty@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiSourceTexture@@@@QAEAAV0@PAVNiSourceTexture@@@Z		unclaimed						
+??4?$NiPointer@VNiTexture@@@@QAEAAV0@PAVNiTexture@@@Z		unclaimed						
+??4?$NiPointer@VNiTexturingProperty@@@@QAEAAV0@PAVNiTexturingProperty@@@Z		unclaimed						
+??4?$NiPointer@VNiTriShape@@@@QAEAAV0@PAVNiTriShape@@@Z		unclaimed						
+??4?$NiPointer@VNiTriShapeDynamicData@@@@QAEAAV0@PAVNiTriShapeDynamicData@@@Z		unclaimed						
+??4?$NiPointer@VNiVertexColorProperty@@@@QAEAAV0@PAVNiVertexColorProperty@@@Z		unclaimed						
+??8?$NiPointer@VNiTriShape@@@@QBE_NPAVNiTriShape@@@Z		unclaimed						
+??8NiColorA@@QBE_NABV0@@Z		unclaimed						
+??9NiColorA@@QBE_NABV0@@Z		unclaimed						
+??B?$NiPointer@VNiAlphaProperty@@@@QBEPAVNiAlphaProperty@@XZ		unclaimed						
+??B?$NiPointer@VNiGeometryData@@@@QBEPAVNiGeometryData@@XZ		unclaimed						
+??B?$NiPointer@VNiPixelData@@@@QBEPAVNiPixelData@@XZ		unclaimed						
+??B?$NiPointer@VNiSourceTexture@@@@QBEPAVNiSourceTexture@@XZ		unclaimed						
+??B?$NiPointer@VNiTexturingProperty@@@@QBEPAVNiTexturingProperty@@XZ		unclaimed						
+??B?$NiPointer@VNiTriShape@@@@QBEPAVNiTriShape@@XZ		unclaimed						
+??B?$NiPointer@VNiTriShapeDynamicData@@@@QBEPAVNiTriShapeDynamicData@@XZ		unclaimed						
+??B?$NiPointer@VNiVertexColorProperty@@@@QBEPAVNiVertexColorProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiAlphaProperty@@@@QBEPAVNiAlphaProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiSourceTexture@@@@QBEPAVNiSourceTexture@@XZ		unclaimed						
+??C?$NiPointer@VNiTexturingProperty@@@@QBEPAVNiTexturingProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiTriShape@@@@QBEPAVNiTriShape@@XZ		unclaimed						
+??C?$NiPointer@VNiTriShapeDynamicData@@@@QBEPAVNiTriShapeDynamicData@@XZ		unclaimed						
+??C?$NiPointer@VNiVertexColorProperty@@@@QBEPAVNiVertexColorProperty@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_F?$NiPointer@VNiAlphaProperty@@@@QAEXXZ		unclaimed						
+??_FNiColorA@@QAEXXZ		unclaimed						
+??_G?$NiTMap@GPAUFontGlyph@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@UAEPAXI@Z		unclaimed						
+??_GAssetStream@@UAEPAXI@Z		unclaimed						
+??_GFFont@@QAEPAXI@Z		unclaimed						
+??_GFileStream@@UAEPAXI@Z		unclaimed						
+??_GNiAlphaProperty@@UAEPAXI@Z		unclaimed						
+??_GNiProperty@@UAEPAXI@Z		unclaimed						
+??_GNiVertexColorProperty@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QAEXABV?$NiPointer@VNiProperty@@@@@Z		unclaimed						
+?AddNodeHead@?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@IAEXPAV?$NiTListItem@V?$NiPointer@VNiProperty@@@@@@@Z		unclaimed						
+?AddQuad@FFontText@@QAEXMMMMMMMMVNiColorA@@@Z	10ade0	match	0.139	162/125		~-0xc ~-0x10 ~-0x8 ~+0x24		
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?Append@FFontText@@QAEXPBDVNiColorA@@@Z	108f20	match	0.311	44/46				
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?AttachProperty@NiAVObject@@QAEXPAVNiProperty@@@Z		unclaimed						
+?BuildFontText@@YAXPAVFFont@@VNiPoint3@@PBDHPAVFFontText@@_NVNiColorA@@@Z	108fa0	match	0.374	382/425		~-0xff ~-0x30		
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearValue@?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@MAEXPAV?$NiTMapItem@GPAUFontGlyph@@@@@Z		unclaimed						
+?CountGlyphs@FFont@@QAEIPBD@Z	10a010	match	0.530	43/40				
+?CreateFontFiles@@YAXXZ	cff30	match	0.360	127/112		~+0x0		
+?CreateFontText@@YAPAVFFontText@@PAVFFont@@VNiPoint3@@PBDHVNiColorA@@@Z	108e20	match	0.530	91/90		~-0x28		
+?CreateFromImage@FFont@@QAEXPBDPBG_N@Z	108360	inlined+	0.907	251/267	-Map -SetAt +FUN_004aad20	~-0x1c ~-0x8		via FUN_004aad20: Map, SetAt; ins 251/267, expected +29
+?CreateGeometryGroup@FFont@@QAEXXZ	108340	match	0.556	10/8		~-0x4		
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DeleteItem@?$NiTMap@GPAUFontGlyph@@@@UAEXPAV?$NiTMapItem@GPAUFontGlyph@@@@@Z		unclaimed						
+?DisplayMessage@NiMessageBox@@SAIPBD0PAX@Z		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?EmptyChars@?$BasicString@G@@SAPAGXZ		unclaimed						
+?FindGlyphRow@@YAIPBIIIII@Z	109f90	match	0.321	53/53				
+?GetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QBEABQAVMap@NiTexturingProperty@@I@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@QBE_NGAAPAUFontGlyph@@@Z		unclaimed						
+?GetBound@NiGeometryData@@QAEAAVNiBound@@XZ		unclaimed						
+?GetGlyph@FFont@@QAEPAUFontGlyph@@D@Z	10b1a0	match	0.370	11/16		~-0xff		
+?GetHeight@NiPixelData@@QBEII@Z		unclaimed						
+?GetLength@FileStream@@UAEKXZ		unclaimed						
+?GetManager@NiGeometryGroupManager@@SAPAV1@XZ		unclaimed						
+?GetModelData@NiGeometry@@QBEPAVNiGeometryData@@XZ		unclaimed						
+?GetParent@NiAVObject@@QAEPAVNiNode@@XZ		unclaimed						
+?GetPixelStride@NiPixelData@@QBEIXZ		unclaimed						
+?GetPixels@NiPixelData@@QAEPAEI@Z		unclaimed						
+?GetRTTI@NiAlphaProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiVertexColorProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetSourcePixelData@NiSourceTexture@@QAEPAVNiPixelData@@XZ		unclaimed						
+?GetTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetWidth@NiPixelData@@QBEII@Z		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?Header@?$BasicString@G@@QBEPAUstring@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IntPower@@YAHHH@Z		unclaimed						
+?IsGapColumn@@YA_NPBIIIIIPAI1@Z	109ee0	match	0.200	63/67				
+?IsKeysEqual@?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@MBE_NGG@Z		unclaimed						
+?IsNamed@FFont@@QBE_NPBD@Z	1082d0	match	0.724	58/58		~+0x4		
+?IsOpen@FileStream@@UAE_NXZ		unclaimed						
+?KeyToHashIndex@?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@MBEIG@Z		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?Load@FFont@@QAEXPBD@Z	108670	open	0.343	587/655	-FUN_004fe190 -stream_read -FUN -InterlockedDecrement +FUN_004f4ea0	+0x616774 +0x736464 ~-0x8	-216774 -g_distFromLandMap	unexplained: -FUN -InterlockedDecrement -216774 -g_distFromLandMap +0x616774 +0x736464
+?MarkAsChanged@NiGeometryData@@QAEXG@Z		unclaimed						
+?MeasureText@@YAMPAVFFont@@PBD_N@Z	109500	match	0.285	108/138		~-0xc ~-0xff ~-0x41 ~+0x5		
+?MeasureTextHeight@@YAMPBDPAVFFont@@@Z	1096b0	match	0.760	52/48				
+?NewItem@?$NiTMap@GPAUFontGlyph@@@@UAEPAV?$NiTMapItem@GPAUFontGlyph@@@@XZ		unclaimed						
+?NiMessageBox@@YAIPBD0PAX@Z		unclaimed						
+?ParseMarkup@FFont@@QAEIPBDI_N@Z	10a180	match	0.486	106/112		~-0x8 ~+0xc		
+?ReadGlyphs@FFont@@QAEXPBG_N@Z	109970	open	0.392	346/394	+FUN_0050b150 +??0?$NiTMap	-0x400 +0x746e66 ~-0xc ~-0x2 ~-0xff ~+0x8	-g_distFromLandMap	unexplained: -g_distFromLandMap -0x400 +??0?$NiTMap +0x746e66
+?RemoveAll@?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@QAEXXZ		unclaimed						
+?Reserve@FFontText@@QAEXI_N@Z	10a7c0	match	0.537	361/414				
+?SaveFnt@FFont@@QAEXPBDPBG@Z	109e40	match	0.699	73/70				
+?SetAlphaBlending@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetAlphaTesting@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QAEXIABQAVMap@NiTexturingProperty@@@Z		unclaimed						
+?SetAt@?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@QAEXGPAUFontGlyph@@@Z		unclaimed						
+?SetBaseFilterMode@NiTexturingProperty@@QAEXW4FilterMode@1@@Z		unclaimed						
+?SetBaseTexture@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetBit@NiAlphaProperty@@AAEX_NG@Z		unclaimed						
+?SetCenterAndRadius@NiBound@@QAEXABVNiPoint3@@M@Z		unclaimed						
+?SetColor@FFontText@@QAEXVNiColorA@@@Z	10a3b0	match	0.226	240/237				
+?SetDestBlendMode@NiAlphaProperty@@QAEXW4AlphaFunction@1@@Z		unclaimed						
+?SetField@NiAlphaProperty@@AAEXGGG@Z		unclaimed						
+?SetFilterMode@Map@NiTexturingProperty@@QAEXW4FilterMode@2@@Z		unclaimed						
+?SetLightingMode@NiVertexColorProperty@@QAEXW4LightingMode@1@@Z		unclaimed						
+?SetNoSorter@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetQuadColor@FFontText@@QAEXIVNiColorA@@@Z	10a650	match	0.518	43/42		~-0x10 ~+0x14		
+?SetSourceMode@NiVertexColorProperty@@QAEXW4SourceVertexMode@1@@Z		unclaimed						
+?SetSrcBlendMode@NiAlphaProperty@@QAEXW4AlphaFunction@1@@Z		unclaimed						
+?SetTestMode@NiAlphaProperty@@QAEXW4TestFunction@1@@Z		unclaimed						
+?SetTestRef@NiAlphaProperty@@QAEXE@Z		unclaimed						
+?SetText@FFontText@@QAEXPBD@Z	10a6d0	match	0.865	98/94				
+?SetTexture@Map@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetTranslate@NiAVObject@@QAEXABVNiPoint3@@@Z		unclaimed						
+?SetValue@?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@MAEXPAV?$NiTMapItem@GPAUFontGlyph@@@@GPAUFontGlyph@@@Z		unclaimed						
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						
+?TruncateToPlaces@@YAMNH@Z		unclaimed						
+?Type@NiAlphaProperty@@UAEHXZ		unclaimed						
+?Type@NiVertexColorProperty@@UAEHXZ		unclaimed						
+?UpdateGeometry@FFontText@@QAEXXZ	10ac30	inlined+	0.748	164/154	-AttachProperty	~+0xa0 ~+0x58 ~+0x5c		also -AttachProperty; ins 164/154, expected -20
+?VisibleCharacters@FFont@@QAE?AV?$BasicString@D@@PBD@Z	10a070	open	0.214	73/95	-memmove +string_setS2	+0xfffffff8 ~-0xc ~+0x8	~-g_emptysStr+4	unexplained: +0xfffffff8
+?WrapText@@YAMPAVFFont@@MPBDPAD@Z	109720	match	0.128	154/190		~-0x10 ~-0xff ~-0x41 ~+0x5		

@@ -1,0 +1,210 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$NiTArray@PAUStreamedCell@@@@QAE@II@Z		unclaimed						
+??0?$NiTArray@PAVFLandscape@@@@QAE@II@Z		unclaimed						
+??0?$NiTListBase@V?$NiTPointerAllocator@I@@I@@IAE@XZ		unclaimed						
+??0?$NiTListBase@V?$NiTPointerAllocator@I@@PAUCellLoadContext@@@@IAE@XZ		unclaimed						
+??0?$NiTListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@IAE@XZ		unclaimed						
+??0?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@@@IAE@XZ		unclaimed						
+??0?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@QAE@I@Z		unclaimed						
+??0?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@QAE@I@Z		unclaimed						
+??0?$NiTPointerList@I@@QAE@XZ		unclaimed						
+??0?$NiTPointerList@PAUCellLoadContext@@@@QAE@XZ		unclaimed						
+??0?$NiTPointerList@PAUStreamedCell@@@@QAE@XZ		unclaimed						
+??0?$NiTPointerList@PAVFLandscape@@@@QAE@XZ		unclaimed						
+??0?$NiTPointerListBase@V?$NiTPointerAllocator@I@@I@@QAE@XZ		unclaimed						
+??0?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUCellLoadContext@@@@QAE@XZ		unclaimed						
+??0?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@QAE@XZ		unclaimed						
+??0?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@@@QAE@XZ		unclaimed						
+??0?$NiTPointerMap@IPAVFLandscapeCell@@@@QAE@I@Z		unclaimed						
+??0?$NiTPointerMap@PAVFLandscape@@PAUCellLoadContext@@@@QAE@I@Z		unclaimed						
+??0CellLoadContext@@QAE@XZ		unclaimed						
+??0FFileLoaderFactory@@QAE@XZ		unclaimed						
+??0FLandscapeStreamController@@QAE@XZ	1180f0	match	0.401	222/217				
+??0Mutex@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0StreamedCell@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiTArray@PAUStreamedCell@@@@UAE@XZ		unclaimed						
+??1?$NiTArray@PAVFLandscape@@@@UAE@XZ		unclaimed						
+??1?$NiTListBase@V?$NiTPointerAllocator@I@@I@@MAE@XZ		unclaimed						
+??1?$NiTListBase@V?$NiTPointerAllocator@I@@PAUCellLoadContext@@@@MAE@XZ		unclaimed						
+??1?$NiTListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@MAE@XZ		unclaimed						
+??1?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@@@MAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@UAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerList@I@@UAE@XZ		unclaimed						
+??1?$NiTPointerList@PAUCellLoadContext@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerList@PAUStreamedCell@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerList@PAVFLandscape@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerListBase@V?$NiTPointerAllocator@I@@I@@UAE@XZ		unclaimed						
+??1?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUCellLoadContext@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerMap@IPAVFLandscapeCell@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerMap@PAVFLandscape@@PAUCellLoadContext@@@@UAE@XZ		unclaimed						
+??1CellLoadContext@@QAE@XZ		unclaimed						
+??1FLandscapeStreamController@@UAE@XZ	115680	inlined	0.271	407/465	+FUN_00522010			
+??1Mutex@@UAE@XZ		unclaimed						
+??8NiPoint3@@QBE_NABV0@@Z		unclaimed						
+??9NiPoint3@@QBE_NABV0@@Z		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??C?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??GNiPoint3@@QBE?AV0@ABV0@@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAUStreamedCell@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAVFLandscape@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTListBase@V?$NiTPointerAllocator@I@@I@@MAEPAXI@Z		unclaimed						
+??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAUCellLoadContext@@@@MAEPAXI@Z		unclaimed						
+??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@MAEPAXI@Z		unclaimed						
+??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@@@MAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerList@I@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerList@PAUCellLoadContext@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerList@PAUStreamedCell@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerList@PAVFLandscape@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerListBase@V?$NiTPointerAllocator@I@@I@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUCellLoadContext@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerMap@IPAVFLandscapeCell@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerMap@PAVFLandscape@@PAUCellLoadContext@@@@UAEPAXI@Z		unclaimed						
+??_GCellLoadContext@@QAEPAXI@Z		unclaimed						
+??_GFLandscapeStreamController@@UAEPAXI@Z	118940	match	0.545	11/11				
+??_GMutex@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Add@?$NiTArray@PAUStreamedCell@@@@QAEIABQAUStreamedCell@@@Z		unclaimed						
+?AddFirstEmpty@?$NiTArray@PAVFLandscape@@@@QAEIABQAVFLandscape@@@Z		unclaimed						
+?AddHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUCellLoadContext@@@@QAEXABQAUCellLoadContext@@@Z		unclaimed						
+?AddHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@QAEXABQAUStreamedCell@@@Z		unclaimed						
+?AddLandscape@FLandscapeStreamController@@QAEXPAVFLandscape@@@Z	ee360	match	0.704	28/26		~-0x74 ~-0x8		
+?AddNodeHead@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUCellLoadContext@@@@IAEXPAV?$NiTListItem@PAUCellLoadContext@@@@@Z		unclaimed						
+?AddNodeHead@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@IAEXPAV?$NiTListItem@PAUStreamedCell@@@@@Z		unclaimed						
+?AddNodeTail@?$NiTListBase@V?$NiTPointerAllocator@I@@I@@IAEXPAV?$NiTListItem@I@@@Z		unclaimed						
+?AddNodeTail@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@IAEXPAV?$NiTListItem@PAUStreamedCell@@@@@Z		unclaimed						
+?AddNodeTail@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@@@IAEXPAV?$NiTListItem@PAVFLandscape@@@@@Z		unclaimed						
+?AddTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@I@@QAEXABI@Z		unclaimed						
+?AddTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@QAEXABQAUStreamedCell@@@Z		unclaimed						
+?AddTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@@@QAEXABQAVFLandscape@@@Z		unclaimed						
+?Allocate@?$NiTPointerAllocator@I@@QAEPAXXZ		unclaimed						
+?ClearValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@MAEXPAV?$NiTMapItem@IPAVFLandscapeCell@@@@@Z		unclaimed						
+?ClearValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@MAEXPAV?$NiTMapItem@PAVFLandscape@@PAUCellLoadContext@@@@@Z		unclaimed						
+?CreateFreeMem@?$NiTAbstractPoolAllocator@I@@SAXXZ		unclaimed						
+?Current@Thread@@SAPAV1@XZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DeleteItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@I@@MAEXPAV?$NiTListItem@I@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUCellLoadContext@@@@MAEXPAV?$NiTListItem@PAUCellLoadContext@@@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@MAEXPAV?$NiTListItem@PAUStreamedCell@@@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@@@MAEXPAV?$NiTListItem@PAVFLandscape@@@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerMap@IPAVFLandscapeCell@@@@UAEXPAV?$NiTMapItem@IPAVFLandscapeCell@@@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerMap@PAVFLandscape@@PAUCellLoadContext@@@@UAEXPAV?$NiTMapItem@PAVFLandscape@@PAUCellLoadContext@@@@@Z		unclaimed						
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?Get@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@QBEABQAUStreamedCell@@PAX@Z		unclaimed						
+?GetAt@?$NiTArray@PAD@@QBEABQADI@Z		unclaimed						
+?GetAt@?$NiTArray@PAUStreamedCell@@@@QBEABQAUStreamedCell@@I@Z		unclaimed						
+?GetAt@?$NiTArray@PAVFLandscape@@@@QBEABQAVFLandscape@@I@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@QBE_NIAAPAVFLandscapeCell@@@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@QBE_NPAVFLandscape@@AAPAUCellLoadContext@@@Z		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetCellContext@FLandscapeStreamController@@QAEPAUCellLoadContext@@PAVFLandscape@@_N1@Z	117710	open	0.635	73/75		-0x170		
+?GetControlMode@FLandscapeStreamController@@QAEHXZ	ee2b0	match	0.393	27/29				
+?GetFirstPos@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@QBEPAXXZ		unclaimed						
+?GetHeadPos@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@QBEPAXXZ		unclaimed						
+?GetNext@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@QBEXAAPAXAAPAVFLandscape@@AAPAUCellLoadContext@@@Z		unclaimed						
+?GetNext@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@QBEABQAUStreamedCell@@AAPAX@Z		unclaimed						
+?GetNextPos@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@QBEPAXPAX@Z		unclaimed						
+?GetNode@FLandscapeCell@@QBEPAVNiNode@@XZ		unclaimed						
+?GetSize@?$NiTArray@PAD@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAUStreamedCell@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAVFLandscape@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTListBase@V?$NiTPointerAllocator@I@@I@@QBEIXZ		unclaimed						
+?GetSize@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUCellLoadContext@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@@@QBEIXZ		unclaimed						
+?GetStreamController@FLandscapeStreamController@@SAPAV1@XZ	115c30	match	0.827	37/38				
+?GetValue@TlsSlot@@QBEPAXXZ		unclaimed						
+?GetWorldTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?IsCellAreaInRange@FLandscapeStreamController@@QAE_NPAVFLandscape@@HIIH@Z	117530	match	0.688	137/148		~-0x0 ~-0xc ~+0x14		
+?IsCellInRange@FLandscapeStreamController@@QAE_NPAVFLandscapeCell@@HH@Z	117320	match	0.614	165/167		~-0x0 ~-0x8 ~+0xc		
+?IsCurrent@Thread@@QBE_NXZ		unclaimed						
+?IsKeysEqual@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@MBE_NII@Z		unclaimed						
+?IsKeysEqual@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@MBE_NPAVFLandscape@@0@Z		unclaimed						
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?IsLandscapeInRange@FLandscapeStreamController@@QAE_NPAVFLandscape@@HH@Z	1171a0	match	0.637	105/118		~-0x0 ~-0x4 ~+0xc		
+?IsNearLastPosition@FLandscapeStreamController@@QAE_NHH@Z	117120	match	0.568	37/37		~-0x4 ~-0x41 ~+0x5 ~+0x8		
+?KeyToHashIndex@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@MBEII@Z		unclaimed						
+?KeyToHashIndex@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@MBEIPAVFLandscape@@@Z		unclaimed						
+?Length@NiPoint3@@QBEMXZ		unclaimed						
+?LoadNextCells@FLandscapeStreamController@@QAE_NXZ	117b80	open	0.361	236/257	-FUN_004faab0 -GetCurrentThreadId -WaitForMultipleObjects +FUN_004faa90	~-0x2 ~-0x4		unexplained: -WaitForMultipleObjects
+?LoadNextContext@FLandscapeStreamController@@QAE_NXZ	1179b0	inlined	0.451	162/162	+struct2_4FBA30	~-0x4		
+?Lock@Mutex@@QAEKK@Z		unclaimed						
+?Lock@Mutex@@QAEKXZ		unclaimed						
+?Lock@NiCriticalSection@@QAEXXZ		unclaimed						
+?MakeKey@CellLoadContext@@SAIGG@Z		unclaimed						
+?NewItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@I@@MAEPAV?$NiTListItem@I@@XZ		unclaimed						
+?NewItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUCellLoadContext@@@@MAEPAV?$NiTListItem@PAUCellLoadContext@@@@XZ		unclaimed						
+?NewItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@MAEPAV?$NiTListItem@PAUStreamedCell@@@@XZ		unclaimed						
+?NewItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@@@MAEPAV?$NiTListItem@PAVFLandscape@@@@XZ		unclaimed						
+?NewItem@?$NiTPointerMap@IPAVFLandscapeCell@@@@UAEPAV?$NiTMapItem@IPAVFLandscapeCell@@@@XZ		unclaimed						
+?NewItem@?$NiTPointerMap@PAVFLandscape@@PAUCellLoadContext@@@@UAEPAV?$NiTMapItem@PAVFLandscape@@PAUCellLoadContext@@@@XZ		unclaimed						
+?NewStreamedCell@FLandscapeStreamController@@QAEPAUStreamedCell@@XZ	117e90	match	0.474	137/91				
+?NiSqrt@@YAMM@Z		unclaimed						
+?OnChildExit@Thread@@UAEXPAV1@@Z		unclaimed						
+?OnExit@Thread@@UAEXXZ		unclaimed						
+?OnStart@Thread@@UAEXXZ		unclaimed						
+?OutputStreamRemarksF@@YA_NHPBDZZ	115640	match	0.186	20/23				
+?Pause@Thread@@SAXK@Z		unclaimed						
+?QueueCell@FLandscapeStreamController@@QAEXPAVFLandscape@@GG@Z	117860	match	0.664	118/114		~+0xc		
+?Recalculate@FLandscapeStreamController@@QAEXXZ	1163c0	inlined	0.486	395/395	+map_strint_lookup			
+?RefreshAllLandscapes@FLandscapeStreamController@@QAEXXZ	117010	match	0.732	22/19				
+?RefreshLandscape@FLandscapeStreamController@@QAE_NPAVFLandscape@@@Z	116e10	open	0.474	153/172	-FUN_004faab0 -GetCurrentThreadId -WaitForMultipleObjects	~-0x2 ~-0x3 ~-0x8 ~+0x4		
+?RemoveAll@?$NiTArray@PAUStreamedCell@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTArray@PAVFLandscape@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@I@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUCellLoadContext@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@QAEXXZ		unclaimed						
+?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@QAE_NI@Z		unclaimed						
+?RemoveHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@I@@QAEIXZ		unclaimed						
+?RemoveHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QAEPAUBackgroundContext@@XZ		unclaimed						
+?RemoveHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUCellLoadContext@@@@QAEPAUCellLoadContext@@XZ		unclaimed						
+?RemoveHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@QAEPAUStreamedCell@@XZ		unclaimed						
+?RemoveHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@@@QAEPAVFLandscape@@XZ		unclaimed						
+?RemovePos@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@QAEPAUStreamedCell@@AAPAX@Z		unclaimed						
+?RemoveTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@QAEPAUStreamedCell@@XZ		unclaimed						
+?RequestCells@FLandscapeStreamController@@QAEXPAVFLandscape@@H@Z	116880	match	0.495	331/327		~-0xc ~+0x8		
+?RequestStop@Thread@@QAEXXZ		unclaimed						
+?Run@FLandscapeStreamController@@UAEXXZ	116c70	open	0.283	108/132	-FUN_004faab0 -GetCurrentThreadId -WaitForMultipleObjects +FUN_004faa90	~-0x2		unexplained: -WaitForMultipleObjects
+?SetAt@?$NiTArray@PAUStreamedCell@@@@QAEXIABQAUStreamedCell@@@Z		unclaimed						
+?SetAt@?$NiTArray@PAVFFileLoader@@@@QAEXIABQAVFFileLoader@@@Z		unclaimed						
+?SetAt@?$NiTArray@PAVFLandscape@@@@QAEXIABQAVFLandscape@@@Z		unclaimed						
+?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@QAEXIPAVFLandscapeCell@@@Z		unclaimed						
+?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@QAEXPAVFLandscape@@PAUCellLoadContext@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAUStreamedCell@@@@QAEIIABQAUStreamedCell@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAVFFileLoader@@@@QAEIIABQAVFFileLoader@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAVFLandscape@@@@QAEIIABQAVFLandscape@@@Z		unclaimed						
+?SetControlMode@FLandscapeStreamController@@QAEXH@Z	ee310	match	0.792	26/22				
+?SetGrowBy@?$NiTArray@PAUStreamedCell@@@@QAEXI@Z		unclaimed						
+?SetSize@?$NiTArray@PAUStreamedCell@@@@QAEXI@Z		unclaimed						
+?SetSize@?$NiTArray@PAVFFileLoader@@@@QAEXI@Z		unclaimed						
+?SetSize@?$NiTArray@PAVFLandscape@@@@QAEXI@Z		unclaimed						
+?SetValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@MAEXPAV?$NiTMapItem@IPAVFLandscapeCell@@@@IPAVFLandscapeCell@@@Z		unclaimed						
+?SetValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@MAEXPAV?$NiTMapItem@PAVFLandscape@@PAUCellLoadContext@@@@PAVFLandscape@@PAUCellLoadContext@@@Z		unclaimed						
+?SqrLength@NiPoint3@@QBEMXZ		unclaimed						
+?StopLandscapeStreaming@@YAXXZ	ee510	inlined+	0.738	49/54	-FUN_004faab0 +FUN_004faa90	~-0x3		via FUN_004faa90: FUN_004faab0; ins 49/54, expected +9
+?UnloadAllCells@FLandscapeStreamController@@QAEXXZ	117050	inlined	0.496	59/74	+FUN_00522010			
+?Unlock@NiCriticalSection@@QAEXXZ		unclaimed						
+?UnusedSlot4@Thread@@UAE_NXZ		unclaimed						
+?Update@FLandscapeStreamController@@QAE_NPBVNiPoint3@@@Z	115cb0	open	0.528	541/580	-FUN_004faab0 -GetCurrentThreadId -WaitForMultipleObjects +FUN_004faa90	~-0xf8		unexplained: -WaitForMultipleObjects
+?sqrt@@YAMM@Z		unclaimed						
+_sqrtf		unclaimed						

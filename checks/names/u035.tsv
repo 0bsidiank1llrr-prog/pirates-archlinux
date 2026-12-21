@@ -1,0 +1,24 @@
+50110	func	MaroonOnDesertIsland	body: marrooned.nif, maroon_pc.kfm and maroon_cam.kfm until a key; the marooning ship (the argument, -1 none) sails off; months pass (fewer with the ship signal), ResetPlayer(RST_LoseEverything) at the player's position	UnkOnDesertIsland
+50cf0	func	BeginPrisonScene	body: jailed_cam.kfm, jailed_pc.kfm, jail_scene.nif, jail_rat.kfm and the letterbox into 4dc958..968, world lights off, background colour 327424, screen id; returns at once when 4ca998 is set	FUN_00450cf0
+51110	func	EndPrisonScene	body: the reverse of 50cf0 (releases the five models, restores the background colour, RestoreWorldLights, stops the music)	FUN_00451110
+51270	func	PlayPrisonIntro	body: the jail camera's animation 0, drawing the cell and the player, until it ends or a key	FUN_00451270
+514c0	func	DrawPrisonScene	body: the draw callback SpendTimeInPrison hands UnkShowMsgOrAskPlayer; advances the scene and rat times, the rat's animation cycle	FUN_004514c0
+52890	func	PlayTreasureDigScene	body: hid_treas_cam.kfm, pc_hid_treas.kfm, hid_treas_chest.kfm, five crewmen (81560 kind 7) and reward_dig_background.nif, animations 201 and 202	FUN_00452890
+4ca998	data	s_bPrisonSceneUp	body: set by 50cf0, cleared by 51110, each returns early on it	CHAR_00h_008ca998
+4ca99c	data	s_prisonSceneMs	body: advanced by 51270 and 514c0, the cell's and the camera's animation time; 0 in 51110	INT_008ca99c
+4ca9a0	data	s_prisonLastFrameMs	body: 514c0's previous frame time; the scene time is not advanced while it is 0	DAT_008ca9a0
+4ca9a4	data	s_prisonRatIdleUntilMs	body: now + 15..30 s when the rat hides (-1)	INT_008ca9a4
+4ca9a8	data	s_prisonRatMs	body: the rat's animation time	DAT_008ca9a8
+32559c	data	s_prisonRatAnimation	body: -1 hidden, 0 out, 1..3; initially -1	DAT_0072559c
+4cad8c	data	s_prisonSavedBackground	body: g_backgroundColor saved by 50cf0, restored by 51110 (NiColor, 12 bytes)	LONGLONG_008cad8c
+4dc958	data	s_spPrisonPlayer	body: jailed_pc.kfm (FUN_004af680)	INT_008dc958
+4dc95c	data	s_spPrisonCamera	body: jailed_cam.kfm	INT_008dc95c
+4dc960	data	s_spPrisonRoom	body: jail_scene.nif	INT_008dc960
+4dc964	data	s_spPrisonLetterbox	body: CreateLetterbox	INT_008dc964
+4dc968	data	s_spPrisonRat	body: jail_rat.kfm	INT_008dc968
+3255a0	data	s_lostRelativeModels	body: 4 pairs {player model, relative model}: sister, grandfather, aunt, uncle	PTR_s_pc_lost_rel_sis.kfm_007255a0
+3270dc	data	s_agingCodes	body: "yng", "mid", "old", by g_player.aging (Player_head_%s_rags.dds)	PTR_DAT_007270dc
+53810	func	SetCamera	body: Water member (this in EBX): swaps the NiCamera smart pointer at +0xcc for the argument and returns the old one; render/Water.h	FUN_00453810
+aff70	func	DrawLetterboxCaption	body: the text argument over the letterbox's bottom bar, width scaled by g_hudTextSize (45a11c), default font	FUN_004aff70
+81180	func	RestoreWorldLights	body: the world-lights pop (81140 / 81100 by the popped value) and g_bUpdateEffects = 1, out of line	FUN_00481180
+bc160	func	GetAnimationKeyTimeMs	body: SceneModel member (model in ECX, animation in EAX, key name in EDI): -1 the model's own duration, else the animation's (ba7c0) * 1000	FUN_004bc160

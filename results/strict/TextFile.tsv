@@ -1,0 +1,14 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??1TextFileStream@@UAE@XZ	12b40	identical	vtable	FileStream	stream	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?DetectEncoding@TextFileStream@@QAEXXZ	f8110	match	small			low	2 3/2 (compared,pushed,regarg | compared,pushed)
+?LoadText@TextFileStream@@QAEXXZ	f8250	inlined	small			low	0 8/11 (pushed,storedx7 | comparedx4,pushed,storedx6)
+?ReadChar@TextFileStream@@QAE_NPAD@Z	f8980	match	small			low	1 4/3 (comparedx2,pushedx2 | comparedx2,pushed)
+?ReadChar@TextFileStream@@QAE_NPAD@Z	f8980	match	args			low	constant on one side only: FUN_004fe190#0 ours(1, *, *) orig(*)
+?ReadCharNarrow@TextFileStream@@QAE_NPAD@Z	f8900	match	order	FUN_004f8980 FUN_004f8a00 FUN_004f3130 operator_delete	FUN_004f8a00 FUN_004f3130 operator_delete FUN_004f8980	low	same callees, another order from call 0
+?ReadLine@TextFileStream@@QAEHPAV?$BasicString@D@@@Z	f84d0	inlined+	string			low	counts ours/original: "\r\n" 2/1
+?ReadLine@TextFileStream@@QAEHPAV?$BasicString@D@@@Z	f84d0	inlined+	small			low	0 3/2 (storedx3 | storedx2); 1 5/1 (comparedx3,pushedx2 | compared)
+?ReadLineNarrow@TextFileStream@@QAEHPAV?$BasicString@D@@@Z	f8460	open	order	FUN_004f84d0 FUN_004f85e0 wcslen FUN_004f3130	FUN_004f85e0 wcslen FUN_004f3130 operator_delete	low	same callees, another order from call 0
+?ReadLineWide@TextFileStream@@QAEHPAV?$BasicString@G@@@Z	f85e0	inlined+	string			low	counts ours/original: L"\r\n" 2/1
+?ReadLineWide@TextFileStream@@QAEHPAV?$BasicString@G@@@Z	f85e0	inlined+	small			low	0 3/2 (storedx3 | storedx2); +2(compared,pushedx2): ours inlines FUN_004f8a00; 10 2/3 (compared,pushed | compared,pushed,regarg)
+?ReadTextLines@@YAIPAV?$NiTArray@V?$BasicString@D@@@@PAVTextFileStream@@_N@Z	fa6c0	open	string			low	-"%S": via FUN_004f1810
+?WriteLine@TextFileStream@@QAEHPAV?$BasicString@D@@@Z	f87c0	match	order	FUN_004f8830 FUN_004f3b00 FUN_004f8880 operator_delete	FUN_004f3b00 FUN_004f8880 operator_delete FUN_004f8830	low	same callees, another order from call 0

@@ -1,0 +1,12 @@
+#symbol	rva	note
+??_GThread@@UAEPAXI@Z	fa8b0	was FUN_004fa8b0
+??0Thread@@QAE@HI@Z	fa8e0	was FUN_004fa8e0
+?StopAndWait@Thread@@QAEXXZ	fa9f0	was FUN_004fa9f0
+?ExitIfCurrent@Thread@@QAEXXZ	faa90	was FUN_004faa90
+?Exit@Thread@@QAEXXZ	faab0	was FUN_004faab0
+?Idle@Thread@@SAXXZ	fab20	was FUN_004fab20
+?SetPriority@Thread@@QAEXH@Z	fab70	was FUN_004fab70
+?Wait@Thread@@QAEKPAXK@Z	fac10	was FUN_004fac10
+?Entry@Thread@@SGIPAX@Z	fac80	was FUN_004fac80
+??_GTlsSlot@@UAEPAXI@Z	fad30	was FUN_004fad30
+?Lock@Mutex@@QAEKXZ	fad90	inline in core/Thread.h; the out-of-line copy (gap sweep)

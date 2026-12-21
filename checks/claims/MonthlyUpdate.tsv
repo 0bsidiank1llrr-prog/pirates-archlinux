@@ -1,0 +1,3 @@
+?SpawnDeliveryMissionsNearPlayer@@YAXXZ	600d0	behaviour read against asm; open on inlined rand1 / GetRoughDistanceFromComponents and global-label naming
+?OnNewMonth@@YAXXZ	60480	behaviour read against asm; open on inlined rand1 / GetRoughDistanceFromComponents and global-label naming
+?CheckIfOffTheMap@@YA_NHH_N00@Z	60f50	behaviour read against asm; open on global-label naming and FUN_004a2d50's header prototype

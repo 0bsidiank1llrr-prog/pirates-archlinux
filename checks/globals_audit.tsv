@@ -1,0 +1,90 @@
+# Globals whose definition differs from the gog image on purpose, or that have no address: checked by hand.
+# tools/modern/audit_globals.py reads this table and shows these rows as `known` instead of as problems.
+# name (a symbol name, or a pattern with *)	verdict	reason
+# --- bytes that differ (DIFFERENT)
+s_tavernTextures	bugfix	PIRATES_BUGFIX: the second model's texture names are spelt ".dds"; the image has the misspelt "_dds" (scene/CrewModels.cpp)
+s_dividePlunderTextures	bugfix	PIRATES_BUGFIX: as s_tavernTextures
+g_wakeFunctions	original-dynamic	the image's slots are .bss: the original's static initialiser (2bb660) stores {NULL, 1.0f, 0.0f} into both; ours writes them statically (constructor audit, 2026-11-13)
+g_known3DSoundProviders	original-dynamic	the image's slots are .bss: the original's static initialiser (2badd0, checks/static_init.tsv) fills them; ours writes the strings statically (gen_globals.py DYNAMIC_INIT)
+# --- longer than the room before the next label (OVERLAPS); no out-of-bounds either way
+g_duelMoveAnims	label-inside	11 rows ([DUEL_MOVE_FIGHT_OVER]); row 10 is the image's g_duelStagePlacements[0] {0, 0, 0, -90}, copied, and nothing writes either
+g_duelNumberText	longer	char[20] where the original has 12 bytes before g_duelStagePlacement (32cb3c); _itoa writes at most 12
+g_soundFilePath	longer	char[MAX_PATH] where the original has 256 bytes before s_soundFileName; kept longer for deep install paths
+g_fonts	label-inside	the names table's g_pUnkMenuFont (4c9570) is g_fonts[2]; no source uses that name
+g_previousGamepads	label-inside	GamepadInputs is 1600 bytes (size-checked); the database's g_prevLogGamepadState (4c8620) is a field of it
+g_emptyStringBlock	label-inside	the database's label at 4cacd0 is the block's characters
+s_crewModelPaths	label-inside	town/TownScene's s_merchantModelFormat (325fc8) is s_crewModelPaths[6], "merchant_%c.kfm"; both read-only and equal
+g_bCrewModelHasPirateNation	label-inside	town/TownScene's s_bLeaderScenePirateMayor (325fdd) is [5]; both read-only and 0
+s_plunderModels	shared-storage	the original's leader scene (town/TownScene: s_pLeaderSceneLeader, s_pLeaderScenePlayer) uses the same seven slots; the two scenes never run at once and each frees what it made
+s_pLeaderSceneLeader	shared-storage	as s_plunderModels
+s_spLeaderSceneBackdrop	shared-storage	the plunder scene's s_spPlunderBackdropTexture (4e66ec) in the original; each scene loads and frees its own
+s_spPlunderBackdropTexture	shared-storage	as s_spLeaderSceneBackdrop
+g_audioManager	class-size	the image's g_bPassingTime (4e8eff) is m_queueDisabled (+0x274f); the source now uses the member (globals audit)
+g_audioSystem	label-inside	the names table's g_pAudioDriver (4ecd7c) is the driver member at +4; no source uses that name
+g_pedia	label-inside	the image's g_pWheelScrollbar (4e9d18) is m_spScrollbar (+0xd30); PauseMenu now reads the member (globals audit)
+g_goodIcons	label-inside	g_unkHudModelOffsetX (4cdccc) is g_goodIcons[0].m_width (a field row in the names tables)
+g_landmarkModels	label-inside	g_dolphinSplashModel (4dd280) is [LANDMARK_MODEL_DOLPHIN_SPLASH]; Dolphins now draws that element (globals audit)
+g_questIcons	label-inside	g_topPiratePortraits (4d4658) is [QI_FirstTopPirate]; the top-ten page now draws those (globals audit)
+g_burningSmokeModels	label-inside	g_shipDamageSmokeModel (4cd5d8) is [BURNING_SMOKE_MEDIUM]; no source uses that name
+g_battleButtonModels	dead-branch	28 slots by button id, never loaded; the only button (7, the compass) is drawn by its own branch. In the original the array's later slots are other models (g_menuBulletDownModel at [4])
+g_app	label-inside	g_bAppActive (326b3c) is a PiratesApp member; g_bReleaseBuild (326b74) is m_version.major (+0x3c): MessageBox now reads the member (alias audit)
+g_playerName	label-inside	the database's label at +8 is the stringp's text
+g_threadSlot	label-inside	g_threadTlsIndex (326c28) is the TlsSlot's index member
+g_timedEffects	label-inside	the image's g_duelTimeStep (3268ec) is overrideMs (+0x10, Duel's store at 41e979); Duel now writes the member (globals audit)
+# --- unreferenced bytes after the end (tail): no code operand addresses them
+g_assetSearchDirCount	tail	unreferenced dword after it
+g_bHideSceneryNearLandmarks	tail	unreferenced bytes after it
+g_bNotInDuelTest	tail	two unreferenced pointers ("pc_swor_1.nif", "pc_swor_2.nif") before g_swordModels
+g_mapViewScale	tail	unreferenced dword after it
+g_menuFontFiles	tail	an unreferenced short table after it
+g_mostRecentTopPirateDefeatedOrdinal	tail	unreferenced dwords after it
+g_muzzleFlashOffset	tail	unreferenced bytes after it
+g_placedCameraAngleY	tail	unreferenced dword after it
+g_pointsOfSail	tail	9 rows by hull kind (indexed % SHIP_KINDS); 8 unreferenced bytes after
+g_signupPortraits	tail	an unreferenced button list after it
+g_treasureShipCities	tail	unreferenced bytes after it
+s_mainMenuActions	tail	three more 16-byte action tables follow, none addressed (removed menus)
+s_mapImageTopShown	tail	unreferenced dword after it
+s_pirateCaptainModels	tail	an 11th name follows, "pirate_haven_uber_villain.kfm"; the code indexes 0..9 only
+s_tavernCandleIndex	tail	a third unreferenced int[4] {1, -1, -1, -1} follows
+s_townCardFlagSizes	tail	unreferenced dwords after it
+s_treasureMapHalfHeight	tail	unreferenced dword after it
+s_tavernFogColors	tail	5 NiColor by nation (constructors give the image's values, checked); more unreferenced colours follow
+# --- no address (unmapped)
+CONFIG_*	constant	the config key names: const pointer constants the original has as string immediates in the code
+s_headless*	modern	PIRATES_MODERN (platform/HeadlessScript.cpp, the headless test driver)
+*HeadlessVirtualKey*	modern	PIRATES_MODERN (platform/HeadlessScript.cpp)
+s_*Remark*GroupId	unmapped	RegisterRemarkGroup's result, a dynamic initialiser; the original's address is not identified
+s_nameCursor	constant	"_": a string immediate in the original
+s_championsFile	constant	"champ.ion": a string immediate in the original
+s_sneakInputSection	constant	"Sneak": a string immediate in the original
+s_cloudModelPaths	constant	indexed by constants only; the original passes the strings as immediates
+s_tavernPirateSpecialMoves	constant	indexed by constants only; the original has the values as immediates
+s_viewLightName	bugfix	PIRATES_BUGFIX
+s_surfTimerUpdateMs	bugfix	PIRATES_BUGFIX (audio/AudioControl.cpp: per-timer frame time)
+s_sneakGuardTimerUpdateMs	bugfix	PIRATES_BUGFIX, as s_surfTimerUpdateMs
+s_sneakMusicTimerUpdateMs	bugfix	PIRATES_BUGFIX, as s_surfTimerUpdateMs
+g_bClipCursor	modern	PIRATES_MODERN (platform/Application.cpp)
+g_bHeadlessTest	modern	PIRATES_MODERN
+g_windowMode	modern	PIRATES_MODERN
+g_windowModeSetting	modern	PIRATES_MODERN
+s_bAppForeground	modern	PIRATES_MODERN
+s_bCursorClipped	modern	PIRATES_MODERN
+g_controlScheme	modern	PIRATES_MODERN (WASD)
+s_wasdKeyMapFile	modern	PIRATES_MODERN (WASD)
+s_keypadLabelGroups	modern	PIRATES_MODERN (WASD keypad labels)
+s_keypadLabelKeys	modern	PIRATES_MODERN (WASD keypad labels)
+s_keypadNumpadKeys	modern	PIRATES_MODERN (WASD keypad labels)
+s_windowModeNames	modern	PIRATES_MODERN (options menu)
+g_fixEnabled	modern	PIRATES_MODERN (platform/WinMain.cpp)
+s_fixGroup	modern	PIRATES_MODERN
+s_fixKeys	modern	PIRATES_MODERN
+s_modernGroup	modern	PIRATES_MODERN
+s_bConfigCreated	modern	PIRATES_MODERN
+s_bConfigInGameFolder	modern	PIRATES_MODERN
+s_configPath	modern	PIRATES_MODERN
+s_createShortcuts	modern	PIRATES_MODERN
+s_registerSaveFiles	modern	PIRATES_MODERN
+s_assetFileRegistration	modern	PIRATES_MODERN (core/AssetIndex.cpp)
+s_bPillarboxed	modern	PIRATES_MODERN (widescreen)
+s_sceneAspectCaps	modern	PIRATES_MODERN (widescreen)

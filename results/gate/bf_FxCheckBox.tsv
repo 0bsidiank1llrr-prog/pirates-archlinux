@@ -1,0 +1,22 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals
+??0FxCheckBox@@QAE@PBD0MMMMPAVFxWidget@@@Z		unclaimed					
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed					
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed					
+??_GFxCheckBox@@UAEPAXI@Z		unclaimed					
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed					
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed					
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed					
+?AttachWidget@FxWidget@@UAEXPAV1@@Z		unclaimed					
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed					
+?GetRTTI@FxCheckBox@@UBEPBVNiRTTI@@XZ		unclaimed					
+?Istr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed					
+?LoadBinary@FxCheckBox@@UAEXAAVNiStream@@@Z		unclaimed					
+?OnAdded@FxWidget@@UAEXXZ		unclaimed					
+?OnEvent@FxCheckBox@@UAE_NPAVFxWidget@@HHH@Z		unclaimed					
+?OnRemoved@FxWidget@@UAEXXZ		unclaimed					
+?Ostr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed					
+?SaveBinary@FxCheckBox@@UAEXAAVNiStream@@@Z		unclaimed					
+?SetChecked@FxCheckBox@@QAEXH@Z		unclaimed					
+?Unk35@FxWidget@@UAEXH@Z		unclaimed					
+?Unk36@FxWidget@@UAEXXZ		unclaimed					
+?Unk37@FxWidget@@UAEXXZ		unclaimed					

@@ -1,0 +1,10 @@
+?GetRoughDistanceBetweenCities@@YAHHH@Z	5d50
+?GetRoughDistanceToCity@@YAHHH@Z	5d90
+?GetRoughDistanceBetweenShips@@YAHHH@Z	5e20
+?CommentAboutNearbyVillainQuests@@YAHH@Z	5e90
+?CommentAboutDaughterOrUpgradeOrGoods@@YAHH@Z	6210
+?CanTalkToPersonInBar@@YA_NH@Z	6890
+?HandleTavernMenuInput@@YAHHPAH@Z	68f0
+?HighlightTavernPerson@@YAXHH@Z	6ab0
+?ChooseTavernPerson@@YAHH@Z	6ce0
+?GetRoomForMoreCrew@@YAHXZ	6e80

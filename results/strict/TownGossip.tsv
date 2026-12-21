@@ -1,0 +1,10 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?ChooseTavernPerson@@YAHH@Z	6ce0	match	small			low	+4(compared): ours inlines FUN_005096b0; -8(pushed): via FUN_00406ab0
+?CommentAboutDaughterOrUpgradeOrGoods@@YAHH@Z	6210	open	small	3(compared)		medium	
+?CommentAboutDaughterOrUpgradeOrGoods@@YAHH@Z	6210	open	small			low	0 9/10 (comparedx9 | comparedx9,regarg)
+?CommentAboutDaughterOrUpgradeOrGoods@@YAHH@Z	6210	open	args			low	constant on one side only: struct1_setF#4 ours(*, "'The shipwright in @CITYNAME can upgrade your ship with...", *, *, *, *) orig("'The best place to sell the @ITEM you're hauling is a c..."|"'The best place to sell the @ITEM you're hauling is a l..."|"'The best place to sell the @ITEM you're hauling is a l..."|"'The best place to sell the @ITEM you're hauling is a s..."|"'The best place to sell the @ITEM you're hauling is a s..."|"'The best place to sell the @ITEM you're hauling is rig...", *, *, *, *, *) (strings: pairing); struct1_appendF#0 ours(*, "Your ship will @UPGRADED.'\n", *) orig("Your ship will @UPGRADED.'\n", *, "'The shipwright in @CITYNAME can upgrade your ship with...", *, *, *, *)
+?CommentAboutNearbyVillainQuests@@YAHH@Z	5e90	match	string			low	counts ours/original: " Hmmmm, I'll note that in my log.\n" 1/2
+?CommentAboutNearbyVillainQuests@@YAHH@Z	5e90	match	small			low	0 2/3 (compared,pushed | compared,pushedx2); 68 1/2 (pushed | pushedx2)
+?CommentAboutNearbyVillainQuests@@YAHH@Z	5e90	match	args			low	constant on one side only: struct1_appendF#2 ours(*, " Hmmmm, I'll note that in my log.\n") orig("The evil @EVILNAME is on his way to @CITYNAME, he set s..."|"The evil @TOP10 is on his way to @CITYNAME, he set sail..."|"The evil Mr. @NPCNAME is on his way to @CITYNAME, he se...", *, *, *, *, *, *, *, *, *, *) (strings: pairing); AddLogEvent#0 ours(68, *, *, 0) orig(68, *, *, 0, " Hmmmm, I'll note that in my log.\n")
+?HandleTavernMenuInput@@YAHHPAH@Z	68f0	match	small			low	3 2/8 (compared,stored | comparedx7,stored); +4(comparedx3): ours inlines GetInputWithMap1
+?HighlightTavernPerson@@YAXHH@Z	6ab0	match	small			low	3 2/4 (pushedx2 | comparedx2,pushedx2); 4 3/1 (comparedx2,pushed | pushed)

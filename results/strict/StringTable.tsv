@@ -1,0 +1,11 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0StringCacheSlot@@QAE@V?$BasicString@D@@K@Z	f7c50	inlined+	small			low	-0(stored): via string_setS2
+??0StringTable@@QAE@XZ	f7f80	match	vtable	StringTable	PTR_FUN_00710694	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0StringTableCache@@QAE@H@Z	f7fe0	match	vtable	?$NiTArray@UStringCacheSlot@@ ?$NiTMap@II ?$NiTMapBase@V?$DFALL@I@@II	PTR_FUN_0071065c PTR_FUN_00710678 PTR_FUN_007106a4	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1StringTable@@QAE@XZ	f7ed0	match	vtable	?$NiTMap@II ?$NiTMapBase@V?$DFALL@I@@II FileStream StringTable	PTR_FUN_0071065c PTR_FUN_00710678 PTR_FUN_00710694 stream	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?AddFirstEmpty@?$NiTArray@PAVStringTable@@@@QAEIABQAVStringTable@@@Z	fd880	inlined	small			low	0 1/5 (compared | comparedx5)
+?EvictOldest@StringTableCache@@QAEIXZ	fda70	open	small			low	0 2/3 (comparedx2 | comparedx2,stored)
+?FillBlock@StringTable@@QAE_NI@Z	fd630	match	small		16(compared)	medium	
+?Open@StringTable@@QAEHPBV?$BasicString@D@@_N1@Z	fd020	match	vtable	?$NiTArray@PAVStringTable@@	PTR_FUN_00710a4c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Open@StringTable@@QAEHPBV?$BasicString@D@@_N1@Z	fd020	match	small			low	0 16/10 (comparedx10,pushedx2,storedx4 | comparedx5,pushed,storedx4)
+?Open@StringTable@@QAEHPBV?$BasicString@D@@_N1@Z	fd020	match	args			low	constant on one side only: ind+1c#0 ours(0, 1) orig(*, 1)

@@ -1,0 +1,29 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0LogbookLine@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1LogbookLine@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddLogEvent@@YAHDHHH@Z	3a970	match	0.337	43/46				
+?AddOrUpdateOldEventLog@@YA_NHHH@Z	887d0	match	0.667	41/31				
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DescribeLogEvent@@YAXH@Z	3aa10	match	0.294	929/1044				
+?DrawHudTextRight@@YAXPBDHHHPAVFFont@@@Z		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?FormatLogbookEntry@@YAXHHHHPAH@Z	3b8e0	open	0.284	1327/1501		+0xffffffe2		
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?ShowLogbookPage@@YAXHPBDHHH@Z		unclaimed						
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						

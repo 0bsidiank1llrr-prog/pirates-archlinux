@@ -1,0 +1,98 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiPointer@VNiCamera@@@@QAE@PAVNiCamera@@@Z		unclaimed						
+??0?$NiPointer@VNiKFMTool@@@@QAE@PAVNiKFMTool@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VNiObject@@@@QAE@PAVNiObject@@@Z		unclaimed						
+??0?$NiPointer@VNiRenderedTexture@@@@QAE@PAVNiRenderedTexture@@@Z		unclaimed						
+??0?$NiPointer@VSceneModel@@@@QAE@PAVSceneModel@@@Z		unclaimed						
+??0AssetStream@@QAE@XZ		unclaimed						
+??0FileStream@@QAE@XZ		unclaimed						
+??0NiColor@@QAE@MMM@Z		unclaimed						
+??0NiColorA@@QAE@MMMM@Z		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiRefObject@@QAE@XZ		unclaimed						
+??0Reflection@@QAE@XZ		unclaimed						
+??0SceneModel@@QAE@PBDIPAVNiNode@@HHHHIHHHH@Z		unclaimed						
+??0WaitCursor@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiCamera@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiKFMTool@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiRenderedTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModel@@@@QAE@XZ		unclaimed						
+??1AssetStream@@UAE@XZ		unclaimed						
+??1FileStream@@UAE@XZ		unclaimed						
+??1NiRefObject@@UAE@XZ		unclaimed						
+??1Reflection@@QAE@XZ		unclaimed						
+??1WaitCursor@@QAE@XZ		unclaimed						
+??4?$NiPointer@VNiCamera@@@@QAEAAV0@PAVNiCamera@@@Z		unclaimed						
+??4?$NiPointer@VNiNode@@@@QAEAAV0@PAVNiNode@@@Z		unclaimed						
+??4?$NiPointer@VNiRenderedTexture@@@@QAEAAV0@PAVNiRenderedTexture@@@Z		unclaimed						
+??4?$NiPointer@VSceneModel@@@@QAEAAV0@PAVSceneModel@@@Z		unclaimed						
+??8?$NiPointer@VSceneModel@@@@QBE_NPAVSceneModel@@@Z		unclaimed						
+??9?$NiPointer@VSceneModel@@@@QBE_NPAVSceneModel@@@Z		unclaimed						
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??B?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??B?$NiPointer@VSceneModel@@@@QBEPAVSceneModel@@XZ		unclaimed						
+??C?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??C?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??C?$NiPointer@VSceneModel@@@@QBEPAVSceneModel@@XZ		unclaimed						
+??I@YA?AW4eCityFlags@@W40@0@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_GAssetStream@@UAEPAXI@Z		unclaimed						
+??_GFileStream@@UAEPAXI@Z		unclaimed						
+??_GNiRefObject@@UAEPAXI@Z		unclaimed						
+??_GSceneModel@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?BeginTownScene@@YAXHH@Z	82e60	inlined	0.123	986/1014	+GetCrewModelNation	~-0x14 ~-0x6 ~+0x40		
+?CreateDaughterModel@@YAPAVSceneModel@@HHHH@Z	82ca0	open	0.566	141/131		+0xfffffff8		
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DrawStudyFloorReflection@@YAXXZ	81280	match	0.773	114/111		~-0xb ~+0xa		
+?DrawTownScene@@YAIXZ	84bd0	open	0.434	543/539		-0xfffffffd +0x24c ~-0x2 ~-0x54	+?ANGLE_UNITS_PER_DEGREE	
+?DrawTownSceneCharacters@@YAIXZ	842f0	match	0.335	688/636		~+0x15		
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?EndTownScene@@YAXXZ	83ca0	inlined+	0.251	254/303	-GetProperty -AttachAffectedNode -DetachAffectedNode -FUN_004ad820 +FUN_00481100 +FUN_00481140 +FUN_004ad730 +FUN_004d4e60	~-0xb ~-0x2 ~-0x14 ~-0x28 ~+0xa ~+0x15	-INT_008c97c0 -INT_008c97c4	via FUN_00481100: DetachAffectedNode, INT_008c97c0, INT_008c97c4; via FUN_00481140: AttachAffectedNode; via FUN_004ad730: GetProperty, FUN_004ad820; also +FUN_004d4e60; ins 254/303, expected +65
+?GetAnimationDuration@SceneModel@@QAEMH@Z		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEABV?$NiPointer@VNiAVObject@@@@I@Z		unclaimed						
+?GetAt@NiNode@@QBEPAVNiAVObject@@I@Z		unclaimed						
+?GetCrewModelNation@@YAHHH@Z		unclaimed						
+?GetElapsedTimeMs@@YAIXZ		unclaimed						
+?GetHeadPos@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUTimedEffect@@@@QBEPAXXZ		unclaimed						
+?GetLength@FileStream@@UAEKXZ		unclaimed						
+?GetNext@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUTimedEffect@@@@QBEABQAUTimedEffect@@AAPAX@Z		unclaimed						
+?GetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEIXZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsEmpty@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUTimedEffect@@@@QBE_NXZ		unclaimed						
+?IsOpen@FileStream@@UAE_NXZ		unclaimed						
+?PlayTownSceneAnimation@@YAXH@Z	841b0	match	0.603	73/73				
+?PopScreenState@@YAXXZ		unclaimed						
+?PopWorldLights@@YAXXZ		unclaimed						
+?PoseSceneCamera@@YAXPAVSceneModel@@HH@Z		unclaimed						
+?PushSceneCamera@@YAXPAVSceneModel@@PBD@Z		unclaimed						
+?PushScreenState@@YAXH@Z		unclaimed						
+?PushWorldLightsOff@@YAXXZ		unclaimed						
+?RedressTownScenePlayer@@YAXHH@Z	83b70	match	0.514	79/104				
+?RemoveTimedEffectsPlaying@@YAXPAVSceneModel@@@Z		unclaimed						
+?SetAppCulled@NiAVObject@@QAEX_N@Z		unclaimed						
+?SetBackgroundColor@@YAXVNiColor@@@Z		unclaimed						
+?SetBit@NiAVObject@@AAEX_NG@Z		unclaimed						
+?SetTavernLighting@@YAXH@Z	840f0	open	0.385	64/66		+0xfffffff8		
+?SetTownSceneText@@YAHPBDH@Z	842d0	match	0.783	13/10				
+?SetUpStudyFloorReflection@@YAXXZ	811d0	match	0.729	49/47		~-0xb ~+0xa		

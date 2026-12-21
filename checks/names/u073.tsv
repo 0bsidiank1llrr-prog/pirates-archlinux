@@ -1,0 +1,44 @@
+a4a40	func	StartShipBattleSounds	body: forgets the battle's handles, PushScene(AS_ShipBattle), the battle intro music (0x4c / 0x53), the wake 0x42	FUN_004a4a40
+a5270	func	StopShipBattleSounds	body: stops and releases the battle's handles, PopScene(AS_ShipBattle)	FUN_004a5270
+a5740	func	UpdateShipBattleSounds	body: listener, debris screams 0x2d, wake 0x42 by speed, wind 0x37, cannonball fade-outs, delayed cheer 0x45	FUN_004a5740
+a60e0	func	PlayHullHitSounds	body: fire 0x2e once hull damage crosses 25; third hit in 3 s: crew upset 0x44 / cheer 0x45	FUN_004a60e0
+a6210	func	UpdateHullHitCounts	body: the reaction cooldown and the 3 s hit windows at 4c73a0	FUN_004a6210
+a6680	func	GetShipSoundVariant	body: ship type -> 0..8 by hull kind; ShipBattleCore passes it as the wreck / sinking sounds' variant	FUN_004a6680
+a6710	func	StartDuelSounds	body: duel music flags, opponent's sound context, forgets the duel handles, PushScene(location + 3), music cues	FUN_004a6710
+a68d0	func	StopDuelSounds	body: releases the duel handles, stops music / ambience, PopScene(location + 3)	FUN_004a68d0
+a69b0	func	PlayDuelPhaseMusic	body: switch on phase 1 / 3 / 4: the intro (PrepareMusic 0x81 / 0x82 ...), the won (0x70 / 0x6f) and lost (0x72 / 0x71) music	FUN_004a69b0
+a6d50	func	UpdateDuelSounds	body: PlayMusicIfIdle of the duel music while pending, a73c0, listener at FindCameraTransform	FUN_004a6d50
+a6ec0	func	PlayDuelSound	body: QueuePlaySound3DAtModel(script in EAX, model)	FUN_004a6ec0
+a6f00	func	StartDuelAmbience	body: sound group 3 / 4 / 5 by g_duelLocation (deck, garden, tavern)	FUN_004a6f00
+a6fc0	func	StartDuelFireSounds	body: Duel_Fire 0x58 / 0x59 at each dummy_fx_fire_floor_NN	FUN_004a6fc0
+a7220	func	StopDuelFireSounds	body: stops / releases the fire handles, delete[]	FUN_004a7220
+a72c0	func	PickDuelMusicVariant	body: 4c736c from g_duelLocation, 4c7368 = RandomBelow(2 or 4)	FUN_004a72c0
+a73c0	func	UpdateDuelMusic	body: duel music good / bad / neutral by g_duelFighters[0].deckPos	FUN_004a73c0
+a7610	func	StartDanceSounds	body: forgets four 2D handles, PushScene(AS_Dance)	FUN_004a7610
+a76c0	func	StopDanceSounds	body: releases them, stop all music, PopScene(AS_Dance), frees the cues	FUN_004a76c0
+a77e0	func	PlayDaughterMissSound	body: score >= 5: Dance_FemaleNeg1..3 (0x93..0x95) on 4c734c, beauty as the variant	FUN_004a77e0
+4c739c	data	g_battleSoundTime	a6210 stores the scaled clock; a4a40 sets it	FLOAT_008c739c
+4c73a0	data	g_hullHitCounts	a4a40 loop of two {float, float, int}; a60e0 / a6210	DAT_008c73a0
+4c73b8	data	g_unusedBattleSoundFlagB8	a4a40 clears it	CHAR_00h_008c73b8
+4c73b9	data	g_unusedBattleSoundFlagB9	a4a40 clears it	CHAR_00h_008c73b9
+4c73c4	data	g_crewCheerTimeMs	a60e0 stores GetElapsedTimeMs, a5740 plays 0x45 500 ms later	INT_008c73c4
+4c73dc	data	g_unusedBattleSound2D	a4a40 / a5270: a 2D handle (0x1e / 0x1f)	DAT_008c73dc
+4c73e0	data	g_crewReactionSound	scripts 0x44 / 0x45	DAT_008c73e0
+4c73e4	data	g_windAgainstSound	script 0x37 ShipBattle_WindAgainst	DAT_008c73e4
+4c73e8	data	g_battleWakeSound	script 0x42 ShipBattle_Wake	DAT_008c73e8
+4c73ec	data	g_helmSound	script 0x32 ShipBattle_Creak	DAT_008c73ec
+4c73f0	data	g_unusedBattleSound3D	a4a40 / a5270: a 3D handle	DAT_008c73f0
+4c73f4	data	g_battleFireSounds	script 0x2e ShipBattle_Fire per [side][slot]	INT_008c73f4
+4c7358	data	g_duelMusicScript	a6710 / a73c0	DAT_008c7358
+4c735c	data	g_bDuelEndMusicPrepared	a69b0 sets it with the ending's PrepareMusic; a68d0 skips the music stop	DAT_008c735c
+4c736c	data	g_duelSoundStage	a72c0 copies g_duelLocation	DAT_008c736c
+4c7370	data	g_duelFireSoundCount	a6fc0	DAT_008c7370
+4c7374	data	g_duelAmbience	the duel's sound group handle (0x22 / 0x23)	DAT_008c7374
+4c7378	data	g_duelMusicPhase	a69b0 stores its phase argument	DAT_008c7378
+4c7388	data	g_unusedDuelSound	a6710 / a68d0: a 2D handle	DAT_008c7388
+4c7398	data	g_duelFireSounds	a6fc0 new[], a7220 delete[]	PTR_008c7398
+4c7344	data	g_unusedDanceSound44	a7610 / a76c0	DAT_008c7344
+4c734c	data	g_daughterVoice	a77e0	DAT_008c734c
+4c7350	data	g_unusedDanceSound50	a7610 / a76c0	DAT_008c7350
+30bd78	data	s_duelMusicCues	a6710: the 0x17 cue table, three {script, ?, 1} rows from 115	DAT_0070bd78
+30bd9c	data	s_bossDuelMusicCues	a6710: the same from 128 (the pirate / ramparts duel)	DAT_0070bd9c

@@ -1,0 +1,78 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$BasicString@G@@QAE@XZ		unclaimed						
+??0AssetStream@@QAE@XZ		unclaimed						
+??0FileStream@@QAE@XZ		unclaimed						
+??0TextFileStream@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$BasicString@G@@QAE@XZ		unclaimed						
+??1AssetStream@@UAE@XZ		unclaimed						
+??1FileStream@@UAE@XZ		unclaimed						
+??1TextFileStream@@UAE@XZ	12b40	identical	1.000	41/41				
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$BasicString@G@@QAEAAV0@ABV0@@Z		unclaimed						
+??_E?$BasicString@D@@QAEPAXI@Z		unclaimed						
+??_GAssetStream@@UAEPAXI@Z		unclaimed						
+??_GFileStream@@UAEPAXI@Z		unclaimed						
+??_GTextFileStream@@UAEPAXI@Z	12bc0	identical	1.000	11/11				
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Add@?$NiTArray@V?$BasicString@D@@@@QAEIABV?$BasicString@D@@@Z		unclaimed						
+?Append@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Append@?$BasicString@G@@QAEXPBGH@Z		unclaimed						
+?AppendChar@?$BasicString@D@@QAEAAV1@D@Z		unclaimed						
+?AppendChar@?$BasicString@G@@QAEAAV1@G@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Assign@?$BasicString@G@@QAEXPBGH@Z		unclaimed						
+?Capacity@?$BasicString@D@@QBEHXZ		unclaimed						
+?Capacity@?$BasicString@G@@QBEHXZ		unclaimed						
+?CapacityFor@?$BasicString@D@@SAHH@Z		unclaimed						
+?CapacityFor@?$BasicString@G@@SAHH@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?Clear@?$BasicString@G@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@G@@QAEXXZ		unclaimed						
+?Close@TextFileStream@@UAEHXZ	12970	inlined+	0.438	9/23	-operator_delete +string_delete	~-0x8	-g_emptysStr -g_emptyStr	via string_delete: operator_delete, g_emptysStr, g_emptyStr; ins 9/23, expected +26
+?DetectEncoding@TextFileStream@@QAEXXZ	f8110	match	0.299	111/110				
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?EmptyChars@?$BasicString@G@@SAPAGXZ		unclaimed						
+?Find@?$BasicString@D@@QBEHDH@Z		unclaimed						
+?GetBuffer@?$BasicString@D@@QAEPADH@Z		unclaimed						
+?GetBuffer@?$BasicString@G@@QAEPAGH@Z		unclaimed						
+?GetLength@FileStream@@UAEKXZ		unclaimed						
+?GetLength@TextFileStream@@UAEKXZ	12c50	identical	1.000	28/28				
+?GetMode@FileStream@@QBE?AW4eFileMode@@XZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?Header@?$BasicString@G@@QBEPAUstring@@XZ		unclaimed						
+?IsOpen@FileStream@@UAE_NXZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?Length@?$BasicString@G@@QBEHXZ		unclaimed						
+?LoadText@TextFileStream@@QAEXXZ	f8250	inlined	0.302	123/135	+FUN_004f4e50	~-0x4		
+?OpenText@TextFileStream@@QAEHPBDW4eFileMode@@W4eFileFlags@@H@Z		unclaimed						
+?Read@TextFileStream@@UAEKPAXK@Z	f8700	match	0.825	82/78				
+?ReadChar@TextFileStream@@QAE_NPAD@Z	f8980	match	0.209	36/50				
+?ReadCharNarrow@TextFileStream@@QAE_NPAD@Z	f8900	match	0.500	43/45		~+0x0 ~+0x4		
+?ReadLine@TextFileStream@@QAEHPAV?$BasicString@D@@@Z	f84d0	inlined+	0.364	170/99	-FUN_004f8980 -string_appendChar +FUN_004fe190 +stream_read +string_setLength +memmove			ours inlines FUN_004f8980: FUN_004fe190, stream_read; ours inlines string_appendChar: string_setLength, memmove; ins 170/99, expected -87
+?ReadLineNarrow@TextFileStream@@QAEHPAV?$BasicString@D@@@Z	f8460	open	0.415	40/42		+0xfffffff8 ~+0x0 ~+0x4		
+?ReadLineWide@TextFileStream@@QAEHPAV?$BasicString@G@@@Z	f85e0	inlined+	0.279	177/103	-FUN_004f8a00 -FUN_004f3d30 +FUN_004fe190 +stream_read +FUN_004f3c60 +memmove	~-0x8 ~+0x2 ~+0x4		ours inlines FUN_004f8a00: FUN_004fe190, stream_read; ours inlines FUN_004f3d30: FUN_004f3c60, memmove; ins 177/103, expected -88
+?ReadTextAssetLines@@YAIPAV?$NiTArray@V?$BasicString@D@@@@PBD_N@Z	59f80	open	0.734	66/62	-FUN_00412970 +FUN_004f4de0 +string_delete	~-0xc		unexplained: +string_delete
+?ReadTextLines@@YAIPAV?$NiTArray@V?$BasicString@D@@@@PAVTextFileStream@@_N@Z	fa6c0	open	0.293	100/159	-string_clear -string_format -string_setLength -FUN_004f3ee0 -memmove -wcslen +FUN_004f1810	~-0xc		unexplained: -memmove -string_setLength
+?ReadWideChar@TextFileStream@@QAE_NPAG@Z	f8a00	match	0.299	36/51				
+?ReleaseBuffer@?$BasicString@D@@QAEXH@Z		unclaimed						
+?ReleaseBuffer@?$BasicString@G@@QAEXH@Z		unclaimed						
+?RemoveAll@?$NiTArray@V?$BasicString@D@@@@QAEXXZ		unclaimed						
+?Seek@TextFileStream@@UAEKJK@Z	f83a0	match	0.481	81/77				
+?SetAt@?$NiTArray@V?$BasicString@D@@@@QAEXIABV?$BasicString@D@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@V?$BasicString@D@@@@QAEIIABV?$BasicString@D@@@Z		unclaimed						
+?SetLengthInline@?$BasicString@D@@QAEXH@Z		unclaimed						
+?SetLengthInline@?$BasicString@G@@QAEXH@Z		unclaimed						
+?SetSize@?$NiTArray@V?$BasicString@D@@@@QAEXI@Z		unclaimed						
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						
+?TextLength@?$BasicString@G@@SAHPBG@Z		unclaimed						
+?Unlock@?$BasicString@D@@QAEXXZ		unclaimed						
+?Unlock@?$BasicString@G@@QAEXXZ		unclaimed						
+?UnreadChar@TextFileStream@@QAEXD@Z	f8a90	open	0.271	69/64		+0xfffffff8 ~+0x4		
+?Write@TextFileStream@@UAEKPBXK@Z	f88d0	match	0.562	16/16				
+?WriteLine@TextFileStream@@QAEHPAV?$BasicString@D@@@Z	f87c0	match	0.495	49/44		~+0x0 ~+0x4		
+?WriteNarrowLine@TextFileStream@@QAEHPAV?$BasicString@D@@@Z	f8830	match	0.528	38/34		~+0x4		
+?WriteWideLine@TextFileStream@@QAEHPAV?$BasicString@G@@@Z	f8880	match	0.514	37/33		~+0x4		

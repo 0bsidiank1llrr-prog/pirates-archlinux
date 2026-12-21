@@ -1,0 +1,25 @@
+#symbol	rva	note
+?GetDXVersionViaDxDiag@@YAJPAK0PAD@Z	ace40	was FUN_004ace40; the DirectX SDK sample's GetDXVersionViaDxDiag (major in EAX)
+?GetDirectXVersion@@YAXPAK@Z	ad050	was FUN_004ad050; version in ESI
+?PlaceCamera@@YAXHHHHHHH@Z	ad0c0	was FUN_004ad0c0
+?PlaceCameraTenths@@YAXHHHHHHH@Z	ad3d0	was FUN_004ad3d0
+?PoseSceneCameraAt@@YAXPAVSceneModel@@HHHHHHHH@Z	ad6f0	was FUN_004ad6f0; model in ESI, angles in EDX, ECX, EAX
+?SetFogColor@@YAXVNiColor@@@Z	ad730	was FUN_004ad730
+?GetFogColor@@YA?AVNiColor@@XZ	ad760	was FUN_004ad760; result in ESI
+?SetFogDepthPercent@@YAXH@Z	ad790	was FUN_004ad790; percent in ECX
+?GetFogDepthPercent@@YAHXZ	ad7f0	was FUN_004ad7f0
+?UpdateFogShaderConstants@@YAXXZ	ad820	was FUN_004ad820
+?PaintSkyGradient@@YAXPAVNiSourceTexture@@PBVNiColor@@1@Z	ad8f0	was FUN_004ad8f0; texture in ECX, top in EAX
+?FindDirectionalLight@@YAPAVNiDirectionalLight@@V?$NiPointer@VNiNode@@@@PBD@Z	adb00	was FUN_004adb00; name in ECX
+?FindAmbientLight@@YAPAVNiAmbientLight@@V?$NiPointer@VNiNode@@@@@Z	adb60	was FUN_004adb60
+?SetLightShaderConstants@@YAXPAVNiDirectionalLight@@PAVNiAmbientLight@@0@Z	adc20	was FUN_004adc20; sun in EAX, ambient in ECX, fog light in EDI
+?SetTimeOfDay@@YAXH@Z	add70	was FUN_004add70
+?SetSkyColors@@YAXPBVNiColor@@0@Z	ae0d0	was FUN_004ae0d0
+?ShowSnapPicture@@YAXXZ	ae210	was FUN_004ae210
+?InheritClipPlanes@@YAXPAVNiCamera@@0@Z	ae320	was FUN_004ae320; from in EAX
+?PushCamera@@YAXV?$NiPointer@VNiCamera@@@@@Z	ae390	was FUN_004ae390
+?PopCamera@@YAXXZ	ae4f0	was FUN_004ae4f0
+?PushModelCamera@@YAXPAVSceneModel@@PBD@Z	ae5b0	was FUN_004ae5b0; model in EAX
+?FindCameraTransform@@YA_NPAVNiAVObject@@PAVNiPoint3@@PAVNiMatrix3@@@Z	ae640	was FUN_004ae640
+?CreateSceneLights@@YAXXZ	d0080	was FUN_004d0080 (u093)
+?LoadNavLights@@YAXPBD@Z	d0340	was FUN_004d0340 (u093); iniPath in EAX

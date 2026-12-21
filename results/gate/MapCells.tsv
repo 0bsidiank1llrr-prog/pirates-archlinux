@@ -1,0 +1,27 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??9?$NiPointer@VSceneModel@@@@QBE_NPAVSceneModel@@@Z		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??C?$NiPointer@VSceneModel@@@@QBEPAVSceneModel@@XZ		unclaimed						
+??I@YA?AW4eCityFlags@@W40@0@Z		unclaimed						
+??U@YA?AW4eCityFlags@@W40@0@Z		unclaimed						
+??U@YA?AW4eGameFlags@@W40@0@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DirectionToHeading@@YAHH@Z		unclaimed						
+?DrawMapCells@@YAXPA_N0PAH_N@Z	63cd0	open	0.411	2158/2202	-GetAxisAlignedDistance	-0x7fffffff -0x7d00 -0xffff0bdc ~-0x4a ~+0x15	~-g_cityLocations+4 ~-g_cityLocations+8 ~-g_cityLocations+c ~-CityReputation+c ~-g_cities+e ~-g_cities+12 ~-g_cities+54 ~-kHarbourDir+86 ~-g_cities+88 ~-g_cities+8c ~+g_cities	
+?GetRoughDistanceFromComponents@@YAHHH@Z		unclaimed						
+?HeadingToRadians@@YAMH@Z		unclaimed						
+?SetFlagTexture@SceneModel@@QAEXPBDH@Z		unclaimed						
+?rand1@@YAHH@Z		unclaimed						

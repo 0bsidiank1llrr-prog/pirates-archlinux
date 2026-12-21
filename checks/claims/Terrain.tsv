@@ -1,0 +1,36 @@
+??0Terrain@@QAE@XZ	e8ff0	was FUN_004e8ff0
+??1Terrain@@UAE@XZ	e9170	was FUN_004e9170
+?InitCanopy@@YAXPAVCanopyPool@@MMM@Z	e93b0	was FUN_004e93b0
+?DrawCanopy@Terrain@@QAEXPAVNiCamera@@@Z	e9480	was FUN_004e9480
+?SetCanopyHidden@Terrain@@QAEX_N@Z	e9740	was FUN_004e9740
+?GetCanopyDensity@Terrain@@QAEMMM@Z	e9840	was FUN_004e9840
+?LoadCanopyMap@Terrain@@QAEXPBD@Z	e98d0	was FUN_004e98d0
+?UpdateModels@Terrain@@QAEXM@Z	e9920	was FUN_004e9920
+?SetSurfModel@Terrain@@QAEXPBD@Z	e99e0	was FUN_004e99e0
+?LoadSurfLines@Terrain@@QAEXPBD@Z	e9a30	was FUN_004e9a30
+?SetTreeModel@Terrain@@QAEXPBD@Z	e9db0	was FUN_004e9db0
+?SetCausticModel@Terrain@@QAEXPBD@Z	e9e00	was FUN_004e9e00
+?OnContextLoaded@Terrain@@UAE_NXZ	e9e50	was FUN_004e9e50; vtable 30fe2c slot 10
+?AttachModels@Terrain@@UAEXXZ	ea0a0	was FUN_004ea0a0; vtable 30fe2c slot 6
+?DetachModels@Terrain@@UAEXXZ	ea360	was FUN_004ea360; vtable 30fe2c slot 7
+?OnCellLoaded@Terrain@@UAEXPAVFLandscapeCell@@@Z	ea8b0	was FUN_004ea8b0 (u105); Terrain vtable 30fe2c slot 8
+?OnCellUnloading@Terrain@@UAEXPAVFLandscapeCell@@@Z	ea8f0	was FUN_004ea8f0 (u105); slot 9
+?UpdateShaderConstants@Terrain@@QAEXXZ	ea9a0	was FUN_004ea9a0 (u105)
+?AddCanopyCells@Terrain@@QAEXII@Z	eaae0	was FUN_004eaae0 (u105)
+?ReleaseCanopyCells@Terrain@@QAEXII@Z	eaf80	was FUN_004eaf80 (u105)
+?CreateCanopyCell@Terrain@@QAE_NII@Z	eb1d0	was FUN_004eb1d0 (u105)
+?UpdateCanopyHeights@Terrain@@QAEXXZ	eb5b0	was FUN_004eb5b0 (u105)
+?LoadCausticImages@@YA_NPBDI@Z	ebe80	was FUN_004ebe80 (u105)
+?DeleteCausticImages@@YAXXZ	ebf70	was FUN_004ebf70 (u105)
+?SaveTextures@Terrain@@QAEXXZ	ec000	was FUN_004ec000 (u105)
+?RestoreTextures@Terrain@@QAEXXZ	ec0a0	was FUN_004ec0a0 (u105)
+?SetTextureOffsetX@Terrain@@UAEXM@Z	ec140	was FUN_004ec140 (u105); slot 4
+?SetTextureOffsetY@Terrain@@UAEXM@Z	ec170	was FUN_004ec170 (u105); slot 5
+?SetScaleZ@Terrain@@UAEXM@Z	ec1a0	was FUN_004ec1a0 (u105); slot 1
+?DrawModels@Terrain@@QAEX_NPAVNiCamera@@@Z	ec1c0	was FUN_004ec1c0 (u105)
+?FlattenSpots@Terrain@@QAEXXZ	ec270	was FUN_004ec270 (u105)
+?FlattenFeatures@Terrain@@QAEXXZ	ec790	was FUN_004ec790 (u105)
+?RestoreFeatures@Terrain@@QAEXXZ	ece40	was FUN_004ece40 (u105)
+??_GCanopyCellData@@UAEPAXI@Z	ed110	was FUN_004ed110 (u105); compiler-generated deleting destructor (vtable 30fe5c slot 0)
+?SetCanopyShaderConstants@@YAXPAVCanopyCellData@@@Z	ed130	was FUN_004ed130 (u105)
+?IsSurfaceType@Terrain@@QAE_NMMPBD_N@Z	ed270	was FUN_004ed270 (u105)

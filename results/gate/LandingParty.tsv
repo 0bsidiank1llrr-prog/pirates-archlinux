@@ -1,0 +1,101 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??$?5DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?5GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?6DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?6GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_ostream@GU?$char_traits@G@std@@@0@AAV10@ABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@DABV10@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@0@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@G@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@PBG@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@GABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@PBGABV10@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@D@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@G@Z		unclaimed						
+??$use_facet@V?$ctype@D@std@@@std@@YAABV?$ctype@D@0@ABVlocale@0@@Z		unclaimed						
+??$use_facet@V?$ctype@G@std@@@std@@YAABV?$ctype@G@0@ABVlocale@0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiPointer@VNiKFMTool@@@@QAE@PAVNiKFMTool@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VSceneModel@@@@QAE@PAVSceneModel@@@Z		unclaimed						
+??0DuelOptions@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiRefObject@@QAE@XZ		unclaimed						
+??0SceneModel@@QAE@XZ		unclaimed						
+??0_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiKFMTool@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModel@@@@QAE@XZ		unclaimed						
+??1DuelOptions@@QAE@XZ		unclaimed						
+??1NiRefObject@@UAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??Bsentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??S@YA?AW4eGameFlags@@W40@@Z		unclaimed						
+??U@YA?AW4eGameFlags@@W40@0@Z		unclaimed						
+??U@YA?AW4eTopPirateFlags@@W40@0@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_GNiRefObject@@UAEPAXI@Z		unclaimed						
+??_GSceneModel@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DirectionToHeading@@YAHH@Z		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?EndLandingParty@@YAX_N@Z	5cab0	inlined+	0.434	92/120	-GetProperty -FUN_004ad820 +FUN_004ad790	~-0x64 ~-0x2	-INT_008e9fe8	via FUN_004ad790: GetProperty, FUN_004ad820, INT_008e9fe8; ins 92/120, expected +24
+?GetRoughDistanceFromComponents@@YAHHH@Z		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?HeadingToRadians@@YAMH@Z		unclaimed						
+?HideSceneryNearLandmark@@YAXHH@Z	75bd0	open	0.403	144/139		-0xffffffee +0xffffffed ~-0x2 ~-0x9 ~+0x1 ~+0x8		
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsLandingPartyOnLand@@YA_NXZ	75b00	match	0.693	62/65				
+?IsNearLandmark@@YA_NHHPAH@Z	75db0	open	0.348	184/172		-0x148 ~-0x2 ~-0x3 ~+0x1	-g_landingParty ~+g_mapQuests ~+g_mapQuests+110 ~+g_mapQuests+148 ~+g_mapQuests+188 ~+g_mapQuests+258 ~+g_mapQuests+290 ~+g_mapQuests+2d0 ~+g_mapQuests+3a0 ~+g_mapQuests+3d8 ~+g_mapQuests+418 ~+g_mapQuests+4e8	
+?LeaveSailingScreen@@YAX_N@Z		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?MoveLandingParty@@YAXXZ	5d2b0	open	0.475	1371/1385	-GetAxisAlignedDistance	-0x7fffffff -0x7d00 -0xffffc2f7	+?s_landStormNearRange ~-DAT_008e64e4+2+2 ~+4e64e5	
+?PlaceLandingParty@@YA_NXZ	75850	open	0.365	162/211	-GetAxisAlignedDistance	-0x7fffffff -0x7d00 -0xffffc2f7		
+?PopScreenState@@YAXXZ		unclaimed						
+?PushScreenState@@YAXH@Z		unclaimed						
+?ReturnToMapAtCity@@YAXH@Z	5c070	match	0.125	135/137		~-0x2		
+?RoundHalfTowardZero@@YAHN@Z		unclaimed						
+?StartLandingParty@@YAX_N@Z	5c270	open	0.412	503/603	-GetProperty -GetAxisAlignedDistance -FUN_004ad820 +FUN_004ad790	-0x7fffffff -0x7d00 -0xffff15a0 -0xffffffec +0xfffffff8 +0x602160	-202160	unexplained: -202160 -0x7d00 -0x7fffffff -0xffff15a0 -0xffffffec +0x602160 +0xfffffff8 -GetAxisAlignedDistance
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						
+?UpdateLandScenery@@YAXXZ	5cc70	open	0.369	402/450		+0x602160 ~-0x2	-202160	

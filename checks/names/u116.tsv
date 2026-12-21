@@ -1,0 +1,57 @@
+#rva	kind	name	evidence	old name
+106c60	func	??0FxCheckBox@@QAE@PBD0MMMMPAVFxWidget@@@Z	body: FxWidget ctor, FxCheckBox vtable, SetChecked(0) inlined; this in ESI, parent in EAX	FUN_00506c60
+106cd0	func	?SetChecked@FxCheckBox@@QAEXH@Z	body: this in EAX, checked in ECX; plays m_sequence[checked] (+0x294) when it changes (+0x290)	FUN_00506cd0
+106d00	func	?LoadBinary@FxCheckBox@@UAEXAAVNiStream@@@Z	FxCheckBox vtable 3113e8 slot 3; FxWidget::LoadBinary, then version, +0x290 (4), +0x294 (8)	FUN_00506d00
+106d50	func	?SaveBinary@FxCheckBox@@UAEXAAVNiStream@@@Z	vtable slot 6; writes 1.0f, +0x290, +0x294	FUN_00506d50
+106db0	func	?OnEvent@FxCheckBox@@UAE_NPAVFxWidget@@HHH@Z	vtable slot 45 (FxWidget's 1075c0); toggles on its own event 0 (a click), then FxWidget::OnEvent	FUN_00506db0
+106e60	func	??0FxWidget@@QAE@PBD0MMMMPAV0@@Z	string FxWidget::FxWidget; this in EAX; seven stack args, the last a parent widget (107520 attaches to it)	FUN_00506e60
+1071f0	func	??1FxWidget@@UAE@XZ	FxWidget vtable 3114b0 slot 0 (via 1071d0) and every Fx class's deleting dtor	FUN_005071f0
+107250	func	?SetPosition@FxWidget@@UAEXMMM@Z	vtable slot 40; translate = (x, z, -y)	FUN_00507250
+107290	func	?SetPosition@FxWidget@@UAEXABVNiPoint3@@@Z	vtable slot 39; the widget manager's ctor sets its root to (-512, -384, 0) through slot 40	FUN_00507290
+1072d0	func	?PlaceAt@FxWidget@@UAEXABVNiPoint3@@PAV1@@Z	vtable slot 38; position - (screen - anchor's screen) + offset, through slot 39	FUN_005072d0
+107400	func	?Move@FxWidget@@UAEXABVNiPoint3@@@Z	vtable slot 41; position + delta through slot 39	FUN_00507400
+107480	func	?GetPosition@FxWidget@@QBE?AVNiPoint3@@XZ	body: (local.x, -local.z, local.y); result pointer in EAX	FUN_00507480
+1074d0	func	?GetScreenPosition@FxWidget@@QBE?AVNiPoint3@@XZ	body: the same from the world translate (+0x90)	FUN_005074d0
+107520	func	?AttachTo@FxWidget@@QAEXPAV1@@Z	body: this in ESI, parent in EDI; manager re-registration, parent AttachChild (+0x70), UpdateProperties / UpdateEffects / Update; same body as b9720	FUN_00507520
+107570	func	?Detach@FxWidget@@QAE_NXZ	body: this in EAX; manager DetachWidget (104160) or parent DetachChild (+0x74)	FUN_00507570
+1075c0	func	?OnEvent@FxWidget@@UAE_NPAV1@HHH@Z	vtable slot 45; highlight cull, listener +4, then the parent's slot 45	FUN_005075c0
+107640	func	?SetEnabled@FxWidget@@UAEX_N@Z	vtable slot 34; +0xf3 = !enabled, state 0 / 9	FUN_00507640
+1076a0	func	?SetMouseOver@FxWidget@@UAEX_N@Z	vtable slot 44; the manager calls it on the old and new widget under the mouse (1045a0); events 4 / 5	FUN_005076a0
+107790	func	?SetFocus@FxWidget@@UAEX_N@Z	vtable slot 47; the manager's focus change calls it false / true (1044d0, 104530)	FUN_00507790
+1077f0	func	?OnMouse@FxWidget@@UAE_NIII@Z	vtable slot 43; the manager passes (x, y, 0x1000 << (msg - 0x200) | wParam & 0xfff)	FUN_005077f0
+1079e0	func	?OnKey@FxWidget@@UAE_NH_N@Z	vtable slot 46; event 6 with the first argument	FUN_005079e0
+107a10	func	?UpdateDownwardPass@FxWidget@@UAEXM_N@Z	vtable slot 18 (NiAVObject::UpdateDownwardPass, before the added slot 19); ends in NiNode's 13ae40	FUN_00507a10
+107ac0	func	?AttachLights@FxWidget@@QAEXPAVNiNode@@0@Z	body: NiLight effects of the node: DetachAllAffectedNodes, AttachAffectedNode(target); recurses into NiNode children	FUN_00507ac0
+107b90	func	?SetGeneratedName@FxWidget@@QAEXXZ	body: this in EDI; CoCreateGuid, %X%X%X%X, SetName between the manager's remove and add	FUN_00507b90
+107c00	func	?GetBounds@FxWidget@@SA?AVFxBoundingBox@@PAVNiAVObject@@@Z	body: result in ESI; box 122ee0 / 122f40 (recursive), then (x, z, y) of each corner; the scrollbar takes sizes from it	FUN_00507c00
+107c90	func	?LoadBinary@FxWidget@@UAEXAAVNiStream@@@Z	vtable slot 3; NiNode::LoadBinary, version, +0xec, +0xf0, +0xf3, +0x240 (0x50), +0x13c (0x100)	FUN_00507c90
+107d20	func	?SaveBinary@FxWidget@@UAEXAAVNiStream@@@Z	vtable slot 6; the same written, the .kfm path cut to its file name	FUN_00507d20
+107e00	func	?PostLinkObject@FxWidget@@UAEXAAVNiStream@@@Z	vtable slot 11 (NiObject::PostLinkObject); new FAnimation for the saved .kfm along the stream's search path	FUN_00507e00
+107ef0	func	?Draw@FxWidget@@UAEXPAVNiCamera@@@Z	vtable slot 33; children: FxScrollableArea / FxWidget slot 33, others Display (+0x60); clears 4ca4e4..	FUN_00507ef0
+107fa0	func	?IsInScrollClip@FxWidget@@QAE_NHH@Z	body: widget in EAX; the hit test (104310) keeps a picked widget only when true	FUN_00507fa0
+b9720	func	?AttachWidget@FxWidget@@UAEXPAV1@@Z	every Fx vtable slot 42 (FxListBox overrides); same body as 107520 with this the parent	FUN_004b9720
+4ea0a4	data	?m_RTTI@FxWidget@@2VNiRTTI@@B	rtti.tsv: FxWidget, base NiNode	FxWidget_RTTI
+4ea09c	data	?m_RTTI@FxCheckBox@@2VNiRTTI@@B	rtti.tsv: FxCheckBox, base FxWidget	FxCheckBox_RTTI
+4ecd60	data	?m_RTTI@FxScrollableArea@@2VNiRTTI@@B	rtti.tsv: FxScrollableArea, base FxWidget	FxScrollableArea_RTTI
+3278a8	data	?m_RTTI@NiLight@@2VNiRTTI@@B	engine: NiLight's type record (NiIsKindOf in 107ac0)	NiLight_RTTI
+327560	data	?m_RTTI@NiNode@@2VNiRTTI@@B	engine: NiNode's type record	NiNode_RTTI
+4ca4e4	data	?g_interfaceClipRect@@3PAHA	FInterfaceAccumulator (124a05) copies 4ca4e4..4ca4f0 into each object it collects; 107ef0 and 103ca0 zero them	INT_008ca4e4
+4cad0c	data	?ms_pInstance@Renderer@@2PAV1@A	the instance ffe50 makes with operator new(1); every inlined use calls the renderer next (provisional class name)	DAT_008cad0c
+ffe50	func	?Get@Renderer@@SAPAV1@XZ	body: makes 4cad0c on first use; out of line only in 107fa0	FUN_004ffe50
+327720	data	?ms_acLastErrorMessage@NiStream@@1PADA	engine (inferred): the %s before the path in FxWidget's Loading NIF message, a zero-filled buffer among NiStream's statics	DAT_00727720
+104990	func	??0FAnimation@@QAE@XZ	body: zeroes four lists (vtable 31131c) and a map (0x25 buckets); FxWidget news 0x8c bytes for it	FUN_00504990
+104b10	func	??1FAnimation@@QAE@XZ	FxWidget's dtor and every FAnimation delete call it before operator delete	FUN_00504b10
+1050f0	func	?Load@FAnimation@@QAE_NPBDH_N@Z	body: path in EAX, copied to +4; FxWidget then loads +8 as the model	FUN_005050f0
+105420	func	?SetTarget@FAnimation@@QAEXPAVNiAVObject@@@Z	body: this in EDI; new NiControllerManager(target) into +0x10	FUN_00505420
+1059e0	func	?Update@FAnimation@@QAEXM_N@Z	FxWidget::UpdateDownwardPass passes (anim, time, 1) before its queue check	FUN_005059e0
+122ee0	func	??0FxBoundingBox@@QAE@XZ	body: this in EAX; (-9999999)^3 then 9999999^3 (provisional class name)	FUN_00522ee0
+122f40	func	?AddObject@FxBoundingBox@@QAEXPAVNiAVObject@@_N@Z	body: NiGeometry (not NiParticles) world vertices grow +0..+0x14; recurses into NiNode children with the flag	FUN_00522f40
+146930	func	??0NiStream@@QAE@XZ	engine (facts name NiStream::NiStream)	NiStream::NiStream
+146ad0	func	??1NiStream@@UAE@XZ	engine (facts name NiStream::~NiStream)	NiStream::~NiStream
+145060	func	?Load@NiStream@@UAE_NPBD@Z	engine (facts name NiStream::Load); the short name resolves to WakeFunction::Load first	NiStream::Load
+13a940	func	?LoadBinary@NiNode@@UAEXAAVNiStream@@@Z	engine: NiNode vtable slot 3	FUN_0053a940
+13b820	func	?SaveBinary@NiNode@@UAEXAAVNiStream@@@Z	engine: NiNode vtable slot 6 (facts name)	NiNode::SaveBinary
+13ae40	func	?UpdateDownwardPass@NiNode@@UAEXM_N@Z	engine: NiNode vtable slot 18 (docs/engine_changes.md)	FUN_0053ae40
+13c1d0	func	??1NiNode@@UAE@XZ	engine (facts name NiNode::~NiNode)	NiNode::~NiNode
+140ef0	func	?PostLinkObject@NiObjectNET@@UAEXAAVNiStream@@@Z	engine (facts name NiObjectNET::PostLinkObject); NiNode vtable slot 11	NiObjectNET::PostLinkObject
+4ea094	data	?m_RTTI@FxScrollbar@@2VNiRTTI@@B	rtti.tsv: FxScrollbar, base FxWidget	FxScrollbar_RTTI

@@ -1,0 +1,28 @@
+#rva	kind	name	evidence	old name
+4a80	func	GetCrewCapacity	body: sums maxCrew of the fleet, +50% with triple hammocks; mirrors GetAvailableCargoSpace	FUN_00404a80
+4e50	func	MakeFlagship	body: moves fleet ship to slot 0, old flagship to the end; swaps positions	FUN_00404e50
+5230	func	DrawGoldPile	caller: plunder screen FUN_004de1e0 (shown gold vs total gold, HUD coin models)	FUN_00405230
+53c0	func	ShowCapturedLootScreen	caller FUN_00478730 after a capture; builds a shopData screen from the captured stock (guess on exact role)	UnkLetPlayerChooseLoot
+54a0	func	ApproachTown	string: "As you approach the town of @CITYNAME ... Sail away / Sneak into town / Attack the town"	FUN_004054a0
+3268f4	data	g_screenStack	body: ScreenId pushed at [ScreenDepth], restored on pop	DAT_007268f4
+4c99d8	data	g_shipWakes	body: per-ship object freed with render/Wake's FUN_004e1470 + delete; prior notes: 256-entry effect arrays	PTR_008c99d8
+4c97d8	data	g_shipWakeAges	body: 16-bit per-ship counter bumped whenever the wake is reset; prior notes: ages	DAT_008c97d8
+4c6398	data	g_sneakDestination	body: after SneakAroundTown, 0 -> governor (SpeakToLeader), 1 -> tavern; -1 set on "You leave town" (guess)	CHAR_00h_008c6398
+4c8200	data	g_townMusicVariant	guess: last argument of FUN_00488d90 in every town scene call	INT_008c8200
+32cd78	data	g_pLandscapeManager	the LandscapeManager (Water::Update, the frame render read its terrains); earlier reading: guess: 0xcc-byte object built with far/fov-like floats; +0x5c set to 10 after each screen pop	PTR_0072cd78
+4e9fd8	data	g_pCamera	prior (pemf notes): current NiCamera; passed to FUN_00412840 with 1000.0, 100000.0	INT_008e9fd8
+4cac38	data	g_framesToSkip	body of the render loop: present/swap only while < 1; set to 1 after dialogs	INT_008cac38
+4cac00	data	g_unkHudModelVariant	guess: saved, cycled 2..51 around DrawHudModel calls, restored	INT_008cac00
+4cdc98	data	g_unkHudModels	guess: array of 0xc0-byte HUD model records passed to DrawHudModel	DAT_008cdc98
+4cdccc	data	g_unkHudModelOffsetX	guess: g_unkHudModels[0] +0x34, scaled by 0.25 into the x of a draw	INT_008cdccc
+4cdcd0	data	g_unkHudModelOffsetY	guess: g_unkHudModels[0] +0x38, scaled by 0.25 into the y of a draw	INT_008cdcd0
+	type	UnkCameraController	guess: the type of g_pLandscapeManager; only unkMode (+0x5c) used here
+	field	UnkCameraController.unkMode	guess: +0x5c, set to 10 after a screen pop
+6f60	proto	FUN_00406f60	call site pushes cityIndex: should take (int cityIndex); called without it here until fixed	FUN_00406f60
+38e30	proto	FUN_00438e30	cityIndex in EAX, result buffer pushed, returns that buffer: DuelOutcome* (int cityIndex, DuelOutcome* result)	FUN_00438e30
+88d90	proto	FUN_00488d90	a4 and a5 are ints (pushed 1 and -1, not floats)	FUN_00488d90
+88e50	proto	FUN_00488e50	a2 is a float (pushed 0x3f800000 = 1.0f)	FUN_00488e50
+e1470	proto	FUN_004e1470	takes the wake object (pointer), not int	FUN_004e1470
+bba60	proto	DrawHudModel	a1 is a pointer to a HUD model record, not int	kHudModel
+12840	proto	FUN_00412840	a1 is the NiCamera* (g_pCamera), not int	FUN_00412840
+30190	proto	UnkShowMsgOrAskPlayer	a6 is a callback function pointer (FUN_004862a0 passed), not void*	UnkShowMsgOrAskPlayer

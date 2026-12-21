@@ -1,0 +1,51 @@
+#rva	kind	name	evidence	old name
+ea8b0	func	?OnCellLoaded@Terrain@@UAEXPAVFLandscapeCell@@@Z	Terrain vtable 30fe2c slot 8; called by the stream controller (116268) after a cell streams in: canopy cells over it, loaded-cell count	FUN_004ea8b0
+ea8f0	func	?OnCellUnloading@Terrain@@UAEXPAVFLandscapeCell@@@Z	slot 9; called by 1129a0 before a cell is dropped: its geometry out of the packer map, canopy cells released, count down	FUN_004ea8f0
+ea9a0	func	?UpdateShaderConstants@Terrain@@QAEXXZ	body: LM_SHADER / LM_SHADER2 extra data and the f4LandscapeParams / f4LandscapeValues shader constants	FUN_004ea9a0
+eaae0	func	?AddCanopyCells@Terrain@@QAEXII@Z	body: makes the canopy node and grids on first use, then counts a use of each canopy cell over the landscape cell (making it when 0)	FUN_004eaae0
+eaf80	func	?ReleaseCanopyCells@Terrain@@QAEXII@Z	body: the counterpart: counts down, returns the instance to the canopy pool at 0	FUN_004eaf80
+eb1d0	func	?CreateCanopyCell@Terrain@@QAE_NII@Z	body: CXD data from the three canopy maps; an instance from the pool, shader TCanopy, name Canopy; 0x80 when no sample is dense	FUN_004eb1d0
+eb5b0	func	?UpdateCanopyHeights@Terrain@@QAEXXZ	body: rereads the heights of every canopy cell's CXD and moves the cell; caller UpdateStreaming when m_bTerrainsDirty	FUN_004eb5b0
+ebe80	func	?LoadCausticImages@@YA_NPBDI@Z	u104's name; returns false after "File not found"	LoadCausticImages
+ebf70	func	?DeleteCausticImages@@YAXXZ	body: empties and deletes g_causticTextures; caller ~LandscapeManager	FUN_004ebf70
+ec000	func	?SaveTextures@Terrain@@QAEXXZ	body: g_landscapeTextures' base textures into m_textures; caller LoadLandscape	FUN_004ec000
+ec0a0	func	?RestoreTextures@Terrain@@QAEXXZ	body: m_textures back into the table (1120c0), then 111f10; callers UseNavTextures / RestoreNavTextures	FUN_004ec0a0
+ec140	func	?SetTextureOffsetX@Terrain@@UAEXM@Z	slot 4: the base's body (edf40) plus UpdateShaderConstants	FUN_004ec140
+ec170	func	?SetTextureOffsetY@Terrain@@UAEXM@Z	slot 5 (base edf10)	FUN_004ec170
+ec1a0	func	?SetScaleZ@Terrain@@UAEXM@Z	slot 1: stores +0x8c (m_scaleZ) like the base's edf00, plus UpdateShaderConstants	FUN_004ec1a0
+ec1c0	func	?DrawModels@Terrain@@QAEX_NPAVNiCamera@@@Z	body: CullShow of the tree model (detail > 1), caustics (> 3), surf (> 0); caller ed240	FUN_004ec1c0
+ec270	func	?FlattenSpots@Terrain@@QAEXXZ	body: levels m_heights around each of the manager's +0xac list items; callers AttachModels, ed490	FUN_004ec270
+ec790	func	?FlattenFeatures@Terrain@@QAEXXZ	body: the same for m_features, saving heights and normals first; callers UseLBTextures, UseLPTextures	FUN_004ec790
+ece40	func	?RestoreFeatures@Terrain@@QAEXXZ	body: puts the saved heights and normals back; callers UseNavTextures, RestoreNavTextures	FUN_004ece40
+ed110	func	??_GCanopyCellData@@UAEPAXI@Z	slot 0 of vtable 30fe5c, the CXD extra data's (0x410 bytes) deleting destructor	FUN_004ed110
+ed130	func	?SetCanopyShaderConstants@@YAXPAVCanopyCellData@@@Z	body: f4Canopy%d%d for 8x8 samples; caller DrawCanopy	FUN_004ed130
+ed1a0	func	?DrawShaderTerrains@LandscapeManager@@QAEXPAVNiCamera@@@Z	body: for each child node of m_spRoot with children: LM_SHADER(2) to the shader constants, CullShow; only with m_bTerrainShader	FUN_004ed1a0
+ed240	func	?DrawTerrainModels@LandscapeManager@@QAEXPAVNiCamera@@@Z	body: DrawModels(m_bUnk7F, camera) of each terrain	FUN_004ed240
+ed270	func	?IsSurfaceType@Terrain@@QAE_NMMPBD_N@Z	u104's name (declared there); caller IsSurfaceTypeAt	FUN_004ed270
+ed370	func	?AddFeature@LandscapeManager@@QAEX_NMMMM@Z	u020's name; first argument picks the 0x10-byte flat spot (true) or the 0x24-byte feature	FUN_004ed370
+ed490	func	?PrepareTerrains@LandscapeManager@@QAEX_N@Z	body: nav textures / canopy unless in a landing party, flat spots at g_cityStats[44..127] and at MFE_TreasureTemple cells, FlattenSpots, streaming forced at the flagship or the landing party; caller PrepareSailing	FUN_004ed490
+ed7b0	func	?SetAt@?$NiTMapBase@V?$DFALL@V?$NiPointer@VNiTexture@@@@@@EV?$NiPointer@VNiTexture@@@@@@QAEXEV?$NiPointer@VNiTexture@@@@@Z	engine template: NiTMap<unsigned char, NiTexturePtr>::SetAt (Terrain::m_textures), called by SaveTextures	FUN_004ed7b0
+ed860	func	?GetNext@?$NiTMapBase@V?$DFALL@V?$NiPointer@VNiTexture@@@@@@EV?$NiPointer@VNiTexture@@@@@@QBEXAAPAXAAEAAV?$NiPointer@VNiTexture@@@@@Z	engine template: the same map's GetNext, called by RestoreTextures	FUN_004ed860
+133e70	func	?CullShow@NiAVObject@@QAEXPAVNiCamera@@@Z	engine: body tests the app-culled bit, camera +0x1ec, CullAgainstPlanes (133df0), Display (+0x60)	FUN_00533e70
+1120c0	func	?SetLandscapeTexture@@YAXEPAVNiTexture@@@Z	body: makes g_landscapeTextures[id] a NiTexturingProperty with a base map if needed, SetBaseTexture (id in EBX)	FUN_005120c0
+113540	func	?GetTerrainCode@FLandscape@@QAE_NABVNiPoint3@@PAI@Z	caller IsSurfaceType: position in EAX, out code pushed, ESI the landscape; the code's low 12 bits key +0x64	FUN_00513540
+	type	CanopyCellData	vtable 30fe5c, 0x410 bytes: NiExtraData "CXD" + 8x8 samples of 4 floats (eb1d0, ed130)	NiExtraData_vtbl_2
+	type	CanopySample	eb1d0: height, density, map 2 value, 0	
+	type	FLandscapeCell	the cell the stream controller passes to slots 8 / 9: +0x8 node, +0x14 / +0x18 size, +0x24 / +0x28 first sample	
+	type	LandscapeFlatSpot	0x10 bytes made by ed370 / ed490, read by ec270	UnkLandscapeListItemA
+	type	LandscapeFeature	0x24 bytes: ec790 stores the levelled rectangle and saved buffers at +0x10..+0x20	UnkLandscapeFeature
+	type	LandscapeSurfaceTypes	ed270 copies 5 bytes from the map value	
+	field	Terrain.m_canopyCellUses	eaae0 increments, eaf80 decrements, eb1d0 sets 0x80	m_canopyCellFlags
+	field	Terrain.m_loadedCells	ea8b0 increments, ea8f0 decrements (not below 0), ec1c0 draws trees only when non-zero	m_unkC4
+	field	FLandscape.m_cells	+0x8: [column][row] cells (116260, eaae0)	m_unk8
+	field	FLandscape.m_normals	+0x5c: three bytes per sample (ec790, ece40)	
+	field	FLandscape.m_pSurfaceTypes	+0x64: map looked up by ed270 with the code & 0xfff	
+	field	LandscapeManager.m_flatSpots	+0xac list of LandscapeFlatSpot	m_unkListA
+e8500	func	?DeleteFlatSpots@LandscapeManager@@QAEXXZ	deletes the m_flatSpots items	?DeleteUnkListA@LandscapeManager@@QAEXXZ
+4cacb8	data	?g_pLandscapeByVertices@@3PAV?$NiTPointerMap@PBVNiPoint3@@PAVFLandscape@@@@A	made in eee00 (a 37-bucket map); ea8f0 removes a cell geometry's vertex array (NiGeometryData +0x20 is m_pkVertex: NiObject is 12 bytes, u106), the packer ef100 looks the landscape up by it	INT_008cacb8
+147ca0	func	??0NiExtraData@@QAE@PBD@Z	engine: NiExtraData::NiExtraData(const char*), called by CreateCanopyCell for "CXD"	NiExtraData::NiExtraData
+147d10	func	??1NiExtraData@@UAE@XZ	engine: NiExtraData::~NiExtraData, called by CanopyCellData's deleting destructor ed110	NiExtraData::~NiExtraData
+edf70	func	?RemoveHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiAVObject@@@@@@QAE?AV?$NiPointer@VNiAVObject@@@@XZ	engine template: NiTPointerList<NiAVObjectPtr>::RemoveHead (the canopy pool), out-of-line copy; callers eb1d0, 115410	FUN_004edf70
+ee010	func	?AddHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiAVObject@@@@@@QAEXABV?$NiPointer@VNiAVObject@@@@@Z	engine template: NiTPointerList<NiAVObjectPtr>::AddHead, out-of-line copy (list in EDI, element in EBX); callers eaf80, dc090	FUN_004ee010
+ed8f0	func	?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBVNiPoint3@@PAVFLandscape@@@@QAE_NPBVNiPoint3@@@Z	engine template: NiTMapBase::RemoveAt, one copy for the 4-byte maps (map in ESI); here g_pLandscapeByNormals	FUN_004ed8f0
+11bfc0	func	?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@QBE_NIAAPAULandscapeSurfaceTypes@@@Z	NiTMapBase::GetAt, one copy for all 4-byte maps (map_strint_lookup); here FLandscape::m_pSurfaceTypes (ed270)	map_strint_lookup

@@ -1,0 +1,17 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0Pedia@@QAE@XZ	c3280	match	vtable	?$NiTArray@V?$BasicString@D@@ ?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H PediaStyleStack	PTR_FUN_00704c70 PTR_FUN_0070d8dc PTR_FUN_0070d8e0	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1?$StringKeyMap@H@@UAE@XZ	cd2a0	match	vtable	?$NiTMap@PAV?$BasicString@D@@H ?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H	PTR_FUN_0070d8e0 PTR_FUN_0070d8fc	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1PediaStyleStack@@UAE@XZ	cd250	identical	vtable	PediaStyleStack	PTR_FUN_0070d8dc	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Close@Pedia@@QAEXXZ	c3890	match	small			low	0 5/13 (comparedx3,storedx2 | comparedx6,pushed,storedx6)
+?Close@Pedia@@QAEXXZ	c3890	match	args			low	constant on one side only: GetRawInput#0 ours(*) orig(0)
+?FindArticleTitle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	c42e0	inlined+	small			low	0 7/16 (comparedx2,storedx5 | comparedx2,storedx14)
+?FindArticleTitle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	c42e0	inlined+	args			low	constant on one side only: memmove#2 ours(*, *, *, 37, *, *, *, *) orig(*, *, *, *, *, *, *); memmove#1 ours(*, *, *, 37, *, *, *, *) orig(*, *, *, *, *, *, *); FUN_004ccfd0#0 ours(*, *) orig(*, 37)
+?FindTitle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	c4560	open	small			low	-0(storedx5): via FUN_00412cb0
+?GetPediaFileName@@YAXPAV?$BasicString@D@@@Z	c3940	inlined+	small			low	-0(stored): via string_setS
+?GetPediaFileName@@YAXPAV?$BasicString@D@@@Z	c3940	inlined+	args			low	constant on one side only: FUN_00412a60#0 ours(*, *) orig(*, ".txt")
+?LoadTitles@Pedia@@QAEXXZ	c3a50	inlined+	string			low	-"%S": via FUN_004f8460
+?LoadTitles@Pedia@@QAEXXZ	c3a50	inlined+	small			low	0 13/16 (comparedx2,pushedx5,storedx6 | comparedx2,pushedx5,storedx9); 1 7/9 (compared,pushedx6 | comparedx3,pushedx6)
+?Open@Pedia@@QAEXXZ	c3790	open	small			low	0 5/6 (pushedx3,storedx2 | pushedx3,storedx3)
+?ReadArticle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	c3eb0	inlined+	string			low	-"%S": via FUN_004f8460
+?ReadArticle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	c3eb0	inlined+	small			low	0 9/11 (pushedx4,storedx5 | pushedx4,storedx7); 1 2/3 (pushedx2 | compared,pushedx2)
+?ReadArticle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	c3eb0	inlined+	args			low	constant on one side only: FUN_004ccfd0#0 ours(*, *) orig(*, 37); ind+1c#2 ours(0, 1, "\n") orig(0, 1); ind+1c#0 ours(0, 0, 37) orig(0, 0, *, *, *, *); FUN_00412a60#0 ours(*, *) orig(*, "\n")

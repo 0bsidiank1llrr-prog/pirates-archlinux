@@ -1,0 +1,15 @@
+?GetRandomDuelingSkill@@YA?AW4eDuelingSkill@@_N@Z	192f0	
+?DuelTestMenu@@YAXXZ	19370	
+?ForgetDuelAnimResults@@YAXXZ	199e0	
+?IsDuelStairsAnim@@YA_NH@Z	19a20	
+?DuelFightersFree@@YAHXZ	19a60	
+?AttachCrewSwords@@YAXPAVSceneModel@@@Z	19ac0	
+?AttachDuelSword@@YAXPAVSceneModel@@@Z	19c20	
+?LoadTavernInterface@@YAPAVSceneModel@@H@Z	19cc0	
+?FreeTavernInterface@@YAXPAVSceneModel@@@Z	19dc0	
+?InitDuelWaterReflection@@YAXPAVNiNode@@PAVReflection@@@Z	19de0	
+?ReleaseDuelWaterReflection@@YAXPAVReflection@@@Z	19e90	
+?RenderDuelWaterReflection@@YAXPAVReflection@@PAVNiAVObject@@@Z	19ec0	
+?SetDuelShadowPoints@@YAXHPAV?$NiPointer@VSceneModel@@@@PAVSceneModel@@00@Z	1a000	
+?DrawDuelKeypad@@YAIIH@Z	1a110	
+?SetDuelTimeOfDay@@YAHH_N@Z	1a1e0	

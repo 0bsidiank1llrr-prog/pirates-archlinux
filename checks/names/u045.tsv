@@ -1,0 +1,10 @@
+63cd0	func	DrawMapCells	body: the cells of a square around g_playerXPosLo / YPosLo (g_mapViewScale * 16, 10 in a sea battle): DrawMapCellFeatures for each, and for a city cell its models (town, flag, fort corners, 5 x 5 buildings), labels, fort fire (FUN_0045ac90 "They're firing on us!"), pirate hunter (SpawnShip, LE_PirateHunterFromCity), the town ambience outputs SailingRender reads; EnterPort for the landing party	FUN_00463cd0
+460978	data	g_fortCornerModel	u048 loads "fort_corner1.nif" into it; drawn once per (garrison + 5) / 10 around the city's fort position	INT_00860978
+46097c	data	g_cityFlagModel	u048 loads "flag_no_billboard.nif"; drawn at the town, SetFlagTexture(g_nationCodes[...])	INT_0086097c
+460980	data	g_cityModels	u048 loads nav_<s,e,f,d>_small / _set / _scat / nav_puerto_<n>.nif into 460980 + nation * 16 + 0, 4, 8, 12; 4609c8 ([4][2]) is read here and never written	DAT_00860980
+325730	data	g_cityWealthModelTimes	the town and fort models' timeMs by clamp(wealth / 50, 0, 3); values 66, 66, 34, 0	DAT_00725730
+4b9974	data	g_townSizeStep	set to -2 per cell, 2 without CF_SmallTown, -3 for a settlement; added into every town model size and the building spacing; only DrawMapCells uses it	INT_008b9974
+476bec	data	g_mapCellDebugText	_itoa's destination buffer (12 bytes before g_noticeText) for the GF_DebugMode cell text	s__00876bec
+45bfc4	field	City.townHeights	body: short[25] at +0x54 (old nearestCity + gap56): cached GetGroundHeight of the 5 x 5 building places, -1 = not measured (InitializeGameData memsets 0xff), refreshed every 128 ticks or with GF_Paused	nearestCity
+45b178	field	CityLocation.pierHeading	body: a 32-bit binary angle (pier + 0x8aaaaaaa turns the town model); InitializeGameData reads its top byte	pierDirection16
+45b17c	field	CityLocation.fortHeading	body: the town's fort lies along it ((population / 10 + 10 + step) * 1000 / 12 away)	fortDirection16

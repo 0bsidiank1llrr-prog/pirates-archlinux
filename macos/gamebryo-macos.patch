@@ -1,0 +1,28 @@
+diff --git a/a/CoreLibs/NiDX9Renderer/NiD3DUtils.h b/b/CoreLibs/NiDX9Renderer/NiD3DUtils.h
+index 53689c9..ec071c5 100644
+--- a/a/CoreLibs/NiDX9Renderer/NiD3DUtils.h
++++ b/b/CoreLibs/NiDX9Renderer/NiD3DUtils.h
+@@ -15,7 +15,9 @@
+ #define NID3DUTILS_H
+ 
+ #include <NiOS.h>
+-#if !defined(_M_IX86)
++#if defined(__aarch64__)
++#include <arm_neon.h>
++#elif !defined(_M_IX86)
+ #include <xmmintrin.h>
+ #endif
+ 
+@@ -29,6 +31,12 @@ static inline int FastFloatToInt(float fValue)
+     _asm fld fValue
+     _asm fistp iValue
+     return iValue;
++#elif defined(__aarch64__)
++    // cvtss2si semantics: round to nearest even, and 0x80000000 for NaN and out of range (fcvtns saturates and
++    // gives 0 for NaN).
++    if (!(fValue >= -2147483648.0f && fValue < 2147483648.0f))
++        return (int)0x80000000;
++    return vcvtns_s32_f32(fValue);
+ #else
+     // fistp rounds in the current mode (to nearest); so does cvtss2si.
+     return _mm_cvtss_si32(_mm_set_ss(fValue));

@@ -1,0 +1,45 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0WaitCursor@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1WaitCursor@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??I@YA?AW4eCityFlags@@W40@0@Z		unclaimed						
+??S@YA?AW4eCityFlags@@W40@@Z		unclaimed						
+??S@YA?AW4eGameFlags@@W40@@Z		unclaimed						
+??U@YA?AW4eShipFlags@@W40@0@Z		unclaimed						
+??U@YA?AW4eShipUpgrades@@W40@0@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Capacity@?$BasicString@D@@QBEHXZ		unclaimed						
+?CapacityFor@?$BasicString@D@@SAHH@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?CopySavedGame@@YA_NPAD0_N@Z	1d10	inlined+	0.301	147/152	-WordWrap +ShowTransientPopupMessage	~-0x64 ~-0x20	-g_strBuffer -NoticeText -g_transientMessageLife	via ShowTransientPopupMessage: WordWrap, g_strBuffer, NoticeText, g_transientMessageLife; ins 147/152, expected +13
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?Find@?$BasicString@D@@QBEHDH@Z		unclaimed						
+?GetBuffer@?$BasicString@D@@QAEPADH@Z		unclaimed						
+?GetSaveFilePath@@YA?AV?$BasicString@D@@PBD@Z	1c10	open	0.471	94/93	-string_delete +FUN_00412c90	+0xfffffff8		unexplained: +0xfffffff8
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?LoadChampions@@YA_NPBDPAHPAXPAUNameRecord@@H@Z		unclaimed						
+?LoadOrSaveChampions@@YAXPAHPAXPAUNameRecord@@H@Z	25b0	match	0.634	64/59				
+?LoadOrSaveGameCore@@YA_NH@Z	14a0	match	0.745	509/532				
+?LoadOrSaveStrings@@YA_NPAUNameRecord@@H@Z	1260	inlined	0.195	206/195	+string_clear			
+?LoadSavedGame@@YA_NPAHPADH_N0@Z	22e0	match	0.638	225/220				
+?ReleaseBuffer@?$BasicString@D@@QAEXH@Z		unclaimed						
+?ResetPlayer@@YAX_NW4eResetPlayer@@@Z	1000	match	0.850	154/152				
+?SaveChampions@@YA_NPBDHPAXPAUNameRecord@@H@Z		unclaimed						
+?SaveGame@@YA_NPADPBD_N@Z	1ee0	match	0.492	336/323				
+?SetLengthInline@?$BasicString@D@@QAEXH@Z		unclaimed						
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						

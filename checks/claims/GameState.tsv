@@ -1,0 +1,16 @@
+#symbol	rva	note
+?InitializeGameData@@YAXXZ	4220
+?GetDayOfMonth@@YAHH@Z	4780
+?GetCrewHappiness@@YAHXZ	4810	from tests/pilot/crew.cpp
+?GetAgeLevel@@YAHXZ	48a0
+?GetAvailableCargoSpace@@YAH_N@Z	4910
+?GetCrewCapacity@@YAH_N@Z	4a80	was FUN_00404a80
+?CaptureShip@@YA_NH@Z	4b70
+?RemoveShipFromFleet@@YAXH@Z	4ca0
+?MakeFlagship@@YAXH@Z	4e50	was FUN_00404e50
+?AdjustFavorAfterAttack@@YAXHHW4eNation@@@Z	4ff0
+?AddCityFavorAndUpdateLog@@YAXHH@Z	51c0
+?DrawGoldPile@@YAXHHHH@Z	5230	was FUN_00405230
+?ShowCapturedLootScreen@@YAXHPAH0HHH_N@Z	53c0	was UnkLetPlayerChooseLoot
+?DumpExtraCargo@@YAXXZ	5420
+?ApproachTown@@YAHH@Z	54a0	was FUN_004054a0

@@ -1,0 +1,70 @@
+#rva	kind	name	evidence	old name
+102460	func	??0FInterface@@QAE@XZ	body: this in ESI, m_widgets = 0, NiStream::RegisterLoader for the ten Fx classes; FInterface named by the strings FInterface::Render / ::Update of its members	FUN_00502460
+102510	func	?Render@FInterface@@QAEXI@Z	string FInterface::Render (a profile record); the manager's 1041a0 between Profiler Begin / End	FUN_00502510
+1025d0	func	?OnMouse@FInterface@@QAE_NIIJ@Z	FilterInputMessage passes every WM_MOUSE* message; flags 0x1000 << (msg - 0x200) | wParam & 0xfff	FUN_005025d0
+102660	func	?Update@FInterface@@QAEXM@Z	string FInterface::Update; the manager's 1042a0	FUN_00502660
+102720	func	?CreateObject@FxDropDownBox@@SAPAVNiObject@@XZ	registered as FxDropDownBox's loader by 102460	FUN_00502720
+1027a0	func	?CreateObject@FxScrollbar@@SAPAVNiObject@@XZ	registered as FxScrollbar's loader	FUN_005027a0
+102820	func	?CreateObject@FxListBox@@SAPAVNiObject@@XZ	registered as FxListBox's loader	FUN_00502820
+102970	func	?CreateObject@FxEditBox@@SAPAVNiObject@@XZ	registered as FxEditBox's loader	FUN_00502970
+102990	func	?CreateObject@FxRadioButton@@SAPAVNiObject@@XZ	registered as FxRadioButton's loader	FUN_00502990
+102ad0	func	?CreateObject@FxCheckBox@@SAPAVNiObject@@XZ	registered as FxCheckBox's loader	FUN_00502ad0
+102b10	func	?CreateObject@FxButton@@SAPAVNiObject@@XZ	registered as FxButton's loader	FUN_00502b10
+102b50	func	?CreateObject@FxDragWidget@@SAPAVNiObject@@XZ	registered as FxDragWidget's loader	FUN_00502b50
+102bd0	func	?CreateObject@FxWidget@@SAPAVNiObject@@XZ	registered as FxWidget's loader	FUN_00502bd0
+102c00	func	?CreateObject@FxText@@SAPAVNiObject@@XZ	registered as FxText's loader	FUN_00502c00
+102c80	func	?Free@PathFinder@@QAEXXZ	body: delete[] of each column and of the column table (+0x48)	FUN_00502c80
+102cd0	func	?Init@PathFinder@@QAEXHH_N0P6AHHHPAXPAV1@@ZP6AHHHHH@ZP6AHPAUPathNode@@5H12@Z6661@Z	body: callbacks into +0..+0x18, width (EAX) x height grid of 0x28-byte nodes	FUN_00502cd0
+102e10	func	?FindPath@PathFinder@@QAE_NHHHH_NH0@Z	body: A* main loop over the open (+0x3c) and closed (+0x40) lists	FUN_00502e10
+103040	func	?ExpandNode@PathFinder@@AAEXPAUPathNode@@@Z	body: 4 or 8 neighbours from the tables 32734c / 32732c, wrapping when asked	FUN_00503040
+103120	func	?TryStep@PathFinder@@AAEXPAUPathNode@@0@Z	body: step cost, improves an open node or opens a new one	FUN_00503120
+1031e0	func	?AddToOpenList@PathFinder@@AAEXPAUPathNode@@@Z	body: sorted insert by +8 (total)	FUN_005031e0
+32734c	data	s_pathStepX	the neighbour x offsets {-1, 0, 1, 0, -1, -1, 1, 1} (ExpandNode)	DAT_0072734c
+32732c	data	s_pathStepY	the neighbour y offsets {0, -1, 0, 1, 1, -1, -1, 1}	DAT_0072732c
+103fb0	func	?AddWidget@FxWidgetManager@@QAEXPAVFxWidget@@@Z	body: children first, name map SetAt, +0xfc = manager, listener list AddTail, vtable slot 48	FUN_00503fb0
+104070	func	?RemoveWidget@FxWidgetManager@@QAEXPAVFxWidget@@@Z	body: clears +8..+0x18 when they are the widget, children, map RemoveAt, list RemovePos, slot 49	FUN_00504070
+104160	func	?DetachWidget@FxWidgetManager@@QAEXPAVFxWidget@@@Z	body: widget in EAX; RemoveWidget then parent DetachChild (+0x74)	FUN_00504160
+104310	func	?HitTest@FxWidgetManager@@QAEPAVFxWidget@@II@Z	body: NiPick from the camera through the 1024 x 768 point; first FxWidget ancestor that passes IsInScrollClip and is not pass-through	FUN_00504310
+1044d0	func	?SetFocus@FxWidgetManager@@QAEXPAVFxWidget@@@Z	body: widget in ESI; name map lookup, not disabled, slot 47 false / true	FUN_005044d0
+104530	func	?UpdateFocus@FxWidgetManager@@QAEXPAVFxWidget@@I@Z	body: manager in ESI, widget in EDI; on 0x2000 (WM_LBUTTONDOWN) the focus moves	FUN_00504530
+1045a0	func	?OnMouse@FxWidgetManager@@QAE_NIII@Z	body: flags in EBX; hover, focus, button capture (+0x10 / +0x14 / +0x18), slot 43 to the widget	FUN_005045a0
+1041a0	func	?Render@FxWidgetManager@@QAEXI@Z	body: manager in EDI, clear mode in EAX; camera Clear, renderer camera data, the accumulator swap, root slot 33	FUN_005041a0
+1042a0	func	?Update@FxWidgetManager@@QAEXM@Z	body: manager in EAX; +0x40 += delta, root Update(+0x40)	FUN_005042a0
+4cac40	data	?g_pInterface@@3PAVFInterface@@A	the FInterface; FilterInputMessage passes the mouse to it	PTR_008cac40
+4cad24	data	?g_hRenderWindow@@3PAUHWND__@@A	CreateRenderer stores its window here; FInterface::OnMouse ScreenToClients the wheel with it	DAT_008cad24
+4ed768	data	?s_record@?1??Render@FInterface@@QAEXI@Z@4UProfileRecord@@A	the profile record named FInterface::Render	DAT_008ed768
+4ed630	data	?s_record@?1??Update@FInterface@@QAEXM@Z@4UProfileRecord@@A	the profile record named FInterface::Update	DAT_008ed630
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@@@QAEXPBDPAVFxWidget@@@Z	NiTMapBase::SetAt, one copy for all 4-byte maps	FUN_00524e90
+11bfc0	func	?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@@@QBE_NPBDAAPAVFxWidget@@@Z	NiTMapBase::GetAt, one copy for all 4-byte maps	map_strint_lookup
+ed8f0	func	?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@@@QAE_NPBD@Z	NiTMapBase::RemoveAt, one copy for all 4-byte maps	FUN_004ed8f0
+117f90	func	?RemovePos@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@QAEPAVFxWidgetListener@@AAPAX@Z	NiTPointerListBase::RemovePos (one copy)	FUN_00517f90
+182f50	func	??0NiPick@@QAE@XZ	engine (facts name NiPick::NiPick)	NiPick::NiPick
+1831c0	func	??1NiPick@@QAE@XZ	engine (facts name NiPick::~NiPick)	NiPick::~NiPick
+183070	func	?PickObjects@NiPick@@QAE_NABVNiPoint3@@0_N@Z	engine (facts name NiPick::PickObjects)	NiPick::PickObjects
+135de0	func	?Clear@NiCamera@@QAEXI@Z	engine (facts name NiCamera::Clear)	NiCamera::Clear
+3135c8	data	FX_INTERFACE_WIDTH	the float 1024.0 HitTest multiplies the x fraction by	DAT_007135c8
+3135c4	data	FX_INTERFACE_HEIGHT	the float 768.0 HitTest multiplies the y fraction by	DAT_007135c4
+103270	func	??0FxScrollbar@@QAE@PBD0000MMMMMMPAVFxWidget@@_N@Z	body (u114); this in EBX	FUN_00103270
+103560	func	?OnEvent@FxScrollbar@@UAE_NPAVFxWidget@@HHH@Z	body (u114); vtable slot 45	FUN_00103560
+1036e0	func	?OnKey@FxScrollbar@@UAE_NH_N@Z	body (u114); vtable slot 46	FUN_001036e0
+103730	func	?SetStepCount@FxScrollbar@@QAEXH@Z	body (u114); this in ECX, count in EAX	FUN_00103730
+103780	func	?StepForward@FxScrollbar@@QAEXXZ	body (u114); this in EAX	FUN_00103780
+1037e0	func	?StepBack@FxScrollbar@@QAEXXZ	body (u114); this in EAX	FUN_001037e0
+103840	func	?GetStep@FxScrollbar@@QBEHXZ	body (u114); this in EAX	FUN_00103840
+103890	func	?OnTrackClick@FxScrollbar@@AAEXHH@Z	body (u114); this in EDI	FUN_00103890
+1039e0	func	?AddTrack@FxScrollbar@@AAEXPBDABV?$NiRect@M@@M@Z	body (u114); this on the stack, the rectangle in EDI	FUN_001039e0
+103bc0	func	?LoadBinary@FxScrollbar@@UAEXAAVNiStream@@@Z	body (u114); FxDropDownBox::LoadBinary is the same code (folded)	FUN_00103bc0
+103c00	func	?SaveBinary@FxScrollbar@@UAEXAAVNiStream@@@Z	body (u114)	FUN_00103c00
+103c60	func	?LinkObject@FxScrollbar@@UAEXAAVNiStream@@@Z	body (u114)	FUN_00103c60
+103ca0	func	??0FxWidgetManager@@QAE@XZ	body (u114); this in ESI	FUN_00103ca0
+103ef0	func	??1FxWidgetManager@@QAE@XZ	body (u114); this in ESI	FUN_00103ef0
+10c4a0	func	?LoadBinary@FxButton@@UAEXAAVNiStream@@@Z	body (u114); FxPane::LoadBinary is the same code (folded)	FUN_0010c4a0
+124500	func	?SaveBinary@FxButton@@UAEXAAVNiStream@@@Z	body (u114); FxPane::SaveBinary is the same code (folded; FxPane's vtable has it)	FUN_00124500
+4ea094	data	?m_RTTI@FxScrollbar@@2VNiRTTI@@B	facts: FxScrollbar_RTTI	FxScrollbar_RTTI
+4ea0ac	data	?m_RTTI@FxButton@@2VNiRTTI@@B	facts: FxButton_RTTI	FxButton_RTTI
+4ecd54	data	?m_RTTI@FInterfaceAccumulator@@2VNiRTTI@@B	facts: FInterfaceAccumulator_RTTI	FInterfaceAccumulator_RTTI
+4ea510	data	?m_RTTI@FxText@@2VNiRTTI@@B	facts: FxText_RTTI	FxText_RTTI
+104910	func	??1?$NiTPointerList@PAX@@UAE@XZ	engine: NiTPointerList destructor (the manager list at +0x30), template instance	FUN_00504910
+104950	func	??1?$NiTPointerList@PAVFxWidgetListener@@@@UAE@XZ	engine: NiTPointerList destructor (the listeners at +0x20), template instance	FUN_00504950
+	type	PauseMenuButton	b17f0 allocates 0x294 with FxButton's (folded) vtable and sets +0x290; every other FxButton is 0x290 (102b10, 103270, d86d0, dd760)	
+	field	FxScrollbar.m_upButton	103270 stores the first new FxButton at +0x290; 103560 steps back for it	

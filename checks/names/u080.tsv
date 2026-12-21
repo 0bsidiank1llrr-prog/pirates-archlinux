@@ -1,0 +1,23 @@
+#rva	kind	name	evidence	old name
+b2a70	func	AddOptionSlider	body: new 0x2b4-byte FxDragWidget (inline constructor) at (x, y) * 1.6, drag range 1.6 * 1.6 * 0.98 * length wide, EAX steps, +0xec row, set from the row's setting, added to the pause menu's widgets; called (or inlined) by b3640 for rows 0..4 and 10..13	FUN_004b2a70
+b2d00	func	AddOptionCheckBox	body: new 0x29c-byte FxCheckBox ("CheckBox24_24.kfm"), sequences 0 / 1, +0xec row, SetChecked; callers b3640 rows 5..8	FUN_004b2d00
+b2df0	func	BuildModeList	pemf name; body: the NiDX9Renderer's adapter modes (renderer +0x280, list +0x454, count +0x45c) that are D3DFMT_X8R8G8B8, at least 640 wide and height * 100 / width == 75	BuildModeList
+b2f10	func	SetOptionLabel	body: switch on the row (EAX) to g_textFormatter.SetText of its label; row 21 "Return to Game" or "Return to Main Menu" by the pause menu's m_open	FUN_004b2f10
+b31e0	func	IsOptionDisabled	body: row (EAX) 1 without shaders, 8 without shader support, 14 without 3D sound (4cabec), 18 without custom sails or flags (4cabed)	FUN_004b31e0
+b3270	func	DrawOptionValue	body: row EAX, y ECX, (widgets, x) on the stack; row 4 draws "%d x %d" of the slider's mode, row 14 the 3D driver's name or "Default" / "Not Supported"	FUN_004b3270
+b3420	func	MeasureOptionRows	body: first EAX, (last, widgets, withControls) on the stack; the widest shown label (MeasureTextScaled inlined), + 0xde with a slider, + 0x30 with a check box	FUN_004b3420
+b3590	func	InitOptionsPage	body: empties and fills the custom sail / flag lists (EnumerateCustom), sets 4cabed and 4cabec, BuildModeList into 4cabf0; caller b4760 on entry	FUN_004b3590
+b3640	func	ShowOptionRows	body: (first, last, centreX) on the stack, widgets EBX; for each of the 28 rows the slider / check box made (in [first, last] and shown) or removed and released	FUN_004b3640
+b40b0	func	ApplyOptionRows	body: first EAX, (widgets, last) on the stack; per row: gamma, water / object / world detail, the resolution (asks, 10 s), the check boxes, the four volumes	FUN_004b40b0
+4cabf0	data	s_displayModes	b3590 builds it with BuildModeList; b4760 deletes it on leaving; b3270 / b40b0 index it by the resolution slider's step	kModeTable
+326238	data	s_displayModeCount	b3590: BuildModeList's count; b3640 gives the resolution slider count - 1 steps	kModeCount
+32623c	data	s_appliedDisplayMode	b3640: the mode of the current window size; b40b0 goes back to it when the new one is rejected	DAT_0072623c
+326240	data	s_chosenDisplayMode	b40b0: the resolution slider's step when it is let go	DAT_00726240
+4c9574	data	s_gammaStep	b3640 stores the gamma slider's step, b40b0 compares and applies it	INT_008c9574
+4cabec	data	s_has3DSound	b3590: one of the 3D providers opened; b31e0 / b3270 read it	DAT_008cabec
+4cabed	data	s_hasCustomEmblems	b3590: a custom sail or flag was found; b31e0 row 18	DAT_008cabed
+4c9560	data	s_customFlagCount	b3590: EnumerateCustom's count for "flag_*.dds;flag_*.tga"; b4760 passes it to b7c70	CustomFlagCount
+4c9564	data	s_customSailCount	b3590: EnumerateCustom's count for "ship_sail_emblem_lrg*.dds;ship_sail_emblem_lrg*.tga"	CustomSailCount
+326a90	data	s_customSails	NiTArray<String> (vtable in the image); b3590 fills it, b7c70 picks from it	SailList
+326aa8	data	s_customFlags	NiTArray<String>; as s_customSails for the flags	FlagList
+10c6b0	func	?GetStepX@FxDragWidget@@QBEHXZ	body: (int)(+0x2a0 / +0x2a8 * +0x290 + 0.5), this in EAX; FxDragWidget::GetStepX out of line (b40b0 calls it, b4760 inlines it)	FUN_0050c6b0

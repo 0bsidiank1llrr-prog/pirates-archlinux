@@ -1,0 +1,7 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0FxWidget@@QAE@PBD0MMMMPAV0@@Z	106e60	inlined+	small			low	0 38/34 (comparedx15,pushedx5,storedx18 | comparedx12,pushedx4,storedx18); 1 7/5 (pushedx7 | pushedx5)
+??0FxWidget@@QAE@PBD0MMMMPAV0@@Z	106e60	inlined+	params	arg0 arg1	arg2 arg1	high	our parameters 0 and 1 are used as the original uses its 2 and 1: swapped (0.97 against 0.34)
+?AttachWidget@FxWidget@@UAEXPAV1@@Z	b9720	inlined+	small			low	-0(pushed): via FUN_00507520; -1(pushedx2): via FUN_00507520
+?IsInScrollClip@FxWidget@@QAE_NHH@Z	107fa0	inlined+	small			low	+1(pushedx2): ours inlines FUN_004ffe50
+?SetFocus@FxWidget@@UAEX_N@Z	107790	match	small		2(stored)	medium	
+?SetFocus@FxWidget@@UAEX_N@Z	107790	match	small			low	1 1/2 (pushed | pushed,stored)

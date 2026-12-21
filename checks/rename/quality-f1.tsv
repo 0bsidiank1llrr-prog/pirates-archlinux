@@ -1,0 +1,9 @@
+# The source-quality pass over town/Tavern, town/TownScene, town/TownGossip (format: shared.tsv's header).
+# kind	old	new	owner	evidence	confidence
+enumerator	LEADER_ANIM_CHIEF	LEADER_ANIM_TRADER_IDLE		event code 51: nat_chief_good_mood_idle (nat_village_chief.kfm), monastry_generic_idle (mission_abbott.kfm)	sure
+enumerator	LEADER_ANIM_ABBOT	LEADER_ANIM_TRADER_GENERIC		event code 101: monastry_generic_fidget (mission_abbott.kfm), nat_chief_good_mood (nat_village_chief.kfm)	sure
+enumerator	LEADER_ANIM_CHIEF_RAID	LEADER_ANIM_CHIEF_MAD		event code 111: nat_chief_mad (nat_village_chief.kfm)	sure
+enumerator	LEADER_ANIM_MAYOR	LEADER_ANIM_MAYOR_BRAG		event code 903: mayor_brag_ec903 (gov_*_govm.kfm)	sure
+field	unk10	bribeItem	DuelOptions	the special item the criminal offers in text1's options (town/Tavern.cpp); the tavern gives it when victoryChoice is 1	sure
+field	unk14	victoryChoice	DuelOptions	the option chosen in the box Duel shows text1 / text2 in after the fight (duel/Duel.cpp, duel/DuelIntro.cpp)	sure
+field	unk18	city	DuelOptions	the city whose tavern crew the tavern stage loads (CreateCrewModel's city, duel/Duel.cpp); the tavern passes its city	sure

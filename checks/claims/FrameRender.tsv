@@ -1,0 +1,9 @@
+#symbol	rva	note
+?SwitchNearestLights@@YAXPBVNiPoint3@@@Z	d0650	was FUN_004d0650
+??_G?$NiTPointerList@PAULightDistance@@@@UAEPAXI@Z	d0880	the deleting destructor of SwitchNearestLights' list (vtable 70e058); compiler-emitted
+?UpdateWaterReflections@@YAXXZ	d08a0	was FUN_004d08a0
+?DrawSceneModelLayer@@YAXH_N@Z	d0ab0	was FUN_004d0ab0
+?RenderFrame@@YAX_NMPBVNiPoint3@@@Z	d0cd0	was FUN_004d0cd0
+?ClearHudNodes@@YAX_N@Z	d1130	was FUN_004d1130
+?DrawScene@@YAXXZ	d1240	was FUN_004d1240
+?RegisterObject@FDecalTextureAccumulator@@UAE_NPAVNiGeometry@@@Z	dae80	slot 15 of vtable 30dfa0 (u097's range)

@@ -1,0 +1,50 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiTArray@PAUtagRECT@@@@UAE@XZ		unclaimed						
+??1FInterfaceAccumulator@@UAE@XZ		unclaimed						
+??9?$NiPointer@VNiDX9Renderer@@@@QBE_NPAVNiDX9Renderer@@@Z		unclaimed						
+??B?$NiPointer@VNiRenderer@@@@QBEPAVNiRenderer@@XZ		unclaimed						
+??DNiPoint3@@QBEMABV0@@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAUtagRECT@@@@UAEPAXI@Z		unclaimed						
+??_GFInterfaceAccumulator@@UAEPAXI@Z	124540	identical	1.000	24/24				
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Add@?$NiTArray@PAUtagRECT@@@@QAEIABQAUtagRECT@@@Z		unclaimed						
+?AddNodeTail@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@IAEXPAV?$NiTListItem@PAVNiGeometry@@@@@Z		unclaimed						
+?AddTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@QAEXABQAVNiGeometry@@@Z		unclaimed						
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?FinishAccumulating@FInterfaceAccumulator@@UAEXXZ	124590	inlined	0.683	158/170	+FUN_00506520	~+0x0		
+?Get@Renderer@@SAPAV1@XZ		unclaimed						
+?GetAt@?$NiTArray@PAUtagRECT@@@@QBEABQAUtagRECT@@I@Z		unclaimed						
+?GetCenter@NiBound@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetD3DDevice@@YAPAUIDirect3DDevice9@@XZ		unclaimed						
+?GetD3DDevice@NiDX9Renderer@@QAEPAUIDirect3DDevice9@@XZ		unclaimed						
+?GetDevice@Renderer@@QBEPAUIDirect3DDevice9@@XZ		unclaimed						
+?GetHeadPos@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@QBEPAXXZ		unclaimed						
+?GetNext@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@QBEABQAVNiGeometry@@AAPAX@Z		unclaimed						
+?GetRTTI@FInterfaceAccumulator@@UBEPBVNiRTTI@@XZ	124a90	identical	1.000	2/2				
+?GetRenderer@NiCamera@@QBEPAVNiRenderer@@XZ		unclaimed						
+?GetRenderer@NiRenderer@@SAPAV1@XZ		unclaimed						
+?GetSize@?$NiTArray@PAUtagRECT@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@QBEIXZ		unclaimed						
+?GetWorldBound@NiAVObject@@QBEABVNiBound@@XZ		unclaimed						
+?GetWorldDirection@NiCamera@@QBEABVNiPoint3@@XZ		unclaimed						
+?RegisterObject@FInterfaceAccumulator@@UAE_NPAVNiGeometry@@@Z	1249c0	match	0.811	57/54				
+?RemoveAll@?$NiTArray@PAUtagRECT@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@QAEXXZ		unclaimed						
+?SetAt@?$NiTArray@PAUtagRECT@@@@QAEXIABQAUtagRECT@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAUtagRECT@@@@QAEIIABQAUtagRECT@@@Z		unclaimed						
+?SetSize@?$NiTArray@PAUtagRECT@@@@QAEXI@Z		unclaimed						
+?Sort@FInterfaceAccumulator@@UAEXXZ	124770	match	0.788	103/105				
+?SortObjectsByDepth@FInterfaceAccumulator@@QAEXHH@Z	124890	open	0.991	106/106	-ChoosePivot +FUN_00524890 +ChoosePivot			unexplained: +FUN_00524890 +ChoosePivot

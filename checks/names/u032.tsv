@@ -1,0 +1,24 @@
+49400	func	GetRoundedDistance	body: sqrt(x*x + y*y), modf, rounded halves toward zero; returns the int from __ftol2 (the database had double)	GetRoundedDistance
+4a3b0	func	SummarizeVillainQuest	body: one AppendText per quest type; nothing returned	SummarizeVillainQuest
+4a4e0	func	CreateVillainModel	body: villain -> "<name>.kfm" (henry_morgan, quest_spy, uber_villain ...), new SceneModel under g_pInterfaceRoot, returned unreferenced	FUN_0044a4e0
+4a670	func	ScaleToRange	body: (value - origin) / range * size rounded halves toward zero, + offset; value in EAX, origin in EDX; callers map positions onto the map pictures	FUN_0044a670
+4a710	func	ShowVillainQuestSummary	body: pirateInfoBG.dds screen loop; returns nothing (EAX is left over)	ShowVillainQuestSummary
+e0390	func	GetShipHudModelPose	body: by type % 9 writes 0 to [EAX], a size (5..12) to [ECX], an angle to [EDI], a y offset to [ESI]; u032's caller adds them to the HUD ship model's placement	FUN_004e0390
+c2810	func	SetAlphaTestReference	body: on the object's property 0 with flag bit 13: sets the alpha test (flags & 0xf3ff | 0x1200) and the reference byte +0x22, then recurses into an NiNode's children	FUN_004c2810
+bb500	func	?Clone@SceneModel@@QAEPAV1@H@Z	body: ECX the source model, one stack argument; new 0xc0 SceneModel with the source's fields	FUN_004bb500
+bcac0	func	?SetHullDamage@SceneModel@@QAEXH@Z	caller: ECX model, EAX the ship's hullDamage; body clamps it at 0	FUN_004bcac0
+bca60	func	?SetSailDamage@SceneModel@@QAEXH@Z	caller: ECX model, EAX the ship's sailDamage; body clamps it at 0	FUN_004bca60
+bc740	func	?SetCopperPlating@SceneModel@@QAEXE@Z	body: recurses into m_pLowDetail, sets / clears bit 0 of +0x3c and refreshes (bc5c0); caller passes upgrades & SU_CopperPlating	FUN_004bc740
+bc950	func	?SetFlagTexture@SceneModel@@QAEXPBDH@Z	body: recurses into m_pLowDetail, then bf9c0 on the root with both arguments	FUN_004bc950
+bcd00	func	?SetHullShader@SceneModel@@QAEX_N@Z	body: recurses into m_pLowDetail, stores the byte at +0x4c; inlined for the model itself in u032	FUN_004bcd00
+bbe10	func	?SetAnimationTime@SceneModel@@QAEPAV1@HH@Z	body: recurses into +0xbc, finds the animation (bc0d0), sets its time, flags |= 0x2000, returns this	FUN_004bbe10
+81140	func	TurnOnWorldLights	body: m_bOn = 1 on both scene lights (4c97c0 / 4c97c4), AttachAffectedNode(4e9fe8) on each	FUN_00481140
+3270bc	data	g_f4DepthsDefault	body: float[4] {0, 0.02, 5, 0.04} passed to UpdateGlobalShaderConstant("f4Depths") when the summary screen ends	DAT_007270bc
+3270cc	data	g_f4DepthsOverlay	body: float[4] {-100000, 1000, 0, 0} passed as "f4Depths" while the summary screen is up	DAT_007270cc
+325574	data	g_topPiratePortraitNames	body: char*[10], "Portrait_morgan.dds" ... "Portrait_rackham.dds", [0] ""	PTR_aEmpty2_00725574
+4cba18	data	g_shipTypeModels	body: SceneModel[9] (0xc0 each), indexed by ship type % 9, cloned for the villain's ship	s__008cba18
+4d74d8	data	g_upgradeIconModels	body: SceneModel[8] (0xc0 each) drawn beside each upgrade's name	DAT_008d74d8
+4c8270	data	g_menuSelectSound	u049's name; body: the sound handle passed with sound 0x35 when the summary screen is left	DAT_008c8270
+4ea008	data	g_pInterfaceRoot	u076's name; body: the parent node of the summary screen's models (Load's first stack argument, +0x18)	INT_008ea008
+	type	eVillainSummaryRegion	body: the summary screen's click regions 0 you, 1 city, 2 exit button (key 0x202), 3 the text
+2c4e0	func	WaitForKey	Input.h's name (u017's header); u032 calls it for FN_WAITKEY	FN_WAITKEY

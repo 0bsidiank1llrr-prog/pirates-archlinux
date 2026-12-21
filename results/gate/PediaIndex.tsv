@@ -1,0 +1,111 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$BasicString@G@@QAE@XZ		unclaimed						
+??0?$NiPointer@VFxScrollbar@@@@QAE@PAVFxScrollbar@@@Z		unclaimed						
+??0?$NiPointer@VNiCamera@@@@QAE@PAVNiCamera@@@Z		unclaimed						
+??0?$NiPointer@VNiObject@@@@QAE@PAVNiObject@@@Z		unclaimed						
+??0?$NiPointer@VSceneModel@@@@QAE@PAVSceneModel@@@Z		unclaimed						
+??0?$NiTArray@V?$BasicString@D@@@@QAE@II@Z		unclaimed						
+??0?$NiTMap@PAV?$BasicString@D@@H@@QAE@I@Z		unclaimed						
+??0?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H@@QAE@I@Z		unclaimed						
+??0?$StringKeyMap@H@@QAE@I_N0@Z		unclaimed						
+??0AssetStream@@QAE@XZ		unclaimed						
+??0FileStream@@QAE@XZ		unclaimed						
+??0NiMatrix3@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0Pedia@@QAE@XZ	c3280	match	0.922	110/107				
+??0PediaLink@@QAE@XZ		unclaimed						
+??0PediaPicture@@QAE@XZ		unclaimed						
+??0PediaStyle@@QAE@XZ		unclaimed						
+??0PediaStyleStack@@QAE@XZ		unclaimed						
+??0PediaTopic@@QAE@XZ		unclaimed						
+??0TextFileStream@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$BasicString@G@@QAE@XZ		unclaimed						
+??1?$NiPointer@VFxScrollbar@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiCamera@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModel@@@@QAE@XZ		unclaimed						
+??1?$NiTArray@V?$BasicString@D@@@@UAE@XZ		unclaimed						
+??1?$NiTMap@PAV?$BasicString@D@@H@@UAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H@@UAE@XZ		unclaimed						
+??1?$StringKeyMap@H@@UAE@XZ	cd2a0	match	0.559	56/55				
+??1AssetStream@@UAE@XZ		unclaimed						
+??1FileStream@@UAE@XZ		unclaimed						
+??1Pedia@@QAE@XZ	c3410	match	0.960	203/197				
+??1PediaLink@@QAE@XZ		unclaimed						
+??1PediaPicture@@QAE@XZ		unclaimed						
+??1PediaStyle@@QAE@XZ		unclaimed						
+??1PediaStyleStack@@UAE@XZ	cd250	identical	1.000	22/22				
+??1PediaTopic@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??4?$NiPointer@VNiCamera@@@@QAEAAV0@PAVNiCamera@@@Z		unclaimed						
+??4?$NiPointer@VSceneModel@@@@QAEAAV0@PAVSceneModel@@@Z		unclaimed						
+??_E?$BasicString@D@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_G?$BasicString@D@@QAEPAXI@Z		unclaimed						
+??_G?$NiTArray@V?$BasicString@D@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMap@PAV?$BasicString@D@@H@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H@@UAEPAXI@Z		unclaimed						
+??_G?$StringKeyMap@H@@UAEPAXI@Z	ccc30	identical	1.000	11/11				
+??_GAssetStream@@UAEPAXI@Z		unclaimed						
+??_GFileStream@@UAEPAXI@Z		unclaimed						
+??_GPediaStyleStack@@UAEPAXI@Z	ccc10	identical	1.000	11/11				
+??_GPediaTopic@@QAEPAXI@Z	cd100	inlined	0.960	25/25	+FUN_004cd100			
+??_GTextFileStream@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Add@?$NiTArray@V?$BasicString@D@@@@QAEIABV?$BasicString@D@@@Z		unclaimed						
+?Append@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?AtEnd@TextFileStream@@QAE_NXZ		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearValue@?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H@@MAEXPAV?$NiTMapItem@PAV?$BasicString@D@@H@@@Z		unclaimed						
+?ClearValue@?$StringKeyMap@H@@UAEXPAV?$NiTMapItem@PAV?$BasicString@D@@H@@@Z	ccd60	identical	1.000	22/22				
+?Close@Pedia@@QAEXXZ	c3890	match	0.946	57/55				
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DeleteItem@?$NiTMap@PAV?$BasicString@D@@H@@UAEXPAV?$NiTMapItem@PAV?$BasicString@D@@H@@@Z		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?EmptyChars@?$BasicString@G@@SAPAGXZ		unclaimed						
+?FindArticleTitle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	c42e0	inlined+	0.285	168/218	-string_resize +string_setS2 +string_clear	-0xffffffe0 ~-0xc ~+0x8		via string_setS2: string_resize (in string_setLength), 0xffffffe0 (in string_setLength); also +string_clear; ins 168/218, expected +61
+?FindTitle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	c4560	open	0.355	46/78	-string_setLength -memmove +FUN_00412cb0 +string_setS2	-0xfffffff8 ~-0x0	~-g_emptysStr+4	unexplained: -0xfffffff8 +string_setS2
+?FlushInput@@YAXXZ		unclaimed						
+?GetAt@?$NiTArray@V?$BasicString@D@@@@QBEABV?$BasicString@D@@I@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H@@QBE_NPAV?$BasicString@D@@AAH@Z		unclaimed						
+?GetLength@FileStream@@UAEKXZ		unclaimed						
+?GetMode@FileStream@@QBE?AW4eFileMode@@XZ		unclaimed						
+?GetPediaFileName@@YAXPAV?$BasicString@D@@@Z	c3940	inlined+	0.525	48/74	-string_clear -string_setLength -memmove +string_setS	~-0x0		via string_setS: string_clear, string_setLength, memmove; ins 48/74, expected +36
+?GetSize@?$NiTArray@V?$BasicString@D@@@@QBEIXZ		unclaimed						
+?HasCursorMoved@Pedia@@QAE_NXZ	c3a20	match	0.600	10/10				
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?Header@?$BasicString@G@@QBEPAUstring@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?Init@Pedia@@QAEXXZ	c3690	match	0.531	73/70				
+?IsKeysEqual@?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H@@MBE_NPAV?$BasicString@D@@0@Z		unclaimed						
+?IsKeysEqual@?$StringKeyMap@H@@UBE_NPAV?$BasicString@D@@0@Z	ccc80	match	0.916	53/54				
+?IsOpen@FileStream@@UAE_NXZ		unclaimed						
+?KeyToHashIndex@?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H@@MBEIPAV?$BasicString@D@@@Z		unclaimed						
+?KeyToHashIndex@?$StringKeyMap@H@@UBEIPAV?$BasicString@D@@@Z	ccc50	match	0.326	21/22				
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?LoadTitles@Pedia@@QAEXXZ	c3a50	inlined+	0.336	208/346	-FUN_004f84d0 -FUN_004f85e0 -string_setS2 -string_clear -string_format -string_setFromSubstringS -string_setLength -FUN_004f3ee0 -memmove -wcslen +FUN_004f8460 +string_setS +string_setFromTrimmedSubstringS	~-0x4		via FUN_004f8460: FUN_004f84d0, FUN_004f85e0, string_format (in FUN_004f3130), string_setFromSubstringS (in FUN_004f3130), FUN_004f3ee0 (in FUN_004f3130), wcslen; via string_setS: string_clear, string_setLength, memmove; via string_setFromTrimmedSubstringS: string_setS2; ins 208/346, expected +165
+?NewItem@?$NiTMap@PAV?$BasicString@D@@H@@UAEPAV?$NiTMapItem@PAV?$BasicString@D@@H@@XZ		unclaimed						
+?Open@Pedia@@QAEXXZ	c3790	open	0.580	79/83		+0xfffffff8		
+?OpenText@TextFileStream@@QAEHPBDW4eFileMode@@W4eFileFlags@@H@Z		unclaimed						
+?ReadArticle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	c3eb0	inlined+	0.289	242/333	-FUN_004f84d0 -FUN_004f85e0 -string_format -FUN_004f3ee0 -wcslen +FUN_004f8460 +string_appendS	~-0xc ~+0x8	~-g_emptysStr+4	via FUN_004f8460: FUN_004f84d0, FUN_004f85e0, string_format (in FUN_004f3130), FUN_004f3ee0 (in FUN_004f3130), wcslen; also +string_appendS; ins 242/333, expected +81
+?RemoveAll@?$NiTArray@V?$BasicString@D@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H@@QAEXXZ		unclaimed						
+?SetAt@?$NiTArray@V?$BasicString@D@@@@QAEXIABV?$BasicString@D@@@Z		unclaimed						
+?SetAt@?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H@@QAEXPAV?$BasicString@D@@H@Z		unclaimed						
+?SetAtGrow@?$NiTArray@V?$BasicString@D@@@@QAEIIABV?$BasicString@D@@@Z		unclaimed						
+?SetSize@?$NiTArray@V?$BasicString@D@@@@QAEXI@Z		unclaimed						
+?SetValue@?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H@@MAEXPAV?$NiTMapItem@PAV?$BasicString@D@@H@@PAV?$BasicString@D@@H@Z		unclaimed						
+?SetValue@?$StringKeyMap@H@@UAEXPAV?$NiTMapItem@PAV?$BasicString@D@@H@@PAV?$BasicString@D@@H@Z	ccd00	match	0.667	29/28				
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						

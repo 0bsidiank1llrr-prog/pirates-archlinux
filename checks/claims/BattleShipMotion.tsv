@@ -1,0 +1,7 @@
+?IsLandAt@@YA_NHH@Z	76130
+?DrawBattleButtons@@YAXXZ	76190
+?DrawBowFroth@@YA_NPAVSceneModel@@HH@Z	76630
+?DrawShipWake@@YAXPAVSceneModel@@HHH@Z	76790
+?SpawnBattleEffect@@YAXHHHHHHH@Z	76ea0
+?BlastOverboard@@YAXHHHHHH@Z	76f10
+?GetPointOfSailSpeed@@YAHHHW4eShipType@@@Z	77450

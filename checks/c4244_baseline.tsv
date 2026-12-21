@@ -1,0 +1,125 @@
+# tools/modern/c4244.py --update: the modern build's narrowing conversions (C4244) as they stand.
+# count	file	warning	source line (whitespace collapsed)
+1	src/battle/ShipBattleCore.cpp	'+=': conversion from 'double' to 'float', possible loss of data	g_sinkingSmokeTimes[side][slot] += g_elapsedScaledInputLogTimeSecs;
+1	src/battle/ShipBattleCore.cpp	'=': conversion from 'int' to 'short', possible loss of data	ship.sinkTimeMs = sinkLength - 1;
+1	src/battle/ShipBattleCore.cpp	'=': conversion from 'int' to 'short', possible loss of data	ship.wreckTimeMs = wreckLength - 1;
+1	src/battle/ShipBattleCore.cpp	'argument': conversion from 'int' to 'float', possible loss of data	(ball.altitude / 100 + waterZ) * 10 / 4, 0, 0, 0, -1,
+1	src/battle/ShipBattleCore.cpp	'argument': conversion from 'int' to 'float', possible loss of data	(ball.altitude / 100 + waterZ) * 10 / 4, spinX, 0, 0, -1, 0,
+1	src/battle/ShipBattleCore.cpp	'argument': conversion from 'int' to 'float', possible loss of data	(ball.altitude / 100 + waterZ) * 10 / 4, spinX, spinY, 0, -1, 0,
+1	src/battle/ShipBattleCore.cpp	'argument': conversion from 'int' to 'float', possible loss of data	(debris.height / 100 * heightScale - 20) / 4, debris.rotation[2], debris.rotation[1],
+1	src/battle/ShipBattleCore.cpp	'argument': conversion from 'int' to 'float', possible loss of data	(int)floor(clock.progress * 2 + 4), 0, 0, 0, -1, 0,
+1	src/core/BackgroundLoader.cpp	'return': conversion from 'float' to 'unsigned int', possible loss of data	return (unsigned int)(m_pInfo->biBitCount * m_pInfo->biHeight * m_pInfo->biWidth) * 0.125f;
+1	src/core/FileStream.cpp	'return': conversion from '__int64' to 'DWORD', possible loss of data	return m_cursor - m_view;
+1	src/core/TextFile.cpp	'=': conversion from '__int64' to 'int', possible loss of data	|| (end = newline - m_wideText.m_chars) == -1) {
+1	src/game/GameState.cpp	'-=': conversion from 'int' to 'unsigned short', possible loss of data	stats.populationLevel -= rand1(stats.populationLevel >> 1);
+1	src/game/SaveGame.cpp	'=': conversion from 'eShipUpgrades' to 'short', possible loss of data	g_ships[0].upgrades = SU_ChainShot | SU_GrapeShot;
+1	src/game/ShipSpawn.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	g_cityStats[startCity].wealthLevel > rand() % 200 ? ST_LargeMerchantman : ST_Merchantman;
+1	src/game/ShipSpawn.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	g_cityStats[startCity].wealthLevel > rand() % 200 ? ST_WestIndiaman : ST_LargeFluyt;
+1	src/game/ShipSpawn.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	g_ships[escortIndex].type = g_ships[escortIndex].nation != NAT_Spanish ? ST_BrigOfWar : ST_FastGalleon;
+1	src/game/ShipSpawn.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	g_ships[escortIndex].type = g_ships[escortIndex].nation != NAT_Spanish ? ST_Frigate : ST_WarGalleon;
+1	src/game/ShipSpawn.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	g_ships[shipIndex].type = g_cityStats[startCity].wealthLevel > rand() % 200 ? ST_Merchantman : ST_Barque;
+1	src/game/ShipSpawn.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	g_ships[shipIndex].type = g_ships[shipIndex].nation != NAT_Spanish ? ST_Brig : ST_FastGalleon;
+1	src/game/ShipSpawn.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	g_ships[shipIndex].type = g_ships[shipIndex].nation != NAT_Spanish ? ST_Frigate : ST_WarGalleon;
+1	src/game/ShipSpawn.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	g_ships[shipIndex].type = g_ships[shipIndex].nation != NAT_Spanish ? ST_LargeFrigate : ST_WarGalleon;
+1	src/game/ShipSpawn.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	g_ships[shipIndex].type = rand() % 2 != 0 ? ST_Brig : ST_SloopOfWar;
+1	src/game/ShipSpawn.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	g_ships[shipIndex].type = rand() % 2 != 0 ? ST_BrigOfWar : ST_Frigate;
+1	src/game/ShipSpawn.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	g_ships[shipIndex].type = rand() % 2 != 0 ? ST_Brigantine : ST_Pinnace;
+1	src/game/ShipSpawn.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	g_ships[shipIndex].type = rand() % 2 != 0 ? ST_OceanBarque : ST_FastGalleon;
+1	src/game/ShipSpawn.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	g_ships[shipIndex].type = rand() % 2 != 0 ? ST_Sloop : ST_Pinnace;
+1	src/game/ShipSpawn.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	g_ships[shipIndex].type = rand() % 3 != 0 ? ST_Brig : ST_Frigate;
+1	src/input/Input.cpp	'=': conversion from 'WPARAM' to 'int', possible loss of data	g_lastCharTyped = wParam;
+2	src/input/Input.cpp	'=': conversion from 'WPARAM' to 'int', possible loss of data	g_lastVKeyPressed = wParam;
+1	src/input/Input.cpp	'argument': conversion from 'WPARAM' to 'int', possible loss of data	PostQuitMessage(msg.wParam);
+1	src/land/LandBattleCombat.cpp	'+=': conversion from 'int' to 'short', possible loss of data	enemy.pendingPanic += rand1(attack / 2) + attack;
+1	src/land/LandBattleCombat.cpp	'+=': conversion from 'int' to 'short', possible loss of data	unit.figureAnimTime[f] += RoundFrameShare(advance);
+1	src/land/LandBattleCombat.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.figureAnimTime[f] = aimTime - 1;
+1	src/land/LandBattleCombat.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.figureAnimTime[f] = aimTime - cycle - 1;
+2	src/land/LandBattleCombat.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.figureAnimTime[f] = cycle;
+2	src/land/LandBattleCombat.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.figureAnim[f] = fightAnim;
+2	src/land/LandBattleCombat.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.target = j;
+2	src/land/LandBattleCombat.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.targetDistance = distance;
+2	src/land/LandBattleCombat.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.targetDistance = targetDistance;
+1	src/land/LandBattleGrid.cpp	'=': conversion from 'int' to 'unsigned short', possible loss of data	quad[0] = m_resolution[layer] * row + column;
+3	src/land/LandBattleGrid.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	MakeCellPositions(layer, x, y, &positions, &normals);
+3	src/land/LandBattleGrid.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	MakeCellUVs(layer, x, y, &uvs);
+2	src/land/LandBattleGrid.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	g_pLandGround->CellLocks(x, y) &= ~(1 << LGL_Rocks);
+2	src/land/LandBattleGrid.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	g_pLandGround->CellLocks(x, y) &= ~(1 << LGL_TreeShadows);
+2	src/land/LandBattleGrid.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	g_pLandGround->CellLocks(x, y) |= (1 << LGL_Move) | (1 << LGL_Attack) | (1 << LGL_Target);
+2	src/land/LandBattleGrid.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	g_pLandGround->SetCell(LGL_Attack, x, y, false, 1.0f);
+2	src/land/LandBattleGrid.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	g_pLandGround->SetCell(LGL_Attack, x, y, true, 1.0f);
+2	src/land/LandBattleGrid.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	g_pLandGround->SetCell(LGL_Move, x, y, false, 1.0f);
+2	src/land/LandBattleGrid.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	g_pLandGround->SetCell(LGL_Move, x, y, true, 1.0f);
+1	src/land/LandBattleGrid.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	m_pBuilder = new QuadMeshBuilder(vertexCount, (m_resolution[layer] - 1) * (m_resolution[layer] - 1) * 2,
+2	src/land/LandBattleGrid.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	unsigned short& locks = g_pLandGround->CellLocks(x, y);
+1	src/land/LandBattleLoop.cpp	'=': conversion from 'eLandTerrain' to 'char', possible loss of data	g_landTerrain[rockX][rockY] = rand() % 2 != 0 ? LT_Forest : LT_Open;
+1	src/land/LandBattleScene.cpp	'=': conversion from '<unnamed-enum-LUT_None>' to 'short', possible loss of data	g_landUnits[1][0].type = g_landNativeVillage ? LUT_NativeScouts : LUT_Officers;
+2	src/land/LandBattleScene.cpp	'=': conversion from '<unnamed-enum-LUT_None>' to 'short', possible loss of data	rand() % 2 != 0 ? LUT_NativeScouts : LUT_NativeArchers;
+3	src/land/LandBattleScene.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.facing = direction;
+1	src/land/LandBattleScene.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.gridX = x;
+1	src/land/LandBattleScene.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.gridY = y;
+1	src/land/LandBattleScene.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.target = enemyIndex;
+2	src/land/LandBattleScene.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.target = i;
+1	src/land/LandBattleScene.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.targetDistance = GetRoughDistanceFromComponents(dx, dy);
+2	src/land/LandBattleScene.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.targetDistance = distance;
+2	src/land/LandBattleScene.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	g_pLandGround->SetCell(LGL_Attack, x, y, false, 1.0f);
+2	src/land/LandBattleScene.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	g_pLandGround->SetCell(LGL_Move, x, y, false, 1.0f);
+2	src/land/LandBattleScene.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	g_pLandGround->SetCellOffset(g_landTerrain[x][y] != LT_Forest, x, y, (y & 1) ? 35 : -35,
+4	src/land/LandBattleScene.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	g_pLandGround->SetCellTile(LGL_TreeShadows, x, y, tileU, tileV);
+1	src/land/LandBattleSetup.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.facing = facing;
+1	src/land/LandBattleSetup.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.figures = figures;
+1	src/land/LandBattleSetup.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.gridX = gridX;
+1	src/land/LandBattleSetup.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.gridY = gridY;
+1	src/land/LandBattleSetup.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.liveFigures = figures;
+1	src/land/LandBattleSetup.cpp	'=': conversion from 'int' to 'short', possible loss of data	unit.type = type;
+1	src/menu/LoadSaveMenu.cpp	'argument': conversion from 'unsigned int' to 'signed char', possible loss of data	PrepareSailing(g_gameFlags, true);
+1	src/quest/DeliveryMissions.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	hunter.type = hunterNation != NAT_Spanish ? ST_Frigate : ST_FastGalleon;
+1	src/quest/DeliveryMissions.cpp	'=': conversion from 'eShipType' to 'short', possible loss of data	hunter.type = hunterNation != NAT_Spanish ? ST_ShipOfTheLine : ST_WarGalleon;
+1	src/render/FTrail.cpp	'=': conversion from 'int' to 'unsigned short', possible loss of data	triangles = Trim(segment + 1, vertices, colors, uvs);
+1	src/render/FTrail.cpp	'argument': conversion from 'int' to 'unsigned short', possible loss of data	m_spGeometry = new NiTriStrips(m_maxVertices, vertices, NULL, colors, uvs, 0, NiGeometryData::NBT_METHOD_NONE,
+1	src/render/SceneLighting.cpp	'argument': conversion from 'double' to 'float', possible loss of data	tiltRotation.MakeYRotation(tilt * (3.14159265358979323846 / 180.0));
+1	src/render/SceneLighting.cpp	'argument': conversion from 'double' to 'float', possible loss of data	turnRotation.MakeZRotation(rotate * (3.14159265358979323846 / 180.0));
+1	src/render/Wake.cpp	'argument': conversion from 'unsigned int' to 'unsigned short', possible loss of data	data->SetActiveVertexCount(min(max(2, activeVertices), WAKE_TRIANGLE_COUNT));
+1	src/sailing/MoveShip.cpp	'+=': conversion from 'int' to 'short', possible loss of data	g_ships[s.opponent].hullDamage += rand1(s.cannon * maneuverability / 2);
+1	src/sailing/MoveShip.cpp	'+=': conversion from 'int' to 'short', possible loss of data	g_ships[s.opponent].sailDamage += rand1(s.maneuverability * s.cannon / 2);
+1	src/sailing/MoveShip.cpp	'+=': conversion from 'int' to 'short', possible loss of data	s.stock.normal.gold += rand1(g_cityStats[s.destinationCity].wealthLevel * 5);
+1	src/sailing/MoveShip.cpp	'-=': conversion from 'int' to 'short', possible loss of data	s.stock.normal.goods -= rand1(s.stock.normal.goods / 2);
+1	src/sailing/MoveShip.cpp	'-=': conversion from 'int' to 'short', possible loss of data	s.stock.normal.luxuries -= rand1(s.stock.normal.luxuries / 2);
+1	src/sailing/MoveShip.cpp	'=': conversion from 'int' to 'short', possible loss of data	s.destinationCity = GetClosestCity(g_playerXPosLo, g_playerYPosLo, (1 << (rand() % 4)) | NM_Spanish,
+1	src/sailing/SailingRender.cpp	'+=': conversion from 'int' to 'short', possible loss of data	s.hailFrame += crossed;
+1	src/sailing/SailingRender.cpp	'=': conversion from 'int' to 'char', possible loss of data	g_transientMessageLife = g_transientMessageLife > crossed ? g_transientMessageLife - crossed : 0;
+1	src/sailing/WorldLocations.cpp	'=': conversion from 'eCityType' to 'char', possible loss of data	stats.nation = rand() % 2 != 0 ? CT_IndianVillage : CT_Settlement;
+1	src/sailing/WorldLocations.cpp	'=': conversion from 'eCityType' to 'char', possible loss of data	stats.nation = rand() % 3 != 0 ? CT_PirateHaven : CT_JesuitMission;
+1	src/sailing/WorldLocations.cpp	'=': conversion from 'eCityType' to 'char', possible loss of data	stats.nation = rand() % 3 != 0 ? CT_Settlement : CT_PirateHaven;
+1	src/sailing/WorldLocations.cpp	'=': conversion from 'eCityType' to 'char', possible loss of data	stats.nation = rand() % 4 != 0 ? CT_Settlement : CT_PirateHaven;
+1	src/sailing/WorldLocations.cpp	'=': conversion from 'eCityType' to 'char', possible loss of data	stats.nation = rand() % 5 != 0 ? CT_Settlement : CT_PirateHaven;
+1	src/scene/MaroonAndPrison.cpp	'+=': conversion from 'double' to 'float', possible loss of data	shipY += g_elapsedScaledInputLogTimeSecs * MAROON_SHIP_SPEED_Y;
+1	src/scene/MaroonAndPrison.cpp	'-=': conversion from 'double' to 'float', possible loss of data	shipX -= g_elapsedScaledInputLogTimeSecs * MAROON_SHIP_SPEED_X;
+1	src/terrain/FLandscapeCells.cpp	'=': conversion from 'unsigned int' to 'unsigned short', possible loss of data	corners[0] = (unsigned short)m_height * x + y;
+1	src/terrain/FLandscapeCells.cpp	'argument': conversion from 'unsigned int' to 'TKEY', possible loss of data	for (unsigned int key = texturing->GetShaderMapCount(); g_pCellGeometryByType->GetAt(key, batch);
+2	src/terrain/FLandscapeCells.cpp	'argument': conversion from 'unsigned int' to 'TKEY', possible loss of data	g_pCellGeometryByType->SetAt(key, batch);
+2	src/terrain/FLandscapeCells.cpp	'argument': conversion from 'unsigned int' to 'TKEY', possible loss of data	if (!g_pCellGeometryByType->GetAt(key, batch)) {
+1	src/terrain/FLandscapeCells.cpp	'argument': conversion from 'unsigned int' to 'TKEY', possible loss of data	if (g_pCellGeometryByType->GetAt(key, batch)) {
+1	src/terrain/FLandscapeCells.cpp	'argument': conversion from 'unsigned int' to 'unsigned short', possible loss of data	: QuadMeshBuilder(width * height, (width - 1) * (height - 1) * 2, type) {
+4	src/terrain/FLandscapeCells.cpp	'argument': conversion from 'unsigned int' to 'unsigned short', possible loss of data	AddQuad(x, y, index, index + 1, index + m_height, index + m_height + 1);
+4	src/terrain/FLandscapeCells.cpp	'argument': conversion from 'unsigned int' to 'unsigned short', possible loss of data	AddQuad(x, y, index, index + 1, index + m_height, index + m_height + 1, blendMap);
+1	src/terrain/FLandscapeCells.cpp	TKEY=unsigned char	for (unsigned int key = texturing->GetShaderMapCount(); g_pCellGeometryByType->GetAt(key, batch);
+2	src/terrain/FLandscapeCells.cpp	TKEY=unsigned char	g_pCellGeometryByType->SetAt(key, batch);
+2	src/terrain/FLandscapeCells.cpp	TKEY=unsigned char	if (!g_pCellGeometryByType->GetAt(key, batch)) {
+1	src/terrain/FLandscapeCells.cpp	TKEY=unsigned char	if (g_pCellGeometryByType->GetAt(key, batch)) {
+1	src/terrain/FLandscapeCells.cpp	[	for (unsigned int key = texturing->GetShaderMapCount(); g_pCellGeometryByType->GetAt(key, batch);
+2	src/terrain/FLandscapeCells.cpp	[	g_pCellGeometryByType->SetAt(key, batch);
+2	src/terrain/FLandscapeCells.cpp	[	if (!g_pCellGeometryByType->GetAt(key, batch)) {
+1	src/terrain/FLandscapeCells.cpp	[	if (g_pCellGeometryByType->GetAt(key, batch)) {
+1	src/terrain/FLandscapeCells.cpp	]	for (unsigned int key = texturing->GetShaderMapCount(); g_pCellGeometryByType->GetAt(key, batch);
+2	src/terrain/FLandscapeCells.cpp	]	g_pCellGeometryByType->SetAt(key, batch);
+2	src/terrain/FLandscapeCells.cpp	]	if (!g_pCellGeometryByType->GetAt(key, batch)) {
+1	src/terrain/FLandscapeCells.cpp	]	if (g_pCellGeometryByType->GetAt(key, batch)) {
+1	src/terrain/FLandscapeCells.cpp	with	for (unsigned int key = texturing->GetShaderMapCount(); g_pCellGeometryByType->GetAt(key, batch);
+2	src/terrain/FLandscapeCells.cpp	with	g_pCellGeometryByType->SetAt(key, batch);
+2	src/terrain/FLandscapeCells.cpp	with	if (!g_pCellGeometryByType->GetAt(key, batch)) {
+1	src/terrain/FLandscapeCells.cpp	with	if (g_pCellGeometryByType->GetAt(key, batch)) {
+4	src/terrain/LandscapeStreaming.cpp	'argument': conversion from 'unsigned int' to 'unsigned short', possible loss of data	QueueCell(landscape, column, row);
+2	src/terrain/LandscapeStreaming.cpp	'argument': conversion from 'unsigned int' to 'unsigned short', possible loss of data	context->m_cells.RemoveAt(CellLoadContext::MakeKey(column, row));
+2	src/terrain/LandscapeStreaming.cpp	'argument': conversion from 'unsigned int' to 'unsigned short', possible loss of data	if (context->m_cells.GetAt(CellLoadContext::MakeKey(column, row), cell)) {
+1	src/town/Governor.cpp	'+=': conversion from 'int' to 'short', possible loss of data	town.totalDanceScore += score;
+1	src/town/Governor.cpp	'-=': conversion from 'int' to 'short', possible loss of data	g_player.favorWithNations[stats.nation] -= standing;

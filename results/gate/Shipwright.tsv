@@ -1,0 +1,154 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??$?5DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?5GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?6DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?6GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_ostream@GU?$char_traits@G@std@@@0@AAV10@ABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@DABV10@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@0@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@G@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@PBG@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@GABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@PBGABV10@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@D@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@G@Z		unclaimed						
+??$use_facet@V?$ctype@D@std@@@std@@YAABV?$ctype@D@0@ABVlocale@0@@Z		unclaimed						
+??$use_facet@V?$ctype@G@std@@@std@@YAABV?$ctype@G@0@ABVlocale@0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiPointer@VFxWidget@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VFxWidget@@@@QAE@PAVFxWidget@@@Z		unclaimed						
+??0?$NiPointer@VNiKFMTool@@@@QAE@PAVNiKFMTool@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VSceneModel@@@@QAE@PAVSceneModel@@@Z		unclaimed						
+??0FxButton@@QAE@PBD0MMMMPAVFxWidget@@@Z		unclaimed						
+??0FxWidgetListener@@QAE@XZ		unclaimed						
+??0NiColorA@@QAE@MMMM@Z		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiRefObject@@QAE@XZ		unclaimed						
+??0SceneModel@@QAE@PBDIPAVNiNode@@HHHHIHHHH@Z		unclaimed						
+??0Shipwright@@QAE@HH@Z	d5a50	match	0.584	107/102		~+0x8		
+??0ShipwrightListener@@QAE@PAVShipwright@@@Z		unclaimed						
+??0WaitCursor@@QAE@XZ		unclaimed						
+??0_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VFxWidget@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiKFMTool@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModel@@@@QAE@XZ		unclaimed						
+??1FxWidgetListener@@UAE@XZ		unclaimed						
+??1NiRefObject@@UAE@XZ		unclaimed						
+??1Shipwright@@QAE@XZ	d5b90	match	0.947	28/29				
+??1WaitCursor@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??4?$NiPointer@VFxWidget@@@@QAEAAV0@PAVFxWidget@@@Z		unclaimed						
+??4?$NiPointer@VSceneModel@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VSceneModel@@@@QAEAAV0@PAVSceneModel@@@Z		unclaimed						
+??8?$NiPointer@VFxWidget@@@@QBE_NPAVFxWidget@@@Z		unclaimed						
+??8?$NiPointer@VSceneModel@@@@QBE_NPAVSceneModel@@@Z		unclaimed						
+??9?$NiPointer@VFxWidget@@@@QBE_NPAVFxWidget@@@Z		unclaimed						
+??9?$NiPointer@VSceneModel@@@@QBE_NPAVSceneModel@@@Z		unclaimed						
+??B?$NiPointer@VFxWidget@@@@QBEPAVFxWidget@@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??B?$NiPointer@VSceneModel@@@@QBEPAVSceneModel@@XZ		unclaimed						
+??Bsentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??C?$NiPointer@VFxWidget@@@@QBEPAVFxWidget@@XZ		unclaimed						
+??C?$NiPointer@VSceneModel@@@@QBEPAVSceneModel@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_F?$NiPointer@VFxWidget@@@@QAEXXZ		unclaimed						
+??_F?$NiPointer@VSceneModel@@@@QAEXXZ		unclaimed						
+??_GFxButton@@UAEPAXI@Z		unclaimed						
+??_GFxWidgetListener@@UAEPAXI@Z		unclaimed						
+??_GFxWidgetManager@@QAEPAXI@Z		unclaimed						
+??_GNiRefObject@@UAEPAXI@Z		unclaimed						
+??_GSceneModel@@UAEPAXI@Z		unclaimed						
+??_GShipwrightListener@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddClickRegion@@YAXHHHHH@Z		unclaimed						
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?AttachWidget@FxWidget@@UAEXPAV1@@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?Close@Shipwright@@QAEXXZ	d6330	inlined+	0.643	175/198	-OutputSoundRemarksF -FUN_004985e0 -FUN_004a14b0 +FUN_00489130	~-0x1f	-DAT_008e67b4 -INT_008ecd78	via FUN_00489130: OutputSoundRemarksF, FUN_004985e0, FUN_004a14b0, DAT_008e67b4, INT_008ecd78; ins 175/198, expected +31
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DrawSceneModelScaled@@YAPAVSceneModel@@PAV1@HHMM@Z		unclaimed						
+?DrawShipwrightScene@@YAXXZ	d9040	open	0.442	256/287	-GetAxisAlignedDistance	-0x7d00 -0xffffff38 -0xffffff83 ~+0x7d ~+0xc8		
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?GetAnimationDurationMs@SceneModel@@QAEHH@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$DFALL@H@@PBDH@@QBE_NPBDAAH@Z		unclaimed						
+?GetInput@@YAHPBD@Z		unclaimed						
+?GetName@NiObjectNET@@QBEPBDXZ		unclaimed						
+?GetRTTI@FxButton@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetShipButtonModel@@YA?AV?$BasicString@D@@H@Z	d8da0	match	0.423	76/66				
+?GetShipButtonName@@YA?AV?$BasicString@D@@HH@Z	d8cb0	match	0.391	70/68				
+?GetShipRepairCost@@YAHHH@Z	d8960	match	0.576	112/117			~-g_ships+20 ~-g_ships+22 ~-g_ships+2c	
+?GetShipSalePrice@@YAHHH@Z	d8a90	match	0.779	67/64			~-g_ships+2c	
+?GetShipUpgradeCost@@YAHHH@Z	d8b30	match	0.735	35/33				
+?GetShipwrightButtonModel@@YA?AV?$BasicString@D@@HH@Z	d8ba0	match	0.593	55/53				
+?GetShipwrightButtonName@@YA?AV?$BasicString@D@@H@Z	d8c30	match	0.376	50/51				
+?GetShipwrightButtonPlace@@YAXHPAH00@Z	d8e70	match	0.530	161/156				
+?GetUpgradeButtonModel@@YA?AV?$BasicString@D@@H@Z	d93f0	match	0.556	89/80				
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?HeadingToRadians@@YAMH@Z		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsShipwrightShipButton@@YA_NH@Z		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?MeasureTextScaled@@YANPAVFFont@@PBD@Z		unclaimed						
+?MoveSelectionDown@Shipwright@@QAEX_N00@Z	d8090	open	0.235	246/154	-FUN_004889c0 -FUN_004d84c0 +FUN_0042e730	-0xbf800000 -0xffffffff ~-0x4 ~-0x36 ~+0xc ~+0x5	-DAT_008c8278	unexplained: -FUN_004d84c0
+?MoveSelectionUp@Shipwright@@QAEX_N00@Z	d8270	open	0.344	268/185	-FUN_004889c0 -FUN_004d84c0	-0xbf800000 -0xffffffff ~-0x4 ~-0x36 ~+0xc	-DAT_008c8278	
+?OnAdded@FxWidget@@UAEXXZ		unclaimed						
+?OnEvent@ShipwrightListener@@UAE_NPAVFxWidget@@HHH@Z	d5910	inlined+	0.630	111/108	-FUN_004889c0 +FUN_0042e730	-0xbf800000 ~-0x36 ~+0x5	-DAT_008c8278	via FUN_0042e730: FUN_004889c0, DAT_008c8278, 0xbf800000; ins 111/108, expected +162
+?OnRemoved@FxWidget@@UAEXXZ		unclaimed						
+?Open@Shipwright@@QAEXXZ	d5bd0	open	0.573	543/581	-FUN_00482560 -FUN_004b20f0 -FUN_004bc5c0 +FUN_0045a120 +FUN_00482a00 +FUN_004b2160	-0xfffffffe +0xffffff01 ~-0xa ~-0x3 ~-0x20 ~-0x40	-CHAR_01h_00725fdc ~-g_ships ~-g_ships+22e0 ~+g_ships+20 ~+g_ships+2300	unexplained: -CHAR_01h_00725fdc +0xffffff01 -FUN_004bc5c0
+?PopScreenState@@YAXXZ		unclaimed						
+?PopWorldLights@@YAXXZ		unclaimed						
+?PushScreenState@@YAXH@Z		unclaimed						
+?PushWorldLightsOff@@YAXXZ		unclaimed						
+?Run@Shipwright@@QAEXXZ	d6600	open	0.528	2023/2054	-UnkPlaySound1 -FUN_004889c0 -FUN_004bc5c0	-0xbf800000 ~-0x2e ~-0x35 ~+0x78 ~+0xaa ~+0xdc	-DAT_008c8270	
+?Select@Shipwright@@QAEXH@Z	d84c0	inlined+	0.684	60/57	-FUN_004889c0 +FUN_0042e730	-0xbf800000 ~-0x36 ~+0x4 ~+0x5	-DAT_008c8278	via FUN_0042e730: FUN_004889c0, DAT_008c8278, 0xbf800000; ins 60/57, expected +162
+?SelectShip@Shipwright@@QAEXH@Z	d8570	inlined+	0.489	84/100	-UnkPlaySound1 -FUN_004889c0 +FUN_0042e730	-0xbf800000 ~-0x2e ~-0x35 ~+0x3	-DAT_008c8270	via FUN_0042e730: UnkPlaySound1, FUN_004889c0, DAT_008c8270, 0xbf800000; ins 84/100, expected +324
+?SetAppCulled@NiAVObject@@QAEX_N@Z		unclaimed						
+?SetBit@NiAVObject@@AAEX_NG@Z		unclaimed						
+?SetSwitch@NiDynamicEffect@@QAEX_N@Z		unclaimed						
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						
+?Unused35@FxWidget@@UAEXH@Z		unclaimed						
+?Unused36@FxWidget@@UAEXXZ		unclaimed						
+?Unused37@FxWidget@@UAEXXZ		unclaimed						
+?UpdateButtons@Shipwright@@QAEXXZ	d86d0	match	0.604	210/217		~-0xa ~-0x30	~+g_ships+1e84	

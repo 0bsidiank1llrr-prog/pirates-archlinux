@@ -1,0 +1,7 @@
+?CreateBattleShipsAndDoBattle@@YAHH@Z	7ff00	sets up the battle ships (player, flagship, escort), runs DoShipBattleCore, writes back
+?BeginBattleScene@@YAXXZ	80a80	water for a battle, sounds, blowout models, screen push, f4Depths
+?EndBattleScene@@YAXXZ	80cd0	the reverse; releases the battle's models unless g_bKeepBattleModels
+?GetSinkingShipOpacity@@YAHHH@Z	80f90	type in EAX, time in ECX; jump table read from the image (4810d8)
+?TurnOffWorldLights@@YAXXZ	81100
+?TurnOnWorldLights@@YAXXZ	81140
+?RestoreWorldLights@@YAXXZ	81180

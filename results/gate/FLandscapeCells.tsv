@@ -1,0 +1,374 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiPointer@VNiAccumulator@@@@QAE@PAVNiAccumulator@@@Z		unclaimed						
+??0?$NiPointer@VNiAlphaProperty@@@@QAE@PAVNiAlphaProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiGeometry@@@@QAE@PAVNiGeometry@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VNiObject@@@@QAE@PAVNiObject@@@Z		unclaimed						
+??0?$NiPointer@VNiProperty@@@@QAE@PAVNiProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiRendererExtraData@@@@QAE@PAVNiRendererExtraData@@@Z		unclaimed						
+??0?$NiPointer@VNiTexturingProperty@@@@QAE@PAVNiTexturingProperty@@@Z		unclaimed						
+??0?$NiTArray@PAM@@QAE@II@Z		unclaimed						
+??0?$NiTArray@PAUBlendTextureLayer@@@@QAE@II@Z		unclaimed						
+??0?$NiTArray@PAUCellMeshCacheEntry@@@@QAE@II@Z		unclaimed						
+??0?$NiTArray@PAVBlendLayerBuilder@@@@QAE@II@Z		unclaimed						
+??0?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@QAE@II@Z		unclaimed						
+??0?$NiTMap@EG@@QAE@I@Z		unclaimed						
+??0?$NiTMapBase@V?$DFALL@G@@EG@@QAE@I@Z		unclaimed						
+??0?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@QAE@I@Z		unclaimed						
+??0?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@QAE@I@Z		unclaimed						
+??0?$NiTPointerMap@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@QAE@I@Z		unclaimed						
+??0?$NiTPointerMap@IPAULandscapeSurfaceTypes@@@@QAE@I@Z		unclaimed						
+??0AssetStream@@QAE@XZ		unclaimed						
+??0BlendLayerBuilder@@QAE@GIHE@Z		unclaimed						
+??0BlendTextureCell@@QAE@PAVFLandscape@@IIII@Z	11f090	match	0.522	62/53		~-0x8 ~+0x14		
+??0BlendTextureRenderMode@@QAE@XZ		unclaimed						
+??0CellLayerBuilder@@QAE@GIHE@Z		unclaimed						
+??0CellRendererData@@QAE@XZ		unclaimed						
+??0FLandscapeCell@@QAE@PAVFLandscape@@IIII@Z	118960	match	0.532	72/67		~-0x8 ~+0x14		
+??0FTerrainTriShape@@QAE@GPAVNiPoint3@@0PAVNiColorA@@PAVNiPoint2@@GW4DataFlags@NiGeometryData@@GPAGIE@Z	126e60	match	0.511	90/86		~-0x0 ~-0x20 ~+0x2c		
+??0FileStream@@QAE@XZ		unclaimed						
+??0LandscapeRenderMode@@QAE@XZ		unclaimed						
+??0LandscapeSurfaceTypeMap@@QAE@PBD@Z	11a830	match	0.636	46/42				
+??0LandscapeSurfaceTypeMap@@QAE@XZ	11a7e0	match	0.906	27/26				
+??0NiAlphaProperty@@QAE@XZ		unclaimed						
+??0NiColorA@@QAE@MMMM@Z		unclaimed						
+??0NiMatrix3@@QAE@XZ		unclaimed						
+??0NiPoint2@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiProperty@@QAE@XZ		unclaimed						
+??0NiSortAdjustNode@@QAE@XZ		unclaimed						
+??0NiVertexColorProperty@@QAE@XZ		unclaimed						
+??0QuadMeshBuilder@@QAE@GIH@Z		unclaimed						
+??0RendererData@NiRendererSpecificProperty@@QAE@XZ		unclaimed						
+??0ShaderCell@@QAE@PAVFLandscape@@IIII@Z	11ccf0	match	0.863	51/44		~-0xc ~+0x14		
+??0ShaderCellBuilder@@QAE@IIPAV?$NiTArray@PAM@@PAV?$NiTMap@EG@@PBIH@Z	11c440	match	0.444	36/27		~-0x10 ~+0x18		
+??0ShaderChoice@@QAE@XZ		unclaimed						
+??0ShaderMap@NiTexturingProperty@@QAE@PAVNiTexture@@IW4ClampMode@1@W4FilterMode@1@I@Z		unclaimed						
+??0TerrainShaderChoice@@QAE@H@Z		unclaimed						
+??0VertexChannelCell@@QAE@PAVFLandscape@@IIII@Z	1252c0	match	0.755	104/100		~-0xc ~+0x14		
+??0VertexChannelRenderMode@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAccumulator@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAlphaProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiGeometry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiRendererExtraData@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiSourceTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTexturingProperty@@@@QAE@XZ		unclaimed						
+??1?$NiTArray@PAM@@UAE@XZ		unclaimed						
+??1?$NiTArray@PAUBlendTextureLayer@@@@UAE@XZ		unclaimed						
+??1?$NiTArray@PAVBlendLayerBuilder@@@@UAE@XZ		unclaimed						
+??1?$NiTArray@PAVCellLayerBuilder@@@@UAE@XZ		unclaimed						
+??1?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@UAE@XZ		unclaimed						
+??1?$NiTMap@EG@@UAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$DFALL@G@@EG@@UAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@UAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerMap@IPAULandscapeSurfaceTypes@@@@UAE@XZ		unclaimed						
+??1AssetStream@@UAE@XZ		unclaimed						
+??1BlendTextureCell@@UAE@XZ	11f160	inlined+	0.749	169/138	-SetBaseTexture +Map +operator_new	~+0x1c		ours inlines SetBaseTexture: Map, operator_new; ins 169/138, expected -43
+??1CellLayerBuilder@@QAE@XZ		unclaimed						
+??1CellRendererData@@UAE@XZ		unclaimed						
+??1FLandscapeCell@@UAE@XZ		unclaimed						
+??1FileStream@@UAE@XZ		unclaimed						
+??1FixedFunctionCell@@UAE@XZ	11aef0	match	0.644	47/43				
+??1LandscapeSurfaceTypeMap@@UAE@XZ		unclaimed						
+??1NiProperty@@UAE@XZ		unclaimed						
+??1NiTriShape@@UAE@XZ		unclaimed						
+??1QuadMeshBuilder@@QAE@XZ		unclaimed						
+??1ShaderCell@@UAE@XZ	11cd90	match	0.640	40/35				
+??1ShaderCellBuilder@@QAE@XZ		unclaimed						
+??4?$NiPointer@VNiAccumulator@@@@QAEAAV0@PAVNiAccumulator@@@Z		unclaimed						
+??4?$NiPointer@VNiAlphaProperty@@@@QAEAAV0@PAVNiAlphaProperty@@@Z		unclaimed						
+??4?$NiPointer@VNiGeometry@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiGeometry@@@@QAEAAV0@PAVNiGeometry@@@Z		unclaimed						
+??4?$NiPointer@VNiNode@@@@QAEAAV0@PAVNiNode@@@Z		unclaimed						
+??4?$NiPointer@VNiProperty@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiRendererExtraData@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiRendererExtraData@@@@QAEAAV0@PAVNiRendererExtraData@@@Z		unclaimed						
+??4?$NiPointer@VNiTexture@@@@QAEAAV0@PAVNiTexture@@@Z		unclaimed						
+??8?$NiPointer@VNiAlphaProperty@@@@QBE_NPAVNiAlphaProperty@@@Z		unclaimed						
+??8?$NiPointer@VNiGeometry@@@@QBE_NABV0@@Z		unclaimed						
+??9?$NiPointer@VNiGeometry@@@@QBE_NABV0@@Z		unclaimed						
+??9?$NiPointer@VNiGeometry@@@@QBE_NPAVNiGeometry@@@Z		unclaimed						
+??9?$NiPointer@VNiNode@@@@QBE_NPAVNiNode@@@Z		unclaimed						
+??9?$NiPointer@VNiTexturingProperty@@@@QBE_NPAVNiTexturingProperty@@@Z		unclaimed						
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??B?$NiPointer@VNiAlphaProperty@@@@QBEPAVNiAlphaProperty@@XZ		unclaimed						
+??B?$NiPointer@VNiGeometry@@@@QBEPAVNiGeometry@@XZ		unclaimed						
+??B?$NiPointer@VNiGeometryData@@@@QBEPAVNiGeometryData@@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??B?$NiPointer@VNiObject@@@@QBEPAVNiObject@@XZ		unclaimed						
+??B?$NiPointer@VNiSourceTexture@@@@QBEPAVNiSourceTexture@@XZ		unclaimed						
+??B?$NiPointer@VNiTexture@@@@QBEPAVNiTexture@@XZ		unclaimed						
+??B?$NiPointer@VNiTexturingProperty@@@@QBEPAVNiTexturingProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiAlphaProperty@@@@QBEPAVNiAlphaProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiGeometry@@@@QBEPAVNiGeometry@@XZ		unclaimed						
+??C?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??C?$NiPointer@VNiTexturingProperty@@@@QBEPAVNiTexturingProperty@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiGeometry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_F?$NiPointer@VNiGeometry@@@@QAEXXZ		unclaimed						
+??_G?$NiTArray@PAM@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAUBlendTextureLayer@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAUCellMeshCacheEntry@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAVBlendLayerBuilder@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAVCellLayerBuilder@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMap@EG@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$DFALL@G@@EG@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerMap@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerMap@IPAULandscapeSurfaceTypes@@@@UAEPAXI@Z		unclaimed						
+??_GAssetStream@@UAEPAXI@Z		unclaimed						
+??_GBlendTextureCell@@UAEPAXI@Z	11f140	identical	1.000	11/11				
+??_GCellLayerBuilder@@QAEPAXI@Z		unclaimed						
+??_GCellRendererData@@UAEPAXI@Z	11c390	identical	1.000	21/21				
+??_GFLandscapeCell@@UAEPAXI@Z	1253c0	identical	1.000	28/28				
+??_GFTerrainTriShape@@UAEPAXI@Z		unclaimed						
+??_GFileStream@@UAEPAXI@Z		unclaimed						
+??_GFixedFunctionCell@@UAEPAXI@Z		unclaimed						
+??_GLandscapeSurfaceTypeMap@@UAEPAXI@Z		unclaimed						
+??_GNiAlphaProperty@@UAEPAXI@Z		unclaimed						
+??_GNiProperty@@UAEPAXI@Z		unclaimed						
+??_GNiSortAdjustNode@@UAEPAXI@Z		unclaimed						
+??_GNiVertexColorProperty@@UAEPAXI@Z		unclaimed						
+??_GRendererData@NiRendererSpecificProperty@@UAEPAXI@Z		unclaimed						
+??_GShaderCell@@UAEPAXI@Z		unclaimed						
+??_GShaderCellBuilder@@QAEPAXI@Z		unclaimed						
+??_GShaderMap@NiTexturingProperty@@UAEPAXI@Z		unclaimed						
+??_GVertexChannelCell@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Add@?$NiTArray@PAM@@QAEIABQAM@Z		unclaimed						
+?Add@?$NiTArray@PAUBlendTextureLayer@@@@QAEIABQAUBlendTextureLayer@@@Z		unclaimed						
+?Add@?$NiTArray@PAUCellMeshCacheEntry@@@@QAEIABQAUCellMeshCacheEntry@@@Z		unclaimed						
+?Add@?$NiTArray@PAVCellLayerBuilder@@@@QAEIABQAVCellLayerBuilder@@@Z		unclaimed						
+?Add@?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@QAEIABV?$NiPointer@VNiGeometry@@@@@Z		unclaimed						
+?AddHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QAEXABV?$NiPointer@VNiProperty@@@@@Z		unclaimed						
+?AddLayerToBatches@FLandscapeCell@@QAEXPBUCellLayerGeometry@@@Z	11bd20	match	0.480	87/84				
+?AddNodeHead@?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@IAEXPAV?$NiTListItem@V?$NiPointer@VNiProperty@@@@@@@Z		unclaimed						
+?AddQuad@BlendTextureCell@@UAEXHHGGGG@Z	11fc70	identical	1.000	32/32				
+?AddQuad@FixedFunctionCell@@UAEXHHGGGGPBI@Z	11ba60	match	0.673	154/152		~+0x0 ~+0x13		
+?AddQuads@BlendTextureCell@@UAEXPBI@Z	11fcf0	match	0.813	46/45				
+?AddQuads@FixedFunctionCell@@UAEXPBI@Z	11bc60	match	0.808	50/49				
+?AddQuads@ShaderCellBuilder@@QAEXXZ	11cb70	match	0.221	187/121		~+0x10 ~+0x8		
+?AddToBatches@BlendTextureCell@@UAEXPBUCellLayerGeometry@@@Z		unclaimed						
+?AddToBatches@FixedFunctionCell@@UAEXPBUCellLayerGeometry@@@Z		unclaimed						
+?AddToBatches@ShaderCell@@UAEXPBUCellLayerGeometry@@@Z	11d720	inlined	0.428	287/283	+map_strint_lookup			
+?AddToBatches@VertexChannelCell@@UAEXPBUCellLayerGeometry@@@Z	126940	inlined	0.439	289/285	+map_strint_lookup			
+?AddTypeQuad@BlendTextureCell@@UAEXPBGPBM_N@Z	11fd40	match	0.808	26/26				
+?AddTypeQuad@FixedFunctionCell@@UAEXPBGPBMEE@Z	11bcc0	match	0.217	43/40				
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?AddWeights@CellLayerBuilder@@QAEXPBGPBM@Z	11c250	match	0.892	117/114		~+0x8		
+?Allocate@?$NiTPointerAllocator@I@@QAEPAXXZ		unclaimed						
+?AttachProperty@NiAVObject@@QAEXPAVNiProperty@@@Z		unclaimed						
+?Build@BlendTextureCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11f2f0	identical	1.000	19/19				
+?Build@FLandscapeCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	118d00	identical	1.000	12/12				
+?Build@FixedFunctionCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11af70	inlined	0.484	98/125	+FUN_0050bef0			
+?Build@ShaderCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11ce10	match	0.481	109/107				
+?Build@VertexChannelCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	125410	match	0.949	79/79				
+?BuildLayers@ShaderCell@@UAEXAAV?$NiTArray@PAM@@AAV?$NiTMap@EG@@@Z	11d410	match	0.450	203/206				
+?BuildLayers@VertexChannelCell@@UAEXPBIPAIAAV?$NiTArray@PAM@@AAV?$NiTMap@EG@@@Z	1265a0	match	0.306	277/311		~-0x8		
+?ClearValue@?$NiTMapBase@V?$DFALL@G@@EG@@MAEXPAV?$NiTMapItem@EG@@@Z		unclaimed						
+?ClearValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@MAEXPAV?$NiTMapItem@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@@Z		unclaimed						
+?ClearValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@MAEXPAV?$NiTMapItem@IPAULandscapeSurfaceTypes@@@@@Z		unclaimed						
+?Create@BlendLayerBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11fd80	identical	1.000	171/171				
+?Create@CellLayerBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11ac80	match	0.618	200/211				
+?Create@ShaderCellBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11c490	match	0.825	630/631				
+?CreateCell@BlendTextureRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	113e90	match	0.345	9/20				
+?CreateCell@VertexChannelRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	113f00	match	0.462	9/17				
+?CreateClone@CellRendererData@@UBEPAVRendererData@NiRendererSpecificProperty@@AAVNiCloningProcess@@@Z	11c3f0	identical	1.000	32/32				
+?CreateFreeMem@?$NiTAbstractPoolAllocator@I@@SAXXZ		unclaimed						
+?CreateGeometry@BlendTextureCell@@UAEHPAV?$NiPointer@VNiTexturingProperty@@@@PBEPBI@Z	11f330	match	0.869	208/211				
+?CreateGeometry@FixedFunctionCell@@UAEHPAV?$NiPointer@VNiTexturingProperty@@@@PBEPBI@Z	11b2b0	inlined	0.496	164/187	+HasUnscaledTexCoords	~-0x5		
+?CreateGeometry@ShaderCell@@UAEPAVNiGeometry@@PAV?$NiPointer@VNiTexturingProperty@@@@@Z	11cf40	match	0.882	225/224				
+?CreateGeometry@VertexChannelCell@@UAEPAVNiGeometry@@PAV?$NiPointer@VNiTexturingProperty@@@@@Z	125590	match	0.596	570/551		~-0xa0		
+?CreateLayers@BlendTextureCell@@UAEHGG@Z	11f6e0	match	0.375	142/141				
+?CreateLayers@FixedFunctionCell@@UAEHGG@Z	11b4b0	match	0.570	267/259				
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DeleteItem@?$NiTMap@EG@@UAEXPAV?$NiTMapItem@EG@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerMap@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@UAEXPAV?$NiTMapItem@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerMap@IPAULandscapeSurfaceTypes@@@@UAEXPAV?$NiTMapItem@IPAULandscapeSurfaceTypes@@@@@Z		unclaimed						
+?DeleteTypes@LandscapeSurfaceTypeMap@@QAEXXZ	11ab30	match	0.593	59/59				
+?DestroyLandscapeCellGlobals@@YAXXZ	118d30	inlined	0.444	81/99	+GetNext			
+?DestroyVertexChannelCellGlobals@@YAXXZ	1254f0	identical	1.000	58/58				
+?DetachParent@NiAVObject@@QAEXXZ		unclaimed						
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?FillHeightVertices@FLandscapeCell@@QBEXPAVNiPoint3@@@Z		unclaimed						
+?FillIndices@VertexChannelCell@@UAEXPAG_N@Z	125f50	open	0.579	495/552	-struct2_resize +SetSize			
+?FillNormals@BlendTextureCell@@UAEXPAVNiPoint3@@PBV2@PBE@Z		unclaimed						
+?FillNormals@FixedFunctionCell@@UAEXPAVNiPoint3@@PBV2@PBE@Z		unclaimed						
+?FillNormals@ShaderCell@@UAEXPAVNiPoint3@@@Z	11d290	match	0.807	53/56				
+?FillNormals@VertexChannelCell@@UAEXPAVNiPoint3@@@Z		unclaimed						
+?FillNormalsFromMap@FLandscapeCell@@QAEXPAVNiPoint3@@@Z	11fba0	match	0.380	60/61		~-0xc ~+0x4		
+?FillTexCoords@BlendTextureCell@@UAEXPAVNiPoint2@@M@Z	11f880	inlined	0.459	172/220	+HasUnscaledTexCoords	~-0x0 ~-0x1 ~-0x5		
+?FillTexCoords@FixedFunctionCell@@UAEXPAVNiPoint2@@@Z	11b880	inlined	0.262	110/142	+HasUnscaledTexCoords	~-0x0 ~-0x1 ~-0x5		
+?FillTexCoords@ShaderCell@@UAEXPAVNiPoint2@@@Z	11d350	match	0.312	64/64				
+?FillTexCoords@VertexChannelCell@@UAEXPAVNiPoint2@@_N@Z	125ce0	open	0.559	208/214	-struct2_resize +SetSize			
+?FillVertices@BlendTextureCell@@UAEXPAVNiPoint3@@@Z		unclaimed						
+?FillVertices@FixedFunctionCell@@UAEXPAVNiPoint3@@@Z	11b780	inlined	0.000	1/92	+FillHeightVertices	~-0xc ~-0x4		
+?FillVertices@ShaderCell@@UAEXPAVNiPoint3@@@Z	11d190	inlined	0.000	1/91	+FillHeightVertices	~-0xc ~-0x4		
+?FillVertices@VertexChannelCell@@UAEXPAVNiPoint3@@@Z	125bf0	match	0.466	77/86				
+?GetArrayCount@NiNode@@QBEIXZ		unclaimed						
+?GetAt@?$NiTArray@PAM@@QBEABQAMI@Z		unclaimed						
+?GetAt@?$NiTArray@PAUBlendTextureLayer@@@@QBEABQAUBlendTextureLayer@@I@Z		unclaimed						
+?GetAt@?$NiTArray@PAUCellMeshCacheEntry@@@@QBEABQAUCellMeshCacheEntry@@I@Z		unclaimed						
+?GetAt@?$NiTArray@PAVCellLayerBuilder@@@@QBEABQAVCellLayerBuilder@@I@Z		unclaimed						
+?GetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QBEABQAVMap@NiTexturingProperty@@I@Z		unclaimed						
+?GetAt@?$NiTArray@PAVShaderMap@NiTexturingProperty@@@@QBEABQAVShaderMap@NiTexturingProperty@@I@Z		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEABV?$NiPointer@VNiAVObject@@@@I@Z		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@QBEABV?$NiPointer@VNiGeometry@@@@I@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$DFALL@G@@EG@@QBE_NEAAG@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@QBE_NEAAPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@QBE_NIAAPAULandscapeSurfaceTypes@@@Z		unclaimed						
+?GetAt@NiNode@@QBEPAVNiAVObject@@I@Z		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetBaseTexture@NiTexturingProperty@@QBEPAVNiTexture@@XZ		unclaimed						
+?GetBlendTextureRenderMode@@YAPAVLandscapeRenderMode@@XZ	113e60	identical	1.000	14/14				
+?GetColors@NiGeometryData@@QAEPAVNiColorA@@XZ		unclaimed						
+?GetDarkMap@NiTexturingProperty@@QAEPAVMap@1@XZ		unclaimed						
+?GetDominantType@BlendTextureCell@@QAEEI@Z	11f580	match	0.413	154/122		~+0x4		
+?GetEffectiveSize@?$NiTArray@PAM@@QBEIXZ		unclaimed						
+?GetEffectiveSize@?$NiTArray@PAVShaderMap@NiTexturingProperty@@@@QBEIXZ		unclaimed						
+?GetFirstPos@?$NiTMapBase@V?$DFALL@G@@EG@@QBEPAXXZ		unclaimed						
+?GetFirstPos@?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@QBEPAXXZ		unclaimed						
+?GetFirstPos@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@QBEPAXXZ		unclaimed						
+?GetHeightClamped@FLandscapeCell@@QBEEHH@Z		unclaimed						
+?GetLength@FileStream@@UAEKXZ		unclaimed						
+?GetModelData@NiGeometry@@QBEPAVNiGeometryData@@XZ		unclaimed						
+?GetNext@?$NiTMapBase@V?$DFALL@G@@EG@@QBEXAAPAXAAEAAG@Z		unclaimed						
+?GetNext@?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@QBEXAAPAXAAEAAPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@Z		unclaimed						
+?GetNext@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@QBEXAAPAXAAIAAPAULandscapeSurfaceTypes@@@Z		unclaimed						
+?GetNode@FLandscapeCell@@QBEPAVNiNode@@XZ		unclaimed						
+?GetParent@NiAVObject@@QAEPAVNiNode@@XZ		unclaimed						
+?GetRTTI@FTerrainTriShape@@UBEPBVNiRTTI@@XZ	126ff0	identical	1.000	2/2				
+?GetRTTI@NiAlphaProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiSortAdjustNode@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiVertexColorProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRendererData@NiGeometryData@@QBEPAVNiGeometryBufferData@@XZ		unclaimed						
+?GetRendererTypeID@CellRendererData@@UBEIXZ		unclaimed						
+?GetSampleBlend@FLandscapeCell@@UAEIHHPADPAMPBI_N@Z	118a40	match	0.604	108/114				
+?GetSampleType@FLandscapeCell@@QAEEHH@Z	118c90	match	0.929	50/49		~-0x4 ~+0x8		
+?GetSampleTypes@FLandscapeCell@@UAEIHHPADPBI@Z	118b90	match	0.630	44/48				
+?GetShaderArrayCount@NiTexturingProperty@@QBEIXZ		unclaimed						
+?GetShaderMap@NiTexturingProperty@@QAEPAVShaderMap@1@I@Z		unclaimed						
+?GetShaderMapCount@FLandscapeCell@@UAEIXZ	118c20	identical	1.000	47/47				
+?GetShaderMapCount@NiTexturingProperty@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAM@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAUBlendTextureLayer@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAUCellMeshCacheEntry@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAVCellLayerBuilder@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAVShaderMap@NiTexturingProperty@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@QBEIXZ		unclaimed						
+?GetSurfaceBlendWeight@@YAMEPBI@Z	11a8d0	match	0.973	37/37				
+?GetTexture@Map@NiTexturingProperty@@QBEPAVNiTexture@@XZ		unclaimed						
+?GetVertexChannelRenderMode@@YAPAVLandscapeRenderMode@@XZ	113ed0	identical	1.000	14/14				
+?HasUnscaledTexCoords@FLandscapeCell@@QBE_NXZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsKeysEqual@?$NiTMapBase@V?$DFALL@G@@EG@@MBE_NEE@Z		unclaimed						
+?IsKeysEqual@?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@MBE_NEE@Z		unclaimed						
+?IsKeysEqual@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@MBE_NII@Z		unclaimed						
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?IsKindOf@NiObject@@SA_NPBVNiRTTI@@PBV1@@Z		unclaimed						
+?IsOpen@FileStream@@UAE_NXZ		unclaimed						
+?KeyToHashIndex@?$NiTMapBase@V?$DFALL@G@@EG@@MBEIE@Z		unclaimed						
+?KeyToHashIndex@?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@MBEIE@Z		unclaimed						
+?KeyToHashIndex@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@MBEII@Z		unclaimed						
+?Load@LandscapeSurfaceTypeMap@@QAEHPBD@Z	11a960	open	0.466	117/145	-FUN_004fe190 -stream_read +FUN_004f4e50 +FUN_004f4e80 +FUN_004f4ea0			unexplained: +FUN_004f4e80
+?Lock@NiCriticalSection@@QAEXXZ		unclaimed						
+?NewItem@?$NiTMap@EG@@UAEPAV?$NiTMapItem@EG@@XZ		unclaimed						
+?NewItem@?$NiTPointerMap@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@UAEPAV?$NiTMapItem@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@XZ		unclaimed						
+?NewItem@?$NiTPointerMap@IPAULandscapeSurfaceTypes@@@@UAEPAV?$NiTMapItem@IPAULandscapeSurfaceTypes@@@@XZ		unclaimed						
+?OnGeometryCreated@ShaderCell@@UAEXPAVNiGeometry@@@Z		unclaimed						
+?RemoveAll@?$NiTArray@PAM@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTArray@PAUCellMeshCacheEntry@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTArray@PAVCellLayerBuilder@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTMapBase@V?$DFALL@G@@EG@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@QAEXXZ		unclaimed						
+?RemoveFromBatches@BlendTextureCell@@UAEXXZ		unclaimed						
+?RemoveFromBatches@FixedFunctionCell@@UAEXXZ		unclaimed						
+?RemoveFromBatches@ShaderCell@@UAEXXZ	11da20	match	0.917	163/162				
+?RemoveFromBatches@VertexChannelCell@@UAEXXZ	126c40	match	0.924	166/165				
+?RemoveLayersFromBatches@FLandscapeCell@@QAEXXZ	11be10	inlined	0.248	95/115	+GetNext	~-0x0		
+?RenderImmediate@FTerrainTriShape@@UAEXPAVNiRenderer@@@Z	126f70	identical	1.000	42/42	-RenderImmediate +FUN_00526f70		-NiTriShapeData_RTTI +?m_RTTI	
+?SetAlphaBlending@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetAlphaTesting@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetAppCulled@NiAVObject@@QAEX_N@Z		unclaimed						
+?SetAt@?$NiTArray@PAM@@QAEXIABQAM@Z		unclaimed						
+?SetAt@?$NiTArray@PAUBlendTextureLayer@@@@QAEXIABQAUBlendTextureLayer@@@Z		unclaimed						
+?SetAt@?$NiTArray@PAUCellMeshCacheEntry@@@@QAEXIABQAUCellMeshCacheEntry@@@Z		unclaimed						
+?SetAt@?$NiTArray@PAVCellLayerBuilder@@@@QAEXIABQAVCellLayerBuilder@@@Z		unclaimed						
+?SetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QAEXIABQAVMap@NiTexturingProperty@@@Z		unclaimed						
+?SetAt@?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@QAEXIABV?$NiPointer@VNiGeometry@@@@@Z		unclaimed						
+?SetAt@?$NiTMapBase@V?$DFALL@G@@EG@@QAEXEG@Z		unclaimed						
+?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@QAEXEPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@Z		unclaimed						
+?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@QAEXIPAULandscapeSurfaceTypes@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAM@@QAEIIABQAM@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAUBlendTextureLayer@@@@QAEIIABQAUBlendTextureLayer@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAUCellMeshCacheEntry@@@@QAEIIABQAUCellMeshCacheEntry@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAVCellLayerBuilder@@@@QAEIIABQAVCellLayerBuilder@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@QAEIIABV?$NiPointer@VNiGeometry@@@@@Z		unclaimed						
+?SetBaseTexture@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetBit@NiAVObject@@AAEX_NG@Z		unclaimed						
+?SetBit@NiAlphaProperty@@AAEX_NG@Z		unclaimed						
+?SetDarkMap@NiTexturingProperty@@QAEXPAVMap@1@@Z		unclaimed						
+?SetDestBlendMode@NiAlphaProperty@@QAEXW4AlphaFunction@1@@Z		unclaimed						
+?SetField@NiAlphaProperty@@AAEXGGG@Z		unclaimed						
+?SetGeometryStartIndex@@YAXPAVNiGeometryBufferData@@I@Z		unclaimed						
+?SetGrowBy@?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@QAEXI@Z		unclaimed						
+?SetLayerShadows@FLandscapeCell@@QAEXPAVLandscapeShadowMap@@@Z	11b0d0	inlined	0.443	160/174	+SetDarkMap			
+?SetLightingMode@NiVertexColorProperty@@QAEXW4LightingMode@1@@Z		unclaimed						
+?SetNoSorter@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetRendererData@NiRendererSpecificProperty@@QAEXPAVRendererData@1@@Z		unclaimed						
+?SetRow@NiMatrix3@@QAEXIMMM@Z		unclaimed						
+?SetShaderMapTexture@@YAXPAVNiGeometry@@ABUShaderMapTexture@@@Z	11d660	match	0.939	33/33				
+?SetShaderMapTextures@@YAXPAVNiAVObject@@UShaderMapTexture@@@Z	11dbd0	inlined	0.967	61/61	+FUN_0051dbd0			
+?SetShadow@BlendTextureCell@@UAEXPAVLandscapeShadowMap@@@Z		unclaimed						
+?SetShadow@FixedFunctionCell@@UAEXPAVLandscapeShadowMap@@@Z		unclaimed						
+?SetShadow@ShaderCell@@UAEXPAVLandscapeShadowMap@@@Z		unclaimed						
+?SetShadow@VertexChannelCell@@UAEXPAVLandscapeShadowMap@@@Z		unclaimed						
+?SetSize@?$NiTArray@PAM@@QAEXI@Z		unclaimed						
+?SetSize@?$NiTArray@PAUBlendTextureLayer@@@@QAEXI@Z		unclaimed						
+?SetSize@?$NiTArray@PAUCellMeshCacheEntry@@@@QAEXI@Z		unclaimed						
+?SetSize@?$NiTArray@PAVCellLayerBuilder@@@@QAEXI@Z		unclaimed						
+?SetSize@?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@QAEXI@Z		unclaimed						
+?SetSortingMode@NiSortAdjustNode@@QAEXW4SortingMode@1@@Z		unclaimed						
+?SetSourceMode@NiVertexColorProperty@@QAEXW4SourceVertexMode@1@@Z		unclaimed						
+?SetSrcBlendMode@NiAlphaProperty@@QAEXW4AlphaFunction@1@@Z		unclaimed						
+?SetStatic@NiSourceTexture@@QAEX_N@Z		unclaimed						
+?SetTestMode@NiAlphaProperty@@QAEXW4TestFunction@1@@Z		unclaimed						
+?SetTestRef@NiAlphaProperty@@QAEXE@Z		unclaimed						
+?SetTexture@FLandscapeCell@@UAEXHPAVNiTexture@@@Z		unclaimed						
+?SetTexture@Map@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetTexture@ShaderCell@@UAEXHPAVNiTexture@@@Z	11d6c0	match	0.667	30/33				
+?SetTriangleCount@NiTriBasedGeomData@@QAEXG@Z		unclaimed						
+?SetValue@?$NiTMapBase@V?$DFALL@G@@EG@@MAEXPAV?$NiTMapItem@EG@@EG@Z		unclaimed						
+?SetValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@MAEXPAV?$NiTMapItem@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@Z		unclaimed						
+?SetValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@MAEXPAV?$NiTMapItem@IPAULandscapeSurfaceTypes@@@@IPAULandscapeSurfaceTypes@@@Z		unclaimed						
+?Type@NiAlphaProperty@@UAEHXZ		unclaimed						
+?Type@NiVertexColorProperty@@UAEHXZ		unclaimed						
+?TypeMember@NiGeometryBufferDataAccess@@SAPQNiGeometryBufferData@@W4_D3DPRIMITIVETYPE@@XZ		unclaimed						
+?Unlock@NiCriticalSection@@QAEXXZ		unclaimed						
+?UseVertex@QuadMeshBuilder@@QAEGG@Z		unclaimed						

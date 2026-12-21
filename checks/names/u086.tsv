@@ -1,0 +1,33 @@
+c1480	func	?ShowBoundingBox@@YAXPAVSceneModel@@@Z	body: the root collision object's NiBoxBV as an NiLines of 18 points named "BoundingBox", replacing an old one, in part list 3	FUN_004c1480
+c1a50	func	?ModelsCollide@@YA_NPAVSceneModel@@0@Z	u055's name	FUN_004c1a50
+c2120	func	?SetMaterialAlpha@SceneModel@@QAEXPAVNiAVObject@@M_N@Z	body: this in ECX (unused); geometry: material alpha (+0x58, revision +0x5c), alpha property flags & 0xfeed | 0xed when the third argument is set	FUN_004c2120
+c2200	func	?SetOpacity@SceneModel@@QAEXH_N@Z	body: percent * 0.01 into +0xa8, c2120 on the root, the root's alpha property added / detached (at 1.0)	FUN_004c2200
+c27a0	func	?SetEmittanceRecursive@@YAXPAVNiAVObject@@PBVNiColor@@@Z	u102's name	FUN_004c27a0
+c2810	func	?SetAlphaTestReference@@YAXPAVNiAVObject@@E@Z	u032's name; only alpha properties with the no-sorter bit (0x2000)	FUN_004c2810
+ac	field	SceneModel::m_bProjected	c1ac0: set with the placement; while x / y (b0 / b4) are unchanged the model is only marked drawn	m_bUnkAc
+b0	field	SceneModel::m_projectedX	c1ac0: the x it was placed at	m_unkB0
+b4	field	SceneModel::m_projectedY	c1ac0: the y it was placed at	m_unkB4
+1910a0	func	??1NiCollisionGroup@@QAE@XZ	engine	NiCollisionGroup::~NiCollisionGroup
+191050	func	??0NiCollisionGroup@@QAE@XZ	engine	NiCollisionGroup::NiCollisionGroup
+149e00	func	??0NiLines@@QAE@GPAVNiPoint3@@PAVNiColorA@@PAVNiPoint2@@GW4DataFlags@NiGeometryData@@PAE@Z	engine: c1480	NiLines::NiLines
+aaea0	func	??0NiAlphaProperty@@QAE@XZ	engine: c2200	NiAlphaProperty::NiAlphaProperty
+191150	func	?UpdateWorldData@NiCollisionGroup@@QAEXXZ	engine: c1a50	NiCollisionGroup::UpdateWorldData
+328acc	data	?m_RTTI@NiCollisionData@@2VNiRTTI@@B	engine: c1480	NiCollisionData_RTTI
+c2ea0	func	??_GSceneModelLoad@@UAEPAXI@Z	vtable 30d030 slot 1: InterlockedDecrement 4cabfc, "Num Background Loaded Objects Remaining = %u", base vtable 30d01c releases +8	FUN_004c2ea0
+c2e80	func	?DiscardModel@SceneModelLoad@@UAEXXZ	vtable 30d030 slot 0: deletes +0x10 (m_pModel) through its vtable; the base slot 0 is empty (97420); DestroyRenderer calls it on loads it drops	Unk00 / FUN_004c2e80
+c1ac0	func	?DrawProjected@SceneModel@@QAEPAV1@HHHHPBD_N@Z	body: a free copy (own geometry) of the model, its "ProjectedPlane" strips laid on the terrain around the heightmap sample at (x, y), the texture transform centred on (x, y), turned and scaled; m_bProjected / X / Y; force in AL	FUN_004c1ac0
+c2cd0	func	?SetCenter@NiTextureTransform@@QAEXABVNiPoint2@@@Z	engine inline out of line (this ECX, centre EDX): DrawProjected	FUN_004c2cd0
+c2d20	func	?SetBaseTextureTransform@NiTexturingProperty@@QAEXPAVNiTextureTransform@@@Z	engine inline out of line (property EDI, transform EBX): DrawProjected	FUN_004c2d20
+c2d70	func	?FindTerrainAt@LandscapeManager@@QAEHHHH@Z	inline (terrain/LandscapeConfig.h) out of line: x, y as int converted to float for e8770; no claim	FUN_004c2d70
+c2f00	func	?Add@TrailList@@QAEXPAVFTrail@@@Z	body: Remove, NiTArray::Add inlined (SetSize f5670 / SetAt f5720), the geometry attached to the list node	FUN_004c2f00
+c2f70	func	?Start@FTrail@@QAEXXZ	body: trail in EAX; m_bOn set, CreateGeometry when none, triangle count 0 and app-culled	FUN_004c2f70
+c3000	func	?Remove@TrailList@@QAEXPAVFTrail@@@Z	body: list EAX, trail EBX; DetachChild of the geometry, search up to the allocated size, RemoveAtAndFill	FUN_004c3000
+113f40	func	??0TrailList@@QAE@XZ	body: NiTArray<FTrail*>(10, 10), new NiNode	UnkNodeList::UnkNodeList
+113fe0	func	?Update@TrailList@@QAEXM@Z	body: FTrail::Update each; a faded one Removed and its geometry released (ReleaseGeometry inlined)	FUN_00513fe0
+114060	func	??_G?$NiTArray@PAVFTrail@@@@UAEPAXI@Z	engine: the trail array deleting destructor (vtable 311994)	FUN_00514060
+f5670	func	?SetSize@?$NiTArray@PAVFTrail@@@@QAEXI@Z	NiTArray<T*>::SetSize, one body for pointer arrays (TrailList::Add)	struct2_resize
+f5720	func	?SetAt@?$NiTArray@PAVFTrail@@@@QAEXIABQAVFTrail@@@Z	NiTArray<T*>::SetAt, one body for pointer arrays (TrailList::Add)	struct2_4FBA30
+4c97cc	data	g_pTrailList	InitEngine: new TrailList; FrameRender updates it and draws its node	g_pUnkNodeList
+32cd78	data	g_pLandscapeManager	new LandscapeManager (terrain lane); DrawProjected reads its terrains	g_pUnkCameraController
+b8	field	SceneModel::m_unusedB8	Reset baae0 writes -1; no read of a SceneModel +0xb8 in any corpus (every +0xb8 read is an NiNode child array or another type)	m_unkB8
+40000	enum	SMF_NO_SORTER	LoadCharacterModel af680 sets it for a background load; ApplyLoadFlags bae36: SetNoSorterAll(root, true)	SMF_UNK40000

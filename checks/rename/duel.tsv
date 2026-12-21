@@ -1,0 +1,28 @@
+# The duel / dance quality pass's rename map (format: checks/rename/shared.tsv's header).
+# kind	old	new	owner	evidence	confidence
+global	g_duelUnkCells	g_duelAnimResults		indexed by animation id: Duel writes 1 where the opponent's last-started animation paid off (his hit, the player's parry catching his lunge) and -1 where the player punished it; the opponent's AI drops a move whose first animation is -1 two times in three; the defensive moves' entries are cleared each decision and ForgetDuelAnimResults forgets about half	likely
+global	g_duelUnkC0	g_duelStageEvents		only bit 1 is used: set when the tavern opponent first falls over the railing; then the later falls play the B animations and the railing model stays broken (sequence 1104 tavern_railing_broken)	sure
+global	g_duelUnk70	g_duelCameraSpinDegrees		Duel turns the camera round the fighters by it (degrees, +2 / +4 a frame to 360) and runs the fighters at speed 1 meanwhile; -1 none; nothing in the image sets another value (writes only at 1b3bd = -1 and the loop's own step)	likely
+global	g_duelUnkC8	g_duelRaisedHeight		0x55: the z added for a fighter with DFF_Raised (the upper deck, the tavern's floor above), and for the deck obstacles and crews standing there	sure
+global	g_duelUnkCC	g_duelStairsAdvancePos		the pair's deck position where the player's push takes the fight over the stairs (decks: = g_duelStairsRetreatPos; tavern -2: the opponent falls over the railing)	likely
+global	g_duelUnkD0	g_duelStairsRetreatPos		the pair's deck position where the opponent's push takes the fight over the stairs (-3, -16 none, -2 on deck 3, 2 in the tavern: the stairs up); the AI does not step back or riposte within 2 of it; obstacles before it stand raised	likely
+global	g_duelUnkD4	g_duelRaisedShiftX		250 (-250 on the third deck, 0 in the tavern): subtracted from x for a fighter with DFF_Raised and for the obstacles there; the third deck's stage, camera and crews are shifted by it	sure
+global	g_bDuelUnkFlag	g_bDuelOpponentSurrenders		set for the fencing instructor and the top villains (not Montalban with DuelOptions::noSurrender): driven back all the way the opponent surrenders (both fighters cheer / despair) and the duel ends with options->text1 / text2 in a message box instead of PlayDuelVictory	sure
+function	RandomlyClearDuelCells	ForgetDuelAnimResults		zeroes each of g_duelAnimResults with probability 1/2; called when the opponent's blow is parried or blocked and when the player taunts	likely
+field	unk14	unused14	DuelFighter	no access to +0x14 of either fighter anywhere in src/ or the original's listings (only the memset at the duel's start)	sure
+field	unk1C	unused1C	DuelFighter	no access to +0x1C of either fighter anywhere in src/ or the original's listings (only the memset at the duel's start)	sure
+field	unk34	hitEffect	DuelFighter	0 when a blow lands on the fighter or his sword meets the other's: the next draw plays the sword-hit effect at the other fighter's blade (unless the blow missed) and sets it back to -1	sure
+field	unk38	unused38	DuelFighter	zeroed when a blow lands on the fighter and at the start, never read (the original's listing has only the writes 20f36, 20bfc, 21009)	sure
+enumerator	DAF_UNK1	DAF_Prop		the animations with bit 1 (rope swing, gaff, bucket, swab, 8..11, the surrender) are also played on the fighter's duel_props.kfm model; the player cannot break one off	sure
+enumerator	DAF_UNK2	DAF_Stairs		bit 2 is exactly the stairs animations (stairs_up/down_advance/retreat and their B forms, 40..47, 66..69, 80..83)	sure
+enumerator	DUEL_MOVE_UNK1000	DUEL_MOVE_FEINT		or'ed into the opponent's lunge above level 6: it sets DFF_Feint, and a lunge with it is pulled back (DFF_Withdrawing) once it is a twelfth-ish in when the player reacts; no riposte against it	sure
+enumerator	KPH_1	KPH_Num7		bit 16 + key index (reading order 7 8 9 / 4 5 6 / 1 2 3, the click regions KEYPAD_REGION_KEY + i): 0x10000 is key 0, numpad 7; the old names were the duel moves highlighting them	sure
+enumerator	KPH_2	KPH_Num8		0x20000: key 1, numpad 8 (the duel's Jump)	sure
+enumerator	KPH_8	KPH_Num4		0x80000: key 3, numpad 4 (the duel's Thrust)	sure
+enumerator	KPH_4	KPH_Num5		0x100000: key 4, numpad 5 (the duel's Parry)	sure
+enumerator	KPH_9	KPH_Num6		0x200000: key 5, numpad 6 (the duel's Taunt)	sure
+enumerator	KPH_7	KPH_Num1		0x400000: key 6, numpad 1 (the duel's Slash)	sure
+enumerator	KPH_6	KPH_Num2		0x800000: key 7, numpad 2 (the duel's Duck)	sure
+global	g_pDuelFallingCrewman	g_pDuelSwingingCrewman		the crewman drawn with duel_crew animation 611 swinging_a and the Duel_RopeSwing sound at his pelvis: he swings across on a rope, nobody falls	sure
+global	g_duelFallSound	g_duelSwingSound		the Sound3D of Duel_RopeSwing (script 0x5b) at the swinging crewman	sure
+function	IsSpecialDuelAnim	IsDuelStairsAnim		true for the stairs animations (40..47 and the B forms 66..69, 80..83) and the tavern's falls over the railing and climb upstairs (1100..1103, 1130..1131); DuelFightersFree keeps the player's input out while either fighter is in one	sure

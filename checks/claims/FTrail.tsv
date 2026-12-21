@@ -1,0 +1,15 @@
+??0FTrail@@QAE@PAVNiAVObject@@0PBD@Z	10ee00	was FUN_0050ee00 (SwordTrail)
+??1FTrail@@QAE@XZ	10f1e0	was FUN_0050f1e0
+?CatmullRom@FTrail@@SA?AVNiPoint3@@ABV2@000M@Z	10f330	was FUN_0050f330
+?AddSegment@FTrail@@QAEXHABVNiPoint3@@0PAV2@PAVNiColorA@@PAVNiPoint2@@@Z	10f5b0	was FUN_0050f5b0
+?Fade@FTrail@@QAEXMHPAVNiColorA@@PAVNiPoint2@@@Z	110240	was FUN_00510240
+?Trim@FTrail@@QAEHHPAVNiPoint3@@PAVNiColorA@@PAVNiPoint2@@@Z	1107e0	was FUN_005107e0
+?Update@FTrail@@QAE_NM@Z	1108a0	was FUN_005108a0
+?CreateGeometry@FTrail@@QAEXXZ	110a60	was FUN_00510a60
+??0?$TrailSegment@VNiColorA@@@@QAE@XZ	110cd0	was FUN_00510cd0 (compiler-generated)
+?SetLifetime@FTrail@@QAEXM@Z	110d00	was FUN_00510d00
+?Start@FTrail@@QAEXXZ	c2f70	was FUN_004c2f70 (trail in EAX)
+?Add@TrailList@@QAEXPAVFTrail@@@Z	c2f00	was FUN_004c2f00
+?Remove@TrailList@@QAEXPAVFTrail@@@Z	c3000	was FUN_004c3000 (list in EAX, trail in EBX)
+??0TrailList@@QAE@XZ	113f40	was FUN_00513f40, UnkNodeList (this in EDI)
+?Update@TrailList@@QAEXM@Z	113fe0	was FUN_00513fe0

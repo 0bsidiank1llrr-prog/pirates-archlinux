@@ -1,0 +1,48 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$BasicString@G@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$BasicString@G@@QAE@XZ		unclaimed						
+??1AccessibilityKeys@@QAE@XZ		unclaimed						
+??1FileVersion@@QAE@XZ		unclaimed						
+??1GameApp@@UAE@XZ	d4cb0	match	0.986	69/69				
+??1InstanceMutex@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??_GGameApp@@UAEPAXI@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Capacity@?$BasicString@D@@QBEHXZ		unclaimed						
+?CapacityFor@?$BasicString@D@@SAHH@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?Create@GameApp@@QAEPAUHWND__@@PBD0PAUHINSTANCE__@@HH_NPAUHICON__@@3@Z	f3f40	match	0.547	76/63		~-0x18 ~+0x20		
+?CreateGameWindow@@YA_NPAVGameApp@@PAUHINSTANCE__@@PBDHHPAUHICON__@@3_N@Z	f48a0	match	0.506	84/86		~-0x1c		
+?CreateShortcut@@YA_NPBD0@Z	f4260	open	0.526	154/150	-string_delete		+?CLSID_ShellLink +?IID_IPersistFile +?IID_IShellLinkA	
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?EmptyChars@?$BasicString@G@@SAPAGXZ		unclaimed						
+?Find@?$BasicString@D@@QBEHDH@Z		unclaimed						
+?Find@?$BasicString@D@@QBEHPBDH@Z		unclaimed						
+?GetBuffer@?$BasicString@D@@QAEPADH@Z		unclaimed						
+?GetCommandLineSaveFile@@YA?AV?$BasicString@D@@XZ	f46e0	match	0.427	67/64				
+?GetWebBrowser@GameApp@@QAEPBDXZ	f40f0	open	0.538	105/103	-string_delete +FUN_00412c90	~-0x38		
+?GetWindowSize@GameApp@@QAEXPAUtagSIZE@@HH@Z	f4210	match	0.471	26/25		~-0x4 ~+0xc		
+?HandleMessage@GameApp@@UAE_NPAJPAUHWND__@@IIJ@Z		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?Header@?$BasicString@G@@QBEPAUstring@@XZ		unclaimed						
+?Idle@GameApp@@UAE_NXZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?OnActivate@GameApp@@UAEXXZ		unclaimed						
+?OnCreate@GameApp@@UAEXXZ	f47b0	match	0.463	93/84				
+?OnDeactivate@GameApp@@UAEXXZ		unclaimed						
+?OnDestroy@GameApp@@UAEXXZ		unclaimed						
+?OnSessionLogoff@GameApp@@UAEXXZ		unclaimed						
+?OnSessionLogon@GameApp@@UAEXXZ		unclaimed						
+?Quit@GameApp@@QAEXH@Z	f40c0	match	0.667	12/12				
+?RegisterSaveFileAssociation@@YA_NPBD@Z	f4440	inlined+	0.483	225/222	-string_delete +FUN_00412c90			also +FUN_00412c90, -string_delete; ins 225/222, expected -6
+?ReleaseBuffer@?$BasicString@D@@QAEXH@Z		unclaimed						
+?ReverseFind@?$BasicString@D@@QBEHDH@Z		unclaimed						
+?Run@GameApp@@QAEHXZ	f4010	match	0.804	58/54				
+?SetLengthInline@?$BasicString@D@@QAEXH@Z		unclaimed						
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						
+?WndProc@@YGJPAUHWND__@@IIJ@Z	f49b0	match	0.714	143/140				

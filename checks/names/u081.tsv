@@ -1,0 +1,20 @@
+#rva	kind	name	evidence	old name
+b4760	func	RunOptionsPage	body: the options page's loop (rows 16..27 first, the video rows 0..9 and audio rows 10..15 on 0x210 / 0x211); caller PauseMenu::Run (page 9, filesEnabled)	FUN_004b4760
+b5a40	func	RunFilesPage	body: "Load Game" / "Save Game" lines, 0x200 runs b6070, 0x201 b6f60; caller PauseMenu::Run (page 10); with AL set it runs b6070 alone	FUN_004b5a40
+b5d90	func	ReadSaveSlot	body: "@SAVEGAME_SLOT" n into the save name, LoadSavedGame header-only, the description split on '|'; returns the 0x20-byte record by value (copy b6020)	FUN_004b5d90
+b5f80	func	??1SaveSlotInfo@@QAE@XZ	body: frees the five Strings at +0x1c .. +0xc (this in ECX); the implicit destructor	FUN_004b5f80
+b6020	func	??0SaveSlotInfo@@QAE@ABU0@@Z	body: copies the bool and two ints, copy-constructs the five Strings (source EDI, this ESI, returns this); the implicit copy constructor	FUN_004b6020
+b6070	func	RunLoadGamePage	body: 19 slots read with b5d90, "Load" title, the cursor skips empty slots, LoadSavedGame + PrepareSailing on a confirmed slot; standalone (AL) it only stores the save name at 32680c	FUN_004b6070
+aea30	func	ToggleWireframe	caller b4760 for row 26 "Enable Wireframe"; body adds or toggles a property (type 10) on the scene root (4e9fe8)	FUN_004aea30
+4d1358	data	g_menuBulletDownModel	u016 (2a629) loads "bullet_down.nif" into it; the options, files, load and save pages draw it before each line at scale 12	DAT_008d1358
+4ca6c0	data	g_3DProviderUsable	12d5e0 sets [i] when AIL_open_3D_provider of the provider succeeds; b4760 / b3590 test it	DAT_008ca6c0
+4ca700	data	g_3DProviders	12d5e0: AIL_enumerate_3D_providers' HPROVIDER output	DAT_008ca700
+4ca800	data	g_3DProviderNames	12d5e0: AIL_enumerate_3D_providers' name output; b4760 lists them	DAT_008ca800
+4cad88	data	g_3DProviderCount	12d5e0 counts the providers (at most 64)	INT_008cad88
+4ea0b4	data	?m_RTTI@FxDragWidget@@2VNiRTTI@@B	compared with the GetRTTI chain before using a widget as FxDragWidget (b4760, b3420, b40b0)	FxDragWidget_RTTI
+4ea09c	data	?m_RTTI@FxCheckBox@@2VNiRTTI@@B	compared with the GetRTTI chain before using a widget as FxCheckBox (b3420, b3640, b40b0)	FxCheckBox_RTTI
+879c0	func	?IsKindOf@NiObject@@SA_NPBVNiRTTI@@PBV1@@Z	engine: NiObject's static IsKindOf (NiRTTI.h, inline) out of line; b4760's arrow keys call it	NiObject::IsKindOf
+49390	func	?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z	engine: NiObject's static DynamicCast (NiRTTI.h, inline) out of line	NiObject::DynamicCast
+10c650	func	?StepForwardX@FxDragWidget@@QAEXXZ	body: SetStepX(GetStepX() + 1); caller b4760 on the right arrow key	FUN_0050c650
+10c680	func	?StepBackX@FxDragWidget@@QAEXXZ	body: SetStepX(GetStepX() - 1); caller b4760 on the left arrow key	FUN_0050c680
+10c4d0	func	?SetDragRange@FxDragWidget@@QAEXABV?$NiRect@M@@@Z	body: this ESI, rect EDI: sets +0x2b0, the position from the rect's left / top, the offsets to 0 and the range to its width / height; callers b2a70, b3640, 103270	FUN_0050c4d0

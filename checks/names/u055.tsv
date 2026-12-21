@@ -1,0 +1,55 @@
+7a040	func	DoShipBattleCore	corpus name; body: the sea battle loop (simulator when the argument is 0)	DoShipBattleCore
+78690	func	ShowCrewOnDeck	body: model on the stack, crew in ECX, type in EAX; shows "D_Crew_" nodes up to crew / 4, capped by hull kind, none at g_objectDetail 0	FUN_00478690
+c1a50	func	ModelsCollide	body: NiCollisionGroup with the first model's root as collider and the second's as collidee; TestCollisions	FUN_004c1a50
+ab290	func	AddTimedEffect	u076's reading (render/TimedEffects.h); list in EDI	FUN_004ab290
+45a118	data	g_bBattleActive	body: set to 1 at the battle's start; CityQueries clears it	BattleActive
+45a120	data	g_unkBattleCameraSetting	body: 128 at the start, not read here	INT_0085a120
+45a134	data	g_cameraFocusYMed	body: the overview camera's target (ship midpoint / 4 + player med)	INT_0085a134
+45a138	data	g_cameraFocusXMed	body: as g_cameraFocusYMed	INT_0085a138
+4b9994	data	g_unusedBattleY	body: 16 each frame, the simulator's y at the start	INT_008b9994
+4b9998	data	g_unusedBattleX	body: 16 each frame, -1 before the loop	INT_008b9998
+4b999c	data	g_bBattleCameraNear	body: halves the overview camera distance	CHAR_00h_008b999c
+4b99a0	data	g_crewRescued	body: incremented with the player's crew when a crewman is picked out of the water; zeroed at the battle's start	g_unkSpecialistChanceScale
+4b99a4	data	g_unusedBattleCamera	body: cleared each chase-camera frame	INT_008b99a4
+4b99a8	data	g_unkBattleTicks	body: -500 at the start, +1 each unpaused frame	INT_008b99a8
+4b99ac	data	g_unkBattle99ac	body: 0 at the start; u054 / u056 use it	INT_008b99ac
+4b99b0	data	g_boardingCounter	body: counts the frames the hulls collide; boarding after 30; drives the fade to black	BOARD_COUNTER
+4b99b4	data	g_battleSwell	body: SafeGetAxisAlignedDistance(frame * 2.5 deg, 5 deg): the ships' pitch and roll	INT_008b99b4
+4b99b8	data	g_sidesFiring	body: bit (1 << side) set while a ball of that side flies	INT_008b99b8
+4b99bc	data	g_chaseCameraTurnRate	body: StepTurnRate's rate for the chase camera	INT_008b99bc
+4b99c0	data	g_chaseCameraHeading	body: the chase camera's heading	INT_008b99c0
+4b99c8	data	g_battleCloudY	body: the cloud's position, drifts with the wind	INT_008b99c8
+4b99cc	data	g_battleCloudX	body: as g_battleCloudY	INT_008b99cc
+4ba658	data	g_sinkingSmokeTimes	body: float [2][2], 3.3333 at the start, + elapsed seconds while sinking	DAT_008ba658
+4be9a8	data	g_bPersistentFoe	body: 0 enables the easy level's extra damage and adds to the enemy's hit chance	INT_008be9a8
+4c73bc	data	g_lastHitSoundTime	body: the scaled clock of the last hull hit sound	FLOAT_008c73bc
+4c73c0	data	g_lastSailHitSoundTime	body: as g_lastHitSoundTime for the sail hit	FLOAT_008c73c0
+4c73cc	data	g_hullDamageBeforeHit	body: [side][slot] the hull damage before a hull hit; a60e0 compares it with 25	INT_008c73cc
+4c7408	data	g_cannonBallSounds	body: 12-byte records [2][2][24], handle at +4 stopped (89040) when the ball lands or hits	DAT_008c7408
+4ca9fc	data	g_battleFrame	body: rand() % 1600 at the start, +1 each unpaused frame	INT_008ca9fc
+4caaa0	data	g_battleEndCode	body: 0 running, 1 play again, -1 quit, 3 escaped; the function's return	INT_008caaa0
+325800	data	g_battleWindFromHeading	body: copy of g_windFromHeading each unpaused frame; the cloud and the hit drift use it	WIND_DIR_B
+3257f4	data	g_bChaseCameraLight	body: 1 in the image; enables FUN_004ad0c0 in the chase camera	CHAR_01h_007257f4
+3257f8	data	g_sinkingShipType	body: -1, the sinking ship's type	INT_007257f8
+325848	data	g_muzzleFlashOffset	body: 12 in the image; the salvo flash's distance from the gun (+ size * 2) * 10	INT_00725848
+4e8f10	data	g_battleSidePositions	body: NiPoint3 per side of its slot-0 ship's scene position, for the sail-hit sound	DAT_008e8f10
+4e64e0	data	g_cannonBallModels	body: [2][2][24] collided with the hulls (c1a50), placed in flight	DAT_008e64e0
+4e6660	data	g_battleSmokeModels	body: [2][2][3] clones of the three burning smoke models	DAT_008e6660
+4e6690	data	g_sinkingSmokeModel	body: new fx_burning_smoke_sinking.nif each battle	INT_008e6690
+4e6694	data	g_battleHullModels	body: [2][2] clones of g_shipTypeModels by hull kind	DAT_008e6694
+4e66a4	data	g_battleDeckModels	body: [2][2] clones of g_shipBattleModels (*-battle.kfm), crew and guns	DAT_008e66a4
+4e66b4	data	g_blowoutModels	body: [3], one at random played as a timed effect when a hull hit passes 75	DAT_008e66b4
+4cc498	data	g_cloudModel	u016 loads cloud00.nif into it	prefab_cloud
+4cc3d8	data	g_cannonBallShadowModel	u016: cannon_ball_shadow.nif	DAT_008cc3d8
+4cc618	data	g_cannonFlashModel	u016: flash.nif	DAT_008cc618
+4cc6d8	data	g_smokeExplosionModel	u016: smoke explosion.nif	DAT_008cc6d8
+4cc9d8	data	g_sinkingFrothModel	u016: fx_ship_sinking_froth.nif	DAT_008cc9d8
+4cca98	data	g_shipExplosionModel	u016: fx_ship_destruction_explosion.nif	DAT_008cca98
+4ccd98	data	g_smokeTrailModel	u016: smoketrail.nif	DAT_008ccd98
+4cce58	data	g_cannonFireModels	u016: fx_cannon_fire_01..03.nif	DAT_008cce58
+4cd098	data	g_cannonHitImpactModels	u016: fx_cannon_hit_impact01..03.nif	DAT_008cd098
+4cd458	data	g_cannonLightModel	u016: fx_cannon_light.nif	DAT_008cd458
+4cd518	data	g_burningSmokeModels	u016: fx_burning_smoke_low / medium / high_damage.nif	DAT_008cd518
+4cd8d8	data	g_cannonBallSplashModels	u016: cannon_ball_splash_01..03.nif	DAT_008cd8d8
+4cee98	data	g_shipBattleModels	u016: tartane-battle.kfm, sloop1-battle.kfm, ...	DAT_008cee98
+4d3998	data	g_loadBarModel	u016: loadBar.dds	DAT_008d3998

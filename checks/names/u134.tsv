@@ -1,0 +1,90 @@
+131a30	func	??0Sound3D@@QAE@XZ	EDI = this: vtable 3133c8, the params constructed and reset (12bc70, 12bd90); called by the pool (12b850)	FUN_00531a30
+131a10	func	??_GSoundObject@@UAEPAXI@Z	root deleting dtor (vtable 313268 slot 5)	FUN_00531a10
+131aa0	func	??_GSound3D@@UAEPAXI@Z	slot 5	FUN_00531aa0
+131ac0	func	??1Sound3D@@UAE@XZ	Sound3D	FUN_00531ac0
+131b30	func	?OpenSample@Sound3D@@AAE_NXZ	this in ESI	FUN_00531b30
+131bb0	func	?GetPlacement@Sound3D@@AAE?AVNiPoint3@@HM@Z	switch on ePositionType, recursive for Random / Rears	FUN_00531bb0
+131db0	func	?Update@Sound3D@@UAEXM@Z	slot 6	FUN_00531db0
+131e10	func	?SetParams@Sound3D@@UAE_NPBX@Z	slot 43	FUN_00531e10
+131e50	func	??4Sound3DParams@@QAEAAU0@ABU0@@Z	compiler-generated; this in EBX	FUN_00531e50
+131f10	func	?Clear@Sound3D@@UAEXXZ	slot 40	FUN_00531f10
+131f60	func	?Destroy@Sound3D@@UAEXXZ	slot 0	FUN_00531f60
+131f90	func	?Init@Sound3D@@UAE_NPBD@Z	slot 2	FUN_00531f90
+131ff0	func	?Open@Sound3D@@UAE_NPBD@Z	slot 41	FUN_00531ff0
+132230	func	?GetListenerDistanceSquared@Sound3D@@AAEMXZ	this in ESI	FUN_00532230
+132290	func	?Shutdown@Sound3D@@UAE_NXZ	slot 3	FUN_00532290
+132300	func	?Play@Sound3D@@UAE_NXZ	slot 7	FUN_00532300
+1323f0	func	?Halt@Sound3D@@UAE_NXZ	slot 11	FUN_005323f0
+132450	func	?Pause@Sound3D@@UAE_NXZ	slot 8	FUN_00532450
+1324c0	func	?Restart@Sound3D@@UAE_NXZ	slot 10	FUN_005324c0
+132510	func	?ServiceStream@Sound3D@@UAE_NXZ	slot 9	FUN_00532510
+132530	func	?Stop@Sound3D@@UAEX_N@Z	slot 23	FUN_00532530
+132570	func	?OnEnd@Sound3D@@UAEXXZ	slot 21	FUN_00532570
+1325c0	func	?IsPlaying@Sound3D@@UAE_NXZ	slot 16	FUN_005325c0
+132610	func	?IsPaused@Sound3D@@UAE_NXZ	slot 17	FUN_00532610
+132620	func	?IsLooping@Sound3D@@UAE_NXZ	slot 18 (also Sound2D slot 18)	FUN_00532620
+132630	func	?SetLoop@Sound3D@@UAE_N_NH@Z	slot 19	FUN_00532630
+132690	func	?GetParams@Sound3D@@UAE_NPAX@Z	slot 44	FUN_00532690
+1326b0	func	?SetSettings@Sound3D@@UAE_NPBX@Z	slot 45	FUN_005326b0
+132740	func	?GetSettings@Sound3D@@UAE_NPAX@Z	slot 46	FUN_00532740
+132760	func	?GetDataSize@Sound3D@@UAEKXZ	slot 20	FUN_00532760
+132780	func	?SetVolume@Sound3D@@UAE_NM_N@Z	slot 24	FUN_00532780
+132800	func	?GetVolume@Sound3D@@UAE_NPAM@Z	slot 25	FUN_00532800
+132810	func	?GetMixVolume@Sound3D@@AAEMXZ	this in EAX	FUN_00532810
+1328f0	func	?UpdateVolume@Sound3D@@UAEXXZ	slot 47	FUN_005328f0
+132940	func	?SetScript3D@Sound3D@@UAEXPAUScript3D@@@Z	slot 59	FUN_00532940
+132950	func	?GetScript3D@Sound3D@@UAEPAUScript3D@@XZ	slot 60	FUN_00532950
+132960	func	?ApplyScript@Sound3D@@UAEXXZ	slot 61	FUN_00532960
+1329a0	func	?UpdateDelay@Sound3D@@UAEXM@Z	slot 62	FUN_005329a0
+132b50	func	?RandomizeVolume@Sound3D@@UAEXXZ	slot 63	FUN_00532b50
+132be0	func	?RandomizePitch@Sound3D@@UAEXXZ	slot 64	FUN_00532be0
+132c60	func	?RandomizePlacement@Sound3D@@UAEXXZ	slot 65	FUN_00532c60
+132ed0	func	?Move@Sound3D@@AAEXM@Z	this in ESI	FUN_00532ed0
+132fd0	func	?RandomizeDistances@Sound3D@@UAEXXZ	slot 66	FUN_00532fd0
+1330f0	func	?GetFadeState@Sound3D@@UAEHXZ	slot 12	?GetPhysicalContext@ExternalContextBase@details@Concurrency@@QAEPAXXZ (a library name matched by bytes)
+133100	func	?UpdateFade@Sound3D@@UAEMM@Z	slot 13	FUN_00533100
+133120	func	?FadeOut@Sound3D@@UAE_NMMMM@Z	slot 14	FUN_00533120
+1331c0	func	?FadeIn@Sound3D@@UAE_NMMMM@Z	slot 15	FUN_005331c0
+133260	func	?SetPitch@Sound3D@@UAE_NH@Z	slot 26	FUN_00533260
+1332a0	func	?GetPitch@Sound3D@@UAE_NPAH@Z	slot 27; merged into 133260 by Ghidra	(inside FUN_00533260)
+1332b0	func	?GetBaseRate@Sound3D@@UAE_NPAH@Z	slot 28	FUN_005332b0
+1332d0	func	?GetVolumeScale@Sound3D@@UAEMXZ	slot 29	FUN_005332d0
+1332e0	func	?SetVolumeScale@Sound3D@@UAEXM@Z	slot 30	FUN_005332e0
+1332f0	func	?GetPriority@Sound3D@@UAEMXZ	slot 42	FUN_005332f0
+133310	func	?SetPosition3D@Sound3D@@UAE_NABVNiPoint3@@@Z	slot 48	FUN_00533310
+133380	func	?GetPosition3D@Sound3D@@UAE_NPAVNiPoint3@@@Z	slot 49	FUN_00533380
+1333a0	func	?FollowNode@Sound3D@@UAEXXZ	slot 50	FUN_005333a0
+1333c0	func	?SetSpeed@Sound3D@@UAE_NM@Z	slot 51	FUN_005333c0
+1333d0	func	?GetSpeed@Sound3D@@UAE_NPAM@Z	slot 52	FUN_005333d0
+1333e0	func	?UpdateVelocity@Sound3D@@AAEXM@Z	this in ESI	FUN_005333e0
+133490	func	?SetDistances@Sound3D@@UAE_NMM@Z	slot 53	FUN_00533490
+133510	func	?GetDistances@Sound3D@@UAE_NPAM0@Z	slot 54	FUN_00533510
+133530	func	?SetCone@Sound3D@@UAE_NHHM@Z	slot 55	FUN_00533530
+1335c0	func	?GetCone@Sound3D@@UAE_NPAH0PAM@Z	slot 56; merged into 133530 by Ghidra	(inside FUN_00533530)
+1335e0	func	?SetOrientation@Sound3D@@UAE_NABVNiPoint3@@0@Z	slot 57	FUN_005335e0
+133680	func	?GetOrientation@Sound3D@@UAE_NPAVNiPoint3@@0@Z	slot 58	FUN_00533680
+1336c0	func	?GetPosition@Sound3D@@UAEHXZ	slot 33	FUN_005336c0
+133700	func	?SetPosition@Sound3D@@UAE_NH@Z	slot 34	FUN_00533700
+133740	func	?GetVolumeFlag@Sound3D@@UAE_NXZ	slot 35	FUN_00533740
+133750	func	?SetVolumeFlag@Sound3D@@UAEX_N@Z	slot 36	FUN_00533750
+133760	func	?HasFlags@Sound3D@@UAE_NH@Z	slot 37	FUN_00533760
+133770	func	?AddFlags@Sound3D@@UAEXH@Z	slot 38; merged into 133760 by Ghidra	(inside FUN_00533760)
+133790	func	?RemoveFlags@Sound3D@@UAEXH@Z	slot 39	FUN_00533790
+1337b0	func	??RSound3DLess@@QBE_NPAVSound3D@@0@Z	a in ESI, b in EBX	FUN_005337b0
+133950	func	?IsFinished@Sound3D@@UAE_NXZ	slot 22	FUN_00533950
+133960	func	?IsInitialised@Sound3D@@UAE_NXZ	slot 4	FUN_00533960
+133970	func	?HasParams@Sound3D@@UAE_NXZ	slot 1	FUN_00533970
+1339f0	func	?Reset@SoundScapeInstance@@QAE_NXZ	EAX = instance: scripts -1, position (-1, -1, -1), the rest 0; true	?Unk1339F0@SoundScapeInstance@@QAEXXZ
+133a60	func	?Update@SoundScapeInstance@@QAEXXZ	EAX = instance: active and +0x3d set: clears it, plays the first script left	FUN_00533a60
+133ac0	func	?PlayScript@SoundScapeInstance@@QAE_NHHVNiPoint3@@@Z	ESI = instance, ECX = type: 1 PlayScript2D, 2 PlayScript3D at the position; false otherwise	FUN_00533ac0
+	field	SoundScapeInstance.scriptType	+0x2c: ECX of 133ac0, compared with 1 / 2 (SCR_2D / SCR_3D)	unk2C
+	field	SoundScapeInstance.startNext	+0x3d: set when the scape sound finished with scripts left; Update clears it and plays the next	unk3D
+	field	Sound3DSettings.lastPosition	+0xc: Update copies the position there first; 1333e0 hands (position - it) / (elapsed * 1000) to driver SetVelocity	velocity
+	field	Sound3DSettings.listenerOffset	+0x18: RandomizePlacement stores start - listener; Move adds speed * front * elapsed and places the sound at listener + it	unk18
+	field	Sound3DSettings.speed	+0x24, a float: slot 51 / 52; (float) of minVelocity..maxVelocity in RandomizePlacement	unk24 (int)
+	field	Sound3DSettings.coneOuterVolume	+0x48: third value of SetCone / driver SetCone	unk48
+	field	Sound3DSettings.pitch	+0x58: SetPitch stores it, adds baseRate	unk58
+	field	Sound3DSettings.baseRate	+0x5c: driver GetPlaybackRate in Open	unk5C
+	field	Sound3DParams.finished	+0x94: Stop stores, IsFinished returns	unk94
+	field	Sound3DParams.loopCount / priority / endTime / nextPlayTime / variant	as Sound2DParams (same code at the same offsets)	delay / unkC / startTime / unkA8 / offset
+	func	Sound3D slots 47..66: UpdateVolume, SetPosition3D, GetPosition3D, FollowNode, SetSpeed, GetSpeed, SetDistances, GetDistances, SetCone, GetCone, SetOrientation, GetOrientation, SetScript3D, GetScript3D, ApplyScript, UpdateDelay, RandomizeVolume, RandomizePitch, RandomizePlacement, RandomizeDistances	from the bodies (u134)	SetPosition, Unk49..Unk66

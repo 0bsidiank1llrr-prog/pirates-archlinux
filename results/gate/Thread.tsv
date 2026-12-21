@@ -1,0 +1,27 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0Semaphore@@QAE@XZ		unclaimed						
+??0Thread@@QAE@HI@Z	fa8e0	match	0.897	89/85				
+??1Semaphore@@UAE@XZ		unclaimed						
+??1Thread@@UAE@XZ		unclaimed						
+??1TlsSlot@@UAE@XZ		unclaimed						
+??_GSemaphore@@UAEPAXI@Z		unclaimed						
+??_GThread@@UAEPAXI@Z	fa8b0	identical	1.000	15/15				
+??_GTlsSlot@@UAEPAXI@Z	fad30	identical	1.000	16/16				
+?Current@Thread@@SAPAV1@XZ		unclaimed						
+?Entry@Thread@@SGIPAX@Z	fac80	inlined	0.199	88/53	+FUN_004faa90 +SleepEx	~+0x3		
+?Exit@Thread@@QAEXXZ	faab0	match	0.959	38/35				
+?ExitIfCurrent@Thread@@QAEXXZ	faa90	match	0.700	11/9				
+?GetValue@TlsSlot@@QBEPAXXZ		unclaimed						
+?Idle@Thread@@SAXXZ	fab20	identical	1.000	28/28				
+?IsCurrent@Thread@@QBE_NXZ		unclaimed						
+?Lock@Mutex@@QAEKXZ	fad90	match	0.579	20/18				
+?OnChildExit@Thread@@UAEXPAV1@@Z		unclaimed						
+?OnExit@Thread@@UAEXXZ		unclaimed						
+?OnStart@Thread@@UAEXXZ		unclaimed						
+?Pause@Thread@@SAXK@Z		unclaimed						
+?Run@Thread@@UAEXXZ		unclaimed						
+?SetPriority@Thread@@QAEXH@Z	fab70	match	0.278	35/44		~+0x0		
+?SetValue@TlsSlot@@QAEXPAX@Z		unclaimed						
+?StopAndWait@Thread@@QAEXXZ	fa9f0	match	0.897	54/53				
+?UnusedSlot4@Thread@@UAE_NXZ		unclaimed						
+?Wait@Thread@@QAEKPAXK@Z	fac10	match	0.635	45/40		~+0x8		

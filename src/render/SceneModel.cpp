@@ -1,0 +1,1392 @@
+#include "render/SceneModel.h"
+
+#include <ctype.h>
+#include <math.h>
+#include <new>
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
+#if defined(PIRATES_MACOS)
+#include <algorithm>
+#include <utility>
+#include <vector>
+#endif
+
+#include <NiPSysModifierCtlr.h>
+#include <NiTextureTransformController.h>
+
+#include "audio/GameAudio.h"
+#include "battle/BattleShipMotion.h"
+#include "battle/ShipBattleCore.h"
+#include "core/Angles.h"
+#include "core/AssetIndex.h"
+#ifdef PIRATES_MODERN
+#include "core/FrameTime.h"
+#endif
+#include "core/Remarks.h"
+#include "game/GameGlobals.h"
+#include "input/Input.h"
+#if defined(PIRATES_MACOS)
+#include "platform/SdlHost.h"
+#endif
+#include "quest/TreasureMaps.h"
+#include "render/AdvancedLighting.h"
+#include "render/EngineExtras.h"
+#include "render/FShadowManager.h"
+#include "render/FTrail.h"
+#include "render/HudDraw.h"
+#include "render/ModelParts.h"
+#include "render/Renderer.h"
+#include "render/SceneModelSetup.h"
+#include "render/ShadowProjector.h"
+#include "render/Sky.h"
+#include "render/TimedEffects.h"
+#include "render/Widescreen.h"
+#include "terrain/FLandscape.h"
+#include "terrain/FLandscapeCells.h"
+#include "ui/FxDragAndDrop.h"
+
+Mutex g_sceneModelMutex;
+NiTArray<SceneModel*> g_sceneModels;
+// Hash buckets; the engine's default is 37.
+static const unsigned int s_attachedSceneModelsHashSize = 127;
+#ifdef PIRATES_MODERN
+// The frame the models' per-frame eases were tuned at: the scenes' ~31 ms (FRAME_MS).
+static const double SCENE_MODEL_FRAME_MS = 31.0;
+#endif
+NiTPointerMap<SceneModel*, int> g_attachedSceneModels(s_attachedSceneModelsHashSize);
+NiTStringMap<SceneModelPtr> g_effectModels;
+NiTPointerMap<NiAVObject*, SceneModel*> g_sceneModelsByRoot;
+unsigned int g_maxAttachedSceneModels;
+bool g_bHudDepthReversed;
+NiNodePtr g_spPennantModel;
+const char* g_object3dRemarkGroup = "Object3d";
+// Registered when the program starts, as the original's static initialiser does (the id is not used).
+static const char* s_object3dRemarkGroupId = RegisterRemarkGroup(g_object3dRemarkGroup);
+
+static bool TextKeyIsSpace(int c) {
+    return c >= -128 && c < 256 && isspace((unsigned char)c) != 0;
+}
+
+// Copies the text key line at p (up to the line break) into line; returns where the line ends.
+static __forceinline const char* CopyTextKeyLine(const char* p, char* line) {
+    char c = *p;
+    do {
+        if (c == '\n' || c == '\r') {
+            break;
+        }
+        *line++ = c;
+        c = *++p;
+    } while (c != '\0');
+    *line = '\0';
+    return p;
+}
+
+bool OutputObject3DRemarksF(int level, const char* format, ...) {
+    if (!g_bOutputRemarks || (level != RL_Always && g_remarkLevels == 0)) {
+        return false;
+    }
+    va_list args;
+    va_start(args, format);
+    return OutputRemarksVF(g_object3dRemarkGroup, level, format, args);
+}
+
+// The effect model of that name, if one is loaded.
+__declspec(noinline) SceneModel* FindEffectModel(const char* name) {
+    SceneModelPtr spEffect = NULL;
+    g_effectModels.GetAt(name, spEffect);
+    return spEffect;
+}
+
+// Loads the effect models the text keys play, or takes another reference on the loaded ones.
+__declspec(noinline) void LoadTextKeyEffects(NiTextKeyExtraData* textKeys) {
+    if (textKeys == NULL) {
+        return;
+    }
+    unsigned int count;
+    NiTextKey* keys = textKeys->GetKeys(count);
+    for (unsigned int i = 0; i < count; i++) {
+        const char* p = keys[i].GetText();
+        float time = keys[i].GetTime();
+        if (p == NULL) {
+            continue;
+        }
+        while (*p != '\0') {
+            while (TextKeyIsSpace(*p)) {
+                p++;
+            }
+            if (*p == '\0') {
+                break;
+            }
+            char line[256];
+            p = CopyTextKeyLine(p, line);
+            if (_strnicmp(line, "PlayEffect,", 11) == 0) {
+                char* name = line + 11;
+                char* comma = strchr(name, ',');
+                if (comma != NULL) {
+                    *comma = '\0';
+                }
+                _strlwr(name);
+                SceneModelPtr spEffect = NULL;
+                if (g_effectModels.GetAt(name, spEffect)) {
+                    spEffect->IncRefCount();
+                } else {
+                    char path[260];
+                    sprintf(path, "%s.NIF", name);
+                    if (AssetExists(path)) {
+                        spEffect = new SceneModel(path, SMF_BACKGROUND, g_spActorRoot, 0, 0, 0, 0, MODEL_WHITE, 0,
+                                                  0, 0, 0);
+                        g_effectModels.SetAt(name, spEffect);
+                        OutputObject3DRemarksF(RL_Warning, "Loading fx: %5.2f - %s", time, name);
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Gives up the references LoadTextKeyEffects took; an effect model nothing else plays is removed.
+__declspec(noinline) void RemoveTextKeyEffects(NiTextKeyExtraData* textKeys) {
+    if (textKeys == NULL) {
+        return;
+    }
+    unsigned int count;
+    NiTextKey* keys = textKeys->GetKeys(count);
+    for (unsigned int i = 0; i < count; i++) {
+        const char* p = keys[i].GetText();
+        float time = keys[i].GetTime();
+        if (p == NULL) {
+            continue;
+        }
+        while (*p != '\0') {
+            while (TextKeyIsSpace(*p)) {
+                p++;
+            }
+            if (*p == '\0') {
+                break;
+            }
+            char line[256];
+            p = CopyTextKeyLine(p, line);
+            if (_strnicmp(line, "PlayEffect,", 11) == 0) {
+                char* name = line + 11;
+                char* comma = strchr(name, ',');
+                if (comma != NULL) {
+                    *comma = '\0';
+                }
+                _strlwr(name);
+                SceneModelPtr spEffect = NULL;
+                if (g_effectModels.GetAt(name, spEffect)) {
+                    if (spEffect->GetRefCount() == 2) {
+                        g_effectModels.RemoveAt(name);
+                        OutputObject3DRemarksF(RL_Warning, "Removing fx: %5.2f - %s", time, name);
+                    } else {
+                        spEffect->DecRefCount();
+                    }
+                }
+            }
+        }
+    }
+}
+
+// "PlayEffect,<effect>,<node>": plays the effect model at the node of the root, or on it for the fires that move
+// with an arm or a torch.
+__declspec(noinline) void PlayTextKeyEffect(char* args, NiAVObject* root) {
+    char* comma = strchr(args, ',');
+    if (comma == NULL) {
+        return;
+    }
+    _strlwr(args);
+    *comma = '\0';
+    char* nodeName = comma + 1;
+    char* name = args;
+    while (TextKeyIsSpace(*name)) {
+        name++;
+    }
+    while (TextKeyIsSpace(*nodeName)) {
+        nodeName++;
+    }
+    char* end = name + strlen(name);
+    while (TextKeyIsSpace(*--end)) {
+        *end = '\0';
+    }
+    if (end <= name) {
+        return;
+    }
+    end = nodeName + strlen(nodeName);
+    while (TextKeyIsSpace(*--end)) {
+        *end = '\0';
+    }
+    if (end <= nodeName) {
+        return;
+    }
+    if (_stricmp(name, "fx_sword_hit_thrust") == 0 || _stricmp(name, "fx_sword_hit_slash") == 0) {
+        return;
+    }
+    SceneModel* effect = FindEffectModel(name);
+    if (effect == NULL || effect->m_pLoading != NULL) {
+        return;
+    }
+    NiAVObject* object = root->GetObjectByName(nodeName);
+    if (object == NULL) {
+        return;
+    }
+    NiNode* node = NiDynamicCast(NiNode, object);
+    if (node == NULL) {
+        return;
+    }
+    bool follow = false;
+    if (_stricmp(name, "fx_arm_fire_upper") == 0 || _stricmp(name, "fx_arm_fire_lower") == 0 ||
+        _stricmp(name, "fx_arm_fire_light") == 0 || _stricmp(name, "fx_torch_fire") == 0) {
+        follow = true;
+    }
+    int size = 100;
+    if (_stricmp(name, "fx_mast_break") == 0) {
+        size = 20;
+    }
+    if (_stricmp(name, "fx_ship_destruction_explosion") == 0) {
+        if (g_sinkingShipType < 0) {
+            size = 40;
+        } else {
+            size = g_shipExplosionSizes[g_sinkingShipType % SHIP_KINDS];
+        }
+        PlaySoundAtObject("SHIP_EXPLODE", root);
+    }
+    TimedEffect* timed;
+    if (follow) {
+        timed = AddTimedEffect(&g_timedEffects, effect, node, 0, 0, 0, 0, 0, 0, 100,
+                               (int)(effect->m_duration * 1000.0f), 100, -1);
+    } else {
+        NiPoint3 position = node->GetWorldTranslate();
+        float angleZ;
+        float angleX;
+        float angleY;
+        node->GetWorldRotate().ToEulerAnglesZXY(angleZ, angleX, angleY);
+        // The effect takes binary angles and gets the radians cast to int (X, Z, Y): it is never turned. Kept, not fixed:
+        // the effects were made for that, and the dummies are turned 90-180 degrees (dust impacts would spray sideways).
+        timed = AddTimedEffect(&g_timedEffects, effect, (int)position.x, (int)position.y, (int)position.z, (int)angleX,
+                               (int)angleZ, (int)angleY, size, (int)(effect->m_duration * 1000.0f), 100, -1);
+    }
+    if (timed != NULL) {
+        timed->flags |= 1;
+    }
+}
+
+SceneModelName::SceneModelName(const char* name) {
+    m_pcName = new char[strlen(name) + 1];
+    strcpy(m_pcName, name);
+}
+
+SceneModelName::~SceneModelName() {
+    delete[] m_pcName;
+}
+
+SceneModelAnimation::SceneModelAnimation(NiControllerSequence* sequence, NiAVObject* root) {
+#ifdef PIRATES_MODERN
+    // 1.2.2 turns each of the .kf's name / controller pairs into one slot per interpolator of the controller, keeping
+    // the controller and the name until a manager binds the sequence, which these never are
+    // (NiControllerSequence::PostLinkObject). Below: back to one entry per pair.
+    unsigned int count = sequence->GetArraySize();
+#else
+    unsigned int count = sequence->GetCount();
+#endif
+    m_spName = new SceneModelName(sequence->GetName());
+    m_lastTime = -1.0f;
+    m_pTargets = NULL;
+    m_bCloneControllers = false;
+    m_pRoot = root;
+    m_duration = sequence->GetEndKeyTime();
+    m_spTextKeys = sequence->GetTextKeys();
+    PrintTextKeys();
+    m_pTargetNames = new NiTArray<SceneModelNamePtr>(count);
+    m_pControllers = new NiTArray<NiTimeControllerPtr>(count, 1);
+#ifdef PIRATES_MODERN
+    // The particle emitter controllers have two interpolators (birth rate, emitter active), so they fill two slots,
+    // and the arrays, sized to the pairs, grow by 12 for them: empty slots at the end. Each controller is kept once,
+    // at its first slot, the empty slots left out, the rest packed from slot 0 (the arrays' size is the number
+    // kept). Kept twice, the copy constructor would clone an emitter twice and both clones would emit: double the
+    // birth rate. NOTES 2026-11-13.
+    unsigned int kept = 0;
+#endif
+    for (unsigned int i = 0; i < count; i++) {
+        NiTimeController* controller = sequence->GetControllerAt(i);
+#ifdef PIRATES_MODERN
+        if (controller == NULL || (i > 0 && sequence->GetControllerAt(i - 1) == controller)) {
+            continue;
+        }
+        // The same "<node>" or "<node>\nPROP\n<class>" name, made from the slot's ID tag into a new string. Every
+        // slot with a controller has an interpolator (all shipped .kf), so it is never NULL here.
+        char* objectName;
+        sequence->GetObjectNameAt(i, objectName);
+        SceneModelName* targetName = new SceneModelName(objectName);
+        delete[] objectName;
+        m_pControllers->SetAt(kept, controller);
+        m_pTargetNames->SetAt(kept, targetName);
+        kept++;
+#else
+        SceneModelName* targetName = new SceneModelName(sequence->GetObjectNameAt(i));
+        m_pControllers->SetAt(i, controller);
+        m_pTargetNames->SetAt(i, targetName);
+#endif
+        m_cycleType = controller->GetCycleType();
+        m_bCloneControllers |= controller->IsKindOf(&NiPSysModifierCtlr::m_RTTI);
+        controller->SetAnimType(NiTimeController::APP_TIME);
+        controller->SetCycleType(NiTimeController::CLAMP);
+    }
+    LoadTextKeyEffects(m_spTextKeys);
+}
+
+SceneModelAnimation::SceneModelAnimation(const SceneModelAnimation& source, NiAVObject* root) {
+    m_spName = source.m_spName;
+    m_lastTime = -1.0f;
+    m_pTargets = NULL;
+    m_pRoot = root;
+    m_bCloneControllers = source.m_bCloneControllers;
+    m_duration = source.m_duration;
+    m_spTextKeys = source.m_spTextKeys;
+    m_pTargetNames = source.m_pTargetNames;
+    m_pControllers = source.m_pControllers;
+    if (m_bCloneControllers) {
+        m_pControllers = new NiTArray<NiTimeControllerPtr>(source.m_pControllers->GetSize(), 1);
+        for (unsigned int i = 0; i < source.m_pControllers->GetSize(); i++) {
+            m_pControllers->SetAt(i, static_cast<NiTimeController*>(source.m_pControllers->GetAt(i)->Clone()));
+        }
+    }
+    LoadTextKeyEffects(m_spTextKeys);
+}
+
+SceneModelAnimation::~SceneModelAnimation() {
+    RemoveTextKeyEffects(m_spTextKeys);
+    if (m_spName->GetRefCount() == 1) {
+        delete m_pTargetNames;
+        delete m_pControllers;
+    } else if (m_bCloneControllers) {
+        delete m_pControllers;
+    }
+    delete m_pTargets;
+}
+
+// The object a controller drives: the node of that name under the root, or with "<node>\nPROP\n<class>" that node's
+// property of that class (the node when it has none).
+__declspec(noinline) NiObjectNET* FindAnimationTarget(const char* name, NiAVObject* root) {
+    if (name == NULL) {
+        return NULL;
+    }
+    char objectName[256];
+    char kind[260];
+    char className[260];
+    strcpy(objectName, name);
+    bool hasProperty = false;
+    char* lineEnd = strchr(objectName, '\n');
+    if (lineEnd != NULL) {
+        strcpy(kind, lineEnd + 1);
+        *lineEnd = '\0';
+        lineEnd = strchr(kind, '\n');
+        strcpy(className, lineEnd + 1);
+        *lineEnd = '\0';
+        hasProperty = true;
+    }
+    NiAVObject* object = root->GetObjectByName(objectName);
+    if (object != NULL && hasProperty && memcmp(kind, "PROP", 5) == 0) {
+        NiTListIterator pos = object->GetPropertyList().GetHeadPos();
+        while (pos != NULL) {
+            NiProperty* property = object->GetPropertyList().GetNext(pos);
+            if (strcmp(property->GetRTTI()->GetName(), className) == 0) {
+                return property;
+            }
+        }
+    }
+    return object;
+}
+
+void SceneModelAnimation::FindTargets() {
+    unsigned int count = m_pTargetNames->GetSize();
+    m_pTargets = new NiTArray<NiObjectNET*>(count);
+    for (unsigned int i = 0; i < count; i++) {
+        const char* name = m_pTargetNames->GetAt(i)->m_pcName;
+        NiObjectNET* target = FindAnimationTarget(name, m_pRoot);
+        if (target == NULL) {
+            OutputObject3DRemarksF(RL_Info, "%s not found in %s", name, m_spName->m_pcName);
+        }
+        m_pTargets->SetAt(i, target);
+    }
+}
+
+void SceneModelAnimation::SetTime(float time) {
+    if (m_pTargets == NULL) {
+        FindTargets();
+    }
+    for (unsigned int i = 0; i < m_pControllers->GetSize(); i++) {
+        NiTimeController* controller = m_pControllers->GetAt(i);
+        NiObjectNET* target = m_pTargets->GetAt(i);
+        if (controller != NULL && target != NULL) {
+            if (NiIsExactKindOf(NiTextureTransformController, controller)) {
+                static_cast<NiTextureTransformController*>(controller)->SetMap(NULL, NULL);
+            }
+            controller->SetTarget(target);
+            controller->ForceNextUpdate();
+            controller->Update(time);
+            controller->SetTarget(NULL);
+        }
+    }
+    ProcessTextKeys(time);
+}
+
+void SceneModelAnimation::Blend(float time, float weight) {
+    if (m_pTargets == NULL) {
+        FindTargets();
+    }
+    for (unsigned int i = 0; i < m_pControllers->GetSize(); i++) {
+        NiTimeController* controller = m_pControllers->GetAt(i);
+        NiObjectNET* target = m_pTargets->GetAt(i);
+        if (controller != NULL && target != NULL) {
+            if (NiIsExactKindOf(NiTextureTransformController, controller)) {
+                static_cast<NiTextureTransformController*>(controller)->SetMap(NULL, NULL);
+            }
+            controller->SetTarget(target);
+#ifdef PIRATES_MODERN
+            // 1.1.2's Blend(time, weight, first time): the target from its current value toward the animation's at
+            // time by weight. The engine patch gives 1.2.2's controllers the same member, without the flag.
+            controller->Blend(time, weight);
+#else
+            controller->Blend(time, weight, true);
+#endif
+            controller->SetTarget(NULL);
+        }
+    }
+}
+
+void SceneModelAnimation::ProcessTextKeys(float time) {
+    if (m_spTextKeys == NULL) {
+        return;
+    }
+    if (time < m_lastTime) {
+        m_lastTime = -1.0f;
+    }
+    unsigned int count;
+    NiTextKey* keys = m_spTextKeys->GetKeys(count);
+    for (unsigned int i = 0; i < count; i++) {
+        const char* p = keys[i].GetText();
+        float keyTime = keys[i].GetTime();
+        if (p == NULL || !(m_lastTime < keyTime) || !(keyTime <= time)) {
+            continue;
+        }
+        while (*p != '\0') {
+            while (TextKeyIsSpace(*p)) {
+                p++;
+            }
+            if (*p == '\0') {
+                break;
+            }
+            char line[256];
+            p = CopyTextKeyLine(p, line);
+            if (_stricmp(line, "Start") != 0) {
+                if (_strnicmp(line, "PlaySound,", 10) == 0) {
+                    PlaySoundAtObject(line + 10, m_pRoot);
+                } else if (_strnicmp(line, "PlayEffect,", 11) == 0) {
+                    PlayTextKeyEffect(line + 11, m_pRoot);
+                } else if (_stricmp(line, "End") == 0) {
+                }
+            }
+            OutputObject3DRemarksF(RL_Detail, "%s: %s @ %6.3f / %6.3f", m_spName->m_pcName, line, time, keyTime);
+        }
+    }
+    m_lastTime = time;
+}
+
+void SceneModelAnimation::PrintTextKeys() {
+    if (m_spTextKeys == NULL) {
+        return;
+    }
+    unsigned int count;
+    NiTextKey* keys = m_spTextKeys->GetKeys(count);
+    for (unsigned int i = 0; i < count; i++) {
+        if (i == 0) {
+            OutputObject3DRemarksF(RL_Detail, m_spName->m_pcName);
+        }
+        OutputObject3DRemarksF(RL_Detail, "%6.3f - %s", keys[i].GetTime(), keys[i].GetText());
+    }
+}
+
+float SceneModelAnimation::GetKeyTime(const char* textKey) {
+    if (textKey == NULL) {
+        return m_duration;
+    }
+    if (m_spTextKeys == NULL) {
+        return 0.0f;
+    }
+    unsigned int count;
+    NiTextKey* keys = m_spTextKeys->GetKeys(count);
+    for (unsigned int i = 0; i < count; i++) {
+        float keyTime = keys[i].GetTime();
+        const char* p = keys[i].GetText();
+        while (*p != '\0') {
+            while (TextKeyIsSpace(*p)) {
+                p++;
+            }
+            if (*p == '\0') {
+                break;
+            }
+            char line[256];
+            p = CopyTextKeyLine(p, line);
+            if (_strnicmp(line, textKey, strlen(textKey)) == 0) {
+                return keyTime;
+            }
+        }
+    }
+    return 0.0f;
+}
+
+SceneModel::SceneModel(NiNode* parent, const char* path, int x, int y, int width, int height, unsigned int colour,
+                       int u0, int v0, int u1, int v1, unsigned int flags) {
+    Load(path, flags, parent, x, y, width, height, colour, u0, v0, u1, v1);
+}
+
+NiNode* SceneModel::GetRoot() {
+    SceneModel* model = this;
+    for (;;) {
+        while (model->m_pLoading != NULL) {
+            g_pBackgroundStream->BackgroundLoadFinish();
+            PollBackgroundLoads();
+        }
+        if (model->m_pLowDetail == NULL || g_objectDetail > 1) {
+            break;
+        }
+        model = model->m_pLowDetail;
+    }
+    return model->m_pRoot;
+}
+
+void SceneModel::Reset(NiNode* parent) {
+    m_magic = SCENE_MODEL_RESET;
+#ifdef PIRATES_MODERN
+    m_createdMs = (int)GetElapsedTimeMs();  // whole ms: a stamp nothing reads
+#else
+    m_createdMs = GetElapsedTimeMs();
+#endif
+    m_pNextInstance = NULL;
+    m_pPrevInstance = NULL;
+    m_pLoading = NULL;
+    m_flags = 0;
+    m_bDrawn = false;
+    m_bLightsScene = false;
+    m_time = 0.0f;
+    m_duration = 0.0f;
+    m_animation = -2;
+    m_sailDamage = 0;
+    m_hullDamage = -1;
+    m_bHullShader = true;
+    m_shipOptions = 0;
+    m_sailSpread = 100;
+    m_pParent = parent;
+    m_pRoot = NULL;
+    m_pShadows = NULL;
+    memcpy(&m_lightDirection, &g_lightDirection, sizeof(m_lightDirection));
+    m_pAnimationRoot = NULL;
+    m_pAnimations = NULL;
+    m_pTrail = NULL;
+    m_bRopesHidden = false;
+    m_lightSet = 0;
+    m_spKfm = NULL;
+    m_width = 0;
+    m_height = 0;
+    m_pLitNode = NULL;
+    m_pfnOnLoaded = NULL;
+    m_shadowPoint = NiPoint3::ZERO;
+    m_pShadowProjector = NULL;
+    m_opacity = 1.0f;
+    m_bProjected = false;
+    m_projectedX = 0;
+    m_projectedY = 0;
+    m_unusedB8 = -1;
+    m_pSails = NULL;
+    m_pLowDetail = NULL;
+    if (parent != NULL) {
+        m_pLights = new NiTArray<NiDynamicEffect*>;
+        for (int i = 0; i < SCENE_MODEL_PART_LISTS; i++) {
+            m_parts[i] = new NiTArray<NiAVObject*>;
+        }
+    }
+}
+
+void SceneModel::Register() {
+    g_sceneModelMutex.Lock();
+    g_sceneModels.Add(this);
+    if (m_pRoot != NULL) {
+        FindShadowCasters(m_pRoot);
+        SetUpTrail(m_pRoot);
+        CollectLights(m_pRoot);
+        SortParts(m_pRoot);
+        m_pRoot->UpdateProperties();
+        m_pRoot->UpdateEffects();
+        ApplyEnvironmentMapShader(m_pRoot);
+        if (m_pfnOnLoaded != NULL) {
+            m_pfnOnLoaded();
+        }
+    }
+    ReleaseMutex(g_sceneModelMutex.m_handle);
+    m_magic = SCENE_MODEL_REGISTERED;
+}
+
+void SceneModel::ApplyLoadFlags() {
+    if (m_pRoot == NULL) {
+        return;
+    }
+    g_sceneModelMutex.Lock();
+    if (m_flags & SMF_LOCAL_PARTICLES) {
+        SetLocalParticles();
+    }
+    if (m_flags & SMF_RESET_PARTICLES) {
+        ResetParticles(0);
+    }
+    if (m_flags & SMF_WAR_COLOURS) {
+        SetWarColours(true);
+    } else if (m_flags & SMF_PEACE_COLOURS) {
+        SetWarColours(false);
+    }
+    if ((m_flags & SMF_NO_SORTER) && m_pRoot != NULL) {
+        SetNoSorterAll(m_pRoot, true);
+    }
+    const char* nation;
+    if (m_flags & SMF_FLAG_PIRATE) {
+        nation = "pir";
+    } else if (m_flags & SMF_FLAG_ENGLISH) {
+        nation = "eng";
+    } else if (m_flags & SMF_FLAG_FRENCH) {
+        nation = "fre";
+    } else if (m_flags & SMF_FLAG_DUTCH) {
+        nation = "dut";
+    } else if (m_flags & SMF_FLAG_SPANISH) {
+        nation = "spa";
+    } else if (m_flags & SMF_FLAG_INDIAN) {
+        nation = "ind";
+    } else if (m_flags & SMF_FLAG_MISSION) {
+        nation = "mis";
+    } else {
+        goto flagDone;
+    }
+    SetShipNation(nation, false, false);
+flagDone:
+    if ((m_flags & SMF_LIT_NODE) && m_pLitNode != NULL) {
+        SetLitNode(m_pLitNode);
+    }
+    if (m_flags & SMF_LIGHT_SET) {
+        SetLightSet(m_lightSet);
+    }
+    ReleaseMutex(g_sceneModelMutex.m_handle);
+}
+
+SceneModel::~SceneModel() {
+    Unload();
+}
+
+void SceneModel::Unload() {
+    if (m_magic != SCENE_MODEL_RESET && m_magic != SCENE_MODEL_REGISTERED) {
+        return;
+    }
+    if (m_pLoading != NULL) {
+        SceneModelLoad* loading = m_pLoading;
+        g_pBackgroundStream->BackgroundLoadFinish();
+        g_pSceneModelLoads->Remove(loading);
+        if (m_pLoading != NULL) {
+            SceneModelLoad* load = m_pLoading;
+            if (m_pLoading->m_pModel == this) {
+                m_pLoading->m_pModel = NULL;
+            }
+            m_pLoading = NULL;
+            delete load;
+            return;
+        }
+    }
+    if (m_magic != SCENE_MODEL_REGISTERED) {
+        return;
+    }
+    g_sceneModelMutex.Lock();
+    Detach();
+    RemoveTimedEffectsPlaying(this);
+    if (m_pLitNode != NULL) {
+        ClearLitNode(m_pLitNode);
+    }
+    int i;
+    for (i = 0; i < SCENE_MODEL_PART_LISTS; i++) {
+        if (m_parts[i] != NULL) {
+            m_parts[i]->RemoveAll();
+        }
+    }
+    if (m_pLights != NULL) {
+        delete m_pLights;
+        m_pLights = NULL;
+    }
+    if (m_pSails != NULL) {
+        delete m_pSails;
+        m_pSails = NULL;
+    }
+    for (i = 0; i < SCENE_MODEL_PART_LISTS; i++) {
+        if (m_parts[i] != NULL) {
+            delete m_parts[i];
+            m_parts[i] = NULL;
+        }
+    }
+    m_pRoot = NULL;
+    m_spKfm = NULL;
+    delete m_pAnimations;
+    if (m_pShadows != NULL) {
+        while (m_pShadows->GetSize() != 0) {
+            SceneModelShadow* shadow = m_pShadows->RemoveEnd();
+            NiTArray<SceneModelShadow*>* queued = g_pShadowManager->m_pShadows;
+            unsigned int index;
+            for (index = 0; index < queued->GetAllocatedSize(); index++) {
+                if (queued->GetAt(index) == shadow) {
+                    break;
+                }
+            }
+            if (index == queued->GetAllocatedSize()) {
+                index = 0xffffffff;
+            }
+            queued->RemoveAtAndFill(index);
+            delete shadow;
+        }
+        delete m_pShadows;
+    }
+    if (m_pTrail != NULL) {
+        g_pTrailList->Remove(m_pTrail);
+        if (m_pTrail != NULL) {
+            delete m_pTrail;
+            m_pTrail = NULL;
+        }
+    }
+    for (unsigned int j = 0; j < g_sceneModels.GetSize(); j++) {
+        if (g_sceneModels.GetAt(j) == this) {
+            g_sceneModels.RemoveAtAndFill(j);
+            break;
+        }
+    }
+    ReleaseMutex(g_sceneModelMutex.m_handle);
+    if (m_pLowDetail != NULL) {
+        m_pLowDetail = NULL;
+    }
+    if (m_pPrevInstance == NULL) {
+        SceneModel* instance = m_pNextInstance;
+        while (instance != NULL) {
+            SceneModel* next = instance->m_pNextInstance;
+            delete instance;
+            instance = next;
+        }
+    }
+    if (m_pNextInstance != NULL) {
+        m_pNextInstance->m_pPrevInstance = m_pPrevInstance;
+    }
+    if (m_pPrevInstance != NULL) {
+        m_pPrevInstance->m_pNextInstance = m_pNextInstance;
+    }
+    Reset(NULL);
+}
+
+#if defined(PIRATES_MACOS)
+#include <mach-o/getsect.h>
+#include <mach-o/ldsyms.h>
+#elif defined(PIRATES_LINUX)
+extern "C" char __executable_start;
+extern "C" char _end;
+#endif
+
+// A model that is one of the game's global objects (unloaded at shutdown) and not one made with new (deleted).
+static bool IsStaticSceneModel(const SceneModel* model) {
+#ifdef PIRATES_MODERN
+    // The original tells them apart by address, below or above the end of its static data. That holds only where
+    // the linker put every global model before that marker and the heap lies above the image: here neither does
+    // (a global model past the marker was deleted, which corrupted the heap at exit). Whether the address lies in
+    // the program's image says the same thing without depending on either.
+#if defined(PIRATES_MACOS)
+    // The executable's Mach-O header (_mh_execute_header, at its load address, so ASLR's slide is in it) to the end
+    // of its last segment, found through getsegmentdata (which also adds the slide); the heap lies outside.
+    static const char* s_imageStart = (const char*)&_mh_execute_header;
+    static const char* s_imageEnd = [] {
+        const char* end = s_imageStart;
+        for (const char* name : {"__TEXT", "__DATA_CONST", "__DATA"}) {
+            unsigned long size = 0;
+            const char* data = (const char*)getsegmentdata(&_mh_execute_header, name, &size);
+            if (data != NULL && data + size > end) {
+                end = data + size;
+            }
+        }
+        return end;
+    }();
+#elif defined(PIRATES_LINUX)
+    // The linker's own marks of where the program's image starts and ends.
+    static const char* s_imageStart = &__executable_start;
+    static const char* s_imageEnd = &_end;
+#else
+    static const char* s_imageStart = NULL;
+    static const char* s_imageEnd = NULL;
+#endif
+    if (s_imageStart == NULL) {
+        const char* base = (const char*)GetModuleHandleA(NULL);
+        const IMAGE_NT_HEADERS* headers =
+            (const IMAGE_NT_HEADERS*)(base + ((const IMAGE_DOS_HEADER*)base)->e_lfanew);
+        s_imageEnd = base + headers->OptionalHeader.SizeOfImage;
+        s_imageStart = base;
+    }
+    return (const char*)model >= s_imageStart && (const char*)model < s_imageEnd;
+#else
+    return (char*)model <= &g_endOfStaticData;
+#endif
+}
+
+void ReleaseSceneModels() {
+    g_pBackgroundStream->BackgroundLoadFinish();
+    OutputObject3DRemarksF(RL_Info, "Object3d max attach size = %d", g_maxAttachedSceneModels);
+    while (g_sceneModels.GetSize() != 0) {
+        SceneModel* model = g_sceneModels.GetAt(0);
+        if (model->GetRefCount() != 0) {
+            g_sceneModels.RemoveAtAndFill(0);
+        } else if (IsStaticSceneModel(model)) {
+            model->Unload();
+        } else {
+            delete model;
+        }
+    }
+    g_spPennantModel = NULL;
+    while (g_pSceneModelLoads->GetSize() != 0) {
+        SceneModelLoad* load = g_pSceneModelLoads->RemoveHead();
+        SceneModel* model = load->m_pModel;
+#ifdef PIRATES_BUGFIX
+        // A model that gave its load up (Unload) has left it with no model: NULL is below the static data too.
+        if (model == NULL) {
+            continue;
+        }
+#endif
+        if (IsStaticSceneModel(model)) {
+            model->Unload();
+        } else {
+            delete model;
+        }
+    }
+}
+
+void UpdateSceneModels() {
+#if defined(PIRATES_MACOS)
+    // Seeded: the particle systems draw rand in Animate, so the order must not follow heap addresses.
+    static std::vector<std::pair<int, SceneModel*> > s_toAnimate;
+    const bool ordered = SimClockEnabled();
+    s_toAnimate.clear();
+#endif
+    NiTMapIterator pos = g_attachedSceneModels.GetFirstPos();
+    while (pos != NULL) {
+        SceneModel* model;
+        int attachedMs;
+        g_attachedSceneModels.GetNext(pos, model, attachedMs);
+        if (model->m_bDrawn) {
+            model->m_bDrawn = false;
+#if defined(PIRATES_MACOS)
+            if (ordered) {
+                s_toAnimate.push_back(std::make_pair(attachedMs, model));
+                continue;
+            }
+#endif
+            model->Animate();
+        } else {
+            model->Detach();
+            if (model->m_pPrevInstance != NULL) {
+                // Deleting the copy can free the map item pos is at.
+                NiTMapItem<SceneModel*, int>* item = static_cast<NiTMapItem<SceneModel*, int>*>(pos);
+                NiTMapItem<SceneModel*, int>* next = NULL;
+                if (item != NULL) {
+                    next = item->m_pkNext;
+                }
+                delete model;
+                if (item == NULL) {
+                    break;
+                }
+                if (item->m_key == NULL) {
+                    pos = next;
+                }
+            }
+        }
+    }
+#if defined(PIRATES_MACOS)
+    if (ordered) {
+        std::sort(s_toAnimate.begin(), s_toAnimate.end());
+        for (size_t i = 0; i < s_toAnimate.size(); i++) {
+            s_toAnimate[i].second->Animate();
+        }
+    }
+#endif
+    g_hudModelCount = 0;
+}
+
+__declspec(noinline) SceneModel* SceneModel::GetFreeInstance(bool copyGeometry) {
+    SceneModel* last;
+    for (SceneModel* model = this; model != NULL; model = model->m_pNextInstance) {
+        if (!model->m_bDrawn) {
+            return model;
+        }
+        last = model;
+    }
+    SceneModel* instance = Clone(copyGeometry);
+    last->m_pNextInstance = instance;
+    instance->m_pPrevInstance = last;
+    return instance;
+}
+
+SceneModel* SceneModel::Clone(bool copyGeometry) {
+    SceneModel* clone = new SceneModel;
+    GetRoot();
+    clone->Reset(m_pParent);
+    clone->m_pRoot = static_cast<NiNode*>(m_pRoot->Clone());
+    if (copyGeometry || (m_flags & SMF_COPY_GEOMETRY)) {
+        CopyGeometryData(clone->m_pRoot);
+    }
+    if (m_pAnimationRoot != NULL && m_pAnimations != NULL) {
+        clone->m_pAnimationRoot = clone->m_pRoot->GetObjectByName(m_pAnimationRoot->GetName());
+        clone->m_pAnimations = new SceneModelAnimationMap(GetHashSize(m_pAnimations->GetCount()));
+        NiTMapIterator pos = m_pAnimations->GetFirstPos();
+        while (pos != NULL) {
+            unsigned int id;
+            SceneModelAnimationPtr spAnimation = NULL;
+            m_pAnimations->GetNext(pos, id, spAnimation);
+            SceneModelAnimationPtr spCopy = new SceneModelAnimation(*spAnimation, clone->m_pAnimationRoot);
+            clone->m_pAnimations->SetAt(id, spCopy);
+        }
+    }
+    if (m_pShadowProjector != NULL) {
+        clone->m_pShadowProjector = new ShadowProjector;
+        clone->m_pShadowProjector->Init();
+        clone->m_pShadowProjector->m_direction = m_lightDirection;
+        clone->m_pShadowProjector->m_direction.Unitize();
+        clone->m_pShadowProjector->m_pRoot = clone->m_pRoot;
+        clone->m_pShadowProjector->m_spCamera->SetScene(clone->m_pRoot);
+        ShadowProjector* projector = clone->m_pShadowProjector;
+        NiNode* node = m_pShadowProjector->m_pNode;
+        node->AttachEffect(projector->m_spEffect);
+        node->UpdateEffects();
+        projector->m_pNode = node;
+    }
+    clone->m_width = m_width;
+    clone->m_height = m_height;
+    clone->m_bLightsScene = m_bLightsScene;
+    clone->m_duration = m_duration;
+    clone->m_spKfm = m_spKfm;
+    clone->m_lightDirection = m_lightDirection;
+    clone->m_shadowPoint = m_shadowPoint;
+    clone->m_bRopesHidden = false;
+    if (m_pLowDetail != NULL) {
+        clone->m_pLowDetail = m_pLowDetail->Clone(copyGeometry);
+    } else {
+        clone->m_pLowDetail = NULL;
+    }
+    clone->m_flags |= m_flags & SMF_CLONED_FLAGS;
+    clone->Register();
+    return clone;
+}
+
+bool SceneModel::Attach(int size) {
+    float scale = size * 0.01f;
+    if ((m_shipOptions & 2) && m_pSails != NULL && m_pParent != g_spLowDetailModelRoot) {
+        g_pAdvancedLighting->m_pReflectiveLists->AddFirstEmpty(m_pSails);
+    }
+    int attachedMs;
+    if (g_attachedSceneModels.GetAt(this, attachedMs)) {
+        if (m_bLightsScene) {
+            SetLightsAffectedNode(m_pRoot, g_spSceneRoot, scale);
+            m_pRoot->UpdateEffects();
+        }
+        return false;
+    }
+#if defined(PIRATES_MACOS)
+    // A seeded run stores an attach serial: UpdateSceneModels animates in this order, not in the map's (heap address) order.
+    static int s_attachSerial;
+    g_attachedSceneModels.SetAt(this, SimClockEnabled() ? ++s_attachSerial : (int)GetElapsedTimeMs());
+#elif defined(PIRATES_MODERN)
+    g_attachedSceneModels.SetAt(this, (int)GetElapsedTimeMs());  // whole ms: a stamp nothing reads
+#else
+    g_attachedSceneModels.SetAt(this, GetElapsedTimeMs());
+#endif
+    if (g_maxAttachedSceneModels < g_attachedSceneModels.GetCount()) {
+        g_maxAttachedSceneModels = g_attachedSceneModels.GetCount();
+    }
+    m_pParent->AttachChild(m_pRoot, true);
+    if (m_pParent == g_spModelRoot) {
+        g_sceneModelsByRoot.SetAt(m_pRoot, this);
+    }
+    if (m_bLightsScene) {
+        SetLightsAffectedNode(m_pRoot, g_spSceneRoot, scale);
+    }
+    m_pRoot->UpdateEffects();
+    m_pRoot->UpdateProperties();
+    return true;
+}
+
+bool SceneModel::Detach() {
+    if (!g_attachedSceneModels.RemoveAt(this)) {
+        return false;
+    }
+    m_pRoot->GetParent()->DetachChild(m_pRoot);
+    if (m_pSails != NULL) {
+        g_pAdvancedLighting->RemoveReflectiveList(m_pSails);
+    }
+    if (m_pParent == g_spModelRoot) {
+        g_sceneModelsByRoot.RemoveAt(m_pRoot);
+    }
+    if (m_bLightsScene) {
+        SetLightsAffectedNode(m_pRoot, NULL, 1.0f);
+        m_pParent->UpdateEffects();
+    }
+    m_bLightsScene = false;
+    return true;
+}
+
+// The depth of the next HUD model: each one drawn in a frame a little nearer.
+__declspec(noinline) float NextHudModelDepth() {
+    float step = g_bHudDepthReversed ? -100.0f : 100.0f;
+    return (unsigned int)g_hudModelCount++ / step;
+}
+
+SceneModel* DrawHudModel(SceneModel* model, int x, int y, float scale, float rotation) {
+    while (model != NULL && model->GetRoot() != NULL) {
+        SceneModel* next;
+        if (model->m_pLowDetail != NULL && g_objectDetail <= 1) {
+            next = model->m_pLowDetail;
+        } else {
+            next = model->GetFreeInstance(false);
+            if (next == model) {
+                model->Attach(100);
+                float depth = NextHudModelDepth();
+                model->m_pRoot->SetScale(fabsf(scale * 0.01f));
+#ifdef PIRATES_MODERN
+                // HUD anchoring: moved with its group (HudAnchorScope); vanilla has no anchoring.
+                model->m_pRoot->SetTranslate(x + g_hudDrawShiftX + g_hudDrawSubX - g_interfaceWidth / 2, -depth,
+                                             -(y + g_hudDrawShiftY + g_hudDrawSubY - g_interfaceHeight / 2));
+#else
+                model->m_pRoot->SetTranslate(x - g_interfaceWidth / 2, -depth, -(y - g_interfaceHeight / 2));
+#endif
+                if (rotation == 0.0f) {
+                    model->m_pRoot->SetRotate(NiMatrix3::IDENTITY);
+                } else {
+                    NiMatrix3 turn;
+                    turn.MakeYRotation((float)(-rotation * 0.017453292519943295));
+                    model->m_pRoot->SetRotate(turn);
+                }
+                model->m_flags |= SMF_NEEDS_UPDATE;
+                model->m_time = 0.0f;
+                model->m_bDrawn = true;
+                return model;
+            }
+        }
+        model = next;
+    }
+    return NULL;
+}
+
+#ifdef PIRATES_MODERN
+SceneModel* DrawInterfaceModelAt(int z, int x, int y, SceneModel* model, int angleX, int angleY, int angleZ, int size,
+                         int animation, double timeMs) {
+#else
+SceneModel* DrawInterfaceModelAt(int z, int x, int y, SceneModel* model, int angleX, int angleY, int angleZ, int size,
+                         int animation, int timeMs) {
+#endif
+    NiMatrix3 rotation = MakeEulerRotation(HeadingToRadians(angleX), HeadingToRadians(angleY),
+                                           HeadingToRadians(angleZ));
+    return model->Draw(x - g_interfaceWidth / 2, -z, -(y - g_interfaceHeight / 2), rotation, size, animation, timeMs);
+}
+
+#ifdef PIRATES_MODERN
+SceneModel* DrawModelAt(SceneModel* model, int x, int y, int z, int angleX, int angleY, int angleZ, int animation,
+                         double timeMs, int size) {
+#else
+SceneModel* DrawModelAt(SceneModel* model, int x, int y, int z, int angleX, int angleY, int angleZ, int animation,
+                         int timeMs, int size) {
+#endif
+    NiMatrix3 rotation = MakeEulerRotation(HeadingToRadians(angleX), HeadingToRadians(angleY),
+                                           HeadingToRadians(angleZ));
+    return model->Draw(x, y, z, rotation, size, animation, timeMs);
+}
+
+#ifdef PIRATES_MODERN
+SceneModel* DrawModelAtF(SceneModel* model, float x, float y, float z, int angleX, int angleY, int angleZ,
+                         int animation, double timeMs, int size) {
+    NiMatrix3 rotation = MakeEulerRotation(HeadingToRadians(angleX), HeadingToRadians(angleY),
+                                           HeadingToRadians(angleZ));
+    return model->Draw(x, y, z, rotation, size, animation, timeMs);
+}
+
+SceneModel* SceneModel::Draw(int x, int y, int z, const NiMatrix3& rotation, int size, int animation, double timeMs) {
+    return Draw((float)x, (float)y, (float)z, rotation, size, animation, timeMs);
+}
+
+SceneModel* SceneModel::Draw(float x, float y, float z, const NiMatrix3& rotation, int size, int animation,
+                             double timeMs) {
+#else
+SceneModel* SceneModel::Draw(int x, int y, int z, const NiMatrix3& rotation, int size, int animation, int timeMs) {
+#endif
+    SceneModel* model = this;
+    while (model != NULL && model->GetRoot() != NULL) {
+        SceneModel* next;
+        if (model->m_pLowDetail != NULL) {
+            if (g_objectDetail <= 1) {
+                model = model->m_pLowDetail;
+                continue;
+            }
+            // The low-detail model is drawn too, off the scene, so that it stays animated.
+            NiNode* parent = model->m_pLowDetail->m_pParent;
+            model->m_pLowDetail->m_pParent = g_spLowDetailModelRoot;
+            model->m_pLowDetail->Draw(x, y, z, rotation, size, animation, timeMs);
+            model->m_pLowDetail->m_pParent = parent;
+        }
+        next = model->GetFreeInstance(false);
+        if (next == model) {
+            model->Attach(size);
+            model->QueueShadows();
+            float scale = size * 0.01f;
+#ifdef PIRATES_MODERN
+            // Exact: a frame's time differs from the last one's unless the caller holds it (paused, a still pose),
+            // as at the original's 30 ms frames, so the update below is skipped only where the original skipped it.
+            double time = timeMs * 0.001;
+#else
+            float time = timeMs * 0.001f;
+#endif
+            NiPoint3 position((float)x, (float)y, (float)z);
+            if (model->m_animation != animation || model->m_time != time || model->m_pRoot->GetScale() != scale ||
+                model->m_pRoot->GetTranslate() != position || !(model->m_pRoot->GetRotate() == rotation)) {
+                model->m_pRoot->SetScale(fabsf(scale));
+                model->m_pRoot->SetRotate(rotation);
+                model->m_pRoot->SetTranslate(position);
+                model->m_time = time;
+                model->m_animation = animation;
+                model->m_flags |= SMF_NEEDS_UPDATE;
+            }
+            model->m_bDrawn = true;
+            if (animation < 0) {
+                return model;
+            }
+            return model->SetAnimationTime(animation, timeMs);
+        }
+        model = next;
+    }
+    return NULL;
+}
+
+#ifdef PIRATES_MODERN
+SceneModel* SceneModel::SetAnimationTime(int animation, double timeMs) {
+#else
+SceneModel* SceneModel::SetAnimationTime(int animation, int timeMs) {
+#endif
+    if (m_pLowDetail != NULL && g_objectDetail <= 1) {
+        m_pLowDetail->SetAnimationTime(animation, timeMs);
+    }
+    SceneModelAnimation* found = GetAnimation(animation);
+    if (found != NULL) {
+        float duration = found->m_duration;
+#ifdef PIRATES_MODERN
+        // Wrapped in double, then narrowed: a float of the clock's seconds steps by more than a millisecond after
+        // 2.3 hours, by 4 after 9.
+        double time = timeMs * 0.001;
+        if (duration != 0.0f) {
+            time = fmod(time, (double)duration);
+        }
+        found->SetTime((float)time);
+#else
+        float time = timeMs * 0.001f;
+        if (duration != 0.0f) {
+            time = (float)fmod(time, duration);
+        }
+        found->SetTime(time);
+#endif
+        m_flags |= SMF_NEEDS_UPDATE;
+    }
+    return this;
+}
+
+#ifdef PIRATES_MODERN
+SceneModel* SceneModel::BlendAnimation(int animation, double timeMs, int weightPercent) {
+#else
+SceneModel* SceneModel::BlendAnimation(int animation, int timeMs, int weightPercent) {
+#endif
+    SceneModelAnimation* found = GetAnimation(animation);
+    if (found != NULL) {
+        float duration = found->m_duration;
+#ifdef PIRATES_MODERN
+        double time = timeMs * 0.001;
+        if (duration != 0.0f) {
+            time = fmod(time, (double)duration);
+        }
+        found->Blend((float)time, weightPercent * 0.01f);
+#else
+        float time = timeMs * 0.001f;
+        if (duration != 0.0f) {
+            time = (float)fmod(time, duration);
+        }
+        found->Blend(time, weightPercent * 0.01f);
+#endif
+    }
+    return this;
+}
+
+// Updates the shadows' nodes with the model.
+__declspec(noinline) void UpdateShadowNodes(NiTArray<SceneModelShadow*>* shadows, float time) {
+    if (shadows == NULL) {
+        return;
+    }
+    for (unsigned int i = 0; i < shadows->GetSize(); i++) {
+        SceneModelShadow* shadow = shadows->GetAt(i);
+        if (shadow != NULL) {
+            shadow->m_pNode->UpdateDownwardPass(time, true);
+        }
+    }
+}
+
+void SceneModel::Animate() {
+    SceneModel* model = this;
+    while (model->m_pLowDetail != NULL && g_objectDetail <= 1) {
+        model = model->m_pLowDetail;
+    }
+#ifdef PIRATES_MODERN
+    if (model->m_duration > 0.0f) {
+        model->m_time = fmod(model->m_time, (double)model->m_duration);
+    }
+    if (model->m_flags & SMF_NEEDS_UPDATE) {
+        // The engine's time is float seconds: narrowed after the wrap above (a model with no length of its own
+        // passes the clock's seconds, as the original's float did).
+        float time = (float)model->m_time;
+        if (model->m_flags & SMF_UPDATE_CULLED) {
+            model->m_pRoot->UpdateDownwardPass(time, true);
+        } else {
+            UpdateDownwardPassVisible(model->m_pRoot, time, true);
+            UpdateShadowNodes(model->m_pShadows, time);
+        }
+#else
+    if (model->m_duration > 0.0f) {
+        model->m_time = (float)fmod(model->m_time, model->m_duration);
+    }
+    if (model->m_flags & SMF_NEEDS_UPDATE) {
+        if (model->m_flags & SMF_UPDATE_CULLED) {
+            model->m_pRoot->UpdateDownwardPass(model->m_time, true);
+        } else {
+            UpdateDownwardPassVisible(model->m_pRoot, model->m_time, true);
+            UpdateShadowNodes(model->m_pShadows, model->m_time);
+        }
+#endif
+        model->m_flags &= ~SMF_NEEDS_UPDATE;
+    }
+    if (model->m_shadowPoint != NiPoint3::ZERO) {
+        NiAVObject* pelvis = model->m_pRoot->GetObjectByName("Bip01 Pelvis");
+        if (pelvis != NULL) {
+            SetModelLightDirection(model, pelvis->GetWorldTranslate() - model->m_shadowPoint);
+        } else {
+            SetModelLightDirection(model, model->m_pRoot->GetWorldTranslate() - model->m_shadowPoint);
+        }
+    } else {
+#ifdef PIRATES_MODERN
+        // 0.15 of the way a frame of the scenes' ~31 ms (UpdateSceneModels animates a drawn model once a frame), over
+        // this frame's share of one: the shadows swung round faster the higher the frame rate.
+        model->BlendShadowDirection((float)EaseOverFrame(0.15, FrameTicks(SCENE_MODEL_FRAME_MS)));
+#else
+        model->BlendShadowDirection(0.15f);
+#endif
+    }
+    if (model->m_pShadowProjector != NULL) {
+        model->m_pShadowProjector->m_direction = model->m_lightDirection;
+        model->m_pShadowProjector->m_direction.Unitize();
+        model->m_pShadowProjector->Update();
+    }
+}
+
+SceneModelAnimation* SceneModel::GetAnimation(int animation) {
+    SceneModelAnimationPtr spAnimation = NULL;
+    if (m_pAnimations != NULL && m_pAnimations->GetAt(animation, spAnimation)) {
+        return spAnimation;
+    }
+    if (m_spKfm != NULL) {
+        LoadAnimations(this, 1, animation);
+        if (m_pAnimations->GetAt(animation, spAnimation)) {
+            return spAnimation;
+        }
+    }
+#ifdef PIRATES_BUGFIX
+    // The English governors' .kfm file the 2710 suitor scene under code 38; the plain wide-faced daughter's, her
+    // displeased 21 under 36 (a dance model has dropped its .kfm after loading every animation, so no kfm test).
+    if (animation == 2710 || animation == 21) {
+        SceneModelAnimation* misfiled = GetAnimation(animation == 2710 ? 38 : 36);
+        if (misfiled != NULL
+            && strcmp(misfiled->m_spName->m_pcName, animation == 2710 ? "suitor_forshadow_ec2710" : "sad") == 0) {
+            return misfiled;
+        }
+    }
+#endif
+    return NULL;
+}
+
+int SceneModel::GetAnimationKeyTimeMs(int animation, const char* textKey) {
+    float seconds = 0.0f;
+    if (animation == -1) {
+        return (int)(m_duration * 1000.0f);
+    }
+    SceneModelAnimation* found = GetAnimation(animation);
+    if (found != NULL) {
+        return (int)(found->GetKeyTime(textKey) * 1000.0f);
+    }
+    return (int)(seconds * 1000.0f);
+}
+
+bool SceneModel::ShowNode(const char* name, bool show) {
+    if (m_pLowDetail != NULL) {
+        m_pLowDetail->ShowNode(name, show);
+    }
+    NiAVObject* object = GetRoot();
+    if (name != NULL) {
+        object = object->GetObjectByName(name);
+    }
+    if (object != NULL) {
+        if (!show) {
+            object->SetAppCulled(true);
+        } else {
+            object->SetAppCulled(false);
+        }
+    }
+    return object != NULL;
+}
+
+void SceneModel::SetPennant(int size) {
+    if (m_pLowDetail != NULL) {
+        m_pLowDetail->SetPennant(size);
+    }
+    if (size == 100) {
+        if (_strnicmp(GetRoot()->GetName(), "sloop", 5) == 0) {
+            size = 80;
+        }
+        if (_strnicmp(GetRoot()->GetName(), "tartane", 7) == 0) {
+            size = 70;
+        }
+    }
+    NiNode* pennant = NiDynamicCast(NiNode, GetRoot()->GetObjectByName("Dummy_pennant"));
+    if (pennant == NULL) {
+        return;
+    }
+    if (size != 0) {
+        pennant->SetScale(fabsf(size * 0.01f));
+        if (pennant->GetChildCount() == 0) {
+            if (g_spPennantModel == NULL) {
+                g_spPennantModel = LoadNif("Pennant_Morphing.nif");
+            }
+            NiAVObject* flag = static_cast<NiAVObject*>(g_spPennantModel->Clone());
+            if (flag != NULL) {
+                pennant->AttachChild(flag, true);
+                m_parts[1]->AddFirstEmpty(flag);
+                if (m_duration == 0.0f) {
+                    m_duration = GetAnimationLength(flag);
+                }
+                GetRoot()->UpdateProperties();
+            }
+        }
+    } else {
+        NiAVObjectPtr spFlag = pennant->DetachChildAt(0);
+        if (spFlag != NULL) {
+            for (unsigned int i = 0; i < m_parts[1]->GetSize(); i++) {
+                if (m_parts[1]->GetAt(i) == spFlag) {
+                    m_parts[1]->RemoveAt(i);
+                    GetRoot()->UpdateProperties();
+                    break;
+                }
+            }
+        }
+    }
+}

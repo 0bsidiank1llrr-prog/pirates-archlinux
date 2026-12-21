@@ -1,0 +1,6 @@
+??_GFInterfaceAccumulator@@UAEPAXI@Z	124540	was FUN_00524540 (vtable 312bf8 slot 0)
+?FinishAccumulating@FInterfaceAccumulator@@UAEXXZ	124590	was FUN_00524590 (slot 14); the gate's original runs on into Sort (124770)
+?SortObjectsByDepth@FInterfaceAccumulator@@QAEXHH@Z	124890	was FUN_00524890
+?RegisterObject@FInterfaceAccumulator@@UAE_NPAVNiGeometry@@@Z	1249c0	was FUN_005249c0 (slot 15)
+?GetRTTI@FInterfaceAccumulator@@UBEPBVNiRTTI@@XZ	124a90	was FUN_00524a90 (slot 1)
+?Sort@FInterfaceAccumulator@@UAEXXZ	124770	vtable 312bf8 slot 16; a start since checks/extra_functions.tsv (gap sweep)

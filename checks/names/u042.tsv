@@ -1,0 +1,33 @@
+5fa70	func	CalculateWindSpeed	body: 128000 / (distance to nearest storm + 4000), stored in g_windSpeed when asked	UnkCalculateWindSpeed
+5fbf0	func	ResetStormPositions	body: places the three storms within 10 cells of the player	FUN_0045fbf0
+5fd40	func	GetClosestCityMed	body: GetClosestCity over all 128 cities, on g_cityLocations (Med) coordinates	FindNearestCity
+5fcb0	proto	int GetClosestCity(int xPosLo, int yPosLo, int nationMask, int maxDistance, int unwantedFlags)	body: masks are OR-ed enum values, -1 for all nations	int GetClosestCity(int, int, eNationMask, int, eCityFlags)
+5fee0	proto	int GetClosestCityEx(int xPosLo, int yPosLo, int nationMask, int maxDistance, int typeFilter, int unwantedFlags)	body: typeFilter -1 is any type	int GetClosestCityEx(int, int, eNationMask, int, eCityType, eCityFlags)
+600a0	proto	void ShowTransientPopupMessage()	body: eax is not set on return	int ShowTransientPopupMessage()
+3263bc	data	g_screenId	caller: pushed / popped with g_screenStack	ScreenId
+326a84	data	g_screenDepth	caller: index into g_screenStack	ScreenDepth
+3268f4	data	g_screenStack	caller: g_screenId saved at g_screenDepth	DAT_007268f4
+45a118	data	g_bBattleActive	pemf name; cleared after the battle	BattleActive
+476bf8	data	g_noticeText	pemf: the notice strip text	NoticeText
+3226f0	data	g_lastAutoSave	guess: set to 1 before a ship battle	INT_007226f0
+3255fc	data	g_sailingFrameMarker	guess: set to -1 with g_defaultWindFromHeading after a battle	INT_007255fc
+4c73ba	data	g_bHunterBattle	guess: gates FindActivePirateHunter after a battle	CHAR_00h_008c73ba
+4c827c	data	g_bHunterGoneCuePending	guess: set when no pirate hunter is left; plays g_hunterGoneCue and clears	CHAR_00h_008c827c
+4c827d	data	g_bLeavePortMusicArmed	guess: cleared with g_bHunterGoneCuePending	CHAR_00h_008c827d
+4c8234	data	g_hunterGoneCue	guess: sound passed to UnkPlaySound1	DAT_008c8234
+4ca9d4	data	g_unkPendingMessageKind	guess: 3 when the promotion hints are queued	INT_008ca9d4
+326808	data	g_pssUnkPendingMessage	guess: game string the promotion hints are copied into	PTR_g_emptyStr_00726808
+4cac38	data	g_bUnkAfterShipBattle	guess: set to 1 at the end of DoShipBattle	INT_008cac38
+4cac44	data	g_pendingScreenFlash	guess: float, -0.5 before two message boxes	INT_008cac44
+4b98c4	data	g_shoreCooldown	guess: 20 on battle outcome 6	INT_008b98c4
+4b99a0	data	g_crewRescued	guess: multiplies the enemy crew in the specialist chance	INT_008b99a0
+4774fc	data	g_capturedCargoPrices	guess: 7 ints zeroed and passed as ShowCapturedLootScreen's itemPrices (u002's reading)	(none)
+32cd74	data	g_pOverworldCamera	guess: +8 a scene node whose z translation is +0x2c, saved and restored around the battle	PTR_0072cd74
+	type	OverworldCamera	guess: see g_pOverworldCamera	(none)
+	field	ship: 7 cargo shorts at +0x30 (stock + stockCannons)	body: DoShipBattle copies 7 shorts from +0x30 into g_capturedCargo[7]	stock (6 shorts), stockCannons
+53c0	proto	ShowCapturedLootScreen: the parameter named shipIndex	caller: DoShipBattle passes g_player.nShips (minus 1 when the prize was kept), not a ship index	shipIndex
+888e0	proto	UnkPlaySound1: a1 is a pointer	caller: DoShipBattle passes 0 or the address of g_hunterGoneCue	int a1
+88e50	proto	FUN_00488e50: a2 is float	caller: 0x3f800000 (1.0f)	int a2
+30190	proto	UnkShowMsgOrAskPlayer: a6 is a callback	caller: FUN_004862a0	void* a6
+a3f10	proto	FUN_004a3f10: a2 probably not a parameter	guess: Ghidra reads ecx, which holds g_gameFlags at the one call here	int a2
+12810	proto	GetRoughDistanceFromComponents: xDist / yDist swapped	caller: every caller (5 in u042) passes the y difference in the first (eax) slot; the function is symmetric	(xDist, yDist)

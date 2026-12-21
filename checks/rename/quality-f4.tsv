@@ -1,0 +1,3 @@
+# The quest lane's quality-pass renames (src/quest/); format as checks/rename/shared.tsv.
+# kind	old	new	owner	evidence	confidence
+global	s_treasureMapUnkModel	s_treasureMapUnusedModel		a NiPointer after s_treasureMapIcons that only ReleaseTreasureMapArt and its atexit destructor touch (both release it); nothing in the image assigns it	sure

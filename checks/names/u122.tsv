@@ -1,0 +1,36 @@
+# 114ae0 / 114da0 (u122 range), the segment helpers
+# rva	kind	name	evidence	old name
+114ae0	func	?IntersectSegments2D@@YA_NVNiPoint2@@000PAV1@@Z	body: cross products of the two directions; render/Wake (e1510) calls it	FUN_00514ae0
+114da0	func	?DistanceToSegment2D@@YAMVNiPoint2@@00@Z	body: clamped projection onto the segment, then the length; LandscapeManager (e85c0) calls it for the surf lines	FUN_00514da0
+30be74	data	SEGMENT_TOLERANCE	the float 0.005 both read as their near-zero band	DAT_0070be74
+114f80	func	?TraverseScene@@YAXPAVNiObject@@PAVSceneFunctor@@IH@Z	body: Enter (slot 1), Visit (slot 2) before or after the NiNode children; flags 1 / 2 / 4 properties, effects, controllers	FUN_00514f80
+115140	func	?Visit@MoveUpFunctor@@UAEXPAVNiObject@@@Z	body: m_pType check, map lookup, parent chain, AttachChild (+0x70), properties moved, map SetAt	FUN_00515140
+115270	func	?Visit@ParticleSystemFunctor@@UAEXPAVNiObject@@@Z	body: +0xcc world space, +0xf8 reset, run-up updates, emitter modifiers and NiPSysEmitterCtlr removed	FUN_00515270
+1154a0	func	?GetAt@?$NiTMapBase@V?$DFALL@_N@@PAVNiObject@@_N@@QBE_NPAVNiObject@@AA_N@Z	engine template NiTMapBase::GetAt (map in EDI); MoveUpFunctor's m_kMoved	FUN_005154a0
+124e90	func	?SetAt@?$NiTMapBase@V?$DFALL@_N@@PAVNiObject@@_N@@QAEXPAVNiObject@@_N@Z	engine template NiTMapBase::SetAt, one body for every 4-byte map	FUN_00524e90
+115540	func	?RemoveModifier@NiParticleSystem@@QAEXPAVNiPSysModifier@@@Z	engine inline, out of line here (modifier in EDI): +0x14 cleared, the name map's RemoveAt (ed8f0), the list's Remove	FUN_00515540
+1155b0	func	?Remove@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiPSysModifier@@@@@@QAE?AV?$NiPointer@VNiPSysModifier@@@@ABV2@@Z	engine template NiTPointerListBase::Remove	FUN_005155b0
+115410	func	?RemovePos@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiPSysModifier@@@@@@QAE?AV?$NiPointer@VNiPSysModifier@@@@AAPAX@Z	engine template NiTPointerListBase::RemovePos	FUN_00515410
+1154e0	func	?RemoveHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiPSysModifier@@@@@@QAE?AV?$NiPointer@VNiPSysModifier@@@@XZ	engine template NiTPointerListBase::RemoveHead	FUN_005154e0
+aac10	func	?AttachProperty@NiAVObject@@QAEXPAVNiProperty@@@Z	engine inline, out of line copy	NiAVObject::AttachProperty
+2c2830	data	FLT_MAX	the float 3.40282e+38 ParticleSystemFunctor starts the run-up time from	DAT_006c2830
+328b90	data	?m_RTTI@NiParticleSystem@@2VNiRTTI@@B	engine RTTI record	NiParticleSystem_RTTI
+328b98	data	?m_RTTI@NiPSysEmitter@@2VNiRTTI@@B	engine RTTI record	NiPSysEmitter_RTTI
+328ba0	data	?m_RTTI@NiPSysEmitterCtlr@@2VNiRTTI@@B	engine RTTI record	NiPSysEmitterCtlr_RTTI
+114090	func	??0FxText@@QAE@PBD00HMMMM_NPAVFxWidget@@@Z	body: FxWidget ctor, m_text, font by path (g_pFontList), CreateFontText, scale, AttachChild, +0xf0	FUN_00514090
+1141c0	func	??1FxText@@UAE@XZ	body: deletes the FFontText, the String, then ~FxWidget	FUN_005141c0
+114260	func	?SetText@FxText@@UAEXPBD@Z	vtable 311048 slot 50: strcmp, FFontText::SetText, m_text	FUN_00514260
+114430	func	?SetColor@FxText@@QAEXVNiColorA@@@Z	body: FFontText::SetColor, then white for the visible characters isprint rejects	FUN_00514430
+113ed0	func	?GetVertexChannelRenderMode@@YAPAVLandscapeRenderMode@@XZ	makes 4cad44 (vtable 31185c) once; render mode 1	GetUnk1RenderMode
+113f00	func	?CreateCell@VertexChannelRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	new 0x64, 1252c0	FUN_00513f00
+4cad44	data	?g_pVertexChannelRenderMode@@3PAVLandscapeRenderMode@@A	made by 113ed0, freed by FreeLandscapeObjects	g_pUnusedRenderMode
+-	enum	LRM_VertexChannels	render mode 1: VertexChannelCell	LRM_Unk1
+114220	func	?OnMouse@FxText@@UAE_NIII@Z	slot 43: to the parent when the parent's +0x110 (m_label) is this, else FxWidget::OnMouse	FUN_00514220
+114240	func	?SetMouseOver@FxText@@UAEX_N@Z	slot 44: the same for SetMouseOver	FUN_00514240
+1142c0	func	?AppendChar@FxText@@QAEXDVNiColorA@@@Z	FFontText::Append of a one-character string, String::AppendChar	FUN_005142c0
+114310	func	?GetTextWidth@FxText@@QAEMH@Z	MeasureText of the text or its first count characters	FUN_00514310
+114520	func	?SetBackground@FxText@@UAEXVNiColorA@@@Z	slot 52: FxPane made once (0x2c4), rect from the alignment flags and the font's line height	FUN_00514520
+114780	func	?SetTextScale@FxText@@UAEXM@Z	slot 51: fabs into the text root's scale	FUN_00514780
+1147a0	func	?LoadBinary@FxText@@UAEXAAVNiStream@@@Z	slot 3: version, font path, text, flags; CreateFontText	FUN_005147a0
+114960	func	?SaveBinary@FxText@@UAEXAAVNiStream@@@Z	slot 6: detaches the text root, writes 1.0, font path, text, flags, reattaches	FUN_00514960
+114a80	func	?PostLinkObject@FxText@@UAEXAAVNiStream@@@Z	slot 11: attaches the text root, UpdateProperties, Update	FUN_00514a80

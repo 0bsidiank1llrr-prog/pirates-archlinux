@@ -1,0 +1,9 @@
+#rva	kind	name	evidence	old name
+461c0	proto	void ShowMap(int xPosLo, int yPosLo, int zoom, int mode, MapOverlayFn overlay, bool inPauseMenu, int focusCity)	body: a4 compared only with 2 (draw one frame, free the map images, return); every caller passes 0	ShowMap
+4ce418	data	g_mapCoinIcons	u016 loads mapCoinIcon01..04.nif into four SceneModels here; ShowMap draws [wealthLevel / 50] with the wealth filter	DAT_008ce418
+4ce718	data	g_mapCannonIcons	u016 loads mapCannonIcon01..04.nif; ShowMap draws [(garrisonLevel + 5) / 10 - 1] with the soldiers filter	DAT_008ce718
+4cea18	data	g_mapHeartIcons	u016 loads mapHeartIcon01..04.nif; ShowMap draws [romanceProgress - 1] with the romance filter	DAT_008cea18
+105920	func	?StopAll@FAnimation@@QAE_NXZ	body: this in EDI; NiKFMTool::GetEventCodes of +0x58, deactivates each sequence (105820); false without a .kfm	FUN_00505920
+3113e8	type	FxCheckBox	vtable named FxCheckBox in classes.tsv; ShowMap inlines its constructor: FxWidget ctor, vtable, SetChecked(0) (+0x290 checked, +0x294 / +0x298 the sequences)	FxCheckBox_vtbl
+4cdccc	field	g_goodIcons[0].m_width	was g_unkHudModelOffsetX: the gold icon's SceneModel m_width (4cdc98 + 0x34)	g_unkHudModelOffsetX
+4cdcd0	field	g_goodIcons[0].m_height	was g_unkHudModelOffsetY (4cdc98 + 0x38)	g_unkHudModelOffsetY

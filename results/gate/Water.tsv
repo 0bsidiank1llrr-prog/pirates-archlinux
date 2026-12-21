@@ -1,0 +1,171 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$NiPointer@VGameCamera@@@@QAE@PAVGameCamera@@@Z		unclaimed						
+??0?$NiPointer@VNiAVObject@@@@QAE@PAVNiAVObject@@@Z		unclaimed						
+??0?$NiPointer@VNiCamera@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VNiCamera@@@@QAE@PAVNiCamera@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VNiProperty@@@@QAE@PAVNiProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiRenderedTexture@@@@QAE@PAVNiRenderedTexture@@@Z		unclaimed						
+??0?$NiPointer@VNiStencilProperty@@@@QAE@PAVNiStencilProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiZBufferProperty@@@@QAE@PAVNiZBufferProperty@@@Z		unclaimed						
+??0D3DXMATRIX@@QAE@MMMMMMMMMMMMMMMM@Z		unclaimed						
+??0D3DXMATRIX@@QAE@XZ		unclaimed						
+??0FormatPrefs@NiTexture@@QAE@XZ		unclaimed						
+??0NiColor@@QAE@MMM@Z		unclaimed						
+??0NiColorA@@QAE@MMMM@Z		unclaimed						
+??0NiMatrix3@@QAE@XZ		unclaimed						
+??0NiPoint2@@QAE@MM@Z		unclaimed						
+??0NiPoint2@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiProperty@@QAE@XZ		unclaimed						
+??0NiStencilProperty@@QAE@XZ		unclaimed						
+??0NiZBufferProperty@@QAE@XZ		unclaimed						
+??0ShaderMap@NiTexturingProperty@@QAE@PAVNiTexture@@IW4ClampMode@1@W4FilterMode@1@I@Z		unclaimed						
+??0Water@@QAE@XZ	e24b0	match	0.856	204/205		~-0x7		
+??0WaterSparkle@@QAE@XZ		unclaimed						
+??1?$NiPointer@VGameCamera@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiCamera@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiRenderedTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiStencilProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiZBufferProperty@@@@QAE@XZ		unclaimed						
+??1NiProperty@@UAE@XZ		unclaimed						
+??1Water@@QAE@XZ	e2730	match	0.993	150/150				
+??4?$NiPointer@VGameCamera@@@@QAEAAV0@PAVGameCamera@@@Z		unclaimed						
+??4?$NiPointer@VNiCamera@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiCamera@@@@QAEAAV0@PAVNiCamera@@@Z		unclaimed						
+??4?$NiPointer@VNiNode@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiNode@@@@QAEAAV0@PAVNiNode@@@Z		unclaimed						
+??4?$NiPointer@VNiProperty@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiRenderedTexture@@@@QAEAAV0@PAVNiRenderedTexture@@@Z		unclaimed						
+??4?$NiPointer@VNiRenderer@@@@QAEAAV0@PAVNiRenderer@@@Z		unclaimed						
+??4?$NiPointer@VNiStencilProperty@@@@QAEAAV0@PAVNiStencilProperty@@@Z		unclaimed						
+??4?$NiPointer@VNiTexture@@@@QAEAAV0@PAVNiTexture@@@Z		unclaimed						
+??8?$NiPointer@VGameCamera@@@@QBE_NPAVGameCamera@@@Z		unclaimed						
+??8?$NiPointer@VNiAVObject@@@@QBE_NPAVNiAVObject@@@Z		unclaimed						
+??8?$NiPointer@VNiNode@@@@QBE_NPAVNiNode@@@Z		unclaimed						
+??8?$NiPointer@VNiRenderedTexture@@@@QBE_NPAVNiRenderedTexture@@@Z		unclaimed						
+??9?$NiPointer@VNiAVObject@@@@QBE_NPAVNiAVObject@@@Z		unclaimed						
+??9?$NiPointer@VNiDX9Renderer@@@@QBE_NPAVNiDX9Renderer@@@Z		unclaimed						
+??9?$NiPointer@VNiNode@@@@QBE_NPAVNiNode@@@Z		unclaimed						
+??9?$NiPointer@VNiRenderedTexture@@@@QBE_NPAVNiRenderedTexture@@@Z		unclaimed						
+??B?$NiPointer@VGameCamera@@@@QBEPAVGameCamera@@XZ		unclaimed						
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??B?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??B?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??B?$NiPointer@VNiRenderedTexture@@@@QBEPAVNiRenderedTexture@@XZ		unclaimed						
+??B?$NiPointer@VNiShader@@@@QBEPAVNiShader@@XZ		unclaimed						
+??B?$NiPointer@VNiTexture@@@@QBEPAVNiTexture@@XZ		unclaimed						
+??B?$NiPointer@VNiZBufferProperty@@@@QBEPAVNiZBufferProperty@@XZ		unclaimed						
+??C?$NiPointer@VGameCamera@@@@QBEPAVGameCamera@@XZ		unclaimed						
+??C?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??C?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??C?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??C?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??C?$NiPointer@VNiStencilProperty@@@@QBEPAVNiStencilProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiZBufferProperty@@@@QBEPAVNiZBufferProperty@@XZ		unclaimed						
+??DD3DXMATRIX@@QBE?AU0@ABU0@@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_F?$NiPointer@VNiNode@@@@QAEXXZ		unclaimed						
+??_GNiProperty@@UAEPAXI@Z		unclaimed						
+??_GNiStencilProperty@@UAEPAXI@Z		unclaimed						
+??_GNiZBufferProperty@@UAEPAXI@Z		unclaimed						
+??_GShaderMap@NiTexturingProperty@@UAEPAXI@Z		unclaimed						
+??_GSkyBox@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QAEXABV?$NiPointer@VNiProperty@@@@@Z		unclaimed						
+?AddNodeHead@?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@IAEXPAV?$NiTListItem@V?$NiPointer@VNiProperty@@@@@@@Z		unclaimed						
+?AddReflectedObject@Water@@QAEXV?$NiPointer@VNiAVObject@@@@@Z	e28a0	match	0.903	48/45				
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?AttachProperty@NiAVObject@@QAEXPAVNiProperty@@@Z		unclaimed						
+?CreateBasin@Water@@AAEXXZ	e3c70	match	0.754	167/167		~-0x4		
+?CreateReflectionCamera@Water@@AAEXXZ	e38f0	match	0.883	78/76				
+?CreateReflectiveWater@Water@@AAEXXZ	e3ee0	match	0.595	191/189				
+?CreateSimpleWater@Water@@QAEXV?$NiPointer@VNiNode@@@@@Z	e4190	match	0.764	157/157				
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?GetAdapterDesc@NiDX9Renderer@@QBEPBVNiDX9AdapterDesc@@XZ		unclaimed						
+?GetAdapterIdentifier@NiDX9AdapterDesc@@QBEABU_D3DADAPTER_IDENTIFIER9@@XZ		unclaimed						
+?GetArrayCount@NiNode@@QBEIXZ		unclaimed						
+?GetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QBEABQAVMap@NiTexturingProperty@@I@Z		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEABV?$NiPointer@VNiAVObject@@@@I@Z		unclaimed						
+?GetAt@NiNode@@QBEPAVNiAVObject@@I@Z		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetBaseTexture@NiTexturingProperty@@QBEPAVNiTexture@@XZ		unclaimed						
+?GetD3DDevice@@YAPAUIDirect3DDevice9@@XZ		unclaimed						
+?GetD3DDevice@NiDX9Renderer@@QAEPAUIDirect3DDevice9@@XZ		unclaimed						
+?GetEntry@NiMatrix3@@QBEMII@Z		unclaimed						
+?GetRTTI@NiProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiStencilProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiZBufferProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetReflectionMatrix@Water@@AAEXPAUD3DXMATRIX@@@Z	e3a60	match	0.543	106/104				
+?GetReflectionTexture@Water@@AAEPAVNiRenderedTexture@@XZ	e3800	match	0.865	74/74		~-0x0		
+?GetRenderer@NiRenderer@@SAPAV1@XZ		unclaimed						
+?GetRoot@FEntity@@QBEPAVNiNode@@XZ		unclaimed						
+?GetRoot@SkyDome@@QBEPAVNiNode@@XZ		unclaimed						
+?GetRotate@NiAVObject@@QBEABVNiMatrix3@@XZ		unclaimed						
+?GetScale@NiAVObject@@QBEMXZ		unclaimed						
+?GetShader@NiGeometry@@QBEPAVNiShader@@XZ		unclaimed						
+?GetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEIXZ		unclaimed						
+?GetTexture@Map@NiTexturingProperty@@QBEPAVNiTexture@@XZ		unclaimed						
+?GetTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetWaterTexScale@@YAMXZ	e4550	identical	1.000	17/17				
+?Hide@Water@@QAEXXZ	e2e40	match	0.941	51/51				
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?Init@Water@@QAEXV?$NiPointer@VNiCamera@@@@V?$NiPointer@VNiNode@@@@1@Z	e2970	match	0.665	231/229		~-0x0		
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?MirrorReflectedScene@Water@@AAEX_N@Z	e3330	match	0.563	117/114				
+?NiAbs@@YAMM@Z		unclaimed						
+?Release@Water@@QAEXXZ	e2c10	match	0.927	195/191				
+?RemoveReflectedObject@Water@@QAEXV?$NiPointer@VNiAVObject@@@@@Z	e2920	match	0.727	33/33				
+?RenderReflection@Water@@AAEXXZ	e3490	inlined	0.667	224/244	+FUN_004ff4c0	~-0x4 ~-0x7		
+?SetAppCulled@NiAVObject@@QAEX_N@Z		unclaimed						
+?SetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QAEXIABQAVMap@NiTexturingProperty@@@Z		unclaimed						
+?SetBaseTexture@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetBit@NiAVObject@@AAEX_NG@Z		unclaimed						
+?SetBit@NiZBufferProperty@@AAEX_NG@Z		unclaimed						
+?SetCamera@Water@@QAE?AV?$NiPointer@VNiCamera@@@@V2@@Z	53810	match	0.475	51/50				
+?SetDetail@Water@@QAEXH@Z	e43c0	match	0.167	121/119		~+0x0		
+?SetDrawMode@NiStencilProperty@@QAEXW4DrawMode@1@@Z		unclaimed						
+?SetEntry@NiMatrix3@@QAEXIIM@Z		unclaimed						
+?SetGeometryShader@@YAXPAVNiGeometry@@PBD@Z	e3e70	match	0.956	45/45		~-0x4		
+?SetHeight@Water@@QAEXH@Z	e4580	match	0.636	31/35				
+?SetReflectiveShaders@Water@@AAEXH@Z	e4100	match	0.500	41/43		~-0xa8		
+?SetRenderer@NiCamera@@QAEXPAVNiRenderer@@@Z		unclaimed						
+?SetRotate@NiAVObject@@QAEXABVNiMatrix3@@@Z		unclaimed						
+?SetRotation@Water@@QAEXHHH@Z	e45e0	match	0.864	42/39		~-0x4 ~+0xc		
+?SetScale@NiAVObject@@QAEXM@Z		unclaimed						
+?SetScene@NiCamera@@QAEXPAVNiNode@@@Z		unclaimed						
+?SetShipBattle@Water@@QAEX_N@Z	e4370	match	0.717	27/26		~+0x4		
+?SetTestFunction@NiZBufferProperty@@QAEXW4TestFunction@1@@Z		unclaimed						
+?SetTexture@Map@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetTranslate@NiAVObject@@QAEXABVNiPoint3@@@Z		unclaimed						
+?SetTranslate@NiAVObject@@QAEXMMM@Z		unclaimed						
+?SetWaterTexScale@@YAXM@Z	e4530	match	0.857	7/7				
+?SetZBufferTest@NiZBufferProperty@@QAEX_N@Z		unclaimed						
+?SetZBufferWrite@NiZBufferProperty@@QAEX_N@Z		unclaimed						
+?Show@Water@@QAEXXZ	e2df0	match	0.815	29/25				
+?Type@NiStencilProperty@@UAEHXZ		unclaimed						
+?Type@NiZBufferProperty@@UAEHXZ		unclaimed						
+?Update@Water@@QAEXMPAVLandscapeManager@@@Z	e2ec0	open	0.505	323/343	-FUN_004e59f0 +FUN_004e4f70	-0xfffe ~-0xc		unexplained: -0xfffe
+?UpdateDownwardPassVisible@@YAXPAVNiAVObject@@M_N@Z		unclaimed						
+?UpdateReflectionConstants@Water@@AAEXXZ	e39f0	match	0.613	33/29				
+?fabs@@YAMM@Z		unclaimed						
+?fmod@@YAMMM@Z		unclaimed						
+_fabsf		unclaimed						
+_fmodf		unclaimed						

@@ -1,0 +1,9 @@
+917a0	func	RefreshMapQuestFeatures	body: for each active g_mapQuests entry marks its X cell MFE_TreasureX, removes from mapFeatures[1..15] each cell that has MF_HasCity or a visible city (marking it MFE_City), then marks every MF_HasCity cell MFE_City	FUN_004917a0
+91940	func	ChooseMapQuestSite	body: draws an inland cell for the quest's X (near the given position for quests 0 and 1), finds the nearest landmark feature (MFE_NamedLandmark / MFE_TreasureTemple) 5..9 away, then places scenery features 2..11 around them; caller GiveMapPiece	FUN_00491940
+91f80	func	IsMapQuestFeature	body: true when the cell is mapFeatures[1..15] of a quest whose xPosLo is not 0	FUN_00491f80
+91fd0	func	RemoveMapQuestAt	body: finds the quest whose X is the cell, clears the cell and the quest's features (unless another quest shows them), sets its xPosLo to 0	FUN_00491fd0
+923b0	func	LoadTreasureMapArt	body: once (flag 4cab2c): new SceneModel of treasureMapBG.dds, mapMask_*.dds, treasure_map_icon_*.dds and coast_*.dds into the smart pointers 4e671c..4e6784 that GiveMapPiece draws; ReleaseTreasureMapArt (93380) undoes it	FUN_004923b0
+914e0	func	?SetUpSneakScene@@YAXXZ	body: StartSneakSounds, new SneakShadows into g_pSneakShadows, keypad layout 5, screen 0x0ffffffe pushed, the camera's near / far saved and set to 500 / 100000, the scene fog off, g_sneakCameraYaw 0; only SneakAroundTown calls it	FUN_004914e0
+915a0	func	?TearDownSneakScene@@YAXXZ	body: the reverse of 914e0	FUN_004915a0
+4c06a8	data	s_sneakSavedFarPlane	914e0 stores the frustum's far plane, 915a0 restores it	FLOAT_008c06a8
+4c06ac	data	s_sneakSavedNearPlane	914e0 stores the frustum's near plane, 915a0 restores it	FLOAT_008c06ac

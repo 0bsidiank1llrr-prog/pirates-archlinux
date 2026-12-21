@@ -1,0 +1,16 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed					
+??0?$BasicString@D@@QAE@XZ		unclaimed					
+??0AudioCommand@@QAE@ABU0@@Z	985e0	match	0.897	56/51		~+0x4	
+??0AudioCommand@@QAE@XZ		unclaimed					
+??0NiPoint3@@QAE@XZ		unclaimed					
+??1?$BasicString@D@@QAE@XZ		unclaimed					
+??1AudioCommand@@QAE@XZ		unclaimed					
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed					
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed					
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed					
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed					
+?GetAudioSystem@@YAAAVAudioSystem@@XZ		unclaimed					
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed					
+?Length@?$BasicString@D@@QBEHXZ		unclaimed					
+?Pause@AudioManager@@QAEX_N0@Z	98570	match	0.426	30/31		~+0x8	

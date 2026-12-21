@@ -1,0 +1,24 @@
+??0TextFormatter@@QAE@XZ	f5780	behaviour read against asm
+?LoadTokens@TextFormatter@@QAE_NPBD@Z	f5870	behaviour read against asm
+?SelectDefaultLanguage@TextFormatter@@UAEX_N@Z	f5bd0	behaviour read against asm
+?SetLanguage@TextFormatter@@QAEXH_N@Z	f5ce0	behaviour read against asm
+?GetStringTableName@TextFormatter@@UAEXHPAV?$BasicString@D@@@Z	f5db0	behaviour read against asm
+?GetLanguageCode@TextFormatter@@UAE?AV?$BasicString@D@@XZ	f5ef0	behaviour read against asm
+?HasStringTable@TextFormatter@@QAE_NH@Z	f5fe0	behaviour read against asm
+?FindVariable@TextFormatter@@QAEHPBD@Z	f6040	behaviour read against asm
+?SetText@TextFormatter@@QAAPADPBDZZ	f6090	behaviour read against asm
+?AppendText@TextFormatter@@QAAPADPBDZZ	f60b0	behaviour read against asm
+?FormatV@TextFormatter@@QAEPADPBDPAD_N@Z	f60d0	behaviour read against asm
+?ExpandTokens@TextFormatter@@QAEXPAPAV?$BasicString@D@@0PAD@Z	f61a0	behaviour read against asm
+?Translate@TextFormatter@@QAEXPAPAV?$BasicString@D@@0@Z	f6f40	behaviour read against asm
+?ResolvePlaceholders@TextFormatter@@QAEXPAPAV?$BasicString@D@@0@Z	f6fa0	behaviour read against asm
+?CompareVariableNamesDescending@@YAHPBX0@Z	f8060	was PtFuncCompare (core/Remarks range, u110)
+?TextVariable_AddValue@@YAXPAUTextVariable@@PBV?$BasicString@D@@@Z	f80b0	was FUN_004f80b0 (u110)
+?Reset@TextFormatter@@QAEXXZ	f74e0	was FUN_004f74e0 (u110); this in EAX
+?ClearVariables@TextFormatter@@QAEXXZ	f7630	was FUN_004f7630 (u110); this in EDI
+?GetLanguageCode@PiratesTextFormatter@@UAE?AV?$BasicString@D@@XZ	ce080	u092; PiratesTextFormatter vtable 70db80 slot 0 (was GetLanguageFileSuffix)
+?ParseNameRecord@@YAXPBV?$BasicString@D@@PAUNameRecord@@@Z	ce190	u092; was FUN_004ce190
+?OnTextFormatted@PiratesTextFormatter@@UAEXPAV?$BasicString@D@@@Z	ce3d0	u092; vtable 70db80 slot 1
+?SelectDefaultLanguage@PiratesTextFormatter@@UAEX_N@Z	ce5c0	u092; vtable 70db80 slot 3
+?GetStringTableName@PiratesTextFormatter@@UAEXHPAV?$BasicString@D@@@Z	ce640	u092; vtable 70db80 slot 2
+??1TextFormatter@@QAE@XZ	ce670	u092; this in ESI; g_textFormatter's atexit destructor (2bf060) calls it

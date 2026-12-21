@@ -1,0 +1,8 @@
+?PlayDuelIntro@@YA_NHIPAVSceneModel@@00PAV?$NiPointer@VSceneModel@@@@HPBD@Z	24f10	was FUN_00424f10
+?DrawDuelVictoryBackground@@YAXXZ	25600	was FUN_00425600; ShowMessageBox callback
+?RandomPirateEnding@@YAHXZ	259f0	was FUN_004259f0
+?PlayDuelVictory@@YAXPAVSceneModel@@000PAV?$NiPointer@VSceneModel@@@@111PAUDuelOptions@@@Z	25ad0	was FUN_00425ad0
+?PlayDuelDefeat@@YAXPAVSceneModel@@000PAV?$NiPointer@VSceneModel@@@@111PAUDuelOptions@@@Z	26f50	was FUN_00426f50
+?WaitForBackgroundLoads@@YAXXZ	27db0	was FUN_00427db0
+?PreloadDuelIntro@@YAXHIPAVSceneModel@@PAV?$NiPointer@VSceneModel@@@@@Z	27de0	was FUN_00427de0
+?PreloadDuelAnimations@@YAXHHPAVSceneModel@@PAV?$NiPointer@VSceneModel@@@@1@Z	27e70	was FUN_00427e70 (u015 UnkAddNodesToEffects, moved here)

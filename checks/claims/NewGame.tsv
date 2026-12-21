@@ -1,0 +1,9 @@
+?DrawSignupHint@@YAXH_N@Z	6e080	u049
+?DrawSignupSheet@@YAX_N@Z	6e300	u049
+?ChooseSignupOptions@@YA_NXZ	6eb00	u049
+?TrimNameToFit@@YA_NPAV?$BasicString@D@@@Z	70a80	u050
+?EnterPlayerName@@YAXXZ	70b90	u050
+?EnterShipName@@YAXH@Z	71120	u050
+?BeginSignupSheet@@YAXXZ	71860	u050
+?EndSignupSheet@@YAXXZ	719a0	u050
+?RunSignupSheet@@YAXXZ	71a40	u050

@@ -1,0 +1,22 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??4AudioSettings@@QAEAAU0@ABU0@@Z	1276f0	inlined+	small			low	-0(stored): via string_setS
+?AcquireSoundData@AudioSystem@@QAEPAVSharedSoundData@@HPAH@Z	127af0	match	order	ind+10 ind+2c ind+34 ind+8	ind+34 ind+8 ind+2c ind+10	low	same callees, another order from call 0
+?AllocMilesMemory@@YAPAXI@Z	12a690	match	small		16(stored)	medium	
+?AllocSoundMemory@AudioSystem@@QAEPAXI@Z	129b00	match	small		16(stored)	medium	
+?Clear@AudioSystem@@QAEXXZ	127300	inlined+	float			low	counts ours/original: 1 2/1
+?Clear@AudioSystem@@QAEXXZ	127300	inlined+	small			low	0 48/52 (comparedx3,storedx45 | comparedx3,storedx49)
+?DestroySoundData@AudioSystem@@QAEXXZ	12a2e0	match	small			low	0 4/3 (compared,storedx3 | storedx3)
+?DestroySounds2D@AudioSystem@@QAEXXZ	12a220	match	small			low	0 4/3 (compared,storedx3 | storedx3)
+?DestroySounds3D@AudioSystem@@QAEXXZ	12a280	match	small			low	0 4/3 (compared,storedx3 | storedx3)
+?FindContext@AudioSystem@@QAEHPBD@Z	129ec0	open	small	0(pushed)		medium	
+?FindLoadType@AudioSystem@@QAEHPBD@Z	12a060	inlined	small		0(compared,regarg)	medium	
+?FindName@AudioSystem@@QAEHHPBD@Z	129d60	open	small			low	+0(pushedx3): ours inlines FUN_00529ec0
+?FindPositionType@AudioSystem@@QAEHPBD@Z	129fb0	open	small	0(pushed)		medium	
+?FindScriptType@AudioSystem@@QAEHPBD@Z	12a000	inlined	small			low	0 1/2 (pushed | compared,regarg)
+?FindSoundId@AudioSystem@@QAEHPBD@Z	129f60	open	small	0(pushed)		medium	
+?FindSoundType@AudioSystem@@QAEHPBD@Z	129f10	open	small	0(pushed)		medium	
+?PlayScript2D@AudioSystem@@QAEPAVSound2D@@H_N0MMHH0@Z	1281c0	match	small			low	1 2/1 (pushed,regarg | regarg)
+?PlayScript3D@AudioSystem@@QAEPAVSound3D@@H_NV?$NiPointer@VNiAVObject@@@@VNiPoint3@@MHMMH@Z	1285f0	match	small			low	0 17/4 (comparedx16,pushed | comparedx3,pushed)
+?PlaySoundFile2D@AudioSystem@@QAEPAVSound2D@@PBDMMH_N@Z	1283d0	inlined+	small			low	0 5/7 (comparedx2,pushedx3 | comparedx4,pushedx3)
+?Reset@AudioListenerMarkers@@QAEXXZ	12c0c0	match	small			low	0 7/1 (storedx7 | stored)
+?UpdateSoundVolumes@AudioSystem@@QAEXXZ	12a340	inlined	small			low	-0(pushedx2,storedx2): via $UpdateFadeVolumes; -1(comparedx2,pushedx2): via $UpdateFadeVolumes; -2(comparedx2): via $UpdateFadeVolumes

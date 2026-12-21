@@ -1,0 +1,22 @@
+73aa0	func	SplitKeyHelp	body: text in EAX; appends each character before the first newline to the first String, those after it to the second (String::AppendChar inlined); DrawKeypad's only callee of it	FUN_00473aa0
+4cd818	data	g_keypadMinimized	u016 loads keypad_minimized.dds into it; DrawKeypad draws it with DrawHudModelAt at 74 percent	DAT_008cd818
+4d2b58	data	g_keypadButtons	u016 loads button_dimmed.dds, button_highlight.dds, button_up.dds into 4d2b58, 4d2c18, 4d2cd8	DAT_008d2b58
+4d1c58	data	g_keypadNav	u016 loads keypad_Nav.tga	DAT_008d1c58
+4d1d18	data	g_keypadShipBattle	u016 loads keypad_ShipBattles.tga	DAT_008d1d18
+4d1dd8	data	g_keypadDuel	u016 loads keypad_duel.tga	DAT_008d1dd8
+4d1e98	data	g_keypadDance	u016 loads keypad_dance.tga	DAT_008d1e98
+4d2858	data	g_keypadLandBattleA	u016 loads keypad_landBattle_A.tga	DAT_008d2858
+4d2918	data	g_keypadLandBattleB	u016 loads keypad_landBattle_B.tga	DAT_008d2918
+4d29d8	data	g_keypadLandParty	u016 loads keypad_landparty.tga	DAT_008d29d8
+4d2a98	data	g_keypadLandBattleC	u016 loads keypad_landBattle_C.tga	DAT_008d2a98
+71e00	func	PlayCareer	body: career start (start city, starting ship/crew/gold table by nation and era, war with Spain, ship placed off the harbour, warm-up ticks), the command-line save loaded, then the sailing frame until g_bQuitting; the main menu (2b810) calls it with 1 for the quick start and before a load, 0 after the new-career menus	FUN_00471e00
+4ca9c0	data	g_sailingSettleFrames	body: while nonzero the sailing loop draws the other ships (DrawMapShip) instead of MoveShip / UpdateWorldShips and counts it down; PrepareSailing sets 2; the fame hint waits for 0	g_unkSailingState
+4ca9cc	data	g_attackPromptDelay	body: the sailing loop counts it down when no key was read and at 0 acts as key 'a' (the attack prompt); MoveShip sets 1 when a ship comes near, the prompt's "Change flagship" sets 4	g_unkShipSighted
+4ca9d4	data	g_pendingMessageDelay	body: the sailing loop counts it down and at 0 shows g_pendingMessage; CityQueries sets 3 with the message	g_unkPendingMessageKind
+4ca9bc	data	g_bombardCooldown	body: Space at sea fires on the nearest town only while 0, then sets 15; counted down each frame	INT_008ca9bc
+325720	data	g_hudClickAction	body: a map click with no HUD item hovered: 1 sets key 'a', 4 makes g_hudClickShip the flagship; no writer found	INT_00725720
+477058	data	g_hudClickShip	body: MakeFlagship's argument when g_hudClickAction is 4	INT_00877058
+4b9970	data	g_landingPartyDestDistance	body: MoveLandingParty stores the leader's rough distance to destXPosHi/YPosHi each step and stops the walk when it grows; the sailing loop sets -1 with a new destination	INT_008b9970
+4e67ac	data	g_unusedSeaLifeArg	body: its address is UpdateSeaLife's (unread) argument	DAT_008e67ac
+96410	func	UpdateSeaLife	body: spawns dolphins (g_maxDolphins, g_dolphinFreq, g_dolphinsStartAt) and gulls (g_maxGulls, g_gullFreq, g_gullsEndAt) by the flagship's distance from land, then updates the living list; once a frame from the sailing loop	FUN_00496410
+add70	func	SetTimeOfDay	body: stores its argument in g_timeOfDay (4cabd4) and updates the time-of-day node at argument / 100, then the fog colour and lights; the sailing loop passes 1200 with g_worldTimeOfDay = 1200	FUN_004add70

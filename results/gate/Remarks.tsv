@@ -1,0 +1,11 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+?OutputDebugStringF@@YAXPBDZZ	f8b40	identical	1.000	15/15				
+?OutputIniParserRemarksF@@YA_NHPBDZZ	f8f10	match	0.227	21/23				
+?OutputMainRemarksF@@YA_NHPBDZZ	f8bd0	match	0.227	21/23				
+?OutputRemarkStringF@@YAXPBDZZ	f8b80	identical	1.000	15/15	-OutputRemarkString +OutputRemarkString			
+?OutputRemarkToDebugger@@YAXPBDH@Z	f8bc0	identical	1.000	4/4				
+?OutputRemarksVF@@YA_NPBDH0PAD@Z	f8e40	open	0.703	79/66	-OutputRemarkString +OutputRemarkString	~+0x0		
+?ParseRemarkOptions@@YAXPBD@Z	f8cf0	match	0.746	72/70				
+?RegisterRemarkGroup@@YAPBDPBD@Z	f8dc0	match	0.714	45/39				
+?RemarkGroupNameMatches@@YA_NPBD0@Z	f8c70	match	0.906	53/53				
+?SetRemarkGroupLevel@@YAXIH@Z	f8c10	match	0.949	39/39				

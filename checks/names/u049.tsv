@@ -1,0 +1,38 @@
+#rva	kind	name	evidence	old name
+6e080	func	DrawSignupHint	body: the difficulty / skill / era descriptions by sign-up item, or "Type your name and press ENTER", word-wrapped in a dialog frame at the bottom left	FUN_0046e080
+6e300	func	DrawSignupSheet	body: "Crew Signups", "Name: ", "Experience" / "Skill" / "Start Date" with tick boxes and click regions, "Continue"; argument: the name is being typed (callers 70b90 with 1, 6eb00 with 0)	FUN_0046e300
+6eb00	func	ChooseSignupOptions	body: the input loop of the sheet's choices; space picks, up / down move, Enter / Continue return true, Escape false	FUN_0046eb00
+6edc0	func	AttachCaptainCandleLights	body: "omni_light_myster_candle%02d" 1..4 from the tavern model, detached from g_pActorRoot and attached to the captain models	FUN_0046edc0
+6ee50	func	LoadIntroTavernScene	body: loads intro_camera / intro_bartender / intro_tav / the four merchant captains / intro_paper / intro_player_character / the candle and lantern effects into the caller's struct (6fe30's local)	FUN_0046ee50
+325748	data	g_signupCursor	body: the sheet's hovered / keyboard item (-1 none), compared with each item's number for the highlight colour	INT_00725748
+32574c	data	g_signupChoicesEnabled	body: when 0 the sheet draws no choices and 71a40 skips ChooseSignupOptions; set from FUN_004b04e0 in 71860	CHAR_01h_0072574c
+325750	data	g_signupBoxOffTexture	string: "box_off.dds"	PTR_s_box_off.dds_00725750
+325754	data	g_signupBoxOnTexture	string: "box_on.dds"	PTR_s_box_on.dds_00725754
+325758	data	g_signupPortraits	string: "signup_pc_difficulty_0D_skill_<skill>.dds", indexed g_difficulty * 5 + g_playerSkill	PTR_s_signup_pc_difficulty_01_skill_sw_00725758
+4e64dc	data	g_spSignUpBackground	body: 71860 assigns the texture of "signUp_BG.dds" (NiPointer); 719a0 releases it	INT_008e64dc
+4ca9f8	data	g_pSignupFont	body: 71860 loads "signupfont_48pt.fnt" into it; 719a0 deletes it	PTR_008ca9f8
+4ca9f4	data	g_pSignupContinueButton	body: 71860 makes it with FUN_004b17f0("Continue", "button_continueExit.kfm"); its animation (+0x23c) plays when Continue is clicked	DAT_008ca9f4
+4c9570	data	g_pUnkMenuFont	guess: a font (0 -> g_pDefaultFont); the player's name on the sheet; zeroed by the pause menu constructor	INT_008c9570
+4c8270	data	g_menuSelectSound	body: passed to FUN_004889c0 with sound 0x35 when a sign-up choice is picked; PlayMenuSound(4) uses it too	DAT_008c8270
+46c360	data	g_mouseButtons	input/Input.h name (another worker); copied from 46c33c with g_clickButton in GetRawInput, cleared with it by FlushInput	INT_0086c360
+46be80	data	g_clickRegionY0	body: HitTestClickRegions compares y with it (>=) beside g_clickRegionX0	DAT_0086be80
+46bb60	data	g_clickRegionY1	body: HitTestClickRegions compares y with it (<) beside g_clickRegionX1	DAT_0086bb60
+4ea008	data	g_pInterfaceRoot	guess: the parent node of the plain black quad LoadIntroTavernScene makes (width of the screen + 2, 40 high)	INT_008ea008
+3263bc	data	g_screenId	corpus name ScreenId; the name other units use	ScreenId
+326a84	data	g_screenDepth	corpus name ScreenDepth; the name other units use	ScreenDepth
+3268f4	data	g_screenStack	body: the screen-state stack ScreenId is pushed on	DAT_007268f4
+327444	data	ms_uiObjects	engine: NiRefObject::ms_uiObjects, incremented by NiRefObject's inline constructor	LiveSceneObjects
+2c6f0	func	HitTestClickRegions	body: the first region of the click-region table holding (x in esi, y in edx), its id, else -1	FUN_0042c6f0
+2e730	func	PlayMenuSound	body: a switch over 0..14 playing interface sounds (UnkPlaySound1 / FUN_004889c0); 5 is the highlight sound 0x36	FUN_0042e730
+a2380	func	PlayUiSound	body: the same sounds as PlayMenuSound shifted by one (4 is the highlight sound 0x36)	FUN_004a2380
+881b0	func	DrawDialogFrame	body: the nine-piece dialog frame (pemf note); width in ecx, height in eax, then x, y	FUN_004881b0
+aef70	func	MeasureTextScaled	body: MeasureText(font in eax, 0 -> g_pDefaultFont) * g_interfaceWidth / g_windowWidth * (g_windowWidth * g_hudTextSize / 1024) * 0.01	FUN_004aef70
+1096b0	func	MeasureTextHeight	body: the font's line height (+4, font in edi) once per line of the text in ecx	FUN_005096b0
+bdca0	func	?Load@SceneModel@@QAEXPBDIPAVNiNode@@HHHHIHHHH@Z	body: SceneModel's loader: this in ecx, path in eax, flags in ebx; a .kfm / .nif path loads in the background, a texture or none makes a quad (FUN_004be3f0)	FUN_004bdca0
+baaa0	func	?GetRoot@SceneModel@@QAEPAVNiNode@@XZ	body: waits while the model's background load is pending, follows +0xbc on low object detail, returns +0x1c	FUN_004baaa0
+c0870	func	?SetUnk8000@SceneModel@@QAEX_N@Z	body: sets or clears flag 0x8000 of the model and of its +0xbc model	FUN_004c0870
+beee0	func	?SetLitNode@SceneModel@@QAEXPAVNiNode@@@Z	body: model in esi, node in ebx: flags |= 0x800, +0x58 = node, attaches each of the model's lights (+0x88) to the node	FUN_004beee0
+326638	data	g_playerName	GameGlobals.h (consolidation): the player's name record {gender, plural, String}; +8 is the characters	g_ssPlayerName
+325d98	data	g_bWorldLightsOn	battle/BattleSetup.h's name (another worker); no names row on record yet	CHAR_01h_00725d98
+326814	data	g_worldLightsStack	battle/BattleSetup.h's name (another worker); no names row on record yet	DAT_00726814
+326820	data	g_worldLightsDepth	battle/BattleSetup.h's name (another worker); no names row on record yet	INT_00726820

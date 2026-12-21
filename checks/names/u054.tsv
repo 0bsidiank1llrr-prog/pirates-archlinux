@@ -1,0 +1,17 @@
+77500	func	MoveBattleShip	body: helm from GetInputAxis(INPUT_AXIS_X, "Battle") / the joystick for side 0 or a3, turn rate, point-of-sail speed, the move unless IsLandAt, reef damage	FUN_00477500
+77cb0	func	FireCannon	IDA's name; body: picks the foe, leads it, fills one g_cannonBalls slot, starts the broadside and reload	FireCannon
+78410	func	CheckBattleShipsOnReef	body: the battle twin of sailing/FleetAndLandmarks' CheckShipsOnReef (same ranges, sound 70 on g_reefSound); FleetAndLandmarks calls it while g_bDrawingBattleMap	FUN_00478410
+78730	func	RunBattleShipAI	body: per enemy ship from DoShipBattleCore; returns the tactic ([ESP+0x14]) or -1 / -2	FUN_00478730
+32582c	data	g_battleTactics	body: signed char [3][3][3] indexed 9 * sails + 3 * crew + guns from 325839 (the centre, written each turn)	DAT_00725839
+4b99a8	data	g_framesSinceCannonFire	body: FireCannon zeroes it; DoShipBattleCore sets -500 and counts it up; the escape ranges subtract it	g_unkBattleTicks
+4cc198	data	g_shotModels	u016 loads "ABV shot ball002.nif", "ABV Shot Chain002.nif", "ABV shot Grape002.nif" into the three; FireCannon clones [selectedShotType]	g_unkCannonBallArr
+a62f0	func	PlayHelmSound	body (u073 corpus): sound 0x32 at the ship (side ECX, slot EAX) when the helm (ESI) leaves 0 or crosses it (EDI the old)	FUN_004a62f0
+a6490	func	PlayCannonBallSound	body (u073 corpus): sound 0x26 / 0x33 / 0x34 by shot type (EAX) on the 12-byte record (EBX), the NiPointer argument released	FUN_004a6490
+a6500	func	PlayBroadsideSound	body (u073 corpus): sound 0x3e / 0x3f / ... by cannonsLoaded / 2 and bronze cannon at the ship (EAX)	FUN_004a6500
+afe00	func	IsRichPrize	body (u078 corpus): ship in EAX; -1 -> false, else g_ships[].stock.gold / 500 > 1; DoShipBattleCore inlines the same test	FUN_004afe00
+dad10	func	ShowNumberedNodes	body (u097 corpus): recursive; strncmp(name, prefix, n), atoi of the rest outside [a4, a5] sets the cull bit (+0x20 & 1)	FUN_004dad10
+4bc47c	field	BattleShip.turnRate: int	body: heading += turnRate / 2 each frame (MoveBattleShip), eased towards the helm's rate	tilt
+4bc498	field	BattleShip.helm: int	body: -2..2 from the input axis * 2, the joystick, or the AI's clamp((course - heading) / 5 deg)	listTarget
+4bc49c	field	BattleShip.helmShown: int	DoShipBattleCore steps it towards helm * 16 and times hull animation 12 by it	list
+	enum	eBattleShipFlags.BSF_Astern = 4	body: MoveBattleShip clears it each frame and sets it while speed < 0
+	enum	eBattleTactic	body: RunBattleShipAI's GF_DebugMode debug text " Fire" " Board" " Flee" " Strike" " Escort" for 0..4

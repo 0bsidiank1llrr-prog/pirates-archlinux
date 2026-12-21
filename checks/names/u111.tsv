@@ -1,0 +1,84 @@
+#rva	kind	name	evidence	old name
+fa6c0	func	ReadTextLines	body: empties the struct2, then while Tell < GetLength reads a line (UTF-16 when the text file is wide, converted with %S), optionally unescapes it, appends it; returns the longest length	FUN_004fa6c0
+fa8b0	func	Thread::~Thread (deleting)	body: vtables 710994 / 710aac (member at +8), CloseHandle of the semaphore	FUN_004fa8b0
+fa8e0	func	Thread::Thread(int priority, unsigned int stackSize)	body: CreateSemaphoreA, CreateEventA, _beginthreadex(..., Thread::Entry, this, CREATE_SUSPENDED, &m_id), throw -1 on failure, SetPriority	FUN_004fa8e0
+fa9f0	func	Thread::StopAndWait	body + callers: the derived destructors (a12b0, ff2b0, 1193c0) call it: sets the stop flag, waits for the thread handle, tells the owner, closes the handles. Name a guess	FUN_004fa9f0
+faa90	func	Thread::ExitIfCurrent	body: if m_id == GetCurrentThreadId: state 3, Exit	FUN_004faa90
+faab0	func	Thread::Exit	body: once; tells the owner (vtable +0x14), OnExit (+8), on its own thread ReleaseSemaphore + SetEvent + ExitThread	FUN_004faab0
+fab20	func	Thread::Idle	body: on a running game thread WaitForSingleObject(stop event, 1) and exit when set, else SleepEx(1). Name a guess	FUN_004fab20
+fab70	func	Thread::SetPriority	body: switch -2..2 -> SetThreadPriority	FUN_004fab70
+fac10	func	Thread::Wait	body: WaitForMultipleObjects {stop event, handle} on a running game thread, else WaitForSingleObject	FUN_004fac10
+fac80	func	Thread::Entry	body: the _beginthreadex start routine (pushed in fa8e0)	FUN_004fac80
+fad30	func	TlsSlot::~TlsSlot (deleting)	body: TlsFree unless TLS_OUT_OF_INDEXES	FUN_004fad30
+fad60	func	Mutex::~Mutex (deleting)	body: CloseHandle; vtable 7109b0, constructed inline with CreateMutexA in fbf10	FUN_004fad60
+fad90	func	Mutex::Lock	body: Thread::Wait(handle, INFINITE) on a game thread, else WaitForSingleObject	FUN_004fad90
+fadc0	func	CsvTable::CsvTable(int rows, int columns, bool)	body: vtable 7109b4, rows x new String[columns]	FUN_004fadc0
+fae40	func	CsvTable::~CsvTable (deleting)	body	FUN_004fae40
+fae60	func	CsvTable::~CsvTable	body	FUN_004fae60
+faef0	func	CsvTable::Load	body: comma / CR LF / double-quote parser over a text file	FUN_004faef0
+fb190	func	CsvTable::Set	body: bounds-checked cell assign	FUN_004fb190
+fb1f0	func	CsvTable::Get	body: bounds-checked cell read	FUN_004fb1f0
+fb210	func	CueList::LoadCueFile	body: "CUE " magic (0x20455543), version 1, count, count x 24-byte cue points, qsort by position	FUN_004fb210
+fb400	func	CueList::LoadWaveCues	body: mmio RIFF/WAVE, fmt (sample rate), cue chunk; positions converted to ms	FUN_004fb400
+fb620	func	CompareCuePositions	body: qsort comparator on CuePoint.position	FUN_004fb620
+fb640	func	AssetMap::AssetMap(unsigned int hashSize)	body: inline NiTPointerMap (7109ec) + NiTPointerList (710a14) constructors	FUN_004fb640
+fb6a0	func	AssetMap::Clear(bool deleteAll)	body: deletes the entries, RemoveAll, deletes the folder strings	FUN_004fb6a0
+fb7c0	func	AssetMap::Find	body: path normalised, file name (or path under .\), lower case, CRC-32 (table 726c38, no final xor), GetAt	FUN_004fb7c0
+fb970	func	AssetMap::ScanFolder	body: recursive FindFirstFile over *.*, skips hidden/system, optional .FPK mount, an AssetEntry per file	FUN_004fb970
+fbd10	func	AssetMap::Add	body: size 0 -> deleted; same CRC: replaced when the names compare equal and (replace or newer by CompareFileTime)	FUN_004fbd10
+fbec0	func	FpkArchive_Destruct	body: FpkArchive_Close, Mutex and FileStream destructors inline	FUN_004fbec0
+fbf10	func	FpkArchive_Construct	body: FileStream and Mutex constructors inline, entries NULL, version 2	FUN_004fbf10
+fbf80	func	AssetMap::AddFolder	body: m_folders.AddTail inline	FUN_004fbf80
+fbfd0	func	AssetEntry_Destruct	body: frees an archive-name container (no trailing backslash; folder names belong to the map), path, name	FUN_004fbfd0
+fc0b0	func	AssetIndex::Mount	body + caller d4b00 (the AssetIndex constructor): scans both folders, starts a FileCopyJob (u112) when there are patterns	FUN_004fc0b0
+fc180	func	AssetIndex::UnmountAll	body: Clear(true), deletes every archive, RemoveAll	FUN_004fc180
+fc300	func	FpkArchive_DeletingDtor	body	FUN_004fc300
+fc360	func	AssetIndex::ScanArchives	body: ScanFolder(dir), then OpenArchive for each dir\*.FPK	FUN_004fc360
+fc690	func	AssetIndex::OpenArchive	body: new FpkArchive under its upper-case file name, FpkArchive_Open	FUN_004fc690
+fc7a0	func	AssetIndex::Refresh	body + caller fe9c0 (the FileCopyJob): Add(entry, true); an .FPK is closed and reopened	FUN_004fc7a0
+fc970	func	AssetIndex::FindArchive	body: archive by the entry's container name	FUN_004fc970
+fca80	func	AssetMissing	body + callers (NiSourceTexture::LoadBinary, NiBltSource::LoadBinary, NiD3DXEffectFactory...): !AssetExists; engine code calls it directly, so it stands in for an engine or CRT file test	FUN_004fca80
+fcaa0	func	AssetFile::Create	body: new(8) + constructor; the shape of NiFile::FILECREATEFUNC (name, OpenMode, buffer size); thunk at fcad0	FUN_004fcaa0
+fcae0	func	AssetFile::AssetFile	body: vtable 710a38, new AssetStream (0x30, vtable 6f583c), opened with NiFile mode + 1	FUN_004fcae0
+fcb60	func	AssetFile::~AssetFile (deleting)	body	FUN_004fcb60
+fcba0	func	AssetFile::operator bool	body: forwards to stream slot 6 (IsOpen); vtable order is NiFile's (bool, Read, Write, Seek)	FUN_004fcba0
+fcbb0	func	AssetFile::Seek	body: stream slot 7	FUN_004fcbb0
+fcbc0	func	AssetFile::Read	body: stream slot 8	FUN_004fcbc0
+fcbd0	func	AssetFile::Write	body: stream slot 9	FUN_004fcbd0
+326c24	data	g_threadSlot	body: TlsSlot object (vtable at 726c24, index at 726c28); every TLS access in the unit reads 726c28	PTR_PTR_00726c24
+4cacf4	data	g_firstThread	body: fa8e0 stores the first Thread constructed	DAT_008cacf4
+4cacf8	data	g_assetsByPath	body: fb7c0 / fb970 switch between file-name and relative-path entry names	DAT_008cacf8
+326c14	data	g_emptyContainerName	body: fc7a0 uses it for an entry without a container: a String holding g_emptyStr	PTR_g_emptyStr_00726c14
+326c38	data	g_assetNameCrc	body: the CRC-32 table fb7c0 hashes names with (core/VirtualStream's Crc32Table)	DAT_00726c38
+3149ac	data	__TI1H	body: the ThrowInfo of throw -1 (an int)	DAT_007149ac
+310994	data	??_7Thread@@6B@	body: fa8e0 / fa8b0	PTR_FUN_00710994
+310aac	data	??_7Semaphore@@6B@	body: fa8e0 / fa8b0, the member at Thread+8 (core/VirtualStream calls it OwnedHandle)	PTR_FUN_00710aac
+3109ac	data	??_7TlsSlot@@6B@	body: fad30	PTR_FUN_007109ac
+3109b0	data	??_7Mutex@@6B@	body: fad60 / fbf10	PTR_FUN_007109b0
+3109b4	data	??_7CsvTable@@6B@	body: fadc0 / fae60	PTR_FUN_007109b4
+310a38	data	??_7AssetFile@@6B@	body: fcae0 / fcb60	PTR_FUN_00710a38
+e6420	func	?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUAssetEntry@@@@QAEXXZ	identification: NiTMapBase<NiTPointerAllocator<unsigned int>, K, V>::RemoveAll (Gamebryo template, one body for every instantiation: ClearValue / DeleteItem are virtual). Decorated so the gate resolves this unit's calls	stringint_map_clear
+e6420	func	?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAUFpkArchive@@@@QAEXXZ	identification: the same RemoveAll, string-keyed instantiation	stringint_map_clear
+11bfc0	func	?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUAssetEntry@@@@QBE_NIAAPAUAssetEntry@@@Z	identification: NiTMapBase::GetAt (Gamebryo template, one body for all instantiations)	map_strint_lookup
+11bfc0	func	?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAUFpkArchive@@@@QBE_NPBDAAPAUFpkArchive@@@Z	identification: the same GetAt, string-keyed	map_strint_lookup
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUAssetEntry@@@@QAEXIPAUAssetEntry@@@Z	identification: NiTMapBase::SetAt (Gamebryo template, one body for all instantiations)	FUN_00524e90
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAUFpkArchive@@@@QAEXPBDPAUFpkArchive@@@Z	identification: the same SetAt, string-keyed	FUN_00524e90
+117f90	func	NiTPointerListBase::RemovePos	identification: removes the item at pos, advances pos, returns the element (Gamebryo template); fb6a0 calls it to empty the folder list	FUN_00517f90
+4b0b90	proto	void FUN_004b0b90(unsigned int capacity, struct2* list)	caller fa6c0: EAX = count + grow step, pushes the struct2; the header's int a2 is the list	void FUN_004b0b90(unsigned int a1, int a2)
+4b0df0	proto	void FUN_004b0df0(struct2* list, unsigned int index, String* item)	caller fa6c0: ESI = list, EDI = index (the old count), pushes &line	unsigned int FUN_004b0df0(void** a1)
+4b0fa0	proto	bool FUN_004b0fa0(String* a, String* b)	caller fbd10: EAX = &existing->name, ECX = &new->name, result tested as a bool (an equality test of the two names)	char FUN_004b0fa0()
+4b9650	proto	void FUN_004b9650(struct2* list)	caller fa6c0: EBX = the line list, called before any line is read (empties it)	int FUN_004b9650()
+476050	proto	String FUN_00476050(const String* s, int count)	callers fb970 (and the same code inline in fc360): EDI = source, ESI = result, ECX = count: String::Left	int FUN_00476050(unsigned int a1)
+fe5e0	proto	Thread* FileCopyJob_Construct(void* job, void* assetIndex, const char* sourceDir, const char* destDir, const char* patterns, const char* virtualRoot, bool deleteWhenDone)	caller fc0b0: the result's +0x18 / +0x24 / +0x2c are Thread's (start lock, resumed bit, handle); FileCopyJob derives from Thread	FileCopyJob* FileCopyJob_Construct(FileCopyJob* job, ...)
+	type	Thread	body: vtable 710994, 0x34 bytes; subclasses at 70ab5c (u071 a12b0) and the FileCopyJob (u112)
+	type	Mutex	body: vtable 7109b0 {vtable, HANDLE}
+	type	Semaphore	body: vtable 710aac {vtable, HANDLE} at Thread+8
+	type	TlsSlot	body: vtable 7109ac {vtable, DWORD index}
+	type	CsvTable	body: vtable 7109b4, 0x14 bytes
+	type	CueList / CuePoint	body: {count, points}; CuePoint is the RIFF cue point (24 bytes)
+	type	AssetMap	body: NiTPointerMap<unsigned int, AssetEntry*> (vtable 7109ec) + NiTPointerList<String*> (vtable 710a14), 0x20 bytes; no vtable of its own
+	type	AssetIndex	body: AssetMap + NiTStringPointerMap<FpkArchive*> at +0x20 (vtable 70c100, m_bCopy = 1), 0x34 bytes; constructed by d4b00 (u095)
+	type	AssetFile	body: vtable 710a38, 8 bytes {vtable, AssetStream*}; slots in NiFile order
+	field	Thread.m_unk24Bit1	guess: bit 1 of the byte at +0x24, set by the constructor, never read here
+	field	Thread.Unk4	guess: virtual slot 4, the base returns false (aaef0)
+	field	CsvTable.m_unk4	guess: a constructor flag stored at +4, not read here

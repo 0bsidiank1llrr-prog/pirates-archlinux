@@ -1,0 +1,16 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?Free@?$SoundPool@VSharedSoundData@@@@QAEXXZ	12bfb0	open	small			low	-0(comparedx4,storedx12): via FUN_0052be00
+?Free@?$SoundPool@VSound2D@@@@QAEXXZ	12c060	match	small			low	0 11/10 (comparedx5,storedx6 | comparedx4,storedx6)
+?Grow@?$SoundPool@VSound2D@@@@QAE_NI@Z	12ba00	inlined+	float		1	low	1.0 folded away on one side
+?Grow@?$SoundPool@VSound2D@@@@QAE_NI@Z	12ba00	inlined+	float			low	-0.5: via FUN_0052be40
+?Grow@?$SoundPool@VSound2D@@@@QAE_NI@Z	12ba00	inlined+	small			low	0 8/73 (comparedx2,storedx6 | comparedx7,storedx66)
+?Init@SharedSoundData@@UAE_NHHHPBD@Z	12ca50	inlined	vtable		PTR_FUN_006f583c	low	also stored by FUN_0052cf90
+?Init@SharedSoundData@@UAE_NHHHPBD@Z	12ca50	inlined	small			low	0 10/9 (comparedx9,pushed | comparedx9)
+?Init@SharedSoundData@@UAE_NHHHPBD@Z	12ca50	inlined	args			low	constant on one side only: FUN_004f4b20#0 ours(*, 1, 0, 0x8000) orig(*, 1, *, 0x8000)
+?LoadSoundVariants@SharedSoundData@@CAXPBD0PAUSoundMemory@@H@Z	12cf90	open	vtable	FileStream	stream	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?LoadSoundVariants@SharedSoundData@@CAXPBD0PAUSoundMemory@@H@Z	12cf90	open	vtable			low	counts ours/original: PTR_FUN_006f583c 3/4
+?LoadSoundVariants@SharedSoundData@@CAXPBD0PAUSoundMemory@@H@Z	12cf90	open	small			low	0 6/7 (comparedx5,pushed | comparedx6,pushed); -16(stored): via FUN_00529b00
+?Reset@Sound2DParams@@QAEXXZ	12bea0	match	small			low	0 13/21 (storedx13 | storedx21)
+?Reset@Sound3DSettings@@QAEXXZ	12bc70	match	float			low	counts ours/original: -1 1/3, 1 1/3
+?Reset@Sound3DSettings@@QAEXXZ	12bc70	match	small			low	0 13/11 (storedx13 | storedx11)
+?Start@SoundGroup@@QAEXHM@Z	12c170	open	small			low	1 3/4 (compared,storedx2 | compared,regarg,storedx2)

@@ -1,0 +1,4 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?DrawDialogFrame@@YAXHHHH@Z	881b0	inlined+	small			low	0 15/21 (pushedx15 | pushedx21); 16 24/18 (pushedx24 | pushedx18); 31 12/6 (pushedx12 | pushedx6); 32 8/14 (comparedx2,pushedx6 | comparedx2,pushedx12)
+?DrawHudPanel@@YAXHHHHH@Z	884a0	inlined+	small	31(pushedx6)		medium	
+?DrawHudPanel@@YAXHHHHH@Z	884a0	inlined+	small			low	0 15/21 (pushedx15 | pushedx21); 16 18/12 (pushedx18 | pushedx12); 32 6/12 (pushedx6 | pushedx12)

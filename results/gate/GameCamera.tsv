@@ -1,0 +1,59 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$NiRect@M@@QAE@MMMM@Z		unclaimed						
+??0D3DXVECTOR3@@QAE@MMM@Z		unclaimed						
+??0GameCamera@@QAE@M@Z	ff360	match	0.870	58/57				
+??0NiMatrix3@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??4?$NiPointer@VNiNode@@@@QAEAAV0@PAVNiNode@@@Z		unclaimed						
+??4?$NiPointer@VNiRenderer@@@@QAEAAV0@PAVNiRenderer@@@Z		unclaimed						
+??B?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??DNiPoint3@@QBE?AV0@M@Z		unclaimed						
+??DNiPoint3@@QBEMABV0@@Z		unclaimed						
+??GNiPoint3@@QBE?AV0@ABV0@@Z		unclaimed						
+??HNiPoint3@@QBE?AV0@ABV0@@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_GGameCamera@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?Animate@GameCamera@@QAEXM@Z	ff6b0	match	0.597	110/111				
+?AttachScene@GameCamera@@QAEXPAVNiNode@@@Z	ff450	match	0.571	39/38		~+0x4		
+?CenterCameraOn@@YAXPAVNiCamera@@ABVNiPoint3@@@Z	ff810	match	0.197	34/37				
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?Distance@NiPlane@@QBEMABVNiPoint3@@@Z		unclaimed						
+?Dolly@GameCamera@@QAEXM@Z	ff5f0	match	0.607	28/28		~-0x5c		
+?GetCameraFov@@YAMPAVNiCamera@@@Z	ff4c0	match	0.842	28/29				
+?GetCameraProjectionMatrix@@YAXPAVNiCamera@@PAUD3DXMATRIX@@@Z	ff9a0	match	0.966	29/29		~-0x8		
+?GetCameraSeaPoint@@YA?AVNiPoint3@@PAVNiCamera@@@Z	ff890	match	0.330	40/51		~+0x5c		
+?GetCameraViewMatrix@@YAXPAVNiCamera@@PAUD3DXMATRIX@@@Z	ff930	open	0.319	38/31		-0x110 ~-0x4		
+?GetCol@NiMatrix3@@QBEXIAAVNiPoint3@@@Z		unclaimed						
+?GetCullingPlanes@NiCamera@@QAEPAVNiPlane@@XZ		unclaimed						
+?GetRTTI@NiCamera@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRotate@NiAVObject@@QBEABVNiMatrix3@@XZ		unclaimed						
+?GetTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetViewFrustum@NiCamera@@QBEABVNiFrustum@@XZ		unclaimed						
+?GetWorldTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetWorldUpVector@NiCamera@@QBEABVNiPoint3@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsBoundVisible@@YA_NPAVNiCamera@@ABVNiBound@@@Z	ffa00	match	0.337	58/43		~+0x1 ~+0x41		
+?SetCameraClipPlanes@@YAXPAVNiCamera@@MM@Z	ff590	match	0.645	32/30		~-0x8		
+?SetCameraFov@@YAXPAVNiCamera@@MM@Z	ff510	match	0.692	40/38		~-0x8		
+?SetRenderer@NiCamera@@QAEXPAVNiRenderer@@@Z		unclaimed						
+?SetRotate@NiAVObject@@QAEXABVNiMatrix3@@@Z		unclaimed						
+?SetScene@NiCamera@@QAEXPAVNiNode@@@Z		unclaimed						
+?SetTranslate@NiAVObject@@QAEXABVNiPoint3@@@Z		unclaimed						
+?SetViewFrustum@NiCamera@@QAEXABVNiFrustum@@@Z		unclaimed						
+?SetViewPort@NiCamera@@QAEXABV?$NiRect@M@@@Z		unclaimed						
+?TakeStep@GameCamera@@SAMPAMMM@Z	ff650	match	0.870	35/34				
+?WhichSide@NiBound@@QBEHABVNiPlane@@@Z		unclaimed						

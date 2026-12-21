@@ -1,0 +1,32 @@
+70db80	type	PiratesTextFormatter	vtable 70db80 (4 slots: ce080, ce3d0, ce640, ce5c0, overriding TextFormatter's 70db70), stored by g_textFormatter's static initialiser 2bb360 after the base constructor
+ce080	func	?GetLanguageCode@PiratesTextFormatter@@UAE?AV?$BasicString@D@@XZ	vtable 70db80 slot 0 (the base's GetLanguageCode slot): "_" + the base's code, upper case; "_ENU" for Canadian English	GetLanguageFileSuffix
+ce190	func	?ParseNameRecord@@YAXPBV?$BasicString@D@@PAUNameRecord@@@Z	body: text before the last comma into the record, M / F / N and S / P marks after it; NameTables' callers	FUN_004ce190
+ce3d0	func	?OnTextFormatted@PiratesTextFormatter@@UAEXPAV?$BasicString@D@@@Z	vtable 70db80 slot 1; body: the 32 word swaps and "Shiver me timbers! " etc. when 4cac15 is set, ", eh?" in Canadian English	FUN_004ce3d0
+ce5c0	func	?SelectDefaultLanguage@PiratesTextFormatter@@UAEX_N@Z	vtable 70db80 slot 3; calls the base's (f5bd0), GetLocalTime month 9 day 19	FUN_004ce5c0
+ce640	func	?GetStringTableName@PiratesTextFormatter@@UAEXHPAV?$BasicString@D@@@Z	vtable 70db80 slot 2; empty for language 6, else the base's (f5db0)	FUN_004ce640
+ce670	func	??1TextFormatter@@QAE@XZ	body: base vtable 70db70, Reset (f74e0), the two strings and four NiTArrays; called by g_textFormatter's atexit thunk 2bf060	FUN_004ce670
+4cac15	data	g_bTalkLikeAPirateDay	set by ce5c0 on 19 September (Talk Like a Pirate Day) in an English language; ce3d0's pirate speech, duel's sword	g_bUnkFencingSword
+4e9e58	data	s_pirateWords	String[32] built by the static initialiser 2baf80 ("I be" ... ); ce3d0's replacements	DAT_008e9e58
+4e9ed8	data	s_plainWords	String[32] built by the static initialiser after it ("I'm" ... ); ce3d0's searched words	DAT_008e9ed8
+ce700	func	??_G?$NiTArray@H@@UAEPAXI@Z	engine template: vtable 7106a8 (NiTArray<int>), delete[] m_pBase, delete this when flag 1; not transcribed	FUN_004ce700
+cd340	func	?DecodePcx@@YA_NPBEH@Z	body: PCX header checks (10, version >= 5, RLE, 8 bits, 1 plane, palette marker 12 before the last 768 bytes), RLE to RGBA with index 0xff transparent	FUN_004cd340
+cd5d0	func	?LoadPcx@@YA_NPBD@Z	body: AssetStream open / length / read, DecodePcx	FUN_004cd5d0
+cd6d0	func	?CreatePcxTexture@@YAPAVNiTexture@@PBDHHPAH1@Z	body: LoadPcx, cut (x, y, *width, *height) into a power-of-two RGBA32 NiPixelData, NiSourceTexture::Create; cddf0's .PCX	FUN_004cd6d0
+cd860	func	?CreateTgaTexture@@YAPAVNiTexture@@PBDHHPAH1@Z	body: NiImageConverter ReadImageFile, the same cut and padding in the image's format; cddf0's .TGA	FUN_004cd860
+cda50	func	?CreateSnapshotTexture@@YAPAVNiTexture@@HH@Z	body: RenderTexture drawn by d1240, GetRenderTargetData into a NiBltSource surface, BGRA to RGBA; cddf0's SNAP names; empty.dds when the render texture fails	FUN_004cda50
+cdc50	func	?CreateScreenShotTexture@@YAPAVNiTexture@@PAVNiPixelData@@HH@Z	body: point-samples the renderer's TakeScreenShot pixel data to width x height RGBA32; cddf0's SHOT	FUN_004cdc50
+cddf0	func	?LoadInterfaceTexture@@YAPAVNiTexture@@PBDHHPAH1@Z	body: SNAP / SNAPALL / SNAPWITHMENUS / SHOT, then by extension .PCX / .TGA / .DDS (LoadTexture); 36 callers pass interface image names	FUN_004cddf0
+4c95e0	data	s_pcxLeft	DecodePcx: the opaque pixels' left bound less 1; written only	DAT_008c95e0
+4c95e4	data	s_pcxTop	DecodePcx: the first row with an opaque run; written only	DAT_008c95e4
+4c95e8	data	s_pcxRight	DecodePcx: the right bound less 1; written only	DAT_008c95e8
+4c95ec	data	s_pcxBottom	DecodePcx: the last row with an opaque run; written only	DAT_008c95ec
+4c95f0	data	s_pcxHeight	DecodePcx: yMax - yMin + 1; CreatePcxTexture reads it	DAT_008c95f0
+4c95f4	data	s_pcxWidth	DecodePcx: xMax - xMin + 1; CreatePcxTexture reads it	DAT_008c95f4
+4c95f8	data	s_pcxPixels	DecodePcx: new[] width * height * 4 RGBA; CreatePcxTexture copies and frees it	PTR_008c95f8
+4ca9b8	data	g_bSnapshotTaken	cddf0 sets it to 1 after SNAP / SNAPWITHMENUS; no reads in the image	DAT_008ca9b8
+139210	func	??0NiPixelData@@QAE@IIABVNiPixelFormat@@I@Z	engine: NiPixelData(width, height, format, mipmap levels)	NiPixelData::NiPixelData
+139cc0	func	?Create@NiSourceTexture@@SAPAV1@PAVNiPixelData@@AAVFormatPrefs@NiTexture@@@Z	engine: NiSourceTexture::Create from pixel data, pushed with ms_kDefaultPrefs	NiSourceTexture::Create
+14b1a0	func	?Create@NiBltSource@@SAPAV1@PAVNiPixelData@@@Z	engine: NiBltSource::Create(NiPixelData*)	NiBltSource::Create
+327484	data	?RGBA32@NiPixelFormat@@2V1@B	engine: the format the interface textures' NiPixelData are made in	DAT_00727484
+ce730	func	?BenchmarkSystem@@YAXXZ	IDA name; body: four governor studies and 16 copies drawn with the town sneak passes and timed; > 5000 ms or pixel shaders below 1.0: g_bIsSlowMachine, low water / object detail	BenchmarkSystem
+1c28d0	func	?PerformPrecache@NiDX9Renderer@@QAEXXZ	engine: called on kRendererPtr after PrecacheGeometryTree (docs/engine_changes.md lists 1c28d0 as PerformPrecache)	FUN_005c28d0

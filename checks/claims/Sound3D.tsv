@@ -1,0 +1,77 @@
+#symbol	rva	note
+??_GSoundObject@@UAEPAXI@Z	131a10	root deleting dtor (vtable 313268 slot 5)
+??0Sound3D@@QAE@XZ	131a30	this in EDI
+??_GSound3D@@UAEPAXI@Z	131aa0	slot 5
+??1Sound3D@@UAE@XZ	131ac0	
+?OpenSample@Sound3D@@AAE_NXZ	131b30	this in ESI
+?GetPlacement@Sound3D@@AAE?AVNiPoint3@@HM@Z	131bb0	switch on ePositionType, recursive for Random / Rears
+?Update@Sound3D@@UAEXM@Z	131db0	slot 6
+?SetParams@Sound3D@@UAE_NPBX@Z	131e10	slot 43
+??4Sound3DParams@@QAEAAU0@ABU0@@Z	131e50	compiler-generated; this in EBX
+?Clear@Sound3D@@UAEXXZ	131f10	slot 40
+?Destroy@Sound3D@@UAEXXZ	131f60	slot 0
+?Init@Sound3D@@UAE_NPBD@Z	131f90	slot 2
+?Open@Sound3D@@UAE_NPBD@Z	131ff0	slot 41
+?GetListenerDistanceSquared@Sound3D@@AAEMXZ	132230	this in ESI
+?Shutdown@Sound3D@@UAE_NXZ	132290	slot 3
+?Play@Sound3D@@UAE_NXZ	132300	slot 7
+?Halt@Sound3D@@UAE_NXZ	1323f0	slot 11
+?Pause@Sound3D@@UAE_NXZ	132450	slot 8
+?Restart@Sound3D@@UAE_NXZ	1324c0	slot 10
+?ServiceStream@Sound3D@@UAE_NXZ	132510	slot 9
+?Stop@Sound3D@@UAEX_N@Z	132530	slot 23
+?OnEnd@Sound3D@@UAEXXZ	132570	slot 21
+?IsPlaying@Sound3D@@UAE_NXZ	1325c0	slot 16
+?IsPaused@Sound3D@@UAE_NXZ	132610	slot 17
+?IsLooping@Sound3D@@UAE_NXZ	132620	slot 18 (also Sound2D slot 18)
+?SetLoop@Sound3D@@UAE_N_NH@Z	132630	slot 19
+?GetParams@Sound3D@@UAE_NPAX@Z	132690	slot 44
+?SetSettings@Sound3D@@UAE_NPBX@Z	1326b0	slot 45
+?GetSettings@Sound3D@@UAE_NPAX@Z	132740	slot 46
+?GetDataSize@Sound3D@@UAEKXZ	132760	slot 20
+?SetVolume@Sound3D@@UAE_NM_N@Z	132780	slot 24
+?GetVolume@Sound3D@@UAE_NPAM@Z	132800	slot 25
+?GetMixVolume@Sound3D@@AAEMXZ	132810	this in EAX
+?UpdateVolume@Sound3D@@UAEXXZ	1328f0	slot 47
+?SetScript3D@Sound3D@@UAEXPAUScript3D@@@Z	132940	slot 59
+?GetScript3D@Sound3D@@UAEPAUScript3D@@XZ	132950	slot 60
+?ApplyScript@Sound3D@@UAEXXZ	132960	slot 61
+?UpdateDelay@Sound3D@@UAEXM@Z	1329a0	slot 62
+?RandomizeVolume@Sound3D@@UAEXXZ	132b50	slot 63
+?RandomizePitch@Sound3D@@UAEXXZ	132be0	slot 64
+?RandomizePlacement@Sound3D@@UAEXXZ	132c60	slot 65
+?Move@Sound3D@@AAEXM@Z	132ed0	this in ESI
+?RandomizeDistances@Sound3D@@UAEXXZ	132fd0	slot 66
+?GetFadeState@Sound3D@@UAEHXZ	1330f0	slot 12
+?UpdateFade@Sound3D@@UAEMM@Z	133100	slot 13
+?FadeOut@Sound3D@@UAE_NMMMM@Z	133120	slot 14
+?FadeIn@Sound3D@@UAE_NMMMM@Z	1331c0	slot 15
+?SetPitch@Sound3D@@UAE_NH@Z	133260	slot 26
+?GetPitch@Sound3D@@UAE_NPAH@Z	1332a0	slot 27; merged into 133260 by Ghidra
+?GetBaseRate@Sound3D@@UAE_NPAH@Z	1332b0	slot 28
+?GetVolumeScale@Sound3D@@UAEMXZ	1332d0	slot 29
+?SetVolumeScale@Sound3D@@UAEXM@Z	1332e0	slot 30
+?GetPriority@Sound3D@@UAEMXZ	1332f0	slot 42
+?SetPosition3D@Sound3D@@UAE_NABVNiPoint3@@@Z	133310	slot 48
+?GetPosition3D@Sound3D@@UAE_NPAVNiPoint3@@@Z	133380	slot 49
+?FollowNode@Sound3D@@UAEXXZ	1333a0	slot 50
+?SetSpeed@Sound3D@@UAE_NM@Z	1333c0	slot 51
+?GetSpeed@Sound3D@@UAE_NPAM@Z	1333d0	slot 52
+?UpdateVelocity@Sound3D@@AAEXM@Z	1333e0	this in ESI
+?SetDistances@Sound3D@@UAE_NMM@Z	133490	slot 53
+?GetDistances@Sound3D@@UAE_NPAM0@Z	133510	slot 54
+?SetCone@Sound3D@@UAE_NHHM@Z	133530	slot 55
+?GetCone@Sound3D@@UAE_NPAH0PAM@Z	1335c0	slot 56; merged into 133530 by Ghidra
+?SetOrientation@Sound3D@@UAE_NABVNiPoint3@@0@Z	1335e0	slot 57
+?GetOrientation@Sound3D@@UAE_NPAVNiPoint3@@0@Z	133680	slot 58
+?GetPosition@Sound3D@@UAEHXZ	1336c0	slot 33
+?SetPosition@Sound3D@@UAE_NH@Z	133700	slot 34
+?GetVolumeFlag@Sound3D@@UAE_NXZ	133740	slot 35
+?SetVolumeFlag@Sound3D@@UAEX_N@Z	133750	slot 36
+?HasFlags@Sound3D@@UAE_NH@Z	133760	slot 37
+?AddFlags@Sound3D@@UAEXH@Z	133770	slot 38; merged into 133760 by Ghidra
+?RemoveFlags@Sound3D@@UAEXH@Z	133790	slot 39
+??RSound3DLess@@QBE_NPAVSound3D@@0@Z	1337b0	a in ESI, b in EBX
+?IsFinished@Sound3D@@UAE_NXZ	133950	slot 22
+?IsInitialised@Sound3D@@UAE_NXZ	133960	slot 4
+?HasParams@Sound3D@@UAE_NXZ	133970	slot 1

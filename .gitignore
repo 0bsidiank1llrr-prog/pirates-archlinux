@@ -1,0 +1,65 @@
+__pycache__/
+*.pyc
+
+# Acquired inputs (SDKs, toolchains, archives)
+/artifacts/
+
+# The game itself: the retail install the tooling reads (the retail05 exe, Assets/ with the pack archives that
+# tools/fpk/unfpk.py reads, unpacked/ that it writes). Anyone's own install has it; it is not ours to publish.
+/Assets/
+/unpacked/
+/custom/
+/Support/
+/miles/
+/Pirates!.exe
+/ChallengePack.exe
+/Mss32.dll
+/binkw32.dll
+/msvcp71.dll
+/msvcr71.dll
+/readme.htm
+/*.url
+
+# Build output and everything regenerable (the Ghidra project lives in build/ghidra)
+/build/
+# macos/run.sh links these from dist/ into the game folder
+/KeyMap_WASD.ini
+/pirates64_assets
+/out/
+/bin/
+# tools/modern/c4244.py's temporary copy of the project (it deletes it after each run)
+/pirates.c4244.vcxproj
+
+# Decompiler / RE tool project files
+# (idb is tracked — it's our annotated starting state; the .id0/.id1/.id2/.nam/.til
+# files are transient IDA working state when the database is open, regeneratable
+# from the idb on save, no point tracking)
+*.gpr
+*.rep/
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.bndb
+ghidra_*/
+.idea/
+
+# IDE / editor cruft
+.vs/
+.vscode/*.vcxproj.user
+*.suo
+*.user
+pirates.user.props
+
+# OS junk
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Personal Claude overrides (project-scoped, never commit)
+.claude/settings.local.json
+
+# Release staging and archives (python build.py --package)
+/release/

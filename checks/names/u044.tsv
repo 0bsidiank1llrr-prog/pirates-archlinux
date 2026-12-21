@@ -1,0 +1,18 @@
+612b0	func	SailingRender	body: the overworld frame (camera, flagship model, ship labels / hails / warning shots, wind, telescope view, weather, DrawMapCells, sea and town music); its one caller passes NULL, true	SailingRender
+d9d40	func	?PlaceCamera@SpyGlass@@QAEXHHHHHHH@Z	body: as FUN_004ad0c0 for the object's camera (+4): position, Y/Z/X rotation, fov, each cached at +0x24..+0x3c	FUN_004d9d40
+325608	data	g_cameraZoomTarget	SailingRender eases g_cameraZoom toward 2/3 of it (StepTurnRate); u048 6b9f5 writes it	INT_00725608
+325688	data	g_cameraZoomAcceleration	StepTurnRate's acceleration for the zoom	INT_00725688
+4b98dc	data	g_cameraZoomRate	StepTurnRate's rate for the zoom	INT_008b98dc
+4b98e0	data	g_cameraZoom	the zoom, at least 100; camera distance = zoom * 3 / 2 * divisor / 2 + level offset	INT_008b98e0
+477518	data	g_cameraTurnRate	StepTurnRate's rate for g_sailingCameraHeading	INT_00877518
+4b998c	data	g_unusedSailingReset	set to 16 each frame with g_sailingFrameMarker; not read here	INT_008b998c
+4ca9f0	data	g_bHoldTimeOfDay	while clear the sailing light's hhmm eases to 1200	CHAR_00h_008ca9f0
+4b996c	data	g_bReseedStorm	when set the storm slot is put 8 cells east of the flagship and the flag cleared	storm_seed.flag
+4c81f8	data	g_stormRadius	storm model root scale * world bound radius * 0.5 after each draw	FLOAT_008c81f8
+4c81fc	data	g_prevTownMusicVariant	g_townMusicVariant of the last frame (a change stops the town ambience music)	INT_008c81fc
+4ca9c8	data	g_lastHailTick	g_sailingFrameCount of the last hail sound (10 / 11) from a ship	INT_008ca9c8
+4ccb58	data	g_stormModel	u016 loads "stormcloud_sound.kfm"; drawn at the storm slot	kStormPrefab
+4ee1fc	data	?s_zoomLevelOffset@?BE@??SailingRender@@YAXHHP6AXXZ_N@Z@4HA	function static (guard 4ee200): eases to g_zoomLevel * 500	INT_008ee1fc
+4ee200	data	?$S3@?BE@??SailingRender@@YAXHHP6AXXZ_N@Z@4IA	s_zoomLevelOffset's guard	INT_008ee200
+4c8230	data	g_rumbleSound	the audio lane's name (audio/AudioControl.h); SailingRender plays script 0x69 on it as the storm comes back ahead of the flagship	DAT_008c8230
+4c8244	data	g_townAmbienceMusic	the audio lane's name; the town ambience music handle (SailingRender: PlayMusicIfIdle script 0x5f, SetMusicVolume)	DAT_008c8244

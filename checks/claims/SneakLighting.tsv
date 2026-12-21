@@ -1,0 +1,17 @@
+?AttachSneakShader@@YA_NPBDIPAVNiAVObject@@@Z	db3d0	
+?SneakLightShaderName@@YAPBDI@Z	db570	count in EAX
+??0SneakShadows@@QAE@XZ	db5d0	this in ESI
+??1SneakShadows@@QAE@XZ	db7e0	this in EBX
+?LoadGroundFog@SneakShadows@@QAEXXZ	db8b0	
+?SetLightLevels@SneakShadows@@QAEXMMM@Z	db9a0	this in EAX
+?SetLightConstants@SneakShadows@@QAEXII@Z	dba00	this in EDI, light in ESI, slot in EBX
+?UpdateLanterns@SneakShadows@@QAEXXZ	dbba0	
+?SetModelLights@SneakShadows@@QAEIPAVSceneModel@@@Z	dbda0	model in EAX
+?SetShaderConstants@SneakShadows@@QAEXXZ	dbec0	this in EAX
+?AttachShaderTree@SneakShadows@@QAE_NPBDPAVNiAVObject@@@Z	dc090	
+?AddStaticModel@SneakShadows@@QAEXPAVSceneModel@@@Z	dc190	model in EAX
+?Render@SneakShadows@@QAEXXZ	dc390	this in EAX
+?RenderDepthPass@SneakShadows@@QAEXXZ	dc3f0	this in ESI
+?RenderLitPass@SneakShadows@@QAEXXZ	dc5a0	
+?ClearFrameLists@SneakShadows@@QAEXXZ	dcbf0	this in EAX
+?Enable@SneakShadows@@QAEX_N@Z	dccd0	

@@ -1,0 +1,12 @@
+#symbol	rva	note
+?CreateDaughterModel@@YAPAVSceneModel@@HHHH@Z	82ca0	was FUN_00482ca0
+?BeginTownScene@@YAXHH@Z	82e60	was FUN_00482e60
+?RedressTownScenePlayer@@YAXHH@Z	83b70	was UnkShowPromotion
+?EndTownScene@@YAXXZ	83ca0	was FUN_00483ca0
+?SetTavernLighting@@YAXH@Z	840f0	was FUN_004840f0
+?PlayTownSceneAnimation@@YAXH@Z	841b0	was FUN_004841b0
+?SetTownSceneText@@YAHPBDH@Z	842d0	was FUN_004842d0
+?DrawTownSceneCharacters@@YAIXZ	842f0	was FUN_004842f0
+?DrawTownScene@@YAIXZ	84bd0	was FUN_00484bd0
+?SetUpStudyFloorReflection@@YAXXZ	811d0	u056 range (left by the battle lane)
+?DrawStudyFloorReflection@@YAXXZ	81280	u056 range (left by the battle lane)

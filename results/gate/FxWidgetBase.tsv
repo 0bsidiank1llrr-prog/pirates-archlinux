@@ -1,0 +1,94 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$NiRect@M@@QAE@MMMM@Z		unclaimed						
+??0FxBoundingBox@@QAE@ABVNiPoint3@@0@Z		unclaimed						
+??0FxWidget@@QAE@PBD0MMMMPAV0@@Z	106e60	inlined+	0.681	283/240	-FUN_00507520	~-0x14		also -FUN_00507520; ins 283/240, expected -27
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1FxWidget@@UAE@XZ	1071f0	match	0.926	27/27				
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??B?$NiPointer@VNiObject@@@@QBEPAVNiObject@@XZ		unclaimed						
+??C?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??GNiPoint3@@QBE?AV0@ABV0@@Z		unclaimed						
+??HNiPoint3@@QBE?AV0@ABV0@@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_GFAnimation@@QAEPAXI@Z		unclaimed						
+??_GFxWidget@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?AttachLights@FxWidget@@QAEXPAVNiNode@@0@Z	107ac0	inlined	0.987	76/76	+FUN_00507ac0			
+?AttachTo@FxWidget@@QAEXPAV1@@Z	107520	match	0.833	33/27		~+0x4		
+?AttachWidget@FxWidget@@UAEXPAV1@@Z	b9720	inlined+	0.108	4/33	-FUN_00503fb0 -FUN_00504070 -Update -FUN_00534130 -FUN_00534350 +FUN_00507520	~-0x0 ~-0x1		via FUN_00507520: FUN_00503fb0, FUN_00504070, Update, FUN_00534130, FUN_00534350; ins 4/33, expected +27
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?Detach@FxWidget@@QAE_NXZ	107570	match	0.822	37/36				
+?DisplayMessage@NiMessageBox@@SAIPBD0PAX@Z		unclaimed						
+?Draw@FxWidget@@UAEXPAVNiCamera@@@Z	107ef0	match	0.822	64/65				
+?Get@Renderer@@SAPAV1@XZ		unclaimed						
+?GetAppCulled@NiAVObject@@QBE_NXZ		unclaimed						
+?GetArrayCount@NiNode@@QBEIXZ		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEABV?$NiPointer@VNiAVObject@@@@I@Z		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiObject@@@@@@QBEABV?$NiPointer@VNiObject@@@@I@Z		unclaimed						
+?GetAt@NiNode@@QBEPAVNiAVObject@@I@Z		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetBit@NiAVObject@@ABE_NG@Z		unclaimed						
+?GetBounds@FxWidget@@SA?AVFxBoundingBox@@PAVNiAVObject@@@Z	107c00	match	0.175	37/43		~-0x4		
+?GetEffectList@NiNode@@QAEABV?$NiTPointerList@PAVNiDynamicEffect@@@@XZ		unclaimed						
+?GetHeadPos@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiDynamicEffect@@@@QBEPAXXZ		unclaimed						
+?GetLastErrorMessage@NiStream@@SAPBDXZ		unclaimed						
+?GetModelRoot@NiKFMTool@@QBEPBDXZ		unclaimed						
+?GetNext@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVNiDynamicEffect@@@@QBEABQAVNiDynamicEffect@@AAPAX@Z		unclaimed						
+?GetObjectAt@NiStream@@QBEPAVNiObject@@I@Z		unclaimed						
+?GetParent@NiAVObject@@QAEPAVNiNode@@XZ		unclaimed						
+?GetPosition@FxWidget@@QBE?AVNiPoint3@@XZ	107480	match	0.244	18/23		~+0x4		
+?GetRTTI@FxWidget@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetScreenHeight@Renderer@@QBEHXZ		unclaimed						
+?GetScreenPosition@FxWidget@@QBE?AVNiPoint3@@XZ	1074d0	match	0.244	18/23		~+0x4		
+?GetScreenWidth@Renderer@@QBEHXZ		unclaimed						
+?GetSearchPath@NiStream@@QAEPAVNiSearchPath@@XZ		unclaimed						
+?GetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEIXZ		unclaimed						
+?GetTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetWorldTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?IsInScrollClip@FxWidget@@QAE_NHH@Z	107fa0	inlined+	0.735	141/131	-FUN_004ffe50 +operator_new	~+0x5	+DAT_008cad0c	ours inlines FUN_004ffe50: operator_new, DAT_008cad0c; ins 141/131, expected -16
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?IsKindOf@NiObject@@SA_NPBVNiRTTI@@PBV1@@Z		unclaimed						
+?Istr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed						
+?LoadBinary@FxWidget@@UAEXAAVNiStream@@@Z	107c90	identical	1.000	45/45				
+?Move@FxWidget@@UAEXABVNiPoint3@@@Z	107400	match	0.295	25/36				
+?NiAbs@@YAMM@Z		unclaimed						
+?NiMessageBox@@YAIPBD0PAX@Z		unclaimed						
+?OnAdded@FxWidget@@UAEXXZ		unclaimed						
+?OnEvent@FxWidget@@UAE_NPAV1@HHH@Z	1075c0	match	0.319	62/51				
+?OnKey@FxWidget@@UAE_NH_N@Z	1079e0	match	0.938	16/16				
+?OnMouse@FxWidget@@UAE_NIII@Z	1077f0	match	0.552	150/158				
+?OnRemoved@FxWidget@@UAEXXZ		unclaimed						
+?Ostr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed						
+?PlaceAt@FxWidget@@UAEXABVNiPoint3@@PAV1@@Z	1072d0	match	0.221	59/86				
+?PostLinkObject@FxWidget@@UAEXAAVNiStream@@@Z	107e00	match	0.336	75/74		~-0x14		
+?Rename@FxWidget@@QAEXPBD@Z		unclaimed						
+?SaveBinary@FxWidget@@UAEXAAVNiStream@@@Z	107d20	identical	1.000	74/74				
+?SetAppCulled@NiAVObject@@QAEX_N@Z		unclaimed						
+?SetBit@NiAVObject@@AAEX_NG@Z		unclaimed						
+?SetEnabled@FxWidget@@UAEX_N@Z	107640	match	0.340	26/27				
+?SetFocus@FxWidget@@UAEX_N@Z	107790	match	0.333	20/22		~-0x2		
+?SetGeneratedName@FxWidget@@QAEXXZ	107b90	match	0.533	39/36				
+?SetMouseOver@FxWidget@@UAEX_N@Z	1076a0	match	0.603	72/74				
+?SetPosition@FxWidget@@UAEXABVNiPoint3@@@Z	107290	identical	1.000	17/17				
+?SetPosition@FxWidget@@UAEXMMM@Z	107250	identical	1.000	15/15				
+?SetScale@NiAVObject@@QAEXM@Z		unclaimed						
+?SetTranslate@NiAVObject@@QAEXABVNiPoint3@@@Z		unclaimed						
+?Unused35@FxWidget@@UAEXH@Z		unclaimed						
+?Unused36@FxWidget@@UAEXXZ		unclaimed						
+?Unused37@FxWidget@@UAEXXZ		unclaimed						
+?UpdateDownwardPass@FxWidget@@UAEXM_N@Z	107a10	match	0.491	51/55				
+?fabs@@YAMM@Z		unclaimed						
+_fabsf		unclaimed						

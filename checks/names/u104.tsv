@@ -1,0 +1,70 @@
+#rva	kind	name	evidence	old name
+e8500	func	?DeleteFlatSpots@LandscapeManager@@QAEXXZ	body: deletes each element of the list at +0xac, then empties it; called by the manager's destructor	FUN_004e8500
+e8560	func	?DeleteFeatures@LandscapeManager@@QAEXXZ	body: the same for the list at +0xbc, which e8b60 fills with g_featureMap entries	FUN_004e8560
+e85c0	func	?GetSurfDistance@LandscapeManager@@QAEMMMM@Z	body: sqrt of the least squared distance to a surf line (Surflines) of the terrains whose surf model bound is near; starts at range^2 + 1	FUN_004e85c0
+e8770	func	?FindTerrainAt@LandscapeManager@@QAEHHMM@Z	body: first terrain index from EAX on whose rectangle holds the position, else -1	FUN_004e8770
+e8860	func	?UseLBTextures@LandscapeManager@@QAEXXZ	body: loads the [LBTexture%d] textures, rescales each terrain to LBTextureScale, restreams	FUN_004e8860
+e8a10	func	?UseNavTextures@LandscapeManager@@QAEXXZ	body: back to TextureScale and TextureOffX / Y, deletes the features, restreams, sets +0x7f; e8ea0 without the last store	FUN_004e8a10
+e8b60	func	?UseLPTextures@LandscapeManager@@QAEXXZ	body: loads the [LPTexture%d] textures, lists the map's features, rescales to LPTextureScale, restreams	FUN_004e8b60
+e8ea0	func	?RestoreNavTextures@LandscapeManager@@QAEXXZ	body: as e8a10 without setting +0x7f	FUN_004e8ea0
+e93b0	func	?InitCanopy@@YAXPAVCanopyPool@@MMM@Z	body: stores CanopyDimX / Y, CanopyScale and the canopy in 4cac9c..4cacac; shader test; caller e80c0 [Canopy]	FUN_004e93b0
+e9480	func	?DrawCanopy@Terrain@@QAEXPAVNiCamera@@@Z	body: culls the canopy node and each cell against the camera's culling planes (+0x18c), Display at vtable +0x60	FUN_004e9480
+e9740	func	?SetCanopyHidden@Terrain@@QAEX_N@Z	body: stores AL at +0xc1, sets +0xc0, app-culls every canopy cell	FUN_004e9740
+e9840	func	?GetCanopyDensity@Terrain@@QAEMMM@Z	body: byte of the canopy map (+0xcc) / 255	FUN_004e9840
+e9920	func	?UpdateModels@Terrain@@QAEXM@Z	body: Update of the surf model, of +0xf0 at a 6-frame 1.75 s cycle, and the caustic texture frame	FUN_004e9920
+e9e50	func	?OnContextLoaded@Terrain@@UAE_NXZ	vtable 30fe2c slot 10; takes buffers 5..10 from the loader, tail-calls FLandscape's	FUN_004e9e50
+ea0a0	func	?AttachModels@Terrain@@UAEXXZ	vtable 30fe2c slot 6 (FLandscape's slot 6 is the empty 97420); attaches surf, tree, caustics	FUN_004ea0a0
+ea360	func	?DetachModels@Terrain@@UAEXXZ	vtable 30fe2c slot 7; the counterpart, also returns the canopy cells to the pool; the destructor calls it	FUN_004ea360
+111900	func	??0FLandscape@@QAE@XZ	u103's row FLandscape::FLandscape, decorated so the gate resolves it	FUN_00511900
+1119c0	func	??1FLandscape@@UAE@XZ	vtable 311868 slot 0's destructor body (inlined into Terrain's)	FUN_005119c0
+112780	func	?OnContextLoaded@FLandscape@@UAE_NXZ	vtable 311868 slot 10; returns 0 when loaded already (Terrain's tail-calls it)	FUN_00512780
+119580	func	?GetFile@BackgroundLoader@@QAEPAUBackgroundFile@@PAXI@Z	string "Error: index out of bounds in FFileBackgroundLoader: (index=%d)."; context in EAX, index pushed	FUN_00519580
+119610	func	?AddFile@BackgroundLoader@@QAE_NPAXIPBD@Z	string "Error: file already exists at index while adding file to FFileBackgroundLoader"; index in ESI	FUN_00519610
+1198f0	func	?CopyBuffer@BackgroundLoader@@QAE_NPAXIPAPAX@Z	strings "Copying pointer (context=0x%x, index=%d)", "Attempt to copy buffer from non-existant context"	FUN_005198f0
+119a90	func	?DestroyBuffer@BackgroundLoader@@QAEXPAX@Z	string "Attempt to destroy unknown pointer: 0x%x"; buffer in EAX	FUN_00519a90
+11a700	func	?MakeIndexedFilePath@@YAXPBDPADH@Z	body: copies the path up to its last '.', appends a suffix chosen by the index (0..2) and the extension	FUN_0051a700
+ebe80	func	?LoadCausticImages@@YAXPBDH@Z	body: new NiTexturePtr[count] into 4cacb0, count into 4cacb4, LoadTexture of format % i; caller: CausticImages / NumCausticImages	FUN_004ebe80
+ee100	func	?FillPool@CanopyPool@@QAEHI@Z	body: clones the model into the list at +8 until it holds min(count, +4); returns the number added	FUN_004ee100
+ee1c0	func	??0CanopyPool@@QAE@V?$NiPointer@VNiAVObject@@@@I@Z	body: stores the model and the pool size, list vtable 70fce8	FUN_004ee1c0
+114da0	func	?DistanceToSegment2D@@YAMVNiPoint2@@00@Z	body: NiPoint2 arithmetic over three by-value points, returns a float; caller e85c0	FUN_00514da0
+116e10	func	?RefreshLandscape@FLandscapeStreamController@@QAEXPAVFLandscape@@@Z	body: sets +0xcd, works on the landscape under the controller's mutex; called for each of +0x74's landscapes	FUN_00516e10
+ee070	func	?WhichSide@NiBound@@QBEHABVNiPlane@@@Z	engine inline emitted in the game band; caller compares with 2 (NEGATIVE_SIDE)	NiBound::WhichSide
+ee0c0	func	??4?$NiPointer@VNiAVObject@@@@QAEAAV0@ABV0@@Z	engine template NiPointer::operator=(const NiPointer&), one copy for every T	NiPointer<NSBShader>::operator=
+e6420	func	?RemoveAll@?$NiTMapBase@V?$DFALL@V?$NiPointer@VNiTexture@@@@@@EV?$NiPointer@VNiTexture@@@@@@QAEXXZ	engine template NiTMapBase::RemoveAll (one copy for every instantiation); Terrain's +0x114	stringint_map_clear
+ed9a0	func	?SetSize@?$NiTArray@M@@QAEXI@Z	engine template; body: float elements compared with 0.0	FUN_004ed9a0
+eda50	func	?SetAt@?$NiTArray@M@@QAEXIABM@Z	engine template; called after ed9a0 in Add	FUN_004eda50
+1428c0	func	??0NiTexturingProperty@@QAE@XZ	engine (import name NiTexturingProperty::NiTexturingProperty)	NiTexturingProperty::NiTexturingProperty
+14c4a0	func	??0NiIntegersExtraData@@QAE@IPBH@Z	engine (import name NiIntegersExtraData::NiIntegersExtraData)	NiIntegersExtraData::NiIntegersExtraData
+4cac9c	data	g_canopyDimX	stored from e93b0's second argument (CanopyDimX)	DAT_008cac9c
+4caca0	data	g_canopyDimY	e93b0's third argument (CanopyDimY)	DAT_008caca0
+4caca4	data	g_canopyScale	e93b0's fourth argument (CanopyScale)	DAT_008caca4
+4caca8	data	g_bCanopyShaders	e93b0: set, cleared when vertex or pixel shader version < 11	DAT_008caca8
+4cacac	data	g_pCanopy	e93b0's first argument (the canopy); ea360 returns cells to its pool	DAT_008cacac
+4cacb0	data	g_causticTextures	ebe80: new[] of count NiPointers; e9920 indexes it by frame / 2	DAT_008cacb0
+4cacb4	data	g_causticTextureCount	ebe80: the count; e9920 takes the frame modulo twice it	DAT_008cacb4
+3264bd	data	g_bCanopyLightingPending	e9480: when set, FUN_004add70(g_worldTimeOfDay) and FUN_004ad820, then cleared	DAT_007264bd
+327058	data	g_landscapeMutex	e80c0: Mutex::Lock on its handle (32705c) around the stream controller's paging radii	HANDLE_0072705c
+	type	Terrain	fields 0xac..0x124 from its constructor e8ff0 and destructor e9170
+	type	UnkLandscapeFeature	0x24 bytes made in e8b60: x, y, height, radius, zeros
+	type	BackgroundFile	119580's result: +4 path, +0x4c image info (+4 width, +8 height)
+	field	Terrain.m_spCanopyNode	DrawCanopy culls its bound; DetachModels detaches it from m_spNode
+	field	Terrain.m_canopyCells	DetachModels: delete[] of NiPointer rows (with count), cells returned to the canopy pool
+	field	Terrain.m_canopyMaps	OnContextLoaded: buffers of files 5, 6, 7; [1] read by GetCanopyDensity
+	field	Terrain.m_spSurfModel	file 8 (Surfmodel); "Error loading surf file"
+	field	Terrain.m_spTreeModel	file 9 (Treemodel); "Error loading tree model"
+	field	Terrain.m_spCausticGeometry	file 10 (Causticmodel), the first NiGeometry under it; "Error loading caustics file"
+	field	Terrain.m_surfLines	LoadSurfLines adds four floats per "line = %f , %f , %f , %f"
+	field	Terrain.m_causticFrame	UpdateModels: frame modulo 2 * g_causticTextureCount
+	field	FLandscapeStreamController.m_landscapes	AddLandscape appends; NiTArray at +0x74 (base +0x78, size +0x80)
+	field	FLandscapeStreamController.m_pagingParams	e80c0: [TerrainPaging] <name>_RADIUS at +0xa4 + index * 4
+	field	LandscapeManager.m_features	e8b60 appends UnkLandscapeFeature; e8560 deletes them	m_unkListBC
+	field	LandscapeManager.m_straddleHeight	read with GetInt (f9790) from StraddleHeight
+	field	CanopyPool.m_pool	NiTPointerList of NiPointers (DeleteItem ede10 releases); AddHead in ea360	m_unkItems
+	field	CanopyPool.m_maxPoolSize	CanopyPoolSize; ea360 adds while the count is below it or it is 0	m_unk4
+3273fc	data	?m_RTTI@NiAVObject@@2VNiRTTI@@B	engine: NiAVObject's RTTI (rtti.names NiAVObject_RTTI)	NiAVObject_RTTI
+327598	data	?m_RTTI@NiGeometry@@2VNiRTTI@@B	engine: NiGeometry's RTTI	NiGeometry_RTTI
+327898	data	?m_RTTI@NiExtraData@@2VNiRTTI@@B	engine: NiExtraData's RTTI	NiExtraData_RTTI
+-	field	Terrain::m_animatedModel	+0xe0: ctor NULL, dtor free(); no other writer	m_unkModelE0
+-	field	Terrain::m_spAnimatedModel	+0xf0: ctor / DetachModels NULL; UpdateModels plays 6 frames per 1.75 s; no other writer	m_spUnkF0
+-	field	CanopySample::shadow	+8: canopy map 2; VSCanopy.vsh uses the constant's z as the shadowing value	unk8
+-	field	CanopySample::unused	+0xc: written 0; VSCanopy.vsh does not read w	unkC

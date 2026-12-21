@@ -1,0 +1,13 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??_GSceneModelLoad@@UAEPAXI@Z	c2ea0	match	vtable		PTR_FUN_0070d01c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CollectLights@SceneModel@@QAEXPAVNiAVObject@@@Z	bf320	open	small			low	0 1/2 (compared | comparedx2)
+?DrawProjected@SceneModel@@QAEPAV1@HHHHPBD_N@Z	c1ac0	open	string	""		low	stored as an immediate on the other side
+?DrawProjected@SceneModel@@QAEPAV1@HHHHPBD_N@Z	c1ac0	open	float	0.0135	0.01 1.35	low	related: folded
+?DrawProjected@SceneModel@@QAEPAV1@HHHHPBD_N@Z	c1ac0	open	float	0.0625	0.125	low	related: folded with 0.5
+?DrawProjected@SceneModel@@QAEPAV1@HHHHPBD_N@Z	c1ac0	open	float			low	counts ours/original: 0.5 4/5
+?DrawProjected@SceneModel@@QAEPAV1@HHHHPBD_N@Z	c1ac0	open	small			low	0 9/13 (comparedx3,pushedx6 | comparedx8,pushedx4,regarg); +28(pushed): ours inlines FUN_004c2d20
+?EmptyNode@SceneModel@@QAEXPAVNiNode@@@Z	c0e60	open	small			low	-0(storedx2): via FUN_004ab1c0; -1(pushed,stored): via FUN_004ab1c0
+?GetPartLayer@@YAHPAVNiAVObject@@@Z	befa0	match	args			low	constant on one side only: OutputObject3DRemarksF#0 ours(3, "%s / %s / %s", *, *, *, *, *) orig(r:3); ind#0 ours(*, "L:") orig(*, "L:", "%s / %s / %s", *, *, *, *, *)
+?RebindAnimations@SceneModel@@QAEXXZ	c0c60	inlined+	small			low	0 4/3 (comparedx4 | comparedx3)
+?SetOpacity@SceneModel@@QAEXH_N@Z	c2200	inlined	float			low	counts ours/original: 0 1/2
+?SortParts@SceneModel@@QAEXPAVNiAVObject@@@Z	bf130	open	vtable	?$NiTArray@PAVNiAVObject@@	PTR_FUN_0070d028	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)

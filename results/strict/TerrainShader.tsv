@@ -1,0 +1,19 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0CanopyPool@@QAE@V?$NiPointer@VNiAVObject@@@@I@Z	ee1c0	match	vtable	?$NiTPointerList@V?$NiPointer@VNiAVObject@@@@	PTR_FUN_0070fce8	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?BuildLayers@FadingShaderCell@@UAEXAAV?$NiTArray@PAM@@AAV?$NiTMap@EG@@@Z	ee9c0	inlined	small			low	0 12/11 (comparedx6,pushedx2,storedx4 | comparedx5,pushedx2,storedx4)
+?CreateCell@FadingFixedFunctionRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	edb50	match	vtable	?$NiTArray@PAVCellLayerBuilder@@ FadingFixedFunctionCell FixedFunctionCell	PTR_FUN_0070fd80 PTR_FUN_00712788 PTR_FUN_00712790	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreateCell@FadingFixedFunctionRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	edb50	match	small			low	1 2/1 (pushed,stored | stored)
+?CreateCell@FadingFixedFunctionRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	edb50	match	args			low	constant on one side only: struct2_resize#0 ours(1) orig()
+?CreateCell@FixedFunctionRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	ee460	match	vtable	?$NiTArray@PAVCellLayerBuilder@@ FixedFunctionCell	PTR_FUN_00712788 PTR_FUN_00712790	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreateCell@FixedFunctionRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	ee460	match	small			low	1 2/1 (pushed,stored | stored)
+?CreateCell@FixedFunctionRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	ee460	match	args			low	constant on one side only: struct2_resize#0 ours(1) orig()
+?CreateTerrainShaders@@YAXXZ	eee00	inlined	vtable	?$NiTPointerList@PAVNiShader@@	PTR_FUN_0071037c PTR_FUN_00710388 PTR_FUN_007103a4	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreateTerrainShaders@@YAXXZ	eee00	inlined	small		148(pushed)	medium	
+?CreateTerrainShaders@@YAXXZ	eee00	inlined	args			low	constant on one side only: operator_new#2 ours(0x110) orig(0x110, 5, 4, *, 5, 3, *, 5, 2, *, 5, 1, *); FUN_005c8680#3 ours(5, 4, *) orig(); FUN_005c8680#2 ours(5, 3, *) orig(); FUN_005c8680#1 ours(5, 2, *) orig(); FUN_005c8680#0 ours(5, 1, *) orig()
+?GetFixedFunctionRenderMode@@YAPAVLandscapeRenderMode@@XZ	ee430	identical	vtable	FixedFunctionRenderMode	PTR_FUN_0070fdd0	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?GetShaderRenderMode@@YAPAVLandscapeRenderMode@@XZ	ee3c0	identical	vtable	ShaderRenderMode	PTR_FUN_0070fd44	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?PackFloat3ToUByte4@@YAIAAUPackingParameters@@@Z	ef100	match	float	127.5		low	related: 255 folded with 2 (the other side adds the value to itself)
+?PackFloat3ToUByte4@@YAIAAUPackingParameters@@@Z	ef100	match	float			low	counts ours/original: 0.5 9/12, 255 3/6
+?PackFloat3ToUByte4@@YAIAAUPackingParameters@@@Z	ef100	match	float			low	width (4 float, 8 double): 0.5 ours 8, original 4/8
+?PackFloat3ToUByte4@@YAIAAUPackingParameters@@@Z	ef100	match	small			low	0 6/7 (comparedx3,storedx3 | comparedx4,storedx3)
+?UpdateSandColorConstants@@YAXXZ	ef080	identical	args			low	constant on one side only: UpdateGlobalShaderConstant#1 ours("f4SandWetColor", 16, *) orig("f4SandWetColor", 16, *, "f4SandColor", 16, *); UpdateGlobalShaderConstant#0 ours("f4SandColor", 16, *) orig()

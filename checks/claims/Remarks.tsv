@@ -1,0 +1,10 @@
+?OutputDebugStringF@@YAXPBDZZ	f8b40
+?OutputRemarkStringF@@YAXPBDZZ	f8b80	was FUN_004f8b80
+?OutputRemarkToDebugger@@YAXPBDH@Z	f8bc0	was OutputDebugString
+?OutputMainRemarksF@@YA_NHPBDZZ	f8bd0	was OutputRemarksF2
+?SetRemarkGroupLevel@@YAXIH@Z	f8c10	was FUN_004f8c10
+?RemarkGroupNameMatches@@YA_NPBD0@Z	f8c70	was FUN_004f8c70
+?ParseRemarkOptions@@YAXPBD@Z	f8cf0	was FUN_004f8cf0
+?RegisterRemarkGroup@@YAPBDPBD@Z	f8dc0	was FUN_004f8dc0
+?OutputRemarksVF@@YA_NPBDH0PAD@Z	f8e40
+?OutputIniParserRemarksF@@YA_NHPBDZZ	f8f10

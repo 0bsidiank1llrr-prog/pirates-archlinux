@@ -1,0 +1,3 @@
+#symbol	rva	note
+?GetCrewHappiness@@YAHXZ	4810	gog; IDA: int __cdecl()
+?GetShipName@@YAXH@Z	13080	gog; IDA: void __usercall(signed int shipIndex@<eax>)

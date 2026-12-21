@@ -1,0 +1,10 @@
+?ResetPlayer@@YAX_NW4eResetPlayer@@@Z	1000
+?LoadOrSaveStrings@@YA_NPAUNameRecord@@H@Z	1260
+?LoadOrSaveGameCore@@YA_NH@Z	14a0
+?GetSaveFilePath@@YA?AV?$BasicString@D@@PBD@Z	1c10
+?CopySavedGame@@YA_NPAD0_N@Z	1d10
+?SaveGame@@YA_NPADPBD_N@Z	1ee0
+?LoadSavedGame@@YA_NPAHPADH_N0@Z	22e0
+?LoadOrSaveChampions@@YAXPAHPAXPAUNameRecord@@H@Z	25b0
+?LoadChampions@@YA_NPADPAHPAXPAUNameRecord@@H@Z	2650
+?SaveChampions@@YA_NPADHPAXPAUNameRecord@@H@Z	2770

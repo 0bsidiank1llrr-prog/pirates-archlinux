@@ -1,0 +1,43 @@
+ace40	func	GetDXVersionViaDxDiag	body: the DirectX SDK sample (GetDXVer.cpp): DxDiag_SystemInfo's dwDirectXVersionMajor / Minor / szDirectXVersionLetter	FUN_004ace40
+ad050	func	GetDirectXVersion	body: the sample's GetDXVersion: major << 16 | minor << 8 | letter - 'a' + 1	FUN_004ad050
+ad0c0	func	PlaceCamera	body: rotation (static basis * Y * Z * X), field of view (SetCameraFov, 16:9 or 4:3), translation, each when changed; the free camera when 4cabc4 is set	FUN_004ad0c0
+ad3d0	func	PlaceCameraTenths	body: ad0c0 with the translation times 0.1	FUN_004ad3d0
+ad6f0	func	PoseSceneCameraAt	body: bbc10 (size 100, animation -1), SetAnimationTime, Animate, m_bDrawn = false	FUN_004ad6f0
+ad730	func	SetFogColor	body: the scene root's NiFogProperty colour, then ad820	FUN_004ad730
+ad760	func	GetFogColor	body: the scene root's NiFogProperty colour	FUN_004ad760
+ad790	func	SetFogDepthPercent	body: depth (100 - percent) / 100, not below 0, then ad820	FUN_004ad790
+ad7f0	func	GetFogDepthPercent	body: 100 - (int)((depth + 0.005) * 100)	FUN_004ad7f0
+ad820	func	UpdateFogShaderConstants	strings: "f4FogColor", "f3FogValues" (UpdateGlobalShaderConstant)	FUN_004ad820
+ad8f0	func	PaintSkyGradient	body: a source texture's pixel data filled by halves in two colours; callers ae0d0 ("Cylinder01:0/1")	FUN_004ad8f0
+adb00	func	FindDirectionalLight	body: GetObjectByName, the node's first child DynamicCast to NiDirectionalLight; add70 with "Fog", "Sky", "Scene"	FUN_004adb00
+adb60	func	FindAmbientLight	body: the root or the last child that IsKindOf NiAmbientLight	FUN_004adb60
+adc20	func	SetLightShaderConstants	strings: "f3LightDir", "f3LightColor", "f4AmbientColor"; then the water's two sparkles' colour (e52c0)	FUN_004adc20
+add70	func	SetTimeOfDay	body: g_timeOfDay, the time-of-day model updated to time / 100, its lights into fog, sky, scene lights, shaders	FUN_004add70
+ae0d0	func	SetSkyColors	body: fog colour, renderer background, the sky dome's "Cylinder01:0" / ":1" painted (ad8f0)	FUN_004ae0d0
+ae210	func	ShowSnapPicture	string: "SNAP"; drawn for a second (g_currentScaledInputLogTimeSecs) under a black quad fading in	FUN_004ae210
+ae320	func	InheritClipPlanes	body: the old camera's frustum near / far into SetCameraNearFar of the new one; the shadow manager's camera	FUN_004ae320
+ae390	func	PushCamera	body: camera stack 4e8f88 / 4cabe0, renderer and scene root set, 16:9 field of view when widescreen	FUN_004ae390
+ae4f0	func	PopCamera	body: the reverse of ae390	FUN_004ae4f0
+ae5b0	func	PushModelCamera	body: GetObjectByName on the model's root, down first children to a NiCamera, ae390	FUN_004ae5b0
+ae640	func	FindCameraTransform	body: the first exact NiCamera not app-culled: world translate and rotate; caller a6d50 (audio)	FUN_004ae640
+4e8f88	data	?g_cameraStack@@3PAV?$NiPointer@VNiCamera@@@@A	body: ae390 / ae4f0's stack of NiCamera smart pointers, 10 up to 4e8fb0	DAT_008e8f88
+4cabc4	data	?g_bFreeCamera@@3DA	body: ad0c0 takes g_freeCameraAngles / g_freeCameraPosition while set	CHAR_00h_008cabc4
+4c9dec	data	?g_pSkyDome@@3PAVSkyDome@@A	the sky dome (render/Sky)	PTR_008c9dec
+3260d4	data	?g_placedCameraX@@3HA	body: ad0c0's last x (-1 at start; -1000000 after a camera push / pop)	INT_007260d4
+4cabb0	data	?g_placedCameraY@@3HA	body: ad0c0's last y	INT_008cabb0
+4cabb4	data	?g_placedCameraZ@@3HA	body: ad0c0's last z	INT_008cabb4
+3260d8	data	?g_placedCameraAngleY@@3HA	body: ad0c0's last Y angle (-1 at start; -50000 after a push / pop)	INT_007260d8
+4cabb8	data	?g_placedCameraAngleZ@@3HA	body: ad0c0's last Z angle	INT_008cabb8
+4cabbc	data	?g_placedCameraAngleX@@3HA	body: ad0c0's last X angle	INT_008cabbc
+4cabc0	data	?g_placedCameraFov@@3HA	body: ad0c0's last field of view (10000 after a push / pop)	INT_008cabc0
+4ed8ec	data	?s_basis@?1??PlaceCamera@@YAXHHHHHHH@Z@4VNiMatrix3@@A	body: ad0c0's local static NiMatrix3(UNIT_Y, UNIT_Z, UNIT_X)	DAT_008ed8ec
+4ed910	data	?$S4@?1??PlaceCamera@@YAXHHHHHHH@Z@4IA	body: its guard	INT_008ed910
+4ed8c4	data	?s_basis@?1??PlaceCameraTenths@@YAXHHHHHHH@Z@4VNiMatrix3@@A	body: ad3d0's copy	DAT_008ed8c4
+4ed8e8	data	?$S5@?1??PlaceCameraTenths@@YAXHHHHHHH@Z@4IA	body: its guard	DAT_008ed8e8
+327608	data	?m_RTTI@NiAmbientLight@@2VNiRTTI@@B	engine	NiAmbientLight_RTTI
+327600	data	?m_RTTI@NiDirectionalLight@@2VNiRTTI@@B	engine	NiDirectionalLight_RTTI
+327448	data	?m_RTTI@NiCamera@@2VNiRTTI@@B	engine	NiCamera_RTTI
+2c05dc	data	_CLSID_DxDiagProvider	DxDiag.h's CLSID (CoCreateInstance's rclsid)	IID_006c05dc
+2c05cc	data	_IID_IDxDiagProvider	DxDiag.h's IID (CoCreateInstance's riid)	IID_006c05cc
+317860	data	?ms_aColorOffsetMask@NiPixelFormat@@1PAIA	engine: NiPixelFormat::ms_aColorOffsetMask[4], read by the inline GetShift (ad8f0)	DAT_00717860
+317870	data	?ms_aColorOffsetShift@NiPixelFormat@@1PAIA	engine: NiPixelFormat::ms_aColorOffsetShift[4], read by the inline GetShift (ad8f0)	DAT_00717870

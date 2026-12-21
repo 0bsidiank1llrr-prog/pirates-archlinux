@@ -1,0 +1,11 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0FInterface@@QAE@XZ	102460	match	args			low	constant on one side only: RegisterLoader#9 ours("FxDropDownBox", *) orig("FxDropDownBox", *, "FxScrollbar", *); RegisterLoader#7 ours("FxListBox", *) orig("FxListBox", *, "FxEditBox", *, "FxRadioButton", *, "FxCheckBox", *, "FxButton", *, "FxDragWidget", *, "FxWidget", *, "FxText", *); RegisterLoader#8 ours("FxScrollbar", *) orig(); RegisterLoader#6 ours("FxEditBox", *) orig(); RegisterLoader#5 ours("FxRadioButton", *) orig(); RegisterLoader#4 ours("FxCheckBox", *) orig(); RegisterLoader#3 ours("FxButton", *) orig(); RegisterLoader#2 ours("FxDragWidget", *) orig(); RegisterLoader#1 ours("FxWidget", *) orig(); RegisterLoader#0 ours("FxText", *) orig()
+??0FxWidgetManager@@QAE@XZ	103ca0	match	vtable	?$NiTArray@PAUtagRECT@@ ?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@ ?$NiTPointerList@PAVFxWidgetListener@@ ?$NiTPointerList@PAX ?$NiTStringPointerMap@PAVFxWidget@@	PTR_FUN_007111d0 PTR_FUN_007111dc PTR_FUN_007111e8 PTR_FUN_00711204 PTR_FUN_00712bf4	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1FxWidgetManager@@QAE@XZ	103ef0	open	vtable	?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@ ?$NiTListBase@V?$NiTPointerAllocator@I@@PAX ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAX		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?OnEvent@FxScrollbar@@UAE_NPAVFxWidget@@HHH@Z	103560	match	small			low	0 2/1 (regargx2 | regarg)
+?OnMouse@FxWidgetManager@@QAE_NIII@Z	1045a0	open	args			low	constant on one side only: ind+ac#1 ours(1) orig(*, *, *); ind+ac#0 ours(0, *, *, *, *) orig(*, *, *)
+?RemoveWidget@FxWidgetManager@@QAEXPAVFxWidget@@@Z	104070	inlined	small			low	0 11/8 (comparedx4,regarg,storedx6 | comparedx2,storedx6)
+?Render@FInterface@@QAEXI@Z	102510	open	small			low	+0(stored): ours inlines FUN_0051ffd0
+?SetFocus@FxWidgetManager@@QAEXPAVFxWidget@@@Z	1044d0	match	small	1(pushed)		medium	
+?Update@FInterface@@QAEXM@Z	102660	open	small			low	+0(stored): ours inlines FUN_005042a0
+?UpdateFocus@FxWidgetManager@@QAEXPAVFxWidget@@I@Z	104530	match	small	1(pushed)		medium	

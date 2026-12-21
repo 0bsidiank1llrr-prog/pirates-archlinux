@@ -1,0 +1,26 @@
+??0FxWidget@@QAE@PBD0MMMMPAV0@@Z	106e60	this in EAX
+??1FxWidget@@UAE@XZ	1071f0	
+?SetPosition@FxWidget@@UAEXMMM@Z	107250	vtable slot 40
+?SetPosition@FxWidget@@UAEXABVNiPoint3@@@Z	107290	vtable slot 39
+?PlaceAt@FxWidget@@UAEXABVNiPoint3@@PAV1@@Z	1072d0	vtable slot 38
+?Move@FxWidget@@UAEXABVNiPoint3@@@Z	107400	vtable slot 41
+?GetPosition@FxWidget@@QBE?AVNiPoint3@@XZ	107480	result pointer in EAX
+?GetScreenPosition@FxWidget@@QBE?AVNiPoint3@@XZ	1074d0	result pointer in EAX
+?AttachTo@FxWidget@@QAEXPAV1@@Z	107520	this in ESI, parent in EDI
+?Detach@FxWidget@@QAE_NXZ	107570	this in EAX
+?OnEvent@FxWidget@@UAE_NPAV1@HHH@Z	1075c0	vtable slot 45
+?SetEnabled@FxWidget@@UAEX_N@Z	107640	vtable slot 34
+?SetMouseOver@FxWidget@@UAEX_N@Z	1076a0	vtable slot 44
+?SetFocus@FxWidget@@UAEX_N@Z	107790	vtable slot 47
+?OnMouse@FxWidget@@UAE_NIII@Z	1077f0	vtable slot 43
+?OnKey@FxWidget@@UAE_NH_N@Z	1079e0	vtable slot 46
+?UpdateDownwardPass@FxWidget@@UAEXM_N@Z	107a10	vtable slot 18 (NiAVObject::UpdateDownwardPass)
+?AttachLights@FxWidget@@QAEXPAVNiNode@@0@Z	107ac0	
+?SetGeneratedName@FxWidget@@QAEXXZ	107b90	this in EDI
+?GetBounds@FxWidget@@SA?AVFxBoundingBox@@PAVNiAVObject@@@Z	107c00	result pointer in ESI
+?LoadBinary@FxWidget@@UAEXAAVNiStream@@@Z	107c90	
+?SaveBinary@FxWidget@@UAEXAAVNiStream@@@Z	107d20	
+?PostLinkObject@FxWidget@@UAEXAAVNiStream@@@Z	107e00	
+?Draw@FxWidget@@UAEXPAVNiCamera@@@Z	107ef0	vtable slot 33
+?IsInScrollClip@FxWidget@@QAE_NHH@Z	107fa0	widget in EAX
+?AttachWidget@FxWidget@@UAEXPAV1@@Z	b9720	vtable slot 42; inline, emitted in u082's range

@@ -1,0 +1,2 @@
+#rva	kind	name	evidence	old name
+8c0e0	func	RunSneakDemo	strings: "Escape From Cartagena Prison! ... Choose difficulty: Argh (sneak in) / Aaargh! (sneak out)", then SneakAroundTown; no callers; pvp: main-menu case 2	FUN_0048c0e0

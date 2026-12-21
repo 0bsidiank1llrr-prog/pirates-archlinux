@@ -1,0 +1,7 @@
+?CheckShipsOnReef@@YAXHHHH_N@Z	65b40
+?DrawMapCellFeatures@@YAXPBH0PAH_N@Z	65db0
+?EnterPort@@YAXH@Z	66f00
+?DrawMapShip@@YAXH@Z	67430
+?IsShipApproachable@@YA_NH@Z	67db0
+?RemoveShipAndCargoFromFleet@@YAXH@Z	67df0
+?GetSailTrimTime@@YAHHHHHH@Z	5b770	u040, was FUN_0045b770

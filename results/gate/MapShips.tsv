@@ -1,0 +1,20 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0NiPoint3@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??8NiPoint3@@QBE_NABV0@@Z		unclaimed						
+??I@YA?AW4eShipFlags@@W40@0@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DrawMapBowFroth@@YA_NPAVSceneModel@@H@Z	5a7c0	match	0.443	120/115			~-g_ships+14	
+?FliesCaptainsFlag@@YA_NH@Z	5a120	match	0.421	19/19		~-0xa ~+0x9	~-g_ships+38 ~-ShipFlags+58 ~+g_ships	
+?GetScale@NiAVObject@@QBEMXZ		unclaimed						
+?GetShipModel@@YAPAVSceneModel@@HH_N@Z	5aa10	match	0.607	152/151				
+?NextShipModelFrame@@YAXXZ		unclaimed						
+?ReleaseShipModels@@YAXXZ	5ac10	identical	1.000	37/37				
+?UpdateShipWake@@YAXPAVSceneModel@@_NHH@Z	5a940	match	0.510	78/67				

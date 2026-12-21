@@ -1,0 +1,44 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$NiPointer@VNiAVObject@@@@QAE@PAVNiAVObject@@@Z		unclaimed						
+??0?$NiPointer@VNiKFMTool@@@@QAE@PAVNiKFMTool@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VNiRenderedTexture@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VNiRenderedTexture@@@@QAE@PAVNiRenderedTexture@@@Z		unclaimed						
+??0?$NiPointer@VNiTexture@@@@QAE@PAVNiTexture@@@Z		unclaimed						
+??0?$NiPointer@VSceneModel@@@@QAE@PAVSceneModel@@@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiRefObject@@QAE@XZ		unclaimed						
+??0RenderTexture@@QAE@XZ		unclaimed						
+??0SceneModel@@QAE@PBDIPAVNiNode@@HHHHIHHHH@Z		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiKFMTool@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiRenderedTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModel@@@@QAE@XZ		unclaimed						
+??1NiRefObject@@UAE@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??B?$NiPointer@VNiRenderedTexture@@@@QBEPAVNiRenderedTexture@@XZ		unclaimed						
+??B?$NiPointer@VNiTexture@@@@QBEPAVNiTexture@@XZ		unclaimed						
+??C?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_GNiRefObject@@UAEPAXI@Z		unclaimed						
+??_GRenderTexture@@QAEPAXI@Z		unclaimed						
+??_GSceneModel@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?GetTexture@RenderTexture@@QAE?AV?$NiPointer@VNiRenderedTexture@@@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?OpenGamepads@@YA_NXZ	f02c0	open	0.657	34/36		~-0x4	+INT_008ca4c8	
+?OutputGamepadRemarksF@@YA_NHPBDZZ	f0280	match	0.186	20/23				
+?PollGamepads@@YAXXZ	f0320	open	0.662	72/73		-0x190 ~+0x0	+INT_008ca4c8	
+?ReadGamepadState@@YA_NPAUGamepadState@@@Z	f0ba0	match	0.838	150/146				
+?SetGamepadRumble@@YA_NHMM@Z	f0af0	match	0.591	44/44				
+?ShowGamepadReconnectScreen@@YAXPAK@Z	f0560	open	0.522	417/410	-FUN_004baae0 -FUN_004baca0 -FUN_004be3f0 -GetCurrentThreadId	-0x190 ~-0x0	+INT_008ca4c8 +?s_reconnectFlagOffsetY ~-g_gamepads+44 ~-g_gamepads+84 ~+g_gamepads	
+?UpdateGamepadChannels@@YAXXZ	f0420	open	0.449	93/94		~-0x6 ~+0x2 ~+0x5	+INT_008ca4c8	
+?WasPressed@@YA_NABUGamepadChannel@@@Z		unclaimed						

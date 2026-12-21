@@ -1,0 +1,43 @@
+124ad0	func	?OutputAnimTagHandlerRemarksF@@YA_NHPBDZZ	remark wrapper for the group "FAnimTagHandler" (level in EAX, then format, varargs)	OutputAnimTagHandlerRemarksF
+124b10	func	?ProcessTags@FAnimTagHandler@@QAEXPAVFAnimation@@M@Z	body: walks FAnimation's active list, per sequence a cache of text keys, vtable slot 0 per key passed; "Attempt to reverse animation!"	FUN_00524b10
+124d90	func	?Invalidate@FAnimTagHandler@@QAEXPAUFAnimSequence@@@Z	body: GetAt / RemoveAt on the cache map, vtable slot 2 on the cache; "Attempt to invalidate cache for uncached animation"	FUN_00524d90
+124de0	func	?CreateCache@FAnimTagHandler@@QAEPAUFAnimTagCache@@PAUFAnimSequence@@M@Z	body: vtable slot 1 makes the cache, filled with pointers to the sequence's NiTextKeyExtraData keys, flag 1, SetAt	FUN_00524de0
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@PAUFAnimTagCache@@@@QAEXPAUFAnimSequence@@PAUFAnimTagCache@@@Z	engine template NiTMapBase::SetAt (one body for every 4-byte map; u115's rows)	FUN_00524e90
+11bfc0	func	?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@PAUFAnimTagCache@@@@QBE_NPAUFAnimSequence@@AAPAUFAnimTagCache@@@Z	engine template NiTMapBase::GetAt (u126's row: one body for the 4-byte maps)	map_strint_lookup
+ed8f0	func	?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@PAUFAnimTagCache@@@@QAE_NPAUFAnimSequence@@@Z	engine template NiTMapBase::RemoveAt (u126's row)	FUN_004ed8f0
+3265dc	data	?g_animTagHandlerRemarkGroup@@3PBDB	the remark group "FAnimTagHandler"	PTR_s_FAnimTagHandler_007265dc
+-	type	FAnimTagHandler	remark group "FAnimTagHandler"; an interface with no implementation in the image
+-	type	FAnimTagCache	body: 0x18 bytes, time, NiTPointerList<NiTextKey*>, flags (CreateCache, ProcessTags)
+124770	func	?Sort@FInterfaceAccumulator@@UAEXXZ	vtable 312bf8 slot 16; inside FUN_00524590's listing (Ghidra has no function there): the items, their clip rectangles and depths (centre . camera direction), then SortObjectsByDepth	-
+124aa0	func	??_G?$NiTArray@PAUtagRECT@@@@UAEPAXI@Z	engine template: NiTArray<RECT*> deleting destructor (vtable 312bf4)	FUN_00524aa0
+14b990	func	??1NiAlphaAccumulator@@UAE@XZ	engine: called by FInterfaceAccumulator's destructor last	FUN_0054b990
+14bcd0	func	?FinishAccumulating@NiAccumulator@@UAEXXZ	engine: FInterfaceAccumulator::FinishAccumulating's tail call (clears the camera)	FUN_0054bcd0
+f5670	func	?SetSize@?$NiTArray@PAUtagRECT@@@@QAEXI@Z	engine template NiTArray::SetSize (one body for the 4-byte arrays)	struct2_resize
+f5720	func	?SetAt@?$NiTArray@PAUtagRECT@@@@QAEXIABQAUtagRECT@@@Z	engine template NiTArray::SetAt (one body for the 4-byte arrays)	struct2_4FBA30
+106520	func	?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@QAEXXZ	engine template NiTListBase::RemoveAll (u115's row; one body for the pointer lists)	-
+106520	func	?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiTextKey@@@@QAEXXZ	the same body	-
+1252c0	func	??0VertexChannelCell@@QAE@PAVFLandscape@@IIII@Z	body: FLandscapeCell ctor, vtable 712d20, mesh cache, vertex / triangle / index counts by mesh type	FUN_005252c0
+125410	func	?Build@VertexChannelCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	vtable 312d20 slot 1, as ShaderCell::Build	FUN_00525410
+1254f0	func	?DestroyVertexChannelCellGlobals@@YAXXZ	frees the mesh cache 4ca4f4 and free()s 4cad34 / 4cad38; DestroyLandscapeCellGlobals calls it	FUN_005254f0
+125590	func	?CreateGeometry@VertexChannelCell@@UAEPAVNiGeometry@@PAV?$NiPointer@VNiTexturingProperty@@@@@Z	slot 9: layers -> colours + texture sets, NiTriShape / NiTriStrips / FTerrainTriShape, shader "%s%dB%s%d"	FUN_00525590
+125bf0	func	?FillVertices@VertexChannelCell@@UAEXPAVNiPoint3@@@Z	slot 10	FUN_00525bf0
+125ce0	func	?FillTexCoords@VertexChannelCell@@UAEXPAVNiPoint2@@_N@Z	slot 12; cache by size	FUN_00525ce0
+125f50	func	?FillIndices@VertexChannelCell@@UAEXPAG_N@Z	slot 13; strips, levels (4cad78), lists (FLandscape +0xa6)	FUN_00525f50
+1265a0	func	?BuildLayers@VertexChannelCell@@UAEXPBIPAIAAV?$NiTArray@PAM@@AAV?$NiTMap@EG@@@Z	slot 14	FUN_005265a0
+126940	func	?AddToBatches@VertexChannelCell@@UAEXPBUCellLayerGeometry@@@Z	slot 7; key + 14 when the textures differ	FUN_00526940
+126c40	func	?RemoveFromBatches@VertexChannelCell@@UAEXXZ	slot 8	FUN_00526c40
+126e00	func	??_G?$NiTArray@PAUCellMeshCacheEntry@@@@UAEPAXI@Z	engine template: NiTArray deleting destructor (vtable 312d5c, the mesh cache)	FUN_00526e00
+126e30	func	??_G?$NiTArray@PAM@@UAEPAXI@Z	engine template: NiTArray<float*> deleting destructor (vtable 312d60, CreateGeometry's layers)	FUN_00526e30
+126e60	func	??0FTerrainTriShape@@QAE@GPAVNiPoint3@@0PAVNiColorA@@PAVNiPoint2@@GW4DataFlags@NiGeometryData@@GPAGIE@Z	vtable 312d70 (RTTI name FTerrainTriShape); level table	FUN_00526e60
+126f70	func	?RenderImmediate@FTerrainTriShape@@UAEXPAVNiRenderer@@@Z	slot 28: triangle count and NiGeometryBufferData +0x30 from the level	FUN_00526f70
+126ff0	func	?GetRTTI@FTerrainTriShape@@UBEPBVNiRTTI@@XZ	returns 4ecd70	FUN_00526ff0
+4ca4f4	data	s_pCellMeshCache	made by 1252c0, read by 125ce0 / 125f50, freed by 1254f0	DAT_008ca4f4
+4cad34	data	s_shaderNamePrefix	first %s of "%s%dB%s%d" (125590), free()d by 1254f0; no writer in the image	DAT_008cad34
+4cad38	data	s_shaderNameInfix	second %s of "%s%dB%s%d" (125590), free()d by 1254f0; no writer in the image	DAT_008cad38
+4cad78	data	s_triShapeLevelCount	counted by 125f50, passed to FTerrainTriShape by 125590	DAT_008cad78
+3265e0	data	s_levelTableScale	byte 16, multiplies the level table size in 126e60; no other reader	DAT_007265e0
+4ecd70	data	?m_RTTI@FTerrainTriShape@@2VNiRTTI@@B	GetRTTI 126ff0	FTerrainTriShape_RTTI
+-	type	VertexChannelCell	vtable 312d20: weights in colour and texture coordinate channels	
+-	type	FTerrainTriShape	RTTI name	
+-	type	CellMeshCacheEntry	0x14: age, width, height, texture coordinates, indices (125ce0, 125f50, 1254f0)	
+-	field	FLandscape::m_bDiagonalsByHeight	+0xa6: ctor 0, read only by 1261b3 (125f50) to pick the diagonal away from the lowest corner	m_bUnkA6

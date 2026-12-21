@@ -1,0 +1,15 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?GetFileVersion@@YAXPBDPAUFileVersion@@@Z	fdca0	open	0.504	184/213	-string_setS2 -string_delete -string_setFromSubstringS +FUN_00412c90 +LastChars			unexplained: +LastChars -string_setS2 -string_setFromSubstringS
+?GetModuleVersion@@YAXPAUHINSTANCE__@@PAUFileVersion@@@Z	fdc60	match	0.588	19/15		~-0x4		
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						

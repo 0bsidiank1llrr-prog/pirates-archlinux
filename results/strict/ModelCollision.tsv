@@ -1,0 +1,3 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?SetCollisionBox@@YAXPAVSceneModel@@_N1PAVNiPoint3@@PBV2@@Z	c1360	inlined	small			low	2 3/2 (pushedx2,stored | pushed,stored)
+?ShowBoundingBox@@YAXPAVSceneModel@@@Z	c1480	inlined+	args			low	constant on one side only: ind+70#0 ours(*, *) orig(*, 1)

@@ -1,0 +1,2 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?OnEvent@FxDropDownBox@@UAE_NPAVFxWidget@@HHH@Z	10ce20	match	small			low	11 2/3 (compared,pushed | compared,pushedx2)

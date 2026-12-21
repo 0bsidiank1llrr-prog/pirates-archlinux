@@ -1,0 +1,3 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?Init@ShadowProjector@@QAEXXZ	110ed0	open	vtable		PTR_??_G?$ctype@D@std@@MAEPAXI@Z_00711808	low	also stored by NiCamera
+?Init@ShadowProjector@@QAEXXZ	110ed0	open	vtable	?$NiTPointerList@PAVNiGeometry@@ ?$NiTPointerList@V?$NiPointer@VNiProperty@@@@	PTR_FUN_00711770	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)

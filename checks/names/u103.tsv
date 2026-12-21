@@ -1,0 +1,98 @@
+#rva	kind	name	evidence	old name
+e65a0	func	??0LandscapeManager@@QAE@MMMMMMM@Z	LandscapeManager::LandscapeManager: body: builds the manager's maps and lists, sets its scales, gets the stream controller, calls e6ac0; caller CreateWorldScene keeps it in g_pLandscapeManager	FUN_004e65a0
+e6770	func	??1LandscapeManager@@QAE@XZ	LandscapeManager::~LandscapeManager: body: the counterpart; caller DestroyWorldScene deletes it	FUN_004e6770
+e6ac0	func	LandscapeManager::LoadLandscape	string "assets\data\Landscape.ini"; makes a Terrain per [Terrain%d] group	FUN_004e6ac0
+e6fe0	func	??_ETerrain@@UAEPAXI@Z	vtable 30fe2c slot 0; vector deleting destructor over FUN_004e9170 with element size 0x124	FUN_004e6fe0
+e7060	func	LandscapeManager::ProbeLand	body: bit mask of samples >= 127 over a map cell; raises g_heightMap at the cell centre	FUN_004e7060
+e7510	func	LandscapeManager::GetGroundHeight	body: highest FLandscape height minus ZScale * WaterLevel over the terrains under a position; normal to +0x6c	FUN_004e7510
+e7760	func	LandscapeManager::IsSurfaceTypeAt	body: forwards to the terrain under the position (ed270), which tests its type against a character set	FUN_004e7760
+e7850	func	LandscapeManager::GetCanopyDensityAt	body: forwards to e9840, which reads the Canopymap byte / 255	FUN_004e7850
+e7950	func	LandscapeManager::UpdateStreaming	body: every 10th call (or when +0x80 is set) runs FLandscapeStreamController::Update at the position, up to 30 tries a second apart	FUN_004e7950
+e7a50	func	LandscapeManager::CountTerrainGroups	string "Terrain%d"; counts groups up to 100	FUN_004e7a50
+e7a90	func	LandscapeManager::LoadTerrainConfig	strings "Heightmap" ... "LPTextureScale" of a [Terrain%d] group	FUN_004e7a90
+e7c90	func	LandscapeManager::LoadTerrainModels	strings "Surfmodel", "Surflines", "Treemodel", "Causticmodel", "Canopymap"	FUN_004e7c90
+e7db0	func	LandscapeManager::LoadTerrainTextures	strings "Texture%d", "TextureMap", "TextureID", "Color"	FUN_004e7db0
+e7f00	func	LandscapeManager::LoadLBTextureNames	string "LBTexture"; TextureID -> TextureMap into the map at +0x8c	FUN_004e7f00
+e7fe0	func	?LoadLPTextureNames@LandscapeManager@@QAEXPAUIniFile@@@Z	LandscapeManager::LoadLPTextureNames: string "LPTexture"; same shape as e7f00	FUN_004e7fe0
+e80c0	func	?LoadLandscapeGlobals@LandscapeManager@@QAEXPAUIniFile@@@Z	LandscapeManager::LoadLandscapeGlobals: strings "Global", "WaterLevel", "Canopy", "TerrainPaging"	FUN_004e80c0
+e8ff0	func	??0Terrain@@QAE@XZ	Terrain::Terrain: body: FLandscape constructor then vtable 30fe2c; vector constructor of e6ac0's new[]	FUN_004e8ff0
+e9170	func	??1Terrain@@UAE@XZ	Terrain::~Terrain: body: vtable 30fe2c back, frees +0xd8.., base vtable 311868	FUN_004e9170
+e98d0	func	?LoadCanopyMap@Terrain@@QAEXPBD@Z	Terrain::LoadCanopyMap: caller: Canopymap key	FUN_004e98d0
+e99e0	func	?SetSurfModel@Terrain@@QAEXPBD@Z	Terrain::SetSurfModel: body: strdup into +0xd8; caller: Surfmodel key	FUN_004e99e0
+e9a30	func	?LoadSurfLines@Terrain@@QAEXPBD@Z	Terrain::LoadSurfLines: caller: Surflines key	FUN_004e9a30
+e9db0	func	?SetTreeModel@Terrain@@QAEXPBD@Z	Terrain::SetTreeModel: body: strdup into +0xdc; caller: Treemodel key	FUN_004e9db0
+e9e00	func	?SetCausticModel@Terrain@@QAEXPBD@Z	Terrain::SetCausticModel: body: strdup into +0xe4; caller: Causticmodel key	FUN_004e9e00
+e9840	func	?GetCanopyDensity@Terrain@@QAEMMM@Z	Terrain::GetCanopyDensity: body: byte of the map at +0xcc times 1/255	FUN_004e9840
+ed270	func	?IsSurfaceType@Terrain@@QAE_NMMPBD_N@Z	Terrain::IsSurfaceType: body: looks the position's type up and compares it with each character of a string	FUN_004ed270
+e9e50	func	Terrain::OnContextLoaded	vtable 30fe2c slot 10 (FLandscape slot 10 is 112780)	FUN_004e9e50
+ec140	func	Terrain::SetTextureOffsetX	vtable 30fe2c slot 4; caller passes TextureOffX	FUN_004ec140
+ec170	func	Terrain::SetTextureOffsetY	vtable 30fe2c slot 5; caller passes TextureOffY	FUN_004ec170
+111900	func	FLandscape::FLandscape	body: vtable 311868; called by Terrain::Terrain	FUN_00511900
+111a00	func	?InitLandscape@FLandscape@@QAEHPBD000MMMHHPAI1HH_N2@Z	FLandscape::InitLandscape: body: stores scales and cell sizes, makes the node, picks the render mode, loads the maps	FUN_00511a00
+111f90	func	LoadLandscapeTexture	body: fills g_landscapeTextures[id] when empty; caller: TextureMap and TextureID	FUN_00511f90
+112180	func	?SetShadowMap@FLandscape@@QAEHPBDH@Z	FLandscape::SetShadowMap: caller: Shadowmap and ShadowResolution	FUN_00512180
+112780	func	FLandscape::OnContextLoaded	vtable 311868 slot 10; called when BackgroundLoader::IsContextFinished	FUN_00512780
+112e80	func	?WorldToCell@FLandscape@@QAE_NMMPAH0@Z	FLandscape::WorldToCell: body: world x, y minus the node's position over the sample spacing; false outside	FUN_00512e80
+112f70	func	?GetHeight@FLandscape@@QAEMABVNiPoint3@@PAV2@@Z	FLandscape::GetHeight: body: 0 unless loaded; flat -256 * ZScale without a node	FUN_00512f70
+115c30	func	?GetStreamController@FLandscapeStreamController@@SAPAV1@XZ	FLandscapeStreamController::GetStreamController: body: makes the 0x180-byte object (ctor 1180f0) once, kept at rva 4cad30	FUN_00515c30
+115cb0	func	?Update@FLandscapeStreamController@@QAE_NPBVNiPoint3@@@Z	string "FLandscapeStreamController::Update took %d ms"	FUN_00515cb0
+ee2b0	func	?GetControlMode@FLandscapeStreamController@@QAEHXZ	FLandscapeStreamController::GetControlMode: body: +0x70 under the mutex at +0xbc	FUN_004ee2b0
+ee310	func	?SetControlMode@FLandscapeStreamController@@QAEXH@Z	FLandscapeStreamController::SetControlMode: body: +0x70 under the mutex at +0xbc; string "Unknown control mode: %d" in Update	FUN_004ee310
+ee360	func	?AddLandscape@FLandscapeStreamController@@QAEXPAVFLandscape@@@Z	FLandscapeStreamController::AddLandscape: body: appends to the array at +0x74 under the global landscape mutex	FUN_004ee360
+ee430	func	GetFixedFunctionRenderMode	body: singleton (vtable 70fdd0); FLandscape::InitLandscape's case 0	FUN_004ee430
+ee3c0	func	GetShaderRenderMode	FLandscape::InitLandscape's case 2; LandscapeManager picks it with vertex and pixel shaders	?clipboard@QPlatformIntegration@@UBEPAVQPlatformClipboard@@XZ
+ef080	func	UpdateSandColorConstants	strings "f4SandColor", "f4SandWetColor"	FUN_004ef080
+d02e0	func	ParseColorText	body: three comma-separated atof values times 1/255	FUN_004d02e0
+119880	func	?IsContextLoaded@BackgroundLoader@@QAE_NPAX@Z	BackgroundLoader::IsContextLoaded: strings "Context expected, but not found", "Querying non-existant context"	FUN_00519880
+119780	func	?StartLoadingContext@BackgroundLoader@@QAE_NPAX@Z	BackgroundLoader::StartLoadingContext: string "Starting to load context files (context=0x%x)"	FUN_00519780
+1196c0	func	?IsContextFinished@BackgroundLoader@@QAE_NPAX@Z	BackgroundLoader::IsContextFinished: body: false unless every job of the context is in state 1	FUN_005196c0
+effc0	func	?SetAt@?$NiTMapBase@V?$DFALL@PAV?$BasicString@D@@@@EPAV?$BasicString@D@@@@QAEXEPAV?$BasicString@D@@@Z	engine template NiTMapBase::SetAt, one-byte key	FUN_004effc0
+e6420	func	?RemoveAll@?$NiTMapBase@V?$DFALL@PAV?$BasicString@D@@@@EPAV?$BasicString@D@@@@QAEXXZ	engine template NiTMapBase::RemoveAll (core.md: stringint_map_clear)	stringint_map_clear
+ee250	func	??1?$NiTPointerList@V?$NiPointer@VNiAVObject@@@@@@UAE@XZ	engine template NiTPointerList destructor: vtable 70fce8, DeleteItem each (releases a NiPointer, ede10), at the canopy's +8 (element type fixed by u104)	FUN_004ee250
+4cad2c	data	g_pBackgroundLoader	body: FLandscape::InitLandscape stores the stream controller here; this of 119880 / 119780 / 1196c0	DAT_008cad2c
+4ea110	data	g_landscapeTextures	body: indexed by TextureID (0..255), NiPointer release and store	DAT_008ea110
+326bec	data	g_sandColor	string "f4SandColor" (ef080); Color of TextureID 48	DAT_00726bec
+326bf8	data	g_sandWetColor	string "f4SandWetColor" (ef080); Color of TextureID 49	DAT_00726bf8
+30fe2c	type	Terrain	vtable 30fe2c, 0x124 bytes (e6ac0's new[]), derived from FLandscape (vtable 311868)
+311868	type	FLandscape	string ".\FLandscape.cpp" and "FLandscape::..." in its unit; vtable 311868, 0xac bytes
+	type	LandscapeManager	body: e65a0..e7f00, 0xcc bytes; is game/CityEconomy's UnkCameraController (g_pLandscapeManager, 32cd78)	UnkCameraController
+	type	TerrainConfig	strings: the [Terrain%d] keys, 0x2cc bytes each
+	type	LandscapeRenderMode	body: 4-byte objects with one virtual, chosen by render mode (FLandscape +0xa8)
+	type	FLandscapeStreamController	string "FLandscapeStreamController::Update took %d ms"; 0x180 bytes
+	type	BackgroundLoader	strings of 119880 / 119780; a Thread with the context map at +0x50
+	field	LandscapeManager.m_waterLevel	string "WaterLevel" (e80c0); default 127.5
+	field	LandscapeManager.m_shadowMaps	string "ShadowMaps" (e80c0, +0x4c)
+	field	LandscapeManager.m_shadowResolution	string "ShadowResolution" (e80c0, +0x50)
+	field	LandscapeManager.m_straddleHeight	string "StraddleHeight" (e80c0, +0x48)
+	field	LandscapeManager.m_bSurfEnabled	string "SurfEnabled" (e80c0, +0x7b)
+	field	LandscapeManager.m_bFadingEnabled	string "FadingEnabled" (e80c0, +0x7a)
+	field	LandscapeManager.m_lpTextureScaling	string "LPTextureScaling" (e80c0, +0x38)
+	field	LandscapeManager.m_lbTextureScaling	string "LBTextureScaling" (e80c0, +0x3c)
+	field	LandscapeManager.m_navTextureScaling	string "NAVTextureScaling" (e80c0, +0x40)
+	field	LandscapeManager.m_pCanopy	body: e80c0 makes it from CanopyModel (+0x84)
+	field	LandscapeManager.m_pStreamController	body: GetStreamController (+0x88)
+	field	LandscapeManager.m_terrainCount	body: CountTerrainGroups (+0x58)
+	field	LandscapeManager.m_framesSinceStreaming	body: UpdateStreaming (+0x5c); GameState sets it to 10	unkMode
+	field	LandscapeManager.m_bActive	body: UpdateStreaming does nothing while clear (+0x78); UnkHide/ShowWorldScene	bUnkActive
+	field	LandscapeManager.m_bForceStreaming	body: UpdateStreaming (+0x80)
+	field	LandscapeManager.m_bHighDetail	CityEconomy: world detail > 2 (+0x81)	bHighDetail
+	field	LandscapeManager.m_worldDetail	CityEconomy (+0xc)	worldDetail
+	field	LandscapeManager.m_bOwnsRenderModes	body: the destructor deletes the render mode when set (+0x7d)
+	field	LandscapeManager.m_bTerrainShader	body: set with the shader render mode (+0x7e)
+	field	LandscapeManager.m_bTerrainsDirty	body: UpdateStreaming runs eb5b0 on every terrain when set (+0x7c)
+	field	LandscapeManager.m_groundNormal	body: GetGroundHeight (+0x6c)
+	field	LandscapeManager.m_lbTextureNames	body: LoadLBTextureNames (+0x8c)
+	field	LandscapeManager.m_lpTextureNames	body: e7fe0 (+0x9c)
+	field	LandscapeManager.m_scale	body: constructor argument * 0.01 (+0x2c)
+	field	LandscapeManager.m_unitsX	body: constructor argument * m_scale; multiplies XYScale and XPos (+0x20, +0x24, +0x28 for Y, Z)
+	field	LandscapeManager.m_worldDivisorX	body: world positions are divided by it (+0x30, +0x34 for Y)
+	field	FLandscape.m_heights	body: ProbeLand compares its bytes with 127 (+0x54)
+	field	FLandscape.m_width	body: samples per row (+0x6c; +0x70 m_height)
+	field	FLandscape.m_scaleX	body: InitLandscape's XYScale (+0x84, +0x88 Y, +0x8c Z)
+	field	FLandscape.m_textureScaleX	body: TextureScale (+0x90, +0x94 Y); offsets at +0x98, +0x9c
+	field	FLandscape.m_bLoaded	body: cleared by InitLandscape, polled until the background loader has the files (+0xa0)
+	field	FLandscape.m_pRenderMode	body: InitLandscape's switch (+0xa8)
+	field	Terrain.m_fadeStart	string "FadeStart" via TerrainConfig (+0xd4, +0xd5 m_fadeEnd)
+	field	FLandscapeStreamController.m_controlMode	string "Unknown control mode: %d" (+0x70)
+13bb30	func	??0NiNode@@QAE@I@Z	engine: NiNode::NiNode(unsigned int), the facts' NiNode::NiNode	NiNode::NiNode
+127b0	func	??_H@YGXPAXIHP6EPAX0@Z@Z	compiler helper: the vector constructor iterator (facts: `vector_constructor_iterator')	`vector_constructor_iterator'

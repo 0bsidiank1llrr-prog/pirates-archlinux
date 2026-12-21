@@ -1,0 +1,34 @@
+#rva	kind	name	evidence	old name
+b1350	func	?OnEvent@PauseMenuListener@@UAE_NPAVFxWidget@@HHH@Z	body: slot 1 of vtable 30c4d8 (the object b1740 puts at +0x14 and in the widget root's +0xf8); finds the widget among the menu's buttons, per event: click (tab: SetPage, map tab: page 5), press, enter (hover, sequence 7), leave, wheel	FUN_004b1350
+30c4d8	type	PauseMenuListener	vtable of the 4-byte object PauseMenu's constructor news: b9780 (deleting destructor, folded) and b1350; FxWidget +0xf8 calls slot 1 with (widget, event, a, b)
+b1740	func	??0PauseMenu@@QAE@XZ	body: this in EBX; buttons and +0xf8 / +0xfc zeroed (smart pointers), the listener and the FxWidgetManager newed, g_fonts cleared, the root's listener set; caller 28fd0 (new PauseMenu)	FUN_004b1740
+b17f0	func	?AddPauseMenuButton@@YAPAVPauseMenuButton@@PAVPauseMenu@@HPBD1HHH@Z	body: menu EDX, id ECX, (name, model, x, y, z) on the stack; new 0x294-byte FxButton (vtable 3116a0, +0x290 = 1)	FUN_004b17f0
+b1940	func	?RemovePauseMenuButton@@YAXPAVPauseMenu@@H@Z	body: menu ESI, id EDI	FUN_004b1940
+b1990	func	?ShowPauseMenuButton@@YAXPAVPauseMenu@@H@Z	body: menu EBX, id on the stack: AddWidget, root AttachChild, UpdateProperties, Update(0, true), shown = 1	FUN_004b1990
+b19e0	func	?Open@PauseMenu@@QAEX_N00@Z	body: the tabs MenuStatus .. MenuFiles, the treasure map tabs, ReturnToGame; pauseMenuBG.dds; audio Pause; screen state pushed	FUN_004b19e0
+b1ec0	func	?Close@PauseMenu@@QAEXXZ	body: the reverse of Open; WriteConfigFile("Config.ini")	FUN_004b1ec0
+b2040	func	??1PauseMenu@@QAE@XZ	body: this in EBX; deletes the widget manager and the listener, frees the fonts, releases +0xfc, +0xf8 and the buttons; caller 294c0	FUN_004b2040
+b2160	func	LoadMenuFonts	body: LoadMenuFont 0..2	FUN_004b2160
+b21a0	func	?Run@PauseMenu@@QAEXH_N00@Z	body: thiscall; Open, the page loop (switch on the page: status, fleet, career, log, treasure maps, map, top ten, pedia, options, files), Close, g_framesToSkip = 1	FUN_004b21a0
+b2810	func	?HandleKey@PauseMenu@@QAE_NH_N00@Z	body: key in ECX, menu and three flags on the stack: F1..F10 the pages, F11 / F12 (End / Page Down when open) the previous / next tab	FUN_004b2810
+b97a0	func	?SetPage@PauseMenu@@QAEXH@Z	body: menu EDI, page EAX: m_page, the tab gets the focus (1044d0), +0xef = 1; inlined at the end of b19e0	FUN_004b97a0
+3261f4	data	g_menuFontFiles	LoadMenuFont's name table: "capt kidd 30pt.fnt", "capt kidd 48pt.fnt", "piratesHand.fnt"	PTR_s_capt_kidd_30pt_fnt_007261f4
+4e9d18	data	g_pWheelScrollbar	b1350: compared with the widget of events 7 / 8, then stepped back / forward (1037e0 / 103780) through smart pointer copies; no writer found in the game band	DAT_008e9d18
+106440	func	GetActiveSequence	body (u115): animation EAX, layer EDX: the active (+0x38) or blending (+0x48) sequence whose +0x24 is the layer, its id, else -1	FUN_00506440
+106520	func	?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAX@@QAEXXZ	engine template NiTListBase::RemoveAll out of line (list in EDI); FAnimation::m_queue's	FUN_00506520
+1044d0	func	?SetFocus@FxWidgetManager@@QAEXPAVFxWidget@@@Z	body (u114): widget ESI, manager on the stack: name looked up in +0x1c, not for +0xf3; the old focus (+8) and the new get vtable +0xbc (false / true)	FUN_005044d0
+103ca0	func	??0FxWidgetManager@@QAE@XZ	body (u114): this in ESI; builds the root widget and the interface camera (4:3 frustum); 0x50 bytes	FUN_00503ca0
+103ef0	func	??1FxWidgetManager@@QAE@XZ	body (u114): this in ESI; releases +0x1c, +4 (root), +0, +0x48's, +0x4c	FUN_00503ef0
+	field	FxWidget.m_pListener	+0xf8: b1740 sets the root's; 107600 / 103560 call its slot 1 with the widget's events; 104011 lists widgets that have one
+	field	FxWidget.m_disabled	+0xf3: 1044d0 gives no focus, b1350 no sounds
+	field	PauseMenuButton.m_enabled	+0x290: b17f0 sets 1; b19e0 clears it for a disabled tab; b1350 / b2810 / b24a0 test it
+	field	PauseMenu.m_hoveredButton	+8: b1350 sets it on enter, -1 on leave; b24a0 draws that tab's label
+	field	PauseMenu.m_open	+0xc: Open sets, Close clears
+	field	PauseMenu.m_pausedGame	+0xd: Open: GF_Paused was clear and it set it; Close clears it then
+	field	PauseMenu.m_pageChanged	+0xef: the page loop of b21a0 runs while set
+	field	PauseMenu.m_tabClickTime	+0xf0: b2760 sets timeGetTime after a page key; the page changes 250 ms later
+	field	PauseMenu.m_treasureMap	+0xf4: b1350: map tab id - 39; b21a0 passes it to 94e80
+	field	PauseMenu.m_spBackdrop	+0xf8: pauseMenuBG.dds
+	field	PauseMenu.m_playerEnabled	+0x100: Open's third argument; b2760 passes it to b2810
+b12e0	func	IsKnown3DSoundProvider	body: _stricmp of the String argument (by value, freed) against the five names at 4e8fc4; caller b4760 lists the 3D sound drivers for which it is true, except "Miles Fast 2D Positional Audio"	FUN_004b12e0
+4e8fc4	data	g_known3DSoundProviders	b12e0's table (4e8fc4..4e8fd8, bss)	DAT_008e8fc4

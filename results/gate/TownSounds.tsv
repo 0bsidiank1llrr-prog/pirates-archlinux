@@ -1,0 +1,93 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??$?5DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?5GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?6DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?6GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_ostream@GU?$char_traits@G@std@@@0@AAV10@ABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@DABV10@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@0@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@G@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@PBG@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@GABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@PBGABV10@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@D@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@G@Z		unclaimed						
+??$use_facet@V?$ctype@D@std@@@std@@YAABV?$ctype@D@0@ABVlocale@0@@Z		unclaimed						
+??$use_facet@V?$ctype@G@std@@@std@@YAABV?$ctype@G@0@ABVlocale@0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiPointer@VNiAVObject@@@@QAE@PAVNiAVObject@@@Z		unclaimed						
+??0AudioCommand@@QAE@ABU0@@Z		unclaimed						
+??0AudioCommand@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1AudioCommand@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??9?$NiPointer@VNiCamera@@@@QBE_NPAVNiCamera@@@Z		unclaimed						
+??B?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??Bsentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??C?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??GNiPoint3@@QBE?AV0@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?CheckAudioManager@@YA_NXZ		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?GetAudioSystem@@YAAAVAudioSystem@@XZ		unclaimed						
+?GetWorldDirection@NiCamera@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetWorldTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetWorldUpVector@NiCamera@@QBEABVNiPoint3@@XZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?PickTownMusicVariant@@YAXXZ	a7840	match	0.500	27/29				
+?QueueClearMusicCues@AudioManager@@QAEXXZ		unclaimed						
+?QueueListenerPosition@AudioManager@@QAEXVNiPoint3@@@Z		unclaimed						
+?QueueMusicCues@AudioManager@@QAEXPBXH@Z		unclaimed						
+?QueuePlayMusic@@YAXH_NM0HHHPAPAVSound2D@@H@Z		unclaimed						
+?QueueSoundGroup@AudioManager@@QAEXHHPAPAVSoundGroup@@M@Z		unclaimed						
+?QueueStopAllMusic@AudioManager@@QAEXM@Z		unclaimed						
+?StartIntroTavernSounds@@YAXXZ	a8420	inlined+	0.197	37/85	-FUN_0049aed0 -FUN_0049af70 -FUN_004a0d90 -Sleep +FUN_00528e70 +FUN_00498850	-0xfffffffe ~-0x10 ~-0x1b ~-0x28	-CHAR_00h_008cac26 -g_bQuitting -INT_008ecd78 -INT_008ed2c8	via FUN_00528e70: INT_008ecd78 (in FUN_0052f700); via FUN_00498850: FUN_0049aed0, FUN_0049af70, FUN_004a0d90, Sleep, CHAR_00h_008cac26, g_bQuitting, INT_008ed2c8, 0xfffffffe; ins 37/85, expected +203
+?StartMansionSounds@@YAXHH_N@Z	a7cd0	open	0.398	77/119	-FUN_0049af70 -FUN_004a0d90 -Sleep +FUN_00528e70 +FUN_00498850	-0xfffffffe ~-0x64 ~-0x10 ~-0x28	-CHAR_00h_008cac26 -g_bQuitting -INT_008e8ec4 -INT_008e8ec8 -DAT_008e8ee8 -CHAR_00h_008e8eff -INT_008ed2c8	unexplained: -INT_008e8ec4 -INT_008e8ec8 -DAT_008e8ee8 -CHAR_00h_008e8eff +FUN_00528e70
+?StartTavernSounds@@YAXHH_N0@Z	a8050	open	0.372	92/134	-FUN_0049af70 -FUN_004a0d90 -Sleep +FUN_00528e70 +FUN_00498850	-0xfffffffe ~-0x64 ~-0x10 ~-0x16 ~-0x18 ~-0x28 ~+0x15	-CHAR_00h_008cac26 -g_bQuitting -INT_008ed2c8	unexplained: +FUN_00528e70
+?StartTownSounds@@YAX_N@Z	a78a0	inlined+	0.291	66/99	-FUN_0049aed0 -FUN_0049af70 -FUN_004a0d90 -Sleep +FUN_00498850	-0xfffffffe ~-0x64 ~-0x16 ~-0x28 ~+0x15	-CHAR_00h_008cac26 -g_bQuitting -INT_008ecd78 -INT_008ed2c8	via FUN_00498850: FUN_0049aed0, FUN_0049af70, FUN_004a0d90, Sleep, CHAR_00h_008cac26, g_bQuitting, INT_008ecd78, INT_008ed2c8, 0xfffffffe; ins 66/99, expected +169
+?StopIntroTavernSounds@@YAXXZ	a85a0	open	0.289	22/68	-FUN_0049aed0 -FUN_0049af70 -FUN_004a0b70 -Sleep +FUN_00498a50	-0xfffffffe ~-0x0 ~-0x64 ~-0x2 ~-0x4 ~-0x28 ~+0xf	-CHAR_00h_008cac26 -g_bQuitting -INT_008e8ec4 -INT_008e8ec8 -INT_008e8eec -INT_008e8ef0 -INT_008ecd78 -INT_008ed2c8	unexplained: -INT_008e8ec4 -INT_008e8ec8 -INT_008e8eec -INT_008e8ef0
+?StopMansionSounds@@YAX_N@Z	a7ee0	open	0.371	40/84	-FUN_0049aed0 -FUN_0049af70 -FUN_004a0b70 -Sleep +FUN_00498a50	-0xfffffffe ~-0x0 ~-0x64 ~-0x2 ~-0x16 ~-0x4 ~-0x28 ~+0xd ~+0x15	-CHAR_00h_008cac26 -g_bQuitting -INT_008e8ec4 -INT_008e8ec8 -INT_008e8eec -INT_008e8ef0 -INT_008ecd78 -INT_008ed2c8	unexplained: -INT_008e8ec4 -INT_008e8ec8 -INT_008e8eec -INT_008e8ef0
+?StopSoundGroup@AudioManager@@QAEX_NPAPAVSoundGroup@@M@Z		unclaimed						
+?StopTavernSounds@@YAX_N0@Z	a82b0	open	0.378	53/95	-FUN_0049aed0 -FUN_0049af70 -FUN_004a0b70 -Sleep +FUN_00498a50	-0xfffffffe ~-0x0 ~-0x64 ~-0x2 ~-0x16 ~-0x4 ~-0x28 ~+0xe ~+0x15	-CHAR_00h_008cac26 -g_bQuitting -INT_008e8ec4 -INT_008e8ec8 -INT_008e8eec -INT_008e8ef0 -INT_008ecd78 -INT_008ed2c8	unexplained: -INT_008e8ec4 -INT_008e8ec8 -INT_008e8eec -INT_008e8ef0
+?StopTownDialogSounds@@YAXXZ		unclaimed						
+?StopTownSounds@@YAX_N@Z	a7a40	open	0.348	56/99	-FUN_0049aed0 -FUN_0049af70 -FUN_004a0b70 -Sleep +FUN_00498a50	-0xfffffffe ~-0x64 ~-0x2 ~-0x16 ~-0x4 ~-0x28 ~+0xb ~+0x15	-CHAR_00h_008cac26 -g_bQuitting -INT_008e8ec4 -INT_008e8ec8 -INT_008e8eec -INT_008e8ef0 -INT_008ecd78 -INT_008ed2c8	unexplained: -INT_008e8ec4 -INT_008e8ec8 -INT_008e8eec -INT_008e8ef0
+?UpdateTownListener@@YAXXZ	a7bc0	open	0.333	64/74		-0x110 ~+0x90		

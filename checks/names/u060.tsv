@@ -1,0 +1,48 @@
+88840	func	OutputSoundRemarksF	body: the remarks test then OutputRemarksVF with the group pointer 326088 ("Sound"); level in EAX	OutputSoundRemarksF
+326088	data	s_gameAudioRemarkGroup	body: OutputSoundRemarksF's group name pointer ("Sound"); another file's copy of 3265e4	PTR_s_Sound_00726088
+88880	func	PlaySoundAtObject	body: AudioManager::PlaySoundByName(true, name in EDI, the object's world translation +0x90); callers: SceneModel's "PlaySound," text keys, SHIP_EXPLODE	FUN_00488880
+888e0	func	QueuePlaySound2D	body: posts command 9 (PlaySound2D, the member inlined); the remark prints script, volume, pan, unk4, handle, fadeIn, unk5 in that order	UnkPlaySound1
+889c0	func	QueuePlayOrResume2D	body: posts command 0xb (PlayOrResume2D inlined); all arguments on the stack, handle first	FUN_004889c0
+88a80	func	QueuePlaySound3D	body: PlaySound3D (9f930) with a NULL node	UnkAudio1
+88b00	func	QueuePlayOrResume3D	body: PlayOrResume3D (9fb80) with a NULL node; handle first (ECX of the member)	FUN_00488b00
+88b80	func	QueuePlaySound3DAtModel	body: PlaySound3D at (-1, -1, -1) with the model's root (baaa0) as node; model in EDI, nothing for NULL	FUN_00488b80
+88c30	func	QueuePlayOrResume3DAtModel	body: PlayOrResume3D with the model's root, model in EDI	FUN_00488c30
+88ce0	func	QueuePlaySound3DAtNode	body: PlaySound3D with the node in ESI (AddRef'd), position (-1, -1, -1)	FUN_00488ce0
+88d90	func	QueuePlayMusic	body: PlayMusic (a0560) queued; script, unk5 (DL), fadeTime, unk7, volume, pan, unk4, unk8, unk9	FUN_00488d90
+88df0	func	QueuePlayMusicIfIdle	body: PlayMusicIfIdle (a08b0) queued, the same arguments as 88d90	FUN_00488df0
+88e50	func	QueueStopMusic	body: posts command 0x14 (StopMusic): args[0] script, values[0] fade	FUN_00488e50
+88ed0	func	QueueStopAllMusic	body: posts command 0x15: values[0] fade; the dispatcher stops the music player	FUN_00488ed0
+88f40	func	QueueSetMusicVolume	body: posts command 0x24 (SetMusicVolume): objects[0] handle, args[0] script, args[1] volume	FUN_00488f40
+88fc0	func	QueueStopSound2D	body: posts command 0x1a (StopSound2D): handle, script, fade	FUN_00488fc0
+89040	func	QueueStopSound3D	body: posts command 0x19 (StopSound3D): handle, script, fade (the battle's cannonball records)	FUN_00489040
+890c0	func	ForgetSound2D	body: posts command 0x1e (the dispatcher clears the handle); callers pass 2D handles (8c822c, 8c8238)	FUN_004890c0
+89130	func	ReleaseSound2D	body: posts command 0x1f (the dispatcher stops the sound and clears the handle); 2D handles	FUN_00489130
+891a0	func	ForgetSound3D	body: posts command 0x20; callers pass the 3D handles (8c824c reef, 8c8250..8c8264)	FUN_004891a0
+89210	func	ReleaseSound3D	body: posts command 0x21; 3D handles (TimedEffect::sound, 8c824c)	FUN_00489210
+879f0	func	WordWrap	body: string_wordWrap of g_strBuffer at width, the lines after the first at width - indent and indented; returns the line count	WordWrap
+87ce0	func	TruncateTextToLine	body: WordWrap(width, 0), keeps the first line (or the first width - 1 chars) and appends 0x85; width in EAX	FUN_00487ce0
+87e90	func	WordWrapToThreeLines	body: WordWrap, widened by 2 while above 3 lines and narrower than 7/8 of g_hudWidth; width in ECX	UnkDisplayMessage1
+87fd0	func	TruncateTextToWidth	body: TruncateTextToLine, then deletes the last char until text + 0x85 measures at most maxWidth	FUN_00487fd0
+881b0	func	DrawDialogFrame	body: nine DrawHudImage (inlined) of g_dialogFrameTexture; width in ECX, height in EAX	FUN_004881b0
+884a0	func	DrawHudPanel	body: the same nine pieces scaled by 1 / divisor (EAX); width in EDX, height in ECX	kHudPanel
+887d0	func	AddOrUpdateOldEventLog	body: key (ESI, EDX), flags in EDI; a free slot has field_0 -1	AddOrUpdateOldEventLog
+89280	func	??0?$BasicString@D@@QAE@DH@Z	body: this in ESI, ret 8 (c, count): count copies of c through _strnset	FUN_00489280
+a8020	func	StopTownDialogSounds	body: ReleaseSound2D of 8c7340, 8c733c, 8c7338	StopTownDialogSounds
+4c8234	data	g_hunterGoneCue	body: a Sound2D* handle (QueuePlaySound2D's), not a char array	g_unkHunterGoneCue
+86990	func	BeginLeaderScene	body: wait cursor, screen push, the four flags from the city, backdrop / floor / person / player by them, world lights off	FUN_00486990
+87200	func	DrawLeaderSceneFrame	body: DrawHudQuad of 4e66ec, the floor and the two models (DrawModelAt), SetCameraNearFar 25 / 666, OrbitCamera; bBackdropOnly in AL, timeMs in ECX	FUN_00487200
+874e0	func	UpdateLeaderScene	body: request -> animation (0/1 sold/bought), queue, switch when the player's animation ran out, trade music, then 87200; the trade screen's onFrame and ae00's body	FUN_004874e0
+87850	func	EndLeaderScene	body: frees 4e66ec, 4caae4..4caaec, restores the triple and world lights, clears the four flags	FUN_00487850
+87990	func	??_G?$StateStack@_N$0M@@@UAEPAXI@Z	compiler: deleting destructor of the world-lights stack object at 326810 (vtable 308c68, made by the static initializer 2bec30; g_worldLightsStack is its +4, g_worldLightsDepth its +0x10): a stack class template of the game whose destructor zeroes the depth (the same as 3268f0, the screen-state stack, b0620). The source models both as globals; the destructor only runs at exit	UnkUnconstructedObject_DeletingDtor / FUN_00487990
+4be9cc	data	g_bLeaderSceneIsMerchant	body: BeginLeaderScene's second argument (1 from VisitMerchant, the trade screen)	CHAR_00h_008be9cc
+4be9cd	data	g_bLeaderSceneIsSettlement	body: the city's type is CT_Settlement	CHAR_00h_008be9cd
+4be9ce	data	g_bLeaderSceneIsMission	body: the city's nation is NAT_Jesuit	CHAR_00h_008be9ce
+4be9cf	data	g_bLeaderSceneIsVillage	body: the city's nation is NAT_Indian	CHAR_00h_008be9cf
+4be9dc	data	s_leaderSceneIdleAnim	body: 0 merchant, 51 village / mission, 901 settlement	DAT_008be9dc
+4caae8	data	s_pLeaderSceneLeader	body: the leader's model (shares the address with the plunder scene's s_plunderModels[0])	INT_008caae8
+4caaec	data	s_pLeaderScenePlayer	body: the player's model (s_plunderModels[1]'s address)	INT_008caaec
+4e66ec	data	s_spLeaderSceneBackdrop	body: the backdrop texture, a NiPointer (the plunder scene's s_spPlunderBackdropTexture's address)	INT_008e66ec
+325fdd	data	s_bLeaderScenePirateMayor	body: initialised 0, never written; the settlement's mayor's nation clamp 3 or 4	DAT_00725fdd
+325fde	data	s_bLeaderScenePirateMerchant	body: initialised 1, never written; the merchant's nation clamp 4 or 3	CHAR_01h_00725fde
+325fc8	data	s_merchantModelFormat	body: a pointer to "merchant_%c.kfm"	PTR_s_merchant_%c.kfm_00725fc8
+322734	data	g_leaderSceneAnimation	body: initialised -2; UpdateLeaderScene resets it to -2	INT_00722734

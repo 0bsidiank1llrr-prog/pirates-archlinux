@@ -1,0 +1,129 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??$?5DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?5GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?6DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?6GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_ostream@GU?$char_traits@G@std@@@0@AAV10@ABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@DABV10@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@0@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@G@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@PBG@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@GABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@PBGABV10@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@D@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@G@Z		unclaimed						
+??$use_facet@V?$ctype@D@std@@@std@@YAABV?$ctype@D@0@ABVlocale@0@@Z		unclaimed						
+??$use_facet@V?$ctype@G@std@@@std@@YAABV?$ctype@G@0@ABVlocale@0@@Z		unclaimed						
+??0?$NiPointer@VFxText@@@@QAE@PAVFxText@@@Z		unclaimed						
+??0?$NiPointer@VFxWidget@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VFxWidget@@@@QAE@PAVFxWidget@@@Z		unclaimed						
+??0FxButton@@QAE@PBD0MMMPAVFxWidget@@@Z		unclaimed						
+??0FxWidgetListener@@QAE@XZ		unclaimed						
+??0NiColorA@@QAE@MMMM@Z		unclaimed						
+??0TradeScreen@@QAE@_NHHPAH1H@Z	dcf20	match	0.856	101/100		~-0x14 ~+0x18		
+??0TradeScreenListener@@QAE@PAVTradeScreen@@@Z		unclaimed						
+??0_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??1?$NiPointer@VFxText@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VFxWidget@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1FxWidgetListener@@UAE@XZ		unclaimed						
+??1TradeScreen@@QAE@XZ	dd090	match	0.950	20/20				
+??1_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??4?$NiPointer@VFxText@@@@QAEAAV0@PAVFxText@@@Z		unclaimed						
+??4?$NiPointer@VFxWidget@@@@QAEAAV0@PAVFxWidget@@@Z		unclaimed						
+??B?$NiPointer@VFxText@@@@QBEPAVFxText@@XZ		unclaimed						
+??B?$NiPointer@VFxWidget@@@@QBEPAVFxWidget@@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??Bsentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??C?$NiPointer@VFxText@@@@QBEPAVFxText@@XZ		unclaimed						
+??C?$NiPointer@VFxWidget@@@@QBEPAVFxWidget@@XZ		unclaimed						
+??C?$NiPointer@VSceneModel@@@@QBEPAVSceneModel@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_F?$NiPointer@VFxWidget@@@@QAEXXZ		unclaimed						
+??_GFFont@@QAEPAXI@Z		unclaimed						
+??_GFxButton@@UAEPAXI@Z		unclaimed						
+??_GFxWidgetListener@@UAEPAXI@Z		unclaimed						
+??_GFxWidgetManager@@QAEPAXI@Z		unclaimed						
+??_GTradeScreenListener@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddClickRegion@@YAXHHHHH@Z		unclaimed						
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?AttachWidget@FxWidget@@UAEXPAV1@@Z		unclaimed						
+?Buy@TradeScreen@@QAEX_NH@Z	e0030	match	0.343	51/48		~-0x4 ~+0x0 ~+0x8		
+?CanBuy@TradeScreen@@QBE_NH@Z	dff30	match	0.281	35/29		~+0x0 ~+0x4		
+?CanSell@TradeScreen@@QBE_NH@Z		unclaimed						
+?CanTakeAll@TradeScreen@@QBE_NXZ	e0880	match	0.828	29/29				
+?Close@TradeScreen@@QAEXXZ	dd5d0	match	0.599	125/122		~-0xc0		
+?CreateGeometryGroup@FFont@@QAEXXZ		unclaimed						
+?CreateTradeButton@@YAPAVFxButton@@PBD0HHH@Z	dd760	match	0.680	52/51		~-0xc		
+?CreateTradeCheckBox@@YAPAVFxCheckBox@@PBD0HHH@Z	dd800	match	0.417	48/48		~-0xc ~+0x0		
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?Draw@TradeScreen@@QAEXXZ	de1e0	match	0.538	2330/2397		~-0x40	~-g_player+50 ~-g_player+54	
+?DrawSceneModelScaled@@YAPAVSceneModel@@PAV1@HHMM@Z		unclaimed						
+?DumpCargoToFit@TradeScreen@@QAEXXZ	e0700	open	0.537	140/117	-FUN_004dff80	~-0x6		
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?FlushInput@@YAXXZ		unclaimed						
+?GetAt@?$NiTMapBase@V?$DFALL@H@@PBDH@@QBE_NPBDAAH@Z		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetInput@@YAHPBD@Z		unclaimed						
+?GetManager@NiGeometryGroupManager@@SAPAV1@XZ		unclaimed						
+?GetRTTI@FxButton@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetSellAllValue@TradeScreen@@QBEHXZ	e0350	match	0.524	21/21				
+?GetShipHudModelPose@@YAXPAH000W4eShipType@@@Z	e0390	match	0.368	73/52				
+?GetStockTotal@TradeScreen@@QBEHXZ		unclaimed						
+?GetTradeButtonGood@@YAHH@Z	dfec0	match	0.576	30/29				
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsFleetSpeedReduced@TradeScreen@@QBE_NXZ	e0460	match	0.876	240/235				
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?LoadFonts@TradeScreen@@QAEXXZ	dd890	match	0.841	35/34		~-0xc0		
+?MeasureTextScaled@@YANPAVFFont@@PBD@Z		unclaimed						
+?NextRow@TradeScreen@@QAEXXZ	e01e0	match	0.617	60/60				
+?NiAbs@@YAMM@Z		unclaimed						
+?OnAdded@FxWidget@@UAEXXZ		unclaimed						
+?OnEvent@TradeScreenListener@@UAE_NPAVFxWidget@@HHH@Z	dcdb0	match	0.591	116/121				
+?OnRemoved@FxWidget@@UAEXXZ		unclaimed						
+?Open@TradeScreen@@QAEXXZ	dd0c0	match	0.583	412/428				
+?PlunderSceneLight@@YAHXZ		unclaimed						
+?PreviousRow@TradeScreen@@QAEXXZ	e02a0	match	0.741	55/53				
+?PushWorldLightsOff@@YAXXZ		unclaimed						
+?Run@TradeScreen@@QAEXXZ	dd8f0	open	0.331	699/671	-GetInputWithMap1 +map_strint_lookup +GetRawInput +sprintf	-0xffffffe2 -0xfffffff5 -0xfffffffb +0xffffff01 ~+0x1e	+g_inputMap1	unexplained: -0xffffffe2 -0xfffffff5 -0xfffffffb +0xffffff01
+?Sell@TradeScreen@@QAEX_NH@Z	dff80	match	0.330	56/53		~-0x4 ~+0x8		
+?SetAppCulled@NiAVObject@@QAEX_N@Z		unclaimed						
+?SetBit@NiAVObject@@AAEX_NG@Z		unclaimed						
+?SetChecked@FxCheckBox@@QAEXH@Z		unclaimed						
+?SetKeepPrize@TradeScreen@@QAEX_N0@Z	e00d0	match	0.733	97/94		~+0x8		
+?SetScale@NiAVObject@@QAEXM@Z		unclaimed						
+?SetSwitch@NiDynamicEffect@@QAEX_N@Z		unclaimed						
+?Unused35@FxWidget@@UAEXH@Z		unclaimed						
+?Unused36@FxWidget@@UAEXXZ		unclaimed						
+?Unused37@FxWidget@@UAEXXZ		unclaimed						
+?fabs@@YAMM@Z		unclaimed						
+_fabsf		unclaimed						

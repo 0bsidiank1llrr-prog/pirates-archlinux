@@ -1,0 +1,8 @@
+#symbol	rva	note
+??0PiratesScreenShot@@QAE@XZ	d5860
+?PrepareFrame@PiratesScreenShot@@UAE_NXZ	d58b0
+?SetName@ScreenShot@@QAEXV?$BasicString@D@@@Z	1022c0	this in EAX
+?Take@ScreenShot@@UAE_NXZ	102320	vtable 310bfc slot 1
+?Save@ScreenShot@@UAE_NPBD@Z	1023e0	vtable 310bfc slot 0
+?WriteTgaFile@@YAHPBDGGEPBX@Z	120ef0	path in EAX, width in ECX, bits in EBX; a stack argument it never reads
+?WriteTgaHeader@@YAHPAU_iobuf@@PBUTgaHeader@@@Z	120fa0	header in EAX, file in ESI

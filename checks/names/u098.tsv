@@ -1,0 +1,17 @@
+#rva	kind	name	evidence	old name
+db3d0	func	?AttachSneakShader@@YA_NPBDIPAVNiAVObject@@@Z	body: skips named culled / window / glow* / plan* / Object02 objects, AttenuationXY.dds as shader map 1, NiShaderFactory::AttachShader on geometry, recursion on nodes	FUN_004db3d0
+db570	func	?SneakLightShaderName@@YAPBDI@Z	body: switch on EAX to the TownSneakOneLight..TownSneakEightLight strings	FUN_004db570
+db5d0	func	??0SneakShadows@@QAE@XZ	body: the four NiTArrays, the shader list, fLightRange 1/3000, lanterns (0, 0, 100) identity, f3DirLight, LoadGroundFog; called by 914e0 after new 0x2f4	FUN_004db5d0
+db7e0	func	??1SneakShadows@@QAE@XZ	body: empties the shader list, ClearFrameLists, member destructors	FUN_004db7e0
+db8b0	func	?LoadGroundFog@SneakShadows@@QAEXXZ	string fx_groundfog01.nif; 19 clones, GetLatestKeyTime, times i * length * 0.05	FUN_004db8b0
+dba00	func	?SetLightConstants@SneakShadows@@QAEXII@Z	body: switch on the slot (EBX) to f3LightPos<n> / mtxLightRot<n> of lantern ESI	FUN_004dba00
+dbba0	func	?UpdateLanterns@SneakShadows@@QAEXXZ	body: object0 of the first eight guards, SetModelLightDirection, the rotation tilted by MakeZRotation(-15 degrees), transposed	FUN_004dbba0
+dbda0	func	?SetModelLights@SneakShadows@@QAEIPAVSceneModel@@@Z	body: lanterns within bound radius + 3000 in XY handed to SetLightConstants in turn; returns the count	FUN_004dbda0
+dbec0	func	?SetShaderConstants@SneakShadows@@QAEXXZ	strings fIntensityMod .. mtxLightRot8; UpdateLanterns first	FUN_004dbec0
+dc090	func	?AttachShaderTree@SneakShadows@@QAE_NPBDPAVNiAVObject@@@Z	body: AttachShader on the first geometry found, its shader added to the list at +0x23c	FUN_004dc090
+dc390	func	?Render@SneakShadows@@QAEXXZ	body: SetShaderConstants, RenderDepthPass, the shadow manager between StartAccumulating / FinishAccumulating when g_screenId & 0x20, RenderLitPass; called by the world render	FUN_004dc390
+dc3f0	func	?RenderDepthPass@SneakShadows@@QAEXXZ	body: TownSneakZPass on the buildings (window / Object02 / glow culled), props and ground, CullShow	FUN_004dc3f0
+dc5a0	func	?RenderLitPass@SneakShadows@@QAEXXZ	body: player, guards, ground and buildings / props with TownSneak<n>Light by SetModelLights, crew, then the 4ea000 node	FUN_004dc5a0
+dcd30	func	??_G?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiShader@@@@@@UAEPAXI@Z	engine template: vtable 70f0c4 reset, operator delete when flag 1	FUN_004dcd30
+dcd50	func	??_G?$NiTPointerList@V?$NiPointer@VNiShader@@@@@@UAEPAXI@Z	engine template: dcd70 then operator delete when flag 1	FUN_004dcd50
+dcd70	func	??1?$NiTPointerList@V?$NiPointer@VNiShader@@@@@@UAE@XZ	engine template: vtable 70f0d0, frees every node (slot 2), then the base's vtable 70f0c4	FUN_004dcd70

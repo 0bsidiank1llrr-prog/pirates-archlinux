@@ -1,0 +1,13 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?BeginLeaderScene@@YAXH_N@Z	86990	open	string			low	counts ours/original: "native_back.dds" 2/1
+?BeginLeaderScene@@YAXH_N@Z	86990	open	vtable		PTR_FUN_006fd14c	low	also stored by FUN_004823f0
+?BeginLeaderScene@@YAXH_N@Z	86990	open	vtable	NiRefObject SceneModel		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?BeginLeaderScene@@YAXH_N@Z	86990	open	small			low	0 152/162 (comparedx32,pushedx103,storedx17 | comparedx32,pushedx109,storedx21); 192 7/8 (pushedx7 | pushedx8)
+?BeginLeaderScene@@YAXH_N@Z	86990	open	args			low	constant on one side only: FUN_004baa30#3 ours(*, *, 0, 0, 0, 0, 0xffffffff, 0, 0, 0, 0, 1) orig(*, "mission_abbott.kfm"|"mission_abbott_2.kfm", 0, 0, 0, 0, 0xffffffff, 0, 0, 0, 0, r:1); string_format#0 ours(*, "my_%c_settlement.dds", *, *, *) orig(); FUN_004cddf0#1 ours("Merchant_01.dds"|"mission_back.dds"|"native_back.dds", 0, 0, *, *) orig("Merchant_01.dds"|"mission_back.dds", 0, 0, *, *) (strings: pairing); FUN_004cddf0#0 ours(*, 0, 0, *, *) orig("native_back.dds", 0, 0, *, *)
+?DrawLeaderSceneFrame@@YAX_NH@Z	87200	open	small			low	0 30/31 (pushedx30 | pushedx31); 162 1/2 (pushed | pushedx2)
+?DrawLeaderSceneFrame@@YAX_NH@Z	87200	open	args	FUN_00489360#0(0x1ae, 20, 85, 0xe0000000, 0x71c71c7, 200, 0, 0x20000000)	FUN_00489360#0(0x1ae, 85, 200, 0, 0x20000000, r:0x15555555, r:20, r:0xe0000000)	medium	our constant against another in a register (LTCG): a wrong default argument?
+?DrawLeaderSceneFrame@@YAX_NH@Z	87200	open	args			low	constant on one side only: FUN_004dadc0#0 ours(*, 0, 0) orig(0, 0, 0)
+?EndLeaderScene@@YAXXZ	87850	match	small			low	0 17/12 (comparedx5,pushedx3,regarg,storedx8 | pushedx3,regarg,storedx8)
+?UpdateLeaderScene@@YAXH@Z	874e0	match	small	15(pushed) 16(pushed) 17(pushed) 19(pushed) 21(pushed)		medium	
+?UpdateLeaderScene@@YAXH@Z	874e0	match	small			low	0 16/15 (compared,pushedx4,regarg,storedx10 | pushedx3,regargx2,storedx10); 1 3/4 (comparedx2,regarg | comparedx2,regargx2); +20(pushed): ours inlines FUN_00487200; 51 1/2 (stored | storedx2)
+?UpdateLeaderScene@@YAXH@Z	874e0	match	args			low	constant on one side only: FUN_004a2080#0 ours(15|16|17|19|20|21, 0xffffffff, 0xffffffff, 0xffffffff) orig(0xffffffff, 0xffffffff, 0xffffffff)

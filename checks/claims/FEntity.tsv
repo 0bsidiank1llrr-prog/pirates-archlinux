@@ -1,0 +1,27 @@
+??0SelectionCursor@@QAE@ABVNiPoint3@@0@Z	11dd80
+??0SelectionCursor@@QAE@ABV0@@Z	11e290
+??0FMesh@@QAE@PBD_N@Z	11e2f0
+??_GFMesh@@UAEPAXI@Z	11e4d0
+??1FMesh@@UAE@XZ	11e4f0
+?Release@FMesh@@SAXAAPAV1@@Z	11e5e0
+?ReleaseAll@FMesh@@SAXXZ	11e6a0
+?Acquire@FMesh@@SAPAV1@PBD_N@Z	11e7d0
+?ComputeBounds@FMesh@@QAEHPAVNiAVObject@@@Z	11e870
+?RegisterGeometry@FMesh@@QAEHXZ	11ed00
+?FindAnimationLength@FMesh@@QAEXPAVNiObjectNET@@@Z	11ee00
+??0FEntity@@QAE@XZ	1202b0
+??_GFEntity@@UAEPAXI@Z	120390
+??1FEntity@@UAE@XZ	1203b0
+?Init@FEntity@@UAEHPAVFMesh@@_N@Z	120490
+?Load@FEntity@@UAEHPBD_N1@Z	120670
+?CollectLights@FEntity@@QAEXPAVNiAVObject@@@Z	1206a0
+?SetPosition@FEntity@@UAEXMMM@Z	120790
+?SetUnused30@FEntity@@UAEX_N@Z	120800
+?Update@FEntity@@UAEXM@Z	120810
+?ReleaseRoot@FEntity@@QAEXXZ	1208f0
+?SetAlpha@FEntity@@QAEHM@Z	1209b0
+?CollectMaterials@FEntity@@QAEXPAVNiAVObject@@@Z	120b00
+?SaveMaterials@FEntity@@QAEXXZ	120bd0
+??_EFEntity@@W7AEPAXI@Z	120cb0	the deleting destructor's thunk for UnusedEntityInterface's table
+?UnusedSlot1@FEntity@@UAEHH@Z	120cc0	UnusedSlot2 has the same body (folded in the original)
+?SetScale@FEntity@@UAEXMH@Z	120cd0

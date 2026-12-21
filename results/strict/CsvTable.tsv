@@ -1,0 +1,7 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?Load@CsvTable@@QAE_NPBD@Z	faef0	inlined	small			low	0 9/10 (comparedx2,pushedx4,regargx3 | comparedx2,pushedx5,regargx3); 1 6/5 (compared,pushedx5 | compared,pushedx4); 34 4/5 (comparedx4 | comparedx4,pushed)
+?Load@CsvTable@@QAE_NPBD@Z	faef0	inlined	args			low	constant on one side only: ind+1c#1 ours(*, 1) orig(0, 1)
+?LoadCueFile@CueList@@QAEHPBD@Z	fb210	open	vtable		stream	low	also stored by FUN_00412d10
+?LoadCueFile@CueList@@QAEHPBD@Z	fb210	open	vtable	FileStream		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?LoadCueFile@CueList@@QAEHPBD@Z	fb210	open	small			low	0 9/6 (comparedx4,pushed,storedx4 | comparedx3,pushed,storedx2); 4 6/8 (comparedx3,pushedx3 | comparedx3,pushedx3,regargx2)
+?LoadWaveCues@CueList@@QAEHPAD@Z	fb400	match	small			low	0 20/13 (comparedx6,pushedx10,storedx4 | pushedx9,storedx4)

@@ -1,0 +1,497 @@
+# The gog image's CRT initialiser table (.data 317000..31774c, __xc_a .. __xc_z): what each entry constructs, in the
+# order the CRT runs them. Made by build/tmp/sealife/initscan.py (capstone over the image: each initialiser's
+# instructions, the destructor it registers with _atexit 1f08c4 and that destructor's instructions), annotate.py (names
+# from checks/names and the `// rva` comments of src/ headers; definitions from src/**/*.cpp; our initialisers from
+# build/gate/*.obj, objinit.py) -- u067 worker, 2026-11-13. Automatic: read the rows, not every one was read by hand.
+# Columns: index; table entry; initialiser rva; the global it constructs (the first named data address it writes,
+#   passes as this or its destructor touches; for SceneModel arrays the array's base); its name (our headers, else
+#   names rows); type (our header's); constructor / calls (the functions the initialiser calls; 152730 is NiRTTI's
+#   constructor, which the facts call NiPoint2::NiPoint2; f8dc0 RegisterRemarkGroup; 12cb0 the String constructor);
+#   the atexit destructor (and what it calls); the src/ file that defines the global; the initialiser our compile of
+#   that file emits (obj:_$E<n>; "none": the file's gate object has none for it; empty: not defined in src, or the
+#   file not compiled by the gate); kind; other data addresses it touches.
+# Kinds: entries 1..241 are the libraries' (CRT 1f0f2b first, ATL, Gamebryo, D3DX: their initialisers at 2bbee3..2bdd60);
+#   242..466 come from the game's LTCG objects (initialisers 2ba110..2bbed0, in link order of the game's files): "game"
+#   globals, "engine static in a game object" (the Gamebryo headers' animation-key loader registrations and RTTI that
+#   every file including them repeats), and a few not identified.
+# What it shows:
+# - The game's globals with constructors are 163 entries. Their order is the game's files' link order; within a file,
+#   declaration order. g_seaLife (314), g_audioManager (315), g_timedEffects (317), the scene models' tables (351..356),
+#   the pedia (357), the text formatter (359, 360), g_app (363), the scene graph's smart pointers (366..380), the
+#   renderer (410, 411), the audio system (460) and the sound pools (462..465) come in that order.
+# - Most SceneModel globals are not separate objects in the original: one initialiser constructs an array that spans
+#   several of our globals (rows 252..266 and 294: SceneModel[46] at 4cba18 holds g_shipTypeModels, the shot / smoke /
+#   cloud / dolphin / fx models and g_seaLifeSplashModel; [68] at 4d1058 the HUD's icons, keypad faces and compass;
+#   [66] at 4d4358 the quest icons, the pirate flags and the message pictures; [32] at 4dc980 g_landmarkModels with
+#   one more element than our [31], and sailing/Dolphins' g_dolphinSplashModel at its index 12). The original
+#   declared them as arrays indexed by number; our headers name slices of them.
+# - Pointer globals (NiPointer, SceneModelPtr) have no constructor work but an atexit destructor: those rows have an
+#   empty constructor column.
+#index	entry	initialiser	global	name	type	constructor / calls	atexit destructor (calls)	defined in src	initialiser in our compile	kind	other data
+0	317000									bound	__xc_a / __xc_z (null)
+1	317004	1f0f2b	3187f8							library	
+2	317008	2bbee3	327370			133bcd ??0CAtlBaseModule@ATL@@QAE@XZ	2bf9d7			library	
+3	31700c	2bbf00	3273d4			16a800 FUN_0056a800				library	
+4	317010	2bbf10	3273ec				2bf9f0 (1f08dc ??_V@YAXPAX@Z)			library	
+5	317014	2bbf20	3273fc	?m_RTTI@NiAVObject@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3275d8
+6	317018	2bbf40	327404				2bfa00			library	
+7	31701c	2bbf60	3273fc	?m_RTTI@NiAVObject@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	32743c
+8	317020	2bbf80	327448	?m_RTTI@NiCamera@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3273fc
+9	317024	2bbfa0	327450							library	
+10	317028	2bbfb0	327454			152730 NiPoint2::NiPoint2				library	
+11	31702c	2bbfd0	327460			1389d0 NiPixelFormat::InitRGBA				library	327464
+12	317030	2bc000	327484			1389d0 NiPixelFormat::InitRGBA				library	327488
+13	317034	2bc030	3274a8			138b80 NiPixelFormat::InitBump				library	3274ac
+14	317038	2bc060	317870	?ms_aColorOffsetShift@NiPixelFormat@@1PAIA						library	31792c 317930 317850 317840 317860 317854 317844 317874 317864 31785c 31786c 31784c 31787c 32745c 317834 31783c 317838
+15	31703c	2bc180	3274cc			1389d0 NiPixelFormat::InitRGBA				library	3274d0
+16	317040	2bc1b0	3274f0			1389d0 NiPixelFormat::InitRGBA				library	3274f4
+17	317044	2bc1e0	317950							library	32745c 317834
+18	317048	2bc200	317974							library	32745c 317834
+19	31704c	2bc220	317998							library	32745c 317834
+20	317050	2bc240	327514			152730 NiPoint2::NiPoint2				library	327454
+21	317054	2bc260	327520	?m_RTTI@NiSourceTexture@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3279a0
+22	317058	2bc280	327530			152730 NiPoint2::NiPoint2				library	327454
+23	31705c	2bc2a0	327538				2bfa10			library	
+24	317060	2bc2c0	327558	?m_RTTI@NiParticles@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327598
+25	317064	2bc2e0	327560	?m_RTTI@NiNode@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3273fc
+26	317068	2bc300	32758c	?m_RTTI@NiStencilProperty@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3275cc
+27	31706c	2bc320	327594				2bfa20			library	
+28	317070	2bc330	327598	?m_RTTI@NiGeometry@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3273fc
+29	317074	2bc350	3275a4			152730 NiPoint2::NiPoint2				library	3275cc
+30	317078	2bc370	3275ac				2bfa40			library	
+31	31707c	2bc380	3275b0			152730 NiPoint2::NiPoint2				library	3275cc
+32	317080	2bc3a0	3275b8				2bfa60			library	
+33	317084	2bc3b0	3275bc			152730 NiPoint2::NiPoint2				library	3275cc
+34	317088	2bc3d0	3275c4				2bfa80			library	
+35	31708c	2bc3e0	3275d8	?m_RTTI@NiObjectNET@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3275cc
+36	317090	2bc400	3275d8	?m_RTTI@NiObjectNET@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327454
+37	317094	2bc420	3275e0			152730 NiPoint2::NiPoint2				library	327454
+38	317098	2bc440	3275e8	?m_RTTI@NiTexturingProperty@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3275cc
+39	31709c	2bc460	3275f0				2bfaa0			library	
+40	3170a0	2bc470	3275f4			152730 NiPoint2::NiPoint2				library	3275cc
+41	3170a4	2bc490	3275fc				2bfac0			library	
+42	3170a8	2bc4a0	327600	?m_RTTI@NiDirectionalLight@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3278a8
+43	3170ac	2bc4c0	327608	?m_RTTI@NiAmbientLight@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3278a8
+44	3170b0	2bc4e0	327610			152730 NiPoint2::NiPoint2				library	3275cc
+45	3170b4	2bc500	327618				2bfae0			library	
+46	3170b8	2bc510	327834				2bfb00			library	
+47	3170bc	2bc530	327c3c	?m_RTTI@NiTriBasedGeom@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327854
+48	3170c0	2bc550	32785c			152730 NiPoint2::NiPoint2				library	
+49	3170c4	2bc570	327870				2bfb10			library	
+50	3170c8	2bc590	327890	?m_RTTI@NiStringExtraData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327898
+51	3170cc	2bc5b0	327898	?m_RTTI@NiExtraData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327454
+52	3170d0	2bc5d0	327560	?m_RTTI@NiNode@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3278a0
+53	3170d4	2bc5f0	3278a8	?m_RTTI@NiLight@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	32743c
+54	3170d8	2bc610	3278a8	?m_RTTI@NiLight@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3278b0
+55	3170dc	2bc630	3278b8			152730 NiPoint2::NiPoint2				library	327454
+56	3170e0	2bc650	327598	?m_RTTI@NiGeometry@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3278c0
+57	3170e4	2bc670	3278d4	?m_RTTI@NiTriStripsData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327d14
+58	3170e8	2bc690	3278e0							library	3278e4 3278ec 3278f0 3278f4 3278f8
+59	3170ec	2bc710	32792c				2bfb20			library	
+60	3170f0	2bc720	327938			152730 NiPoint2::NiPoint2				library	327454
+61	3170f4	2bc740	327940				2bfb40			library	
+62	3170f8	2bc760	327960			152730 NiPoint2::NiPoint2				library	327968
+63	3170fc	2bc780	327968			152730 NiPoint2::NiPoint2				library	327cc0
+64	317100	2bc7a0	327970			152730 NiPoint2::NiPoint2				library	327454
+65	317104	2bc7c0	327978			152730 NiPoint2::NiPoint2				library	3275cc
+66	317108	2bc7e0	327980				2bfb50			library	
+67	31710c	2bc7f0	327984			152730 NiPoint2::NiPoint2				library	3279a0
+68	317110	2bc810	327898	?m_RTTI@NiExtraData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	32798c
+69	317114	2bc830	3275d8	?m_RTTI@NiObjectNET@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3279a0
+70	317118	2bc850	3279a8	?ms_kTextureListCriticalSection@NiTexture@@1VNiCriticalSection@@A			2bfb70			library	
+71	31711c	2bc870	3279e4				2bfb80			library	
+72	317120	2bc880	317a1c							library	32745c 317834 31783c 317838
+73	317124	2bc8b0	3279e4			138d10 NiPixelFormat::NiPixelFormat				library	
+74	317128	2bc8d0	327a08			138d10 NiPixelFormat::NiPixelFormat				library	
+75	31712c	2bc8f0	327a2c			138d10 NiPixelFormat::NiPixelFormat				library	
+76	317130	2bc910	327a50			138d10 NiPixelFormat::NiPixelFormat				library	
+77	317134	2bc930	327a74			138d10 NiPixelFormat::NiPixelFormat				library	
+78	317138	2bc950	327a98			138d10 NiPixelFormat::NiPixelFormat				library	
+79	31713c	2bc970	327abc			138d10 NiPixelFormat::NiPixelFormat				library	
+80	317140	2bc9a0	327ae0			138d10 NiPixelFormat::NiPixelFormat				library	
+81	317144	2bc9c0	327b04			138d10 NiPixelFormat::NiPixelFormat				library	
+82	317148	2bc9e0	327c34			152730 NiPoint2::NiPoint2				library	327454
+83	31714c	2bca00	327c3c	?m_RTTI@NiTriBasedGeom@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327598
+84	317150	2bca20	327c44	?m_RTTI@NiTriShape@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327c3c
+85	317154	2bca40	327c54	?m_RTTI@NiTextureEffect@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	32743c
+86	317158	2bca60	327c60			152730 NiPoint2::NiPoint2				library	327454
+87	31715c	2bca80	327c78							library	
+88	317160	2bcaa0	327c7c							library	327c78
+89	317164	2bcac0	327c80							library	327c78
+90	317168	2bcad0	327c84			152730 NiPoint2::NiPoint2				library	327cc8
+91	31716c	2bcaf0	327c8c			152730 NiPoint2::NiPoint2				library	327454
+92	317170	2bcb10	327c94			152730 NiPoint2::NiPoint2				library	3275cc
+93	317174	2bcb30	327c9c				2bfbb0			library	
+94	317178	2bcb40	327560	?m_RTTI@NiNode@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327ca0
+95	31717c	2bcb60	327ca8			152730 NiPoint2::NiPoint2				library	3275cc
+96	317180	2bcb80	327cb0				2bfbd0			library	
+97	317184	2bcb90	327cc0			152730 NiPoint2::NiPoint2				library	327970
+98	317188	2bcbb0	327cc8			152730 NiPoint2::NiPoint2				library	327d14
+99	31718c	2bcbd0	327cd0			152730 NiPoint2::NiPoint2				library	327454
+100	317190	2bcbf0	327cd8				2bfbf0			library	
+101	317194	2bcc00	327cdc			152730 NiPoint2::NiPoint2				library	327454
+102	317198	2bcc20	327cec			152730 NiPoint2::NiPoint2				library	3275e0
+103	31719c	2bcc40	327cf4			152730 NiPoint2::NiPoint2				library	327454
+104	3171a0	2bcc60	327898	?m_RTTI@NiExtraData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327cfc
+105	3171a4	2bcc80	327898	?m_RTTI@NiExtraData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327d04
+106	3171a8	2bcca0	327d0c			152730 NiPoint2::NiPoint2				library	3275e0
+107	3171ac	2bccc0	327d14			152730 NiPoint2::NiPoint2				library	3275e0
+108	3171b0	2bcce0	327d1c							library	
+109	3171b4	2bcd00	327d20							library	
+110	3171b8	2bcd30	327d24			152730 NiPoint2::NiPoint2				library	3275cc
+111	3171bc	2bcd50	327d2c				2bfc10			library	
+112	3171c0	2bcd60	327d30			152730 NiPoint2::NiPoint2				library	3275cc
+113	3171c4	2bcd80	327d38				2bfc30			library	
+114	3171c8	2bcd90	327d40			152730 NiPoint2::NiPoint2				library	327cc8
+115	3171cc	2bcdb0	327898	?m_RTTI@NiExtraData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327d48
+116	3171d0	2bcdd0	327898	?m_RTTI@NiExtraData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327d50
+117	3171d4	2bcdf0	327560	?m_RTTI@NiNode@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327d58
+118	3171d8	2bce10	327898	?m_RTTI@NiExtraData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327d60
+119	3171dc	2bce30	327d68			152730 NiPoint2::NiPoint2				library	3278b0
+120	3171e0	2bce50	327520	?m_RTTI@NiSourceTexture@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327d70
+121	3171e4	2bce70	327d78			152730 NiPoint2::NiPoint2				library	327454
+122	3171e8	2bce90	327c44	?m_RTTI@NiTriShape@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327d80
+123	3171ec	2bceb0	327d88			152730 NiPoint2::NiPoint2				library	327de8
+124	3171f0	2bced0	327d90			152730 NiPoint2::NiPoint2				library	327de8
+125	3171f4	2bcef0	327d98			152730 NiPoint2::NiPoint2				library	327cec
+126	3171f8	2bcf10	327558	?m_RTTI@NiParticles@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327da0
+127	3171fc	2bcf30	327da8			152730 NiPoint2::NiPoint2				library	327d58
+128	317200	2bcf50	327898	?m_RTTI@NiExtraData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327db0
+129	317204	2bcf70	327898	?m_RTTI@NiExtraData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327db8
+130	317208	2bcf90	327898	?m_RTTI@NiExtraData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327dc0
+131	31720c	2bcfb0	327898	?m_RTTI@NiExtraData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327dc8
+132	317210	2bcfd0	327448	?m_RTTI@NiCamera@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327dd0
+133	317214	2bcff0	327560	?m_RTTI@NiNode@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327dd8
+134	317218	2bd010	327898	?m_RTTI@NiExtraData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327de0
+135	31721c	2bd030	327de8			152730 NiPoint2::NiPoint2				library	327454
+136	317220	2bd050	3281d8							library	
+137	317224	2bd080	32836c			152730 NiPoint2::NiPoint2				library	327454
+138	317228	2bd0a0	328374	?m_RTTI@NiTextureTransformController@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327c60
+139	31722c	2bd0c0	327430	?ZERO@NiPoint3@@2V1@B						library	328388 32838c 328390 327434 327438
+140	317230	2bd0f0	328398							library	32839c 3283a0 3283a4 317a68 317a6c 317a70 317a74
+141	317234	2bd120	3283b8							library	3283bc 3283c0 3283c4
+142	317238	2bd150	3283cc			152730 NiPoint2::NiPoint2				library	327454
+143	31723c	2bd170	3283d8			152730 NiPoint2::NiPoint2				library	327c60
+144	317240	2bd190	3283e0			152730 NiPoint2::NiPoint2				library	327c60
+145	317244	2bd1b0	3283e8			152730 NiPoint2::NiPoint2				library	327c60
+146	317248	2bd1d0	3283f0			152730 NiPoint2::NiPoint2				library	327454
+147	31724c	2bd1f0	328998			152730 NiPoint2::NiPoint2				library	328a6c
+148	317250	2bd210	3289a0			152730 NiPoint2::NiPoint2				library	328a6c
+149	317254	2bd230	3289a8			152730 NiPoint2::NiPoint2				library	328a6c
+150	317258	2bd250	3289b0			152730 NiPoint2::NiPoint2				library	327454
+151	31725c	2bd270	3289b8			152730 NiPoint2::NiPoint2				library	327c60
+152	317260	2bd290	3289c0			152730 NiPoint2::NiPoint2				library	327454
+153	317264	2bd2b0	3289c8			152730 NiPoint2::NiPoint2				library	327c60
+154	317268	2bd2d0	327898	?m_RTTI@NiExtraData@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3289d0
+155	31726c	2bd2f0	3275d8	?m_RTTI@NiObjectNET@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	3289d8
+156	317270	2bd310	3289e8			152730 NiPoint2::NiPoint2				library	327454
+157	317274	2bd330	3289f0			152730 NiPoint2::NiPoint2				library	328a74
+158	317278	2bd350	3289f8			152730 NiPoint2::NiPoint2				library	327454
+159	31727c	2bd370	328a08			152730 NiPoint2::NiPoint2				library	327c60
+160	317280	2bd390	328a10			152730 NiPoint2::NiPoint2				library	327c60
+161	317284	2bd3b0	328a18			152730 NiPoint2::NiPoint2				library	327c60
+162	317288	2bd3d0	328a20			152730 NiPoint2::NiPoint2				library	327c60
+163	31728c	2bd3f0	328a2c			152730 NiPoint2::NiPoint2				library	327c60
+164	317290	2bd410	328a34			152730 NiPoint2::NiPoint2				library	327454
+165	317294	2bd430	328a3c			152730 NiPoint2::NiPoint2				library	327c60
+166	317298	2bd450	328a44			152730 NiPoint2::NiPoint2				library	3283d8
+167	31729c	2bd470	328a4c			152730 NiPoint2::NiPoint2				library	327c60
+168	3172a0	2bd490	328a54			152730 NiPoint2::NiPoint2				library	327454
+169	3172a4	2bd4b0	328a5c			152730 NiPoint2::NiPoint2				library	328a74
+170	3172a8	2bd4d0	328a6c			152730 NiPoint2::NiPoint2				library	327c60
+171	3172ac	2bd4f0	328a74			152730 NiPoint2::NiPoint2				library	327c60
+172	3172b0	2bd510	328acc			152730 NiPoint2::NiPoint2				library	3278b8
+173	3172b4	2bd530	327430	?ZERO@NiPoint3@@2V1@B		18fca0 NiSphereBV::NiSphereBV	2bfc50			library	328ad4
+174	3172b8	2bd550	328b20			152730 NiPoint2::NiPoint2				library	327c60
+175	3172bc	2bd570	328b28			152730 NiPoint2::NiPoint2				library	328b70
+176	3172c0	2bd590	328b30			152730 NiPoint2::NiPoint2				library	328b70
+177	3172c4	2bd5b0	328b40			152730 NiPoint2::NiPoint2				library	328b78
+178	3172c8	2bd5d0	328b48			152730 NiPoint2::NiPoint2				library	328b78
+179	3172cc	2bd5f0	328b50			152730 NiPoint2::NiPoint2				library	328b78
+180	3172d0	2bd610	328b58			152730 NiPoint2::NiPoint2				library	328b78
+181	3172d4	2bd630	328b60			152730 NiPoint2::NiPoint2				library	328b78
+182	3172d8	2bd650	328b68			152730 NiPoint2::NiPoint2				library	328b78
+183	3172dc	2bd670	328b70			152730 NiPoint2::NiPoint2				library	328b78
+184	3172e0	2bd690	328b78			152730 NiPoint2::NiPoint2				library	327454
+185	3172e4	2bd6b0	328b88	?m_RTTI@NiPSysModifierCtlr@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327c60
+186	3172e8	2bd6d0	328b90	?m_RTTI@NiParticleSystem@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327558
+187	3172ec	2bd6f0	328b98			152730 NiPoint2::NiPoint2				library	328cc0
+188	3172f0	2bd710	328b88	?m_RTTI@NiPSysModifierCtlr@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	328ba0
+189	3172f4	2bd730	328ba8			152730 NiPoint2::NiPoint2				library	327c60
+190	3172f8	2bd750	328bb0			152730 NiPoint2::NiPoint2				library	328cc0
+191	3172fc	2bd770	328bb8			152730 NiPoint2::NiPoint2				library	328cd0
+192	317300	2bd790	328bc0			152730 NiPoint2::NiPoint2				library	328cd8
+193	317304	2bd7b0	328bc8			152730 NiPoint2::NiPoint2				library	328cc0
+194	317308	2bd7d0	328bd8			152730 NiPoint2::NiPoint2				library	328cc0
+195	31730c	2bd7f0	328be0			152730 NiPoint2::NiPoint2				library	327c60
+196	317310	2bd810	328be8			152730 NiPoint2::NiPoint2				library	328cc0
+197	317314	2bd830	328bf8			152730 NiPoint2::NiPoint2				library	328cd0
+198	317318	2bd850	328c00			152730 NiPoint2::NiPoint2				library	328ce0
+199	31731c	2bd870	328c08			152730 NiPoint2::NiPoint2				library	328cc0
+200	317320	2bd890	328c10			152730 NiPoint2::NiPoint2				library	328b98
+201	317324	2bd8b0	328c18			152730 NiPoint2::NiPoint2				library	328cc0
+202	317328	2bd8d0	328c20			152730 NiPoint2::NiPoint2				library	328ce8
+203	31732c	2bd8f0	328c28			152730 NiPoint2::NiPoint2				library	328cc0
+204	317330	2bd910	328c30			152730 NiPoint2::NiPoint2				library	328ce8
+205	317334	2bd930	328c38			152730 NiPoint2::NiPoint2				library	328ce8
+206	317338	2bd950	328c40			152730 NiPoint2::NiPoint2				library	328ce8
+207	31733c	2bd970	328c48			152730 NiPoint2::NiPoint2				library	328ce8
+208	317340	2bd990	328c50			152730 NiPoint2::NiPoint2				library	328ce8
+209	317344	2bd9b0	328c58			152730 NiPoint2::NiPoint2				library	327454
+210	317348	2bd9d0	328c60			152730 NiPoint2::NiPoint2				library	328cc0
+211	31734c	2bd9f0	328c68			152730 NiPoint2::NiPoint2				library	328cc0
+212	317350	2bda10	328c70			152730 NiPoint2::NiPoint2				library	327cec
+213	317354	2bda30	328c78			152730 NiPoint2::NiPoint2				library	328cd8
+214	317358	2bda50	328c80			152730 NiPoint2::NiPoint2				library	328cc0
+215	31735c	2bda70	328c88			152730 NiPoint2::NiPoint2				library	328cc0
+216	317360	2bda90	328c90			152730 NiPoint2::NiPoint2				library	328cd8
+217	317364	2bdab0	328c98			152730 NiPoint2::NiPoint2				library	328cc0
+218	317368	2bdad0	328ca0			152730 NiPoint2::NiPoint2				library	328cc0
+219	31736c	2bdaf0	328ca8			152730 NiPoint2::NiPoint2				library	328cc0
+220	317370	2bdb10	328cb0			152730 NiPoint2::NiPoint2				library	328c70
+221	317374	2bdb30	328b90	?m_RTTI@NiParticleSystem@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	328cb8
+222	317378	2bdb50	328cc0			152730 NiPoint2::NiPoint2				library	327454
+223	31737c	2bdb70	328cc8			152730 NiPoint2::NiPoint2				library	328cc0
+224	317380	2bdb90	328cd0			152730 NiPoint2::NiPoint2				library	327454
+225	317384	2bdbb0	328cd8			152730 NiPoint2::NiPoint2				library	328b98
+226	317388	2bdbd0	328b88	?m_RTTI@NiPSysModifierCtlr@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	328ce0
+227	31738c	2bdbf0	328b88	?m_RTTI@NiPSysModifierCtlr@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	328ce8
+228	317390	2bdc10	328d88	?m_RTTI@NiDX9Renderer@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				library	327c34
+229	317394	2bdc30	317cb8				2bfc60 (1edba0 ?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@I@@QAEXXZ)			library	
+230	317398	2bdc40	328d90							library	
+231	31739c	2bdc50	328dfc			152730 NiPoint2::NiPoint2				library	32785c
+232	3173a0	2bdc70	328e80			152730 NiPoint2::NiPoint2				library	327c60
+233	3173a4	2bdc90	328e94							library	
+234	3173a8	2bdca0	328e98			152730 NiPoint2::NiPoint2				library	328ec8
+235	3173ac	2bdcc0	328ec8			152730 NiPoint2::NiPoint2				library	328dfc
+236	3173b0	2bdce0	328edc			152730 NiPoint2::NiPoint2				library	328e80
+237	3173b4	2bdd00	3290bc							library	
+238	3173b8	2bdd10	3290c0			152730 NiPoint2::NiPoint2				library	328ec8
+239	3173bc	2bdd30	329254							library	
+240	3173c0	2bdd40	329264			152730 NiPoint2::NiPoint2				library	328ec8
+241	3173c4	2bdd60	329a08			1f0860 NiTPointerListBase<NiTPointerAllocator<unsigned_int>,NiPointer<NSBShader>_>::NiTPointerListBase<NiTPointerAllocator<unsigned_int>,NiPointer<NSBShader>_>	2bfc80			library	
+242	3173c8	2ba110	326610	g_stream	FileStream		2bdd80 (f0dc0 FileStream::Close 1f08dc ??_V@YAXPAX@Z)			game	32662c
+243	3173cc	2ba120	4cadec	g_spTownCardScene	SceneModelPtr		2bddc0			game	
+244	3173d0	2ba130	4cadf0	g_spDuelTavernWindow			2bde20			game	
+245	3173d4	2ba140	4cadf4	g_spDuelTavernCrew			2bde00			game	
+246	3173d8	2ba150	4cadf8	g_spDuelBrokenGlass			2bdde0			game	
+247	3173dc	2ba160	326640				2bde40 (1f08dc ??_V@YAXPAX@Z)			engine static in a game object	
+248	3173e0	2ba170	4cae04				2bde70 (1f08dc ??_V@YAXPAX@Z)			engine static in a game object	4cb108
+249	3173e4	2ba1a0	4cb104				2bdeb0 (1f08dc ??_V@YAXPAX@Z)			engine static in a game object	4cb180
+250	3173e8	2ba1d0	4cb17c				2bdef0 (1f08dc ??_V@YAXPAX@Z)			engine static in a game object	4cb1a4
+251	3173ec	2ba200	4cb1a0				2bdf30 (1f08dc ??_V@YAXPAX@Z)			engine static in a game object	4cb1e0
+252	3173f0	2ba230	4cb1d8		SceneModel[3]		2be070 (baf50 ?Unload@SceneModel@@QAEXXZ)			game	4cb47c
+253	3173f4	2ba280	4cb418		SceneModel[4]		2bdff0 (baf50 ?Unload@SceneModel@@QAEXXZ)			game	4cb77c
+254	3173f8	2ba2d0	4cb718		SceneModel[4]		2bdf70 (baf50 ?Unload@SceneModel@@QAEXXZ)			game	4cba7c
+255	3173fc	2ba320	4cba18	one array, in our headers: g_shipTypeModels@0 g_shotModels@10 g_cannonBallShadowModel@13 g_cloudModel@14 g_dolphinModel@15 g_cannonFlashModel@16 g_smokeExplosionModel@17 g_columnFireModel@18 g_sinkingFrothModel@21 g_shipExplosionModel@22 g_stormModel@23 g_smokeTrailModel@26 g_cannonFireModels@27 g_cannonHitImpactModels@30 g_cannonLightModel@35 g_burningSmokeModels@36 g_keypadModel@39 g_keypadMinimized@40 g_cannonBallSplashModels@41 g_dustImpactModel@44 g_seaLifeSplashModel@45	SceneModel[46]		2be1f0 (baf50 ?Unload@SceneModel@@QAEXXZ)			game	4cdcfc
+256	317400	2ba370	4cdc98	one array, in our headers: g_goodIcons@0 g_mapTownIcon@8 g_mapCoinIcons@10 g_mapCannonIcons@14 g_mapHeartIcons@18	SceneModel[24]		2be170 (baf50 ?Unload@SceneModel@@QAEXXZ)			game	4ceefc
+257	317404	2ba3c0	4cee98	one array, in our headers: g_shipBattleModels@0	SceneModel[9]		2be0f0 (baf50 ?Unload@SceneModel@@QAEXXZ)			game	4cf5bc
+258	317408	2ba410	4cf558	one array, in our headers: g_keypadModels@0	SceneModel[27]		2be270 (baf50 ?Unload@SceneModel@@QAEXXZ)			game	4d09fc
+259	31740c	2ba460	326648	g_bowFrothModel	SceneModel		2be2f0			game	
+260	317410	2ba480	4d0998	one array, in our headers: g_sideFrothModels@0	SceneModel[9]		2be300 (baf50 ?Unload@SceneModel@@QAEXXZ)			game	4d10bc
+261	317414	2ba4d0	4d1058	one array, in our headers: g_battleButtonModels@0 g_menuBulletDownModel@4 g_menuBulletModel@5 g_foodIcons@8 g_moraleIcons@12 g_keypadNav@16 g_keypadShipBattle@17 g_keypadDuel@18 g_keypadDance@19 g_sailDamageIcons@20 g_hullDamageIcons@24 g_compassRose@28 g_windArrow@29 g_compassFrame@30 g_battleCompassFrame@31 g_keypadLandBattleA@32 g_keypadLandBattleB@33 g_keypadLandParty@34 g_keypadLandBattleC@35 g_keypadButtons@36 g_keypadDanceButton@39 g_sailButtonModels@40 g_statusPageButtons@44 g_treasureMapButtons@48 g_mapRouteVillainIcon@51 g_worldMapButtons@52 g_famePointsFrame@54 g_loadBarModel@55 g_continueButtonModel@56 g_systemButtonModels@60 g_mapIcon@64 g_logIcon@65 g_unusedMapIcon@66	SceneModel[68]		2be390 (baf50 ?Unload@SceneModel@@QAEXXZ)			game	4d43bc
+262	317418	2ba520	326708	g_compassFrameLocalized	SceneModel		2be380			game	
+263	31741c	2ba540	4d4358	one array, in our headers: g_questIcons@0 g_topPiratePortraits@4 g_pirateFlagIcons@27 g_messagePictureModels@36	SceneModel[66]		2be410 (baf50 ?Unload@SceneModel@@QAEXXZ)			game	4d753c
+264	317420	2ba590	4d74d8	one array, in our headers: g_upgradeIconModels@0	SceneModel[8]		2be490 (baf50 ?Unload@SceneModel@@QAEXXZ)			game	4d7b3c
+265	317424	2ba5e0	4d7ad8	one array, in our headers: g_nationFlagIcons@0	SceneModel[10]		2be590 (baf50 ?Unload@SceneModel@@QAEXXZ)			game	4d82bc
+266	317428	2ba630	4d8258	one array, in our headers: g_dialogFrameModels@0	SceneModel[9]		2be510 (baf50 ?Unload@SceneModel@@QAEXXZ)			game	4d897c
+267	31742c	2ba680	4d891c				2be640 (1f08dc ??_V@YAXPAX@Z)			engine static in a game object	4db620
+268	317430	2ba6b0	3267d0				2be610 (1f08dc ??_V@YAXPAX@Z)			engine static in a game object	
+269	317434	2ba6c0	4db61c				2be680 (1f08dc ??_V@YAXPAX@Z)			engine static in a game object	4db680
+270	317438	2ba6f0	4db67c				2be6c0 (1f08dc ??_V@YAXPAX@Z)			engine static in a game object	4dbd10
+271	31743c	2ba720	4dc310	g_cursorY	int		2be700 (1f08dc ??_V@YAXPAX@Z)	input/Input.cpp	none	game	4dbd0c
+272	317440	2ba750	325400	g_menuRemarkGroup	char*	f8dc0 RegisterRemarkGroup				game	4dc308
+273	317444	2ba770	4dc30c	g_cursorX	int			input/Input.cpp	none	game	32637c
+274	317448	2ba780	4dc310	g_cursorY	int			input/Input.cpp	none	game	326380
+275	31744c	2ba790	4dc314	g_messagePicture	SceneModelPtr		2be740			game	
+276	317450	2ba7a0	3267d4				2be760 (f0dc0 FileStream::Close 1f08dc ??_V@YAXPAX@Z)			game	3267f0
+277	317454	2ba7b0	4dc318				2be7c0			engine static in a game object	
+278	317458	2ba7c0	4dc31c				2be7a0			engine static in a game object	
+279	31745c	2ba7d0	4dc320	g_landFigureModels	SceneModelPtr		2be7e0			game	4dc920
+280	317460	2ba7f0	326804				2be810 (1f08dc ??_V@YAXPAX@Z)			engine static in a game object	
+281	317464	2ba800	4dc920	s_mapTexture			2be840			game	
+282	317468	2ba810	4dc954				2be860			engine static in a game object	
+283	31746c	2ba820	4dc954				2be890			engine static in a game object	
+284	317470	2ba830	4dc958	s_spPrisonPlayer			2be930			game	
+285	317474	2ba840	4dc95c	s_spPrisonCamera			2be910			game	
+286	317478	2ba850	4dc960	s_spPrisonRoom			2be8f0			game	
+287	31747c	2ba860	4dc964	s_spPrisonLetterbox			2be8d0			game	
+288	317480	2ba870	4dc968	s_spPrisonRat			2be8b0			game	
+289	317484	2ba880	4dc96c	g_spPirateCaptain	SceneModelPtr		2be950	scene/PirateCaptainEncounter.cpp	PirateCaptainEncounter:_$E4	game	
+290	317488	2ba890	4dc970	s_spPirateCaptainPlayer			2be970			game	
+291	31748c	2ba8a0	4dc974	s_spPirateCaptainRoom			2be990			game	
+292	317490	2ba8b0	4dc978	s_spPirateCaptainBackdrop			2be9b0			game	
+293	317494	2ba8c0	4dc97c	s_spPirateCaptainCandle			2be9d0			game	
+294	317498	2ba8d0	4dc980	one array, in our headers: g_landmarkModels@0 g_dolphinSplashModel@12	SceneModel[32]		2be9f0 (baf50 ?Unload@SceneModel@@QAEXXZ)			game	4de1e4
+295	31749c	2ba920	326808	g_pendingMessage	String		2bea70 (1f08dc ??_V@YAXPAX@Z)			game	
+296	3174a0	2ba930	32680c	g_commandLineSaveFile	String		2beaa0 (1f08dc ??_V@YAXPAX@Z)	platform/WinMain.cpp	WinMain:_$E11	game	
+297	3174a4	2ba940	4e64dc	g_spSignUpBackground	NiTexturePtr		2bead0	menu/NewGame.cpp	NewGame:_$E4	game	
+298	3174a8	2ba950	4e64e0	g_cannonBallModels	SceneModelPtr		2beb40			game	4e6660
+299	3174ac	2ba970	4e6660	g_battleSmokeModels	SceneModelPtr		2beb10			game	4e6664 4e6668 4e666c 4e6670 4e6674 4e6678 4e667c 4e6680 4e6684 4e6688 4e668c 4e6690
+300	3174b0	2ba9c0	4e6690	g_sinkingSmokeModel	SceneModelPtr		2beaf0			game	
+301	3174b4	2ba9d0	4e66a4	g_battleDeckModels	SceneModelPtr		2beb70			game	
+302	3174b8	2ba9e0	4e66b4	g_blowoutModels	SceneModelPtr		2beba0			game	
+303	3174bc	2ba9f0	4e66c0	g_sceneSavedShadow	NiPoint3		2bebd0	scene/TownInterior.cpp	none	game	
+304	3174c0	2baa00	4e66cc	g_spTownSceneLetterbox	SceneModelPtr		2bec00	scene/TownInterior.cpp	TownInterior:_$E6	game	
+305	3174c4	2baa10	4e66d0	g_studyFloorReflection	Reflection	d4da0 ??0Reflection@@QAE@XZ	2bec20	scene/TownInterior.cpp	TownInterior:_$E8 TownInterior:_$E9	game	
+306	3174c8	2baa30	326820	g_worldLightsDepth	int		2bec30			game	326810
+307	3174cc	2baa40	4e66ec	s_spPlunderBackdropTexture			2bec50			game	
+308	3174d0	2baa50	4e66f0	g_dialogFrameTexture	String	12cb0 string_initC	2bec70 (1f08dc ??_V@YAXPAX@Z)			game	
+309	3174d4	2baa70	326088	s_gameAudioRemarkGroup		f8dc0 RegisterRemarkGroup				game	4e66f4
+310	3174d8	2baa90	4e671c	s_treasureMapBackground			2bed20			game	
+311	3174dc	2baaa0	4e6730	s_treasureMapIcons			2becf0			game	
+312	3174e0	2baab0	4e6730	s_treasureMapIcons			2becc0			game	4e6734 4e6738 4e673c 4e6740 4e6744 4e6748 4e674c 4e6750 4e6754 4e6758 4e675c 4e6760 4e6764 4e6768 4e676c 4e6770 4e6774 4e6778 4e677c 4e6780 4e6784 4e6788 4e678c 4e6790 4e6794 4e6798 4e679c 4e67a0 4e67a4 4e67a8
+313	3174e4	2bab60	4e67a8	s_treasureMapUnusedModel			2beca0			game	
+314	3174e8	2bab70	4cab4c	g_seaLife	SeaLifeList	133c78 ??2@YAPAXI@Z	2bed40 (96370 ReleaseSeaLife 1f08d6 ??3@YAXPAX@Z)	sailing/SeaLife.cpp	SeaLife:_$E3 SeaLife:_$E4	game	4cab50
+315	3174ec	2baba0	4e67b0	g_audioManager		97e60 ??0AudioManager@@QAE@XZ	2bed50 (97f10 ??1AudioManager@@QAE@XZ)			game	
+316	3174f0	2babc0	3260b4	s_audioQueueRemarkGroup		f8dc0 RegisterRemarkGroup				game	4e8f0c
+317	3174f4	2babe0	3268dc	g_timedEffects	TimedEffectList		2bed60	render/TimedEffects.cpp	TimedEffects:_$E4 x:_$E2	game	
+318	3174f8	2babf0	4e8f58			16a800 FUN_0056a800				engine static in a game object	
+319	3174fc	2bac00	4e8f50			16b3c0 FUN_0056b3c0				engine static in a game object	
+320	317500	2bac10	4e8f44			1698b0 NiPosKey::RegisterLoader				engine static in a game object	
+321	317504	2bac20	4e8f68			16df90 NiBezPosKey::RegisterLoader				engine static in a game object	
+322	317508	2bac30	4e8f54			16a530 FUN_0056a530				engine static in a game object	
+323	31750c	2bac40	4e8f40			16cf50 FUN_0056cf50				engine static in a game object	
+324	317510	2bac50	4e8f3c			16e330 NiColorKey::RegisterLoader				engine static in a game object	
+325	317514	2bac60	4e8f60			169f40 FUN_00569f40				engine static in a game object	
+326	317518	2bac70	4e8f74			16afd0 FUN_0056afd0				engine static in a game object	
+327	31751c	2bac80	4e8f64			16e610 FUN_0056e610				engine static in a game object	
+328	317520	2bac90	4e8f5c			16ac80 NiLinPosKey::RegisterLoader				engine static in a game object	
+329	317524	2baca0	4e8f70			16ca90 FUN_0056ca90				engine static in a game object	
+330	317528	2bacb0	4e8f38			16bfe0 NiTCBPosKey::RegisterLoader				engine static in a game object	
+331	31752c	2bacc0	4e8f48			16c730 FUN_0056c730				engine static in a game object	
+332	317530	2bacd0	4e8f4c			16d4a0 FUN_0056d4a0				engine static in a game object	
+333	317534	2bace0	4e8f6e							game object, not identified	
+334	317538	2bacf0	4e8f6d							game object, not identified	
+335	31753c	2bad00	4e8f6c							game object, not identified	
+336	317540	2bad10	4e8f34							game object, not identified	
+337	317544	2bad20	3260c8	s_gamepadChannelRemarksGroup		f8dc0 RegisterRemarkGroup				game	4e8f78
+338	317548	2bad40	4e8fb0	g_spPlayerColorTexture	NiPointer<NiTexture>		2bed70			game	
+339	31754c	2bad50	326a84	g_screenDepth	int		2beda0			game	3268f0
+340	317550	2bad60	326a88	g_customSailName	String		2bedc0 (1f08dc ??_V@YAXPAX@Z)			game	
+341	317554	2bad70	326a8c	g_customFlagName	String		2bedf0 (1f08dc ??_V@YAXPAX@Z)			game	
+342	317558	2bad80	4e8fb0	g_spPlayerColorTexture	NiPointer<NiTexture>		2bee20			game	
+343	31755c	2bad90	4e8fb4	g_spPlayerFlagTexture	NiPointer<NiTexture>		2bee40			game	
+344	317560	2bada0	4e8fb8	g_spPlayerSailLargeTexture	NiPointer<NiTexture>		2bee60			game	
+345	317564	2badb0	4e8fbc	g_spPlayerSailSmallTexture	NiPointer<NiTexture>		2bee80			game	
+346	317568	2badc0	4e8fc0	g_spUnusedPlayerTexture	NiPointer<NiTexture>		2beea0			game	
+347	31756c	2badd0	4e8fc4	g_known3DSoundProviders	char*	12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC	2beec0 (1f08dc ??_V@YAXPAX@Z)			game	4e8fd4 4e8fc8 4e8fcc 4e8fd0 4e8fd8
+348	317570	2bae30	326a90	s_customSails			2bef00			game	
+349	317574	2bae40	326aa8	s_customFlags			2bef10			game	
+350	317578	2bae50	326244	g_object3dRemarkGroup	char*	f8dc0 RegisterRemarkGroup		render/SceneModel.cpp	none	game	4e8fd8
+351	31757c	2bae70	326ac0	g_sceneModels	NiTArray<SceneModel*>		2bef20 (1f08dc ??_V@YAXPAX@Z)	render/SceneModel.cpp	SceneModel:_$E9	game	326ac4
+352	317580	2bae80	326ad8	g_attachedSceneModels	NiTPointerMap<SceneModel*, int>	133c9d j_??2@YAPAXI@Z	2bef40 (e6420 ?RemoveAll@?$NiTMapBase@V?$DFALL@I@@II@@QAEXXZ e6420 ?RemoveAll@?$NiTMapBase@V?$DFALL@I@@II@@QAEXXZ 1f08dc ??_V@YAXPAX@Z)	render/SceneModel.cpp	SceneModel:_$E11 SceneModel:_$E12	game	326ae0 326adc
+353	317584	2baec0	326af4	g_effectModels	NiTStringMap<SceneModelPtr>	133c9d j_??2@YAPAXI@Z	2bef80	render/SceneModel.cpp	SceneModel:_$E14 SceneModel:_$E15	game	326afc 326b04 326af8
+354	317588	2baf00	326b08	g_sceneModelMutex	Mutex	1f0c66 _CxxThrowException	2bef90	render/SceneModel.cpp	SceneModel:_$E5 SceneModel:_$E6	game	326b0c
+355	31758c	2baf40	4e8fdc	g_mainThreadId	DWORD					game	
+356	317590	2baf50	4e8fe0	g_spPennantModel	NiNodePtr		2befb0	render/SceneModel.cpp	SceneModel:_$E21	game	
+357	317594	2baf60	4e8fe8	g_unkPediaIndex		c3280 ??0Pedia@@QAE@XZ	2befd0 (c3410 ??1Pedia@@QAE@XZ)			game	
+358	317598	2baf80	4e9e58	s_pirateWords		12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC	2befe0 (1f08dc ??_V@YAXPAX@Z)			game	4e9e5c 4e9e60 4e9e64 4e9e68 4e9e6c 4e9e70 4e9e74 4e9e78 4e9e7c 4e9e80 4e9e84 4e9e88 4e9e8c 4e9e90 4e9e94 4e9e98 4e9e9c 4e9ea0 4e9ea4 4e9ea8 4e9eac 4e9eb0 4e9eb4 4e9eb8 4e9ebc 4e9ec0 4e9ec4 4e9ec8 4e9ecc 4e9ed0 4e9ed4 4e9ed8
+359	31759c	2bb170	4e9f58	g_textFormatter	PiratesTextFormatter	12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC 12cb0 string_initC	2bf020 (1f08dc ??_V@YAXPAX@Z)	core/TextFormat.cpp	TextFormat:_$E10 TextFormat:_$E9	game	4e9ed8 4e9edc 4e9ee0 4e9ee4 4e9ee8 4e9eec 4e9ef0 4e9ef4 4e9ef8 4e9efc 4e9f00 4e9f04 4e9f08 4e9f0c 4e9f10 4e9f14 4e9f18 4e9f1c 4e9f20 4e9f24 4e9f28 4e9f2c 4e9f30 4e9f34 4e9f38 4e9f3c 4e9f40 4e9f44 4e9f48 4e9f4c 4e9f50 4e9f54
+360	3175a0	2bb360	4e9f58	g_textFormatter	PiratesTextFormatter	f5780 ??0TextFormatter@@QAE@XZ	2bf060 (ce670 ??1TextFormatter@@QAE@XZ)	core/TextFormat.cpp	TextFormat:_$E10 TextFormat:_$E9	game	
+361	3175a4	2bb390	326b14			133c78 ??2@YAPAXI@Z	2bf070			game	326b10
+362	3175a8	2bb3f0	326b30	g_audio3DDriverName	String		2bf0a0 (1f08dc ??_V@YAXPAX@Z)	platform/WinMain.cpp	WinMain:_$E5	game	
+363	3175ac	2bb400	326b38	g_app	PiratesApp	fcbe0 AccessibilityKeys::AccessibilityKeys	2bf0d0	platform/WinMain.cpp	WinMain:_$E1 WinMain:_$E2	game	326b3c 326b3d 326b3e 326b40 326b44 326b6c 326b70 326b74 326b76 326b78 326b7a 326b7c 326b80 326b84 326b88 326b8c 326b48 4cacd4
+364	3175b0	2bb490	326b9c				2bf120 (1f08dc ??_V@YAXPAX@Z 1f08dc ??_V@YAXPAX@Z)			engine static in a game object	326b98
+365	3175b4	2bb4a0	326ba0	g_versionText	String		2bf170 (1f08dc ??_V@YAXPAX@Z)	platform/WinMain.cpp	WinMain:_$E8	game	
+366	3175b8	2bb4b0	4e9fd8	g_pCamera	NiCamera*		2bf1a0			game	
+367	3175bc	2bb4c0	4e9fdc	g_spMainCamera	NiPointer<NiCamera>		2bf1c0	platform/WinMain.cpp	WinMain:_$E17	game	
+368	3175c0	2bb4d0	4e9fe0	g_spInterfaceCamera	NiPointer<NiCamera>		2bf1e0	platform/WinMain.cpp	WinMain:_$E20	game	
+369	3175c4	2bb4e0	4e9fe4	g_spTimeOfDay	NiPointer<NiNode>		2bf200			game	
+370	3175c8	2bb4f0	4e9fe8	g_spSceneRoot	NiNode*		2bf220	platform/WinMain.cpp	WinMain:_$E23	game	
+371	3175cc	2bb500	4e9fec	g_pSetRoot	NiNode*		2bf240			game	
+372	3175d0	2bb510	4e9ff0	g_pBattleModelParent	NiPointer<NiNode>		2bf260			game	
+373	3175d4	2bb520	4e9ff4	g_pWaterRoot	NiPointer<NiNode>		2bf280			game	
+374	3175d8	2bb530	4e9ff8	g_spModelRoot	NiPointer<NiNode>		2bf2a0	platform/WinMain.cpp	WinMain:_$E35	game	
+375	3175dc	2bb540	4e9ffc	g_pCutsceneRoot	NiNode*		2bf2c0			game	
+376	3175e0	2bb550	4ea000	g_pActorRoot	NiNode*		2bf2e0			game	
+377	3175e4	2bb560	4ea004	g_spWorldTextRoot	NiPointer<NiNode>		2bf300	platform/WinMain.cpp	WinMain:_$E44	game	
+378	3175e8	2bb570	4ea008	g_pInterfaceRoot	NiPointer<NiNode>		2bf320			game	
+379	3175ec	2bb580	4ea00c	g_spBackdropRoot	NiPointer<NiNode>		2bf340	platform/WinMain.cpp	WinMain:_$E50	game	
+380	3175f0	2bb590	4ea010	g_spLowDetailModelRoot	NiPointer<NiNode>		2bf360	platform/WinMain.cpp	WinMain:_$E53	game	
+381	3175f4	2bb5a0	326ba4	g_sceneModelsByRoot	NiTPointerMap<NiAVObject*, SceneModel*>	133c9d j_??2@YAPAXI@Z	2bf380 (e6420 ?RemoveAll@?$NiTMapBase@V?$DFALL@I@@II@@QAEXXZ e6420 ?RemoveAll@?$NiTMapBase@V?$DFALL@I@@II@@QAEXXZ 1f08dc ??_V@YAXPAX@Z)	render/SceneModel.cpp	SceneModel:_$E17 SceneModel:_$E18	game	326bac 326ba8
+382	3175f8	2bb5e0	326bb4	g_textCache	NiTStringPointerMap<TextCacheEntry*>	133c9d j_??2@YAPAXI@Z	2bf3c0			game	326bbc 326bc4 326bb8
+383	3175fc	2bb620	4ea034	s_shipwrightModels			2bf410			game	
+384	317600	2bb630	4ea048				2bf440			engine static in a game object	
+385	317604	2bb640	32648c	g_pirateGraphicsRemarkGroup		f8dc0 RegisterRemarkGroup		render/Wake.cpp	none	game	4ea048
+386	317608	2bb660	4ea064	g_spSparkleBaseTexture	NiTexturePtr		2bf470	render/WaterSparkle.cpp	WaterSparkle:_$E4	game	4ea054
+387	31760c	2bb6a0	326bc8	g_sparkleFunctions	WakeFunction		2bf4a0	render/WaterSparkle.cpp	WaterSparkle:_$E10	game	
+388	317610	2bb6b0	326bd4				2bf4c0			engine static in a game object	
+389	317614	2bb6c0	326be0				2bf4e0			engine static in a game object	
+390	317618	2bb6d0	4ea064	g_spSparkleBaseTexture	NiTexturePtr		2bf500	render/WaterSparkle.cpp	WaterSparkle:_$E4	game	
+391	31761c	2bb6e0	4ea068	g_spSparkleDetailTexture	NiTexturePtr		2bf520	render/WaterSparkle.cpp	WaterSparkle:_$E7	game	
+392	317620	2bb6f0	4ea06c	g_spSwirlModel	NiNodePtr		2bf540	render/WaterSparkle.cpp	WaterSparkle:_$E13	game	
+393	317624	2bb700	3264c0	s_gamepadRemarksGroup		f8dc0 RegisterRemarkGroup				game	4ea070
+394	317628	2bb720	3264cc	s_fileIoRemarksGroup		f8dc0 RegisterRemarkGroup				game	4ea074
+395	31762c	2bb740	326c04				2bf560 (1f08dc ??_V@YAXPAX@Z)			engine static in a game object	
+396	317630	2bb750	326c08				2bf590 (1f08dc ??_V@YAXPAX@Z)			engine static in a game object	
+397	317634	2bb760	326c0c	s_userGameDirectory			2bf5c0 (1f08dc ??_V@YAXPAX@Z)			game	
+398	317638	2bb770	326c10				2bf5f0 (1f08dc ??_V@YAXPAX@Z)			engine static in a game object	
+399	31763c	2bb780	326c14	g_emptyString	String		2bf620 (1f08dc ??_V@YAXPAX@Z)			game	
+400	317640	2bb790	4ea078			f8dc0 RegisterRemarkGroup				game	3264d0
+401	317644	2bb7b0	326c18	g_assetMutex	Mutex	1f0c66 _CxxThrowException	2bf650			game	326c1c
+402	317648	2bb7f0	326c20	g_numberText	String		2bf670 (1f08dc ??_V@YAXPAX@Z)			game	
+403	31764c	2bb800	3264d8	g_mainRemarkGroup	char*	f8dc0 RegisterRemarkGroup				game	4ea07c
+404	317650	2bb820	326564	g_iniParserRemarkGroup	char*	f8dc0 RegisterRemarkGroup				game	4ea080
+405	317654	2bb840	326c24	g_threadSlot	TlsSlot		2bf6a0			game	326c28
+406	317658	2bb860	4ea084			f8dc0 RegisterRemarkGroup				game	326568
+407	31765c	2bb880	326c2c	g_fileMutex	Mutex	1f0c66 _CxxThrowException	2bf6c0			game	326c30
+408	317660	2bb8c0	326c38	g_assetNameCrc	Crc32Table	fe510 Crc32Table::Crc32Table	2bf6e0			game	
+409	317664	2bb8e0	326598	g_fAxisRemarkGroup	char*	f8dc0 RegisterRemarkGroup		render/Renderer.cpp	none	game	4ea088
+410	317668	2bb900	4ea08c	g_spRenderer	NiDX9RendererPtr		2bf6f0	render/Renderer.cpp	Renderer:_$E2	game	
+411	31766c	2bb910	4ea090	g_spAlphaSorter	NiAlphaAccumulatorPtr		2bf710	render/Renderer.cpp	Renderer:_$E5	game	
+412	317670	2bb920	4ea094	?m_RTTI@FxScrollbar@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				game	4ea0a4
+413	317674	2bb940	4ea09c	?m_RTTI@FxCheckBox@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				game	4ea0a4
+414	317678	2bb960	4ea0a4	?m_RTTI@FxWidget@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				game	327560
+415	31767c	2bb980	327044	g_assetSearchDirs	char**		2bf730 (1f08dc ??_V@YAXPAX@Z)			game	327040
+416	317680	2bb990	4ea0ac	?m_RTTI@FxButton@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				game	4ea0a4
+417	317684	2bb9b0	4ea0b4	?m_RTTI@FxDragWidget@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				game	4ea0a4
+418	317688	2bb9d0	4ea0bc	?m_RTTI@FxDropDownBox@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				game	4ea0a4
+419	31768c	2bb9f0	4ea0e8			16a800 FUN_0056a800				engine static in a game object	
+420	317690	2bba00	4ea0e0			16b3c0 FUN_0056b3c0				engine static in a game object	
+421	317694	2bba10	4ea0d4			1698b0 NiPosKey::RegisterLoader				engine static in a game object	
+422	317698	2bba20	4ea0f8			16df90 NiBezPosKey::RegisterLoader				engine static in a game object	
+423	31769c	2bba30	4ea0e4			16a530 FUN_0056a530				engine static in a game object	
+424	3176a0	2bba40	4ea0d0			16cf50 FUN_0056cf50				engine static in a game object	
+425	3176a4	2bba50	4ea0cc			16e330 NiColorKey::RegisterLoader				engine static in a game object	
+426	3176a8	2bba60	4ea0f0			169f40 FUN_00569f40				engine static in a game object	
+427	3176ac	2bba70	4ea104			16afd0 FUN_0056afd0				engine static in a game object	
+428	3176b0	2bba80	4ea0f4			16e610 FUN_0056e610				engine static in a game object	
+429	3176b4	2bba90	4ea0ec			16ac80 NiLinPosKey::RegisterLoader				engine static in a game object	
+430	3176b8	2bbaa0	4ea100			16ca90 FUN_0056ca90				engine static in a game object	
+431	3176bc	2bbab0	4ea0c8			16bfe0 NiTCBPosKey::RegisterLoader				engine static in a game object	
+432	3176c0	2bbac0	4ea0d8			16c730 FUN_0056c730				engine static in a game object	
+433	3176c4	2bbad0	4ea0dc			16d4a0 FUN_0056d4a0				engine static in a game object	
+434	3176c8	2bbae0	4ea0fe							game object, not identified	
+435	3176cc	2bbaf0	4ea0fd							game object, not identified	
+436	3176d0	2bbb00	4ea0fc							game object, not identified	
+437	3176d4	2bbb10	4ea0c4							game object, not identified	
+438	3176d8	2bbb20	4ea108			f8dc0 RegisterRemarkGroup				game	32659c
+439	3176dc	2bbb40	4ea110	g_landscapeTextures	NiTexturingPropertyPtr		2bf750			game	4ea510
+440	3176e0	2bbb60	4ea510	?m_RTTI@FxText@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				game	4ea0a4
+441	3176e4	2bbb80	3265a0	?s_streamRemarkGroup@@3PBDB		f8dc0 RegisterRemarkGroup				game	4ea518
+442	3176e8	2bbba0	327058	g_landscapeMutex	Mutex	1f0c66 _CxxThrowException	2bf780	terrain/LandscapeStreaming.cpp	LandscapeStreaming:_$E3 LandscapeStreaming:_$E4	game	32705c
+443	3176ec	2bbbe0	3265a4	g_backgroundLoaderRemarkGroup		f8dc0 RegisterRemarkGroup		core/BackgroundLoader.cpp	none	game	4ea51c
+444	3176f0	2bbc00	327060	?s_fileLoadMutex@@3VMutex@@A		1f0c66 _CxxThrowException	2bf7a0			game	327064
+445	3176f4	2bbc40	4ea520			f8dc0 RegisterRemarkGroup				game	3265a8
+446	3176f8	2bbc60	4ea524	g_spCellAlphaProperty	NiAlphaPropertyPtr		2bf7c0	terrain/FLandscapeCells.cpp	FLandscapeCells:_$E4	game	
+447	3176fc	2bbc70	4ea528	s_selectionCursorPath		12cb0 string_initC	2bf7e0 (1f08dc ??_V@YAXPAX@Z)			game	
+448	317700	2bbc90	4ea52c	g_spSelectionCursor	NiNodePtr		2bf810			game	
+449	317704	2bbca0	327068	s_meshesToRelease		133c9d j_??2@YAPAXI@Z	2bf830 (1f08dc ??_V@YAXPAX@Z)			game	32706c
+450	317708	2bbcd0	4ecd30				2bf850			engine static in a game object	4ea530
+451	31770c	2bbd20	4ecd34	?m_RTTI@FxRadioButton@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				game	4ea0a4
+452	317710	2bbd40	4ecd3c	?m_RTTI@FxEditBox@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				game	4ea0a4
+453	317714	2bbd60	4ecd44	?m_RTTI@FxListBox@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				game	4ea0a4
+454	317718	2bbd80	4ecd4c	?m_RTTI@FxPane@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				game	4ea0a4
+455	31771c	2bbda0	4ecd54	?m_RTTI@FInterfaceAccumulator@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				game	327968
+456	317720	2bbdc0	4ecd5c			f8dc0 RegisterRemarkGroup				game	3265dc
+457	317724	2bbde0	4ecd60	?m_RTTI@FxScrollableArea@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				game	4ea0a4
+458	317728	2bbe00	4ecd68			152730 NiPoint2::NiPoint2				engine static in a game object	327970
+459	31772c	2bbe20	327c44	?m_RTTI@NiTriShape@@2VNiRTTI@@B		152730 NiPoint2::NiPoint2				engine static in a game object	4ecd70
+460	317730	2bbe40	4ecd78	g_audioSystem		127040 AudioSystem::AudioSystem	2bf880			game	
+461	317734	2bbe60	3265e4	g_soundRemarkGroup	char*	f8dc0 RegisterRemarkGroup				game	4ed518
+462	317738	2bbe80	4ed51c	g_soundDataPool	SoundPool<SharedSoundData>		2bf890 (12bfb0 ?Free@?$SoundPool@VSharedSoundData@@@@QAEXXZ 1f08d6 ??3@YAXPAX@Z 1f08d6 ??3@YAXPAX@Z)	audio/SharedSoundData.cpp	SharedSoundData:_$E2	game	4ed530 4ed520 4ed534 4ed538 4ed524 4ed528
+463	31773c	2bbe90	4ed53c	g_audioLog	std::list<std::string>	1300d0 list<string>::_Buyheadnode	2bf8f0 (130090 ?clear@?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXXZ 1f08d6 ??3@YAXPAX@Z)	audio/SharedSoundData.cpp	none	game	4ed540 4ed544
+464	317740	2bbeb0	4ed54c	g_sound2DPool	SoundPool<Sound2D>		2bf920 (12c060 ?Free@?$SoundPool@VSound2D@@@@QAEXXZ 1f08d6 ??3@YAXPAX@Z 1f08d6 ??3@YAXPAX@Z)	audio/SharedSoundData.cpp	SharedSoundData:_$E8	game	4ed560 4ed550 4ed564 4ed568 4ed554 4ed558
+465	317744	2bbec0	4ed56c	g_sound3DPool	SoundPool<Sound3D>		2bf980 (12c060 ?Free@?$SoundPool@VSound2D@@@@QAEXXZ 1f08d6 ??3@YAXPAX@Z 1f08d6 ??3@YAXPAX@Z)	audio/SharedSoundData.cpp	SharedSoundData:_$E11	game	4ed580 4ed570 4ed584 4ed588 4ed574 4ed578
+466	317748	2bbed0	4ed58c			f8dc0 RegisterRemarkGroup				game	32660c

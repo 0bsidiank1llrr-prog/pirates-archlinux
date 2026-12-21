@@ -1,0 +1,20 @@
+#rva	kind	name	evidence	old name
+2880	func	LoadCityLocations	string: opens "cityloc.dta" and reads 0x800 bytes into g_cityLocations	FUN_00402880
+30e0	func	LoadLocationNames	string: opens "Location_Names" + language suffix + ".txt"; the file's lists are village/haven/mission names per nation	FUN_004030e0
+4db678	data	g_locationNames	body: LoadLocationNames fills 7 lists of 20 name records (one per '#' header, nations 0..6 by the file's headers), right before g_cityNames	INT_008db678
+4ca938	data	g_locationNamesUsed	body: 7 ints zeroed after loading the location names; prior (found42, 46c870): bit masks of used names per list, full at 0xfffff	DAT_008ca938
+4cae00	data	g_nationalPirateNames	body: LoadPirateNames fills [16][4] name records column by column, after the top 10; file headers #SPANISH_PIRATES .. #DUTCH_PIRATES	DAT_008cae00
+2f583c	data	g_assetFileVtbl	body: vtable of the 0x30-byte file object read in LoadCityLocations (stream + pack, pack entry); prior (found42): 10 slots	PTR_FUN_006f583c
+2f5814	data	g_textFileVtbl	body: vtable of the 0x44-byte text file object (asset file + unicode flag, text buffers, start position); slot 4 length, slot 7 seek	PTR_FUN_006f5814
+f1c20	proto	FUN_004f1c20	body: trims leading white space of the string whose address is in EBX: void (string**); header has int ()	FUN_004f1c20
+f3ee0	proto	FUN_004f3ee0	body: wide string constructor, this in ECX, source in EBX, length in EAX: (wchar_t** dest, const wchar_t*, int); header has (unsigned int)	FUN_004f3ee0
+f1220	proto	FUN_004f1220	body: stream Seek, this in ECX, returns the position: (stream*, int distance, unsigned long method); header lacks this	FUN_004f1220
+f8110	proto	FUN_004f8110	body: one pushed argument, the text file (reads +0x28/+0x2c, writes +0x30 by the byte order mark); header has int	FUN_004f8110
+f8250	proto	FUN_004f8250	body: one pushed argument, the text file (reads the whole file into +0x34/+0x38); header has unsigned long	FUN_004f8250
+f84d0	proto	FUN_004f84d0	body: text file in ESI, pushed &line: ReadLine (narrow); header has (unsigned int)	FUN_004f84d0
+f85e0	proto	FUN_004f85e0	body: pushed text file and &wideLine: ReadLine (UTF-16); header has (short, int)	FUN_004f85e0
+fe190	proto	FUN_004fe190	body: byte count in EAX, pack in EDI, pack entry in ESI, destination pushed; header types pack entry and destination as int	FUN_004fe190
+ce190	proto	FUN_004ce190	body: pushed &line (a string, read through [arg]) and the name record to fill: (string**, NameRecord*); header has (char*, int)	FUN_004ce190
+	field	ArchiveEntry.position	body: the text file Open stores [entry+0x14] as the text start when the file comes from an archive; FUN_004f8250 and slot 7 (seek) read it next to +0x18 (length); missing from game/ShipSpawn.h, read through a cast in NameArchiveEntryPosition until added	
+f0dc0	proto	stream_close	declared in NameTables.cpp: core/FileStream.h (being rewritten as class FileStream) no longer declares it; called on the asset stream after its vtable is reset to stream_vtbl_1	stream_close
+f10f0	proto	stream_read	declared in NameTables.cpp for the same reason	stream_read

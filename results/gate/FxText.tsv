@@ -1,0 +1,62 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiRect@M@@QAE@MMMM@Z		unclaimed						
+??0FxText@@QAE@PBD00HMMMM_NPAVFxWidget@@@Z	114090	match	0.482	99/92		~-0x20 ~+0x28		
+??0NiColorA@@QAE@MMMM@Z		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1FxText@@UAE@XZ	1141c0	match	0.588	26/25				
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??B?$NiPointer@VNiTriShape@@@@QBEPAVNiTriShape@@XZ		unclaimed						
+??C?$NiPointer@VNiTriShape@@@@QBEPAVNiTriShape@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_GFFontText@@QAEPAXI@Z		unclaimed						
+??_GFxText@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?Append@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?AppendChar@?$BasicString@D@@QAEAAV1@D@Z		unclaimed						
+?AppendChar@FxText@@QAEXDVNiColorA@@@Z	1142c0	match	0.327	26/23		~-0x10 ~+0x14		
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?AttachWidget@FxWidget@@UAEXPAV1@@Z		unclaimed						
+?Capacity@?$BasicString@D@@QBEHXZ		unclaimed						
+?CapacityFor@?$BasicString@D@@SAHH@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?GetBuffer@?$BasicString@D@@QAEPADH@Z		unclaimed						
+?GetParent@NiAVObject@@QAEPAVNiNode@@XZ		unclaimed						
+?GetPosition@FxWidget@@QBE?AVNiPoint3@@XZ		unclaimed						
+?GetRTTI@FxText@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetTextWidth@FxText@@QAEMH@Z	114310	match	0.492	92/91				
+?GetTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?IsPrintChar@@YA_NH@Z		unclaimed						
+?Istr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?LoadBinary@FxText@@UAEXAAVNiStream@@@Z	1147a0	inlined+	0.464	119/144	-string_resize +FUN_004f3050	-0xffffffe0 ~-0x20		via FUN_004f3050: string_resize, 0xffffffe0; ins 119/144, expected +30
+?NiAbs@@YAMM@Z		unclaimed						
+?OnAdded@FxWidget@@UAEXXZ		unclaimed						
+?OnMouse@FxText@@UAE_NIII@Z	114220	match	0.889	9/9				
+?OnRemoved@FxWidget@@UAEXXZ		unclaimed						
+?Ostr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed						
+?PostLinkObject@FxText@@UAEXAAVNiStream@@@Z	114a80	match	0.950	20/20				
+?ReleaseBuffer@?$BasicString@D@@QAEXH@Z		unclaimed						
+?SaveBinary@FxText@@UAEXAAVNiStream@@@Z	114960	match	0.901	106/107				
+?SetBackground@FxText@@UAEXVNiColorA@@@Z	114520	match	0.611	187/183				
+?SetColor@FxText@@QAEXVNiColorA@@@Z	114430	open	0.490	76/75		+0xfffffff8		
+?SetLengthInline@?$BasicString@D@@QAEXH@Z		unclaimed						
+?SetMouseOver@FxText@@UAEX_N@Z	114240	match	0.889	9/9				
+?SetScale@NiAVObject@@QAEXM@Z		unclaimed						
+?SetText@FxText@@UAEXPBD@Z	114260	match	0.911	40/39				
+?SetTextScale@FxText@@UAEXM@Z	114780	match	0.923	7/6				
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						
+?Unlock@?$BasicString@D@@QAEXXZ		unclaimed						
+?Unused35@FxWidget@@UAEXH@Z		unclaimed						
+?Unused36@FxWidget@@UAEXXZ		unclaimed						
+?Unused37@FxWidget@@UAEXXZ		unclaimed						
+?fabs@@YAMM@Z		unclaimed						
+_fabsf		unclaimed						

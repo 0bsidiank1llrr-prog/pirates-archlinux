@@ -1,0 +1,20 @@
+10b1d0	func	??0FShadowManager@@QAE@PAVNiCamera@@ABVNiColorA@@@Z	body: the screen polygon with stencil (1 <= stencil), alpha, z-buffer off and the colour's material; the 100-slot queue; cos(1 degree); class named by the string "FShadowManager::Render"	FUN_0050b1d0
+10b630	func	??1FShadowManager@@QAE@XZ	body: deletes the queue, releases the polygon and the camera	FUN_0050b630
+10b760	func	?Render@FShadowManager@@QAEX_N@Z	string "FShadowManager::Render" (its profile record); BeginPaint / EndPaint unless the argument, each queued shadow drawn, then the polygon	FUN_0050b760
+10b980	func	?HasTurned@FShadowManager@@QBE_NPBUSceneModelShadow@@@Z	body: the geometry's world rotation against the volume's local rotation, column by column, against this+4 (cos 1 degree)	FUN_0050b980
+10baf0	func	?Create@RenderTexture@@QAEXP6AXXZII@Z	body: NiRenderedTexture::Create(width, EBX height), stores the draw function at +0xc	FUN_0050baf0
+10bbc0	func	?Render@RenderTexture@@QAEXM@Z	body: the draw function between SetRenderTarget(texture) and SetRenderTarget(NULL), else the scene updated and clicked by the camera	FUN_0050bbc0
+10bc90	func	?BlurRenderedTexture@@YAXPAVNiRenderedTexture@@I@Z	body: a texture 2^AL times smaller, StretchRect (device +0x88) linear into it and back	FUN_0050bc90
+10be00	func	??0QuadMeshBuilder@@QAE@GIH@Z	compiler: out-of-line copy of the inline constructor (render/FShadowManager.h); body: vtable 31169c, the arrays by type (the out-of-line copy of the inline constructor)	FUN_0050be00
+10bef0	func	??1QuadMeshBuilder@@QAE@XZ	compiler: out-of-line copy of the inline destructor (render/FShadowManager.h); body: delete[] of the four arrays (the out-of-line copy)	FUN_0050bef0
+10bf50	func	?AddQuad@QuadMeshBuilder@@QAEXPBG_N@Z	body: four corners remapped, two triangles or a strip continuation	FUN_0050bf50
+10c1d0	func	?Create@QuadMeshBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	vtable 31169c slot 0: NiTriShape or NiTriStrips over the used vertices	FUN_0050c1d0
+10d3e0	func	?Render@SceneModelShadow@@QAEXPAVNiCamera@@@Z	FShadowManager::Render's per-shadow call (shadow, camera): rebuilds a dirty volume or moves it to the geometry	FUN_0050d3e0
+4edf30	data	?s_profile@?1??Render@FShadowManager@@QAEX_N@Z@4UProfileRecord@@A	"FShadowManager::Render"	DAT_008edf30
+4ee060	data	?$S1@?1??Render@FShadowManager@@QAEX_N@Z@4IA	body: its guard	DAT_008ee060
+4c97d0	data	?g_pShadowManager@@3PAVFShadowManager@@A	InitEngine: new 0x24 + 10b1d0 with the world camera	PTR_008c97d0
+1539e0	func	??0NiScreenPolygon@@QAE@GPBVNiPoint3@@PBVNiPoint2@@PBVNiColorA@@@Z	engine	NiScreenPolygon::NiScreenPolygon
+1538c0	func	?Draw@NiScreenPolygon@@QAEXPAVNiRenderer@@@Z	engine	NiScreenPolygon::Draw
+151810	func	??0NiTriShape@@QAE@GPAVNiPoint3@@0PAVNiColorA@@PAVNiPoint2@@GW4DataFlags@NiGeometryData@@GPAG@Z	engine	NiTriShape::NiTriShape
+311680	data	??_7?$NiTArray@PAUSceneModelShadow@@@@6B@	engine: NiTArray<SceneModelShadow*>'s vtable (one slot, c2a60)	PTR_FUN_00711680
+31169c	data	??_7QuadMeshBuilder@@6B@	one slot: Create (10c1d0)	PTR_FUN_0071169c

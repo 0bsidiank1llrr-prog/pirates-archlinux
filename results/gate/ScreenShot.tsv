@@ -1,0 +1,40 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0PiratesScreenShot@@QAE@XZ	d5860	match	0.605	22/21				
+??0ScreenShot@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1ScreenShot@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??C?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Capacity@?$BasicString@D@@QBEHXZ		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?GetPixels@NiPixelData@@QAEPAEI@Z		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?PopScreenState@@YAXXZ		unclaimed						
+?PrepareFrame@PiratesScreenShot@@UAE_NXZ	d58b0	match	0.844	22/23				
+?PrepareFrame@ScreenShot@@UAE_NXZ		unclaimed						
+?PushScreenState@@YAXH@Z		unclaimed						
+?Save@ScreenShot@@UAE_NPBD@Z	1023e0	match	0.647	50/52				
+?SetName@ScreenShot@@QAEXV?$BasicString@D@@@Z	1022c0	match	0.568	37/37				
+?Take@ScreenShot@@UAE_NXZ	102320	open	0.544	76/71		+0xfffffff8		
+?Unlock@?$BasicString@D@@QAEXXZ		unclaimed						
+?WriteTgaFile@@YAHPBDGGEPBX@Z	120ef0	match	0.359	60/57		~-0xc ~+0x7		
+?WriteTgaHeader@@YAHPAU_iobuf@@PBUTgaHeader@@@Z	120fa0	match	0.659	85/85				

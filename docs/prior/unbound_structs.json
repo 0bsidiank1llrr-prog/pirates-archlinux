@@ -1,0 +1,149 @@
+[
+ {"name": "Frustum (NiFrustum)", "size": "0x19", "instance_va": "*0x8E9FD8 + 0x128", "count": 1, "image": "steam",
+  "source": "src/widescreen.cpp:205; tests/coordinates.cpp:35", "note": "test compares 25 bytes; copied by the instruction at 0x4CCE74 into camera+0x128",
+  "fields": [
+   {"offset": "0x00", "size": 4, "type": "float", "name": "left", "note": "world 4:3 frustum has (right-left)/(top-bottom) = 4/3"},
+   {"offset": "0x04", "size": 4, "type": "float", "name": "right", "note": ""},
+   {"offset": "0x08", "size": 4, "type": "float", "name": "top", "note": ""},
+   {"offset": "0x0C", "size": 4, "type": "float", "name": "bottom", "note": ""},
+   {"offset": "0x10", "size": 4, "type": "float", "name": "nearPlane", "note": "UI camera: far/near = 5/3"},
+   {"offset": "0x14", "size": 4, "type": "float", "name": "farPlane", "note": ""},
+   {"offset": "0x18", "size": 1, "type": "uint8", "name": "orthographic", "note": "camera+0x140 'projection' byte; ortho frusta left untouched"}
+  ]},
+ {"name": "NiCamera", "size": ">=0x1F0", "instance_va": "*0x8E9FD8", "count": 1, "image": "steam",
+  "source": "src/strict-rigid-observation.h:66-81; src/sailing-camera.h:2-23; src/sailing-visual-probe.h:86-91; src/widescreen.cpp:335-340", "note": "vtable 0x70D8C0 ('verified NiCamera layout'); 0x5366D0 rebuilds cached matrix, 0x536F80 update after frustum change",
+  "fields": [
+   {"offset": "0x00", "size": 4, "type": "void*", "name": "vtable", "note": "0x70D8C0"},
+   {"offset": "0x5C", "size": 12, "type": "float[3]", "name": "local translate", "note": ""},
+   {"offset": "0x90", "size": 12, "type": "float[3]", "name": "world translate (position)", "note": "camera build position argument == camera+0x90"},
+   {"offset": "0xB8", "size": 76, "type": "uint8[76]", "name": "cache", "note": "engine cache rebuilt by 0x5366D0"},
+   {"offset": "0x104", "size": 36, "type": "float[9]", "name": "axes (world rotation)", "note": ""},
+   {"offset": "0x128", "size": 24, "type": "Frustum (6 floats)", "name": "frustum", "note": "left,right,top,bottom,near,far"},
+   {"offset": "0x140", "size": 1, "type": "uint8", "name": "projection / orthographic", "note": ""},
+   {"offset": "0x144", "size": 16, "type": "float[4]", "name": "viewport", "note": ""},
+   {"offset": "0x18C", "size": 96, "type": "Plane[6] {float n[3]; float d}", "name": "frustum planes", "note": "dot(normal, position) - distance"},
+   {"offset": "0x1EC", "size": 4, "type": "uint32", "name": "plane mask", "note": "cull 0x533DF0 reads/writes; 6 bits"}
+  ]},
+ {"name": "NiAVObject / NiNode / geometry (observed)", "size": ">=0xC4", "instance_va": null, "count": null, "image": "steam",
+  "source": "src/sailing-observation.h:36-45,155; src/sailing-visual-probe.h:104-121; src/owned-render-proof.h:32,40; src/strict-rigid-observation.h:70-79", "note": "vtables 0x6C0BD8 (NiNode, children), 0x6C1C88 (children), 0x6C1A00 (geometry, e.g. hull:6), 0x6C2478",
+  "fields": [
+   {"offset": "0x00", "size": 4, "type": "void*", "name": "vtable", "note": ""},
+   {"offset": "0x0C", "size": 4, "type": "const char*", "name": "name", "note": "e.g. hull:6"},
+   {"offset": "0x20", "size": 4, "type": "uint32", "name": "flags", "note": ""},
+   {"offset": "0x28", "size": 16, "type": "Sphere {float c[3]; float r}", "name": "world bound", "note": "used by cull"},
+   {"offset": "0x6C", "size": 52, "type": "NiTransform (13 floats)", "name": "world transform", "note": "transform[12] = scale (>0)"},
+   {"offset": "0x90", "size": 12, "type": "float[3]", "name": "world translate", "note": "inside world transform"},
+   {"offset": "0xB8", "size": 4, "type": "NiAVObject**", "name": "children (NiNode)", "note": "node vtables only"},
+   {"offset": "0xBC", "size": 4, "type": "void*", "name": "data (geometry)", "note": "geometry vtable 0x6C1A00"},
+   {"offset": "0xC0", "size": 4, "type": "uint32 / void*", "name": "child count (NiNode) / skin (geometry)", "note": "count <= 128 accepted"},
+   {"offset": "0xC8", "size": 4, "type": "uintptr", "name": "program token (geometry)", "note": "0 = default renderer program"}
+  ]},
+ {"name": "NiDX9Renderer (observed)", "size": ">=0x8A0", "instance_va": "*0x8EA08C", "count": 1, "image": "steam",
+  "source": "src/widescreen.cpp:371-374; src/sailing-observation.h:127; src/strict-rigid-observation.h:115; src/owned-render-proof.h:40", "note": "",
+  "fields": [
+   {"offset": "0x60", "size": 4, "type": "IDirect3DDevice9*", "name": "device", "note": "confirmed by SetViewport call at 0x5C6B92"},
+   {"offset": "0x780", "size": 64, "type": "D3DMATRIX", "name": "cached matrix", "note": ""},
+   {"offset": "0x7C0", "size": 64, "type": "D3DMATRIX", "name": "view", "note": "written by camera build 0x5C6C70"},
+   {"offset": "0x800", "size": 64, "type": "D3DMATRIX", "name": "projection", "note": "written by camera build 0x5C6C70"},
+   {"offset": "0x898", "size": 4, "type": "void*", "name": "default program", "note": "used when lookup 0x449390 returns null"}
+  ]},
+ {"name": "Renderer program (observed)", "size": ">=0x48", "instance_va": null, "count": null, "image": "steam",
+  "source": "src/owned-render-proof.h:40-62", "note": "",
+  "fields": [
+   {"offset": "0x00", "size": 4, "type": "void*", "name": "vtable", "note": "vtable+0x14: 9 callbacks; draw-pass vtable+4: 3 callbacks"},
+   {"offset": "0x28", "size": 12, "type": "uintptr[3]", "name": "producers", "note": ""},
+   {"offset": "0x3C", "size": 4, "type": "void*", "name": "draw pass", "note": ""}
+  ]},
+ {"name": "Ship cache actor (observed)", "size": ">=0xA4", "instance_va": "*(0x8B9870 + 4*slot)", "count": 20, "image": "steam",
+  "source": "src/sailing-observation.h:6; src/strict-rigid-observation.h:172-176", "note": "parallel slot arrays: actor 0x8B9870, owner 0x8B97A8, previous owner 0x8B9730, model 0x8B9820 (int[20] each)",
+  "fields": [
+   {"offset": "0x1C", "size": 4, "type": "NiNode*", "name": "root", "note": "vtable 0x6C0BD8"},
+   {"offset": "0x94", "size": 16, "type": "List*[4]", "name": "per-pass render lists", "note": "index = ship-pass mode; list+4 data ptr, list+0xC count"}
+  ]},
+ {"name": "SailingShip", "size": "0x45C", "instance_va": "0x8142F8", "count": 16, "image": "steam",
+  "source": "src/timing-diagnostic.h:226-227; src/sailing.h:141; src/sailing-visual-probe.h:46", "note": "world-map ship records; 16 guarded, 256 in diagnostics; fields named from timing CSV header (timing-diagnostic.h:156)",
+  "fields": [
+   {"offset": "0x00", "size": 2, "type": "int16", "name": "type", "note": "-1 = empty; record 0 = player ship type (0..35), model = type % 9"},
+   {"offset": "0x0C", "size": 4, "type": "int32", "name": "x", "note": ""},
+   {"offset": "0x10", "size": 4, "type": "int32", "name": "y", "note": ""},
+   {"offset": "0x14", "size": 4, "type": "uint32", "name": "heading", "note": ""},
+   {"offset": "0x18", "size": 4, "type": "int32", "name": "speed_candidate", "note": ""},
+   {"offset": "0x1C", "size": 4, "type": "int32", "name": "turn_rate_candidate", "note": ""},
+   {"offset": "0x24", "size": 2, "type": "int16", "name": "turn_input", "note": ""}
+  ]},
+ {"name": "NavalShip (battle table)", "size": "0x4A8", "instance_va": "0x8BC468", "count": 8, "image": "steam",
+  "source": "src/timing-diagnostic.h:155,229-230", "note": "same table as pvp SHIP_BASE (Steam/gog address); only logged offsets",
+  "fields": [
+   {"offset": "0x04", "size": 4, "type": "int32", "name": "x", "note": ""},
+   {"offset": "0x08", "size": 4, "type": "int32", "name": "y", "note": ""},
+   {"offset": "0x0C", "size": 4, "type": "uint32", "name": "heading", "note": ""},
+   {"offset": "0x10", "size": 4, "type": "int32", "name": "field_10", "note": ""},
+   {"offset": "0x1C", "size": 4, "type": "int32", "name": "field_1c", "note": ""},
+   {"offset": "0x3C", "size": 4, "type": "int32", "name": "field_3c", "note": ""},
+   {"offset": "0x4C", "size": 4, "type": "int32", "name": "field_4c", "note": ""},
+   {"offset": "0x5C", "size": 4, "type": "int32", "name": "field_5c", "note": ""}
+  ]},
+ {"name": "Game clock block", "size": "0x30", "instance_va": "0x8C8490", "count": 1, "image": "steam",
+  "source": "src/sailing.h:142; src/timing-diagnostic.h:158,223", "note": "names from the timing CSV header",
+  "fields": [
+   {"offset": "0x08", "size": 8, "type": "double", "name": "scaled_delta", "note": "0x8C8498"},
+   {"offset": "0x10", "size": 8, "type": "double", "name": "raw_delta", "note": "0x8C84A0"},
+   {"offset": "0x20", "size": 8, "type": "double", "name": "game_seconds", "note": "0x8C84B0"},
+   {"offset": "0x28", "size": 4, "type": "uint32", "name": "timer_counter", "note": "0x8C84B8"},
+   {"offset": "0x2C", "size": 4, "type": "uint32", "name": "clock_mode", "note": "0x8C84BC"}
+  ]},
+ {"name": "NiKeyframeController (observed)", "size": ">=0x30", "instance_va": null, "count": null, "image": "steam",
+  "source": "src/timing-diagnostic.h:96-100", "note": "update = 0x580770 thiscall(controller, float time)",
+  "fields": [
+   {"offset": "0x0C", "size": 2, "type": "uint16", "name": "flags", "note": "only recorded when (flags & 8)"},
+   {"offset": "0x10", "size": 4, "type": "float", "name": "frequency", "note": ""},
+   {"offset": "0x18", "size": 4, "type": "float", "name": "start", "note": ""},
+   {"offset": "0x1C", "size": 4, "type": "float", "name": "end", "note": ""},
+   {"offset": "0x2C", "size": 4, "type": "float", "name": "phase", "note": ""}
+  ]},
+ {"name": "Transient effect table", "size": "0x600", "instance_va": "0x8C97D8", "count": 256, "image": "steam",
+  "source": "src/sailing-transient.h:1-18; src/sailing.h:149-150", "note": "two parallel arrays: ages u16[256] at 0x8C97D8, pointers u32[256] at 0x8C99D8 (end 0x8C9DD8); loop at 0x4D1776/0x4D17B8 draws age-0 entries then increments ages",
+  "fields": [
+   {"offset": "0x000", "size": 512, "type": "uint16[256]", "name": "ages", "note": ""},
+   {"offset": "0x200", "size": 1024, "type": "uint32[256]", "name": "pointers", "note": "0 = empty"}
+  ]},
+ {"name": "Skin / partition (observed)", "size": null, "instance_va": null, "count": null, "image": "steam",
+  "source": "src/sailing-observation.h:68-71", "note": "indexed submit 0x5C1290",
+  "fields": [
+   {"offset": "0x20", "size": 4, "type": "D3DMATRIX*", "name": "skin.palette", "note": "64-byte entries indexed by bone map"},
+   {"offset": "0x04", "size": 4, "type": "uint16*", "name": "partition.bone map", "note": "first 4 indices read"}
+  ]},
+ {"name": "UI screen-element vertex (FVF 0x142)", "size": "0x18", "instance_va": null, "count": null, "image": "steam",
+  "source": "src/widescreen.cpp:56,114; src/cinematic-bars.h:3; src/map-decoration.h:4", "note": "XYZ|DIFFUSE|TEX1; UI virtual space x +-320, z +-240 (y = depth plane)",
+  "fields": [
+   {"offset": "0x00", "size": 12, "type": "float[3]", "name": "x,y,z", "note": ""},
+   {"offset": "0x0C", "size": 4, "type": "D3DCOLOR", "name": "color", "note": ""},
+   {"offset": "0x10", "size": 8, "type": "float[2]", "name": "u,v", "note": ""}
+  ]},
+ {"name": "Town backdrop vertex (FVF 0x112)", "size": "0x20", "instance_va": null, "count": null, "image": "steam",
+  "source": "src/town-layout.h:61-85,106", "note": "stride 32; u at float index 6; FVF 0x152 for companions; tavern light stride 36 FVF 0x152",
+  "fields": [
+   {"offset": "0x00", "size": 12, "type": "float[3]", "name": "xyz", "note": ""},
+   {"offset": "0x18", "size": 4, "type": "float", "name": "u", "note": ""}
+  ]},
+ {"name": "FPK archive file table", "size": null, "instance_va": null, "count": null, "image": "unknown",
+  "source": "src/map-expansion.h:39-50", "note": "reader used for caribbeanmap%d.bmp in Assets\\Pak0..4.FPK",
+  "fields": [
+   {"offset": "0x00", "size": 4, "type": "uint32", "name": "version", "note": "must be 2"},
+   {"offset": "0x04", "size": 4, "type": "uint32", "name": "count", "note": "< 100000"},
+   {"offset": "0x08", "size": null, "type": "entry[count]", "name": "entries", "note": "u32 length (1..4096), name[(length+3)&~3] each byte -1 to decode, u32 meta[4]: meta[2] = size, meta[3] = file offset"}
+  ]},
+ {"name": "caribbeanmap BMP (as decoded)", "size": null, "instance_va": null, "count": null, "image": "unknown",
+  "source": "src/map-expansion.h:22-30,59-69", "note": "8-bit paletted BMP; native reads row (height - cropY) and retreats one row per line; zoom levels 2,4,6; chart crop 1024x646 into a 1024x1024 X8R8G8B8 texture",
+  "fields": [
+   {"offset": "0x00", "size": 2, "type": "uint16", "name": "magic", "note": "0x4D42"},
+   {"offset": "0x0A", "size": 4, "type": "uint32", "name": "pixel offset", "note": ">= 1078"},
+   {"offset": "0x0E", "size": 4, "type": "uint32", "name": "header size", "note": "40"},
+   {"offset": "0x12", "size": 4, "type": "int32", "name": "width", "note": ">=40, multiple of 4"},
+   {"offset": "0x16", "size": 4, "type": "int32", "name": "height", "note": ">=40"},
+   {"offset": "0x1A", "size": 2, "type": "uint16", "name": "planes", "note": "1"},
+   {"offset": "0x1C", "size": 2, "type": "uint16", "name": "bpp", "note": "8"},
+   {"offset": "0x1E", "size": 4, "type": "uint32", "name": "compression", "note": "0"},
+   {"offset": "0x36", "size": 1024, "type": "uint32[256]", "name": "palette", "note": ""}
+  ]}
+]

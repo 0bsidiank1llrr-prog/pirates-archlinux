@@ -1,0 +1,50 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??C?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?Drag@FxDragWidget@@AAEXII@Z	10c7b0	match	0.567	177/197		~-0x4 ~+0x8		
+?GetAppCulled@NiAVObject@@QBE_NXZ		unclaimed						
+?GetAt@?$NiTArray@PAVFxText@@@@QBEABQAVFxText@@I@Z		unclaimed						
+?GetBit@NiAVObject@@ABE_NG@Z		unclaimed						
+?GetEffectiveSize@?$NiTArray@PAVFxText@@@@QBEIXZ		unclaimed						
+?GetParent@NiAVObject@@QAEPAVNiNode@@XZ		unclaimed						
+?GetPosition@FxWidget@@QBE?AVNiPoint3@@XZ		unclaimed						
+?GetSelectedIndex@FxDropDownBox@@ABEHXZ	10cde0	match	0.955	22/22				
+?GetSize@?$NiTArray@PAVFxText@@@@QBEIXZ		unclaimed						
+?GetStepX@FxDragWidget@@QBEHXZ	10c6b0	match	0.400	5/5				
+?GetStepY@FxDragWidget@@QBEHXZ		unclaimed						
+?GetTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?Istr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed						
+?LinkObject@FxDropDownBox@@UAEXAAVNiStream@@@Z	10cfe0	identical	1.000	18/18	-FUN_0053bf20 +FUN_00503c60			
+?LoadBinary@FxDragWidget@@UAEXAAVNiStream@@@Z	10cbf0	identical	1.000	57/57				
+?LoadBinary@FxDropDownBox@@UAEXAAVNiStream@@@Z		unclaimed						
+?MoveToX@FxDragWidget@@QAEXM@Z	10c6d0	match	0.882	35/33				
+?MoveToY@FxDragWidget@@QAEXM@Z	10c740	match	0.882	35/33				
+?OnEvent@FxDropDownBox@@UAE_NPAVFxWidget@@HHH@Z	10ce20	match	0.294	116/122				
+?OnKey@FxDropDownBox@@UAE_NH_N@Z	10cf60	match	0.300	10/10				
+?OnMouse@FxDragWidget@@UAE_NIII@Z	10ca90	match	0.413	81/98				
+?Ostr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed						
+?SaveBinary@FxDragWidget@@UAEXAAVNiStream@@@Z	10ccb0	identical	1.000	58/58				
+?SaveBinary@FxDropDownBox@@UAEXAAVNiStream@@@Z	10cf80	identical	1.000	31/31				
+?Select@FxDropDownBox@@AAEXH@Z	10cd70	match	0.393	33/28		~+0x4		
+?SetAppCulled@NiAVObject@@QAEX_N@Z		unclaimed						
+?SetBit@NiAVObject@@AAEX_NG@Z		unclaimed						
+?SetDragRange@FxDragWidget@@QAEXABV?$NiRect@M@@@Z	10c4d0	match	0.507	34/37		~+0x4		
+?SetEnabled@FxDropDownBox@@UAEX_N@Z	10d020	match	0.526	30/27				
+?SetStepX@FxDragWidget@@QAEXH@Z	10c550	match	0.462	41/37				
+?SetStepY@FxDragWidget@@QAEXH@Z	10c5d0	match	0.359	41/37				
+?StepBackX@FxDragWidget@@QAEXXZ	10c680	match	0.720	13/12				
+?StepForwardX@FxDragWidget@@QAEXXZ	10c650	match	0.720	13/12				

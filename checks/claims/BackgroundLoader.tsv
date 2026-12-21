@@ -1,0 +1,41 @@
+#symbol	rva	note
+??0FFileBackgroundLoader@@QAE@PAVFFileLoaderFactory@@@Z	118450	was FUN_00518450
+??_GFFileBackgroundLoader@@UAEPAXI@Z	118540	vtable 3119f8 slot 0
+?OutputBackgroundLoaderRemarksF@@YA_NHPBDZZ	118ed0	was OutputBackgroundLoaderRemarksF2; level in EAX
+??0FFileLoader@@QAE@PBD_N@Z	118f10	was FUN_00518f10
+?GetBuffer@FFileLoader@@UAEPAXXZ	1190a0	vtable 31202c slot 3
+?Load@FFileLoader@@UAEXXZ	119110	vtable 31202c slot 1 (119110..11927f with its catch block)
+?SetState@FFileLoader@@QAEXH@Z	119280	was FUN_00519280; called from Load's catch block
+?Create@FFileLoaderFactory@@UAEPAVFFileLoader@@PBD@Z	1192d0	vtable 311860 slot 0
+??1FFileBackgroundLoader@@UAE@XZ	1193c0	was FUN_005193c0
+?GetLoader@FFileBackgroundLoader@@QAEPAVFFileLoader@@PAXI@Z	119580	was FUN_00519580 (the terrain lane's GetFile)
+?AddFile@FFileBackgroundLoader@@QAE_NPAXIPBD@Z	119610	was FUN_00519610
+?IsContextFinished@FFileBackgroundLoader@@QAE_NPAX@Z	1196c0	was FUN_005196c0
+?StartLoadingContext@FFileBackgroundLoader@@QAE_NPAX@Z	119780	was FUN_00519780
+?IsContextLoaded@FFileBackgroundLoader@@QAE_NPAX@Z	119880	was FUN_00519880
+?CopyBuffer@FFileBackgroundLoader@@QAE_NPAXIPAPAX@Z	1198f0	was FUN_005198f0
+?DestroyBuffer@FFileBackgroundLoader@@QAEXPAX@Z	119a90	was FUN_00519a90
+?DestroyLoaders@FFileBackgroundLoader@@QAEXPAX@Z	119ae0	was FUN_00519ae0
+?DestroyAllLoaders@FFileBackgroundLoader@@QAEXXZ	119c20	was FUN_00519c20
+?GetContext@FFileBackgroundLoader@@QAEPAUBackgroundContext@@PAX_N1@Z	119ca0	was FUN_00519ca0
+??0BackgroundContext@@QAE@XZ	119da0	was FUN_00519da0
+?Run@FFileBackgroundLoader@@UAEXXZ	119e10	vtable 3119f8 slot 1
+?GetBuffer@FBMPLoader@@UAEPAXXZ	119fc0	vtable 312014 slot 3
+?OnLoaded@FBMPLoader@@UAEXXZ	11a040	vtable 312014 slot 5
+?GetBuffer@FTGALoader@@UAEPAXXZ	11a210	vtable 311ffc slot 3
+??0FNIFLoader@@QAE@PBD@Z	11a310	was FUN_0051a310
+?Load@FNIFLoader@@UAEXXZ	11a340	vtable 311fe4 slot 1
+?OnLoaded@FNIFLoader@@UAEXXZ	11a3f0	vtable 311fe4 slot 5
+?GetBuffer@FNIFLoader@@UAEPAXXZ	11a410	vtable 311fe4 slot 3
+??_GFNIFLoader@@UAEPAXI@Z	11a4f0	vtable 311fe4 slot 0
+?GetSize@FFileLoader@@UAEIXZ	11a530	vtable 31202c slot 2
+??1FFileLoader@@UAE@XZ	11a540	was FUN_0051a540
+??_GFTGALoader@@UAEPAXI@Z	11a5c0	vtable 311ffc slot 0
+?GetSize@FTGALoader@@UAEIXZ	11a5f0	vtable 311ffc slot 2
+??0FBMPLoader@@QAE@PBD@Z	11a610	was FUN_0051a610
+??_GFBMPLoader@@UAEPAXI@Z	11a650	vtable 312014 slot 0 (not in the corpus)
+?GetSize@FBMPLoader@@UAEIXZ	11a6b0	vtable 312014 slot 2
+??_GFFileLoader@@UAEPAXI@Z	11a6e0	vtable 31202c slot 0
+?MakeIndexedFilePath@@YAPADPBDPADH@Z	11a700	was FUN_0051a700
+?GetPalette@FBMPLoader@@QAE?AV?$NiPointer@VNiPalette@@@@XZ	113d20	was FUN_00513d20 (loader in EDX; u121 range)
+?OnLoaded@FTGALoader@@UAEXXZ	11a280	vtable 311ffc slot 5; a start since checks/extra_functions.tsv (gap sweep)

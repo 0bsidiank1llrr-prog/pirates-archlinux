@@ -1,0 +1,23 @@
+?LoadWaterSparkleSettings@@YAXV?$BasicString@D@@@Z	e4660	was FUN_004e4660
+??_GSceneFunctorList@@UAEPAXI@Z	e4d00	vtable 30f980 slot 0
+?ShutdownWaterSparkles@@YAXXZ	e4d30	was FUN_004e4d30
+??1WaterSparkle@@QAE@XZ	e4ea0	was FUN_004e4ea0
+?SetActive@WaterSparkle@@QAEX_N@Z	e4f70	was FUN_004e4f70
+?SetAlpha@WaterSparkle@@AAEXM@Z	e5240	was FUN_004e5240
+?SetColor@WaterSparkle@@QAEXVNiColor@@@Z	e52c0	was FUN_004e52c0
+?SetRotationDegrees@WaterSparkle@@AAEXM@Z	e5440	was FUN_004e5440
+?SetTexture@WaterSparkle@@AAEXI@Z	e54b0	was FUN_004e54b0
+?SetTextureScale@WaterSparkle@@AAEXM@Z	e5530	was FUN_004e5530
+?Update@WaterSparkle@@QAEXM@Z	e55f0	was FUN_004e55f0
+?CreateGeometry@WaterSparkle@@QAEXXZ	e59f0	was FUN_004e59f0
+?SetEmittance@@YAXPAVNiAVObject@@ABQBVNiColor@@@Z	e6150	was FUN_004e6150
+?Visit@SceneFunctorList@@UAEXPAVNiObject@@@Z	e6260	vtable 30f980 slot 2
+??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@@@MAEPAXI@Z	e6290	engine template (vtable 30f90c)
+??_G?$NiTPointerList@PAVSceneFunctor@@@@UAEPAXI@Z	e6300	engine template (vtable 30f918)
+??1?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@@@UAE@XZ	e6320	engine template
+??_G?$NiTMap@PAVNiObject@@_N@@UAEPAXI@Z	e6360	engine template (vtable 30f940)
+?DeleteItem@?$NiTMap@PAVNiObject@@_N@@UAEXPAV?$NiTMapItem@PAVNiObject@@_N@@@Z	e63c0	engine template (vtable 30f940 slot 6)
+??_G?$NiTMapBase@V?$DFALL@_N@@PAVNiObject@@_N@@UAEPAXI@Z	e63e0	engine template (vtable 30f924)
+??0MoveUpFunctor@@QAE@PBVNiRTTI@@I_N1@Z	e6480	was FUN_004e6480
+??_GMoveUpFunctor@@UAEPAXI@Z	e64f0	vtable 30f974 slot 0
+??_GSceneFunctor@@UAEPAXI@Z	e6540	vtable 30f95c / 30f968 slot 0

@@ -1,0 +1,12 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0TempFile@@QAE@XZ	fa570	match	vtable	TempFile	PTR_FUN_00710884	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1IniFile@@QAE@XZ	f8f50	match	vtable	?$NiTArray@PAUIniGroup@@	PTR_FUN_007108ac	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1IniGroup@@QAE@XZ	fa610	match	vtable	?$NiTArray@PAUIniKey@@	PTR_FUN_007108b0	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1TempFile@@UAE@XZ	fa4d0	match	vtable	FileStream TempFile	PTR_FUN_00710884 stream	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?AddGroup@IniFile@@QAE_NPBD@Z	f9710	match	vtable	?$NiTArray@PAUIniKey@@	PTR_FUN_007108b0	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Load@IniFile@@QAE_NPBD@Z	f8fa0	open	small			low	0 13/11 (comparedx6,pushedx5,storedx2 | comparedx6,pushedx4,stored); -46(pushed): via StripIniExtension
+?Load@IniFile@@QAE_NPBD@Z	f8fa0	open	args			low	constant on one side only: ind+1c#1 ours(0, 1) orig(*, 1)
+?Parse@IniFile@@QAE_NPBD@Z	f9230	inlined	vtable	?$NiTArray@PAUIniKey@@	PTR_FUN_007108b0	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Parse@IniFile@@QAE_NPBD@Z	f9230	inlined	small			low	0 28/24 (comparedx16,pushedx5,storedx7 | comparedx11,pushedx5,storedx8)
+?Save@IniFile@@QAE_NPBD_N@Z	f9e10	open	string			low	-"\r\n": via FUN_004f87c0; -L"%S": via WriteIniLine; -L"\r\n": via FUN_004f87c0
+?Save@IniFile@@QAE_NPBD_N@Z	f9e10	open	small			low	0 7/22 (comparedx3,pushedx3,stored | comparedx5,pushedx3,regarg,storedx13); 1 1/8 (pushed | comparedx5,pushed,storedx2); 2 1/5 (pushed | pushedx5); -46(pushed): via StripIniExtension; -255(comparedx2): via FUN_004f3270

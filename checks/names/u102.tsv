@@ -1,0 +1,70 @@
+e4ea0	func	??1WaterSparkle@@QAE@XZ	body: detaches the sparkle (+4) and the swirl (+0x34) from their parents and releases them; ECX this; called twice by ~Water	FUN_004e4ea0
+e55f0	func	?Update@WaterSparkle@@QAEXM@Z	body: spawns by SparkleSpawnProbability, moves along the wind, samples the three Sparkle functions, the swirl	FUN_004e55f0
+e59f0	func	?CreateGeometry@WaterSparkle@@QAEXXZ	body: returns at once when m_spSparkle is set; else builds the quad (NiTriStrips, material, alpha, z-buffer, textures) and clones the swirl (was ?Reset)	FUN_004e59f0
+e4660	func	?LoadWaterSparkleSettings@@YAXV?$BasicString@D@@@Z	strings: group WATERSPARKLE, "[WaterSparkle] Error, could not read ini file"	FUN_004e4660
+e4d00	func	??_GSceneFunctorList@@UAEPAXI@Z	slot 0 of 30f980, the composite e4660 builds; destroys its NiTPointerList at +4	_$_t31tlInstanceBankResourceDirectory2Z10nglTextureZ13tlFixedString_0
+e4d30	func	?ShutdownWaterSparkles@@YAXXZ	body: frees 4cac80's textures, the three curves, 4ea064/68/6c; called from DestroyWorldScene	FUN_004e4d30
+e4f70	func	?SetActive@WaterSparkle@@QAEX_N@Z	body: returns when m_bActive equals the argument; hides, or places with random scale/speed near the flagship	FUN_004e4f70
+e5240	func	?SetAlpha@WaterSparkle@@AAEXM@Z	body: every vertex colour's alpha; COLOR_MASK; given SparkleAlphaFunction's sample	FUN_004e5240
+e52c0	func	?SetColor@WaterSparkle@@QAEXVNiColor@@@Z	body: vertex rgb clamped to 0..1, then c27a0 on the swirl	FUN_004e52c0
+e5440	func	?SetRotationDegrees@WaterSparkle@@AAEXM@Z	body: MakeZRotation(a * pi/180) onto the quad; given SparkleRotationFunction's sample	FUN_004e5440
+e54b0	func	?SetTexture@WaterSparkle@@AAEXI@Z	body: frame % SparkleNumTextures; SetBaseTexture from 4cac80; resets +0x2c	FUN_004e54b0
+e5530	func	?SetTextureScale@WaterSparkle@@AAEXM@Z	body: texture set 0 = 0/scale corners; called with SparkleTextureScaling	FUN_004e5530
+e6150	func	?SetEmittance@@YAXPAVNiAVObject@@ABQBVNiColor@@@Z	body: material emittance = colour, diffuse 327424, ambient white; vertex colour LIGHTING_E / SOURCE_IGNORE; adds both to geometry lacking them	FUN_004e6150
+e6260	func	?Visit@SceneFunctorList@@UAEXPAVNiObject@@@Z	slot 2 of 30f980: calls slot 2 of every non-null element of the list at +4	FUN_004e6260
+e6290	func	??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@@@MAEPAXI@Z	engine template: sets vtable 30f90c, deletes	FUN_004e6290
+e6300	func	??_G?$NiTPointerList@PAVSceneFunctor@@@@UAEPAXI@Z	engine template: e6320 then delete	FUN_004e6300
+e6320	func	??1?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@@@UAE@XZ	engine template: RemoveAll through DeleteItem (+8), zeroes head/tail/count, base vtable	FUN_004e6320
+e6360	func	??_G?$NiTMap@PAVNiObject@@_N@@UAEPAXI@Z	engine template: RemoveAll twice (NiTMap, NiTMapBase dtors), delete[] buckets	FUN_004e6360
+e63c0	func	?DeleteItem@?$NiTMap@PAVNiObject@@_N@@UAEXPAV?$NiTMapItem@PAVNiObject@@_N@@@Z	engine template: slot 6 of 30f940; clears the bool value, deallocates	FUN_004e63c0
+e63e0	func	??_G?$NiTMapBase@V?$DFALL@_N@@PAVNiObject@@_N@@UAEPAXI@Z	engine template: slot 0 of 30f924	FUN_004e63e0
+e6480	func	??0MoveUpFunctor@@QAE@PBVNiRTTI@@I_N1@Z	body: vtable 30f974, type (EAX), levels (ECX), two bools, a 37-bucket NiTMap; e4660 passes NiParticleSystem's RTTI, 1, true, true	FUN_004e6480
+e64f0	func	??_GMoveUpFunctor@@UAEPAXI@Z	slot 0 of 30f974	FUN_004e64f0
+e6540	func	??_GSceneFunctor@@UAEPAXI@Z	slot 0 of 30f95c and 30f968 (ParticleSystemFunctor's, folded)	FUN_004e6540
+326bc8	data	g_sparkleFunctions	e4660 loads SparkleAlphaFunction into 326bc8, SparkleRotationFunction into 326bd4, SparkleScaleFunction into 326be0 (ESI at e4993 / e49e1 / e4a2f)	DAT_00726bc8
+3264a4	data	g_bSparkleReflection	ini key SparkleReflection (e4660)	DAT_007264a4
+4cac84	data	g_bSparkleTextureAnimation	ini key SparkleTextureAnimation	DAT_008cac84
+3264a8	data	g_sparkleTextureCount	ini key SparkleNumTextures	DAT_007264a8
+4cac7c	data	g_sparkleFramesPerTexture	ini key SparkleFramesPerTexture	DAT_008cac7c
+4cac80	data	g_pSparkleTextures	new NiTexturePtr[SparkleNumTextures] in e4660	DAT_008cac80
+4ea064	data	g_spSparkleBaseTexture	LoadTexture(SparkleBaseTexture)	DAT_008ea064
+4ea068	data	g_spSparkleDetailTexture	LoadTexture(SparkleDetailTexture)	DAT_008ea068
+4ea06c	data	g_spSwirlModel	FUN_00500600(SwirlModel)	DAT_008ea06c
+4cac8c	data	g_sparkleDetailSpeed	ini key SparkleDetailSpeed	DAT_008cac8c
+4cac68	data	g_sparkleSpawnDistance	ini key SparkleSpawnDistance	DAT_008cac68
+4cac88	data	g_sparkleTravelDistance	ini key SparkleTravelDistance	DAT_008cac88
+4cac6c	data	g_sparkleSpawnProbability	ini key SparkleSpawnProbability	DAT_008cac6c
+4cac60	data	g_sparkleMeanSpeed	ini key SparkleMeanSpeed	DAT_008cac60
+4cac64	data	g_sparkleSpeedVar	ini key SparkleSpeedVar	DAT_008cac64
+4cac70	data	g_sparkleMeanScale	ini key SparkleMeanScale	DAT_008cac70
+4cac74	data	g_sparkleScaleVar	ini key SparkleScaleVar	DAT_008cac74
+4cac78	data	g_sparkleTextureScaling	ini key SparkleTextureScaling	FLOAT_008cac78
+4cac94	data	g_swirlProbability	ini key SwirlProbability	DAT_008cac94
+4cac90	data	g_swirlDuration	ini key SwirlDuration	DAT_008cac90
+3264ac	data	g_swirlScale	ini key SwirlScale	DAT_007264ac
+3264b0	data	g_swirlUpdateModifier	ini key SwirlUpdateModifier	DAT_007264b0
+3264b4	data	g_swirlTranslate	ini key SwirlTranslate	DAT_007264b4
+4cac98	data	g_swirlMinAlpha	ini key SwirlMinAlpha	DAT_008cac98
+317780	data	?WHITE@NiColor@@2V1@B	engine: (1, 1, 1), just before NiColor::BLACK (0, 0, 0) at 31778c; read from the image	DAT_00717780
+a9600	func	?RandomUnit@@YAMPAI@Z	body: *seed = *seed * 214013 + 2531011, returned * 2^-32; ECX seed; only caller e55f0	FUN_004a9600
+c27a0	func	?SetEmittanceRecursive@@YAXPAVNiAVObject@@PBVNiColor@@@Z	body: e6150 on the object, then on each child of a NiNode, recursively; callers e52c0	FUN_004c27a0
+114f80	func	?TraverseScene@@YAXPAVNiObject@@PAVSceneFunctor@@IH@Z	body: functor slot 1 (Enter), slot 2 (Visit) before (4th arg 0) or after (1) the children; flag bits 1/2/4: properties, effects, controllers	FUN_00514f80
+115140	func	?Visit@MoveUpFunctor@@UAEXPAVNiObject@@@Z	slot 2 of 30f974	FUN_00515140
+115270	func	?Visit@ParticleSystemFunctor@@UAEXPAVNiObject@@@Z	slot 2 of 30f968; NiParticleSystem +0xcc m_bWorldSpace, +0xf8 m_bResetSystem	FUN_00515270
+e6420	func	?RemoveAll@?$NiTMapBase@V?$DFALL@_N@@PAVNiObject@@_N@@QAEXXZ	engine template NiTMapBase::RemoveAll (one copy for every instantiation); MoveUpFunctor's map	stringint_map_clear
+e62b0	func	?Unitize@NiPoint2@@QAEMXZ	engine: NiPoint2::Unitize (SDK inline, out of line here); ECX the point, returns the length	FUN_004e62b0
+1446d0	func	??0NiMaterialProperty@@QAE@XZ	engine	NiMaterialProperty::NiMaterialProperty
+aae10	func	??0NiVertexColorProperty@@QAE@XZ	engine	NiVertexColorProperty::NiVertexColorProperty
+142700	func	??0Map@NiTexturingProperty@@QAE@PAVNiTexture@@IW4ClampMode@1@W4FilterMode@1@PAVNiTextureTransform@@@Z	engine	NiTexturingProperty::Map::Map
+1606f0	func	?SetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QAEXIABQAVMap@NiTexturingProperty@@@Z	engine template (folded with NiTArray<char*>::SetAt): SetDetailMap's m_kMaps.SetAt	NiTArray<char*>::SetAt
+328b90	data	?m_RTTI@NiParticleSystem@@2VNiRTTI@@B	engine: the RTTI e4660 hands MoveUpFunctor and 115270 tests	NiParticleSystem_RTTI
+c2970	func	??_F?$NiPointer@VNiTexture@@@@QAEXXZ	engine template: the NiPointer default constructor (folded; the facts' _NonReentrantLock::_Release), e4660's new NiTexturePtr[n]	?_Release@_NonReentrantLock@details@Concurrency@@QAEXXZ
+b1250	func	??_FNiColorA@@QAEXXZ	engine: NiColorA's default-argument constructor closure, the vector constructor e59f0 runs over its colours	FUN_004b1250
+1cea70	func	??0NiPoint2@@QAE@XZ	engine: the empty default constructor (folded with NiPoint3's), the vector constructor e59f0 runs over its texture coordinates	FUN_005cea70
+-	field	LandscapeManager::m_unused10	+0x10: ctor arg, SailingRender (halfDivisor * +0x14), battles reset to +0x14; no read in the image	m_unk10
+-	field	LandscapeManager::m_unused10Default	+0x14: ctor arg (32000), read only to set +0x10	m_unk14
+-	field	LandscapeManager::m_unused18	+0x18: ctor -1000000 only	m_unk18
+-	field	LandscapeManager::m_unused1C	+0x1c: ctor -1000000 only	m_unk1C
+-	field	LandscapeManager::m_unused60	+0x60: ctor (-1000000, -1000000, 0) only	m_unk60
+-	field	LandscapeManager::m_bUnused79	+0x79: written by CityEconomy (029060) and the landing party (05c839); no read	m_bUnk79
+-	field	LandscapeManager::m_bDrawTrees	+0x7f: UseLBTextures false, UseNavTextures true, DrawTerrainModels passes it as Terrain::DrawModels drawTrees (ed253)	m_bUnk7F

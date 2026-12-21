@@ -1,0 +1,13 @@
+??0FxBoundingBox@@QAE@XZ	122ee0	this in EAX
+?AddObject@FxBoundingBox@@QAEXPAVNiAVObject@@_N@Z	122f40	
+??0FxPane@@QAE@PBD0MMMMPAVFxWidget@@@Z	1233d0	this on the stack, the file in ECX, the parent in EAX
+??_GFxPane@@UAEPAXI@Z	1235a0	
+??0FxPane@@QAE@PBD0ABV?$NiRect@M@@PBV1@PAVFxWidget@@@Z	1235c0	name in EAX, the file in ECX, this in EDX
+??1FxPane@@UAE@XZ	123720	
+?SetImage@FxPane@@QAEXPBDABV?$NiRect@M@@PBV2@VNiColorA@@@Z	123820	the file in ECX, rect in EAX, this in EDI
+?SetImage@FxPane@@QAEXV?$NiPointer@VNiTexture@@@@ABV?$NiRect@M@@PBV3@VNiColorA@@@Z	123b80	rect in EAX, this in ESI
+?SetColor@FxPane@@QAEXVNiColorA@@@Z	123ec0	this in EAX
+?Contains@FxPane@@UAE_NMM@Z	123f70	vtable slot 50
+?SetRect@FxPane@@QAE_NABV?$NiRect@M@@_N@Z	124030	rect in EAX, recenter in DL, this in ESI
+?CreatePaneQuad@@YAPAVNiTriStrips@@ABV?$NiRect@M@@PBV2@PAVNiTexture@@@Z	124250	rect in EAX
+?OnMouse@FxPane@@UAE_NIII@Z	1244b0	vtable slot 43

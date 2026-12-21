@@ -1,0 +1,20 @@
+31510	func	DrawLandModifierKeys	body: with g_bKeypadExpanded, button_highlight.dds under "Ctrl" / "Shift" while GetAsyncKeyState(VK_CONTROL / VK_SHIFT), button_up.dds otherwise	FUN_00431510
+31840	func	StartLandTurn	body: side in EAX; g_landActiveSide = side, its units' moves from the type, the other side's LUF_Done, moves 0, stepCounter -99; u020 calls it with 1 - side	FUN_00431840
+318c0	func	IsAnyLandUnitActing	body: true while a unit (type != -1, panic < 100) has LUF_Firing / Charging / Engaged / Moving	FUN_004318c0
+31910	func	GetDirectionOfOffset	body: dx in EDX, dy in ECX; the index where g_dirToXOffset / g_dirToYOffset equal them, -1 for none	FUN_00431910
+31c80	func	AddLandUnit	body: (side, type, figures, gridX, gridY, facing) on the stack; first slot with figures == 0, filled in formation; callers u020 (1, type, ..., 6) and PlaceLandTroops (0, ..., 2)	FUN_00431c80
+31ed0	func	PlaceLandTroops	body: "Troop Placement" / "Change start location" / "Start the battle!"; menPerFigure on the stack (u020 passes g_landMenPerFigure)	FUN_00431ed0
+32720	func	GetNearestLandUnitDistance	body: side on the stack (-1 either), x ESI, y EDX; min over units with figures of the float distance to figure 0, rounded half away (modf)	FUN_00432720
+325460	data	g_landFormation	body (31bc0): 8-byte rows [playerSide][figure]: +4 along the heading, +0 a quarter turn right, times 1000 / spacing	DAT_00725460
+46c578	data	g_landCameraX	u023: moved by the scroll keys at g_landTimeStep * 1000 / 500 and clamped to (g_landGridOriginX +- 8) * 1000; here seeded from g_cameraTargetX	INT_0086c578
+46c574	data	g_landCameraY	as g_landCameraX for y	INT_0086c574
+46c570	data	g_landCameraDistance	set to 16000 here; u021 eases it towards a value less g_zoomLevel * 1000 and uses half of it	INT_0086c570
+46c5d0	data	g_landNextUnit	u023 steps it (+1) % 16 to the next unit without LUF_Done; reset to 0 at the turn change	INT_0086c5d0
+4ca97c	data	g_landPlacingTroops	body: 1 from the end of the placement until the screen closes, then 0; suppresses the goal hint in u022	INT_008ca97c
+4d1418	data	g_menuBulletModel	u016 loads "bullet_up.nif" into it; drawn before each line of the placement menu	DAT_008d1418
+	enum	LUF_Unk80	body (31a60): with it the looker sees everything within 1500 instead of 500; nothing sets it in u019 / u022
+	enum	LUT_Captain	body (31ed0): g_landUnits[0][0].type = 9 once the party is placed
+	type	LandFormationSlot	body (31bc0): the 8-byte row of g_landFormation
+	field	LandUnit::figures	body: AddLandUnit and FindLandUnitAt take a slot with figures == 0 as empty; set with liveFigures
+	field	LandUnit::destX	body: a player unit's starts at its figure 0; StartLandTurn clears it for both sides
+	field	LandUnit::aiGoalX	body: StartLandTurn clears it for both sides

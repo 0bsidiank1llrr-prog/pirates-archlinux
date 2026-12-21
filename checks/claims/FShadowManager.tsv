@@ -1,0 +1,21 @@
+??0FShadowManager@@QAE@PAVNiCamera@@ABVNiColorA@@@Z	10b1d0	this in EBX, colour in EAX
+??1FShadowManager@@QAE@XZ	10b630	this in ESI
+?SetShadowColor@FShadowManager@@QAEXVNiColorA@@@Z	10b690
+?Render@FShadowManager@@QAEX_N@Z	10b760	this in EAX
+?HasTurned@FShadowManager@@QBE_NPBUSceneModelShadow@@@Z	10b980	this in EBX, shadow in EDX
+??1RenderTexture@@QAE@XZ	10ba80	this in ESI
+?Create@RenderTexture@@QAEXP6AXXZII@Z	10baf0	this in ESI, height in EBX
+?Render@RenderTexture@@QAEXM@Z	10bbc0	this in ESI
+?BlurRenderedTexture@@YAXPAVNiRenderedTexture@@I@Z	10bc90	texture in ECX, shift in AL
+?AddQuad@QuadMeshBuilder@@QAEXPBG_N@Z	10bf50	this in EAX, corners in ECX
+?Create@QuadMeshBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	10c1d0
+??0SceneModelShadow@@QAE@PAVNiAVObject@@@Z	10d070	this in ESI
+??1SceneModelShadow@@QAE@XZ	10d2f0	this in ESI
+?Render@SceneModelShadow@@QAEXPAVNiCamera@@@Z	10d3e0	
+?FindSilhouette@SceneModelShadow@@QAEXXZ	10d520	this in ESI
+?FindSkinnedSilhouette@SceneModelShadow@@QAEXXZ	10d630	this in ESI
+?FindStripSilhouette@SceneModelShadow@@QAEXXZ	10d880	this in ESI
+?BuildVolume@SceneModelShadow@@QAEXXZ	10d9c0	
+?ToggleEdge@SceneModelShadow@@QAEXFF@Z	10dec0	this in EAX, from in BX
+?BuildFaceNormals@SceneModelShadow@@QAEXXZ	10df50	
+?BuildStripFaces@SceneModelShadow@@QAEXXZ	10e4d0	this in EAX

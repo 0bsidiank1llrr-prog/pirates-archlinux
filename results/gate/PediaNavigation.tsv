@@ -1,0 +1,43 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??9?$NiPointer@VFxScrollbar@@@@QBE_NPAVFxScrollbar@@@Z		unclaimed						
+??C?$NiPointer@VFxScrollbar@@@@QBEPAVFxScrollbar@@XZ		unclaimed						
+??C?$NiPointer@VPauseMenuButton@@@@QBEPAVPauseMenuButton@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?ApplyHistoryMove@Pedia@@QAEXH@Z	c5840	match	0.562	35/29		~+0x4		
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearHistory@Pedia@@QAEXXZ	c56d0	match	0.077	26/52		~-0x28 ~+0x0 ~+0xc8 ~+0x8		
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DrawNavigationLabel@Pedia@@QAEXXZ	c4640	open	0.447	153/151	+FUN_00412c90	+0xfffffff8		unexplained: +0xfffffff8
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?Find@?$BasicString@D@@QBEHPBDH@Z		unclaimed						
+?GetLinesPerPage@Pedia@@QBEHXZ		unclaimed						
+?GetNextTopic@Pedia@@QAE?AV?$BasicString@D@@H@Z	c4aa0	inlined+	0.163	456/439	-string_delete			also -string_delete; ins 456/439, expected -13
+?GetPreviousTopic@Pedia@@QAE?AV?$BasicString@D@@H@Z	c5030	open	0.173	502/524	-string_delete -string_resize +FUN_00412c90	-0xffffffe0		unexplained: -0xffffffe0 -string_resize
+?GetTopicsPerColumn@Pedia@@QBEHXZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?HistoryBack@Pedia@@QAEXXZ	c5960	inlined+	0.513	17/22	-UnkPlaySound1 +FUN_0042e730	-0xbf800000 -0xffffffff ~-0x2d ~+0x2		via FUN_0042e730: UnkPlaySound1, 0xbf800000, 0xffffffff; ins 17/22, expected +162
+?HistoryForward@Pedia@@QAEXXZ	c5910	inlined+	0.632	16/22	-UnkPlaySound1 +FUN_0042e730	-0xbf800000 -0xffffffff ~-0x2d ~+0x2		via FUN_0042e730: UnkPlaySound1, 0xbf800000, 0xffffffff; ins 16/22, expected +162
+?IsListedTitle@@YA_NV?$BasicString@D@@@Z	c58c0	match	0.833	24/24		~-0x4		
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?MeasureTextScaled@@YANPAVFFont@@PBD@Z		unclaimed						
+?PushHistory@Pedia@@QAEXV?$BasicString@D@@H@Z	c5770	open	0.689	62/57		-0xfffffff8 ~-0x4 ~+0x8		
+?ScrollDown@Pedia@@QAEXH@Z	c59b0	open	0.368	29/47	-ftol2 -FUN_004889c0 +FUN_0042e730	-0xbf800000 -0xffffffff ~-0x36 ~+0x4 ~+0x5	-DAT_008c8278	unexplained: -ftol2
+?ScrollUp@Pedia@@QAEXH@Z	c5a60	open	0.368	29/47	-ftol2 -FUN_004889c0 +FUN_0042e730	-0xbf800000 -0xffffffff ~-0x36 ~+0x4 ~+0x5	-DAT_008c8278	unexplained: -ftol2
+?Set@PediaLink@@QAEXV?$BasicString@D@@H@Z		unclaimed						
+?ShowNext@Pedia@@QAEXH@Z	c4860	inlined+	0.596	85/86	-UnkPlaySound1 +FUN_0042e730	-0xbf800000 -0xffffffff ~-0x2d ~+0x2 ~+0x4		via FUN_0042e730: UnkPlaySound1, 0xbf800000, 0xffffffff; ins 85/86, expected +162
+?ShowPrevious@Pedia@@QAEXH@Z	c4980	inlined+	0.593	85/87	-UnkPlaySound1 +FUN_0042e730	-0xbf800000 -0xffffffff ~-0x2d ~+0x2 ~+0x4		via FUN_0042e730: UnkPlaySound1, 0xbf800000, 0xffffffff; ins 85/87, expected +162
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						

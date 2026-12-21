@@ -1,0 +1,49 @@
+#rva	kind	name	evidence	old name
+10c4d0	func	?SetDragRange@FxDragWidget@@QAEXABV?$NiRect@M@@@Z	body (u119); this in ESI, the rectangle in EDI	FUN_0010c4d0
+10c550	func	?SetStepX@FxDragWidget@@QAEXH@Z	body (u119); this in ESI	FUN_0010c550
+10c5d0	func	?SetStepY@FxDragWidget@@QAEXH@Z	body (u119); this in ESI	FUN_0010c5d0
+10c650	func	?StepForwardX@FxDragWidget@@QAEXXZ	body (u119); this in EAX	FUN_0010c650
+10c680	func	?StepBackX@FxDragWidget@@QAEXXZ	body (u119); this in EAX	FUN_0010c680
+10c6d0	func	?MoveToX@FxDragWidget@@QAEXM@Z	body (u119); this in EAX	FUN_0010c6d0
+10c740	func	?MoveToY@FxDragWidget@@QAEXM@Z	body (u119); this in EAX	FUN_0010c740
+10c7b0	func	?Drag@FxDragWidget@@AAEXII@Z	body (u119); this in ESI, x in EAX	FUN_0010c7b0
+10ca90	func	?OnMouse@FxDragWidget@@UAE_NIII@Z	body (u119); vtable slot 43	FUN_0010ca90
+10cbf0	func	?LoadBinary@FxDragWidget@@UAEXAAVNiStream@@@Z	body (u119)	FUN_0010cbf0
+10ccb0	func	?SaveBinary@FxDragWidget@@UAEXAAVNiStream@@@Z	body (u119)	FUN_0010ccb0
+10cd70	func	?Select@FxDropDownBox@@AAEXH@Z	body (u119); this in ESI, index in EBX	FUN_0010cd70
+10cde0	func	?GetSelectedIndex@FxDropDownBox@@ABEHXZ	body (u119); this in EAX	FUN_0010cde0
+10ce20	func	?OnEvent@FxDropDownBox@@UAE_NPAVFxWidget@@HHH@Z	body (u119); vtable slot 45	FUN_0010ce20
+10cf60	func	?OnKey@FxDropDownBox@@UAE_NH_N@Z	body (u119); vtable slot 46	FUN_0010cf60
+10cf80	func	?SaveBinary@FxDropDownBox@@UAEXAAVNiStream@@@Z	body (u119)	FUN_0010cf80
+10cfe0	func	?LinkObject@FxDropDownBox@@UAEXAAVNiStream@@@Z	body (u119)	FUN_0010cfe0
+10d020	func	?SetEnabled@FxDropDownBox@@UAEX_N@Z	body (u119); vtable slot 34	FUN_0010d020
+4ea0b4	data	?m_RTTI@FxDragWidget@@2VNiRTTI@@B	facts: FxDragWidget_RTTI	FxDragWidget_RTTI
+4ea0bc	data	?m_RTTI@FxDropDownBox@@2VNiRTTI@@B	facts: FxDropDownBox_RTTI	FxDropDownBox_RTTI
+	field	FxDragWidget.m_grabX	10ca90 stores the mouse less the position at +0x298 / +0x29c when the press changes; 10c7b0 subtracts them	m_unk298
+	field	FxDropDownBox.m_display	10cd70 empties +0x294 with FxListBox::RemoveAll and adds the chosen line to it	
+10d070	func	??0SceneModelShadow@@QAE@PAVNiAVObject@@@Z	body: keeps the node if a NiTriBasedGeom, stencil / alpha / z-buffer properties, faces built unless skinned; new 0x68 in SceneModel::AddShadows	FUN_0050d070
+10d2f0	func	??1SceneModelShadow@@QAE@XZ	body: releases the volume and the three properties, frees the face and deformed arrays	FUN_0050d2f0
+10d3e0	func	?Render@SceneModelShadow@@QAEXPAVNiCamera@@@Z	body: light into model space, rebuild when dirty else move the volume, Display twice with the stencil pass action incremented / decremented (called by FShadowManager::Render)	FUN_0050d3e0
+10d520	func	?FindSilhouette@SceneModelShadow@@QAEXXZ	body: face normal . light < 0 -> cap indices, else the triangle's three edges toggled (list, unskinned)	FUN_0050d520
+10d630	func	?FindSkinnedSilhouette@SceneModelShadow@@QAEXXZ	body: as FindSilhouette on NiSkinInstance::Deform's vertices, normals per triangle	FUN_0050d630
+10d880	func	?FindStripSilhouette@SceneModelShadow@@QAEXXZ	body: as FindSilhouette over the faces BuildStripFaces kept	FUN_0050d880
+10d9c0	func	?BuildVolume@SceneModelShadow@@QAEXXZ	body: far point + one triangle per silhouette edge + the cap into a NiTriShapeDynamicData / NiTriShape with the shadow's properties, bound radius 1e9	FUN_0050d9c0
+10dec0	func	?ToggleEdge@SceneModelShadow@@QAEXFF@Z	body: removes the edge (either direction, last one moved into its place) or appends it; this in EAX, from in BX	FUN_0050dec0
+10df50	func	?BuildFaceNormals@SceneModelShadow@@QAEXXZ	body: one normal per triangle of the list, copied to +0x48	FUN_0050df50
+10e4d0	func	?BuildStripFaces@SceneModelShadow@@QAEXXZ	body: the first strip's triangles (alternate winding, degenerate skipped) and their normals to +0x44..+0x4c; this in EAX	FUN_0050e4d0
+	type	ShadowEdge	10dec0 compares and stores pairs of 16-bit vertex indices at +0x10 (4 bytes each)	
+	field	SceneModelShadow.m_unused04	written 2.0 by the constructor and 0.5 by SceneModel::AddShadows; no reader in u083/u084/u118/u119	m_unused04
+	field	SceneModelShadow.m_edgeCount	10dec0 counts the edges at +0x10; Render draws only when non-zero	
+	field	SceneModelShadow.m_edges	10dec0; new[] triangles * 12 in the silhouette finders, delete[] in BuildVolume	
+	field	SceneModelShadow.m_modelDirection	Render: m_direction * the geometry's world rotation; BuildVolume multiplies it by 1e9	m_worldDirection
+	field	SceneModelShadow.m_pDeformedVertices	10d630: NiSkinInstance::Deform's vertex output	
+	field	SceneModelShadow.m_pDeformedNormals	10d630: NiSkinInstance::Deform's normal output	
+	field	SceneModelShadow.m_volumeVertexCount	10d9c0: vertices written, the data's vertex count	
+	field	SceneModelShadow.m_volumeTriangleCount	10d9c0: cap / 3 + edges, the data's triangle count	
+	field	SceneModelShadow.m_pVolumeVertices	10d9c0: new or the reused data's vertex array	
+	field	SceneModelShadow.m_pVolumeTriangles	10d9c0: new or the reused data's triangle list	
+	field	SceneModelShadow.m_faceCount	10e4d0 counts the strip faces; 10d880 loops over them	
+	field	SceneModelShadow.m_faceNormals	10df50 / 10e4d0 fill; 10d520 / 10d880 dot them with the light	
+	field	SceneModelShadow.m_faceIndices	10e4d0: three indices per kept strip triangle	
+	field	SceneModelShadow.m_capIndexCount	10d520 / 10d630 / 10d880 count the cap indices	
+	field	SceneModelShadow.m_capIndices	the cap's triangle indices; delete[] in BuildVolume	

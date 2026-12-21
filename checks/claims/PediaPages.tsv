@@ -1,0 +1,20 @@
+#symbol	rva	note
+?GetScrollLine@Pedia@@QAEHXZ	c7fd0
+?SetUpPictureCamera@Pedia@@QAEXXZ	c8070
+?AddScrollbar@Pedia@@QAEXXZ	c82b0
+?RemoveScrollbar@Pedia@@QAEXXZ	c8440
+?PlacePicture@Pedia@@QAEXXZ	c84b0
+?AddNavigationButtons@Pedia@@QAEXXZ	c8580
+?RemoveNavigationButtons@@YAXXZ	c8a10
+?LayOutText@Pedia@@QAEXV?$BasicString@D@@@Z	c8aa0
+?ReadPicture@Pedia@@QAEXABV?$BasicString@D@@PAH1@Z	c8fc0
+?GetPediaPictureKind@@YAHABV?$BasicString@D@@@Z	c9560
+?ReadPediaNumber@@YAHABV?$BasicString@D@@PAH1@Z	c9670
+?RemoveTags@@YAXPAV?$BasicString@D@@@Z	c9770
+?Run@Pedia@@QAEXXZ	c9930
+?RunIndex@Pedia@@QAEXXZ	c9a10
+?OpenIndex@Pedia@@QAEXXZ	c9b00
+?CloseIndex@Pedia@@QAEXXZ	c9bc0
+?LayOutIndex@Pedia@@QAEXXZ	c9c20
+?SortTopics@Pedia@@QAEXXZ	ca490
+?BuildIndexPage@Pedia@@QAEXXZ	ca670

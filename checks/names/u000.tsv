@@ -1,0 +1,11 @@
+25b0	func	LoadOrSaveChampions	caller: u037 passes "champ.ion"; body: format word, index, N 44-byte records, N names	FUN_004025b0
+2650	func	LoadChampions	caller: u037 passes "champ.ion"; body: opens FM_Read in the user game directory	FUN_00402650
+2770	func	SaveChampions	caller: u037 passes "champ.ion"; body: opens FM_Write in the user game directory	FUN_00402770
+45a160	data	g_unusedSavedValue	guess: only seen saved/loaded between g_hintFlags and g_eraStartYear	INT_0085a160
+4c84b8	data	g_inputLogTimerCounter	prior: Pirates-Unbound "clock timer_counter" 0x8C84B8; saved right after g_currentScaledInputLogTimeSecs	INT_008c84b8
+4cacd8	data	g_hWaitCursor	body: an HCURSOR passed to SetCursor, LoadCursorA(NULL, IDC_WAIT) when null; same in FUN_00412db0 (u008). Proposed only: SaveGame.cpp still uses the old name	g_hInstance
+	type	OldPlayerData	body: the 0xB8-byte player record of old-format saves, copied into g_player with two rep movsd (0x2E then 0x24 dwords from +0x28 to +0x38)
+	enum	eSaveMode	body: LoadOrSaveGameCore's argument; 0 from SaveGame, 1 or 2 from LoadSavedGame by the format marker
+	enum	SAVE_FORMAT_MARKER	body: SaveGame writes 100 after the header; LoadSavedGame reads it into g_difficulty and picks the old format when it is not 100
+12db0	proto	FUN_00412db0	body: the out-of-line wait-cursor constructor (this in esi: [this] = GetCursor(), [this+4] = cursor, SetCursor), inlined in CopySavedGame / SaveGame / LoadSavedGame; header has int FUN_00412db0()	FUN_00412db0
+12da0	proto	FUN_00412da0	body: its destructor (this in eax: SetCursor([this])); header has int FUN_00412da0()	FUN_00412da0

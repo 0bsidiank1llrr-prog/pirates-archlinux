@@ -1,0 +1,2 @@
+?DrawDialogFrame@@YAXHHHH@Z	881b0	was FUN_004881b0; width in ECX, height in EAX
+?DrawHudPanel@@YAXHHHHH@Z	884a0	was kHudPanel; width in EDX, height in ECX, divisor in EAX

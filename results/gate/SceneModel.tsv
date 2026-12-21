@@ -1,0 +1,382 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??$?5DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?5GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?6DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?6GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_ostream@GU?$char_traits@G@std@@@0@AAV10@ABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@DABV10@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@0@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@G@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@PBG@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@GABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@PBGABV10@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@D@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@G@Z		unclaimed						
+??$use_facet@V?$ctype@D@std@@@std@@YAABV?$ctype@D@0@ABVlocale@0@@Z		unclaimed						
+??$use_facet@V?$ctype@G@std@@@std@@YAABV?$ctype@G@0@ABVlocale@0@@Z		unclaimed						
+??0?$NiPointer@VNiKFMTool@@@@QAE@PAVNiKFMTool@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VNiTextKeyExtraData@@@@QAE@PAVNiTextKeyExtraData@@@Z		unclaimed						
+??0?$NiPointer@VNiTimeController@@@@QAE@PAVNiTimeController@@@Z		unclaimed						
+??0?$NiPointer@VSceneModel@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VSceneModel@@@@QAE@PAVSceneModel@@@Z		unclaimed						
+??0?$NiPointer@VSceneModelAnimation@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VSceneModelAnimation@@@@QAE@PAVSceneModelAnimation@@@Z		unclaimed						
+??0?$NiPointer@VSceneModelName@@@@QAE@PAVSceneModelName@@@Z		unclaimed						
+??0?$NiTArray@PAVNiAVObject@@@@QAE@II@Z		unclaimed						
+??0?$NiTArray@PAVNiDynamicEffect@@@@QAE@II@Z		unclaimed						
+??0?$NiTArray@PAVNiObjectNET@@@@QAE@II@Z		unclaimed						
+??0?$NiTArray@PAVSceneModel@@@@QAE@II@Z		unclaimed						
+??0?$NiTArray@V?$NiPointer@VNiTimeController@@@@@@QAE@II@Z		unclaimed						
+??0?$NiTArray@V?$NiPointer@VSceneModelName@@@@@@QAE@II@Z		unclaimed						
+??0?$NiTMap@PBDV?$NiPointer@VSceneModel@@@@@@QAE@I@Z		unclaimed						
+??0?$NiTMapBase@V?$DFALL@V?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@@QAE@I@Z		unclaimed						
+??0?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QAE@I@Z		unclaimed						
+??0?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVNiAVObject@@PAVSceneModel@@@@QAE@I@Z		unclaimed						
+??0?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@QAE@I@Z		unclaimed						
+??0?$NiTPointerMap@IV?$NiPointer@VSceneModelAnimation@@@@@@QAE@I@Z		unclaimed						
+??0?$NiTPointerMap@PAVNiAVObject@@PAVSceneModel@@@@QAE@I@Z		unclaimed						
+??0?$NiTPointerMap@PAVSceneModel@@H@@QAE@I@Z		unclaimed						
+??0?$NiTStringMap@V?$NiPointer@VSceneModel@@@@@@QAE@I_N@Z		unclaimed						
+??0?$NiTStringTemplateMap@V?$NiTMap@PBDV?$NiPointer@VSceneModel@@@@@@V?$NiPointer@VSceneModel@@@@@@QAE@I_N@Z		unclaimed						
+??0Mutex@@QAE@XZ		unclaimed						
+??0NiMatrix3@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiRefObject@@QAE@XZ		unclaimed						
+??0SceneModel@@QAE@PAVNiNode@@PBDHHHHIHHHHI@Z	baa30	match	0.438	39/34		~-0x2c ~+0x30		
+??0SceneModel@@QAE@PBDIPAVNiNode@@HHHHIHHHH@Z		unclaimed						
+??0SceneModel@@QAE@XZ		unclaimed						
+??0SceneModelAnimation@@QAE@ABV0@PAVNiAVObject@@@Z	ba190	match	0.849	112/107		~-0x4 ~+0x8		
+??0SceneModelAnimation@@QAE@PAVNiControllerSequence@@PAVNiAVObject@@@Z	b9f20	open	0.425	201/218	-`vector_constructor_iterator' +??0?$NiTArray	~-0x4	-?_Release	unexplained: -?_Release +??0?$NiTArray
+??0SceneModelName@@QAE@PBD@Z	c3150	match	0.485	37/29		~+0x4		
+??0_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiKFMTool@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTextKeyExtraData@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTimeController@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModel@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModelAnimation@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModelName@@@@QAE@XZ		unclaimed						
+??1?$NiTArray@PAVSceneModel@@@@UAE@XZ		unclaimed						
+??1?$NiTArray@V?$NiPointer@VNiTimeController@@@@@@UAE@XZ		unclaimed						
+??1?$NiTArray@V?$NiPointer@VSceneModelName@@@@@@UAE@XZ		unclaimed						
+??1?$NiTMap@PBDV?$NiPointer@VSceneModel@@@@@@UAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$DFALL@V?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@@UAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@UAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVNiAVObject@@PAVSceneModel@@@@UAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@UAE@XZ		unclaimed						
+??1?$NiTPointerMap@PAVNiAVObject@@PAVSceneModel@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerMap@PAVSceneModel@@H@@UAE@XZ		unclaimed						
+??1?$NiTStringMap@V?$NiPointer@VSceneModel@@@@@@UAE@XZ		unclaimed						
+??1?$NiTStringTemplateMap@V?$NiTMap@PBDV?$NiPointer@VSceneModel@@@@@@V?$NiPointer@VSceneModel@@@@@@UAE@XZ		unclaimed						
+??1Mutex@@UAE@XZ		unclaimed						
+??1NiRefObject@@UAE@XZ		unclaimed						
+??1SceneModel@@UAE@XZ	baef0	match	0.925	32/35				
+??1SceneModelAnimation@@UAE@XZ	ba2c0	match	0.877	59/55				
+??1SceneModelName@@UAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??4?$NiPointer@VNiKFMTool@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiKFMTool@@@@QAEAAV0@PAVNiKFMTool@@@Z		unclaimed						
+??4?$NiPointer@VNiNode@@@@QAEAAV0@PAVNiNode@@@Z		unclaimed						
+??4?$NiPointer@VNiTextKeyExtraData@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiTextKeyExtraData@@@@QAEAAV0@PAVNiTextKeyExtraData@@@Z		unclaimed						
+??4?$NiPointer@VNiTimeController@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VSceneModel@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VSceneModel@@@@QAEAAV0@PAVSceneModel@@@Z		unclaimed						
+??4?$NiPointer@VSceneModelAnimation@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VSceneModelAnimation@@@@QAEAAV0@PAVSceneModelAnimation@@@Z		unclaimed						
+??4?$NiPointer@VSceneModelName@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VSceneModelName@@@@QAEAAV0@PAVSceneModelName@@@Z		unclaimed						
+??8?$NiPointer@VNiNode@@@@QBE_NPAVNiNode@@@Z		unclaimed						
+??8?$NiPointer@VNiTextKeyExtraData@@@@QBE_NPAVNiTextKeyExtraData@@@Z		unclaimed						
+??8?$NiPointer@VNiTimeController@@@@QBE_NABV0@@Z		unclaimed						
+??8?$NiPointer@VSceneModel@@@@QBE_NPAVSceneModel@@@Z		unclaimed						
+??8?$NiPointer@VSceneModelName@@@@QBE_NABV0@@Z		unclaimed						
+??8NiPoint3@@QBE_NABV0@@Z		unclaimed						
+??9?$NiPointer@VNiAVObject@@@@QBE_NPAVNiAVObject@@@Z		unclaimed						
+??9?$NiPointer@VNiKFMTool@@@@QBE_NPAVNiKFMTool@@@Z		unclaimed						
+??9?$NiPointer@VNiNode@@@@QBE_NPAVNiNode@@@Z		unclaimed						
+??9?$NiPointer@VNiTimeController@@@@QBE_NABV0@@Z		unclaimed						
+??9?$NiPointer@VSceneModel@@@@QBE_NPAVSceneModel@@@Z		unclaimed						
+??9?$NiPointer@VSceneModelName@@@@QBE_NABV0@@Z		unclaimed						
+??9NiPoint3@@QBE_NABV0@@Z		unclaimed						
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??B?$NiPointer@VNiProperty@@@@QBEPAVNiProperty@@XZ		unclaimed						
+??B?$NiPointer@VNiTextKeyExtraData@@@@QBEPAVNiTextKeyExtraData@@XZ		unclaimed						
+??B?$NiPointer@VNiTextureEffect@@@@QBEPAVNiTextureEffect@@XZ		unclaimed						
+??B?$NiPointer@VNiTimeController@@@@QBEPAVNiTimeController@@XZ		unclaimed						
+??B?$NiPointer@VSceneModel@@@@QBEPAVSceneModel@@XZ		unclaimed						
+??B?$NiPointer@VSceneModelAnimation@@@@QBEPAVSceneModelAnimation@@XZ		unclaimed						
+??Bsentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??C?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??C?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??C?$NiPointer@VNiTextKeyExtraData@@@@QBEPAVNiTextKeyExtraData@@XZ		unclaimed						
+??C?$NiPointer@VNiTimeController@@@@QBEPAVNiTimeController@@XZ		unclaimed						
+??C?$NiPointer@VSceneModel@@@@QBEPAVSceneModel@@XZ		unclaimed						
+??C?$NiPointer@VSceneModelName@@@@QBEPAVSceneModelName@@XZ		unclaimed						
+??D?$NiPointer@VSceneModelAnimation@@@@QBEAAVSceneModelAnimation@@XZ		unclaimed						
+??GNiPoint3@@QBE?AV0@ABV0@@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiTimeController@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VSceneModelName@@@@QAEPAXI@Z		unclaimed						
+??_F?$NiPointer@VNiTimeController@@@@QAEXXZ		unclaimed						
+??_F?$NiPointer@VSceneModelName@@@@QAEXXZ		unclaimed						
+??_G?$NiTArray@PAVNiAVObject@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAVNiDynamicEffect@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAVNiObjectNET@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAVSceneModel@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@V?$NiPointer@VNiTimeController@@@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@V?$NiPointer@VSceneModelName@@@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMap@PBDV?$NiPointer@VSceneModel@@@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$DFALL@V?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVNiAVObject@@PAVSceneModel@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerMap@IV?$NiPointer@VSceneModelAnimation@@@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerMap@PAVNiAVObject@@PAVSceneModel@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerMap@PAVSceneModel@@H@@UAEPAXI@Z		unclaimed						
+??_G?$NiTStringMap@V?$NiPointer@VSceneModel@@@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTStringTemplateMap@V?$NiTMap@PBDV?$NiPointer@VSceneModel@@@@@@V?$NiPointer@VSceneModel@@@@@@UAEPAXI@Z		unclaimed						
+??_GFTrail@@QAEPAXI@Z		unclaimed						
+??_GMutex@@UAEPAXI@Z		unclaimed						
+??_GNiRefObject@@UAEPAXI@Z		unclaimed						
+??_GSceneModel@@UAEPAXI@Z		unclaimed						
+??_GSceneModelAnimation@@UAEPAXI@Z	ba8c0	identical	1.000	11/11				
+??_GSceneModelName@@UAEPAXI@Z	c31a0	match	0.900	20/20				
+??_GSceneModelShadow@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Add@?$NiTArray@PAVSceneModel@@@@QAEIABQAVSceneModel@@@Z		unclaimed						
+?AddFirstEmpty@?$NiTArray@PAV?$NiTArray@PAVNiAVObject@@@@@@QAEIABQAV?$NiTArray@PAVNiAVObject@@@@@Z		unclaimed						
+?AddFirstEmpty@?$NiTArray@PAVNiAVObject@@@@QAEIABQAVNiAVObject@@@Z		unclaimed						
+?Allocate@?$DFALL@V?$NiPointer@VSceneModel@@@@@@QAEPAXXZ		unclaimed						
+?Allocate@?$NiTPointerAllocator@I@@QAEPAXXZ		unclaimed						
+?Animate@SceneModel@@QAEXXZ	bbf50	inlined+	0.409	134/120	-operator!=	~+0x44		also -operator!=; ins 134/120, expected -31
+?ApplyLoadFlags@SceneModel@@QAEXXZ	badc0	match	0.704	106/107				
+?Attach@SceneModel@@QAE_NH@Z	bb840	match	0.318	95/100		~-0x8 ~+0x4		
+?Blend@SceneModelAnimation@@QAEXMM@Z	ba4f0	match	0.885	61/61		~-0xc ~+0x8		
+?BlendAnimation@SceneModel@@QAEPAV1@HHH@Z	bbea0	match	0.528	38/34		~-0x8 ~+0xc		
+?ClearValue@?$NiTMapBase@V?$DFALL@V?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VSceneModel@@@@@@@Z		unclaimed						
+?ClearValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@MAEXPAV?$NiTMapItem@IV?$NiPointer@VSceneModelAnimation@@@@@@@Z		unclaimed						
+?ClearValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVNiAVObject@@PAVSceneModel@@@@MAEXPAV?$NiTMapItem@PAVNiAVObject@@PAVSceneModel@@@@@Z		unclaimed						
+?ClearValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@MAEXPAV?$NiTMapItem@PAVSceneModel@@H@@@Z		unclaimed						
+?ClearValue@?$NiTStringTemplateMap@V?$NiTMap@PBDV?$NiPointer@VSceneModel@@@@@@V?$NiPointer@VSceneModel@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VSceneModel@@@@@@@Z		unclaimed						
+?Clone@SceneModel@@QAEPAV1@_N@Z	bb500	open	0.469	303/281	-GetFirstPos +FUN_004bb500			unexplained: +FUN_004bb500
+?CreateFreeMem@?$NiTAbstractPoolAllocator@I@@SAXXZ		unclaimed						
+?Current@Thread@@SAPAV1@XZ		unclaimed						
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DeleteItem@?$NiTMap@PBDV?$NiPointer@VSceneModel@@@@@@UAEXPAV?$NiTMapItem@PBDV?$NiPointer@VSceneModel@@@@@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerMap@IV?$NiPointer@VSceneModelAnimation@@@@@@UAEXPAV?$NiTMapItem@IV?$NiPointer@VSceneModelAnimation@@@@@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerMap@PAVNiAVObject@@PAVSceneModel@@@@UAEXPAV?$NiTMapItem@PAVNiAVObject@@PAVSceneModel@@@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerMap@PAVSceneModel@@H@@UAEXPAV?$NiTMapItem@PAVSceneModel@@H@@@Z		unclaimed						
+?Detach@SceneModel@@QAE_NXZ	bb980	match	0.655	60/59				
+?Draw@SceneModel@@QAEPAV1@HHHABVNiMatrix3@@HHH@Z	bbc80	inlined	0.898	142/141	+draw_call			
+?DrawHudModel@@YAPAVSceneModel@@PAV1@HHMM@Z	bba60	inlined+	0.646	98/91	-SetTranslate	~-0x14 ~+0x5c		also -SetTranslate; ins 98/91, expected -16
+?DrawInterfaceModelAt@@YAPAVSceneModel@@HHHPAV1@HHHHHH@Z	bbb80	match	0.400	43/52		~-0x1c		
+?DrawModelAt@@YAPAVSceneModel@@PAV1@HHHHHHHHH@Z	bbc10	match	0.750	33/31		~-0x24		
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?FindAnimationTarget@@YAPAVNiObjectNET@@PBDPAVNiAVObject@@@Z	ba8e0	match	0.778	119/120				
+?FindEffectModel@@YAPAVSceneModel@@PBD@Z	b9800	match	0.773	22/22				
+?FindPos@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneModelLoad@@@@QBEPAXABQAVSceneModelLoad@@PAX@Z		unclaimed						
+?FindTargets@SceneModelAnimation@@QAEXXZ	ba350	match	0.677	94/92		~-0x4		
+?ForceNextUpdate@NiTimeController@@QAEXXZ		unclaimed						
+?GetAllocatedSize@?$NiTArray@PAUSceneModelShadow@@@@QBEIXZ		unclaimed						
+?GetAnimation@SceneModel@@QAEPAVSceneModelAnimation@@H@Z	bc0d0	match	0.617	60/60		~+0x4		
+?GetAnimationKeyTimeMs@SceneModel@@QAEHHPBD@Z	bc160	match	0.410	20/19		~-0x0 ~+0x8		
+?GetAt@?$NiTArray@PAD@@QBEABQADI@Z		unclaimed						
+?GetAt@?$NiTArray@PAUSceneModelShadow@@@@QBEABQAUSceneModelShadow@@I@Z		unclaimed						
+?GetAt@?$NiTArray@PAVNiAVObject@@@@QBEABQAVNiAVObject@@I@Z		unclaimed						
+?GetAt@?$NiTArray@PAVNiObjectNET@@@@QBEABQAVNiObjectNET@@I@Z		unclaimed						
+?GetAt@?$NiTArray@PAVSceneModel@@@@QBEABQAVSceneModel@@I@Z		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiTimeController@@@@@@QBEABV?$NiPointer@VNiTimeController@@@@I@Z		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VSceneModelName@@@@@@QBEABV?$NiPointer@VSceneModelName@@@@I@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$DFALL@V?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@@QBE_NPBDAAV?$NiPointer@VSceneModel@@@@@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QBE_NIAAV?$NiPointer@VSceneModelAnimation@@@@@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@QBE_NPAVSceneModel@@AAH@Z		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetBeginKeyTime@NiTimeController@@QBEMXZ		unclaimed						
+?GetChildCount@NiNode@@QBEIXZ		unclaimed						
+?GetControllerAt@NiControllerSequence@@QBEPAVNiTimeController@@I@Z		unclaimed						
+?GetCount@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QBEIXZ		unclaimed						
+?GetCount@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@QBEIXZ		unclaimed						
+?GetCount@NiControllerSequence@@QBEIXZ		unclaimed						
+?GetCycleType@NiTimeController@@QBE?AW4CycleType@1@XZ		unclaimed						
+?GetEffectiveSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEIXZ		unclaimed						
+?GetElapsedTimeMs@@YAIXZ		unclaimed						
+?GetEndKeyTime@NiControllerSequence@@QBEMXZ		unclaimed						
+?GetEndKeyTime@NiTimeController@@QBEMXZ		unclaimed						
+?GetField@NiTimeController@@ABEGGG@Z		unclaimed						
+?GetFirstPos@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QBEPAXXZ		unclaimed						
+?GetFirstPos@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@QBEPAXXZ		unclaimed						
+?GetFreeInstance@SceneModel@@QAEPAV1@_N@Z	bb4b0	identical	1.000	26/26				
+?GetHeadPos@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUTimedEffect@@@@QBEPAXXZ		unclaimed						
+?GetHeadPos@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVSceneModelLoad@@@@QBEPAXXZ		unclaimed						
+?GetHeadPos@?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QBEPAXXZ		unclaimed						
+?GetKeyTime@SceneModelAnimation@@QAEMPBD@Z	ba7c0	match	0.586	102/96		~+0x4		
+?GetKeys@NiTextKeyExtraData@@QBEPAVNiTextKey@@AAI@Z		unclaimed						
+?GetName@NiControllerSequence@@QBEPBDXZ		unclaimed						
+?GetName@NiObjectNET@@QBEPBDXZ		unclaimed						
+?GetName@NiRTTI@@QBEPBDXZ		unclaimed						
+?GetNext@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QBEXAAPAXAAIAAV?$NiPointer@VSceneModelAnimation@@@@@Z		unclaimed						
+?GetNext@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@QBEXAAPAXAAPAVSceneModel@@AAH@Z		unclaimed						
+?GetNext@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUTimedEffect@@@@QBEABQAUTimedEffect@@AAPAX@Z		unclaimed						
+?GetNext@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneModelLoad@@@@QBEABQAVSceneModelLoad@@AAPAX@Z		unclaimed						
+?GetNext@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QBEABV?$NiPointer@VNiProperty@@@@AAPAX@Z		unclaimed						
+?GetObjectNameAt@NiControllerSequence@@QBEPBDI@Z		unclaimed						
+?GetParent@NiAVObject@@QAEPAVNiNode@@XZ		unclaimed						
+?GetPropertyList@NiAVObject@@QAEAAV?$NiTPointerList@V?$NiPointer@VNiProperty@@@@@@XZ		unclaimed						
+?GetRefCount@NiRefObject@@QBEIXZ		unclaimed						
+?GetReferenceController@NiControllerSequence@@IBEPAVNiTimeController@@XZ		unclaimed						
+?GetRoot@SceneModel@@QAEPAVNiNode@@XZ	baaa0	match	0.732	22/19				
+?GetRotate@NiAVObject@@QBEABVNiMatrix3@@XZ		unclaimed						
+?GetScale@NiAVObject@@QBEMXZ		unclaimed						
+?GetSize@?$NiTArray@PAD@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAUSceneModelShadow@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAVNiAVObject@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAVSceneModel@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@V?$NiPointer@VNiTimeController@@@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@V?$NiPointer@VSceneModelName@@@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVSceneModelLoad@@@@QBEIXZ		unclaimed						
+?GetText@NiTextKey@@QBEPADXZ		unclaimed						
+?GetTextKeys@NiControllerSequence@@QBEPAVNiTextKeyExtraData@@XZ		unclaimed						
+?GetTime@NiTextKey@@QBEMXZ		unclaimed						
+?GetTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetValue@TlsSlot@@QBEPAXXZ		unclaimed						
+?GetWorldRotate@NiAVObject@@QBEABVNiMatrix3@@XZ		unclaimed						
+?GetWorldTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?HeadingToRadians@@YAMH@Z		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsEmpty@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUTimedEffect@@@@QBE_NXZ		unclaimed						
+?IsExactKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?IsExactKindOf@NiObject@@SA_NPBVNiRTTI@@PBV1@@Z		unclaimed						
+?IsKeysEqual@?$NiTMapBase@V?$DFALL@V?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@@MBE_NPBD0@Z		unclaimed						
+?IsKeysEqual@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@MBE_NII@Z		unclaimed						
+?IsKeysEqual@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVNiAVObject@@PAVSceneModel@@@@MBE_NPAVNiAVObject@@0@Z		unclaimed						
+?IsKeysEqual@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@MBE_NPAVSceneModel@@0@Z		unclaimed						
+?IsKeysEqual@?$NiTStringTemplateMap@V?$NiTMap@PBDV?$NiPointer@VSceneModel@@@@@@V?$NiPointer@VSceneModel@@@@@@MBE_NPBD0@Z		unclaimed						
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?KeyToHashIndex@?$NiTMapBase@V?$DFALL@V?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@@MBEIPBD@Z		unclaimed						
+?KeyToHashIndex@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@MBEII@Z		unclaimed						
+?KeyToHashIndex@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVNiAVObject@@PAVSceneModel@@@@MBEIPAVNiAVObject@@@Z		unclaimed						
+?KeyToHashIndex@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@MBEIPAVSceneModel@@@Z		unclaimed						
+?KeyToHashIndex@?$NiTStringTemplateMap@V?$NiTMap@PBDV?$NiPointer@VSceneModel@@@@@@V?$NiPointer@VSceneModel@@@@@@MBEIPBD@Z		unclaimed						
+?Length@NiPoint3@@QBEMXZ		unclaimed						
+?LoadTextKeyEffects@@YAXPAVNiTextKeyExtraData@@@Z	b9840	match	0.630	193/191				
+?Lock@Mutex@@QAEKXZ		unclaimed						
+?Lock@NiCriticalSection@@QAEXXZ		unclaimed						
+?NewItem@?$NiTMap@PBDV?$NiPointer@VSceneModel@@@@@@UAEPAV?$NiTMapItem@PBDV?$NiPointer@VSceneModel@@@@@@XZ		unclaimed						
+?NewItem@?$NiTPointerMap@IV?$NiPointer@VSceneModelAnimation@@@@@@UAEPAV?$NiTMapItem@IV?$NiPointer@VSceneModelAnimation@@@@@@XZ		unclaimed						
+?NewItem@?$NiTPointerMap@PAVNiAVObject@@PAVSceneModel@@@@UAEPAV?$NiTMapItem@PAVNiAVObject@@PAVSceneModel@@@@XZ		unclaimed						
+?NewItem@?$NiTPointerMap@PAVSceneModel@@H@@UAEPAV?$NiTMapItem@PAVSceneModel@@H@@XZ		unclaimed						
+?NextHudModelDepth@@YAMXZ	bba20	identical	1.000	17/17				
+?NiAbs@@YAMM@Z		unclaimed						
+?NiSqrt@@YAMM@Z		unclaimed						
+?OutputObject3DRemarksF@@YA_NHPBDZZ	b97c0	match	0.227	21/23				
+?PlayTextKeyEffect@@YAXPADPAVNiAVObject@@@Z	b9c20	match	0.636	263/262				
+?PrintTextKeys@SceneModelAnimation@@QAEXXZ	ba750	match	0.494	39/38		~-0x4		
+?ProcessTextKeys@SceneModelAnimation@@QAEXM@Z	ba580	match	0.687	146/151		~-0x8 ~+0x4		
+?Register@SceneModel@@QAEXXZ	baca0	inlined	0.250	73/87	+SetAt	~-0x0	~-struct2_00726ac0+4 ~-struct2_00726ac0+10	
+?ReleaseSceneModels@@YAXXZ	bb2d0	match	0.354	97/95				
+?Remove@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneModelLoad@@@@QAEPAVSceneModelLoad@@ABQAV2@@Z		unclaimed						
+?RemoveAll@?$NiTArray@PAVNiAVObject@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTMapBase@V?$DFALL@V?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVNiAVObject@@PAVSceneModel@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@QAEXXZ		unclaimed						
+?RemoveAt@?$NiTArray@PAVNiAVObject@@@@QAEPAVNiAVObject@@I@Z		unclaimed						
+?RemoveAt@?$NiTMapBase@V?$DFALL@V?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@@QAE_NPBD@Z		unclaimed						
+?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVNiAVObject@@PAVSceneModel@@@@QAE_NPAVNiAVObject@@@Z		unclaimed						
+?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@QAE_NPAVSceneModel@@@Z		unclaimed						
+?RemoveAtAndFill@?$NiTArray@PAUSceneModelShadow@@@@QAEPAUSceneModelShadow@@I@Z		unclaimed						
+?RemoveAtAndFill@?$NiTArray@PAVSceneModel@@@@QAEPAVSceneModel@@I@Z		unclaimed						
+?RemoveEnd@?$NiTArray@PAUSceneModelShadow@@@@QAEPAUSceneModelShadow@@XZ		unclaimed						
+?RemoveHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneModelLoad@@@@QAEPAVSceneModelLoad@@XZ		unclaimed						
+?RemovePos@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneModelLoad@@@@QAEPAVSceneModelLoad@@AAPAX@Z		unclaimed						
+?RemoveTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneModelLoad@@@@QAEPAVSceneModelLoad@@XZ		unclaimed						
+?RemoveTextKeyEffects@@YAXPAVNiTextKeyExtraData@@@Z	b9a90	match	0.542	130/132				
+?RemoveTimedEffectsPlaying@@YAXPAVSceneModel@@@Z		unclaimed						
+?Reset@SceneModel@@QAEXPAVNiNode@@@Z	baae0	match	0.977	132/132				
+?SetActive@NiTimeController@@QAEX_N@Z		unclaimed						
+?SetAnimType@NiTimeController@@QAEXW4AnimType@1@@Z		unclaimed						
+?SetAnimationTime@SceneModel@@QAEPAV1@HH@Z	bbe10	inlined	0.621	43/44	+FUN_004bbe10			
+?SetAppCulled@NiAVObject@@QAEX_N@Z		unclaimed						
+?SetAt@?$NiTArray@PAV?$NiTArray@PAVNiAVObject@@@@@@QAEXIABQAV?$NiTArray@PAVNiAVObject@@@@@Z		unclaimed						
+?SetAt@?$NiTArray@PAVNiAVObject@@@@QAEXIABQAVNiAVObject@@@Z		unclaimed						
+?SetAt@?$NiTArray@PAVNiObjectNET@@@@QAEXIABQAVNiObjectNET@@@Z		unclaimed						
+?SetAt@?$NiTArray@PAVSceneModel@@@@QAEXIABQAVSceneModel@@@Z		unclaimed						
+?SetAt@?$NiTArray@V?$NiPointer@VNiTimeController@@@@@@QAEXIABV?$NiPointer@VNiTimeController@@@@@Z		unclaimed						
+?SetAt@?$NiTArray@V?$NiPointer@VSceneModelName@@@@@@QAEXIABV?$NiPointer@VSceneModelName@@@@@Z		unclaimed						
+?SetAt@?$NiTMapBase@V?$DFALL@V?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@@QAEXPBDV?$NiPointer@VSceneModel@@@@@Z		unclaimed						
+?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QAEXIV?$NiPointer@VSceneModelAnimation@@@@@Z		unclaimed						
+?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVNiAVObject@@PAVSceneModel@@@@QAEXPAVNiAVObject@@PAVSceneModel@@@Z		unclaimed						
+?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@QAEXPAVSceneModel@@H@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAV?$NiTArray@PAVNiAVObject@@@@@@QAEIIABQAV?$NiTArray@PAVNiAVObject@@@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAVNiAVObject@@@@QAEIIABQAVNiAVObject@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAVSceneModel@@@@QAEIIABQAVSceneModel@@@Z		unclaimed						
+?SetBit@NiAVObject@@AAEX_NG@Z		unclaimed						
+?SetBit@NiTimeController@@AAEX_NG@Z		unclaimed						
+?SetCycleType@NiTimeController@@QAEXW4CycleType@1@@Z		unclaimed						
+?SetField@NiTimeController@@AAEXGGG@Z		unclaimed						
+?SetPennant@SceneModel@@QAEXH@Z	bc250	inlined	0.755	178/177	+FUN_004bc250			
+?SetRotate@NiAVObject@@QAEXABVNiMatrix3@@@Z		unclaimed						
+?SetScale@NiAVObject@@QAEXM@Z		unclaimed						
+?SetScene@NiCamera@@QAEXPAVNiNode@@@Z		unclaimed						
+?SetSize@?$NiTArray@PAV?$NiTArray@PAVNiAVObject@@@@@@QAEXI@Z		unclaimed						
+?SetSize@?$NiTArray@PAVNiAVObject@@@@QAEXI@Z		unclaimed						
+?SetSize@?$NiTArray@PAVSceneModel@@@@QAEXI@Z		unclaimed						
+?SetTime@SceneModelAnimation@@QAEXM@Z	ba450	match	0.855	63/61				
+?SetTranslate@NiAVObject@@QAEXABVNiPoint3@@@Z		unclaimed						
+?SetTranslate@NiAVObject@@QAEXMMM@Z		unclaimed						
+?SetValue@?$NiTMapBase@V?$DFALL@V?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@Z		unclaimed						
+?SetValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@MAEXPAV?$NiTMapItem@IV?$NiPointer@VSceneModelAnimation@@@@@@IV?$NiPointer@VSceneModelAnimation@@@@@Z		unclaimed						
+?SetValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVNiAVObject@@PAVSceneModel@@@@MAEXPAV?$NiTMapItem@PAVNiAVObject@@PAVSceneModel@@@@PAVNiAVObject@@PAVSceneModel@@@Z		unclaimed						
+?SetValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@MAEXPAV?$NiTMapItem@PAVSceneModel@@H@@PAVSceneModel@@H@Z		unclaimed						
+?SetValue@?$NiTStringTemplateMap@V?$NiTMap@PBDV?$NiPointer@VSceneModel@@@@@@V?$NiPointer@VSceneModel@@@@@@MAEXPAV?$NiTMapItem@PBDV?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@Z		unclaimed						
+?ShowNode@SceneModel@@QAE_NPBD_N@Z	bc1b0	inlined	0.952	42/42	+FUN_004bc1b0			
+?Unitize@NiPoint3@@QAEMXZ		unclaimed						
+?Unload@SceneModel@@QAEXXZ	baf50	match	0.499	313/304				
+?Unlock@NiCriticalSection@@QAEXXZ		unclaimed						
+?UpdateDownwardPassVisible@@YAXPAVNiAVObject@@M_N@Z		unclaimed						
+?UpdateSceneModels@@YAXXZ	bb3e0	match	0.821	76/80				
+?UpdateShadowNodes@@YAXPAV?$NiTArray@PAUSceneModelShadow@@@@M@Z	bbf10	match	0.906	28/25				
+?fabs@@YAMM@Z		unclaimed						
+?fmod@@YAMMM@Z		unclaimed						
+?sqrt@@YAMM@Z		unclaimed						
+_fabsf		unclaimed						
+_fmodf		unclaimed						
+_sqrtf		unclaimed						

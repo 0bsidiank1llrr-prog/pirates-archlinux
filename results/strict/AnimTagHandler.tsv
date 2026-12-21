@@ -1,0 +1,3 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?CreateCache@FAnimTagHandler@@QAEPAUFAnimTagCache@@PAUFAnimSequence@@M@Z	124de0	inlined	small			low	0 1/7 (stored | comparedx3,storedx4)
+?ProcessTags@FAnimTagHandler@@QAEXPAVFAnimation@@M@Z	124b10	open	small			low	0 3/6 (compared,storedx2 | compared,storedx5)

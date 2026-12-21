@@ -1,0 +1,20 @@
+?DrawQuad@SceneModel@@QAEPAV1@HHHHHHHHHHHHHHHHHHHHIIII@Z	be9c0	was FUN_004be9c0
+?SetLightSet@SceneModel@@QAEXH@Z	bed70	was FUN_004bed70
+?SetLitNode@SceneModel@@QAEXPAVNiNode@@@Z	beee0	was FUN_004beee0
+?ClearLitNode@SceneModel@@QAEXPAVNiNode@@@Z	bef50	was FUN_004bef50
+?GetPartLayer@@YAHPAVNiAVObject@@@Z	befa0	was FUN_004befa0
+?MergeParts@SceneModel@@QAEXH@Z	bf070	was FUN_004bf070
+?SortParts@SceneModel@@QAEXPAVNiAVObject@@@Z	bf130	was FUN_004bf130
+?CollectLights@SceneModel@@QAEXPAVNiAVObject@@@Z	bf320	was FUN_004bf320
+?SetUpdateCulled@SceneModel@@QAEX_N@Z	c0870	was FUN_004c0870
+?SetLocalParticles@SceneModel@@QAEXPAVNiAVObject@@@Z	c08b0	was FUN_004c08b0
+?SetLocalParticles@SceneModel@@QAEXXZ	c0940	was FUN_004c0940
+?SetZBuffer@SceneModel@@QAEX_N0@Z	c0980	was FUN_004c0980
+?ResetParticles@SceneModel@@QAEXPAVNiAVObject@@@Z	c0a40	was FUN_004c0a40
+?RebindAnimations@SceneModel@@QAEXXZ	c0c60	was FUN_004c0c60
+?EmptyNode@SceneModel@@QAEXPAVNiNode@@@Z	c0e60	was FUN_004c0e60
+?SetMaterialAlpha@SceneModel@@QAEXPAVNiAVObject@@M_N@Z	c2120	was FUN_004c2120
+?SetOpacity@SceneModel@@QAEXH_N@Z	c2200	was FUN_004c2200
+??_GSceneModelLoad@@UAEPAXI@Z	c2ea0	was FUN_004c2ea0 (the deleting destructor; the base part releases +8)
+?DiscardModel@SceneModelLoad@@UAEXXZ	c2e80	was FUN_004c2e80
+?DrawProjected@SceneModel@@QAEPAV1@HHHHPBD_N@Z	c1ac0	was FUN_004c1ac0 (force in AL)

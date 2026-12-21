@@ -1,0 +1,66 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$NiPointer@VNiKFMTool@@@@QAE@PAVNiKFMTool@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VSceneModel@@@@QAE@PAVSceneModel@@@Z		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiRefObject@@QAE@XZ		unclaimed						
+??0SceneModel@@QAE@PBDIPAVNiNode@@HHHHIHHHH@Z		unclaimed						
+??0SeaCreature@@QAE@XZ		unclaimed						
+??0SeaDolphin@@QAE@XZ	96650	match	0.758	68/64				
+??0SeaGull@@QAE@XZ	97430	match	0.723	49/45				
+??0SeaLifeList@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiKFMTool@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModel@@@@QAE@XZ		unclaimed						
+??1NiRefObject@@UAE@XZ		unclaimed						
+??1SeaCreature@@UAE@XZ		unclaimed						
+??1SeaDolphin@@UAE@XZ		unclaimed						
+??1SeaGull@@UAE@XZ		unclaimed						
+??1SeaLifeList@@QAE@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??DNiPoint3@@QBE?AV0@M@Z		unclaimed						
+??DNiPoint3@@QBEMABV0@@Z		unclaimed						
+??GNiPoint3@@QBE?AV0@ABV0@@Z		unclaimed						
+??GNiPoint3@@QBE?AV0@XZ		unclaimed						
+??HNiPoint3@@QBE?AV0@ABV0@@Z		unclaimed						
+??U@YA?AW4eCityFlags@@W40@0@Z		unclaimed						
+??YNiPoint3@@QAEAAV0@ABV0@@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_GNiRefObject@@UAEPAXI@Z		unclaimed						
+??_GSceneModel@@UAEPAXI@Z		unclaimed						
+??_GSeaCreature@@UAEPAXI@Z	97cd0	identical	1.000	11/11				
+??_GSeaDolphin@@UAEPAXI@Z	96720	match	0.905	20/22				
+??_GSeaGull@@UAEPAXI@Z	974c0	match	0.905	20/22				
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Append@SeaLifeList@@QAEXPAVSeaCreature@@@Z		unclaimed						
+?Cross@NiPoint3@@QBE?AV1@ABV1@@Z		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?Length@NiPoint3@@QBEMXZ		unclaimed						
+?NiSqrt@@YAMM@Z		unclaimed						
+?OnRemove@SeaCreature@@UAEXXZ		unclaimed						
+?ReleaseSeaLife@@YAXXZ	96370	identical	1.000	13/13				
+?Remove@SeaLifeList@@QAEXPAVSeaCreature@@@Z	963a0	open	0.613	39/36		~+0x4	-PTR_008cab4c -DAT_008cab50	
+?Start@SeaCreature@@UAEXXZ		unclaimed						
+?Start@SeaDolphin@@UAEXXZ	96770	match	0.948	49/48				
+?Start@SeaGull@@UAEXXZ	97510	match	0.870	35/34				
+?Unitize@NiPoint3@@QAEMXZ		unclaimed						
+?Update@SeaCreature@@UAEXXZ		unclaimed						
+?Update@SeaDolphin@@UAEXXZ	96820	open	0.436	739/811	-ZN7CVectorpLERK7CVector +GNiPoint3 +YNiPoint3			unexplained: +GNiPoint3 +YNiPoint3
+?Update@SeaGull@@UAEXXZ	975a0	match	0.581	451/479		~-0xc		
+?UpdateSeaLife@@YAXPAH@Z	96410	match	0.739	154/160		~-0x4		
+?atan2@@YAMMM@Z		unclaimed						
+?cos@@YAMM@Z		unclaimed						
+?sin@@YAMM@Z		unclaimed						
+?sqrt@@YAMM@Z		unclaimed						
+_atan2f		unclaimed						
+_cosf		unclaimed						
+_sinf		unclaimed						
+_sqrtf		unclaimed						

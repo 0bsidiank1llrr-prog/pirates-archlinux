@@ -1,0 +1,9 @@
+?AttachCaptainCandleLights@@YAXPAUIntroTavernScene@@@Z	6edc0	u049
+?LoadIntroTavernScene@@YAXPAUIntroTavernScene@@@Z	6ee50	u049
+?UnloadIntroTavernScene@@YAXPAUIntroTavernScene@@@Z	6f6d0	u050
+?DrawIntroTavernScene@@YAXXZ	6f860	u050
+?PlayIntroTavernShot@@YA_NPAUIntroTavernScene@@PBDHH@Z	6fa20	u050
+?HighlightIntroCaptain@@YAXPAUIntroTavernScene@@HH@Z	6fd50	u050
+?PlayIntroTavern@@YAXXZ	6fe30	u050
+??1IntroTavernScene@@QAE@XZ	709b0	u050: the implicit destructor
+?StartNewCareer@@YA_NXZ	71ab0	u050

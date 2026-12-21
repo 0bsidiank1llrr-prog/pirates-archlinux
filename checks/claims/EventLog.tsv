@@ -1,0 +1,6 @@
+?DrawHudTextRight@@YAXPBDHHHPAX@Z	3a940
+?AddLogEvent@@YAHDHHH@Z	3a970
+?DescribeLogEvent@@YAXH@Z	3aa10
+?FormatLogbookEntry@@YAXHHHHPAH@Z	3b8e0
+?ShowLogbookPage@@YAXHPADHHH@Z	3ca20
+?AddOrUpdateOldEventLog@@YA_NHHH@Z	887d0	kind in ESI, location in EDX, flags in EDI (u060)

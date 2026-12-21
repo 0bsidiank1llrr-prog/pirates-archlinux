@@ -1,0 +1,7 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?AttachStageLights@@YAXPAVSceneModel@@@Z	27f80	inlined+	small			low	3 2/1 (pushedx2 | pushed)
+?CreateWorldScene@@YA_NXZ	28fd0	open	small			low	0 41/33 (comparedx26,pushedx6,storedx9 | comparedx20,pushedx3,regargx2,storedx8)
+?CreateWorldScene@@YA_NXZ	28fd0	open	args			low	constant on one side only: LoadCursorA#0 ours(0, 0x7f02) orig(*, 0x7f02, *); operator_new#3 ours(92) orig(92, 0x4b0, *, *); FUN_004add70#0 ours(0x4b0) orig()
+?DestroyWorldScene@@YAXXZ	294c0	match	vtable	ScreenShot	PTR_FUN_00710bfc	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?UnloadLandscapeForDuel@@YAXXZ	27ee0	match	args			low	constant on one side only: FUN_004ee310#0 ours(0) orig(); FUN_004af990#0 ours(3) orig(0, *, *, r:3)
+?UpdateAllCityAveragesAndGoodStatsAndReduceAnger@@YAXH@Z	28a30	match	small			low	1 3/4 (comparedx2,stored | comparedx3,stored)

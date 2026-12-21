@@ -1,0 +1,26 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?AnySaveGameExists@@YA_NXZ	b04e0	match	args			low	constant on one side only: struct1_setF#0 ours(*, "@SAVEGAME_SLOT", *) orig(); LoadSavedGame#0 ours(0, *, 1, 1, 0) orig(*, 1, 1, 0, "@SAVEGAME_SLOT", *, r:0)
+?ArgbToColor@@YA?AVNiColorA@@I@Z	b1260	match	float	4294967296		medium	an unsigned to float conversion on one side only: check the signedness of the operand
+?CreateLetterbox@@YAPAVSceneModel@@XZ	afe30	inlined+	vtable	NiRefObject SceneModel	PTR_FUN_006fd14c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreateLetterbox@@YAPAVSceneModel@@XZ	afe30	inlined+	small			low	0 13/14 (compared,pushedx8,storedx4 | compared,pushedx8,storedx5)
+?DrawHudQuad@@YAPAVNiTriStrips@@PAVNiTexture@@HHHHHHHHIH@Z	af080	inlined	float			low	--100: via FUN_004bba20; -100: via FUN_004bba20
+?DrawHudQuad@@YAPAVNiTriStrips@@PAVNiTexture@@HHHHHHHHIH@Z	af080	inlined	float			low	counts ours/original: 4.294967e+09 2/3
+?DrawHudQuad@@YAPAVNiTriStrips@@PAVNiTexture@@HHHHHHHHIH@Z	af080	inlined	small			low	0 23/24 (comparedx6,pushedx3,storedx14 | comparedx7,pushedx3,storedx14)
+?DrawHudText@@YAXPAVFFont@@PBDHHHIHHH@Z	b06c0	inlined	float		4294967296	medium	an unsigned to float conversion on one side only: check the signedness of the operand
+?DrawHudText@@YAXPAVFFont@@PBDHHHIHHH@Z	b06c0	inlined	float			low	--100: via FUN_004bba20; -100: via FUN_004bba20
+?DrawLetterbox@@YAXPAVSceneModel@@@Z	afee0	match	args			low	constant on one side only: ftol2#2 ours(100, 0) orig(); ftol2#0 ours(100, 0) orig(); kHudModel#1 ours(*, *) orig(*, *, *, 100, 0); kHudModel#0 ours(*, *) orig(*, *, *, 100, 0)
+?DrawLetterboxCaption@@YAXPBD@Z	aff70	match	small			low	0 7/27 (pushedx7 | pushedx26,regarg); 192 1/5 (pushed | pushedx5)
+?DrawLetterboxCaption@@YAXPBD@Z	aff70	match	args			low	constant on one side only: kHudQuad#0 ours(0, 0, 0, 0, 0, 0xffffffff, *, *, *, 0xff000000, 192) orig(0, 0, 0, 0, 0, 0xffffffff, *, *, *, 0xff000000, 192, 0, 0, 0, 0, 0, 0xffffffff, *, *, *, 0xff000000, 192); DrawHudText#0 ours(0, *, *, *, *, 0xffffffff, 4, 0xffffffff, 0) orig(*, *, *, *, 0xffffffff, 4, 0xffffffff, 0, 0, 0, 0, 0, 0, 0xffffffff, *, *, *, 0xff000000, 192, r:0)
+?DrawPausedText@@YAXI@Z	afdb0	match	args			low	constant on one side only: struct1_setF#0 ours(*, "Paused") orig(); DrawHudText#0 ours(0, *, *, *, *, *, 4, 0xffffffff, 0) orig(*, *, *, *, *, 4, 0xffffffff, 0, "Paused", r:0)
+?EnumerateCustom@@YAHV?$BasicString@D@@PAV?$NiTArray@V?$BasicString@D@@@@@Z	b00e0	inlined+	small			low	0 7/15 (pushed,regargx2,storedx4 | compared,regargx3,storedx11); -1(pushed): via GetUserGameDirectory
+?EnumerateCustom@@YAHV?$BasicString@D@@PAV?$NiTArray@V?$BasicString@D@@@@@Z	b00e0	inlined+	args			low	constant on one side only: FUN_00412a60#0 ours(*, *) orig(*, "custom"); memmove#0 ours(*, *, *, *, "custom", *, *, *) orig(*, "\", 1) (strings: pairing)
+?FindCachedText@@YAPAVFFontText@@AAV?$BasicString@D@@PBDPAVFFont@@HHHH@Z	aeb20	inlined	small			low	0 1/3 (stored | storedx3)
+?IsRichPrize@@YA_NH@Z	afe00	match	small	2(compared)		medium	
+?LoadCharacterModel@@YAPAVSceneModel@@V?$NiPointer@VNiNode@@@@PBDHHHHIIHHHH@Z	af680	match	small			low	+1(pushedx2): ours inlines FUN_004afd20
+?LoadCharacterModel@@YAPAVSceneModel@@V?$NiPointer@VNiNode@@@@PBDHHHHIIHHHH@Z	af680	match	args			low	constant on one side only: FUN_004b0a90#0 ours(*, 1) orig(*, *)
+?LoadKeypadModels@@YAXH@Z	af990	match	small			low	0 27/25 (pushedx27 | pushedx24,regarg)
+?LoadKeypadModels@@YAXH@Z	af990	match	args			low	constant on one side only: FUN_004bdca0#2 ours(*, 0, *, 0, 0, 0, 0, 0xffffffff, 0, 0, 0, 0) orig(*, 0, 0, 0, 0, 0xffffffff, 0, 0, 0, 0); FUN_004bdca0#1 ours(*, 0, *, 0, 0, 0, 0, 0xffffffff, 0, 0, 0, 0) orig(*, 0, 0, 0, 0, 0xffffffff, 0, 0, 0, 0)
+?PickWorldPoint@@YA_NPAVNiAVObject@@ABVNiPoint3@@1AAV2@@Z	ae740	match	small			low	0 1/2 (pushed | pushed,regarg)
+?SimplifyForSlowMachine@@YAXPAVNiAVObject@@@Z	afd20	inlined+	small			low	3 2/1 (pushedx2 | pushed)
+?StripEnvironmentMaps@@YAXPAVNiAVObject@@@Z	afb90	inlined	small			low	0 3/5 (compared,pushedx2 | compared,pushedx4); 2 6/7 (pushedx6 | compared,pushedx6)
+?ToggleWireframe@@YAXXZ	aea30	inlined+	small			low	0 2/1 (pushed,stored | stored)

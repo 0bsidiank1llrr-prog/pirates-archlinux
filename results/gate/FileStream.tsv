@@ -1,0 +1,60 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0BufferedStream@@QAE@PAVFileStream@@H@Z	f1700	match	0.760	27/23		~-0x4 ~+0x8		
+??0FileStream@@QAE@XZ		unclaimed						
+??0VirtualStream@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1BufferedStream@@UAE@XZ		unclaimed						
+??1FileStream@@UAE@XZ	12ff0	identical	1.000	15/15				
+??1VirtualStream@@UAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??_GBufferedStream@@UAEPAXI@Z	f1760	identical	1.000	20/20				
+??_GFileStream@@UAEPAXI@Z	13020	identical	1.000	21/21				
+??_GVirtualStream@@UAEPAXI@Z		unclaimed						
+?AllocateBuffer@BufferedStream@@UAEPAXXZ	fcd30	match	0.973	19/18				
+?Append@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?AppendChar@?$BasicString@D@@QAEAAV1@D@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Capacity@?$BasicString@D@@QBEHXZ		unclaimed						
+?CapacityFor@?$BasicString@D@@SAHH@Z		unclaimed						
+?ClampPosition@BufferedStream@@AAEKJKK@Z	fcc90	match	0.117	70/84		~-0x4 ~+0xc		
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?Close@FileStream@@UAEHXZ	f0dc0	identical	1.000	50/50				
+?CopyFileOnDisk@@YAHPBD0_N@Z	f1370	match	0.923	14/12				
+?DoesPathExist@@YA_NPBD@Z	f1310	open	0.486	38/36		+0xfffffff8		
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?Flush@BufferedStream@@UAEXXZ	f17b0	match	0.000	1/5				
+?FlushBuffer@BufferedStream@@AAEXXZ	fcd60	match	0.533	31/29				
+?GetBuffer@?$BasicString@D@@QAEPADH@Z		unclaimed						
+?GetHandle@FileStream@@QBEPAXXZ		unclaimed						
+?GetLength@FileStream@@UAEKXZ		unclaimed						
+?GetMode@FileStream@@QBE?AW4eFileMode@@XZ		unclaimed						
+?GetUserGameDirectory@@YA?AV?$BasicString@D@@XZ	f14a0	inlined	0.427	201/197	+FUN_004f1b70		~-g_emptysStr+4	
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?IsOpen@FileStream@@UAE_NXZ	13070	identical	1.000	5/5				
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?MapIntoMemory@FileStream@@QAEHXZ	f0fd0	match	0.851	91/90				
+?Open@FileStream@@UAEHPBDW4eFileMode@@W4eFileFlags@@H@Z	f0e40	inlined+	0.404	92/116	-string_set +stream_setFilePath	~-0x2f ~-0x5c		via stream_setFilePath: string_set; ins 92/116, expected +19
+?OpenWide@FileStream@@UAEHPBGW4eFileMode@@W4eFileFlags@@H@Z	f0f80	identical	1.000	24/24				
+?OutputFileIoRemarksF@@YA_NHPBDZZ	f0d80	match	0.186	20/23				
+?PathToBackslashes@@YAXAAV?$BasicString@D@@@Z		unclaimed						
+?Read@BufferedStream@@UAEKPAXK@Z	fcdb0	match	0.569	100/97				
+?Read@FileStream@@UAEKPAXK@Z	f10f0	match	0.544	51/52				
+?ReadAllBytes@@YAPAKPBDW4eFileFlags@@@Z	f1390	match	0.533	93/91				
+?ReadUnbuffered@FileStream@@QAEKPAXK@Z	f1170	match	0.424	16/17		~-0x4 ~+0x8		
+?ReleaseBuffer@?$BasicString@D@@QAEXH@Z		unclaimed						
+?Reset@VirtualStream@@QAEXHK@Z		unclaimed						
+?ReverseFind@?$BasicString@D@@QBEHDH@Z		unclaimed						
+?Seek@BufferedStream@@UAEKJK@Z	fcf80	match	0.682	67/65				
+?Seek@FileStream@@UAEKJK@Z	f1220	match	0.811	38/36				
+?SeekInMemory@FileStream@@QAEKJK@Z	f1280	match	0.246	34/31		~+0x8		
+?SetLength@FileStream@@UAEXK@Z	f12d0	identical	1.000	26/26				
+?SetLengthInline@?$BasicString@D@@QAEXH@Z		unclaimed						
+?SetPath@FileStream@@QAEXPBD@Z	f17c0	match	0.465	24/19		~-0x1c ~+0x4		
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						
+?Unmap@FileStream@@QAEHXZ	f10a0	match	0.561	30/27				
+?Write@BufferedStream@@UAEKPBXK@Z	fceb0	match	0.585	83/81				
+?Write@FileStream@@UAEKPBXK@Z	f11a0	match	0.490	50/52				

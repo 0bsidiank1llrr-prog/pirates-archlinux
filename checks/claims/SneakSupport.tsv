@@ -1,0 +1,4 @@
+?GenerateSneakMap@@YAXXZ	894d0	read against asm
+?FloodSneakMap@@YAXHHH@Z	89940	read against asm
+?UpdateSneakTownspeople@@YAXXZ	899f0	read against asm
+?UpdateSneakPlayerAndGuards@@YAXXZ	89e70	read against asm; player and guard parts as forceinline helpers

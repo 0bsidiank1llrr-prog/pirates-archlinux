@@ -1,0 +1,26 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0AccessibilityKeys@@QAE@XZ	fcbe0	match	0.732	62/61		~+0x0		
+??0Crc32Table@@QAE@I@Z	fe510	open	0.075	78/82		-0xffffffff +0xffffff		
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+?AllocateBuffer@BufferedStream@@UAEPAXXZ	fcd30	match	0.973	19/18				
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?CheckSingleInstance@@YA_NPBD00PAPAX@Z	fdbe0	match	0.490	47/51		~-0x4		
+?ClampPosition@BufferedStream@@AAEKJKK@Z	fcc90	match	0.117	70/84		~-0x4 ~+0xc		
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?FlushBuffer@BufferedStream@@AAEXXZ	fcd60	match	0.533	31/29				
+?GetFileVersion@@YAXPBDPAUFileVersion@@@Z	fdca0	open	0.504	184/213	-string_setS2 -string_delete -string_setFromSubstringS +FUN_00412c90 +s_vsRight		-g_emptysStr -g_emptyStr +?g_emptyStringBlock +?g_emptyStringBlock+8	unexplained: +s_vsRight +?g_emptyStringBlock +?g_emptyStringBlock+8 -string_setS2 -string_delete -string_setFromSubstringS
+?GetHandle@FileStream@@QBEPAXXZ		unclaimed						
+?GetMode@FileStream@@QBE?AW4eFileMode@@XZ		unclaimed						
+?GetModuleVersion@@YAXPAUHINSTANCE__@@PAUFileVersion@@@Z	fdc60	match	0.588	19/15		~-0x4		
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?Read@BufferedStream@@UAEKPAXK@Z	fcdb0	match	0.569	100/97				
+?Seek@BufferedStream@@UAEKJK@Z	fcf80	match	0.682	67/65				
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						
+?Write@BufferedStream@@UAEKPBXK@Z	fceb0	match	0.585	83/81				

@@ -1,0 +1,12 @@
+?UnloadLandscapeForDuel@@YAXXZ	27ee0
+?ReloadLandscapeAfterDuel@@YAXXZ	27f40
+?AttachStageLights@@YAXPAVSceneModel@@@Z	27f80
+?DetachStageLights@@YAXPAVSceneModel@@@Z	28140
+?DrawHudTextCentred@@YAXPBDHHHPAX@Z	28500
+?SwapLightDirection@@YA?AVNiPoint3@@ABV1@@Z	28530
+?SetGoodPrices@@YAXH@Z	28570
+?GetCityRank@@YA?AW4eCityRank@@H@Z	28950
+?GetCityProsperity@@YAHH@Z	289d0
+?UpdateAllCityAveragesAndGoodStatsAndReduceAnger@@YAXH@Z	28a30
+?CreateWorldScene@@YA_NXZ	28fd0
+?DestroyWorldScene@@YAXXZ	294c0

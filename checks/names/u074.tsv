@@ -1,0 +1,30 @@
+a86a0	func	StartLandBattleSounds	body: clears the 32 unit sound records at 4c71a0, PushScene(AS_LandBattle), the music cues 30bdfc, sound groups 7 / 8	FUN_004a86a0
+a88d0	func	StopLandBattleSounds	body: releases the unit sounds, stops the music and the groups, PopScene(AS_LandBattle)	FUN_004a88d0
+a8a70	func	UpdateLandBattleSounds	body: listener above (x, y) at the camera's height, a92d0, a8cc0; LandBattleDraw passes the camera point	FUN_004a8a70
+a8cc0	func	UpdateLandUnitSounds	body: per unit, the marching sound while LUF_Moving (the defenders' only when LUF_Visible)	FUN_004a8cc0
+a8ed0	func	GetLandWalkScript	body: LandBattle_MenWalking / CavWalk / ArtWalk scripts 0xcf..0xd6 by type and figures	FUN_004a8ed0
+a8fb0	func	GetLandAttackScript	body: LandBattle_Attack* scripts 0xca..0xce by type, melee in AL	FUN_004a8fb0
+a9020	func	GetLandFigureSoundPosition	body: figureX / figureY of the figure, z the ground height (GetGroundHeight)	FUN_004a9020
+a92d0	func	UpdateLandBattleMusic	body: PlayMusicIfIdle 0xa6 on 4c718c while 4c7191	FUN_004a92d0
+a95b0	func	RandomBelow	body: seed in ECX, n on the stack; seed * 214013 + 2531011, seed * n / 2^32	FUN_004a95b0
+4c718c	data	g_landMusic	a92d0's PlayMusicIfIdle handle	DAT_008c718c
+4c7191	data	g_bLandMusicPending	a86a0 sets, a92d0 clears when the music plays	DAT_008c7191
+4c7192	data	g_bLandBattleQuiet	a86a0 sets; a90a0 clears it and starts the battle music (0xa7)	DAT_008c7192
+4c7194	data	g_landBirdsAmbience	sound group 8; a93b0 stops it with the birds dispersing	DAT_008c7194
+4c7198	data	g_landBattleAmbience	sound group 7	DAT_008c7198
+4c71a0	data	g_landUnitSounds	32 records {Sound3D*, bool, int script} by [side][unit]	DAT_008c71a0
+4e8f28	data	g_landListenerPosition	a8a70 stores the listener position	DAT_008e8f28
+30bdfc	data	s_landMusicCues	a86a0: the 0x17 cue table, {166, 158, 1}, {167, 159, 1}	DAT_0070bdfc
+a7840	func	PickTownMusicVariant	body: 4c8200 = g_cityStats[last].nation, + 11 when type < 4 and wealth / 50 < 1, + 7 when type 7	FUN_004a7840
+a78a0	func	StartTownSounds	body: a7840, ForgetSound2D(4c7330), unless a1 StopAllMusic(0) + cues 30bdc0, PushScene(AS_Carib), AttachListener(camera), group 12 (Carib_IndianVillage) for variants 5 / 6	FUN_004a78a0
+a7a40	func	StopTownSounds	body: ReleaseSound2D(4c7330), StopSoundGroup(4c732c) for 5 / 6, unless a1 the music fades, PopScene(AS_Carib), AttachListener(NULL)	FUN_004a7a40
+a7bc0	func	UpdateTownListener	body: listener at the camera's translate, facing its direction (+0x104), up its up (+0x110) negated	FUN_004a7bc0
+a7cd0	func	StartMansionSounds	body: a7a40(1), the dialog handles, music 9 (Carib_Town_GovMansion_Music), PushScene(AS_Mansion), contexts MansionDau / MansionGov with the variants	FUN_004a7cd0
+a7ee0	func	StopMansionSounds	body: the dialog handles released, the music fades when a1, PopScene(AS_Mansion), a78a0(1)	FUN_004a7ee0
+a8050	func	StartTavernSounds	body: a7a40(1), music 8 (Carib_Town_Tavern_Music), PushScene(AS_Tavern), contexts TavernSpeech / TavernStrange, group 9 (Carib_Tavern)	FUN_004a8050
+a82b0	func	StopTavernSounds	body: the music fades when a1, StopSoundGroup(4c732c), PopScene(AS_Tavern), a78a0(1) when a2	FUN_004a82b0
+a8420	func	StartIntroTavernSounds	body: PushScene(AS_Opening), group 13 (Opening), music 7 variant 4; caller LoadIntroTavernScene	FUN_004a8420
+a85a0	func	StopIntroTavernSounds	body: the reverse of a8420; caller the intro tavern scene's unload	FUN_004a85a0
+4c7320	data	g_introTavernSound	a8420 forgets, a85a0 releases; nothing else in the image refers to it	DAT_008c7320
+4c7324	data	g_introTavernAmbience	a8420's sound group 13 (Opening)	DAT_008c7324
+30bdc0	data	s_townMusicCues	the 0x17 cue table of the town scenes: music 7..11 with sound ids 50..54	DAT_0070bdc0

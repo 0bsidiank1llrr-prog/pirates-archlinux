@@ -1,0 +1,7 @@
+?RunFilesPage@@YA_N_N@Z	b5a40	u081
+?ReadSaveSlot@@YA?AUSaveSlotInfo@@H@Z	b5d90	u081
+??1SaveSlotInfo@@QAE@XZ	b5f80	u081 (implicit destructor)
+??0SaveSlotInfo@@QAE@ABU0@@Z	b6020	u081 (implicit copy constructor)
+?RunLoadGamePage@@YA_N_N@Z	b6070	u081
+??4SaveSlotInfo@@QAEAAU0@ABU0@@Z	b6de0	u082 (implicit assignment)
+?RunSaveGamePage@@YA_N_N@Z	b6f60	u082

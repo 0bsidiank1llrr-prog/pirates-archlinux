@@ -1,0 +1,48 @@
+e24b0	func	??0Water@@QAE@XZ	body: zeroes the smart pointers, two inlined WaterSparkle constructors, scale 100; this in ESI; caller news 0x108 bytes for g_pWater	FUN_004e24b0
+e2730	func	??1Water@@QAE@XZ	body: Release, then the members' destructors in reverse order, the sparkles' e4ea0	FUN_004e2730
+e28a0	func	?AddReflectedObject@Water@@QAEXV?$NiPointer@VNiAVObject@@@@@Z	body: makes the node at +0xd8 if missing and attaches the object; callers u093 (the ships, the world) and the sparkles	FUN_004e28a0
+e2920	func	?RemoveReflectedObject@Water@@QAEXV?$NiPointer@VNiAVObject@@@@@Z	body: DetachChild from the node at +0xd8	FUN_004e2920
+e2970	func	?Init@Water@@QAEXV?$NiPointer@VNiCamera@@@@V?$NiPointer@VNiNode@@@@1@Z	body: stores camera, lit node, scene root; builds Water.nif, ReflectiveWater.nif, WaterBasin.nif tiles, the reflected sky box, the stencil property; SetDetail(0)	FUN_004e2970
+e2c10	func	?Release@Water@@QAEXXZ	body: detaches the tiles and basin and clears every smart pointer, deletes the sky box	FUN_004e2c10
+e2df0	func	?Show@Water@@QAEXXZ	body: once (+0xf0): attaches the root to the lit node and the basin to the scene root	FUN_004e2df0
+e2e40	func	?Hide@Water@@QAEXXZ	body: the reverse of Show	FUN_004e2e40
+e2ec0	func	?Update@Water@@QAEXMPAVLandscapeManager@@@Z	body: per frame: sky texture onto the reflected sky, sparkles, tiles snapped under the camera's sea point, reflection at detail 2+	FUN_004e2ec0
+e3330	func	?MirrorReflectedScene@Water@@AAEX_N@Z	body: scales rotate[2][2] of the reflected nodes' children by -0.5 (AL true) or -2	FUN_004e3330
+e3490	func	?RenderReflection@Water@@AAEXXZ	body: f4Depths swapped, light turned by pi, render target the reflection texture, camera Click	FUN_004e3490
+e3800	func	?GetReflectionTexture@Water@@AAEPAVNiRenderedTexture@@XZ	body: NiRenderedTexture::Create(512, 512), EvictManagedResources and retry	FUN_004e3800
+e38f0	func	?CreateReflectionCamera@Water@@AAEXXZ	body: new GameCamera(45), copies the camera's transform, near 10 far 100000	FUN_004e38f0
+e39f0	func	?UpdateReflectionConstants@Water@@AAEXXZ	strings: mtxReflect, fBumpOffset	FUN_004e39f0
+e3a60	func	?GetReflectionMatrix@Water@@AAEXPAUD3DXMATRIX@@@Z	body: world * view * projection * texture-space matrix (D3DX)	FUN_004e3a60
+e3c70	func	?CreateBasin@Water@@AAEXXZ	strings: WaterBasin.nif; 3x3 clones with z test and write off	FUN_004e3c70
+e3e70	func	?SetGeometryShader@@YAXPAVNiGeometry@@PBD@Z	body: strcmp with the shader's name, PurgeRendererData, NiShaderFactory::AttachShader; geometry in EDI	FUN_004e3e70
+e3ee0	func	?CreateReflectiveWater@Water@@AAEXXZ	strings: ReflectiveWater.nif, sparkle_surface.nif, TOceanWaterSparkle_11, Top	FUN_004e3ee0
+e4100	func	?SetReflectiveShaders@Water@@AAEXH@Z	strings: TOceanWaterEMBM_GF3_11 / _11 / _XB by adapter and detail	FUN_004e4100
+e4190	func	?CreateSimpleWater@Water@@QAEXV?$NiPointer@VNiNode@@@@@Z	strings: Water.nif; 3x3 clones	FUN_004e4190
+e4370	func	?SetShipBattle@Water@@QAEX_N@Z	body: per sparkle: flag, SparkleBattleScale (7264b8) or 1, swirl culled by SwirlDisableShipBattle (7264bc)	FUN_004e4370
+e43c0	func	?SetDetail@Water@@QAEXH@Z	body: clamps to 0..3, 0 below pixel shader 1.1; swaps simple and reflective tiles	FUN_004e43c0
+e4530	func	?SetWaterTexScale@@YAXM@Z	strings: fWaterTexScale	FUN_004e4530
+e4550	func	?GetWaterTexScale@@YAMXZ	strings: fWaterTexScale	FUN_004e4550
+e4580	func	?SetHeight@Water@@QAEXH@Z	body: m_height (+0x2c) and the root's z	FUN_004e4580
+e45e0	func	?SetRotation@Water@@QAEXHHH@Z	body: stores three binary angles at +0xfc; all 0 resets the rotations to identity	FUN_004e45e0
+53810	func	?SetCamera@Water@@QAE?AV?$NiPointer@VNiCamera@@@@V2@@Z	body: swaps the smart pointer at +0xcc and returns the old one (scene lane's note)	FUN_00453810
+327310	data	s_reflectionDepths	body: the f4Depths value while the reflection is drawn (-100000, 1000, -10000, 1000)	DAT_00727310
+4cac36	data	g_bWidescreen	body: picks a 16/9 aspect over 4/3 for the cameras	CHAR_00h_008cac36
+3264b8	data	g_sparkleBattleScale	ini key SparkleBattleScale (e4660)	INT_007264b8
+3264bc	data	g_bSwirlDisableShipBattle	ini key SwirlDisableShipBattle (e4660)	CHAR_01h_007264bc
+ff4c0	func	GetCameraFov	body: atan of half the frustum diagonal, doubled, in degrees (u113, inlined into e3490)	FUN_004ff4c0
+ff510	func	SetCameraFov	body: tan(fov / 2) frustum at the aspect, SetViewFrustum (u113)	FUN_004ff510
+ff890	func	GetCameraSeaPoint	body: camera position plus its view direction to z = 0 (u113)	FUN_004ff890
+ff930	func	GetCameraViewMatrix	body: D3DXMatrixLookAtRH from the camera (u113)	FUN_004ff930
+ff9a0	func	GetCameraProjectionMatrix	body: D3DXMatrixPerspectiveRH from the frustum (u113)	FUN_004ff9a0
+100ce0	func	??0SkyBox@@QAE@PBDPAVNiCamera@@MM_N@Z	body: new FEntity, Load(path), new GameCamera(45), scale, fixed height (u113)	FUN_00500ce0
+100ea0	func	??1SkyBox@@QAE@XZ	body: releases the camera, detaches the entity's root, deletes the entity (u113)	FUN_00500ea0
+101040	func	?Render@SkyBox@@QAEXXZ	body: frustum and rotation from the view camera, then Click (u113)	FUN_00501040
+101140	func	FindObjectOfType	body: recursive IsKindOf over the object, its properties, extra data and children (u113)	FUN_00501140
+147720	func	?GetInstance@NiShaderFactory@@SAPAV1@XZ	engine: returns the factory singleton	FUN_00547720
+1dbd60	func	?GetName@NiShader@@QBEPBDXZ	engine: returns +8	FUN_005dbd60
+4ea08c	data	g_spRenderer	render/Renderer.h's name for the renderer smart pointer (kRendererPtr)	kRendererPtr
+327560	data	?m_RTTI@NiNode@@2VNiRTTI@@B	engine: the RTTI compared in e3330's IsKindOf loop	NiNode_RTTI
+327598	data	?m_RTTI@NiGeometry@@2VNiRTTI@@B	engine: the type e2ec0 searches the sky box for	NiGeometry_RTTI
+3179b0	data	?IDENTITY@NiMatrix3@@2V1@B	engine: 1 0 0 / 0 1 0 / 0 0 1, copied by e45e0	DAT_007179b0
+1f215b	func	_D3DXMatrixMultiply@12	thunk to D3DX's matrix multiply (out, a, b), used by D3DXMATRIX::operator*	thunk_FUN_005f2148
+1f2aec	func	_D3DXMatrixTranslation@16	thunk: (out, x, y, z)	thunk_FUN_005f2abc

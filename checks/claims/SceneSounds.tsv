@@ -1,0 +1,23 @@
+?StartShipBattleSounds@@YAXXZ	a4a40	was FUN_004a4a40
+?StopShipBattleSounds@@YAXXZ	a5270	was FUN_004a5270
+?UpdateShipBattleSounds@@YAXHPAVSceneModel@@@Z	a5740	was FUN_004a5740
+?PlayHullHitSounds@@YAXPAVSceneModel@@0HH@Z	a60e0	was FUN_004a60e0; side in ECX, slot in EAX
+?UpdateHullHitCounts@@YAXXZ	a6210	was FUN_004a6210
+?PlayHelmSound@@YAXHHHH@Z	a62f0	side ECX, slot EAX, old helm EDI, new helm ESI
+?PlayCannonBallSound@@YAXHPAUCannonBallSound@@V?$NiPointer@VSceneModel@@@@@Z	a6490	shot type EAX, record EBX
+?PlayBroadsideSound@@YAXPAUBattleShip@@@Z	a6500	ship in EAX
+?GetShipSoundVariant@@YAHH@Z	a6680	was FUN_004a6680; type in EAX
+?StartDuelSounds@@YAXHHH_N@Z	a6710	was FUN_004a6710; intro in EAX
+?StopDuelSounds@@YAXH@Z	a68d0	was FUN_004a68d0
+?PlayDuelPhaseMusic@@YAXHHHH@Z	a69b0	was FUN_004a69b0; intro in EAX
+?UpdateDuelSounds@@YAXXZ	a6d50	was FUN_004a6d50
+?PlayDuelSound@@YAXHV?$NiPointer@VSceneModel@@@@@Z	a6ec0	was FUN_004a6ec0; script in EAX
+?StartDuelAmbience@@YAXXZ	a6f00	was FUN_004a6f00
+?StartDuelFireSounds@@YAXPAVSceneModel@@HHHH@Z	a6fc0	was FUN_004a6fc0
+?StopDuelFireSounds@@YAXXZ	a7220	was FUN_004a7220
+?PickDuelMusicVariant@@YAXXZ	a72c0	was FUN_004a72c0
+?UpdateDuelMusic@@YAXXZ	a73c0	was FUN_004a73c0
+?PlayDuelFountainSound@@YAXPAVSceneModel@@HHHH@Z	a74d0	was PlaceSceneModel; stage in ESI
+?StartDanceSounds@@YAXXZ	a7610	was FUN_004a7610
+?StopDanceSounds@@YAXXZ	a76c0	was FUN_004a76c0
+?PlayDaughterMissSound@@YAXHH@Z	a77e0	was FUN_004a77e0; score EAX, beauty ECX

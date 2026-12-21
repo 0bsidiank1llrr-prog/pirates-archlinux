@@ -1,0 +1,2 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?CheckSingleInstance@@YA_NPBD00PAPAX@Z	fdbe0	match	small			low	0 5/6 (comparedx3,pushedx2 | comparedx3,pushedx2,regarg)

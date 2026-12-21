@@ -1,0 +1,10 @@
+a670	func	SpeakToPirateCaptain	IDA name; body: the pirate haven's captain (BeginPirateCaptainScene / EndPirateCaptainScene around his lines); void, the callers ignore EAX	SpeakToPirateCaptain
+ae00	func	DrawLeaderScene	body: UpdateLeaderScene(g_leaderSceneAnimation) (its EAX, PlaceCamera's, is not a result); passed as the idle callback of the mayor's, abbot's and chief's boxes	FUN_0040ae00
+ae10	func	SpeakToMayor	IDA name; void (EAX is FUN_00487850's, ignored by SpeakToLeader's tail)	SpeakToMayor
+b340	func	SpeakToAbbot	IDA name	SpeakToAbbot
+ba80	func	SpeakToIndianChief	IDA name; void (EAX left from FUN_00489130)	SpeakToIndianChief
+be00	func	ReceiveGiftFromDaughter	IDA name; every return sets EAX to 1	ReceiveGiftFromDaughter
+a8020	func	StopTownDialogSounds	body: FUN_00489130 on 8c7340, 8c733c, 8c7338 (Ghidra's name is a folded EARS symbol); the same three calls are inlined after other boxes	?UnregisterTimeOfDayManagerMessages@TimeOfDayManager@Modules@EARS@@SAXXZ
+322734	data	g_leaderSceneAnimation	body: set (51, 60, 101, 111, 903) before the leaders' boxes; FUN_004874e0 is passed it each frame and stores -2 there	INT_00722734
+4c733c	data	g_daughterSpeech	body: a sound handle stopped by StopTownDialogSounds	DAT_008c733c
+4c7340	data	g_governorSpeech	body: a sound handle; FUN_004890c0 (command 0x1e) on it when a leader is visited, FUN_00489130 after	DAT_008c7340

@@ -1,0 +1,8 @@
+#symbol	rva	note
+?OutputGamepadRemarksF@@YA_NHPBDZZ	f0280	file static; was OutputGamepadRemarksF2
+?OpenGamepads@@YA_NXZ	f02c0	was FUN_004f02c0
+?PollGamepads@@YAXXZ	f0320	was FUN_004f0320
+?UpdateGamepadChannels@@YAXXZ	f0420	was FUN_004f0420
+?SetGamepadRumble@@YA_NHMM@Z	f0af0	was FUN_004f0af0
+?ReadGamepadState@@YA_NPAUGamepadState@@@Z	f0ba0	file static; was FUN_004f0ba0
+?ShowGamepadReconnectScreen@@YAXPAK@Z	f0560	gap sweep: the reconnect screen (never reached on the PC)

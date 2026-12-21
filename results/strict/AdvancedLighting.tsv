@@ -1,0 +1,5 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?Init@AdvancedLighting@@QAEXXZ	95510	match	vtable			low	counts ours/original: PTR_FUN_0070aaec 1/2
+?Init@AdvancedLighting@@QAEXXZ	95510	match	args			low	constant on one side only: FUN_0050baf0#1 ours(*, 0x200, 0x200) orig(*, 0x200)
+?LoadSettings@AdvancedLighting@@QAEXPBD0@Z	957c0	match	vtable		PTR_FUN_007108ac	low	also stored by FUN_004f8f50
+?LoadSettings@AdvancedLighting@@QAEXPBD0@Z	957c0	match	vtable	?$NiTArray@PAUIniGroup@@		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)

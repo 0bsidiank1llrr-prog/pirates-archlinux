@@ -1,0 +1,19 @@
+#rva	kind	name	evidence	old name
+32ccd8	data	g_duelFighters	body: Duel zeroes 0x26 dwords from here (two 0x4C records) and fills both from its crew / level arguments; code indexes it with ebp = 0 or 0x4C; prior (pvp): fighters 0x72ECD8 / 0x72ED24 in retail05, mapped to 72ccd8 by build/map/datamap.tsv	DAT_0072ccd8
+32ccb8	data	g_duelWeapons	body: read as [fighter*4 + 0x72ccb8] in Duel; u011's villain setup (1a300) stores 0..2 into the second; prior (pvp): weapons, fighter 1 = rand()%3	DUEL_WPN0
+4ca918	data	g_duelMoveMask	body: Duel copies it into both fighters' +0x48, 0x0fffffff when it is 0; written only by the developer duel-test menu (19370, u010)	INT_008ca918
+4ca91c	data	g_duelTwoPlayers	prior (pvp): unused debug two-player flag 0x8CC91C (retail05), mapped to 4ca91c by datamap; byte reads in Duel	INT_008ca91c
+	type	DuelFighter	body: 0x4C-byte record, two at g_duelFighters; prior (pvp_structs.json DuelFighter)
+	field	DuelFighter.move	prior (pvp): logged as 'mv'; when both fighters' are 0, Duel puts fighter 1 at fighter 0's x - 100 and deckPos
+	field	DuelFighter.anim	prior (pvp): logged as 'an'; u011's 1a280 branches on both fighters' values (2, 6, 8, 0x12, 0x14, 0x15, 0x19, 0x1a)
+	field	DuelFighter.animTime	prior (pvp): logged as 't'
+	field	DuelFighter.x	body: +0x0C and +0x10 are the first two coordinates of the point passed to the positional sound call (488a80); fighter 0 starts at 30, fighter 1 at -70
+	field	DuelFighter.y	body: as x
+	field	DuelFighter.deckPos	prior (pvp): logged as 'pos'; u011's 1a280 adjusts fighter 0's by the fighters' anims
+	field	DuelFighter.queuedMove	prior (pvp): +0x20 queued move, -1 none; body: set to -1 at duel start
+	field	DuelFighter.queuedAnim	body (u011): set with queuedMove to g_duelMoveAnims[move][0]; -1 at duel start (pvp read it as a second queued move)
+	field	DuelFighter.animLength	prior (pvp)
+	field	DuelFighter.level	body: from Duel's level arguments (pvp: myLvl, enemyLvl+1; IDA: basePlayerSpeed / enemySpeed), clamped to >= 0 every frame, used as clamp(12 - level, 3, 13)
+	field	DuelFighter.crew	body: from Duel's crew arguments; prior (pvp): the result's crews after the duel
+	field	DuelFighter.flags	prior (pvp): logged as 'fl'; body: bit 0x20 set on both at duel locations 2 and 5; bits 0x1, 0x10, 0x1000 tested
+	field	DuelFighter.allowedMoves	body: from g_duelMoveMask (0x0fffffff when 0); tested as 1 << move for moves 0..9

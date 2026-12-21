@@ -1,0 +1,50 @@
+18dd0	func	PlayDanceCamera	body: loads dance_intro_camera.kfm / dance_outro_camera.kfm, pushes its Camera01, draws the dancers each frame until the animation ends or a key / click; returns false when skipped	FUN_00418dd0
+134350	func	?UpdateEffects@NiAVObject@@QAEXXZ	body: releases a cached effect state, then m_pkParent->UpdateEffectsUpward (53bce0, named in the facts); not UpdateProperties as u015 read it	FUN_00534350
+134130	func	?UpdateProperties@NiAVObject@@QAEXXZ	body: m_pkParent->UpdatePropertiesUpward (53b150, named in the facts), under a critical section (the game's engine change)	FUN_00534130
+ae4f0	func	PopCamera	body: decrements the camera-stack count (4cabe0), takes the top entry of 4e8f88[] into g_pCamera via ae320, resets the clip constants	FUN_004ae4f0
+ad730	func	SetFogColor	body: g_pSceneRoot->GetProperty(2) (NiFogProperty), stores the three floats at +0x28 (the fog colour), tail-calls ad820	FUN_004ad730
+afe30	func	CreateLetterbox	body: new SceneModel quad, black (0xff000000), width g_hudWidth + 2, height g_hudHeight / 8 + 1	FUN_004afe30
+afee0	func	DrawLetterbox	body: DrawHudModel of the model in ESI at the top and at g_hudHeight - g_hudHeight / 8	FUN_004afee0
+bbc80	func	?Draw@SceneModel@@QAEPAV1@HHHABVNiMatrix3@@HHH@Z	this in ECX; (x, y, z, rotation, size, animation, timeMs); prior: marks the model drawn (+0x24), size at root+0x68	draw_call
+bbe10	func	?SetAnimationTime@SceneModel@@QAEPAV1@HH@Z	body: this in ECX, recurses into the low-detail model (+0xbc), GetAnimation, fmod of the time by its length, sets flag 0x2000; returns this	FUN_004bbe10
+bbf50	func	?Animate@SceneModel@@QAEXXZ	body: model in EAX; walks the low-detail chain, applies the time (+0x28) to the nodes when flag 0x2000 is set	FUN_004bbf50
+bc0d0	func	?GetAnimation@SceneModel@@QAEPAVSceneModelAnimation@@H@Z	body: this in ECX, id in EAX: the map at +0xa4 (506550 NiTMap GetAt), loading from the .kfm (+0x64) through be140 when missing	FUN_004bc0d0
+dadc0	func	MakeEulerRotation	body: cos / sin of the three float arguments into the 3x3 at EAX (returned by value)	FUN_004dadc0
+d4e60	func	?Release@Reflection@@QAEXXZ	body: object in ESI; releases the smart pointers at +0, +0x10, +0x8	FUN_004d4e60
+d4eb0	func	?Init@Reflection@@QAEXPAVNiAVObject@@PAVNiCamera@@@Z	body: this in ECX, surface in EAX (+4), camera on the stack (+0xc), new NiNode into +8, then d4f10 (new camera into +0x10)	FUN_004d4eb0
+d4fe0	func	?Render@Reflection@@QAEXPAVNiAVObject@@@Z	body: this on the stack, the reflected object in EAX (+0x18); renders into the target at +0 with the camera at +0x10 mirrored from g_pCamera	FUN_004d4fe0
+a2080	proto	void FUN_004a2080(int track, int track2, int a3, int a4)	body: track in EAX (-1 clears 4c827f, else sets it and starts 4c8288's sound), track2 the first stack argument for the second channel (4c8284)	FUN_004a2080
+a21c0	proto	void FUN_004a21c0()	body: no object; pumps until 4c827f / 4c827e clear (prior notes)	FUN_004a21c0
+88ed0	proto	void FUN_00488ed0(float value)	call site pushes 1.0f	FUN_00488ed0
+89130	proto	void FUN_00489130(int* sound)	call site pushes &4c8288	FUN_00489130
+1002f0	proto	bool GetSupportedShaderVersions(unsigned int*, unsigned int*)	the callers compare the pixel shader version unsigned (jc after cmp 0xb)	GetSupportedShaderVersions
+100600	proto	NiNode* FUN_00500600(const char* path)	path in EDI at every call in u010	FUN_00500600
+c0cf0	func	AttachNifAtNode	body: path in EDI, (model, node name, flag) on the stack: model->GetRoot()->GetObjectByName(name), FUN_00500600(path), then c0d40; returns c0d40's bool	FUN_004c0cf0
+4c827f	data	g_bMusicPlaying	set / cleared by FUN_004a2080 for the first channel; PlayDanceCamera stops 4c8288 when it is set	CHAR_00h_008c827f
+4c8288	data	g_musicSound	the handle FUN_004a2080 starts the first channel on; FUN_00489130(&it) stops it	DAT_008c8288
+133d10	func	?Update@NiAVObject@@QAEXM_N@Z	the facts name NiAVObject::Update; its short name Update resolves to another function (ac340) first	NiAVObject::Update
+192f0	func	GetRandomDuelingSkill	IDA name; body: rand() % (EAX ? 3 : 6) through a six-entry table of eDuelingSkill (8, 1, 7, 2, 4, 6); stored in villainQuest.specialMove by CreateRaymondoQuest (0) and GiveMontalbanMission (1)	GetRandomDuelingSkill
+19370	func	DuelTestMenu	body: "Select Stage / Difficulty / Stage Time / Character / Nationality / Bad Guy..." menus over mutiny.pcx, then Duel; no callers (pemf: a developer duel-test menu)	FUN_00419370
+199e0	func	ForgetDuelAnimResults	body: for each int of 32cb50..32ccb8, zeroed when rand() is odd	FUN_004199e0
+19a20	func	IsDuelStairsAnim	body: the animation id (EAX) in 80..83, 66..69, 1100..1103, 1130..1131 or 40..47	FUN_00419a20
+19a60	func	DuelFightersFree	body: 1 unless GF_Paused or either fighter's anim is IsDuelStairsAnim	FUN_00419a60
+19ac0	func	AttachCrewSwords	body: model in ESI; g_crewSwordModels[4ca920][4ca924] at Cutlass_01_belt, Cutlass_02, Cutlass_03, sword_dummy (AttachNifAtNode inlined); sets 4c9df4	FUN_00419ac0
+19c20	func	AttachDuelSword	body: model in ESI; g_swordModels[3238f8] (skipped when -1) at the same four nodes through AttachNifAtNode; sets 4c9df4	FUN_00419c20
+19cc0	func	LoadTavernInterface	body: nation in EAX: new SceneModel(g_pSetRoot, "tav_s/e/f/d_iface.nif", ...); sets 4ca928	FUN_00419cc0
+19dc0	func	FreeTavernInterface	body: model in ECX; when 4ca928 is set, clears it and deletes the model	FUN_00419dc0
+19de0	func	InitDuelWaterReflection	body: stage node in EBX, Reflection on the stack: culls dg2_water's first child, uncull dg2_water_shader and its child, UpdateEffects / UpdateProperties, Reflection::Init(child, g_pCamera); only with pixel shader version > 10	FUN_00419de0
+19e90	func	ReleaseDuelWaterReflection	body: Reflection::Release when pixel shader version > 10	FUN_00419e90
+19ec0	func	RenderDuelWaterReflection	body: Reflection in EBX, reflected object on the stack; attaches the scene nodes to the reflection's scene, culls dg2_water_shader, Reflection::Render, puts the nodes back under g_pSceneRoot	FUN_00419ec0
+1a000	func	SetDuelShadowPoints	body: index in EAX, fighter pair in ECX; FUN_004c1000(stage, "shadow_%02d") copied to +0x78 of both fighters and of up to three models in each extra list	FUN_0041a000
+1a110	func	DrawDuelKeypad	body: DrawKeypad(ECX flags | the bit of g_duelFighters[0].move's key, arg, 3)	FUN_0041a110
+1a1e0	func	SetDuelTimeOfDay	body: time in EAX: [1000,1500) noon 0, [1500,2030) sunset 1, else night 2; with CL set, FUN_004add70(1200 / 1930 / 2300) and the sunset fog colour (237, 117, 83)	FUN_0041a1e0
+a610	func	??1DuelOptions@@QAE@XZ	body: destroys the three Strings at +8, +4, +0 (the compiler-generated destructor, out of line); on DuelTestMenu's and HandleMissionOutcome's DuelOptions	FUN_0040a610
+323880	data	g_bNotInDuelTest	DuelTestMenu clears it before its Duel and sets it after; initial 1; no other reference in the prep	CHAR_01h_00723880
+323890	data	g_swordModels	11 .nif paths (swor_1_kris.nif .. swor_6_wood.nif), indexed by 3238f8 in AttachDuelSword	
+3238d4	data	g_crewSwordModels	3 x 3 .nif paths (crew_swor_*, pc_swor_*, swor_*), indexed [4ca920][4ca924] in AttachCrewSwords	PTR_s_crew_swor_01.nif_007238d4
+3238f8	data	g_duelSwordModel	-1 tested as none in AttachDuelSword	INT_007238f8
+4ca920	data	g_crewSwordSet	first index of g_crewSwordModels	INT_008ca920
+4ca924	data	g_crewSwordIndex	second index of g_crewSwordModels	INT_008ca924
+4ca928	data	g_bTavernInterfaceLoaded	set by LoadTavernInterface, cleared by FreeTavernInterface	CHAR_00h_008ca928
+32cb50	data	g_duelAnimResults	90 ints up to g_duelWeapons, cleared at random by ForgetDuelAnimResults	DAT_0072cb50
+32ccc4	data	g_duelEnemyCharacter	1 from DuelTestMenu's "Select Character", 0x82 / 0x87 from 1a300	INT_0072ccc4

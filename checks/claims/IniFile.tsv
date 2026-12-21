@@ -1,0 +1,22 @@
+#symbol	rva	note
+??1IniFile@@QAE@XZ	f8f50	was IniFile_Destroy; was FUN_004f8f50
+?Load@IniFile@@QAE_NPBD@Z	f8fa0	was FUN_004f8fa0
+?Parse@IniFile@@QAE_NPBD@Z	f9230	was FUN_004f9230
+?SetGroup@IniFile@@QAE_NPBD@Z	f96a0	was FUN_004f96a0
+?AddGroup@IniFile@@QAE_NPBD@Z	f9710	was FUN_004f9710
+?GetInt@IniFile@@QAE_NPBDPAH@Z	f9790	was FUN_004f9790
+?GetFloat@IniFile@@QAE_NPBDPAM@Z	f9820	was FUN_004f9820
+?GetText@IniFile@@QAE_NPBDPAD@Z	f98b0	was FUN_004f98b0
+?GetString@IniFile@@QAE_NPBDPAV?$BasicString@D@@@Z	f9950	was FUN_004f9950
+?SetInt@IniFile@@QAE_NPBDPBH@Z	f9a30	was FUN_004f9a30
+?SetFloat@IniFile@@QAE_NPBDPBM@Z	f9ac0	was FUN_004f9ac0
+?SetString@IniFile@@QAE_NPBD0@Z	f9b60	was FUN_004f9b60
+?PutInt@IniFile@@QAE_NPBDPBH@Z	f9c00	was FUN_004f9c00
+?PutFloat@IniFile@@QAE_NPBDPBM@Z	f9cb0	was FUN_004f9cb0
+?PutString@IniFile@@QAE_NPBD0@Z	f9d60	was FUN_004f9d60
+?Save@IniFile@@QAE_NPBD_N@Z	f9e10	was FUN_004f9e10
+??1TempFile@@UAE@XZ	fa4d0	was FUN_004fa4d0
+??_GTempFile@@UAEPAXI@Z	fa550	was FUN_004fa550; compiler-generated
+??0TempFile@@QAE@XZ	fa570	was FUN_004fa570
+??1IniGroup@@QAE@XZ	fa610	was IniGroup_Destroy; was FUN_004fa610
+?ParseColorText@@YAXPADPAVNiColor@@@Z	d02e0	u093's range (ui/Fonts.h had it); text in EAX, colour in EDI

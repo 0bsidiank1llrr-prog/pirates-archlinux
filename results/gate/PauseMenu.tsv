@@ -1,0 +1,148 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??$?5DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?5GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?6DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?6GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_ostream@GU?$char_traits@G@std@@@0@AAV10@ABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@DABV10@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@0@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@G@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@PBG@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@GABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@PBGABV10@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@D@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@G@Z		unclaimed						
+??$use_facet@V?$ctype@D@std@@@std@@YAABV?$ctype@D@0@ABVlocale@0@@Z		unclaimed						
+??$use_facet@V?$ctype@G@std@@@std@@YAABV?$ctype@G@0@ABVlocale@0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiPointer@VFxScrollbar@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VFxWidget@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VNiObject@@@@QAE@PAVNiObject@@@Z		unclaimed						
+??0?$NiPointer@VNiTexture@@@@QAE@PAVNiTexture@@@Z		unclaimed						
+??0?$NiPointer@VPauseMenuButton@@@@QAE@PAVPauseMenuButton@@@Z		unclaimed						
+??0AudioCommand@@QAE@ABU0@@Z		unclaimed						
+??0AudioCommand@@QAE@XZ		unclaimed						
+??0FxButton@@QAE@PBD0MMMPAVFxWidget@@@Z		unclaimed						
+??0FxWidgetListener@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0PauseMenu@@QAE@XZ	b1740	match	0.554	57/55				
+??0PauseMenuButton@@QAE@PBD0MMM@Z		unclaimed						
+??0PauseMenuListener@@QAE@XZ		unclaimed						
+??0_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VFxScrollbar@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VFxWidget@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VPauseMenuButton@@@@QAE@XZ		unclaimed						
+??1AudioCommand@@QAE@XZ		unclaimed						
+??1FxButton@@UAE@XZ		unclaimed						
+??1FxWidgetListener@@UAE@XZ		unclaimed						
+??1PauseMenu@@QAE@XZ	b2040	inlined+	0.708	52/61	-FUN_00508190 +FUN_004b2170	~+0xc4	-PTR_008c9568 -INT_008c9574	via FUN_004b2170: FUN_00508190, PTR_008c9568, INT_008c9574; ins 52/61, expected +17
+??1_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??4?$NiPointer@VNiTexture@@@@QAEAAV0@PAVNiTexture@@@Z		unclaimed						
+??4?$NiPointer@VPauseMenuButton@@@@QAEAAV0@PAVPauseMenuButton@@@Z		unclaimed						
+??8?$NiPointer@VPauseMenuButton@@@@QBE_NPAVPauseMenuButton@@@Z		unclaimed						
+??9?$NiPointer@VFxScrollbar@@@@QBE_NPAVFxScrollbar@@@Z		unclaimed						
+??9?$NiPointer@VNiTexture@@@@QBE_NPAVNiTexture@@@Z		unclaimed						
+??9?$NiPointer@VPauseMenuButton@@@@QBE_NPAVPauseMenuButton@@@Z		unclaimed						
+??B?$NiPointer@VFxScrollbar@@@@QBEPAVFxScrollbar@@XZ		unclaimed						
+??B?$NiPointer@VNiTexture@@@@QBEPAVNiTexture@@XZ		unclaimed						
+??B?$NiPointer@VPauseMenuButton@@@@QBEPAVPauseMenuButton@@XZ		unclaimed						
+??Bsentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??C?$NiPointer@VFxScrollbar@@@@QBEPAVFxScrollbar@@XZ		unclaimed						
+??C?$NiPointer@VFxWidget@@@@QBEPAVFxWidget@@XZ		unclaimed						
+??C?$NiPointer@VPauseMenuButton@@@@QBEPAVPauseMenuButton@@XZ		unclaimed						
+??S@YA?AW4eGameFlags@@W40@@Z		unclaimed						
+??U@YA?AW4eCityFlags@@W40@0@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_F?$NiPointer@VPauseMenuButton@@@@QAEXXZ		unclaimed						
+??_GFFont@@QAEPAXI@Z		unclaimed						
+??_GFxButton@@UAEPAXI@Z		unclaimed						
+??_GFxWidgetListener@@UAEPAXI@Z		unclaimed						
+??_GFxWidgetManager@@QAEPAXI@Z		unclaimed						
+??_GPauseMenuButton@@UAEPAXI@Z		unclaimed						
+??_GPauseMenuListener@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddPauseMenuButton@@YAPAVPauseMenuButton@@PAVPauseMenu@@HPBD1HHH@Z	b17f0	match	0.703	110/109				
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?AttachWidget@FxWidget@@UAEXPAV1@@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?Close@PauseMenu@@QAEXXZ	b1ec0	inlined+	0.383	93/116	-FUN_00504070 +FUN_00504160	~-0x0		via FUN_00504160: FUN_00504070; ins 93/116, expected +30
+?CreateGeometryGroup@FFont@@QAEXXZ		unclaimed						
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DrawPauseMenuBackdrop@@YAXPAVPauseMenu@@_N@Z	b24a0	inlined+	0.436	153/196	-MeasureText -string_clear -string_setLength -memmove +FUN_004aef70 +string_set	-0x3ff ~-0xa ~-0x8	-WorldLabelManager -INT_008c9de0	via FUN_004aef70: MeasureText, WorldLabelManager, INT_008c9de0, 0x3ff; via string_set: string_clear, string_setLength, memmove; ins 153/196, expected +66
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?FindButton@PauseMenu@@QBEHPAVFxWidget@@@Z		unclaimed						
+?FlushInput@@YAXXZ		unclaimed						
+?FreeMenuFonts@@YAXXZ	b2170	match	0.857	18/17				
+?GetAt@?$NiTMapBase@V?$DFALL@H@@PBDH@@QBE_NPBDAAH@Z		unclaimed						
+?GetAudioSystem@@YAAAVAudioSystem@@XZ		unclaimed						
+?GetButton@PauseMenu@@QBEPAVPauseMenuButton@@H@Z		unclaimed						
+?GetInput@@YAHPBD@Z		unclaimed						
+?GetManager@NiGeometryGroupManager@@SAPAV1@XZ		unclaimed						
+?GetName@NiRTTI@@QBEPBDXZ		unclaimed						
+?GetPauseMenuInput@@YAHPAVPauseMenu@@_N@Z	b2760	match	0.574	51/50		~-0x4		
+?GetRTTI@FxButton@@UBEPBVNiRTTI@@XZ		unclaimed						
+?HandleKey@PauseMenu@@QAE_NH_N00@Z	b2810	match	0.299	190/198		~+0x0		
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?HidePauseMenuButton@@YAXPAVPauseMenu@@H@Z		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?LoadMenuFont@@YAXH@Z	b20f0	match	0.630	39/34				
+?LoadMenuFonts@@YAXXZ	b2160	match	0.222	10/8				
+?MeasureTextScaled@@YANPAVFFont@@PBD@Z		unclaimed						
+?OnAdded@FxWidget@@UAEXXZ		unclaimed						
+?OnEvent@PauseMenuListener@@UAE_NPAVFxWidget@@HHH@Z	b1350	open	0.355	368/336	-FUN_00444600 +GetButton			unexplained: +GetButton
+?OnRemoved@FxWidget@@UAEXXZ		unclaimed						
+?Open@PauseMenu@@QAEX_N00@Z	b19e0	match	0.543	317/320		~-0x10		
+?Pause@AudioManager@@QAEX_N0@Z		unclaimed						
+?PopScreenState@@YAXXZ		unclaimed						
+?PushScreenState@@YAXH@Z		unclaimed						
+?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@@@QAEXXZ		unclaimed						
+?RemovePauseMenuButton@@YAXPAVPauseMenu@@H@Z	b1940	match	0.642	30/23				
+?Resume@AudioManager@@QAEX_N@Z		unclaimed						
+?Run@PauseMenu@@QAEXH_N00@Z	b21a0	match	0.390	223/228		~-0x4 ~-0x6		
+?SetPage@PauseMenu@@QAEXH@Z	b97a0	match	0.300	11/9		~+0x4		
+?ShowPauseMenuButton@@YAXPAVPauseMenu@@H@Z	b1990	match	0.857	33/30		~-0x4		
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						
+?Unused35@FxWidget@@UAEXH@Z		unclaimed						
+?Unused36@FxWidget@@UAEXXZ		unclaimed						
+?Unused37@FxWidget@@UAEXXZ		unclaimed						

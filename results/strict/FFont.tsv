@@ -1,0 +1,15 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?AddQuad@FFontText@@QAEXMMMMMMMMVNiColorA@@@Z	10ade0	match	small		0(storedx4)	medium	
+?BuildFontText@@YAXPAVFFont@@VNiPoint3@@PBDHPAVFFontText@@_NVNiColorA@@@Z	108fa0	match	small			low	10 2/3 (comparedx2 | comparedx3); 32 1/2 (compared | comparedx2); +63(pushed,regarg): ours inlines MeasureText
+?CreateFromImage@FFont@@QAEXPBDPBG_N@Z	108360	inlined+	small			low	0 7/8 (storedx7 | pushed,storedx7); -28(pushed): via FUN_004aad20
+?Load@FFont@@QAEXPBD@Z	108670	open	vtable	?$NiTMap@GPAUFontGlyph@@ ?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@ FileStream	PTR_FUN_007115bc PTR_FUN_007115d8 stream	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Load@FFont@@QAEXPBD@Z	108670	open	small			low	0 28/35 (comparedx16,pushedx2,regarg,storedx9 | comparedx20,pushed,regargx2,storedx12); 4 4/8 (pushedx4 | pushedx4,regargx4)
+?MeasureText@@YAMPAVFFont@@PBD_N@Z	109500	match	small	63(pushed)		medium	
+?ReadGlyphs@FFont@@QAEXPBG_N@Z	109970	open	vtable		PTR_FUN_007115bc PTR_FUN_007115d8	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?ReadGlyphs@FFont@@QAEXPBG_N@Z	109970	open	small			low	0 11/13 (comparedx2,pushedx2,regargx3,storedx4 | comparedx5,pushed,regargx2,storedx5); 32 3/1 (pushedx3 | regarg)
+?ReadGlyphs@FFont@@QAEXPBG_N@Z	109970	open	args	ind+4#0(32, r:0)	ind+4#0(*, r:0)	medium	our constant against another in a register (LTCG): a wrong default argument?
+?ReadGlyphs@FFont@@QAEXPBG_N@Z	109970	open	args			low	constant on one side only: FUN_00509f90#0 ours(*, 0) orig(*, *); ind+8#0 ours(32, *) orig(*, *)
+?Reserve@FFontText@@QAEXI_N@Z	10a7c0	match	small			low	0 4/12 (pushedx4 | pushedx12); 1 3/5 (pushedx2,storedx2 | pushedx5,storedx2)
+?SetText@FFontText@@QAEXPBD@Z	10a6d0	match	args			low	constant on one side only: ind+70#0 ours(*, *, *) orig(*, 1)
+?VisibleCharacters@FFont@@QAE?AV?$BasicString@D@@PBD@Z	10a070	open	small			low	0 1/4 (stored | storedx4)
+?WrapText@@YAMPAVFFont@@MPBDPAD@Z	109720	match	small	63(pushed)		medium	

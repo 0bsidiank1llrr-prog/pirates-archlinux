@@ -1,0 +1,173 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$NiPointer@VNiAVObject@@@@QAE@PAVNiAVObject@@@Z		unclaimed						
+??0?$NiPointer@VNiAlphaProperty@@@@QAE@PAVNiAlphaProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VNiProperty@@@@QAE@PAVNiProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiStencilProperty@@@@QAE@PAVNiStencilProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiTexture@@@@QAE@PAVNiTexture@@@Z		unclaimed						
+??0?$NiPointer@VNiTexturingProperty@@@@QAE@PAVNiTexturingProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiTriStrips@@@@QAE@PAVNiTriStrips@@@Z		unclaimed						
+??0?$NiPointer@VNiVertexColorProperty@@@@QAE@PAVNiVertexColorProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiZBufferProperty@@@@QAE@PAVNiZBufferProperty@@@Z		unclaimed						
+??0?$NiTArray@PAVFTrail@@@@QAE@II@Z		unclaimed						
+??0?$TrailSegment@VNiColorA@@@@QAE@XZ	110cd0	identical	1.000	17/17				
+??0?$TrailSegment@VNiPoint2@@@@QAE@XZ		unclaimed						
+??0?$TrailSegment@VNiPoint3@@@@QAE@XZ		unclaimed						
+??0FTrail@@QAE@PAVNiAVObject@@0PBD@Z	10ee00	open	0.445	294/331	-Map -SetAt +FUN_004aad20 +SetBaseTextureIndex	~-0x1c		unexplained: +SetBaseTextureIndex
+??0FormatPrefs@NiTexture@@QAE@XZ		unclaimed						
+??0NiAlphaProperty@@QAE@XZ		unclaimed						
+??0NiColorA@@QAE@MMMM@Z		unclaimed						
+??0NiPoint2@@QAE@MM@Z		unclaimed						
+??0NiPoint2@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiProperty@@QAE@XZ		unclaimed						
+??0NiStencilProperty@@QAE@XZ		unclaimed						
+??0NiVertexColorProperty@@QAE@XZ		unclaimed						
+??0NiZBufferProperty@@QAE@XZ		unclaimed						
+??0TrailList@@QAE@XZ	113f40	match	0.941	52/50				
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAlphaProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiStencilProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTexturingProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTriStrips@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiVertexColorProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiZBufferProperty@@@@QAE@XZ		unclaimed						
+??1FTrail@@QAE@XZ	10f1e0	match	0.983	145/142				
+??1NiProperty@@UAE@XZ		unclaimed						
+??4?$NiPointer@VNiAlphaProperty@@@@QAEAAV0@PAVNiAlphaProperty@@@Z		unclaimed						
+??4?$NiPointer@VNiNode@@@@QAEAAV0@PAVNiNode@@@Z		unclaimed						
+??4?$NiPointer@VNiProperty@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiStencilProperty@@@@QAEAAV0@PAVNiStencilProperty@@@Z		unclaimed						
+??4?$NiPointer@VNiTexture@@@@QAEAAV0@PAVNiTexture@@@Z		unclaimed						
+??4?$NiPointer@VNiTexturingProperty@@@@QAEAAV0@PAVNiTexturingProperty@@@Z		unclaimed						
+??4?$NiPointer@VNiTriStrips@@@@QAEAAV0@PAVNiTriStrips@@@Z		unclaimed						
+??4?$NiPointer@VNiVertexColorProperty@@@@QAEAAV0@PAVNiVertexColorProperty@@@Z		unclaimed						
+??4?$NiPointer@VNiZBufferProperty@@@@QAEAAV0@PAVNiZBufferProperty@@@Z		unclaimed						
+??8?$NiPointer@VNiTriStrips@@@@QBE_NPAVNiTriStrips@@@Z		unclaimed						
+??9?$NiPointer@VNiTriStrips@@@@QBE_NPAVNiTriStrips@@@Z		unclaimed						
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??B?$NiPointer@VNiAlphaProperty@@@@QBEPAVNiAlphaProperty@@XZ		unclaimed						
+??B?$NiPointer@VNiGeometryData@@@@QBEPAVNiGeometryData@@XZ		unclaimed						
+??B?$NiPointer@VNiStencilProperty@@@@QBEPAVNiStencilProperty@@XZ		unclaimed						
+??B?$NiPointer@VNiTexture@@@@QBEPAVNiTexture@@XZ		unclaimed						
+??B?$NiPointer@VNiTexturingProperty@@@@QBEPAVNiTexturingProperty@@XZ		unclaimed						
+??B?$NiPointer@VNiTriStrips@@@@QBEPAVNiTriStrips@@XZ		unclaimed						
+??B?$NiPointer@VNiVertexColorProperty@@@@QBEPAVNiVertexColorProperty@@XZ		unclaimed						
+??B?$NiPointer@VNiZBufferProperty@@@@QBEPAVNiZBufferProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiAlphaProperty@@@@QBEPAVNiAlphaProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??C?$NiPointer@VNiStencilProperty@@@@QBEPAVNiStencilProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiTexturingProperty@@@@QBEPAVNiTexturingProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiTriStrips@@@@QBEPAVNiTriStrips@@XZ		unclaimed						
+??C?$NiPointer@VNiVertexColorProperty@@@@QBEPAVNiVertexColorProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiZBufferProperty@@@@QBEPAVNiZBufferProperty@@XZ		unclaimed						
+??DNiColorA@@QBE?AV0@M@Z		unclaimed						
+??DNiPoint2@@QBE?AV0@M@Z		unclaimed						
+??DNiPoint3@@QBE?AV0@M@Z		unclaimed						
+??GNiColorA@@QBE?AV0@ABV0@@Z		unclaimed						
+??GNiPoint2@@QBE?AV0@ABV0@@Z		unclaimed						
+??GNiPoint3@@QBE?AV0@ABV0@@Z		unclaimed						
+??GNiPoint3@@QBE?AV0@XZ		unclaimed						
+??HNiColorA@@QBE?AV0@ABV0@@Z		unclaimed						
+??HNiPoint2@@QBE?AV0@ABV0@@Z		unclaimed						
+??HNiPoint3@@QBE?AV0@ABV0@@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_FNiColorA@@QAEXXZ		unclaimed						
+??_G?$NiTArray@PAVFTrail@@@@UAEPAXI@Z		unclaimed						
+??_GNiAlphaProperty@@UAEPAXI@Z		unclaimed						
+??_GNiProperty@@UAEPAXI@Z		unclaimed						
+??_GNiStencilProperty@@UAEPAXI@Z		unclaimed						
+??_GNiVertexColorProperty@@UAEPAXI@Z		unclaimed						
+??_GNiZBufferProperty@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Add@?$NiTArray@PAVFTrail@@@@QAEIABQAVFTrail@@@Z		unclaimed						
+?Add@TrailList@@QAEXPAVFTrail@@@Z	c2f00	match	0.518	44/41		~-0x8 ~+0x4		
+?AddHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QAEXABV?$NiPointer@VNiProperty@@@@@Z		unclaimed						
+?AddNodeHead@?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@IAEXPAV?$NiTListItem@V?$NiPointer@VNiProperty@@@@@@@Z		unclaimed						
+?AddSegment@FTrail@@QAEXHABVNiPoint3@@0PAV2@PAVNiColorA@@PAVNiPoint2@@@Z	10f5b0	open	0.154	1637/789		-0xffffff60 -0xffffffb0 -0xffffffec +0xfffffffa ~-0x6c ~-0x70 ~-0x84 ~-0xb0 ~-0x3 ~-0x20 ~-0x24 ~-0x30 ~-0x3c ~-0x50 ~-0x54		
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?AttachProperty@NiAVObject@@QAEXPAVNiProperty@@@Z		unclaimed						
+?CatmullRom@FTrail@@SA?AVNiPoint3@@ABV2@000M@Z	10f330	match	0.327	183/184		~-0x8		
+?CreateGeometry@FTrail@@QAEXXZ	110a60	match	0.932	231/228				
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?Fade@FTrail@@QAEXMHPAVNiColorA@@PAVNiPoint2@@@Z	110240	match	0.293	270/310		~-0x14		
+?GetAllocatedSize@?$NiTArray@PAVFTrail@@@@QBEIXZ		unclaimed						
+?GetAt@?$NiTArray@PAVFTrail@@@@QBEABQAVFTrail@@I@Z		unclaimed						
+?GetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QBEABQAVMap@NiTexturingProperty@@I@Z		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetColors@NiGeometryData@@QAEPAVNiColorA@@XZ		unclaimed						
+?GetEffectiveSize@?$NiTArray@PAVFTrail@@@@QBEIXZ		unclaimed						
+?GetModelData@NiGeometry@@QBEPAVNiGeometryData@@XZ		unclaimed						
+?GetRTTI@NiAlphaProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiStencilProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiVertexColorProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiZBufferProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetTextures@NiGeometryData@@QAEPAVNiPoint2@@XZ		unclaimed						
+?GetTriangleCount@NiTriBasedGeomData@@QBEGXZ		unclaimed						
+?GetVertices@NiGeometryData@@QAEPAVNiPoint3@@XZ		unclaimed						
+?GetWorldTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?MarkAsChanged@NiGeometryData@@QAEXG@Z		unclaimed						
+?ReleaseGeometry@FTrail@@QAEXXZ		unclaimed						
+?Remove@TrailList@@QAEXPAVFTrail@@@Z	c3000	match	0.696	71/67				
+?RemoveAtAndFill@?$NiTArray@PAVFTrail@@@@QAEPAVFTrail@@I@Z		unclaimed						
+?SetAlphaBlending@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetAlphaTesting@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetAppCulled@NiAVObject@@QAEX_N@Z		unclaimed						
+?SetApplyMode@NiTexturingProperty@@QAEXW4ApplyMode@1@@Z		unclaimed						
+?SetAt@?$NiTArray@PAVFTrail@@@@QAEXIABQAVFTrail@@@Z		unclaimed						
+?SetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QAEXIABQAVMap@NiTexturingProperty@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAVFTrail@@@@QAEIIABQAVFTrail@@@Z		unclaimed						
+?SetBaseClampMode@NiTexturingProperty@@QAEXW4ClampMode@1@@Z		unclaimed						
+?SetBaseFilterMode@NiTexturingProperty@@QAEXW4FilterMode@1@@Z		unclaimed						
+?SetBaseTexture@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetBaseTextureIndex@NiTexturingProperty@@QAEXI@Z		unclaimed						
+?SetBit@NiAVObject@@AAEX_NG@Z		unclaimed						
+?SetBit@NiAlphaProperty@@AAEX_NG@Z		unclaimed						
+?SetBit@NiZBufferProperty@@AAEX_NG@Z		unclaimed						
+?SetClampMode@Map@NiTexturingProperty@@QAEXW4ClampMode@2@@Z		unclaimed						
+?SetDestBlendMode@NiAlphaProperty@@QAEXW4AlphaFunction@1@@Z		unclaimed						
+?SetDrawMode@NiStencilProperty@@QAEXW4DrawMode@1@@Z		unclaimed						
+?SetField@NiAlphaProperty@@AAEXGGG@Z		unclaimed						
+?SetFilterMode@Map@NiTexturingProperty@@QAEXW4FilterMode@2@@Z		unclaimed						
+?SetLifetime@FTrail@@QAEXM@Z	110d00	match	0.857	32/31				
+?SetLightingMode@NiVertexColorProperty@@QAEXW4LightingMode@1@@Z		unclaimed						
+?SetNoSorter@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetSize@?$NiTArray@PAVFTrail@@@@QAEXI@Z		unclaimed						
+?SetSourceMode@NiVertexColorProperty@@QAEXW4SourceVertexMode@1@@Z		unclaimed						
+?SetSrcBlendMode@NiAlphaProperty@@QAEXW4AlphaFunction@1@@Z		unclaimed						
+?SetStencilOn@NiStencilProperty@@QAEXE@Z		unclaimed						
+?SetTestFunction@NiZBufferProperty@@QAEXW4TestFunction@1@@Z		unclaimed						
+?SetTestMode@NiAlphaProperty@@QAEXW4TestFunction@1@@Z		unclaimed						
+?SetTestRef@NiAlphaProperty@@QAEXE@Z		unclaimed						
+?SetTexture@Map@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetTextureIndex@Map@NiTexturingProperty@@QAEXI@Z		unclaimed						
+?SetTriangleCount@NiTriBasedGeomData@@QAEXG@Z		unclaimed						
+?SetZBufferTest@NiZBufferProperty@@QAEX_N@Z		unclaimed						
+?SetZBufferWrite@NiZBufferProperty@@QAEX_N@Z		unclaimed						
+?Start@FTrail@@QAEXXZ	c2f70	match	0.960	25/25				
+?Trim@FTrail@@QAEHHPAVNiPoint3@@PAVNiColorA@@PAVNiPoint2@@@Z	1107e0	match	0.510	77/80		~-0xc ~+0x10		
+?Type@NiAlphaProperty@@UAEHXZ		unclaimed						
+?Type@NiStencilProperty@@UAEHXZ		unclaimed						
+?Type@NiVertexColorProperty@@UAEHXZ		unclaimed						
+?Type@NiZBufferProperty@@UAEHXZ		unclaimed						
+?Update@FTrail@@QAE_NM@Z	1108a0	match	0.766	159/157				
+?Update@TrailList@@QAEXM@Z	113fe0	match	0.716	47/48		~-0x8 ~+0x4		

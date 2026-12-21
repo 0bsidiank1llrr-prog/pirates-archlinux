@@ -1,0 +1,3 @@
+# The scene quality pass's renames (src/scene/), format as shared.tsv.
+# kind	old	new	owner	evidence	confidence
+global	g_unkStudyState	g_unusedStudyState		written (0) when the study loads and in three more stores in the same unit; no instruction in the image's code reads 4beb00	sure

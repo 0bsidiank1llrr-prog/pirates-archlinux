@@ -1,0 +1,24 @@
+#rva	kind	name	evidence	old name
+c5b10	func	?RunArticle@Pedia@@QAEXV?$BasicString@D@@@Z	body: c5d60, then a loop while +0xdc4 (draw c6070, input c79c0) like RunIndex; c5fa0 at the end or on quitting	FUN_004c5b10
+c5c50	func	?HasArticle@Pedia@@QAE_NV?$BasicString@D@@@Z	body: ReadArticle (c3eb0) of the title, true when the text is not empty	FUN_004c5c50
+c5d60	func	?OpenArticle@Pedia@@QAEXV?$BasicString@D@@@Z	body: FindArticleTitle into +0xdc8, line height, LayOutText of ReadArticle, scrollbar, screen 0x81440, "PediaAlpha2.dds" model, PushHistory(title, 2), navigation buttons	FUN_004c5d60
+c5fa0	func	?CloseArticle@Pedia@@QAEXXZ	body: undoes c5d60: pops the screen and the camera, restores the near / far planes saved by SetUpPictureCamera	FUN_004c5fa0
+c6070	func	?DrawArticle@Pedia@@QAEXXZ	body: the lines from GetScrollLine on, text before '<' drawn plainly, tags through c6e90; the picture (SceneModel::Draw or DrawHudModel), the overlay, the title without its '%'	FUN_004c6070
+c6950	func	?PushStyle@Pedia@@QAEXABV?$BasicString@D@@PAIH@Z	body: c73d0 kind, c7520 colour or c78b0 link, then entry +0xdf4 + 12 * count++ (ccb10)	FUN_004c6950
+c69f0	func	?DrawStyledText@Pedia@@QAEXHABUPediaStyle@@PAIABV?$BasicString@D@@PAH3@Z	body: kind 0 drawn twice one pixel apart, 2 in the colour then reset to -1, 1 a link (click region, hover selection, 0xffffcc00 / 0xffff0000)	FUN_004c69f0
+c6e90	func	?DrawTaggedText@Pedia@@QAE_NV?$BasicString@D@@PAH111@Z	body: walks '<' ... '>' tags of the line, pushes (c6950) and pops (c74b0) +0xdf0's entries, drawing each with c69f0	FUN_004c6e90
+c73d0	func	?GetTagKind@@YAHV?$BasicString@D@@@Z	strings "B", "L", "C" compared on the first letter: 0, 1, 2, else -1	FUN_004c73d0
+c74b0	func	?IsClosingTag@@YA_NV?$BasicString@D@@@Z	string "/" compared on the first letter	FUN_004c74b0
+c7520	func	?ParseColour@@YAXV?$BasicString@D@@PAI@Z	strings "BLACK" .. "LPURPLE" after the ':'	FUN_004c7520
+c78b0	func	?ParseLink@@YAXV?$BasicString@D@@PAV1@@Z	body: the text after the ':' trimmed into the output string	FUN_004c78b0
+c79c0	func	?HandleArticleInput@Pedia@@QAEXH@Z	body: link clicks (0x200 + region), Esc, Enter, arrows, PgUp / Home with Shift, the five navigation regions; then c5840(1)	FUN_004c79c0
+ccb10	func	??4PediaStyle@@QAEAAU0@ABU0@@Z	body: copies two ints and the String (+8); called by c6950 with the stack entry	FUN_004ccb10
+ccf00	func	?Set@PediaLink@@QAEXV?$BasicString@D@@H@Z	body: assigns the String and the int (u090's reading)	FUN_004ccf00
+103780	func	?StepForward@FxScrollbar@@QAEXXZ	body: the thumb's step + 1 (SetStepY / SetStepX)	FUN_00503780
+1037e0	func	?StepBack@FxScrollbar@@QAEXXZ	body: the thumb's step - 1	FUN_005037e0
+dc8	field	Pedia::m_articleTitle	(unchanged)	m_articleTitle
+d28	field	Pedia::m_selectedLink	body: a PediaLink set by ccf00 (c69f0, c79c0); value compared with click regions, -1 for none	m_unkD28 / m_unkD2C
+dec	field	Pedia::m_spArticleOverlay	body: the "PediaAlpha2.dds" SceneModel made by c5d60, drawn by c6070	m_unkDEC
+df0	field	Pedia::m_styles	body: stack of 12-byte {kind, start, String} entries at +0xdf4, count at +0xe6c	m_unkDF0
+	type	PediaStyleStack	body: as above	PediaUnkDF0
+	field	PediaPicture::offset	body: c6070 adds [0] to the model's x and [1] to its height on the page	unused14

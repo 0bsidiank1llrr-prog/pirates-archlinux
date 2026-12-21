@@ -1,0 +1,28 @@
+53030	func	BeginPirateCaptainScene	body: loads pirate_capt_enc.nif, pce_back.dds, the candle flame and the captain's / first mate's model and pc_govm.kfm under the wait cursor, camera "cam_myster", pushes world lights off and the screen id; only caller SpeakToPirateCaptain	FUN_00453030
+534b0	func	DrawPirateCaptainScene	body: backdrop quad, then the room, the captain (his animation, idle cycling) and the player; its address is the draw callback SpeakToPirateCaptain hands UnkShowMsgOrAskPlayer	FUN_004534b0
+536d0	func	EndPirateCaptainScene	body: pops the screen id and world lights, detaches the candle and lights, releases the five scene globals	FUN_004536d0
+53a20	func	ShowTopTenPirates	body: the six top10_*.dds column icons and labels, ten rows by gold plundered (@NUM. @PCNAME / @NUM. @TOP10), until a tab click, Escape or Space; caller is the pause menu's page switch (b21a0)	FUN_00453a20
+3255c0	data	g_pirateCaptainNextAnimation	body: -1 = none; taken when the playing animation has run; SpeakToPirateCaptain sets it to 1	INT_007255c0
+3255c4	data	s_pirateCaptainModels	the ten pirate_haven_*.kfm names, the first mate's last	PTR_s_pirate_haven_henry_morgan_kfm_007255c4
+4ca9ac	data	s_pirateCaptainSceneMs	body: advanced each frame, the time given to the room's and the player's Draw	INT_008ca9ac
+4ca9b0	data	g_pirateCaptainAnimationMs	body: advanced each frame, compared with the animation's duration * 1000, reset with each new animation	INT_008ca9b0
+4ca9b4	data	g_pirateCaptainAnimation	body: the animation given to the captain's Draw; 0 idle, 2 / 3 at random	INT_008ca9b4
+4dc96c	data	g_spPirateCaptain	body: NiPointer to the captain's SceneModel (s_pirateCaptainModels)	INT_008dc96c
+4dc970	data	s_spPirateCaptainPlayer	body: the pc_govm.kfm model, dressed by DressPlayerModel	INT_008dc970
+4dc974	data	s_spPirateCaptainRoom	body: pirate_capt_enc.nif	INT_008dc974
+4dc978	data	s_spPirateCaptainBackdrop	body: pce_back.dds, drawn over the whole window first	INT_008dc978
+4dc97c	data	s_spPirateCaptainCandle	body: fx_candle_flame.kfm at the room's dummy_fx_candle_NN nodes	INT_008dc97c
+4d4658	data	g_topPiratePortraits	body: an array of 0xc0-byte SceneModels indexed by top pirate (DrawHudModelAt inlined at scale 50 in ShowTopTenPirates); loaded by u016's FUN_00429610	DAT_008d4658
+325d98	data	g_bWorldLightsOn	body: pushed on 326814 by the scenes that turn the world lights off (TurnOffWorldLights when set) and restored after; initially 1	CHAR_01h_00725d98
+326814	data	g_worldLightsStack	body: g_bWorldLightsOn saved at [g_worldLightsDepth]; 12 bytes before the depth	DAT_00726814
+326820	data	g_worldLightsDepth	body: index into g_worldLightsStack	INT_00726820
+4c827e	data	g_bMusic2Playing	body: FUN_004a2080 sets it for its second channel, FUN_004a21c0 tests it	CHAR_00h_008c827e
+4c8284	data	g_music2Sound	body: the handle FUN_004a2080 starts its second channel on	DAT_008c8284
+81100	func	TurnOffWorldLights	body: clears +0xb4 (switch) of the two scene lights 4c97c0 / 4c97c4 and detaches them from the water node 4e9fe8	FUN_00481100
+81140	func	TurnOnWorldLights	body: the reverse of 81100 (AttachAffectedNode, switch on)	FUN_00481140
+bef50	func	?ClearLitNode@SceneModel@@QAEXPAVNiNode@@@Z	body: model in edi, node in ebx: +0x58 = 0, DetachAffectedNode of each of the model's lights (+0x88); the reverse of SetLitNode	FUN_004bef50
+bcd90	func	DressPlayerModel	prior (pemf): dresses the player's model, PC_%s_%c.dds by outfit and nation, Player_head_%s.dds; model in ebx, (rank, nation, aging)	UnkSetUpPlayerNicelyDressedModel
+87fd0	func	TruncateTextToWidth	body: measures g_strBuffer in the font (second argument) and drops characters before an ellipsis until it fits the first argument	FUN_00487fd0
+b24a0	func	DrawPauseMenuBackdrop	body: DrawHudQuad of the 1024 x 768 backdrop and the "@PAUSEMENU" title	FUN_004b24a0
+b2760	func	GetPauseMenuInput	body: pause menu in edi; "Menu" input map through FUN_004b2810	FUN_004b2760
+c1150	proto	void FUN_004c1150(SceneModel* model, const char* dummyName, SceneModel* effect)	body: effect in eax (tested), model and name on the stack; FUN_004ab180 at each dummy_<name>_NN	FUN_004c1150

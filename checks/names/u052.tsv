@@ -1,0 +1,30 @@
+74f10	func	RecordShipPath	body: ship in EAX, start x in ECX; stores the destination in the ship's path [0], then up to 7 greedy downhill steps over g_pathCost (dir 2 never), x/y/dir shorts at ship+0x68/+0x78/+0x88; fills the rest with 0, 0, -1; ChooseSailingDirection calls it after a search	FUN_00474f10
+750c0	func	ChooseSailingDirection	body: the AI ships' pathing: cached path, direct heading, preferred heading, else a BFS from the destination over g_pathCost with costs {1,3,2,3,1,2,0,2}; MoveShip uses the result as a direction (0-7) or -1	FUN_004750c0
+75760	func	ReturnToSailingScreen	body: pushes the screen id with 0x20 set / cleared by GF_InLandingParty, a24b0 (restart the sea sounds, as PrepareSailing) unless a1, af990(1); callers pair it with 757c0 around a duel, the prison, a battle	FUN_00475760
+757c0	func	LeaveSailingScreen	body: clears GF_Spyglass, a29c0 unless a1 (in AL), pops the screen id; CityQueries inlines the pair around CreateBattleShipsAndDoBattle	FUN_004757c0
+75850	func	PlaceLandingParty	body: clears g_landingParty, places 8 members (kinds 1, 2/3) ahead of the flagship turned 30 degrees, steps the first back while not on land (75b00), true only when it needed no step; MoveShip asks "form a landing party" when it returns true	FUN_00475850
+75b00	func	IsLandingPartyOnLand	body: GetGroundHeight(1, x, y, 1) of g_landingParty[0] in med units > 0 and not IsSurfaceTypeAt(.., 325614, 1)	FUN_00475b00
+75bd0	func	HideSceneryNearLandmark	body: row in EAX, column in ECX into the 41x41 0x14-byte records at 4de180; nearest non-empty feature of the 4 cells by GetRoundedDistance, radius by feature; byte +0x12 set 0 inside, 100 beyond 1.5 radii; callers 5c270 / 5cc70 right after filling a record	FUN_00475bd0
+75db0	func	IsNearLandmark	body: (xHi, yHi, int* out): nearest non-empty feature of the 4 cells, radius by feature (treasure X: 200 / 750 if the quest at it is MQF_Found, else 0), out = GetHeadingFromVector from it; 5d2b0 pushes the landing party away by the out heading when true	FUN_00475db0
+3fd70	func	GetFamePoints	body: sums estates and gold in 1000 steps, promotions, top-pirate flags, romance...; the sailing HUD draws it over "Fame"	FUN_0043fd70
+477520	data	g_pathCost	ChooseSailingDirection: rep stosd 0x10863 dwords (135366 shorts, one per map cell), destination 1, costs grow outwards	DAT_00877520
+474bd8	data	g_pathQueueX	ChooseSailingDirection: the search's ring buffer of cell x, index & 0x3ff	DAT_00874bd8
+472bd8	data	g_pathQueueY	ChooseSailingDirection: the ring buffer of cell y	DAT_00872bd8
+45a144	data	g_bStopRouteSearch	ChooseSailingDirection: the search loop ends when nonzero; no writer in the prepared corpora	INT_0085a144
+476bd8	data	g_hudQuestIconCount	OverworldHudDraw: counts the icons drawn, the next frame sizes the "Quests:" panel by it	INT_00876bd8
+4ca9d0	data	g_hudTooltipFrames	OverworldHudDraw: incremented per hovered icon per frame, reset when no icon is hovered; the tooltip shows above 15	INT_008ca9d0
+32568c	data	g_hudHoverId	OverworldHudDraw: -1 before DrawKeypad, 100 + quest / 200 + villain quest; values 8..15 play the highlight sound (DrawKeypad's keys)	INT_0072568c
+325690	data	g_hudPrevHoverId	OverworldHudDraw: last frame's g_hudHoverId	INT_00725690
+4d26d8	data	g_compassFrame	u016 loads compassFrame.tga into it; OverworldHudDraw draws it when the texts are narrower than 45	DAT_008d26d8
+326708	data	g_compassFrameLocalized	u016 loads compassFrame_Localized.tga into it	PTR_PTR_00726708
+4d1958	data	g_moraleIcons	u016 loads moraleIcon_mutinous / unhappy / content / happy.nif into 4d1958 + 0xc0 * i	DAT_008d1958
+4d4358	data	g_questIcons	u016 loads sister, uncle, aunt, father, player, morgan .. jackRackam, Degenerate .. evilForeigner, lostCity, marquisFort, PirateCaptain, treasuremap, evilForeigner04, 03, marquis _Icon.dds at 0xc0 steps from here	DAT_008d4358
+325614	data	g_noLandingSurfaceTypes	IsLandingPartyOnLand: the type list passed to IsSurfaceTypeAt for the landing party (4 bytes before MoveShip's list)	DAT_00725614
+4de180	data	g_landScenery	5c270 fills 41 x 41 records of 0x14 bytes (x, y, z, heading floats, kind, size, opacity bytes); 4e64d4 follows directly	DAT_008de180
+4e64d4	data	g_landSceneryOriginX	5c270 sets it; 75bd0 adds it to a record's x	FLOAT_008e64d4
+4e64d8	data	g_landSceneryOriginY	as g_landSceneryOriginX for y	FLOAT_008e64d8
+	type	LandScenery	g_landScenery's record (0x14 bytes)	
+	field	Ship.pathX / pathY / pathDirection	ship +0x68 / +0x78 / +0x88, 8 shorts each (RecordShipPath, ChooseSailingDirection)	unused98
+	field	LandingParty.memberKind	PlaceLandingParty: 1 for the first, else 2 or 3	field_0
+	field	LandingParty.heading	PlaceLandingParty: flagship heading + 30 degrees; OverworldHudDraw turns the compass by it ashore	field_80
+	enum	MF_Reef	DrawMapCellFeatures sets / clears it where it draws a reef; ChooseSailingDirection avoids such cells	MF_UnkKnownShipwreck

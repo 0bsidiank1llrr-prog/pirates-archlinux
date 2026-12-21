@@ -1,0 +1,370 @@
+# The shared vocabulary's rename map (tools/quality/apply_renames.py applies it; README.md next to this file).
+# kind: type / field / enumerator / global / function / alias (old is a second name of new: its declaration
+# is deleted, its uses renamed) / addenum (new is an enumerator added to the enum named by owner) / rewrite
+# (exact text in code: a cast of a literal into a sentinel) / constant (an addition: old is the literal, owner
+# the home header; not applied, see README.md).
+# owner: the struct a field belongs to, by its old name (the enum for addenum). confidence: sure / likely / thin (thin rows go to
+# checks/provisional_names.tsv when applied).
+# kind	old	new	owner	evidence	confidence
+type	battleShip	BattleShip		g_battleShips' element	sure
+type	cannonBall	CannonBall		g_cannonBalls' element	sure
+type	city	City		the town's inside: governor's daughter, romance, favour and anger, missions issued, estate, shop goods and prices, recruits, the map model's layout and fort; instances are named town / c (town/TownMenu.cpp:VisitTown pairs cityStats& stats with city& town)	likely
+type	cityLocation	CityLocation		plain PascalCase; g_cityLocations (cityloc.dta)	sure
+type	cityStats	CityStats		the city's world-level data seeded from g_defaultCityStats (position, flags, nation, population, garrison, wealth, type, eras); instances are named stats in 31 places	sure
+type	deliveryMission	DeliveryMission		plain PascalCase; g_deliveryMissions	sure
+type	duelOutcome	DuelOutcome		plain PascalCase; distinct from enum eDuelOutcome	sure
+type	eGameFlags2	ePlayerGameFlags		playerData::gameFlags (saved with the player): PGF_FullSails, PGF_PlayerHasDancedBefore; the enumerators' PGF_ prefix already says player game flags	sure
+type	gamepadChannel	GamepadChannel		plain PascalCase; one input channel of a pad (value, press / release / repeat times)	sure
+type	gamepads	GamepadInputs		g_gamepads / g_previousGamepads: GamepadInput by port (pads[0] the active port's alias, input/Input.cpp)	likely
+type	gamepadState	GamepadInput		a pad's GAMEPAD_CHANNEL_COUNT channels; GamepadState is taken by platform/Gamepad.cpp's file-local XInput state struct (unity build)	likely
+type	landingParty	LandingParty		plain PascalCase; g_landingParty; sailing/LandingParty.h is a file name only, no symbol	sure
+type	logEntry	LogEntry		plain PascalCase; g_eventLog	sure
+type	mapQuest	MapQuest		plain PascalCase; g_mapQuests, by eMapQuestType	sure
+type	mission	Mission		plain PascalCase; g_missions; no other symbol named Mission (only strings)	sure
+type	normalShipStock	CargoStock		ship::stock.normal: gold, food and the trade goods	likely
+type	oldLogEvent	LandmarkRecord		g_oldEventLog is a table keyed by (kind, location) with a value: sailing/WorldLocations.cpp logs each named landmark with kind 0 and its landmark kind; quest/TreasureMaps.cpp looks a landmark up by cell; nothing logs another kind in src/	thin
+type	playerData	PlayerData		plain PascalCase; matches game/SaveGame.h's OldPlayerData	sure
+type	ship	Ship		game/GameTypes.h: g_ships' element; STYLE.md example. Context-sensitive: `ship` is also a common local / parameter / field name (mission::ship, deliveryMission::ship)	sure
+type	shipStock	ShipStock		ship::stock's union	sure
+type	shipType	ShipType		g_shipTypes' element. Context-sensitive: topPirate::shipType is a field and shipType a common local	sure
+type	stringp	NameRecord		core/TextFormat.h calls it "a whole name record (stringp: gender, plural flag, text)" and parses it with ParseNameRecord	sure
+type	topPirate	TopPirate		plain PascalCase; g_topPirates	sure
+type	topPirateShipStock	TopPirateStock		ship::stock.topPirate: a top pirate's ship keeps its owner where the others have spice	likely
+type	villianQuest	VillainQuest		PascalCase and the spelling fixed; g_villainQuests	sure
+field	field_5A	unused5A	battleShip	nothing in src reads or writes it. Old name unique	thin
+field	field_5C	unused5C	battleShip	nothing in src reads or writes it. Old name unique	thin
+field	unkOrigX	firedFromX	cannonBall	BattleCannon.cpp sets it to the launch xPos; ShipBattleCore.cpp draws the muzzle smoke from it. Old name unique	sure
+field	unkOrigY	firedFromY	cannonBall	as unkOrigX. Old name unique	sure
+field	field_0	romanceFlags	city	ui/CareerScreen.cpp reads bit 8 as "(Married)"; nothing in src/ writes it; CF_MarriedDaughter is also 8 on cityStats.flags: check CareerScreen against the asm, it may be g_cityStats[].flags (then this is unused00). Name not unique: oldLogEvent.field_0 too	thin
+field	field_90	unused90	city	no use in src/	thin
+field	unkMissionIndex	unusedMission	city	only written: -1 for major cities (game/GameState.cpp), 0 when its mission is removed (quest/Missions.cpp); nothing in src/ sets it to a mission or reads it otherwise	thin
+field	unkShipIndex	pirateHunterShip	city	game/CityQueries.cpp, sailing/MapCells.cpp: the CAR_PirateHunter the city spawned; game/ShipSpawn.cpp:RemoveShip clears it to -1	sure
+field	unkXPosMed	fortXPosMed	city	sailing/MapCells.cpp: the fort's position (a haven: its last outlying building), -1 none; the town fires on the flagship from it (MapCells.cpp, sailing/SailingLoop.cpp, MapShots.cpp) when the garrison is 5+. Name not unique: cityLocation.unkXPosMed too	likely
+field	unkYPosMed	fortYPosMed	city	as fortXPosMed. Name not unique: cityLocation.unkYPosMed too	likely
+field	unkXPosMed	xPosMed	cityLocation	cityloc.dta: the town's position in med units (1000 per map cell; WorldLocations.cpp rounds it to xPosLo); models drawn there (MapCells.cpp). Name not unique: city.unkXPosMed too	sure
+field	unkYPosMed	yPosMed	cityLocation	as xPosMed. Name not unique: city.unkYPosMed too	sure
+field	field_10	treasure	cityStats	quartered when the player sacks a non-French city (game/GameState.cpp); seeded by kind: havens rand 25, settlements rand 20, villages and missions size squared (sailing/WorldLocations.cpp, quest/Missions.cpp); data: 80 Panama, 60 Havana, 55 Cartagena; nothing in src/ reads it	thin
+field	field_F	unused0F	cityStats	no use in src/; the data (g_defaultCityStats) holds 0..4 in it	thin
+field	unkEras	eras	cityStats	sailing/WorldLocations.cpp:InitializeWorld: a hex digit per 20 years from 1600, 0: the city is absent in that era	sure
+field	field_B	unused0B	deliveryMission	no use in src/	thin
+field	gap6	unused06	deliveryMission	no use in src/ (5 bytes)	thin
+field	field_4	pressTimeMs	gamepadChannel	platform/MovieAndGamepad.cpp:SetGamepadChannelState: g_gamepadTimeMs when the channel goes on; input/Input.cpp:WasPressed compares it to g_gamepadPrevTimeMs	sure
+field	field_8	releaseTimeMs	gamepadChannel	SetGamepadChannelState: g_gamepadTimeMs when the channel goes off; not read in src/	sure
+field	field_C	nextRepeatMs	gamepadChannel	SetGamepadChannelState: press time + the repeat delay; input/Input.cpp:GamepadButtonFired fires and adds the repeat interval when passed	sure
+field	field_60	groundHeight	landingParty	sailing/LandingParty.cpp:MoveLandingParty sets it from the ground under the member; uphill steps shorten by it; camera and audio read [0]	sure
+field	field_A0	animation	landingParty	sailing/LandingParty.cpp: LPA_Stand / LPA_Walk / LPA_Dig ... (eLandingPartyAnimation); audio/AudioControl.cpp follows [0]	sure
+field	field_C0	animationTime	landingParty	sailing/LandingParty.cpp: advanced each frame, reset when digging starts, passed with animation to the model	sure
+field	unkXPosHi	xPosHi	landingParty	sailing/LandingParty.cpp: each member's position, [0] the leader (the scenery and camera follow it)	sure
+field	unkYPosHi	yPosHi	landingParty	as xPosHi	sure
+field	unkId	time	logEntry	game/EventLog.cpp: g_elapsedGameTicks when logged (core lane handoff says so); months = time / TICKS_PER_MONTH	sure
+field	field_100	treasureDirXPlus	mapQuest	quest/MapFeatures.cpp:ChooseMapQuestSite: max(sign(X - landmark x), 0); nothing in src/ reads it	thin
+field	field_104	treasureDirXMinus	mapQuest	min(sign(X - landmark x), 0)	thin
+field	field_108	treasureDirYPlus	mapQuest	max(sign(Y - landmark y), 0)	thin
+field	field_10C	treasureDirYMinus	mapQuest	min(sign(Y - landmark y), 0)	thin
+field	field_118	unused118	mapQuest	zeroed after the -1 memset (quest/MapFeatures.cpp) and nothing else in src/	thin
+field	field_48	unused48	mapQuest	as unused08, for the Y side	thin
+field	field_8	unused08	mapQuest	memset to -1 with the struct (quest/MapFeatures.cpp) and nothing else; likely continues an int[16] begun by xPosLo, landmarkXPosLo (the layout mirrors mapFeaturesXLo)	thin
+field	unkCity	issuingCity	mission	town/TownLeaders.cpp sets it to the city giving the criminal mission; town/Tavern.cpp: the criminal "will return to face justice in @CITYNAME", and that city's favour rises	likely
+field	unkReward	reward	mission	town/Tavern.cpp: paid into g_player.stock[GT_Gold]; town/TownLeaders.cpp sets it; sailing/OverworldHud.cpp: the criminal's icon by reward / 1000	sure
+field	field_0	kind	oldLogEvent	game/EventLog.cpp:AddOrUpdateOldEventLog: the key's first half (kind; -1 free slot); quest/TreasureMaps.cpp looks up kind 0. Name not unique: city.field_0 too	likely
+field	field_C8	unusedC8	playerData	no use in src/ except game/SaveGame.h's offsetof (the old save format ends here)	thin
+field	gap0	unused00	playerData	no use in src/ (3 bytes before aging)	thin
+field	gap62	unused62	playerData	no use in src/ (66 bytes between nShips and bankedGold)	thin
+field	field_4E	sailTrimTimeMs	ship	FleetAndLandmarks.cpp:DrawMapShip / SailingRender: GetSailTrimTime's result, SetAnimationTime(0, ...) as battleShip::sailTrimTimeMs. Old name unique	sure
+field	field_50	fade	ship	FleetAndLandmarks.cpp:DrawMapShip: -100 invisible fading in .. 0 shown .. 100 fading out; opacity 100 - abs; MoveShip removes a trader at 100 (lanes/sailing.md). Old name unique	sure
+field	field_52	watchedShip	ship	MoveShip.cpp: the ship the AI chose to watch (nearest or the player), reused for 7 of 8 ticks. Old name unique	sure
+field	field_54	nearestCity	ship	MoveShip.cpp: the nearest city, rescanned every eighth tick; 0 forces a rescan. Old name unique	sure
+field	field_5E	broadsideTimer	ship	MoveShip.cpp: in a fight counts down; below -reload it fires (damage to the opponent) and is set to the gun count, then decays; DrawMapShip draws the smoke while it is above 0 (lanes/sailing.md: broadside countdown). Old name unique	likely
+field	field_64	screenX	ship	FleetAndLandmarks.cpp:DrawMapShip stores WorldToScreenAround's x; SailingRender tests the cursor against it, -1 not on screen. Old name unique	sure
+field	field_66	screenY	ship	as field_64, the y. Old name unique	sure
+field	gap3C	stockCannons	ship	CityQueries.cpp copies stock as 7 shorts by eGoodType, this the GT_Cannons slot, then overwrites [6] with ship.cannon; nothing else reads it. Old name unique	thin
+field	unkBattlingShip	opponent	ship	MoveShip.cpp: the ship it fights (-1 for a city being bombarded, 0 none); BattleSetup compares it with the met ship. Old name unique	sure
+field	unkDescriptionTime	hailFrame	ship	SailingRender.cpp: counts up while the ship's label is shown, /40 picks name / days out / bound for, hail sounds at 0 and 25; -1 when not hailing (ShipSpawn, out of range). Old name unique	likely
+field	unkMsUntilThink	waitTicks	ship	MoveShip.cpp: while nonzero the ship does not move; counted down by g_worldRate / 100 (game ticks per call); 150 after a broadside, 500..1500 docked, set when spawned. Not ms. Old name unique	likely
+field	unkPadding	unused98	ship	nothing in src reads or writes ship bytes 0x98..0x45b (964 bytes). Old name unique	thin
+field	unkRudderPosition	rudder	ship	MoveShip.cpp: -2..2 from the "Sail" axis / joystick or RudderToward(targetHeading); PlayRudderSound takes it. Old name unique	sure
+field	unkTurnRate	turnRate	ship	MoveShip.cpp: eases toward the rudder's turn and is added to the heading each frame (same meaning as battleShip::turnRate); DrawMapShip heels the model by it. Old name unique	sure
+field	field_18	fullModel	shipType	-128 in all 27 rows of g_shipTypes; FleetAndLandmarks / SailingRender test it < 0 before setting the hull shader, damage, sails and flags on the model. Old name unique	thin
+field	field_34	unused34	shipType	100 in every row of g_shipTypes; nothing in src reads it. Old name unique	thin
+field	field_38	unused38	shipType	100 in every row; nothing in src reads it. Old name unique	thin
+field	field_3C	unused3C	shipType	100 in every row; nothing in src reads it. Old name unique	thin
+field	field_40	unused40	shipType	100 in every row; nothing in src reads it. Old name unique	thin
+field	field_A	unusedA	topPirateShipStock	nothing in src reads or writes it (the sugar slot of the normal stock). Old name unique	thin
+enumerator	CF_UnkDaughterAvailable	CF_MetDaughter		town/Governor.cpp: set with LE_PlayerMetDaughter the first time she comes in; ui/MapScreen.cpp:GetCityDescription tells her beauty while set	sure
+enumerator	CF_UnkDeclinedMarriage	CF_DeclinedMarriage		town/Governor.cpp: set when the player answers the proposal question with "Sorry, got to run"; the daughter does not come in again	sure
+enumerator	CF_UnkGavePromotion	CF_PromotedThisVisit		town/Governor.cpp: set when the governor promotes; town/Tavern.cpp: the barmaid congratulates and clears it; town/TownMenu.cpp:VisitTown clears it at the visit's start; Governor.cpp: the daughter comes in for it	sure
+enumerator	CF_UnkGratefulCapturedHideFlavor	CF_ChangedHands		set when the player installs a new nation (game/GameState.cpp) or a nation captures the city (quest/Missions.cpp, sailing/MoveShip.cpp); hides the city's @UNIQUES text (ui/MapScreen.cpp, town/TownMenu.cpp) and drops the population weight of GetCityProsperity	likely
+enumerator	CF_UnkHoldsGrudgeSpawedPirateHunter	CF_SentPirateHunter		game/CityQueries.cpp, sailing/MapCells.cpp: set when the city spawns a CAR_PirateHunter (LE_PirateHunterFromCity), tested to not send another; game/MonthlyUpdate.cpp clears it at random; ShipSpawn.cpp tests it	sure
+enumerator	CF_UnkIgnored	CF_NoHarbour		sailing/WorldLocations.cpp:InitializeWorld: set on every major city without CF_HasPort (the three inland cities and the Florida Channel); excluded with CF_Invisible from closest-city searches and ship routes; town/TownMenu.cpp: no shipwright (NOTES u007)	likely
+enumerator	CF_UnkIndianOrJesuitSavedOrAttackedSmth	CF_FriendlyToPlayer		set for every Indian village and Jesuit mission (sailing/WorldLocations.cpp), on relic arrival and Indians saved (quest/Missions.cpp: "Your good deed will not go unrewarded"); cleared on a relic or seedlings lost ("Your negligence will not go unpunished") and on a defeated Indian raid; nothing in src/ reads it yet	thin
+enumerator	CF_Unknown19	CF_PlayerInstalledGovernor		game/GameState.cpp: set when the player gives the captured city to a nation; cleared when a nation recaptures it (Missions.cpp, MoveShip.cpp) and by ResetPlayer for all cities; town/TownMenu.cpp:VisitTown skips the hostile-town check while set	likely
+enumerator	CF_Unknown2	CF_SmallTown		sailing/MapCells.cpp:DrawMapCells: the only test; set, the town's models and spacing use g_townSizeStep -2, clear +2; data: set on most non-Spanish and a few island cities	thin
+enumerator	CF_Unknown28	CF_SpecialAbbot		sailing/WorldLocations.cpp:MarkRandomMission flags one Jesuit mission at the start; town/TownScene.cpp: its abbot is mission_abbott_2.kfm instead of mission_abbott.kfm	thin
+enumerator	CF_Unknown29	CF_SpecialStranger		sailing/WorldLocations.cpp:MarkRandomSettlement flags one settlement; its tavern plays the pirate music (town/Tavern.cpp) and has the fifth mysterious stranger (scene/CrewModels.cpp, myster_stran_5); sailing/FleetAndLandmarks.cpp clears it after the visit	thin
+enumerator	CF_Unknown5	CF_DaughterCameThisVisit		town/Governor.cpp: set when the daughter enters ("once a visit"), tested to skip her; cleared by town/TownMenu.cpp:VisitTown at the visit's start and after the courtship step (Governor.cpp:903); TownMenu.cpp:848 no governor invite while set	likely
+enumerator	CF_Unknown7	CF_TravelerSoldMap		town/Tavern.cpp:VisitTavern: set when the mysterious traveler sells a treasure-map piece, tested to not offer another; game/MonthlyUpdate.cpp clears it with CF_DetailsKnown	likely
+enumerator	CF_Unknown8	CF_LocationKnown		set by quest/VillainQuests.cpp (pirate's base told), town/Tavern.cpp (top pirate's base told), sailing/MapCells.cpp (city reached) with CF_DetailsKnown; never cleared (DetailsKnown is, monthly); ui/MapScreen.cpp: the city's label drawn when set or with the rutter (specialItems[5])	likely
+enumerator	CF_UnkRecentNews	CF_HadMonthlyEvent		game/MonthlyUpdate.cpp: set on the city the month's event picks (attack, plague, ...), excluded from the pick while set, cleared for all major cities each month	likely
+enumerator	CF_UnkWithoutPort	CF_Inland		data only (g_defaultCityStats): set on Gran Granada, Panama, Puerto Principe, none of them CF_HasPort; excluded from every closest-city search for ships	sure
+enumerator	DS_PassThreshold	DANCE_PASS_SCORE		dance/Dance.cpp and town/Governor.cpp: a dance scoring below it failed; the DS_ prefix belongs to eDuelingSkill	sure
+enumerator	DS_Unknown1	DS_HighChop		unpacked/Pak1/text.ini [DUELINGSKILL] value 1 "High Chop"; duel/DuelSetup.cpp:GetRandomDuelingSkill; Duel.cpp attack moves 8/1/7	sure
+enumerator	DS_Unknown2	DS_Jump		text.ini [DUELINGSKILL] value 2 "Jump"	sure
+enumerator	DS_Unknown3	DS_Swing		text.ini [DUELINGSKILL] value 3 "Swing"	sure
+enumerator	DS_Unknown4	DS_Parry		text.ini [DUELINGSKILL] value 4 "Parry"	sure
+enumerator	DS_Unknown5	DS_Dodge		text.ini [DUELINGSKILL] value 5 "Dodge"	sure
+enumerator	DS_Unknown6	DS_Duck		text.ini [DUELINGSKILL] value 6 "Duck"	sure
+enumerator	DS_Unknown7	DS_LowSlash		text.ini [DUELINGSKILL] value 7 "Low Slash"	sure
+enumerator	DS_Unknown8	DS_QuickThrust		text.ini [DUELINGSKILL] value 8 "Quick Thrust"	sure
+enumerator	GF_UnkFailedDance	GF_FailedDance		dance/Dance.cpp sets it for a score below the pass mark outside practice; no reader in src/ yet	sure
+enumerator	GF_UnkLostDuel	GF_LostDuel		duel/Duel.cpp sets it on a lost duel outside practice; town/Governor.cpp: "the scar on your cheek", the fencing master offer, cleared after	sure
+enumerator	GF_UnkLostMostRecentShipBattle	GF_LostShipBattle		game/CityQueries.cpp, quest/Missions.cpp, sailing/SailingLoop.cpp set it when the player is marooned or loses the flagship; CityQueries skips the capture's plunder under it; cleared at the battle's end	likely
+enumerator	GF_Unknown0	GF_Unused0		no use in src/ (bit 0x1); delete once the image is fully transcribed if still unused	thin
+enumerator	GF_Unknown1	GF_Unused1		no use in src/ (bit 0x2); delete once the image is fully transcribed if still unused	thin
+enumerator	GF_Unknown11	GF_CloseUpCamera		sneak/SneakSupport.cpp sets it while caught / knocking out / hiding / climbing, SneakDraw then puts the camera close in; battle/ShipBattleCore.cpp orbits the enemy under it and clears it each frame (no writer in battle)	likely
+enumerator	GF_Unknown12	GF_Digging		sailing/FleetAndLandmarks.cpp sets it when the landing party reaches the quest site; LandingParty.cpp freezes the leader, the diggers dig, cleared when the dig countdown ends; SailingRender closes the camera; 'r' blocked	likely
+enumerator	GF_Unknown14	GF_ShortOfCrew		game/CrewAllocation.cpp:UpdateCrewAndCargoAllocation sets it with "Insufficient Crew"; sailing/MoveShip.cpp halves the flagship's speed under it	sure
+enumerator	GF_Unknown15	GF_Spyglass		sailing/SailingLoop.cpp 's' / right click toggle it; SailingRender.cpp "The telescope" view under it; RenderFrame hides the cursor; MessageBox clears it while a box is up	sure
+enumerator	GF_Unknown16	GF_Practice		menu/MainMenu.cpp land battle test, duel/DuelSetup.cpp duel test on Apprentice, town/Governor.cpp fencing master: a lost duel / dance is not recorded and hints show; dance/Dance.cpp also sets it when the player struggles on Apprentice (same effect: the dance does not count as failed)	likely
+enumerator	GF_Unknown24	GF_InTownScene		town/TownMenu.cpp, game/GameState.cpp around VisitTavern, town/Governor.cpp's mansion visit, Career/Retirement promotion scenes; scene/TownInterior.cpp draws the letterbox and ui/MessageBox.cpp puts boxes at the bottom under it; duel clears it for its boxes	likely
+enumerator	GF_Unknown28	GF_HalfScale		no writer in src/; readers halve the world rate (MoveShip), ship / town / reef model sizes (SailingRender, MapCells, FleetAndLandmarks) and g_unkDisplayedMessage: a debug or unused option	thin
+enumerator	GF_Unknown31	GF_Unused31		no use in src/ (bit 0x80000000); delete once the image is fully transcribed if still unused	thin
+enumerator	GF_Unknown4	GF_Unused4		no use in src/ (bit 0x10); delete once the image is fully transcribed if still unused	thin
+enumerator	GF_Unknown5	GF_DebugMode		no writer in src/; readers draw debug text (SailingLoop "time: @NUM ms", Duel animation names, Dance beat, MapCells numbers, anger), slow the frame to 100/120 ms (ShipBattleCore, Duel), reveal every city (ui/MapScreen.cpp) and reset tavern talks	likely
+enumerator	GF_Unknown6	GF_CloseView		sailing/SailingLoop.cpp 'v' / battle BIN_View / land 'v' toggle it; SailingRender calls it closeView (near camera, compass turns with the ship: battle.md); sneak and land battle reuse it for their own view	sure
+enumerator	GF_Unknown9	GF_CrewComplained		game/MonthlyUpdate.cpp:OnNewMonth: set after the second lieutenant's complaint or when the men starve; with it set next month he leaves with a ship	likely
+enumerator	GF_UnkPaused	GF_Paused		platform/WinMain.cpp:PiratesApp::OnDeactivate sets it, menu/PauseMenu.cpp opens with it; the pause keys of every screen toggle it	sure
+enumerator	GF_UnkTimePassingRapidly	GF_PassingTime		sailing/WorldClock.cpp:PassTime and game/CityQueries.cpp:PassTimeAtSea set it round their MoveShip loops; MoveShip skips messages / player effects under it	sure
+enumerator	HF_UnkGaveAttackHint	HF_CapturedShip		game/CityQueries.cpp sets it on capturing a ship; SailingRender's "Press keypad '5' to attack" hint stops; ShipBattleCore (raw & 1) lets the enemy's shots hit hard on the easy levels after it	likely
+enumerator	HF_Unknown1	HF_WonDuel		duel/Duel.cpp sets it (raw |= 2) on a won duel; the Apprentice duel key hints (raw & 2) stop after it	likely
+enumerator	MFE_UnkCity2	MFE_Unused1		nothing writes 1 into g_featureMap in src/; land/LandBattleLoop.cpp's == 1 is LT_Forest tested on the wrong map (the PIRATES_BUGFIX there), not this value	thin
+enumerator	MQF_UnkDontShowCity	MQF_HideSearchHint		quest/TreasureMaps.cpp: the "Search @DIRECTION of @CITYNAME" line is skipped; never effectively set (quest.md)	sure
+enumerator	MQF_UnkNotExtraEasy	MQF_HideEvenFeatures		quest/TreasureMaps.cpp: even features (except the X) are skipped; GiveMapPiece sets it above difficulty 1 but overwrites it at once (quest.md)	sure
+enumerator	MQF_Unknown0	MQF_HideNearestCity		quest/TreasureMaps.cpp:ShowTreasureMapsPage skips the city nearest the landmark (i = -1); never effectively set (quest.md)	sure
+enumerator	MQF_Unknown1	MQF_HideOddFeatures		quest/TreasureMaps.cpp: odd features (except the X) and the path between features are skipped; never effectively set (quest.md)	sure
+enumerator	MQF_Unknown4	MQF_HideAllFeatures		quest/TreasureMaps.cpp: every feature is skipped; never set (quest.md)	sure
+enumerator	MT_Unknown3	MT_Unused16		no use in src/ (no description in quest/Missions.cpp's switch); delete once the image is fully transcribed if still unused	thin
+enumerator	RP_KeepAllShips	RST_KeepAllShips		game/SaveGame.cpp:ResetPlayer; prefix clash with eRomanceProgress	sure
+enumerator	RP_KeepFlagship	RST_KeepFlagship		game/SaveGame.cpp:ResetPlayer; prefix clash with eRomanceProgress	sure
+enumerator	RP_PlayerLostEverything	RST_LoseEverything		game/SaveGame.cpp:ResetPlayer; RP_ belongs to eRomanceProgress (many more uses)	sure
+enumerator	SBO_PlayerCapturedShip2	SBO_EnemySurrendered		battle/BattleCannon.cpp "the enemy strikes her colors", battle/ShipBattleCore.cpp "The demoralized crew quickly surrenders": a capture without boarding	sure
+enumerator	SBO_UnkBadOutcome	SBO_PlayerWentAshore		no writer in src/; game/CityQueries.cpp handles it with StartLandingParty, morale - 1 and the 20-frame land cooldown; BattleSetup ends a hunter's hunt for it as for a sunk player	thin
+enumerator	SF_UnkFollowPlayer	SF_FollowingPlayer		Governor.cpp ("I will escort it personally") and TownLeaders.cpp set it; MoveShip keeps it in the player's wake at the flagship's speed and drops it when the detour grows too long	sure
+enumerator	SF_UnkHasSpecialist	SF_HasSpecialist		Tavern.cpp: the barmaid's "a skilled @SPEC on board" sets it; CityQueries.cpp (capture) always yields the specialist when set	sure
+enumerator	SF_UnkHasVillain	SF_HasVillain		quest/Missions.cpp sets it on the villain quests' ships; SailingRender labels such a ship "Evil Spaniard!" / the villain's name; MapShips flies the captain's flag ("ubervillain"); pairs with SF_HasTopPirate	sure
+enumerator	SF_UnkIsEscort	SF_Escorting		ShipSpawn.cpp:SpawnCareerShip sets it on the escort it creates; EndShipGroupMission ends the ships it escorts when it is set; MoveShip sets it every move on fleet ships and ships following the player (they keep station); CityQueries clears it	sure
+enumerator	SF_UnkMission1	SF_Persistent		MoveShip.cpp: at journey's end the ship docks (SF_Unknown9) and sails again instead of being removed; a failed route teleports it instead of ending it; set on the player's fleet, top pirates, villains, the treasure fleet; a deserter loses it (MonthlyUpdate); CityQueries keeps it after a draw	likely
+enumerator	SF_UnkMission2	SF_InView		FleetAndLandmarks.cpp:DrawMapShip sets it inside the sight range (+50 / -20 hysteresis) and clears it when the fade-out ends; lanes/sailing.md says the same; GameState / SaveGame also put it on the player's fleet ships	sure
+enumerator	SF_UnkMissionDescribed	SF_Rumoured		Set when the player hears of the ship: Tavern barmaid rumours, the treasure-fleet rumour, DescribeNearbyDeliveryMission (Missions.cpp), and MoveShip when a villain picks a new city; a ship coming into view without it (and not SF_InView) slows to a quarter (DrawMapShip); a treasure fleet with it stays 1000 longer in port, once. The header comment (carries less gold) is not supported by any use in src	likely
+enumerator	SF_UnkNoValuables	SF_Plundered		SailingRender.cpp: a ship with it hails "No valuables on board." and fires no warning shot; drawn at the captured sail spread (DrawMapShip); excluded from the nearest / prey / approachable scans. No writer in src yet	likely
+enumerator	SF_Unknown11	SF_Warship		ShipSpawn.cpp: set by SpawnShip (pirate hunters, the governor's blockade brig) and on treasure-fleet escorts; nothing in src reads it	thin
+enumerator	SF_Unknown16	SF_BeyondSightRange		FleetAndLandmarks.cpp:DrawMapShip sets it beyond 1.5 sight ranges (unless in a landing party) and clears it within; nothing in src reads it	sure
+enumerator	SF_Unknown18	SF_NoCargo		ShipSpawn.cpp:InitShipGoodsFromCities sets it with +1 maneuverability and 1.5x gold when no trade good is chosen (cargo == -1, unreachable as written); nothing in src reads it	thin
+enumerator	SF_Unknown2	SF_ColorsAnnounced		WorldClock.cpp: set on the nearest ship (and its escort partner) when "She's flying @NATIONALITY colors." is shown, only if not already set; MoveShip clears it beyond 500 from the player	sure
+enumerator	SF_Unknown24	SF_AttackOffered		MoveShip.cpp: set when the ship comes within 333 and the attack prompt is raised (g_attackPromptDelay = 1), cleared beyond 2000; SailingLoop sets it on every ship listed in the attack prompt	sure
+enumerator	SF_Unknown25	SF_DirectCourseBlocked		sailing/ShipNavigation.cpp:ChooseSailingDirection sets it when the direct cell toward the destination is land or reef and then plans by the search instead; cleared once more than 2 cells from land (never for a persistent ship)	likely
+enumerator	SF_Unknown4	SF_SnapToCourse		ShipSpawn.cpp:CreateEmptyShip sets it; MoveShip's route step sets heading = targetHeading once and clears it; MoveShip also replans a ship with it even when it has not changed cell	likely
+enumerator	SF_Unknown5	SF_Fighting		MoveShip.cpp: set on both ships when one attacks (and on a raider bombarding a city), with unkBattlingShip the opponent; EndFight clears it; while set the broadside countdown runs	sure
+enumerator	SF_Unknown8	SF_EnteringPort		MoveShip.cpp: set when the ship reaches the cell off its port's harbour; while set it steers straight at the port (g_cityLocations), keeps at least speed 200, turns twice as fast; cleared when it sails again or strays more than 3 cells	likely
+enumerator	SF_Unknown9	SF_Docked		MoveShip.cpp: a persistent ship arriving in port gets it (stays rand 500..1500, repaired, faces the harbour mouth); CreateVillainShip / CreateEmptyShip(city) start ships with it; TownMenu offers "Talk to @TOP10 (at sea)" when NOT set; Missions "hiding in the city" when set; skipped as prey/target and drawn without rocking	sure
+enumerator	SF_Unkown6	SF_Attacker		MoveShip.cpp: set only on the ship that starts a fight or a raider bombarding a city (the target gets SF_Unknown5 alone); cleared with SF_Unknown5; nothing in src reads it alone	likely
+enumerator	SF_UnkReturningToStartCity	SF_ReturningHome		MoveShip.cpp / SailingRender.cpp: while set the ship's port is startingCity instead of destinationCity ("We're returning to @CITYNAME."); SendShipToNearestPort and TownMenu (a top pirate called home) set it	sure
+enumerator	SF_UnkShipDescribedHasDeliveryMission	SF_MissionUnseen		Set on every mission carrier at spawn (ShipSpawn, MonthlyUpdate, DeliveryMissions); cleared when SailingRender shows the ship's mission label or it enters port in view (MoveShip); Missions.cpp:HandleMissionOutcome reports the outcome only when it is clear	likely
+enumerator	SF_UnkToldPlayerAboutGold	SF_TippedOff		town/Tavern.cpp (barmaid: specialist / gold aboard) and Governor.cpp (blockade brig, trader to plunder) set it and stop the ship; MoveShip: a tipped-off ship does not move while time passes rapidly; kept by s_lastingShipFlags. MoveShip also tests it on ship 0 (odd)	likely
+enumerator	SF_UnkTreasureFleet	SF_TreasureFleet		ShipSpawn.cpp:CreateTreasureFleetShip sets it; MoveShip sends such ships to g_treasureShipCity and reloads gold there; Tavern's treasure-fleet rumour marks them	sure
+global	aEmpty2	g_emptyText		game/GameGlobals.cpp char[1]: the image's pooled "" literal; ShowMessageBox's "no picture" (BattleCannon, ShipBattleCore, CityQueries) and IniFile.cpp compares a String's chars with it (see notes: the IniFile use looks like the String empty buffer)	thin
+global	CustomFlagName	g_customFlagName		platform/WinMain.cpp: Config.ini key "CustomFlag"; game/CityEconomy loads it as the player's flag texture	sure
+global	CustomSailName	g_customSailName		platform/WinMain.cpp: Config.ini key "CustomSail"; game/CityEconomy loads it as the player's large sail texture; menu/OptionsMenu picks it	sure
+global	g_battleModelParent	g_pBattleModelParent		battle/BattleShipMotion.h raw NiNode* alias of 4e9ff0 = g_spBattleModelParent: retype and merge	sure
+global	g_bKeypadSomething	g_bKeypadExpanded		platform/WinMain.cpp: Config.ini "KeypadStatus"; SailingLoop.cpp kKeypad shows the keypad minimised unless it is set; toggled / set by the keypad keys in every screen (Duel, Dance, LandBattleLoop, ShipBattleCore)	sure
+global	g_bUnkAudioDisabled	g_bPassingTime		sailing/WorldClock.cpp PassTime sets it for its duration (with GF_UnkTimePassingRapidly); TownMenu, TreasureMaps, FleetAndLandmarks skip queuing music/ambience while set	sure
+global	g_bUnkHoldTimeOfDay	g_bHoldTimeOfDay		sailing/SailingRender.cpp: while set the sailing light does not ease to noon; nothing in src/ sets it	thin
+global	g_bUnkHunterGoneCueFlag	g_bHunterGoneCueArmed		while set, leaving a port with no hunter active plays the hunter-gone sound (FleetAndLandmarks.cpp); set by StartPirateHunterMusic, StopSailingSounds, the wedding, the audio manager; cleared when the cue is queued another way (prison, CityQueries)	thin
+global	g_bUnkHunterGoneCuePending	g_bHunterGoneCuePending		CityQueries.cpp sets it after a hunter battle that left no hunter; the battle's end plays SCRIPT_PIRATE_HUNTER_GONE and clears it	sure
+global	g_bUnkInShipBattle	g_bDrawingBattleMap		sailing/MapCells.cpp:DrawMapCells stores its inBattle argument; FleetAndLandmarks / SailingLoop draw smaller breakers and skip the reef sound while set	sure
+global	g_bUnkLightingDirty	g_bCanopyLightingPending		terrain/Terrain.cpp: initialised true; before the first visible canopy cell is drawn SetTimeOfDay(g_unkBattleTimeOfDay) and the fog constants are set and it is cleared; nothing in src/ sets it again	likely
+global	g_bUnkPirateHunterActive	g_bHunterBattle		audio/SceneSounds.cpp: set at a sea battle's start when the enemy is a pirate hunter or its maneuverability > 2 (the second clause makes the name generous); picks MUSIC_BATTLE_HUNTER_INTRO; CityQueries queues the hunter-gone cue when it was set and no hunter is left	likely
+global	g_bUnkSeaSoundsStarted	g_bSeaMusicPending		sailing/SailingRender.cpp: while set the sea's music is queued once and the flag cleared; SailingLoop.cpp clears it after restarting the sea sounds; nothing in src/ sets it	thin
+global	g_bUnkShipBattleStarted	g_lastAutoSave		eAutoSave: CityQueries sets 1 (battle), FleetAndLandmarks 0 (arrival), OptionsMenu 2 (quit) and switches on it; -1 none. Should be declared eAutoSave	sure
+global	g_bUnkSnapshotTaken	g_bSnapshotTaken		render/InterfaceTexture.cpp LoadInterfaceTexture "SNAP" / "SNAPWITHMENUS" set it; nothing reads it	sure
+global	g_bUnkStopPathSearch	g_bStopRouteSearch		sailing/ShipNavigation.cpp: the route search stops while set; nothing in the game sets it	sure
+global	g_inputMap1	g_boundKeyToGameKey		input/Input.cpp LoadKeyMapFile: "<group>_<bound key>" -> the game's key; Input.h GetInput translates the raw key through it	sure
+global	g_inputMap2	g_gameKeyToBoundKey		input/Input.cpp LoadKeyMapFile: "<group>_<game key>" -> the bound key; GetBoundKey	sure
+global	g_menuUnkSound	g_menuRefusedSound		input/Input.cpp PlayMenuSound 14 (sound 0x38); menu/PauseMenu.cpp clicking the tab already shown; town/TradeScreen.cpp Buy/Sell refused (s_tradeSoundRefused)	likely
+global	g_pUnkLitNode	g_pWaterRoot		raw alias of 4e9ff4 (g_spWaterRoot): retype and merge	thin
+global	g_pUnkPlayerAssetIndex	g_pUnusedPlayerAssetIndex		render/HudDraw.cpp ReleasePlayerSkin unmounts it; nothing stores it (hud lane, GameGlobals.h comment)	likely
+global	g_pUnkSceneLight0	g_pSceneLight		render/SceneLighting.cpp SetTimeOfDay copies the time of day's directional light "Scene" into it (colours, rotation) and takes g_lightDirection from it; CreateSceneLights makes it (local "sun")	sure
+global	g_pUnkSceneLight1	g_pAmbientLight		render/SceneLighting.cpp CreateSceneLights: the NiAmbientLight on the scene and interface roots; SetTimeOfDay copies the time of day's ambient light into it	sure
+global	g_pUnkSceneNode2	g_pCutsceneRoot		raw alias of 4e9ffc (g_spCutsceneRoot): retype and merge	thin
+global	g_pUnkSceneNode3	g_pActorRoot		raw alias of 4ea000 (g_spActorRoot): retype and merge	thin
+global	g_pUnkWaterArg	g_pSceneRoot		render/SceneLighting.h raw NiNode* alias of 4e9fe8 = g_spSceneRoot (the fog property's node; Dance/DuelSetup reattach the set to it): retype and merge	sure
+global	g_pUnkWorldRoot	g_pSetRoot		render/SceneLighting.h raw NiNode* alias of 4e9fec (g_spSetRoot): retype and merge, not a rename (types differ)	likely
+global	g_qpCounter2	g_rendererStartCounter		render/Renderer.cpp CreateRenderer: QueryPerformanceCounter at renderer creation; nothing in src/ reads it	thin
+global	g_qpFrequency2	g_rendererCounterFrequency		render/Renderer.cpp CreateRenderer: QueryPerformanceFrequency next to g_rendererStartCounter; nothing in src/ reads it	thin
+global	g_spUnkCamera	g_spMainCamera		platform/WinMain.cpp InitEngine: = g_spCamera once (the GameCamera made there); g_spCamera is swapped by PushCamera / Sky, this one is not; quest/TreasureMaps.cpp pushes it to get the game's camera back	likely
+global	g_spUnkLitNode	g_spWaterRoot		render/FrameRender.cpp SCREEN_DRAW_WATER pass Display()s it; WaterSparkle.cpp attaches the sparkle and swirl; game/CityEconomy.cpp passes it to Water::Init and lights it; Terrain.cpp also hangs the tree model on it (disagrees)	thin
+global	g_spUnkPlayerTex	g_spUnusedPlayerTexture		render/HudDraw.cpp ReleasePlayerSkin releases it; nothing stores it (hud lane, GameGlobals.h comment)	likely
+global	g_spUnkSceneNode1	g_spModelRoot		render/FrameRender.cpp DrawSceneModelLayer draws the scene models under it; SceneModel.cpp tests a model's parent against it; Shipwright / DuelIntro / Benchmark load models under it	likely
+global	g_spUnkSceneNode2	g_spCutsceneRoot		render/FrameRender.cpp SCREEN_DRAW_NODE2 (CullShow); holds the scenes' cameras and props (maroon_cam.kfm, jailed_cam.kfm, dance_intro_camera.kfm, locket_*.kfm, rope_swing.kfm, Dance_Steps.kfm, projected.nif) but also duel fighters and town guards: uses mixed	thin
+global	g_spUnkSceneNode3	g_spActorRoot		render/FrameRender.cpp SCREEN_DRAW_NODE3 through its own texture accumulator, reflected with the set; holds the characters (*.kfm: land_battle_crew_*, intro_*, shipw_*) and the effects (fx_cannon_*, fx_ship_*froth*, Wake3unique.dds, smoke)	thin
+global	g_spUnkSceneNode4	g_spWorldTextRoot		render/HudDraw.cpp DrawWorldText attaches its texts; FrameRender SCREEN_DRAW_NODE4 (CullShow), emptied each frame (ClearHudNodes)	sure
+global	g_spUnkSceneNode5	g_spLitHudRoot		render/HudDraw.cpp kHudQuad flag 0x200 attaches the quad here instead of the interface root; SceneLighting attaches the scene lights to it; drawn with the interface camera in SCREEN_DRAW_CAPTURE; emptied each frame	thin
+global	g_spUnkSceneNode6	g_spLowDetailModelRoot		render/SceneModel.cpp: a model's m_pLowDetail copy is parented here; FrameRender UpdateWaterReflections reflects it instead of g_spModelRoot by object detail; not attached to either root	likely
+global	g_spUnkTimeOfDay	g_spTimeOfDay		game/CityEconomy.cpp: = LoadNif("TimeOfDay.nif"); render/SceneLighting.cpp SetTimeOfDay animates it to time * 0.01 and takes its "Fog" and "Sky" lights	sure
+global	g_spUnkWorldRoot	g_spSetRoot		render/FrameRender.cpp: SCREEN_DRAW_TERRAIN pass, the landscape root attached under it; the raw alias loads the rooms, decks, town buildings and scene cameras (intro_tav.nif, ts_*.nif, Ship_Deck_*.nif, d_gov_study.nif); reflected by the water at detail 3	likely
+global	g_strBuffer2	g_savedStrBuffer		ui/MessageBox.cpp: g_strBuffer is copied into it before the "Continue" tooltip uses the formatter and copied back after	sure
+global	g_struct1	g_textFormatter		type PiratesTextFormatter (core/TextFormat.h), the game's TextFormatter; scene.md:387 and the lead propose the name; every use is SetText / Format / Get on it	sure
+global	g_unkBadBattleOutcomeTimer	g_shoreCooldown		MoveShip.cpp: counted down per flagship move; while nonzero land does not block or offer a landing, the world rate is capped at 200, no attack prompt; set 40 after declining to land (fleet turned around), 20 / 80 around EnterPort, 20 after SBO_UnkBadOutcome (CityQueries); SailingLoop's fame hint waits for it	likely
+global	g_unkBattleTimeOfDay	g_worldTimeOfDay		hhmm passed to SetTimeOfDay by sailing/SailingRender (eases towards noon), battle/ShipBattleCore (advances with the battle), terrain; CityQueries sets 1200 / mirrors past noon; BattleCannon's accuracy bonus by distance from noon. Not g_timeOfDay (4cabd4, what SetTimeOfDay last set)	likely
+global	g_unkBattleWindReset	g_sailingFrameMarker		written only: 16 each sailing frame (SailingRender, with g_unkSailingReset16), -1 when a sea battle ends (CityQueries); nothing in src reads it	thin
+global	g_unkCameraDistance	g_cameraDistance		written only in src: 128 by the sea battle, 100 / copied from the orbit distance by duel/Duel.cpp	thin
+global	g_unkCapturedPrices	g_capturedCargoPrices		CityQueries.cpp: zeroed and passed as the loot screen's prices	sure
+global	g_unkCapturedStock	g_capturedCargo		CityQueries.cpp: the captured ship's stock by eGoodType (gold, cannons patched) for ShowCapturedLootScreen	sure
+global	g_unkCityIndex1	g_flagshipNearestCity		sailing/MapCells.cpp: the city nearest the flagship this frame (with g_unkPlayerLandDistance); sailing/SailingLoop.cpp seeds it with GetClosestCity; sailing/WorldClock.cpp tests it is a major city	sure
+global	g_unkCityTimes	g_cityLastShipTicks		game/ShipSpawn.cpp: set when a ship spawns from the city, and spawns from it wait 300000 / (prosperity + 100) + anger ticks after; sailing/MoveShip.cpp sets it when a ship approaches its destination; town/Governor.cpp when the governor's tip spawns a trader	likely
+global	g_unkColorsMessageDelay	g_colorsMessageDelay		sailing/WorldClock.cpp: "She's flying @NATIONALITY colors." waits for 0 and sets 40; SailingLoop.cpp counts it down	sure
+global	g_unkDialogSound1	g_tavernRecruitsSpeech		town/Tavern.cpp: sounds 0x131 / 0x12e / 0x12f / 0x130 around the recruiting box (offer, joined, declined, cheer); forgotten/released by Start/StopTavernSounds	likely
+global	g_unkDialogSound2	g_sceneSpeech		audio/TownSounds.cpp: only forgotten and released (StartMansionSounds, StartTavernSounds, StopTownDialogSounds); nothing in src/ plays into it	thin
+global	g_unkDialogSound3	g_daughterSpeech		audio/SoundNames.cpp PlaySoundByName: the handle of every "Dau_*" line	sure
+global	g_unkDialogSound4	g_governorSpeech		audio/SoundNames.cpp PlaySoundByName: the handle of every "Gov_*" line	sure
+global	g_unkDisplayedMessage	g_hudTextSize		render/HudDraw.cpp DrawHudText: text size in percent of the 1024-wide interface, callers store it before the call, DrawHudText resets it to 100; ui.md:71	sure
+global	g_unkDistToTargetInShipBattle	g_cameraOrbitDistance		ShipBattleCore.cpp: from the ships' distance / 600 + 100 clamped 500..10000, passed to OrbitCamera; duel/Duel.cpp zooms it 0x3c..0xa0. A camera distance, not a target distance	likely
+global	g_unkDistToTargetInShipBattle2	g_nearestEnemyRange		ShipBattleCore.cpp resets it to 999999 per frame; BattleCannon.cpp keeps the smallest range an enemy AI ship computed; the HUD shows "Out of @SHOT range" when the player's range is short of it	likely
+global	g_unkFlagshipDistMedToStorm	g_flagshipStormDistance		sailing/MoveShip.cpp MoveShip(0) / LandingParty.cpp: rough distance (Med units, *4/3) from the flagship (or the landing party) to storm [0]; compared with the storm radius	sure
+global	g_unkFlagshipMoveFlag	g_bLandingPartyOnSite		LandingParty.cpp sets it when the leader stands within s_cellCentreRange of g_landExpedition's cell centre; FleetAndLandmarks then treats the treasure site as reached; cleared after digging and every flagship move (MoveShip)	likely
+global	g_unkFlagshipStormDistLevel	g_flagshipStormLevel		sailing/MoveShip.cpp: 0 clear, 1 within 1.25 storm radii, 2 inside (speed +400), 3 in the eye (barometer-scaled; sail damage); audio/AudioControl.cpp UpdateStormSounds plays the storm by it; SoundNames.cpp thunder while nonzero	sure
+global	g_unkGeneratorLimit0	g_unusedGeneratorLimit0		sailing/WorldLocations.cpp: set to 36 on first use, never read in src/ (-1 until then)	thin
+global	g_unkGeneratorLimit1	g_unusedGeneratorLimit1		set to 43 with g_unusedGeneratorLimit0, never read	thin
+global	g_unkGeneratorLimit2	g_unusedGeneratorLimit2		set to 10 with g_unusedGeneratorLimit0, never read	thin
+global	g_unkHeading	g_sailingCameraHeading		sailing/SailingRender.cpp: eased by StepTurnRate (g_cameraTurnRate) towards the flagship's heading, the close camera orbits at it; SailingLoop.cpp sets it to the flagship's heading; FleetAndLandmarks turns the compass rose by it under GF_Unknown6	likely
+global	g_unkHudClickAction	g_hudClickAction		SailingLoop.cpp: compared with s_hudClickAttack / s_hudClickFlagship; nothing writes it	sure
+global	g_unkHudClickShip	g_hudClickShip		SailingLoop.cpp: MakeFlagship(it) when g_unkHudClickAction is the flagship action; nothing writes it	sure
+global	g_unkHunterGoneCue	g_hunterGoneCue		the sound handle of SCRIPT_PIRATE_HUNTER_GONE (AudioControl.cpp, CityQueries.cpp)	sure
+global	g_unkLandingSurfaceTypes	g_noLandingSurfaceTypes		sailing/LandingParty.cpp: IsSurfaceTypeAt list where the landing party cannot go ashore	likely
+global	g_unkLeaderSceneAnim	g_leaderScenePlayingAnim		town/TownScene.cpp UpdateLeaderScene / DrawLeaderSceneFrame: the animation playing (player model and leader); -1 before the first frame. g_leaderSceneAnimation (322734) is a different global, the requested next one	sure
+global	g_unkLeaderScenePrevAnim	g_leaderScenePrevAnim		town/TownScene.cpp UpdateLeaderScene: the animation before the playing one unless it was the idle; the merchant does not repeat it	sure
+global	g_unkLeaderSceneQueuedAnim	g_leaderSceneQueuedAnim		town/TownScene.cpp UpdateLeaderScene: the animation switched to next, -1 for none	sure
+global	g_unkMerchantSound	g_merchantSpeech		audio/SoundNames.cpp PlaySoundByName: the handle of every "MS_*" (merchant) line	sure
+global	g_unkMessageBoxAnchor	g_pendingScreenFlash		render/FrameRender.cpp RenderFrame: > 0 becomes the frame's flashDuration (StartScreenFlash) and is cleared; ui/MessageBox.cpp ShowMessageBox: < 0 is armed until the box is dismissed (negated), < -1000 flashes every frame (-x - 1000); lane statics named s_*BoxAnchor (Governor, TownLeaders, TownMenu, Tavern) are misnamed too	likely
+global	g_unkNearLandShipIndex	g_departureCity		holds a CITY index, not a ship: LandingParty.cpp:ReturnToMapAtCity sets it to the city the flagship is put back at; WorldClock resets it to -1 once g_unkPlayerLandDistance > 100; nothing in src reads it	thin
+global	g_unkNumberText	g_mapCellDebugText		sailing/MapCells.cpp: _itoa's buffer for the map cells' debug land count	sure
+global	g_unkNVisible	g_shipsInView		sailing/SailingRender.cpp's debug line "nVisible:@NUM"; sailing/MoveShip.cpp counts the ships with SF_UnkMission2 (in view); FleetAndLandmarks.cpp culls ships above s_maxShipsInView	sure
+global	g_unkOnlyShipToMove	g_onlyShipToMove		WorldClock.cpp: -1, else UpdateWorldShips moves only this ship; nothing in src sets it	sure
+global	g_unkPendingMessage	g_pendingMessage		game/CityQueries.cpp stores g_strBuffer with g_pendingMessageDelay = 3; sailing/SailingLoop.cpp shows it when the delay counts out, then clears it	sure
+global	g_unkPersistedValue	g_unusedSavedValue		game/SaveGame.cpp saves and loads it, sailing/WorldLocations.cpp zeroes it; nothing in src/ reads it	thin
+global	g_unkPlayerLandDistance	g_nearestTownDistance		sailing/MapCells.cpp keeps the flagship's smallest distance to a town (cityLocations, /20) with g_unkCityIndex1 the town; SailingLoop seeds it the same way. MoveShip: < 50 blocks (enter port), < 100 no sternway, < 120 +200 speed. A town distance, not land	sure
+global	g_unkPlayerXMed	g_battleOriginXPosMed		battle/BattleSetup.cpp: the flagship's position in med units at the battle's start; battle coordinates / 100 / 4 are offsets from it everywhere in battle/	sure
+global	g_unkPlayerYMed	g_battleOriginYPosMed		as g_battleOriginXPosMed	sure
+global	g_unkPrevTownSceneArg	g_prevTownMusicVariant		sailing/SailingRender.cpp: last frame's g_unkTownSceneArg, the town ambience restarts when it changes; g_unkTownSceneArg is the town music variant (audio/TownSounds.h), suggested new name g_townMusicVariant (not this fork's: keep the pair consistent)	likely
+global	g_unkQuestSiteCountdown	g_digProgress		sailing/LandingParty.cpp: counted up while the party digs; the dig finishes at s_digFrames and it is reset to 0; sailing/FleetAndLandmarks.cpp sets 499 at a quest site that is not dug and counts it down elsewhere; SailingLoop / SailingRender test it is 0	likely
+global	g_unkReefSound	g_reefSound		FleetAndLandmarks / BattleCannon: the handle of the reef-strike sound (BSND_Reef)	sure
+global	g_unkSailingReset16	g_unusedSailingReset		sailing/SailingRender.cpp: set to 16 twice per sailing frame next to g_unkBattleWindReset; nothing in src/ reads it (not provably unread: the image is not all transcribed)	thin
+global	g_unkSailSurfaceTypes	g_noSailSurfaceTypes		sailing/MoveShip.cpp, LandingParty.cpp: IsSurfaceTypeAt list where the flagship cannot sail	likely
+global	g_unkSceneDialogLine	g_leaderSceneDialogLine		town/TownScene.cpp BeginLeaderScene and scene/PlunderScene store -1; nothing in src/ reads it	thin
+global	g_unkSceneDialogState	g_leaderSceneIdleOverride		town/TownScene.cpp DrawLeaderSceneFrame: while the scene plays LEADER_ANIM_MERCHANT_IDLE the leader plays this animation instead; BeginLeaderScene and scene/PlunderScene store 0, nothing in src/ stores another value	thin
+global	g_unkSceneTicks	g_sceneAnimationTimeMs		town/TownScene.cpp UpdateLeaderScene: time into the leader's animation (scaled input-log ms - g_sceneTimeMs), passed to DrawLeaderSceneFrame; DISAGREES: scene/PlunderScene.cpp counts it up once per frame	likely
+global	g_unkSceneWaitMode	g_sceneEndsBoxWait		scene/TownInterior.cpp DrawTownSceneCharacters: nonzero, a character that has played its animation out ends the box's wait (g_messageBoxStartMs = 0); 2 also for looping animations (Tavern after a whisper); set 1 / 0 around ShowTavernBox and the governor's boxes	likely
+global	g_unkSeaLifeArg	g_unusedSeaLifeArg		sailing/SailingLoop.cpp passes its address to UpdateSeaLife, which does not read it	thin
+global	g_unkShipHeading	g_smoothedFlagshipHeading		SailingLoop.cpp sets it to the flagship's heading; SailingRender eases it toward it by 1/8 a frame; nothing else in src reads it	likely
+global	g_unkShipIndex1	g_nearestShip		MoveShip.cpp sets it with g_nearestShipDistance to the nearest approachable ship; SailingLoop's attack prompt and SailingRender's hails use it	sure
+global	g_unkShotSpeed	g_shotSpeeds		{8000, 6000, 6000} by shot type (round, chain, grape); a cannonball moves [type] * 4 / 8 per frame (ShipBattleCore, BattleCannon)	sure
+global	g_unkSMCalled	g_sailDirectionCalls		debug line "SMcalled:@NUM"; sailing/ShipNavigation.cpp:ChooseSailingDirection counts its calls; SailingRender decays it by 1/8	likely
+global	g_unkSMCalls	g_routeSearches		debug line "SMcalls:@NUM"; ShipNavigation.cpp counts the breadth-first route searches ChooseSailingDirection runs	likely
+global	g_unkSneak1	g_sneakVariant		sneak/: SneakAroundTown's variant argument (every caller passes 0); set: the other animation set, no torch flicker, guards pace faster and the crowd blocks walking	thin
+global	g_unkSneakDestination	g_sneakDestination		sneak/SneakAroundTown.cpp: -1 left town, 0 the Governor's mansion, 1 the tavern; game/GameState.cpp switches on it	sure
+global	g_unkStormXMed	g_stormXMed		sailing/SailingRender.cpp: [0] the storm (stormModel), [1..2] clouds (cloudModel), drifted downwind, reseeded around the flagship; *1000 of a cell (the "Med" unit); MoveShip/LandingParty measure the storm distance from [0]	sure
+global	g_unkStormYMed	g_stormYMed		as g_stormXMed	sure
+global	g_unkTargetShipIndex	g_battleEnemyShip		battle/BattleSetup.cpp sets it to the met ship; ShipBattleCore / BattleCannon / DuelIntro read the enemy's g_ships entry through it	sure
+global	g_unkTimeMs	g_sailingFrameMs		sailing/SailingLoop.cpp: = g_elapsedScaledInputLogTimeMs each sailing frame, debug text "time: @NUM ms"; MoveShip.cpp clamps it to the frame step; Dolphins / FleetAndLandmarks advance animations by it	likely
+global	g_unkTownSceneArg	g_townMusicVariant		audio/TownSounds.cpp PickTownMusicVariant: nation, + TOWN_MUSIC_SETTLEMENT / TOWN_MUSIC_POOR_COLONY; every QueuePlayMusic of town music passes it; sailing/SailingRender also uses it as the town ambience's variant near a town (sailing/MapCells sets it); gamesound.md:256 proposes this name	sure
+global	g_unkTownSceneText	g_townSceneDialogText		scene/TownInterior.cpp SetTownSceneText copies the next dialog box's text; DrawTownScene switches from walking to the dialog scene while it is non-empty and clears it	likely
+global	g_unkTownSceneTextSet	g_townSceneTextPending		scene/TownInterior.cpp SetTownSceneText's second argument; Governor/Tavern/CareerScreen/RetirementScreen store 1 with an empty text; nothing in src/ reads it	thin
+global	g_unkTradeCoinSound	g_tradeCoinSound		town/TradeScreen.cpp: sound s_tradeSoundCoins played / stopped while goods move	sure
+global	g_unkTradeSceneFloat	g_leaderSceneFlash		town/TownMenu.cpp sets 1.0 before a village's or mission's trade; town/TownScene.cpp UpdateLeaderScene hands it to g_unkMessageBoxAnchor (the screen flash) for one frame and clears it; TradeScreen tests > 0	likely
+global	g_unkWindSpeed	g_windSpeed		sailing/OverworldHud.cpp: = CalculateWindSpeed(flagship); battle/ShipBattleCore.cpp wanders it 4..20; heel and ship speed scale with it (BattleCannon, SailingRender)	sure
+global	g_unkZoomLevel	g_zoomLevel		input/Input.cpp: the mouse wheel and the pad triggers step it, clamped -13 (-18 pad) .. 10; sailing/SailingRender.cpp and battle/ShipBattleCore.cpp put the camera distance and near/far plane by it; ui/LogScreen.cpp, ui/StatusScreen.cpp, ui/MapScreen.cpp save it, zero it and read it as the wheel's scroll (uses agree: it is the wheel-driven zoom; screens borrow it as wheel input)	sure
+global	g_windowHeight2	g_hudHeight		as g_screenWidth, 480	likely
+global	g_windowHeight3	g_interfaceHeight		as g_interfaceWidth, 480	sure
+global	g_windowWidth2	g_hudWidth		platform/WinMain.cpp WinMain / SetResolution copy g_interfaceWidth into it; 849 uses lay out boxes, texts, bars by it (BattleCannon, Duel, ShipBattleCore, TextWrap); 640 always (NOTES 2026-11-13 u031); PIRATES_MODERN changes the height (NOTES)	likely
+global	g_windowWidth3	g_interfaceWidth		game/GameGlobals.cpp initialised 640; input/Input.cpp scales the cursor to it; DrawHudText / kHudQuad place at x - it / 2 (hud.md): the interface's fixed width	sure
+global	g_windowWidth4	g_frustumWindowWidth		platform/WinMain.cpp InitEngine / SetResolution / PediaPages: always set with g_windowWidth; the interface camera's frustum is width / it * 0.5 by height / it * 0.5 (the window width the frustums were built for)	likely
+global	g_worldTextCamera	g_worldTextHeading		sailing/SailingRender.cpp: = the close camera's heading (0 for the overhead camera); FleetAndLandmarks / MapCells / MoveShip turn world texts to it, MapCells derives the facing direction (>> 28)	sure
+global	gc_unkDistDivisor	g_mapViewScale		4 (reset to 4 by SailingLoop's PrepareSailing, so not a constant): divides map distances (MoveShip playerDistance), multiplies the storm radius, ship step, model and label sizes, and the cells DrawMapCells draws (scale * span / 2)	likely
+global	kCursorX	g_cursorX		input/Input.cpp FilterInputMessage: LOWORD(lParam) * g_interfaceWidth / g_windowWidth; clamped 0..interface width; the mouse in 640x480 interface units (Input.h)	sure
+global	kCursorY	g_cursorY		input/Input.cpp FilterInputMessage: as g_cursorX for y	sure
+global	kDue	g_lastSailingEventFrame		sailing/SailingLoop.cpp: set to g_sailingFrameCount when something happens (ship hailed, city near, key 'a', landing party, arrival); OfferCourseToNearestPorts fires when the count passes (difficulty+1)*500 frames beyond it and pushes it 250 ahead	likely
+global	kRegionId	g_clickRegionIds		input/Input.h AddClickRegion stores the id; RemoveClickRegion / HitTestClickRegions	sure
+global	kRegionN	g_clickRegionCount		input/Input.h AddClickRegion: i = count++; Input.cpp HitTestClickRegions loops i < it	sure
+global	kRegionX0	g_clickRegionX0		input/Input.h: a region is [x0, x1) x [y0, y1) in interface units	sure
+global	kRegionX1	g_clickRegionX1		input/Input.h: as g_clickRegionX0	sure
+global	kRegionY0	g_clickRegionY0		input/Input.h: as g_clickRegionX0	sure
+global	kRegionY1	g_clickRegionY1		input/Input.h: as g_clickRegionX0	sure
+global	kTick	g_sailingFrameCount		sailing/SailingLoop.cpp PlayCareer/SailingLoop: ++ each unpaused sailing frame (and in the warm-up loop), 0 for a new game (GameState.cpp), saved (SaveGame.cpp); throttles by & 7/15/31 everywhere in sailing/	sure
+global	kUiCamera	g_spInterfaceCamera		platform/WinMain.cpp InitEngine: new GameCamera whose scene is g_spInterfaceRoot, frustum from the interface plane; FrameRender DrawScene's SCREEN_DRAW_INTERFACE pass	sure
+global	MOUSE_MODE	g_clickButton		input/Input.cpp GetRawInput: s_mouseClick latched; 1 left, 2 right, 4 middle, 0 no click (Input.h); duel/Duel.cpp tests == 2 and & 4	sure
+global	PlayerColorTex	g_spPlayerColorTexture		NiPointer<NiTexture>; render/HudDraw.cpp RefreshPlayerSkin: the "ship_playercolor_*" texture's replacement (NOTES RefreshPlayerSkin: never stored in the image)	sure
+global	PlayerFlagTex	g_spPlayerFlagTexture		NiPointer<NiTexture>; RefreshPlayerSkin puts it on the flag; CityEconomy loads CustomFlag into it	sure
+global	PlayerSailLrgTex	g_spPlayerSailLargeTexture		NiPointer<NiTexture>; RefreshPlayerSkin puts it on the large sails; CityEconomy loads CustomSail into it	sure
+global	PlayerSailSmlTex	g_spPlayerSailSmallTexture		NiPointer<NiTexture>; RefreshPlayerSkin puts it on the small sails	sure
+global	WorldLabelManager	g_pDefaultFont		FFont* made by InitEngine; render/HudDraw.cpp DrawHudText and DrawWorldText fall back to it when font is NULL (fonts.md:40, hud.md:77); the database's name	sure
+function	InitUnkGeneratorLimits	InitUnusedGeneratorLimits		sailing/WorldLocations.cpp file-local inline that sets the three	thin
+function	kHudModel	DrawHudModel		render/SceneModel.h: draws the model on the HUD at (x, y), size percent, rotation degrees; returns the copy drawn [sym ?kHudModel@@YAPAVSceneModel@@PAV1@HHMM@Z -> ?DrawHudModel@@YAPAVSceneModel@@PAV1@HHMM@Z]	sure
+function	kHudQuad	DrawHudQuad		render/HudDraw.h: draws a texture rectangle into the interface rectangle, returns the NiTriStrips quad attached for the frame; DrawHudImage is its by-name wrapper [sym ?kHudQuad@@YAPAVNiTriStrips@@PAVNiTexture@@HHHHHHHHIH@Z -> ?DrawHudQuad@@YAPAVNiTriStrips@@PAVNiTexture@@HHHHHHHHIH@Z]	sure
+function	kKeypad	DrawKeypad		sailing/SailingLoop.h: draws the keypad at the bottom right (minimised or its nine keys with help texts), adds the keys' click regions, sets g_hudHoverId [sym ?kKeypad@@YAIIII@Z -> ?DrawKeypad@@YAIIII@Z]	sure
+alias	g_bUnkFencingSword	g_bTalkLikeAPirateDay		alias of g_bTalkLikeAPirateDay (GameGlobals.h, TODO(handoff)); its one use, duel/Duel.cpp, takes the real name and the alias line is deleted	sure
+alias	g_pUnkCameraController	g_pLandscapeManager		the tree already calls it g_pLandscapeManager (checks/names/u086.tsv); LandscapeManager* (terrain/LandscapeConfig.h); battle.md:47-49 and land.md:44 already call it g_pLandscape	sure
+alias	g_pUnkOverlayNode	g_pInterfaceRoot		menu/IntroScene.h raw alias of 4ea008, already declared as g_pInterfaceRoot (NiNode*) in GameGlobals.h: same type, delete the IntroScene.h declaration (expected collision)	sure
+alias	GetElapsedMs	GetElapsedTimeMs		game/GameGlobals.h: forwarder (int)GetElapsedTimeMs(); no caller left in src/ and no claim: delete the inline instead of renaming (the rename would redefine GetElapsedTimeMs) [sym none]	sure
+alias	TC_HalfMonth	(TICKS_PER_MONTH / 2)		rename to an expression: 1 use (game/ShipSpawn) (the enumerator is deleted)	sure
+alias	TC_OneTenthMonth	(TICKS_PER_MONTH / 10)		rename to an expression: 1 use (sailing/MoveShip) (the enumerator is deleted)	sure
+alias	TC_OneThirdMonth	(TICKS_PER_MONTH / 3)		rename to an expression: 1 use (game/ShipSpawn) (the enumerator is deleted)	sure
+alias	TC_TicksPerMonth	TICKS_PER_MONTH		rename (enumerator -> constant): 3 uses (game/MonthlyUpdate, game/SaveGame x2); eTimeConst is a list of constants, not an enumeration, and its TC_ prefix clashes with town/TownGossip.h's TC_None / TC_Person / TC_Leave (the enumerator is deleted)	sure
+alias	TC_TicksPerTwoMonths	(2 * TICKS_PER_MONTH)		rename to an expression: 1 use (game/ShipSpawn) (the enumerator is deleted)	sure
+alias	TC_TicksPerYear	(12 * TICKS_PER_MONTH)		rename: 1 use (game/MonthlyUpdate) (the enumerator is deleted)	sure
+addenum		MT_Any = -1	eMissionType	the filter value of GetClosestCityMission and friends: any mission type (notes_F); needed by the (eMissionType)-1 rewrite	sure
+addenum		NAT_None = -1	eNation	no nation (quest/Missions.cpp); needed by the (eNation)-1 rewrite	likely
+addenum		NM_All = -1	eNationMask	every nation, GetClosestCity's filter (notes_F); needed by the (eNationMask)-1 rewrite	sure
+addenum		TPF_None = 0	eTopPirateFlags	no flags (game/GameState.cpp); needed by the (eTopPirateFlags)0 rewrite	sure
+addenum		V_None = -1	eVillain	no villain: an ordinary duel (notes_F); needed by the (eVillain)-1 rewrite	sure
+rewrite	(eFileFlags)0	FF_None		FF_None = 0 already exists (eFileFlags); core/AssetIndex, CsvTable, IniFile, StringTable open files with no flags (notes_F)	sure
+rewrite	(eMissionType)-1	MT_Any		MT_Any is added by its addenum row: the "any type" filter of quest/Missions GetClosestCityMission (Governor, Tavern, TownGossip pass it) (notes_F)	sure
+rewrite	(eNation)-1	NAT_None		NAT_None is added by its addenum row: quest/Missions.cpp no nation (notes_F)	likely
+rewrite	(eNationMask)-1	NM_All		NM_All is added by its addenum row: every nation, GetClosestCity's filter (game/EventLog) (notes_F)	sure
+rewrite	(eTopPirateFlags)0	TPF_None		TPF_None is added by its addenum row: game/GameState.cpp clears a top pirate's flags (notes_F)	sure
+rewrite	(eVillain)-1	V_None		V_None is added by its addenum row: an ordinary duel, no villain (game/GameState, town/Governor, town/Tavern) (notes_F)	sure
+constant	0x20000000	ANGLE_EIGHTH_TURN	core/Angles.h	6 file-local copies (s_heading45, s_landmarkHeading45, s_shotEighthTurn, s_sneakAngle45, s_cannonFortyFiveDegrees, HEADING_EIGHTH); LEADER_CAMERA_FOV is a use of it	sure
+constant	0x40000000	ANGLE_QUARTER_TURN	core/Angles.h	56 sites in 34 files; 18 file-local copies (s_heading90, s_quarterTurn, s_cannonQuarterTurn, QUARTER_TURN x2, SNEAK_QUARTER_TURN, HEADING_QUARTER, ...); not this: HUD_ALIGN_WRAP, s_fleetTextWrap, s_statusTextWrap (a text-align bit)	sure
+constant	0x80000000	ANGLE_HALF_TURN	core/Angles.h	(int)0x80000000; 13 file-local copies (s_heading180, s_battleHalfTurn, SNEAK_HALF_TURN, ...) + ~15 inline sites; not this: cpu_gate's __cpuid leaf, s_landShade / s_routeTitleShade / text colours (0x80000000 ARGB)	sure
+constant	0xb60b60	ANGLE_DEGREES(1)	core/Angles.h	#define ANGLE_DEGREES(d) ((int)((d) * (4294967296.0 / 360.0))) reproduces every literal (1 = 0xb60b60, 5 = 0x38e38e3, 10 = 0x71c71c7, 20 = 0xe38e38e; checked with cl 13.10 in enum and case labels): 0xb60b60 9 sites, 0x38e38e3 11, 0x71c71c7 7, 0xe38e38e 6, across 17 files, ~20 of them file-local s_*Degree(s) copies	sure
+constant	0xc0000000	ANGLE_THREE_QUARTER_TURN	core/Angles.h	(int)0xc0000000; 4 file-local copies (s_heading270, s_landmarkHeading270, s_cellsHeading270, s_headingThreeQuarterTurn) + Duel/Angles inline; not this: DrawWorldText colour in FleetAndLandmarks	sure
+constant	119304647	ANGLE_DEGREES(10)	core/Angles.h	replaces eConst::C_TurnRateToHeading (0 uses outside GameTypes.h; its C_ prefix clashes with eCity); 0x71c71c7 is the same number	sure
+constant	2.0 * 3.14159265358979323846 / 4294967296.0	ANGLE_UNITS_TO_RADIANS	core/Angles.h	BINARY_ANGLE_TO_RADIANS twice (render/Water, render/WaterSparkle, 11 uses), s_duelRadiansPerAngle (duel/DuelIntro), binaryAngleToRadians (scene/TownInterior); HeadingToRadians in core/Angles.h already spells it inline	sure
+constant	29	DIRECTION_ANGLE_SHIFT	core/Angles.h	eDirection << 29 is its heading (8 directions to a turn): 22 sites in 9 files; a helper DirectionToHeading(dir) exists as game/ShipSpawn.cpp:25 'return direction << 29' — make that the shared inline instead of a shift constant	likely
+constant	4294967296.0 / 360.0	ANGLE_UNITS_PER_DEGREE	core/Angles.h	exists in core/MathUtil.h (7 uses); 9 more file-local #defines of the same double: MAP_HEADING_PER_DEGREE, CELLS_HEADING_PER_DEGREE, STAGE_ANGLE_PER_DEGREE, DUEL_ANGLE_PER_DEGREE, LANDMARK_ANGLE_PER_DEGREE, BINARY_ANGLE_PER_DEGREE, RENDER_HEADING_PER_DEGREE, s_battleDegreesToAngle (~35 uses); move it to core/Angles.h	sure
+constant	1000	MED_PER_LO	game/GameTypes.h	~270 of 435 lines with 1000 in 40+ files are lo<->med or med<->hi scaling (xPosHi / 1000, xPosLo * 1000, (med + 500) / 1000); local copies s_medPerLo (ui/MapScreen), s_landingMedPerCell, s_sailingUnitsPerMed, s_landscapeMapCellSize; the other ~165 are ms, gold, sneak/land cells (own constants)	sure
+constant	1000	HI_PER_MED	game/GameTypes.h	same scaling one level up (ships' xPosHi / 1000 -> med); local copies s_hiPerMed (game/MonthlyUpdate, ui/MapScreen), s_landingHiPerMed; which of the two a site is follows from its operands' Lo/Med/Hi suffixes	sure
+constant	1000	EVENT_LOG_CAPACITY	game/GameTypes.h	exists in game/EventLog.h; g_eventLog[1000] cannot see it: move	sure
+constant	1000000	HI_PER_LO	game/GameTypes.h	15 of 25 sites in 8 files (xPosLo * 1000000, xPosHi / 1000000; and every xPosHi / 1000 / 1000 pair); local copies s_hiPerLo, s_missionHiPerLo, s_deliveryHiPerLo, s_landingHiPerCell; others: thread semaphore max, -1000000 'none' camera, 1000000 battle range	sure
+constant	128	CITY_COUNT	game/GameTypes.h	exists in game/GameState.h (29 uses); move so the 7 city tables in GameGlobals.h (g_cities, g_cityStats, g_cityLocations, g_defaultCityStats, g_unkCityTimes, g_cityNames) can be declared with it	sure
+constant	135366	MAP_CELL_COUNT	game/GameTypes.h	14 sites (7 map arrays in GameGlobals.h + .cpp) = MAP_WIDTH * MAP_HEIGHT (462 * 293); MAP_WIDTH / MAP_HEIGHT already exist in game/GameState.h (99 + 21 uses) and move with it	sure
+constant	192	CANNON_BALL_COUNT	game/GameTypes.h	g_cannonBalls[192] = BATTLE_SHIP_COUNT * CANNONBALLS_PER_SHIP (battle/ShipBattleCore.h has CANNONBALLS_PER_SHIP = 24): write the product	sure
+constant	256	SHIP_COUNT	game/GameTypes.h	exists in game/ShipSpawn.h (22 uses, 9 files); GameGlobals.h g_ships[256] and g_shipWakeAges[256] cannot see it (ShipSpawn.h includes GameGlobals.h): move it; 256 elsewhere (91 sites) is buffers, colours, byte ranges	sure
+constant	256	OLD_EVENT_LOG_SIZE	game/GameTypes.h	g_oldEventLog[256] (GameGlobals.h/.cpp)	likely
+constant	27	SHIP_TYPE_COUNT	game/GameTypes.h	= ST_TreasureGalleon + 1; g_shipTypes[27] (GameGlobals.h/.cpp)	sure
+constant	3	SHIP_TIERS	game/GameTypes.h	SHIP_TYPE_COUNT / SHIP_KINDS; type / SHIP_KINDS is the tier (battle/ShipBattleCore, sailing/SailingRender, town/Shipwright)	likely
+constant	44	MAJOR_CITY_COUNT	game/GameTypes.h	exists in game/GameState.h (74 uses, 24 files); duplicated as MAP_LABEL_CITIES = 44 (ui/MapScreen.h, 2 uses): replace that one	sure
+constant	47	FIXED_PLACE_COUNT	game/GameTypes.h	= C_Europe2 + 1 (eCity's values): s_fixedPlaces = 47 (sailing/WorldLocations), s_mapSiteFirst = 47 (ui/MapScreen) and the GameGlobals tables; write as C_Europe2 + 1	likely
+constant	500	MED_PER_LO / 2	game/GameTypes.h	the rounding half in (med + 500) / 1000 and (hi / 1000 + 500) / 1000: 9 sites in 5 files; write the expression, not a new name	sure
+constant	6000	TICKS_PER_MONTH	game/GameTypes.h	exists in game/GameState.h (25 uses, 13 files) AND as TC_TicksPerMonth (eTimeConst, 3 uses): one of them goes; keep TICKS_PER_MONTH, see the TC_ rows	sure
+constant	64	MISSION_COUNT	game/GameTypes.h	exists in quest/Missions.h (4 uses); g_missions[64] in GameGlobals.h cannot see it: move; also DELIVERY_MISSION_COUNT = 16 and VILLAIN_QUEST_COUNT = 32 (quest/VillainQuests.h) for g_deliveryMissions[16], g_villainQuests[32]	sure
+constant	72000	TICKS_PER_YEAR	game/GameTypes.h	= 12 * TICKS_PER_MONTH; replaces TC_TicksPerYear (1 use, game/MonthlyUpdate)	sure
+constant	8	FLEET_SIZE	game/GameTypes.h	exists in game/GameState.h (95 uses, 23 files); move with the others	sure
+constant	8	BATTLE_SHIP_COUNT	game/GameTypes.h	g_battleShips[8]; battle code loops it by name-less 8	likely
+constant	8	NATION_SLOTS	game/GameTypes.h	per-nation tables are 8 wide (eNation's 7 + the settlements' 'set' in g_nationCodes): g_warPeace[a * 8 + b] 32 sites in 11 files, favorWithNations[8], promotions[8], promotionCities[8], g_nationCodes[8]; better still retype g_warPeace as [NATION_SLOTS][NATION_SLOTS] (same layout)	likely
+constant	9	SHIP_KINDS	game/GameTypes.h	exists in battle/BattleShipMotion.h (29 uses, 11 files incl. sailing/ and render/ which include a battle header for it): move next to eShipType as ST_Pinnace - ST_WarCanoe; 8 sites still literal (% 9 / / 9 on a ship type: game/ShipSpawn x2, quest/VillainQuests, sailing/FleetAndLandmarks x4, sailing/MoveShip)	sure
+constant	31	FRAME_MS	platform/WinMain.h	the frame limiter's minimum frame: ((g_gameFlags & GF_Unknown5) ? 100/120 : 31) in battle/ShipBattleCore and duel/Duel, s_sailingFrameMs = 31 (sailing/SailingLoop); the 30 ms frames of land battle / town interior / sneak (s_landFrameMs, TOWN_FRAME_MS, s_sneakFrameMs) are a different value and stay theirs	likely
+constant	16.0f / 9.0f	WIDESCREEN_ASPECT	render/GameCamera.h	g_bWidescreen ? 16.0f / 9.0f : 4.0f / 3.0f in 7 files (16 sites; render/SceneLighting x5): also STANDARD_ASPECT = 4.0f / 3.0f, or one inline GetScreenAspect() (the widescreen feature will want the one place)	sure
+constant	4.0f / 3.0f	STANDARD_ASPECT	render/GameCamera.h	as WIDESCREEN_ASPECT	sure
+constant	1024	DESIGN_WIDTH	render/HudDraw.h	the 1024 x 768 the interface art and sizes are made for: g_windowWidth * size / 1024 in 9 sites / 8 files (HudDraw.h says 'Text sizes are percentages scaled by g_windowWidth / 1024'); 1024 x 768 backdrops in 14 files (kHudQuad(backdrop, 0, 0, 1024, 768, ...), BACKDROP_WIDTH, PLUNDER_BACKDROP_WIDTH, LEADER_BACKDROP_WIDTH, s_titleScreenWidth, s_introBackgroundWidth, textureWidth = 1024); not this: char buffers [1024], g_pathQueue[1024], 1024 x 1024 textures	sure
+constant	480	LAYOUT_HEIGHT	render/HudDraw.h	as LAYOUT_WIDTH: 4 sites in 3 files	likely
+constant	640	LAYOUT_WIDTH	render/HudDraw.h	the 640 x 480 space menu layouts are given in: x * 1024 / 640, y * 768 / 480 (menu/PauseMenu, town/TradeScreen x2, ui/FleetStatusScreen); g_windowWidth3 / g_windowHeight3 start as 640 / 480; not this: s_mapImageHeight, g_interfaceCameraDistance, the OptionsMenu minimum mode width (coincident)	likely
+constant	768	DESIGN_HEIGHT	render/HudDraw.h	the backdrops' height: 21 sites in 15 files, all this meaning (the file-local *_BACKDROP_HEIGHT, s_*Height = 768 copies go)	sure

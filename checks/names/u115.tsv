@@ -1,0 +1,79 @@
+104990	func	??0FAnimation@@QAE@XZ	body: the lists, the event-code map (37 buckets), the shared sequence and .kfm caches made on first use; FxWidget does new(0x8c)	FUN_00504990
+104b10	func	??1FAnimation@@QAE@XZ	body: drops its tag-handler entries, Unload, the members	FUN_00504b10
+104c40	func	?ReleaseCaches@FAnimation@@SAXXZ	body: "ERROR: %s still in sequence map, refCnt=%d"; called by the renderer's shutdown	FUN_00504c40
+104db0	func	?ClearMorphs@FAnimation@@QAEXXZ	body: RemoveHead / delete on the list at +0x44 (this in EBX)	FUN_00504db0
+104e00	func	?Unload@FAnimation@@QAEXXZ	body: DeactivateAll, RemoveAllSequences, frees the three paths (this in EAX)	FUN_00504e00
+104e80	func	?ClearSequences@FAnimation@@QAEXXZ	body: empties the three sequence lists and the event-code map (this in EAX)	FUN_00504e80
+104fa0	func	?ReleaseCachedSequences@FAnimation@@QAEXXZ	body: removes a .kf from the cache when the cache and this are its last holders	FUN_00504fa0
+1050f0	func	?Load@FAnimation@@QAEXPBD_N1@Z	body: the .kfm (path in EAX), the ".Time" file's MORPH group, the model and .kf paths from the tool's default paths	FUN_005050f0
+1053b0	func	?GetKFMTool@FAnimation@@SAPAVNiKFMTool@@PBD@Z	body: the .kfm cache: new NiKFMTool, StreamFile (path in EAX)	FUN_005053b0
+105420	func	?SetTarget@FAnimation@@QAEXPAVNiAVObject@@@Z	body: new NiControllerManager(root), AddSequences, SetGlobalTransform(IDENTITY, ZERO) (this in EDI)	FUN_00505420
+1054a0	func	?LoadSequences@FAnimation@@QAEXXZ	body: "Can't create animation sequence from file %s"; clones each cached sequence; adds the -1 sequence	FUN_005054a0
+105760	func	?FinishOverlayMorph@FAnimation@@QAEXI@Z	body: deactivates the morph's target and blends back to its source (this in EDI, code in EDX)	FUN_00505760
+105820	func	?Stop@FAnimation@@QAEXI@Z	body: deactivates the active sequence of the code, or ends the morph into it (this in EAX, code in ECX)	FUN_00505820
+105920	func	?StopAll@FAnimation@@QAE_NXZ	body: Stop for 0..count-1 of the .kfm's event codes (this in EDI); u031's StopAll	FUN_00505920
+105990	func	?ClearQueue@FAnimation@@QAEXH@Z	body: removes the queued sequences of the layer, all for -1 (this in EAX, layer in EBX)	FUN_00505990
+1059e0	func	?Update@FAnimation@@QAEXM_N@Z	body: "FAnimation::Update" profile record; finished sequences, ended morphs, the queue, the pending list	FUN_005059e0
+105ed0	func	?Activate@FAnimation@@QAEXPAUFAnimSequence@@_N@Z	body: frequency and phase onto the controllers, ActivateSequence(priority = layer), into the active list (sequence in EDI, this in EBX)	FUN_00505ed0
+105fc0	func	?Queue@FAnimation@@QAEXIMHMM@Z	body: onto the list at +0x14 (this in EAX, code in EBX); u116's FUN_00505fc0	FUN_00505fc0
+106040	func	?Play@FAnimation@@QAEXIMHMM@Z	body: onto the pending list unless already playing; layer >= 1000 is an overlay (this in EAX)	FUN_00506040
+106130	func	?CreateSequence@FAnimation@@QAEPAUFAnimSequence@@IV?$NiPointer@VNiControllerSequence@@@@@Z	body: new 0x28-byte record, "MORPH%d" from the .Time file, length, LOOP flag (code in EAX)	FUN_00506130
+106220	func	?StartMorph@FAnimation@@QAEXPAUFAnimSequence@@0@Z	body: the .kfm's transition type / duration / text keys; Morph, or Blend for blend transitions (this in EAX, from in EBX)	FUN_00506220
+1063d0	func	?EndMorph@FAnimation@@QAEXPAUFAnimMorph@@@Z	body: StopMorph or StopBlend, removes and deletes the morph (this in EDI)	FUN_005063d0
+106440	func	?GetActiveSequence@FAnimation@@QAEIH@Z	body: the active or morph-target code of the layer, -1 (this in EAX, layer in EDX); u116's GetActiveSequence	GetActiveSequence
+106490	func	?AddSequences@FAnimation@@QAEXXZ	body: AddSequence for every record with a sequence	FUN_00506490
+106af0	func	?GetSequenceTime@FAnimation@@SAMPAVNiControllerSequence@@@Z	body: the last time of the controller with its target's highest priority (FindHighestPriority), else the reference controller's	FUN_00506af0
+106b80	func	?SetSequencePhase@FAnimation@@SAXPAVNiControllerSequence@@M@Z	body: SetPhase on every controller (sequence in EDX)	FUN_00506b80
+104ad0	func	??_G?$NiTPointerList@PAUFAnimSequence@@@@UAEPAXI@Z	engine template: vtable 31131c slot 0	FUN_00504ad0
+104af0	func	??_G?$NiTPointerList@PAUFAnimMorph@@@@UAEPAXI@Z	engine template: vtable 311328 slot 0	FUN_00504af0
+106bb0	func	??1?$NiTPointerList@PAUFAnimMorph@@@@UAE@XZ	engine template: RemoveAll through DeleteItem, then the NiTListBase vtable 311248	FUN_00506bb0
+106bf0	func	??1?$NiTPointerList@PAUFAnimSequence@@@@UAE@XZ	engine template: the same for vtable 31131c (base 31123c)	FUN_00506bf0
+106520	func	?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@@@QAEXXZ	engine template NiTListBase::RemoveAll (list in EDI); u079 calls it on m_queue	FUN_00506520
+106550	func	?GetAt@?$NiTMapBase@V?$DFALL@V?$NiPointer@VNiControllerSequence@@@@@@PBDV?$NiPointer@VNiControllerSequence@@@@@@QBE_NPBDAAV?$NiPointer@VNiControllerSequence@@@@@Z	engine template: GetAt of a map with smart-pointer values (map in EDI); u083 / u084 use the same body	FUN_00506550
+1065b0	func	?GetFirstPos@?$NiTMapBase@V?$DFALL@V?$NiPointer@VNiControllerSequence@@@@@@PBDV?$NiPointer@VNiControllerSequence@@@@@@QBEPAXXZ	engine template	GetFirstPos
+1065e0	func	?GetNext@?$NiTMapBase@V?$DFALL@V?$NiPointer@VNiControllerSequence@@@@@@PBDV?$NiPointer@VNiControllerSequence@@@@@@QBEXAAPAXAAPBDAAV?$NiPointer@VNiControllerSequence@@@@@Z	engine template: GetNext with a smart-pointer value (map in EBX)	FUN_005065e0
+106660	func	?DeleteItem@?$NiTMap@PBDV?$NiPointer@VNiControllerSequence@@@@@@UAEXPAV?$NiTMapItem@PBDV?$NiPointer@VNiControllerSequence@@@@@@@Z	engine template: releases the value, deletes the item	FUN_00506660
+1066b0	func	??1?$NiTStringTemplateMap@V?$NiTMap@PBDV?$NiPointer@VNiControllerSequence@@@@@@@@V?$NiPointer@VNiControllerSequence@@@@@@UAE@XZ	engine template: the sequence cache's destructor (vtables 3112e4, 311300, 3112c8)	FUN_005066b0
+106730	func	??0?$NiTStringMap@V?$NiPointer@VNiControllerSequence@@@@@@QAE@I_N@Z	engine template (hash size in EAX, bCopy pushed)	FUN_00506730
+106780	func	??1?$NiTStringTemplateMap@V?$NiTMap@PBDPAVNiKFMTool@@@@PAVNiKFMTool@@@@UAE@XZ	engine template: the .kfm cache's destructor (vtables 311290, 3112ac, 311334)	FUN_00506780
+106800	func	??0?$NiTStringMap@PAVNiKFMTool@@@@QAE@I_N@Z	engine template (hash size in EAX, bCopy pushed)	FUN_00506800
+106850	func	??_G?$NiTMapBase@V?$DFALL@V?$NiPointer@VNiControllerSequence@@@@@@PBDV?$NiPointer@VNiControllerSequence@@@@@@UAEPAXI@Z	engine template: vtable 3112c8 slot 0	FUN_00506850
+106890	func	??_G?$NiTMap@PBDV?$NiPointer@VNiControllerSequence@@@@@@UAEPAXI@Z	engine template: vtable 311300 slot 0	FUN_00506890
+1068d0	func	??_G?$NiTStringMap@V?$NiPointer@VNiControllerSequence@@@@@@UAEPAXI@Z	engine template: vtable 3112e4 slot 0	FUN_005068d0
+1068f0	func	??_G?$NiTMapBase@V?$DFALL@PAVNiKFMTool@@@@PBDPAVNiKFMTool@@@@UAEPAXI@Z	engine template: vtable 311334 slot 0	FUN_005068f0
+106930	func	??_G?$NiTMap@PBDPAVNiKFMTool@@@@UAEPAXI@Z	engine template: vtable 3112ac slot 0	FUN_00506930
+106970	func	??_G?$NiTStringMap@PAVNiKFMTool@@@@UAEPAXI@Z	engine template: vtable 311290 slot 0	FUN_00506970
+106990	func	??_G?$NiTArray@PAX@@UAEPAXI@Z	engine template: vtable 31128c slot 0 (FAnimation +0x6c; element type not known)	FUN_00506990
+1069c0	func	??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUFAnimSequence@@@@UAEPAXI@Z	engine template: vtable 311254 slot 0	FUN_005069c0
+106a00	func	??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAUFAnimMorph@@@@MAEPAXI@Z	engine template: vtable 311248 slot 0	FUN_00506a00
+106a20	func	??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@@@MAEPAXI@Z	engine template: vtable 31123c slot 0	FUN_00506a20
+106a40	func	??_G?$NiTPointerMap@IPAUFAnimSequence@@@@UAEPAXI@Z	engine template: vtable 311270 slot 0 (FAnimation +0x5c)	FUN_00506a40
+11bfc0	func	?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUFAnimSequence@@@@QBE_NIAAPAUFAnimSequence@@@Z	engine template NiTMapBase::GetAt, one body for every 4-byte map	map_strint_lookup
+11bfc0	func	?GetAt@?$NiTMapBase@V?$DFALL@PAVNiKFMTool@@@@PBDPAVNiKFMTool@@@@QBE_NPBDAAPAVNiKFMTool@@@Z	the same body	map_strint_lookup
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUFAnimSequence@@@@QAEXIPAUFAnimSequence@@@Z	engine template NiTMapBase::SetAt, one body for every 4-byte map	FUN_00524e90
+124e90	func	?SetAt@?$NiTMapBase@V?$DFALL@PAVNiKFMTool@@@@PBDPAVNiKFMTool@@@@QAEXPBDPAVNiKFMTool@@@Z	the same body	FUN_00524e90
+ed8f0	func	?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUFAnimSequence@@@@QAE_NI@Z	engine template NiTMapBase::RemoveAt (map in ESI)	FUN_004ed8f0
+ed8f0	func	?RemoveAt@?$NiTMapBase@V?$DFALL@V?$NiPointer@VNiControllerSequence@@@@@@PBDV?$NiPointer@VNiControllerSequence@@@@@@QAE_NPBD@Z	the same body	FUN_004ed8f0
+c2510	func	?SetAt@?$NiTMapBase@V?$DFALL@V?$NiPointer@VNiControllerSequence@@@@@@PBDV?$NiPointer@VNiControllerSequence@@@@@@QAEXPBDV?$NiPointer@VNiControllerSequence@@@@@Z	engine template: SetAt of a map with smart-pointer values (u086's range)	FUN_004c2510
+117f90	func	?RemovePos@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@@@QAEPAUFAnimSequence@@AAPAX@Z	engine template NiTPointerListBase::RemovePos (list in ESI, iterator in ECX), one body for pointer lists	FUN_00517f90
+117f90	func	?RemovePos@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUFAnimMorph@@@@QAEPAUFAnimMorph@@AAPAX@Z	the same body	FUN_00517f90
+11a480	func	?AddTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@@@QAEXABQAUFAnimSequence@@@Z	engine template NiTPointerListBase::AddTail (list in ESI)	FUN_0051a480
+100b50	func	?Remove@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@@@QAEPAUFAnimSequence@@ABQAU2@@Z	engine template NiTPointerListBase::Remove (list in EAX, element pointer in EBX)	FUN_00500b50
+100b50	func	?Remove@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUFAnimMorph@@@@QAEPAUFAnimMorph@@ABQAU2@@Z	the same body	FUN_00500b50
+173b40	func	?Blend@NiControllerManager@@QAE_NPAVNiControllerSequence@@PBDMH0@Z	engine: forwards to the sequence (570f30)	FUN_00573b40
+173b80	func	?StopBlend@NiControllerManager@@QAE_NPAVNiControllerSequence@@@Z	engine: forwards to the sequence (56fce0)	FUN_00573b80
+173bb0	func	?StopMorph@NiControllerManager@@QAE_NPAVNiControllerSequence@@0@Z	engine	NiControllerManager::StopMorph
+1716a0	func	??0NiKFMTool@@QAE@_N@Z	engine	NiKFMTool::NiKFMTool
+174480	func	??0NiControllerManager@@QAE@PAVNiAVObject@@@Z	engine	NiControllerManager::NiControllerManager
+171a60	func	?GetName@NiKFMTool@@QBE?AW4KFM_RC@1@IAAPBD@Z	engine	NiKFMTool::GetName
+171140	func	?CreateSequenceFromFile@NiControllerSequence@@SA?AV?$NiPointer@VNiControllerSequence@@@@PBDI@Z	engine	NiControllerSequence::CreateSequenceFromFile
+124b10	func	?ProcessTags@FAnimTagHandler@@QAEXPAVFAnimation@@M@Z	u129's: called by FAnimation::Update with (handler, animation, time) pushed; provisional name	FUN_00524b10
+124d90	func	?Invalidate@FAnimTagHandler@@QAEXPAUFAnimSequence@@@Z	u129's: "Attempt to invalidate cache for uncached animation"; the sequence in EAX, the handler pushed	FUN_00524d90
+4cad14	data	?ms_pSequences@FAnimation@@2PAV?$NiTStringMap@V?$NiPointer@VNiControllerSequence@@@@@@A	the .kf cache: "still in sequence map" in ReleaseCaches	DAT_008cad14
+4cad18	data	?ms_pKFMTools@FAnimation@@2PAV?$NiTStringMap@PAVNiKFMTool@@@@A	the .kfm cache (GetKFMTool)	INT_008cad18
+4cad1c	data	?g_pAnimTagHandler@@3PAVFAnimTagHandler@@A	the FAnimTagHandler (its remarks' group); FAnimation tests it before every call	PTR_008cad1c
+3275d4	data	?ms_eCopyType@NiObjectNET@@1W4CopyType@1@A	engine: set to COPY_EXACT before each sequence clone	INT_007275d4
+4ee070	data	?s_profile@?1??Update@FAnimation@@QAEXM_N@Z@4UProfileRecord@@A	"FAnimation::Update"	DAT_008ee070
+4ee1a0	data	?$S1@?1??Update@FAnimation@@QAEXM_N@Z@4IA	the guard of FAnimation::Update's static	DAT_008ee1a0
+2c2830	data	?NI_INFINITY@@3MB	engine: FLT_MAX; StartMorph negates it for the blend target's offset	DAT_006c2830
+e6420	func	?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUFAnimSequence@@@@QAEXXZ	engine template NiTMapBase::RemoveAll, one body for every map	stringint_map_clear

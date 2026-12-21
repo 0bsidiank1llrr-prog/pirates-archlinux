@@ -1,0 +1,7 @@
+#symbol	rva	note
+?CreateSpecialItemModel@@YA?AV?$NiPointer@VSceneModel@@@@H@Z	2e900	u018
+?CreatePortraitModel@@YA?AV?$NiPointer@VSceneModel@@@@H@Z	2f100	u018, was FUN_0042f100
+?SetMessagePicture@@YAXHH@Z	2f7d0	u018, was FUN_0042f7d0
+?DrawMessagePicture@@YAXXZ	2fc70	u018, was FUN_0042fc70
+?DrawContinueButton@@YAXH_NHH@Z	2fee0	u018, was FUN_0042fee0
+?ShowMessageBox@@YAHHHPBDIIP6AXXZP6AXH@ZH_N3@Z	30190	u018, was UnkShowMsgOrAskPlayer

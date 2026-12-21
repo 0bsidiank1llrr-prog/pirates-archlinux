@@ -1,0 +1,10 @@
+7ff00	func	CreateBattleShipsAndDoBattle	IDA's name; body: builds g_battleShips[0], [4], [5] and runs DoShipBattleCore(1)	CreateBattleShipsAndDoBattle
+80a80	func	BeginBattleScene	body: water tex scale 2.5 and Water::SetShipBattle(true) inline, a4a40, three fx_cannon_hit_blowout models, af990(2), screen push 0xfffffdf, f4Depths from 3270f8	FUN_00480a80
+80cd0	func	EndBattleScene	body: the reverse (scale 1.0, SetShipBattle(false), a5270, f4Depths 3270e8); unless 4b99ac releases debris / hull / deck / smoke / ball models, sets 4b99ac, pops the screen	FUN_00480cd0
+80f90	func	GetSinkingShipOpacity	body: 100 - sinkTime / 40 * k by type (EAX, jump table 4810d8), clamped at 0; DoShipBattleCore sets both models' opacity with it	FUN_00480f90
+81100	func	TurnOffWorldLights	body: lights 4c97c0 / 4c97c4 switched off and detached from 4e9fe8	FUN_00481100
+81140	func	TurnOnWorldLights	body: the same, on and attached	FUN_00481140
+81180	func	RestoreWorldLights	body: the world-lights pop and g_bUpdateEffects = 1	FUN_00481180
+4b99ac	data	g_bKeepBattleModels	body: EndBattleScene skips the model release when set and sets it after; DoShipBattleCore clears it; the AI's ramming duel sets it around EndBattleScene	g_unkBattle99ac
+3270e8	data	g_f4DepthsSea	body: the f4Depths EndBattleScene sets back	DAT_007270e8
+3270f8	data	g_f4DepthsBattle	body: the f4Depths BeginBattleScene sets	DAT_007270f8

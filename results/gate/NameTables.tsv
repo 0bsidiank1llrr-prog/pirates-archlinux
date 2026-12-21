@@ -1,0 +1,44 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$BasicString@G@@QAE@XZ		unclaimed						
+??0AssetStream@@QAE@XZ		unclaimed						
+??0FileStream@@QAE@XZ		unclaimed						
+??0TextFileStream@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$BasicString@G@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1AssetStream@@UAE@XZ		unclaimed						
+??1FileStream@@UAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_GAssetStream@@UAEPAXI@Z		unclaimed						
+??_GFileStream@@UAEPAXI@Z		unclaimed						
+??_GTextFileStream@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?AtEnd@TextFileStream@@QAE_NXZ		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?EmptyChars@?$BasicString@G@@SAPAGXZ		unclaimed						
+?GetLength@FileStream@@UAEKXZ		unclaimed						
+?GetMode@FileStream@@QBE?AW4eFileMode@@XZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?Header@?$BasicString@G@@QBEPAUstring@@XZ		unclaimed						
+?IsOpen@FileStream@@UAE_NXZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?LoadCityLocations@@YAXXZ	2880	match	0.408	50/53				
+?LoadCityNames@@YAXXZ	2950	inlined+	0.271	266/280	-FUN_004f4de0 +FUN_00412970	~-0x0		via FUN_00412970: FUN_004f4de0; ins 266/280, expected +23
+?LoadLocationNames@@YAXXZ	30e0	inlined+	0.394	264/274	-FUN_004f4de0 +FUN_00412970	~-0x0		via FUN_00412970: FUN_004f4de0; ins 264/274, expected +23
+?LoadPirateNames@@YAXXZ	3470	inlined+	0.145	1030/1032	-FUN_004f4de0 +FUN_00412970	~-0x0 ~-0x8		via FUN_00412970: FUN_004f4de0; ins 1030/1032, expected +23
+?LoadShipNames@@YAXXZ	2cd0	inlined+	0.348	263/278	-FUN_004f4de0 +FUN_00412970	~-0x0		via FUN_00412970: FUN_004f4de0; ins 263/278, expected +23
+?NamePlayerShipsRevenge@@YAXXZ	3050	inlined	0.444	43/47	+string_clear			
+?OpenText@TextFileStream@@QAEHPBDW4eFileMode@@W4eFileFlags@@H@Z		unclaimed						
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						

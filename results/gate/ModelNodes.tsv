@@ -1,0 +1,39 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AttachAtNode@@YA_NPAVNiAVObject@@PAVSceneModel@@0_N@Z	c0d40	inlined	0.431	87/108	+IsKindOf	~-0xc		
+?AttachEffectToDummies@@YAXPAVSceneModel@@PBD0HH@Z	c1080	match	0.550	78/71		~-0x10		
+?AttachEffectToNode@@YAXPAVSceneModel@@PBD0HHH@Z	c0be0	inlined	0.489	44/50	+IsKindOf	~-0xc		
+?AttachNifAtNode@@YA_NPAVSceneModel@@PBD1_N@Z	c0cf0	match	0.364	33/33		~-0xc		
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?FindDummyEffect@@YAPAUTimedEffect@@PBDHPAVSceneModel@@1@Z	c1210	inlined	0.388	51/47	+IsKindOf	~-0x4		
+?GetArrayCount@NiNode@@QBEIXZ		unclaimed						
+?GetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QBEABQAVMap@NiTexturingProperty@@I@Z		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEABV?$NiPointer@VNiAVObject@@@@I@Z		unclaimed						
+?GetAt@NiNode@@QBEPAVNiAVObject@@I@Z		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetNodePosition@@YA?AVNiPoint3@@PAVSceneModel@@PBD@Z	c1000	match	0.506	46/41		~-0x4		
+?GetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEIXZ		unclaimed						
+?GetWorldRotate@NiAVObject@@QBEABVNiMatrix3@@XZ		unclaimed						
+?GetWorldTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?IsKindOf@NiObject@@SA_NPBVNiRTTI@@PBV1@@Z		unclaimed						
+?PlayEffectAtNode@@YAXPAVSceneModel@@PBD0HHH@Z	c0b10	match	0.777	72/67		~-0xc		
+?RemoveEffectFromDummies@@YAXPAVSceneModel@@PBD0@Z	c1150	match	0.532	64/60		~-0x8		
+?SetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QAEXIABQAVMap@NiTexturingProperty@@@Z		unclaimed						
+?SetDummyEffectsState@@YAXPAVSceneModel@@PBD0H@Z	c12a0	match	0.533	72/63		~-0xc		
+?SetGlossMap@NiTexturingProperty@@QAEXPAVMap@1@@Z		unclaimed						

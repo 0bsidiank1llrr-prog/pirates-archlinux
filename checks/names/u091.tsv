@@ -1,0 +1,24 @@
+#rva	kind	name	evidence	old name
+cad00	func	?HandleIndexInput@Pedia@@QAEXH@Z	body: RunIndex's input; letters' regions / keys (isalpha, toupper) set +0x80 and the index page, titles' regions the article; Enter on +0xd28; arrows cc3c0..cc760; same switch as HandleArticleInput	FUN_004cad00
+cb470	func	?DrawIndex@Pedia@@QAEXXZ	body: "Pirate-O-Pedia", the letters at y 60 (the selected at 140 percent), the +0x6e8 links in four columns, textHighlightBar.dds under the selection, "~ No Entries ~", DrawNavigationLabel	FUN_004cb470
+cc0c0	func	?ShortenToWidth@@YA_NPAV?$BasicString@D@@HH@Z	body: measures the text and "\x85"; drops the last character until text + ellipsis fit the width; appends it; returns whether it did	FUN_004cc0c0
+cc3c0	func	?SelectRightLink@Pedia@@QAEXXZ	body: VK_RIGHT on the index: the next letter (wrapping) or the same row one column right; again while it is +0x80	FUN_004cc3c0
+cc4d0	func	?SelectLeftLink@Pedia@@QAEXXZ	body: VK_LEFT on the index: mirror of cc3c0	FUN_004cc4d0
+cc5e0	func	?SelectUpperLink@Pedia@@QAEXXZ	body: VK_UP: a letter to the bottom of its column (cca20), a title one row up, row 0 to the column's letter (cca70)	FUN_004cc5e0
+cc760	func	?SelectLowerLink@Pedia@@QAEXXZ	body: VK_DOWN: mirror of cc5e0	FUN_004cc760
+cc8f0	func	?SelectFirstLink@Pedia@@QAEXXZ	body: link 5 (link 6 when +0x80 is the first letter) into +0xd28, the highlight sound	FUN_004cc8f0
+cc990	func	?GetIndexRow@Pedia@@QAEHH@Z	body: link - column * (280 / line height) - letter count - 5	FUN_004cc990
+cc9d0	func	?GetIndexColumn@Pedia@@QAEHH@Z	body: which of four ranges of 280 / line height the link (less letters and 5) is in	FUN_004cc9d0
+cca20	func	?GetLetterColumn@Pedia@@QAEHH@Z	body: (link - 5) / letter count * 4 + 0.5	FUN_004cca20
+cca70	func	?GetColumnLetter@Pedia@@QAEHH@Z	body: column * 0.25 * letter count + 0.5, plus 5	FUN_004cca70
+ccab0	func	?RefreshSelectedLink@Pedia@@QAEXXZ	body: finds the link with +0xd2c's value from 5 on and sets +0xd28 from it; OpenIndex calls it	FUN_004ccab0
+ccf60	func	?Trim@?$BasicString@D@@QAEXD@Z	body: string_trimStartChar then string_trimEndChar, both inlined	FUN_004ccf60
+cd0a0	func	?AssignChar@?$BasicString@D@@QAEAAV1@D@Z	body: Assign(&c, c != 0) on the string in EAX, returns it	string_setFromChar
+ccfd0	func	??H@YA?AV?$BasicString@D@@ABV0@D@Z	body: copy of the string, AppendChar	FUN_004ccfd0
+cd150	func	?Clear@PediaLink@@QAEXXZ	body: clears the string in EAX, -1 into +4	FUN_004cd150
+cd170	func	?Reset@PediaPicture@@QAEXXZ	body: zeroes the picture, scale 1.0, animation -1, releases the object, a zero NiMatrix3	FUN_004cd170
+c31e0	func	?SetUpNameKeyboard@@YAXXZ	body: 4 rows at (i + 5) / 12 of the height, 10 columns at (i + 2) / 14 of the width, strcpy of g_playerName and its strlen; nothing reads them	FUN_004c31e0
+4c95a0	data	g_nameKeyboardRowY	c31e0 stores 4 ints	DAT_008c95a0
+4c95b0	data	g_nameKeyboardColumnX	c31e0 stores 10 ints	DAT_008c95b0
+4c9578	data	g_nameKeyboardName	c31e0 copies the player's name there (40 bytes up to 4c95a0)	DAT_008c9578
+4cac10	data	g_nameKeyboardNameLength	c31e0 stores the copied name's length	INT_008cac10

@@ -1,0 +1,16 @@
+# The game lane's renames (format: shared.tsv's header; applied with tools/quality/apply_renames.py --map).
+# The rows commented out with "#applied" are done and must not run again: SP_None and ST_None now name the
+# eSpecialists and eShipType sentinels, and a second run would rename those.
+# kind	old	new	owner	evidence	confidence
+#applied enumerator	SP_None	SUB_None		platform/MovieAndGamepad.h eSubtitlePhase: SP_ is eSpecialists' prefix, which needs an SP_None	sure
+#applied enumerator	SP_FadeIn	SUB_FadeIn		as SUB_None	sure
+#applied enumerator	SP_FadeOut	SUB_FadeOut		as SUB_None	sure
+#applied enumerator	ST_None	SCR_None		audio/AudioDefines.h eScriptType: ST_ is eShipType's prefix, which needs ST_None = -1 (sailing/MapShots.cpp and town/Shipwright.cpp compared ship types with this one, which is 0: fixed by hand to the ship sentinel)	sure
+#applied enumerator	ST_2D	SCR_2D		as SCR_None	sure
+#applied enumerator	ST_3D	SCR_3D		as SCR_None	sure
+#applied enumerator	ST_SoundScape	SCR_SoundScape		as SCR_None	sure
+enumerator	CF_VisitedRecently	CF_Cooldown		set when a minor place has done its one thing for the player (the pirate haven's raid sent out, the mayor's delivery news given) or has been let down (a relic, seedlings or immigrants lost); the monthly update clears it at random; a Jesuit mission or Indian village shows as Friendly on the map only without it	thin
+function	UnkHideWorldScene	UnloadLandscapeForDuel		duel/Duel.cpp calls it as the duel starts: unloads every landscape cell, streams around a point far off the map, deactivates the landscape, loads the duel's keypad (3)	likely
+function	UnkShowWorldScene	ReloadLandscapeAfterDuel		duel/Duel.cpp calls it as the duel ends: the counterpart (streams again, refreshes, reactivates) and stops the stage's duel sounds	likely
+function	UnkAttachSceneLights	AttachStageLights		a duel stage model (duel/Duel, the career and retirement screens' duel replays): on the stages over open water the scene and ambient lights switch on and light the water; the stage lights the actor, cutscene and set roots	sure
+function	UnkDetachSceneLights	DetachStageLights		the reverse of AttachStageLights	sure

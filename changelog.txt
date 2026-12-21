@@ -1,0 +1,446 @@
+Sid Meier's Pirates! rebuild: everything that differs from the original game (newest first).
+
+== 2026-12-17 ==
+
+Features
+- macOS: added supersampling 2x and 4x to the Antialiasing list, sharper and smoother than MSAA but heavy on the graphics card. 2x and 4x switch at once, turning it on or off applies at the next start. Also `Supersampling = 1` in `Config.ini`'s `[Modern]` group. (game, feature)
+- The Texture Filtering option now also sharpens the ripples on the sea at mid and far distance. (game, feature)
+
+Fixes (always on)
+- macOS: fixed `Antialiasing = 8` in `Config.ini` (say, copied from a Windows PC) leaving the game unsmoothed while the list said 8x. It now takes the highest the Mac has, 4x. (game)
+
+== 1.3.1 (2026-12-17) ==
+
+Fixes (always on)
+- Controller: fixed the spyglass not moving. The right stick moves it, at sea and on land. (game)
+- The cheat console takes names with spaces, so `garrison Santa Catalina 80` works. (game)
+
+Gameplay fixes (on by default; each has a Config.ini key to turn it off)
+- You can land on Barbados and march on the town. Vanilla put your landing party in the sea every time. (game, gameplay fix: `BarbadosLanding`)
+- Santa Catalina, St. Eustatius and Cartagena now ask whether to sail into port or land a party, so you can march on them too. Vanilla always sailed you into port. (game, gameplay fix: `SmallIslandLanding`)
+
+== 1.3 (2026-12-17) ==
+
+Features
+- Added antialiasing: MSAA 2x, 4x or 8x, on at 4x by default. Options, Video Settings, "Antialiasing", or `Antialiasing = 0/2/4/8` in `Config.ini`'s `[Modern]` group. (game, feature)
+- Windows 64-bit and Linux: added supersampling 2x, 4x and 8x in the same list, sharper and smoother still but heavy on the graphics card. Applies at the next start, or `Supersampling = 1` in `Config.ini`'s `[Modern]` group. (game, feature)
+
+Fixes (always on)
+- Fixed the whole ballroom glitching on the beat every few seconds while dancing. (game)
+- Fixed the dancers flashing into the wrong pose for a frame now and then. (game)
+- Fixed the camera jerking along in tavern duels when someone gets hit. (game)
+- Fixed the game hanging when you alt-tab just as a tavern duel starts. (game)
+
+== 2026-12-16 ==
+
+Fixes (always on)
+- Fixed a crash when a mod brings models in the old NetImmerse format (NIF 4.0 and earlier). (game)
+- Fixed a crash when a model file is damaged. It now just fails to load. (game)
+
+== 2026-12-14 ==
+
+Gameplay fixes (on by default; each has a Config.ini key to turn it off)
+- Gulls (the game's parrot model) now follow your ship near land and dolphins swim alongside it out at sea, up to three of each, now and then; vanilla had both switched off, though the game has their code and models. They are drawn bigger, the gulls three times the original's size and every dolphin, the map's included, about two thirds, because at the original's size you could hardly see them. Options, Gameplay Fixes, "Gulls and dolphins at sea" turns it all off. (game, gameplay fix: `SeaLife`)
+
+Fixes (always on)
+- Fixed the corner pieces of forts in the sailing view all facing the same way. (game)
+- Linux: fixed cannon smoke, fire and splinters flying out in a huge ball around the ship. (linux)
+
+== 2026-12-13 ==
+
+Features
+- macOS: added optional 3D Headphone Audio (Options, Audio Settings, applies at the next start; or `HeadphoneAudio = 1` in `Config.ini`'s `[Modern]` group). The game's 3D sounds are rendered with Apple Spatial Audio on headphones, so you can hear front from back and above from below, and AirPods head tracking works. Sounds the game places at a real height (cannonballs, hits) use it, and gulls, birds, the wake and splashes get a height from a table. Off by default. (game, feature)
+- Linux: added optional 3D Headphone Audio (Options, Audio Settings, applies at the next start; or `HeadphoneAudio = 1` in `Config.ini`'s `[Modern]` group): the game's 3D sounds are rendered for headphones with a built-in HRTF, so you can hear front from back and above from below. Off by default. (game, feature)
+- macOS: 3D Headphone Audio has a second choice, HRTF (`HeadphoneAudio = 2`), the same built-in rendering as on Linux, next to Apple Spatial. (game, feature)
+- macOS: 3D Headphone Audio now adds room reverb in taverns, the mansion, courtyards, towns and the governor's ball (open sea and battles stay dry). (game, feature)
+- macOS: 3D Headphone Audio: wind, surf and tavern ambience now surrounds you and stays put when you turn your head. (game, feature)
+- macOS: 3D Headphone Audio uses your personalized spatial audio ear profile when you have one set up. (game, feature)
+- macOS: added antialiasing, 4x MSAA by default, so the edges of ships, rigging and foliage come out smooth. (game, feature)
+- Added every key to `README.txt`, the number pad and WASD schemes side by side, scene by scene. (game, feature)
+- Water Detail now starts at its highest setting. (game, feature)
+- The first-run speed test no longer marks your machine as slow and turns the water and object detail down. (game, feature)
+- The spyglass lens (the flag or ship beside a message box) is drawn at four times the resolution, so it stays sharp on big screens. (game, feature)
+- Added the README.txt (settings, controls, saves) to the macOS download, next to the app. (game, feature)
+
+Fixes (always on)
+- Fixed options never being saved when `Config.ini` has no `[User Settings]` section, as after a first run on macOS that picked the game folder in the dialog. Such a file is repaired at the next save. (game)
+- Fixed the butler's grunts in the governor's mansion (when the governor turns down your rescue), which never played. (game)
+- Fixed the captain's grunt when knocked up the tavern stairs in a duel, which never played. (game)
+- Fixed one rival captain's victory taunt after a lost duel, which never played. (game)
+- Fixed English governors skipping the scene that hints at their daughter's suitor. (game)
+- Fixed one of the governors' daughters never looking disappointed when you miss a step in a waltz-time dance. The governor and butler now frown too. (game)
+
+Gameplay fixes (on by default; each has a Config.ini key to turn it off)
+- Land battles: a town's defenders, cavalry and officers now wear their own nation's uniform (English red, French blue, Dutch orange). Vanilla dressed every garrison in Spanish black. (game, gameplay fix: `NationUniforms`)
+
+== 2026-12-12 ==
+
+Features
+- macOS: the game runs natively on Apple Silicon Macs, drawn with Metal. Needs your own copy of Pirates!. (game, feature)
+
+Fixes (always on)
+- Fixed the abbot at a Jesuit mission sometimes ending your visit without saying a word. He now tells you nothing much has happened. (game)
+- Fixed a crash, and a hang, at the start of a month when an Indian or Jesuit owner holds a major town (only possible with mods or edited saves). (game)
+
+== 1.2.4 (2026-12-10) ==
+
+Fixes (always on)
+- Sounds start as soon after the game plays them as they did before 1.2.3: the longer mix-ahead did not fix the crackles it was meant for, so it is undone.
+- Fixed the game's sound clock going wrong when Windows has been running for days (Fast Startup keeps that time across shutdowns): after about a week, sounds that move, fade or repeat were updated with times that jumped back and forth. A bug in the original game too. (game)
+- Fixed a sound attached to a moving ship jumping to four times its pitch for an instant now and then. (game)
+
+== 1.2.3 (2026-12-10) ==
+
+Fixes (always on)
+- Fixed crackles in the sound near ports and ships, worst in menus over the sea (choosing which ship to attack, a game loaded paused): the sound is now mixed further ahead, so it no longer runs dry. Sounds start about 45 ms later than in the original. (game)
+
+== 1.2.2 (2026-12-10) ==
+
+Fixes (always on)
+- Fixed sound effects that repeat on a timer (a port's ambience, a fort's cannon fire) popping at full volume for an instant each time, whatever the Sound FX volume. (game)
+
+== 1.2.1 (2026-12-10) ==
+
+Features
+- Added a Field of View slider in Options, Video Settings, for sailing, sea battles, land battles and sneaking into towns: 41 is the original's, up to 70 for a wider view. Also `FieldOfView` in `Config.ini`'s `[Modern]` group. (game, feature)
+
+Fixes (always on)
+- Fixed the game refusing to start when `Config.ini` held an impossible window size: it now starts at your desktop's size. If the graphics device still can't be made, the error names the size it tried and where `Config.ini` is. (game)
+
+== 1.2 (2026-12-09) ==
+
+Features
+- Updated DXVK to 3.2.1, which fixes the colours of the intro and cutscene videos and a hang on RTX 50-series cards. (game, feature)
+
+Fixes (always on)
+- Fixed the sea reflecting only the sky at Water Detail 2 and 3. Ships, ports and clouds show in the water again. (game)
+- Fixed textures at sea and in land battles turning blocky up close, depending on where you'd been before. (game)
+
+== 1.1 (2026-12-08) ==
+
+Features
+- Linux: the game runs natively, packaged as an AppImage that finds your own Pirates! install (GOG, Steam or CD). Runs on the Steam Deck. (linux, feature)
+- Linux: a Steam Deck guide ships with the AppImage (`--steamdeck` prints it): adding the game to Steam, the controller layout, the back grips, where the saves are. (linux, feature)
+- Linux: on a Steam Deck in Gaming Mode, Steam's on-screen keyboard comes up at a name field, not at launch. `SteamKeyboard = 0` in `Config.ini`'s `[Modern]` group turns it off. (linux, feature)
+- Added a "Controls and Timing" page in Options: stick dead zone and its shape, vibration strength, Nintendo button layout, the duel's button chord time, Dance Timing and Duel Timing. The Controller Vibration row moved there. (game, feature)
+- Added opt-in timing leniency for the dance and the duel, for laggy TVs and Bluetooth headphones: `DanceLeniency` and `DuelLeniency` (0 original, 1 relaxed, 2 very relaxed). Off by default. (game, feature)
+- Names can be entered with a controller: a letter grid shows on the captain's and ship's name screens (A picks, X deletes, Y switches capitals, Start accepts). (game, feature)
+- Controller, land battles: every order has a button. LB next unit, RB next target, R3 centres the view, d-pad for the close view, grid and pause, right stick scrolls. Hold RT to turn a unit in place, LT for the keypad's other orders. B retreats, after asking. (game, feature)
+- Controller, sea battles: the triggers and right stick zoom, the d-pad sets full or battle sails, d-pad left pauses. (game, feature)
+- Controller: quick save and quick load on Back + LB and Back + RB, at sea and on land. Back now opens the map when you let go of it. (game, feature)
+- Controller: L3 shows and hides the on-screen keypad. Back paddles default to quick save, the map, the keypad and pause; the touchpad click opens the map. (game, feature)
+- Controller: at sea and on land the right stick zooms. (game, feature)
+- Controller: steering, walking and sneaking use a round 0.2 dead zone instead of the cross-shaped 0.375, so a stick a little off straight still steers. `GamepadDeadZoneShape = 0` brings the old one back. (game, feature)
+- Controller: added rumble in duels, the dance, land battles, sneaking and at sea, and a `VibrationStrength` setting (0 to 100). (game, feature)
+- Controller: moving the mouse no longer flips the button prompts to the keyboard's, so Deck trackpads and gyro leave them alone. A key, a click or the wheel still does. (game, feature)
+- Controller: quick taps are no longer missed. (game, feature)
+- Controller: Nintendo pads can confirm with the button labelled A, `GamepadNintendoLayout = 1`. (game, feature)
+- Controller: the Steam Deck and Steam Controllers get their own button pictures, and the Controller Layout page has a drawing of the Deck. (game, feature)
+- Controller: the button legend is bigger, readable on the Deck's screen. (game, feature)
+- Controller: a `gamecontrollerdb.txt` in the game or saves folder is read for pads SDL doesn't know. (game, feature)
+
+Fixes (always on)
+- Fixed button legends with nine buttons dropping the last one. (game)
+- Fixed a rumble that started while paused buzzing until you unpaused. (game)
+
+== 1.0 (2026-12-07) ==
+
+Features
+- Uncapped the frame rate. Sailing, sea battles, duels, land battles, sneaking, dancing, towns and cutscenes all run at your frame rate instead of about 32 fps, at the original's speeds. (game, feature)
+- Added `VSync` and `FrameRateLimit` in Options, Video Settings and in `Config.ini`'s `[Modern]` group. VSync is on by default and now works in a window too. (game, feature)
+
+Fixes (always on)
+- Fixed the game's clock getting coarser the longer a career went on. (game)
+- Fixed the world map scrolling faster at the screen's edge on a fast PC. (game)
+- Fixed the land battle's troop placement screen running its camera, hints and fades flat out. (game)
+- Fixed land battle fades and hints, the sneak's hints and torch flicker, the broadside's last guns and the sea battle camera carrying on while paused. (game)
+- Fixed pausing a duel at the wrong moment draining the advantage bar. (game)
+- Fixed the wrecked ship's dismasting and sinking playing a few percent slow. (game)
+- Fixed dolphins stopping up to 10 degrees short of where they were turning. (game)
+- The daughter's happy and sad reactions in the dance play at their real length (1.3 s) instead of in a rush, so a delighted daughter forgives a missed step a little longer. (game)
+- Fixed the dance freezing for good after a few hours of play, with the dancers standing still and no way to finish. (game)
+- Fixed the daughter's head snapping back and forth while dancing on the easier difficulties, and a few other characters twitching between animations. (game)
+- Fixed the plunder screen counting the gold onto the pile faster the faster your PC. (game)
+- Fixed the shipwright's fleet scrolling faster the faster your PC. (game)
+- Fixed the pirate captain fidgeting more often the faster your PC. (game)
+- Fixed the controller's world map cursor racing across the map on a fast PC. (game)
+- Fixed the credits scrolling at your monitor's refresh rate instead of their own pace. (game)
+
+== 0.4.6 (2026-11-25) ==
+
+Fixes (always on)
+- Fixed towns, forts and clouds vanishing from the sea's reflection after a land battle at the highest Water Detail, until the options were touched or the game restarted. (game)
+
+Gameplay fixes (on by default; each has a Config.ini key to turn it off)
+- Towns you sacked and handed to a new governor can be attacked again. Vanilla gave them no attack option at all, by sea or on foot, until you next divided the plunder. (game, gameplay fix: `AppointedTownAttack`)
+
+== 0.4.5 (2026-11-20) ==
+
+Fixes (always on)
+- Fixed the world map's town names, icons and notes wobbling against the map while it scrolls, and the notes jumping from row to row when scrolling up or down. (game)
+
+== 0.4.4 (2026-11-19) ==
+
+Fixes (always on)
+- Fixed zooming out at sea taking up to a second to start after zooming all the way in, with the controller's triggers or the keyboard's + and -. (game)
+- The controller's trigger zoom at sea is smooth again: one step every frame. (game)
+- Zooming all the way in at sea now eases to a stop instead of bumping into it. (game)
+- Fixed the deep sea flickering in colour when zoomed in close: ships' reflections in the water were skewed whenever a ship heeled or pitched. (game)
+
+== 0.4.3 (2026-11-19) ==
+
+Features
+- Controllers have a pause button at sea and on land: d-pad left, shown on the keypad's Pause key. (game, feature)
+- The pause menu's Treasure Maps tab is now Quests: after your maps it has a page for each villain you are hunting, with where he was last seen, and the arrows flip through them all. It opens on the quest you looked at last. Clicking a quest icon at sea opens it on that quest; on a controller, B does. (game, feature)
+- Cheat console: `hunt raymondo` sends out Baron Raymondo and starts his hunt, with his ship and its upgrades known. (game, feature)
+
+Fixes (always on)
+- Fixed the quest icons at the top left answering for their neighbour on wide screens while a controller was connected, so the leftmost one could not be clicked. (game)
+- Fixed the controller's trigger zoom at sea jumping in bursts. It now zooms at a steady pace. (game)
+- Fixed treasure map labels at the bottom of the map running into the search hint below it. (game)
+
+== 0.4.2 (2026-11-19) ==
+
+Features
+- Steam now shows you playing Sid Meier's Pirates!, with the play time counted and the overlay working, however you start pirates64. Needs the game in your Steam account. `SteamPresence = 0` in `Config.ini`'s `[Modern]` group turns it off. (game, feature)
+- Start on a controller now opens the menu in towns too: on the town menu, at the governor's, in the tavern, at the merchant and at the shipwright. (game, feature)
+
+Fixes (always on)
+- Fixed the game crashing when its window was closed while trading with a merchant. (game)
+- Fixed the controller having no way to resume a game paused with the Pause key. Start now resumes it, and opens the menu as before when the game is running. (game)
+- The P key now pauses and resumes at sea, in battles, duels, the dance and on land. Vanilla wanted Shift+P, and at sea only took the Pause key or numpad 7, which still work. (game)
+
+== 0.4.1 (2026-11-19) ==
+
+Features
+- `DanceAudioOffset` in `Config.ini`'s `[Modern]` group: if the dance still feels early or late on your speakers or headphones, set how much later you hear the music, in ms (0 by default, -100 to 500; Bluetooth headphones want around 150 to 250). (game, feature)
+
+Fixes (always on)
+- Fixed the game crashing at the start of a dance with the sound turned off (`AudioSystem = 0` in `Config.ini`). Without music the dance now keeps a steady beat. (game)
+- Fixed the dance handing out a pile of hearts for every flourish and throwing away steps pressed just before the downbeat. One heart per flourish again, and early presses count. (game)
+- The dance's beat now runs smoothly instead of in jumps of about 30 ms, so the flourish timing is the same every bar. (game)
+- Controller triggers no longer flicker between pressed and released when held halfway, which gave double turns in the dance. (game, feature)
+- Two controller buttons pressed at the same moment now both count. (game, feature)
+
+Gameplay fixes (on by default; each has a Config.ini key to turn it off)
+- Dance: steps and flourishes are now judged on the beat you hear. Vanilla judged them about a tenth of a second ahead of the music. (game, gameplay fix: `DanceHeardBeat`)
+- Dance: pressing the next step just before the downbeat now earns a flourish. Vanilla only gave it for repeating the step you were finishing. (game, gameplay fix: `DanceLateFlourish`)
+- Dance: the flourish window is as wide before the downbeat as after it. Vanilla's before-the-beat side was tiny, down to a hundredth of a second on Swashbuckler. (game, gameplay fix: `DanceSymmetricFlourish`)
+
+== 0.4.0 (2026-11-17) ==
+
+Features
+- Controllers work: Xbox, PlayStation, Switch Pro and other gamepads, plugged in before or during the game, with rumble in sea battles. `Gamepad` and `Vibration` in `Config.ini`'s `[Modern]` group turn them off; Controller Vibration is also on the options page. (game, feature)
+- Every screen shows what the controller's buttons do there, in a bar along the bottom with the buttons drawn for the pad you hold (Xbox, PlayStation or Switch). It shows while you use the controller and goes away when you touch the keyboard or mouse, as does the mouse pointer. (game, feature)
+- Menus work the same everywhere with a controller: the d-pad and the left stick move the highlight (one step per push, then a steady repeat when held), A picks, B goes back, LB and RB change pages in the pause menu, Start goes back to the game. Every list and choice box opens with something highlighted. (game, feature)
+- Start opens the menu in every scene, the dance included. At sea, Back (View) opens the map, LB your status and RB your fleet. In land battles RB picks the next target. (game, feature)
+- A controller can skip every cutscene and intro shot, and leave the marooning screen. (game, feature)
+- The options have a Controller Layout page: your controller (a picture of the real thing) with what each button does, for every scene; LB and RB go through them. (game, feature)
+- The on-screen keypad shows the controller's button on each key it has one for, and the line above it the buttons that have no key there. (game, feature)
+- Pulling out the controller you are playing with pauses the game with a message until you plug it back in or carry on with the keyboard and mouse. (game, feature)
+- With a controller: the career page, the Top Ten and the Hall of Champions have a highlight to move; on the world map X opens a city list and Y the map's buttons and filters; the fleet page's A opens a ship's orders; the Pedia's X and Y go to the previous and next entry. (game, feature)
+- Trading with a controller: LT buys or takes a whole row, RT sells or drops it, Y sells or takes everything. End and Page Down do the same on the keyboard. (game, feature)
+- Saved games can be deleted on the Load and Save pages: Y on a controller, or the Delete key, after a confirmation. (game, feature)
+- On the captains' tables and in the tavern, the controller's highlight goes where you point. (game, feature)
+- Duels with a controller: a button and a direction count as one move whichever you press first, within 70 ms. `DuelChordTime` in `Config.ini`'s `[Modern]` group sets the window in ms, up to 250; `0` reads them like vanilla's keypad, direction first. (game, feature)
+- The sticks' dead zone can be set with `GamepadDeadZone` in `Config.ini`'s `[Modern]` group, for worn or drifting sticks: a fraction of the stick's travel, 0.375 by default, up to 0.9. (game, feature)
+
+== 0.3.1 (2026-11-16) ==
+
+Fixes (always on)
+- Fixed the cheat console's text running off the left edge of the screen. (game)
+- The cheat console now opens only during a career; it no longer half-opens over the main menu. (game)
+- Holding a scroll key on the world map now moves it at a steady pace, the same at any frame rate. (game)
+
+Gameplay fixes (on by default; each has a Config.ini key to turn it off)
+- A governor now offers you his crown's allegiance when your rank there is as high as any you hold and no other nation favors you more. Vanilla never moved your allegiance once your top ranks were tied. (game, gameplay fix: `AllegiancePledge`)
+
+== 0.3.0 (2026-11-15) ==
+
+Features
+- Added a cheat console: the key left of 1 opens it and pauses the game. Type `help` for the commands (gold, crew, items, ships, teleport, war, towns, months, battle and minigame cheats, and more); names can be shortened and Tab completes them. Never in an Iron-man career. (game, feature)
+- The cheat console can be switched off with `Enabled = 0` in `Config.ini`'s `[Cheats]` group. (game, feature)
+- The world map can be dragged with the mouse, like a map app: click is still click, press and move to drag. (game, feature)
+- Added Challenge Settings to the options page, two pages laid out like Video Settings: Adam Milazzo's Challenge Pack mods, rebuilt into the game, and some of our own, each off by default (`[Challenge]` group in `Config.ini`). (game, feature)
+- Challenge: Aging can come on at three quarters (the Challenge Pack's Slower Aging), half or a quarter of the normal rate, or not at all. Your age in years still counts normally. (`AgingRate` = 100, 75, 50, 25 or 0) (game, feature)
+- Challenge: top pirates never surrender. Crippled, they fight on or run, and you have to board them and win the duel. (`TenaciousTopPirates`) (game, feature)
+- Challenge: the crew wants paying for their months at sea. No purse keeps them out past about five and a half years (longer with instruments), and the plunder division counts the length of the voyage. (`CrewHappiness`) (game, feature)
+- Challenge: Indian villages want your artifact and no bad blood before they trade or raid for you. Bad blood fades slowly. (`IndianRelations`) (game, feature)
+- Challenge: Jesuit missions help only bearers of the Jesuit artifact, and only the Sacred Relic gets a wanted man the amnesty offer. (`JesuitRelations`) (game, feature)
+- Challenge: pirate havens turn away pirate hunters, from the captain to the tavern, and a haven whose captain's treasure you dug up won't trade with you. The haven's captain only offers a raid to a proven friend. Bad blood fades slowly. (`PirateHavenRelations`) (game, feature)
+- Challenge: a disguise helps a landing party walk into a hostile town. (`DisguisesOnFoot`) (game, feature)
+- Challenge: Iron-man careers. Each career keeps one save of its own, written when you reach port and when you quit. No saving or loading during the game, no Abandon Game, and closing the window at sea saves and quits. Quitting out of a fight doesn't get you a second try: loading counts an unfinished fight as lost and keeps a decided one decided. Closing the game in prison puts you back at the choice you were facing. The load page lists every Iron-man career, with a scrollbar. Takes effect for careers started while it is on. (`IronMan`) (game, feature)
+- Challenge: cannonballs can fly at 3, 5 or 10 times their speed, so there is no dodging them, and every ball that crosses a hull hits it. (`ShotSpeed` = 1, 3, 5 or 10) (game, feature)
+- Challenge: promotions can need twice, 4 or 8 times the favor, the letter of marque a governor hands out unasked included. (`PromotionDifficulty` = 1, 2, 4 or 8) (game, feature)
+- Challenge: a promotion spends your favor with the nation. Whatever is over goes into your estate as before, and the next rank has to be earned from nothing. (`ResetFavorOnPromotion`) (game, feature)
+- Challenge: no governor discount. What you have done for a governor's own town (rescuing his daughter, earlier promotions there) no longer counts towards a promotion. (`NoGovernorDiscount`) (game, feature)
+- Challenge: attacking a nation's ship or town puts a price on your head with it, whatever your standing was. (`AttackMakesWanted`) (game, feature)
+- Challenge: attacks on a nation whose rank you hold cost you a rank with it, down to losing your letter of marque: for sacking its towns, or for every attack. Privateering against your patrons' enemies costs nothing. (`AttackCostsRank` = 0 never, 1 towns, 2 every attack) (game, feature)
+- Challenge: wars never end in a truce by themselves. Peace offers you escort for a governor still make peace. (`EndlessWars`) (game, feature)
+- Challenge: every nation's merchants act like the Spanish ones with heretics. A nation at war with yours won't trade with you without rank or a disguise, and none will trade with you when you are in their bad books, unless your disguise makes up for it. Small towns still trade. (`EnemyMerchantsRefuse`) (game, feature)
+
+Fixes (always on)
+- Holding a scroll key on the world map (WASD or the arrows) now scrolls it smoothly, as fast as the screen edge does. Before, WASD moved it one small step per press. (game)
+- Saves still load in the original game. A town over 51,000 people shows there as 51,000, and comes back at full size when loaded here again. (game)
+
+Gameplay fixes (on by default; each has a Config.ini key to turn it off)
+- Towns now keep growing past 51,000 people. Vanilla wrapped them back to a village once a colonist ship pushed them over. (game, gameplay fix: `PopulationOverflow`)
+- Garrisons now stop at about 2,500 soldiers. Vanilla lost the whole garrison when one more troop ship arrived. (game, gameplay fix: `GarrisonOverflow`)
+- Looking at the Divide the Plunder offer and choosing to divide later no longer changes your crew's morale. (game, gameplay fix: `DivideLootMorale`)
+- The Dutch rutter now shows some of the hidden settlements and the Spanish rutter all of them, as the Pedia says. Vanilla's Dutch rutter showed them all. (game, gameplay fix: `RutterDetail`)
+
+== 0.2.1 (2026-11-14) ==
+
+Features
+- Added a Ship Hails option that keeps the lines ships hail you with at sea on screen longer (Normal, Slow, Slower, Slowest). (game, feature)
+
+== 0.2.0 (2026-11-14) ==
+
+Features
+- Added a Texture Filtering option with anisotropic filtering up to 16x (the default), replacing the Trilinear Filtering checkbox. (game, feature)
+- Sharp text at high resolutions: the fonts now ship at four times their resolution, same size and layout. Delete `pirates64_assets\fonts` for the original look. (game, feature)
+- WASD controls: the on-screen keypad shows the bound keys in the same painted gold as the original digits. (game, feature)
+- The town scene fades are now quick (a quarter of a second). (game, feature)
+
+Fixes (always on)
+- Fixed the town menu's text jumping to the bottom of the screen while fading into the tavern at some window sizes. (game)
+- Fixed the merchant's background turning flat blue while fading back to the town menu. (game)
+- Fixed the merchant's buy and sell buttons sitting a few pixels below their rows. (game)
+- Fixed buttons popping in at full strength over a fading screen. (game)
+
+== 0.1.4 (2026-11-13) ==
+
+Fixes (always on)
+- Fixed every sound playing about half a second late. (game)
+
+== 0.1.3 (2026-11-13) ==
+
+Features
+- The town menu now cross-fades into and out of the tavern, merchant and shipwright; SceneFades = 0 in Config.ini turns it off. (game, feature)
+- Enter now closes screens you can only leave, like the pirate summary the barmaid shows, the status, log and top ten pages and the Hall of Champions. (game, feature)
+
+Fixes (always on)
+- Fixed screen fades washing out to white and turning blocky at high resolutions. (game)
+- Fixed the game sometimes not closing when quit at sea, e.g. while a message was up. (game)
+- Fixed dark speckled holes in the brightest parts of the governor's daughter's portrait and the other full-screen paintings. (game)
+- Fixed the copyright screen saying "Beta Version". (game)
+- Fixed bare sky and sea showing beside the town menu's picture, the lost city and the prison cell on wide screens. (game)
+- Fixed the last career's flattened ground staying around where you quit when you start another new career. (game)
+
+== 0.1.1 (2026-11-13) ==
+
+Features
+- If the game stops drawing for ten seconds it now writes `pirates64_hang_<time>.txt` next to the exe. Send that along when you report a freeze. (game, feature)
+
+Fixes (always on)
+- Fixed the dance never starting: the dancers stood still and the scene could not end. (game)
+- Fixed dust puffs, muzzle flashes and breaking windows pointing sideways. (game)
+- Fixed the highlighted row on the fleet page restarting its glow every frame instead of animating. (game)
+- Fixed the light and shadow thrown onto people in the governor's mansion being smeared across them flat instead of projected. (game)
+- Fixed candle glows, embers and other short-lived sparks skipping the particles that die the moment they're born. (game)
+- The dice now roll exactly as in vanilla. (game)
+- Fixed ballrooms, the tavern's interface, the sneak town's scenery, the crewman blown overboard and pedia pictures loading in the background and popping in late. (game)
+- Guards in a sneak mission patrol around a knocked-out guard the way vanilla's do again. (game)
+- The ship wake's folded edge is back to vanilla's. (game)
+- Fixed a rare crash waiting to happen while islands stream in during long voyages. (game)
+- Fixed flattened patches of ground left where the last world's villages, missions and havens stood when you start another new career without quitting. (game)
+
+Gameplay fixes (on by default; each has a Config.ini key to turn it off)
+- Ships, walkers and cameras now move smoothly when headed within a third of a degree of due north, east, south or west. Vanilla read one number past the end of its sine table there, so distances came out jagged by up to 0.8%, landed exactly right on the compass point only by luck, and drifted further once any sound had played. Over a long game this changes where AI ships end up. (game, gameplay fix: `SineTableEnd`)
+- Treasure temples can no longer be placed on top of a town. (game, gameplay fix: `TreasureTemples`)
+
+== 2026-11-13 (0.1.0) ==
+
+Features
+- The game now runs as a native 64-bit program, rebuilt on a modern compiler. (game, feature)
+- Rebuilt the engine (Gamebryo) from source with the original's changes ported in, instead of the 2005 libraries. (game, feature)
+- Moved the audio to Miles 9. Same sounds and music, a library that still exists in this decade. (game, feature)
+- Drew everything through DXVK (Direct3D 9 on Vulkan), shipped as `d3d9x64.dll` so the original `Pirates!.exe` in the same folder keeps using Windows' own Direct3D 9 and still starts. (game, feature)
+- Released as one `.7z` you unpack into your Pirates! folder, every DLL included. Run `pirates64.exe`. (game, feature)
+- Moved the settings to `Config.ini` in the game folder. The first run copies yours from the original's `Config.ini` in My Games, so resolution and volumes carry over. If the game folder is read-only, it uses `Config64.ini` in My Games instead. (game, feature)
+- Saves, the Hall of Fame and `KeyMap.ini` stay in My Games, shared with the original, so your careers load in both. (game, feature)
+- Stopped the game from claiming `.pirates_savegame` files and dropping `Saves` / `Config` / `KeyMap` shortcuts into the game folder. Set `RegisterSaveFiles = 1` or `CreateShortcuts = 1` in `Config.ini`'s `[Modern]` group if you want them back. (game, feature)
+- The "Unable to initialize DirectX" message now tells you it is DXVK wanting a Vulkan 1.4 driver, and to update it. (game, feature)
+- Started from anywhere but a Pirates! folder, the game now says so and stops, instead of starting up without its game data. (game, feature)
+- Added a borderless full-screen window, now the default. Alt-tab is instant: no display mode change, no black screen on the way back. Set `WindowMode` in `Config.ini`'s `[Modern]` group: `0` window, `1` exclusive full screen like vanilla, `2` borderless (default). Also on the options page as "Display Mode" (takes effect after a restart). (game, feature)
+- The game keeps drawing while you're tabbed out. Game time and sound still pause, like vanilla. (game, feature)
+- The mouse now stays inside the game window while it has the focus, so a stray click on your second monitor can't yank you out mid-battle. Turn it off with Options, Video Settings, "Confine Mouse to Window" (applies at once), or `ClipCursor = 0` in `[Modern]` (default `1`). Greyed out in a window, where the mouse is never confined. (game, feature)
+- Picture Gamma is greyed out unless you play in exclusive full screen, the only mode where Windows lets a game set it. (game, feature)
+- Dropped the black flash when you come back to the game, except in exclusive full screen where it covers the mode switch. (game, feature)
+- Choosing "Visit The Firaxis Website" no longer minimises the game in borderless mode. (game, feature)
+- Added a WASD control scheme for keyboards without a number pad. Switch it with Options, "Controls: Numpad / WASD", or `ControlScheme = 1` in `[Modern]` (default `0`, the numpad, exactly vanilla). The numpad and arrow keys keep working either way. Keys live in `KeyMap_WASD.ini`; copy it to My Games to edit it. (game, feature)
+- With WASD on, the on-screen keypad shows the letter for each key instead of the numpad digit. (game, feature)
+  Sail      W/S sails, A/D steer, F attack, X spyglass, Shift+K quick save, Shift+R arrival load (Shift+S and Shift+A no longer save or load)
+  Battle    W/S sails, A/D helm, Space fire, c/g/r shots, v view
+  Land      Q W E / A D / Z S C move, R advance, X centre, f fire; Shift+letter is the numpad's Shift layer (Shift+C retreats), Ctrl+letter turns
+  Duel      Q chop, A thrust, Z slash, W jump, Space parry, S duck, D taunt
+  Dance     W/A/S/D steps, Q or C turn left, E or Z turn right
+  Sneak     W/S walk, A/D turn, Shift runs
+  Map       W/A/S/D scroll, E zoom in, Q zoom out (the pause menu's map page; name entry and other menus still type letters)
+- Added "Gameplay Fixes..." to the options page: one line per gameplay fix, click one to flip it On or Off. Takes effect at once and is saved to the `[Fixes]` group of `Config.ini`. (game, feature)
+- Widescreen at any shape: 16:10, 16:9, 21:9, 32:9, or whatever size your window is. The 3D world keeps the height it had at 4:3 and gets wider, so you see more sea at the sides instead of a stretched or cropped picture. At a 4:3 resolution the picture is the same as vanilla's. (game, feature)
+- Clicks finally land where things are drawn on a wide screen, for the HUD, the menus and clicking into the world (even beside the HUD). Vanilla's mouse assumed a 4:3 window, the bug that started this whole project. (game, feature)
+- The menus sit centred at their 4:3 shape, black on either side, instead of vanilla's stretched menus. (game, feature)
+- The HUD hugs the screen's edges on a wide screen: the compass, gold and crew plates and the date in the bottom left, the keypad in the bottom right, the quest icons top left, the sea battle panels in the top corners. On screens wider than 16:9 it stops at the edges of a centred 16:9 area so you don't have to look into the far corners. Off-screen town names slide along the real screen edge. `HudAnchor = 0` in `Config.ini`'s `[Modern]` group puts it all back in the middle, the way vanilla laid it out. (game, feature)
+- Title screens, menu backdrops, the map and the Bink movies are centred with black bars rather than stretched. No new art, just honesty. (game, feature)
+- Fades, flashes, frozen snapshots and the cinematic letterbox bars now cover the whole width of a wide screen. (game, feature)
+- The tavern, the governor's mansion, the shipwright, duels, dancing and the cutscenes fill a 16:9 screen. On anything wider they're a centred 16:9 picture with black at the sides, so you never see past the edge of the set. (game, feature)
+- Text boxes size themselves right on wide screens. Vanilla measured text heights with the window's width, so its frames came out too tall or too short on anything but 4:3. (game, feature)
+- Added every resolution your monitor offers, any aspect ratio, with your desktop's size first. Vanilla only listed 4:3 modes. `WindowWidth` and `WindowHeight` in `Config.ini` stay as they were, and a first run with no `Config.ini` picks your desktop size instead of 800 x 600. (game, feature)
+- Sharp on scaled displays (125 %, 150 % and so on). Windows no longer blows up a blurry copy of the game's picture, and 1920 x 1080 in the options means 1920 x 1080 real pixels. (game, feature)
+- Pick the monitor the game runs on: Options, Video Settings, "Monitor" (only shown with more than one), or `Monitor` in `Config.ini`'s `[Modern]` group (`0` primary, the default; `2` and up the others, left to right). The resolution list and the first-run size come from that monitor. Takes effect after a restart. (game, feature)
+- The game window (`WindowMode = 0`) can be resized and maximised now, any shape, down to 640 x 480. The picture takes the new size when you let go of the edge and it's saved as your resolution. It freezes while you drag. Vanilla's window was fixed-size and jumped to the top left of your main monitor whenever you changed resolution. (game, feature)
+- A crash now leaves a report: `pirates64_crash_<date>_<time>.txt` (what blew up, with a readable call stack) and a `.dmp` next to `pirates64.exe` (or in `%TEMP%`), and a message telling you where. Send both with your bug report. Vanilla just vanished into Windows' error reporting. (game, feature)
+- `pirates64.exe` has the original game's icon and proper file details (version 1.0.2.0 plus the build date and commit it was made from). The options page shows that as "Version 1.0.2.0 (date-commit)" instead of an empty "Beta Version". (game, feature)
+
+Fixes (always on)
+- Fixed a movie stopping the game from recovering when the display got reset under it (lock screen, driver reset) without DXVK. (game)
+- Fixed the sneak music flipping between calm and alert every other frame. It now holds each mood for its five seconds like it was meant to. (game)
+- Fixed the pirate hunter's warning sound playing a thousand map cells away, so you never heard it. (game)
+- Fixed the duel music re-cueing itself every frame while one side was winning. (game)
+- Fixed the governor's dialog sounds playing on after one of his message boxes closed. (game)
+- Fixed half the tavern and plunder-sharing crewmen standing around in broad-daylight textures (a typo in the original's texture table). (game)
+- Fixed "Broadside Ready" in sea battles. Vanilla overwrote it the same frame, so you never saw it. (game)
+- Fixed crew losses in sea battles thinning out a hidden copy of the deck instead of the crew you actually see. (game)
+- Fixed removing a ship from the fleet clearing the wrong ship's wake. (game)
+- Fixed the spyglass model in message boxes gaining another light every frame the message stayed up. (game)
+- Fixed a stray dolphin splash (or a missing one) when sea life first leaps. (game)
+- Fixed town scene characters losing one of their animations for the rest of the session after a scene that lacked a different one. (game)
+- Fixed the opponent's name in crewless duels sliding under your own name. (game)
+- Fixed the career page's pirate and treasure replays playing whatever was under the cursor this frame instead of what you clicked. (game)
+- Fixed the fleet page's `r` key refusing to rename your flagship. (game)
+- Fixed the pause menu's player-page key (F3) testing, and sometimes enabling, the Files tab. (game)
+- Fixed the shipwright showing a repaired ship with another ship's damage until you reopened the screen. (game)
+- Fixed the Take All and Sink bars on the plunder screen taking the width of the wrong label. (game)
+- Fixed the town menu saving its lowered sea detail as your setting after the jump back. (game)
+- Fixed Mendoza's "The governor's daughter is held hostage in the forecastle." line being wiped before you could read it. (game)
+- Fixed the villain summary blinking its map X over a random spot when the villain's whereabouts were unknown. (game)
+- Fixed the width of trailing spaces in text being measured with the wrong letter. (game)
+- Fixed Num Lock not being put back the way you had it when the game quit some ways, and the game's Num Lock key presses arriving with junk timestamps. (game)
+- Fixed text files saved with a UTF-8 byte-order mark (say, a `Config.ini` from Notepad) being read as gibberish. (game)
+- Fixed "(Married)" never showing under your wife on the career page. Vanilla looked for the wedding in a spot nothing ever wrote to. (game)
+- Fixed five sneak sounds playing their neighbour's: guards walking sounded like running, running like a grunt, a knocked-out guard's grunt like his fall, and so on down the line. (game)
+- Fixed about 130 bugs of the original that never showed on screen but could crash or hang it on a bad day: out-of-bounds reads and writes, leaks, freed memory used again, endless loops on odd data. (game)
+
+Gameplay fixes (on by default; each has a Config.ini key to turn it off)
+Each key sits in the `[Fixes]` group of `Config.ini`. Set one to 0 (or switch it Off in Options, "Gameplay Fixes...") and that one behaviour is exactly vanilla's again.
+- Land battle: defenders now spot your party when it gets within four columns of the town. Vanilla compared your column with the town's row, so they saw you from column 4 on. (game, gameplay fix: `LandBattleSighting`)
+- Land battle: bumping a unit into rocks no longer leaves it fighting its next melee from the top of those rocks. (game, gameplay fix: `LandBattleRockStep`)
+- Land battle: defenders now route around the battlefield's forest, cavalry most of all. Vanilla took the forest costs from the top-left corner of the world map. (game, gameplay fix: `DefenderPathCost`)
+- Sea battle: a merchant flagship now keeps its warship escort between itself and you. Vanilla checked an empty slot, so the escort never covered. (game, gameplay fix: `MerchantEscort`)
+- A small trader fleeing your flagship now steers away from you. Vanilla read every escape direction as north. (game, gameplay fix: `FleeingTraderHeading`)
+- Delivery ships and their hunters now get the random upgrades they rolled. Vanilla added the rolls, so a repeat roll turned into a different upgrade or none. (game, gameplay fix: `ShipUpgradeRoll`)
+- Crew that does not fit on several damaged ships now moves to ships with room. Vanilla only kept the overflow of the last overfull ship; the rest vanished. (game, gameplay fix: `CrewOverflow`)
+- The plunder screen's fleet-speed warning now uses each ship's own crew capacity. Vanilla used the prize's for every ship. (game, gameplay fix: `FleetSpeedCapacity`)
+- The "closest" villain quest is now measured to the mission's city. Vanilla measured to the corner of the map. (game, gameplay fix: `ClosestVillainQuest`)
+- The distance to the surf line is now a real distance to the shore, which sets how loud the surf is. Vanilla's maths mostly measured to the nearer end of a coast segment. (game, gameplay fix: `SurfDistance`)
+- Landing parties put ashore just off the beach now step back onto land. Vanilla gave up as soon as the leader took one step back. (game, gameplay fix: `LandingPartyBackUp`)
+- The world generator now places the inland treasure temples it was written to place. Vanilla skipped exactly the cells they go on, so no world had one. A temple is never put on a town. Changes every newly generated world. (game, gameplay fix: `TreasureTemples`)
+- The shrunken head and the shaman stick now win back Indian villages that a lost delivery or a used-up offer turned cold, quicker the better the artifact. Without one, villages now warm up slower than vanilla, same as Jesuit missions without a cross. Vanilla gave the artifact's effect to English cities, so it did nothing for the natives. (game, gameplay fix: `ArtifactVillages`)
+Known vanilla quirks left as they are
+These are the original game's, kept on purpose. Not our bugs.
+- Duel ripostes: one counter-move only turns into a hit at the lowest difficulty and another only above it, so the player's riposte against one lunge never turns at contact. One test is probably reversed, but which is not provable. Left alone.
+- Sea battle escorts copy the flagship's battle damage, and it is written back over their own after the battle. Seems intended.
+- The last two defender units of every land battle can turn native (archers or scouts), not only at native villages.
+- During the defenders' turn in a land battle, the selected-unit label shows over your unit with the same number.
+- Sinking ships fade by their raw type, so the larger hulls get no fade factor.

@@ -1,0 +1,16 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?BeginPirateCaptainScene@@YAXHH@Z	53030	match	vtable		PTR_FUN_006fd14c	low	also stored by FUN_004af680
+?BeginPirateCaptainScene@@YAXHH@Z	53030	match	vtable	NiRefObject SceneModel		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?BeginPirateCaptainScene@@YAXHH@Z	53030	match	small			low	0 79/78 (comparedx24,pushedx39,storedx16 | comparedx21,pushedx38,regargx3,storedx16)
+?BeginPirateCaptainScene@@YAXHH@Z	53030	match	args			low	constant on one side only: FUN_004c1000#0 ours(*, *) orig("shadow_01")
+?DrawPirateCaptainScene@@YAXXZ	534b0	match	float		-1000	low	related: negated of 1000
+?DrawPirateCaptainScene@@YAXXZ	534b0	match	float	0		low	0.0 materialised differently
+?DrawPirateCaptainScene@@YAXXZ	534b0	match	float			low	counts ours/original: 1000 2/1
+?DrawPirateCaptainScene@@YAXXZ	534b0	match	float			low	width (4 float, 8 double): 1000 ours 4/8, original 4
+?DrawPirateCaptainScene@@YAXXZ	534b0	match	small			low	2 2/1 (compared,pushed | regarg); -3(stored): via kHudQuad
+?DrawPirateCaptainScene@@YAXXZ	534b0	match	args			low	constant on one side only: FUN_004dadc0#2 ours(*, 0, 0) orig(0, 0, 0); FUN_004dadc0#1 ours(*, 0, 0) orig(0, 0, 0); FUN_004dadc0#0 ours(*, 0, 0) orig(0, 0, 0); draw_call#2 ours(20, 0xffffffec, 0, *, 0, 100, 0x3e9) orig(20, 0xffffffec, 0, *, 100, 0x3e9, *); draw_call#0 ours(0, 0, 0, *, 0, 100, 0xffffffff) orig(0, 0, 0, *, 100, 0xffffffff, *); draw_call#1 ours(0, 0, 0, *, 0, 100, *) orig(0, 0, 0, *, 100, *, *)
+?ShowTopTenPirates@@YAXXZ	53a20	inlined	string			low	-"@NUM": via DrawTopTenNumber
+?ShowTopTenPirates@@YAXXZ	53a20	inlined	vtable	NiRefObject SceneModel	PTR_FUN_006fd14c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?ShowTopTenPirates@@YAXXZ	53a20	inlined	small	27(compared)		medium	
+?ShowTopTenPirates@@YAXXZ	53a20	inlined	small			low	0 95/110 (comparedx6,pushedx64,storedx25 | comparedx6,pushedx61,regargx18,storedx25); 1 3/1 (compared,pushedx3 | pushedx2); 2 1/6 (pushed | pushedx6); +3(pushed): ours inlines DrawHudText; 4 2/1 (pushedx2 | pushed); 5 2/1 (compared,pushed | compared); +32(compared): ours inlines FUN_00487fd0; 68 1/7 (pushed | pushedx7)
+?ShowTopTenPirates@@YAXXZ	53a20	inlined	args			low	constant on one side only: kHudModel#1 ours(*, *) orig(*, *, *, 50, 0); DrawHudText#1 ours(0, *, *, *, 68, 0xffffffff, 1, 0xffffffff, 0) orig(*, *, *, 68, 0xffffffff, 2, 0xffffffff, 0, "@NUM", *, *, *, *, 68, 0xffffffff, 1, 0xffffffff, 0, *, 0, r:0); ftol2#0 ours(50, 0) orig(); FUN_00487fd0#0 ours(*, 0) orig()

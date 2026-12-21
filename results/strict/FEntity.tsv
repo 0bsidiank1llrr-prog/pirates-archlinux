@@ -1,0 +1,9 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0FEntity@@QAE@XZ	1202b0	match	vtable	?$NiTArray@PAVNiMaterialProperty@@ ?$NiTPointerList@PAVNiLight@@ NiRefObject UnusedEntityInterface	PTR_FUN_007129f8 PTR_FUN_007129fc PTR_FUN_00712a14	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0FMesh@@QAE@PBD_N@Z	11e2f0	match	vtable	?$NiTArray@PAVNiGeometryData@@ FMesh NiRefObject	PTR_FUN_007128c0 PTR_FUN_0071291c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1FEntity@@UAE@XZ	1203b0	open	vtable	?$NiTArray@PAVNiMaterialProperty@@ ?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiLight@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVNiLight@@ NiRefObject UnusedEntityInterface	PTR_FUN_006fd148 PTR_FUN_007129f8 PTR_FUN_007129fc	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1FMesh@@UAE@XZ	11e4f0	match	vtable	?$NiTArray@PAVNiGeometryData@@ FMesh NiRefObject	PTR_FUN_006fd148 PTR_FUN_007128c0 PTR_FUN_0071291c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Acquire@FMesh@@SAPAV1@PBD_N@Z	11e7d0	inlined+	vtable	?$NiTMapBase@V?$DFALL@PAUMeshEntry@@@@PBDPAUMeshEntry@@ ?$NiTStringMap@PAUMeshEntry@@		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Acquire@FMesh@@SAPAV1@PBD_N@Z	11e7d0	inlined+	small			low	+0(stored): ours inlines FUN_0051ef70; +148(pushed): ours inlines FUN_0051e2f0
+?SetAlpha@FEntity@@QAEHM@Z	1209b0	match	args			low	constant on one side only: ind+0#1 ours(1, 0, *) orig(1, *); RemoveProperty#0 ours(*) orig(*, 0)
+?Update@FEntity@@UAEXM@Z	120810	match	small			low	0 2/1 (storedx2 | stored)

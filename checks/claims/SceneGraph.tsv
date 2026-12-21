@@ -1,0 +1,17 @@
+?FindObjectOfType@@YAPAVNiObject@@PAV1@PBVNiRTTI@@@Z	101140	was FUN_00501140
+?AttachShaderTree@@YA_NPBDIPAVNiAVObject@@@Z	1012b0	was FUN_005012b0
+?DetachShaderTree@@YA_NPBDIPAVNiAVObject@@@Z	101370	was FUN_00501370
+?SetPropertyTree@@YAXPAVNiAVObject@@PAVNiProperty@@PBVNiRTTI@@_N3@Z	101490	was FUN_00501490
+?GetLatestKeyTime@@YAMPAVNiAVObject@@@Z	1015e0	was FUN_005015e0
+?PrecacheGeometryTree@@YAXPAVNiAVObject@@W4Consistency@NiGeometryData@@HHPAXII@Z	1016d0	was FUN_005016d0
+?MergeTriStrips@@YAPAVNiTriStrips@@PAV1@0@Z	1017e0	was FUN_005017e0
+?BakeWorldTransform@@YAPAVNiTriBasedGeom@@PAV1@_N@Z	101b40	was FUN_00501b40
+?DetachObjectsNamed@@YAXPAVNiAVObject@@PBDI@Z	101cc0	was FUN_00501cc0
+?SetVisibleByName@@YAXPAVNiAVObject@@PBDI_N@Z	101d90	was FUN_00501d90
+?DetachEnvironmentMaps@@YAXPAVNiAVObject@@@Z	101e50	was FUN_00501e50
+?RemoveTextureMap@@YAXPAVNiAVObject@@H@Z	101f40	was FUN_00501f40
+?StripTangentSpace@@YAXPAVNiAVObject@@@Z	102080	was FUN_00502080
+?ShowNumberedNodes@@YAXPAVNiAVObject@@PBDIHH@Z	dad10	from u097s range (lighting lane); recursive, cdecl
+?TraverseScene@@YAXPAVNiObject@@PAVSceneFunctor@@IH@Z	114f80	was FUN_00514f80 (u122)
+?Visit@MoveUpFunctor@@UAEXPAVNiObject@@@Z	115140	vtable slot 2 (u122)
+?Visit@ParticleSystemFunctor@@UAEXPAVNiObject@@@Z	115270	vtable slot 2 (u122)

@@ -1,0 +1,11 @@
+# Addresses moved out of declaration comments (tools/quality/strip_address_comments.py).
+# rva	kind	name	evidence	old name
+326388	data	g_masterVolume	the address comment on its declaration (src/game/GameGlobals.h)	
+32638c	data	g_musicVolume	the address comment on its declaration (src/game/GameGlobals.h)	
+326390	data	g_sfxVolume	the address comment on its declaration (src/game/GameGlobals.h)	
+326394	data	g_danceVolume	the address comment on its declaration (src/game/GameGlobals.h)	
+326610	data	g_stream	the address comment on its declaration (src/game/GameGlobals.h)	
+3d2168	data	g_heightMap	the address comment on its declaration (src/game/GameGlobals.h)	
+32cd80	data	g_distFromLandMap	the address comment on its declaration (src/game/GameGlobals.h)	
+34de48	data	g_mapFlags	the address comment on its declaration (src/game/GameGlobals.h)	
+32c6b8	data	g_oldPlayer	the address comment on its declaration (src/game/GameGlobals.h)	

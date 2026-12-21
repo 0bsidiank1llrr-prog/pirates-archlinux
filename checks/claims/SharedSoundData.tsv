@@ -1,0 +1,39 @@
+#symbol	rva	note
+?Alloc@?$SoundPool@VSharedSoundData@@@@QAEPAVSharedSoundData@@XZ	12b5d0	pool in EAX; second half of AudioSystem::CreateSoundData
+?Grow@?$SoundPool@VSharedSoundData@@@@QAE_NI@Z	12b640	pool in EDI
+?Alloc@?$SoundPool@VSound3D@@@@QAEPAVSound3D@@XZ	12b7e0	pool in EAX
+?Grow@?$SoundPool@VSound3D@@@@QAE_NI@Z	12b850	pool in EBX
+?Alloc@?$SoundPool@VSound2D@@@@QAEPAVSound2D@@XZ	12b990	pool in EAX
+?Grow@?$SoundPool@VSound2D@@@@QAE_NI@Z	12ba00	pool in ESI
+?Reset@Sound3DSettings@@QAEXXZ	12bc70	this in EAX
+?Reset@Sound3DParams@@QAEXXZ	12bd90	this in ESI
+?Reset@SoundMemory@@QAEXXZ	12be00	this in ECX
+?Reset@Sound2DParams@@QAEXXZ	12bea0	this in EAX
+?GetAssetEntryPath@@YA?AV?$BasicString@D@@PAUAssetEntry@@@Z	12bf10	entry in EAX, result in EDI
+?Free@?$SoundPool@VSharedSoundData@@@@QAEXXZ	12bfb0	pool in EDI
+?Free@?$SoundPool@VSound2D@@@@QAEXXZ	12c060	pool in ESI; the 3D pool's is the same code
+?Start@SoundGroup@@QAEXHM@Z	12c170	id in EAX
+?StopAll@SoundGroup@@QAEXXZ	12c350	this in ESI
+?Update@SoundGroup@@QAEXM@Z	12c400	this in EAX
+?FadeOut@SoundGroup@@QAEXM@Z	12c4a0	this in ESI
+?SetVolume@SoundGroup@@QAEXM@Z	12c4d0	this in ESI
+?Remove@SoundGroup@@QAEXPAVSound2D@@@Z	12c550	this in ESI, sound in EDX
+?ApplyLevel2D@SoundGroup@@AAEXXZ	12c5a0	this in EDI
+?ApplyLevel3D@SoundGroup@@AAEXXZ	12c5f0	this in EDI
+?SetMemory@SharedSoundData@@UAE_NPAUSoundMemory@@@Z	12c910	slot 0
+?Destroy@SharedSoundData@@UAEXXZ	12c950	slot 1
+?Release@?$SoundPool@VSharedSoundData@@@@QAEXPAVSharedSoundData@@@Z	133980	pool in EAX, object in EDI; one copy for the three pools (in u134's range)
+?MakeSoundFileName@@YAPBDPBD0H@Z	12c980	variant in ECX
+?Init@SharedSoundData@@UAE_NHHHPBD@Z	12ca50	slot 2
+?Unload@SharedSoundData@@UAE_NXZ	12ccf0	slot 3
+?AddRef@SharedSoundData@@UAE_NXZ	12cd80	slot 11
+?Release@SharedSoundData@@UAE_NXZ	12cd90	slot 12
+?CountSoundVariants@@YAHPBD@Z	12cdc0
+?GetSize@SharedSoundData@@UAEIXZ	12cf60	slot 6
+?LoadSoundVariants@SharedSoundData@@CAXPBD0PAUSoundMemory@@H@Z	12cf90	variant in EAX
+?GetRefCount@SharedSoundData@@UAEHXZ	12d450	slot 10
+?GetLoadType@SharedSoundData@@UAEHXZ	12d460	slot 9
+?IsStreamed@SharedSoundData@@UAE_NXZ	12d470	slot 8
+?GetSoundId@SharedSoundData@@UAEHXZ	12d480	slot 7
+?GetDataSize@SharedSoundData@@UAEKH@Z	12d490	slot 5
+?GetData@SharedSoundData@@UAEPAXH@Z	12d4a0	slot 4

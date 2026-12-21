@@ -1,0 +1,125 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$NiPointer@VNiCamera@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VNiCamera@@@@QAE@PAVNiCamera@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VNiTexture@@@@QAE@PAVNiTexture@@@Z		unclaimed						
+??0?$NiTArray@PAUIniGroup@@@@QAE@II@Z		unclaimed						
+??0IniFile@@QAE@XZ		unclaimed						
+??0NiColor@@QAE@MMM@Z		unclaimed						
+??0NiColorA@@QAE@MMMM@Z		unclaimed						
+??0NiMatrix3@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiCamera@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTexture@@@@QAE@XZ		unclaimed						
+??1?$NiTArray@PAUIniGroup@@@@UAE@XZ		unclaimed						
+??4?$NiPointer@VNiCamera@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiCamera@@@@QAEAAV0@PAVNiCamera@@@Z		unclaimed						
+??4?$NiPointer@VNiNode@@@@QAEAAV0@PAVNiNode@@@Z		unclaimed						
+??4?$NiPointer@VNiRenderer@@@@QAEAAV0@PAVNiRenderer@@@Z		unclaimed						
+??8?$NiPointer@VNiNode@@@@QBE_NPAVNiNode@@@Z		unclaimed						
+??9?$NiPointer@VNiNode@@@@QBE_NPAVNiNode@@@Z		unclaimed						
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??B?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??B?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??B?$NiPointer@VNiPixelData@@@@QBEPAVNiPixelData@@XZ		unclaimed						
+??B?$NiPointer@VNiPointLight@@@@QBEPAVNiPointLight@@XZ		unclaimed						
+??B?$NiPointer@VNiTexture@@@@QBEPAVNiTexture@@XZ		unclaimed						
+??C?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??C?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??C?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_F?$NiPointer@VNiCamera@@@@QAEXXZ		unclaimed						
+??_G?$NiTArray@PAUIniGroup@@@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AnimateCamera@@YAXPAVNiCamera@@M@Z		unclaimed						
+?CreateSceneLights@@YAXXZ	d0080	match	0.951	155/154		~+0x38		
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?FindAmbientLight@@YAPAVNiAmbientLight@@V?$NiPointer@VNiNode@@@@@Z	adb60	match	0.327	90/69				
+?FindCameraTransform@@YA_NPAVNiAVObject@@PAVNiPoint3@@PAVNiMatrix3@@@Z	ae640	inlined	0.671	85/79	+FUN_004ae640			
+?FindDirectionalLight@@YAPAVNiDirectionalLight@@V?$NiPointer@VNiNode@@@@PBD@Z	adb00	match	0.987	39/38				
+?GetAmbientColor@NiLight@@QBEABVNiColor@@XZ		unclaimed						
+?GetAppCulled@NiAVObject@@QBE_NXZ		unclaimed						
+?GetArrayCount@NiNode@@QBEIXZ		unclaimed						
+?GetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QBEABQAVMap@NiTexturingProperty@@I@Z		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEABV?$NiPointer@VNiAVObject@@@@I@Z		unclaimed						
+?GetAt@NiNode@@QBEPAVNiAVObject@@I@Z		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetBaseTexture@NiTexturingProperty@@QBEPAVNiTexture@@XZ		unclaimed						
+?GetBit@NiAVObject@@ABE_NG@Z		unclaimed						
+?GetBitsPerPixel@NiPixelFormat@@QBEEXZ		unclaimed						
+?GetDXVersionViaDxDiag@@YAJPAK0PAD@Z	ace40	open	0.629	175/175	-OLEAUT32 +SysStringLen +VariantClear +VariantInit	~-0x0		
+?GetDepth@NiFogProperty@@QBEMXZ		unclaimed						
+?GetDiffuseColor@NiLight@@QBEABVNiColor@@XZ		unclaimed						
+?GetDimmer@NiLight@@QBEMXZ		unclaimed						
+?GetDirectXVersion@@YAXPAK@Z	ad050	match	0.636	35/31				
+?GetFogColor@@YA?AVNiColor@@XZ	ad760	match	0.345	16/13				
+?GetFogColor@NiFogProperty@@QBEABVNiColor@@XZ		unclaimed						
+?GetFogDepthPercent@@YAHXZ	ad7f0	identical	1.000	11/11				
+?GetFormat@NiPixelFormat@@QBE?AW4Format@1@XZ		unclaimed						
+?GetHeight@NiPixelData@@QBEII@Z		unclaimed						
+?GetMask@NiPixelFormat@@QBEIW4Component@1@@Z		unclaimed						
+?GetPixelFormat@NiPixelData@@QBEABVNiPixelFormat@@XZ		unclaimed						
+?GetPixelStride@NiPixelData@@QBEIXZ		unclaimed						
+?GetPixels@NiPixelData@@QAEPAEI@Z		unclaimed						
+?GetRoot@FEntity@@QBEPAVNiNode@@XZ		unclaimed						
+?GetRoot@SkyDome@@QBEPAVNiNode@@XZ		unclaimed						
+?GetShift@NiPixelFormat@@QBEEW4Component@1@@Z		unclaimed						
+?GetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEIXZ		unclaimed						
+?GetSourcePixelData@NiSourceTexture@@QAEPAVNiPixelData@@XZ		unclaimed						
+?GetSpecularColor@NiLight@@QBEABVNiColor@@XZ		unclaimed						
+?GetTexture@Map@NiTexturingProperty@@QBEPAVNiTexture@@XZ		unclaimed						
+?GetViewFrustum@NiCamera@@QBEABVNiFrustum@@XZ		unclaimed						
+?GetWidth@NiPixelData@@QBEII@Z		unclaimed						
+?GetWorldDirection@NiDirectionalLight@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetWorldRotate@NiAVObject@@QBEABVNiMatrix3@@XZ		unclaimed						
+?GetWorldTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?HeadingToDegrees@@YAMH@Z		unclaimed						
+?HeadingToRadians@@YAMH@Z		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IncRevisionID@NiDynamicEffect@@QAEXXZ		unclaimed						
+?InheritClipPlanes@@YAXPAVNiCamera@@0@Z	ae320	match	0.530	44/39				
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?IsKindOf@NiObject@@SA_NPBVNiRTTI@@PBV1@@Z		unclaimed						
+?LoadNavLights@@YAXPBD@Z	d0340	match	0.248	186/161		~-0x2 ~-0x4 ~+0x38		
+?MarkAsChanged@NiPixelData@@QAEXXZ		unclaimed						
+?PaintSkyGradient@@YAXPAVNiSourceTexture@@PBVNiColor@@1@Z	ad8f0	match	0.550	169/169				
+?PlaceCamera@@YAXHHHHHHH@Z	ad0c0	match	0.336	186/189				
+?PlaceCameraTenths@@YAXHHHHHHH@Z	ad3d0	match	0.331	189/192				
+?PopCamera@@YAXXZ	ae4f0	match	0.875	65/63				
+?PoseSceneCameraAt@@YAXPAVSceneModel@@HHHHHHHH@Z	ad6f0	match	0.618	31/24				
+?PushCamera@@YAXV?$NiPointer@VNiCamera@@@@@Z	ae390	match	0.870	115/115				
+?PushModelCamera@@YAXPAVSceneModel@@PBD@Z	ae5b0	match	0.779	59/54				
+?SetAmbientColor@NiLight@@QAEXABVNiColor@@@Z		unclaimed						
+?SetDepth@NiFogProperty@@QAEXM@Z		unclaimed						
+?SetDiffuseColor@NiLight@@QAEXABVNiColor@@@Z		unclaimed						
+?SetDimmer@NiLight@@QAEXM@Z		unclaimed						
+?SetFogColor@@YAXVNiColor@@@Z	ad730	identical	1.000	11/11				
+?SetFogColor@NiFogProperty@@QAEXABVNiColor@@@Z		unclaimed						
+?SetFogDepthPercent@@YAXH@Z	ad790	match	0.520	26/24		~+0x5		
+?SetLightShaderConstants@@YAXPAVNiDirectionalLight@@PAVNiAmbientLight@@0@Z	adc20	match	0.331	98/83		~-0x2 ~-0x30 ~+0x78 ~+0xf4		
+?SetRenderer@NiCamera@@QAEXPAVNiRenderer@@@Z		unclaimed						
+?SetRotate@NiAVObject@@QAEXABVNiMatrix3@@@Z		unclaimed						
+?SetScene@NiCamera@@QAEXPAVNiNode@@@Z		unclaimed						
+?SetSkyColors@@YAXPBVNiColor@@0@Z	ae0d0	match	0.346	91/123		~-0x1		
+?SetSpecularColor@NiLight@@QAEXABVNiColor@@@Z		unclaimed						
+?SetStatic@NiSourceTexture@@QAEX_N@Z		unclaimed						
+?SetSwitch@NiDynamicEffect@@QAEX_N@Z		unclaimed						
+?SetTimeOfDay@@YAXH@Z	add70	open	0.414	256/242		-0x110 ~+0x38		
+?SetTranslate@NiAVObject@@QAEXABVNiPoint3@@@Z		unclaimed						
+?ShowSnapPicture@@YAXXZ	ae210	match	0.584	91/94				
+?UpdateFogShaderConstants@@YAXXZ	ad820	match	0.556	60/48		~+0x0		

@@ -1,0 +1,6 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0LandGroundDecals@@QAE@XZ	a96a0	match	small			low	0 8/12 (storedx8 | storedx12)
+?Build@LandGroundDecals@@QAEXXZ	a97f0	match	small			low	0 35/47 (comparedx7,pushedx6,storedx22 | comparedx18,pushedx6,storedx23); 1 11/12 (pushedx18,storedx6 | pushedx18,storedx7)
+?MakeCellPositions@LandGroundDecals@@QAEXGGGPAPAVNiPoint3@@0@Z	aa560	match	float	10	0.01	low	related: folded with 1000
+?MakeCellPositions@LandGroundDecals@@QAEXGGGPAPAVNiPoint3@@0@Z	aa560	match	float			low	counts ours/original: 1000 2/3
+?MakeCellUVs@LandGroundDecals@@QAEXGGGPAPAVNiPoint2@@@Z	aa7b0	match	float			low	counts ours/original: 1 3/1

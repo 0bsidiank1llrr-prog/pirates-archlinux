@@ -1,0 +1,7 @@
+?DecodePcx@@YA_NPBEH@Z	cd340	u092; size in ECX
+?LoadPcx@@YA_NPBD@Z	cd5d0	u092; path in EAX
+?CreatePcxTexture@@YAPAVNiTexture@@PBDHHPAH1@Z	cd6d0	u092; path in EAX
+?CreateTgaTexture@@YAPAVNiTexture@@PBDHHPAH1@Z	cd860	u092; path in EAX, y in ECX
+?CreateSnapshotTexture@@YAPAVNiTexture@@HH@Z	cda50	u092
+?CreateScreenShotTexture@@YAPAVNiTexture@@PAVNiPixelData@@HH@Z	cdc50	u092
+?LoadInterfaceTexture@@YAPAVNiTexture@@PBDHHPAH1@Z	cddf0	u092; was FUN_004cddf0

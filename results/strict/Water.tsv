@@ -1,0 +1,19 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0Water@@QAE@XZ	e24b0	match	small		7(storedx2)	medium	
+?CreateReflectionCamera@Water@@AAEXXZ	e38f0	match	vtable		NiCamera	low	also stored by FUN_004ff360
+?CreateReflectiveWater@Water@@AAEXXZ	e3ee0	match	vtable	ShaderMap@NiTexturingProperty	PTR_FUN_0070d038	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreateSimpleWater@Water@@QAEXV?$NiPointer@VNiNode@@@@@Z	e4190	match	args			low	constant on one side only: ind+70#0 ours(*, *) orig(*, 1)
+?GetReflectionMatrix@Water@@AAEXPAUD3DXMATRIX@@@Z	e3a60	match	args			low	constant on one side only: thunk_FUN_005f2abc#0 ours(*, 0, 0, 0) orig(); thunk_FUN_005f2148#2 ours(*, *, *) orig(*, *, *, *, *, *, *, *, *, *, 0, 0, 0, *)
+?Init@Water@@QAEXV?$NiPointer@VNiCamera@@@@V?$NiPointer@VNiNode@@@@1@Z	e2970	match	small			low	0 34/14 (comparedx20,pushedx8,storedx6 | pushedx7,regarg,storedx6)
+?RenderReflection@Water@@AAEXXZ	e3490	inlined	float		0.5	low	related: 1 folded with 2 (the other side adds the value to itself)
+?RenderReflection@Water@@AAEXXZ	e3490	inlined	float			low	-57.29578: via FUN_004ff4c0
+?RenderReflection@Water@@AAEXXZ	e3490	inlined	float			low	counts ours/original: 1 1/2
+?RenderReflection@Water@@AAEXXZ	e3490	inlined	args			low	constant on one side only: RetrieveGlobalShaderConstant#0 ours("f4Depths", *, *) orig(); operator_new#0 ours(*) orig(*, "f4Depths", *, *, *, *); FUN_004ff510#0 ours(*, *, *) orig(*, 0x3faaaaab|0x3fe38e39)
+?SetDetail@Water@@QAEXH@Z	e43c0	match	small			low	+0(stored): ours inlines GetSupportedShaderVersions; 1 2/3 (pushedx4 | compared,pushedx4)
+?SetDetail@Water@@QAEXH@Z	e43c0	match	args			low	constant on one side only: ind+70#1 ours(*, *) orig(*, 1); ind+70#0 ours(*, *) orig(*, 1)
+?SetReflectiveShaders@Water@@AAEXH@Z	e4100	match	args			low	constant on one side only: FUN_004e3e70#0 ours(*) orig("TOceanWaterEMBM_11"|"TOceanWaterEMBM_GF3_11"|"TOceanWaterEMBM_XB")
+?Update@Water@@QAEXMPAVLandscapeManager@@@Z	e2ec0	open	float	1000	100000	low	related: folded with 0.01
+?Update@Water@@QAEXMPAVLandscapeManager@@@Z	e2ec0	open	float			low	counts ours/original: 0.01 4/5
+?Update@Water@@QAEXMPAVLandscapeManager@@@Z	e2ec0	open	small			low	0 2/3 (pushed,stored | compared,storedx2)
+?Update@Water@@QAEXMPAVLandscapeManager@@@Z	e2ec0	open	args			low	constant on one side only: ind+40#0 ours("Cylinder01:1", 8, *, *) orig("Cylinder01:1", *, *); GetProperty#0 ours() orig(8)
+?UpdateReflectionConstants@Water@@AAEXXZ	e39f0	match	args			low	constant on one side only: UpdateGlobalShaderConstant#1 ours("fBumpOffset", 4, *) orig("fBumpOffset", 4, *, "mtxReflect", 64, *); UpdateGlobalShaderConstant#0 ours("mtxReflect", 64, *) orig()

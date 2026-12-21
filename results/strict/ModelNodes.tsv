@@ -1,0 +1,8 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?AttachAtNode@@YA_NPAVNiAVObject@@PAVSceneModel@@0_N@Z	c0d40	inlined	small			low	0 1/2 (pushed | pushed,regarg); 1 1/2 (pushed | pushed,regarg)
+?AttachEffectToDummies@@YAXPAVSceneModel@@PBD0HH@Z	c1080	match	small			low	100 2/1 (compared,pushed | pushed)
+?AttachEffectToNode@@YAXPAVSceneModel@@PBD0HHH@Z	c0be0	inlined	params	arg3 arg4	arg4 arg2	medium	our parameters 3 and 4 are used as the original uses its 4 and 2: swapped (2.00 against 1.00)
+?AttachNifAtNode@@YA_NPAVSceneModel@@PBD1_N@Z	c0cf0	match	small			low	-0(regarg): via FUN_00500600
+?PlayEffectAtNode@@YAXPAVSceneModel@@PBD0HHH@Z	c0b10	match	args			low	constant on one side only: ftol2#0 ours(*, *, *, 0xffffffff, *) orig(); FUN_004ab290#0 ours(*, *, 0, *) orig(*, 0, *, *, *, *, *, *, *, *, *, 0xffffffff)
+?RemoveEffectFromDummies@@YAXPAVSceneModel@@PBD0@Z	c1150	match	small	100(compared)		medium	
+?SetDummyEffectsState@@YAXPAVSceneModel@@PBD0H@Z	c12a0	match	small	100(compared)		medium	

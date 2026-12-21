@@ -1,0 +1,126 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??$?5DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?5GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?6DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?6GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_ostream@GU?$char_traits@G@std@@@0@AAV10@ABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@DABV10@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@0@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@G@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@PBG@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@GABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@PBGABV10@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@D@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@G@Z		unclaimed						
+??$use_facet@V?$ctype@D@std@@@std@@YAABV?$ctype@D@0@ABVlocale@0@@Z		unclaimed						
+??$use_facet@V?$ctype@G@std@@@std@@YAABV?$ctype@G@0@ABVlocale@0@@Z		unclaimed						
+??0_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??1_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??Bsentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AllocVoice@AudioDriver@@UAEHH@Z	12f2f0	match	0.500	18/26				
+?Close@AudioDriver@@UAEXHH@Z	12db30	identical	1.000	90/90				
+?CloseStream3D@AudioDriver@@AAEXH@Z	12f2c0	match	0.229	19/16		~+0x4		
+?CloseStream@AudioDriver@@AAEXH@Z	12f260	match	0.229	19/16		~+0x4		
+?CountVoices@AudioDriver@@UAE_NXZ	12ec90	match	0.643	188/182				
+?Create3DSamples@AudioDriver@@UAE_NXZ	12ef50	match	0.800	58/57				
+?Create3DStreams@AudioDriver@@UAE_NXZ	12f070	match	0.783	23/23				
+?CreateSamples@AudioDriver@@UAE_NXZ	12ee80	match	0.803	58/59				
+?CreateStreams@AudioDriver@@UAE_NXZ	12f020	match	0.783	23/23				
+?CreateVoices@AudioDriver@@UAE_NH@Z	12f0c0	identical	1.000	22/22				
+?Enumerate3DProviders@AudioDriver@@CAXXZ	12d5e0	match	0.697	77/78				
+?FindFreeSample3D@AudioDriver@@AAEHXZ	12f1e0	match	0.758	35/31				
+?FindFreeSample@AudioDriver@@AAEHXZ	12f180	match	0.703	39/35				
+?FindFreeStream3D@AudioDriver@@AAEHXZ	12f290	identical	1.000	15/15				
+?FindFreeStream@AudioDriver@@AAEHXZ	12f230	identical	1.000	15/15				
+?Free3DSamples@AudioDriver@@UAE_NXZ	12efe0	identical	1.000	28/28				
+?Free3DStreams@AudioDriver@@UAE_NXZ	12f0b0	identical	1.000	6/6				
+?FreeSamples@AudioDriver@@UAE_NXZ	12ef10	identical	1.000	28/28				
+?FreeStreams@AudioDriver@@UAE_NXZ	12f060	identical	1.000	6/6				
+?FreeVoice@AudioDriver@@UAEXHH@Z	12f340	match	0.400	23/27				
+?FreeVoices@AudioDriver@@UAE_NH@Z	12f120	identical	1.000	22/22				
+?Get3DProvider@@YAII@Z		unclaimed						
+?Get3DProviderName@@YAPBDI@Z		unclaimed						
+?GetCone@AudioDriver@@UAE_NHHPAH0PAM@Z	12eb10	identical	1.000	2/2				
+?GetDirectSound@AudioDriver@@UAEPAXPAPAX@Z	12d9a0	identical	1.000	7/7				
+?GetDistances@AudioDriver@@UAE_NHHPAM0@Z	12ebb0	identical	1.000	2/2				
+?GetLoopCount@AudioDriver@@UAE_NHHPAH@Z	12e270	inlined	0.482	45/67	+GetSample +GetSample3D			
+?GetOrientation@AudioDriver@@UAE_NHHPAVNiPoint3@@0@Z		unclaimed						
+?GetPan@AudioDriver@@UAE_NHHPAM@Z	12e600	inlined	0.633	33/46	+GetSample			
+?GetPlaybackRate@AudioDriver@@UAE_NHHPAH@Z	12e0d0	inlined	0.482	45/67	+GetSample +GetSample3D			
+?GetPosition3D@AudioDriver@@UAE_NHHPAVNiPoint3@@@Z	12e9d0	identical	1.000	2/2				
+?GetPosition@AudioDriver@@UAE_NHHPAI@Z	12e730	inlined	0.611	43/65	+GetSample +GetSample3D			
+?GetSample3D@AudioDriver@@QBEPAUh3DPOBJECT@@H@Z		unclaimed						
+?GetSample@AudioDriver@@QBEPAU_SAMPLE@@H@Z		unclaimed						
+?GetSoundDefine@AudioSystem@@QAEPAUSoundDefine@@H@Z		unclaimed						
+?GetVelocity@AudioDriver@@UAE_NHHPAVNiPoint3@@@Z		unclaimed						
+?GetVolume@AudioDriver@@UAE_NHHPAM@Z	12e410	inlined	0.525	43/75	+GetSample +GetSample3D			
+?Init@AudioDriver@@UAE_NHHH_N@Z	12d880	open	0.877	65/65	-FUN_00533b70 +atexit		+?ShutdownMilesAtExit	unexplained: +?ShutdownMilesAtExit
+?Init@AudioDriverBase@@UAE_NHHH_N@Z	12f500	match	0.762	42/42				
+?InitListener@AudioDriver@@UAE_NXZ	12dc70	match	0.812	17/15				
+?Miles3DSampleEnd@AudioDriver@@CGXPAUh3DPOBJECT@@@Z	12f3e0	open	0.863	24/27		-0xffffffff		
+?Miles3DStreamEnd@AudioDriver@@CGXPAU_STREAM@@@Z	12f460	open	0.863	24/27		-0xffffffff		
+?MilesAlloc@AudioDriver@@CGPAXI@Z	12f4a0	match	0.308	6/7				
+?MilesFree@AudioDriver@@CGXPAX@Z	12f4c0	identical	1.000	8/8				
+?MilesSampleEnd@AudioDriver@@CGXPAU_SAMPLE@@@Z	12f3a0	open	0.863	24/27		-0xffffffff		
+?MilesStreamEnd@AudioDriver@@CGXPAU_STREAM@@@Z	12f420	open	0.863	24/27		-0xffffffff		
+?Open3DProvider@AudioDriver@@CAIXZ	12d4b0	match	0.481	122/119				
+?Open@AudioDriver@@UAEHHPBXI_N@Z	12d9c0	inlined	0.675	123/132	+GetSample +GetSample3D			
+?Pause@AudioDriver@@UAE_NHH@Z	12de50	inlined	0.667	39/57	+GetSample +GetSample3D			
+?Play@AudioDriver@@UAE_NHH@Z	12dd30	inlined	0.337	78/112	+GetSample +GetSample3D			
+?Reset@AudioDriver@@UAEXXZ	12f4e0	identical	1.000	2/2				
+?Restart@AudioDriver@@UAE_NHH@Z	12dfd0	inlined	0.652	37/55	+GetSample +GetSample3D			
+?ServiceStream@AudioDriver@@UAE_NHH@Z	12e080	identical	1.000	24/24				
+?SetCone@AudioDriver@@UAE_NHHHHM@Z	12eb20	inlined	0.361	39/44	+GetSample3D			
+?SetDistanceFactor@AudioDriver@@UAE_NM@Z	12dc10	identical	1.000	7/7				
+?SetDistances@AudioDriver@@UAE_NHHMM@Z	12ea80	inlined	0.593	34/47	+GetSample3D			
+?SetDopplerFactor@AudioDriver@@UAE_NM@Z	12dc50	identical	1.000	7/7				
+?SetListenerOrientation@AudioDriver@@UAE_NMMMMMM@Z	12dcf0	match	0.314	21/30				
+?SetListenerPosition@AudioDriver@@UAE_NMMM@Z	12dcb0	match	0.545	15/18				
+?SetListenerVelocity@AudioDriver@@UAE_NMMM@Z	12dce0	match	0.444	5/4				
+?SetLoopCount@AudioDriver@@UAE_NHHH@Z	12e340	inlined	0.661	45/67	+GetSample +GetSample3D			
+?SetOrientation@AudioDriver@@UAE_NHHVNiPoint3@@0@Z	12ebc0	inlined	0.621	63/69	+GetSample3D			
+?SetPan@AudioDriver@@UAE_NHHM_N@Z	12e690	inlined	0.773	57/62	+GetSample			
+?SetPaused@AudioDriver@@UAE_NHH_N@Z	12df00	inlined	0.639	57/65	+GetSample +GetSample3D			
+?SetPlaybackRate@AudioDriver@@UAE_NHHH@Z	12e1a0	inlined	0.661	45/67	+GetSample +GetSample3D			
+?SetPosition3D@AudioDriver@@UAE_NHHVNiPoint3@@@Z	12e8d0	open	0.484	75/86	-FUN_0052d730 +GetSample +GetSample3D			unexplained: +GetSample +GetSample3D
+?SetPosition@AudioDriver@@UAE_NHHI@Z	12e800	inlined	0.661	45/67	+GetSample +GetSample3D			
+?SetRolloffFactor@AudioDriver@@UAE_NM@Z	12dc30	identical	1.000	7/7				
+?SetSampleCone@AudioDriver@@CAXPAUh3DPOBJECT@@HHM@Z	12d7c0	match	0.667	11/10				
+?SetSampleFile@AudioDriver@@CAHPAU_SAMPLE@@PBXI_N@Z	12d6d0	match	0.727	17/16				
+?SetSampleOrientation@AudioDriver@@CAXPAUh3DPOBJECT@@VNiPoint3@@1@Z	12d810	identical	1.000	16/16				
+?SetSamplePosition3D@AudioDriver@@CAXPAU_SAMPLE@@VNiPoint3@@@Z	12d730	match	0.400	9/11				
+?SetSampleVelocity@AudioDriver@@CAXPAUh3DPOBJECT@@VNiPoint3@@@Z	12d780	identical	1.000	10/10				
+?SetStreamCone@AudioDriver@@CAXPAU_STREAM@@HHM@Z	12d7e0	match	0.696	12/11				
+?SetStreamOrientation@AudioDriver@@CAXPAU_STREAM@@VNiPoint3@@1@Z	12d840	match	0.300	17/23				
+?SetStreamPosition3D@AudioDriver@@CAXPAU_STREAM@@VNiPoint3@@@Z	12d750	match	0.455	10/12				
+?SetStreamVelocity@AudioDriver@@CAXPAU_STREAM@@VNiPoint3@@@Z	12d7a0	match	0.455	11/11				
+?SetStreamVolume@AudioDriver@@CAXPAU_STREAM@@M@Z	12d700	match	0.667	18/15				
+?SetVelocity@AudioDriver@@UAE_NHHVNiPoint3@@@Z	12e9e0	inlined	0.620	47/53	+GetSample3D			
+?SetVolume@AudioDriver@@UAE_NHHM_N@Z	12e4f0	inlined	0.536	79/104	+GetSample +GetSample3D			
+?Shutdown@AudioDriver@@UAE_N_N@Z	12d950	identical	1.000	25/25				
+?Shutdown@AudioDriverBase@@UAE_N_N@Z	12f570	identical	1.000	35/35				
+?ShutdownListener@AudioDriver@@UAE_NXZ	12dc90	identical	1.000	11/11				
+?Update@AudioDriverBase@@UAE_NM@Z	12f4f0	identical	1.000	2/2				

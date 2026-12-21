@@ -1,0 +1,4 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?DrawMapBowFroth@@YA_NPAVSceneModel@@H@Z	5a7c0	match	args			low	constant on one side only: FUN_004c1000#0 ours(*, *) orig("Dummy_bowfroth"); ftol2#5 ours(*, 0, 0, 0xffffffff, *, *) orig(); ftol2#3 ours(*, 0, 0, 0xffffffff, *, *) orig(); ftol2#0 ours(*, *, *, "Dummy_bowfroth") orig(); FUN_004bbc10#1 ours(*, *, *, *) orig(*, *, *, *, *, 0, 0, 0xffffffff, *); FUN_004bbc10#0 ours(*, *, *, *) orig(*, *, *, *, *, 0, 0, 0xffffffff, *)
+?FliesCaptainsFlag@@YA_NH@Z	5a120	match	small			low	compared 9 against 10 (< against <=)
+?UpdateShipWake@@YAXPAVSceneModel@@_NHH@Z	5a940	match	small			low	0 3/2 (pushed,storedx2 | pushed,stored)

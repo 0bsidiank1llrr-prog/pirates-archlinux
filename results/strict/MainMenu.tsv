@@ -1,0 +1,5 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?DrawMainMenuTitle@@YAXXZ	2b7c0	match	args			low	constant on one side only: struct1_setF#0 ours(*, "Main Menu") orig(); DrawHudText#0 ours(*, *, *, 12, 100, 0xffffffff, 4, 0xffffffff, 0) orig(*, *, 12, 100, 0xffffffff, 4, 0xffffffff, 0, "Main Menu")
+?RunMainMenu@@YAXXZ	2b810	open	float			low	width (4 float, 8 double): 5 ours 8, original 4
+?RunMainMenu@@YAXXZ	2b810	open	small			low	2 1/2 (pushed | pushedx2); -104(pushed): via FUN_004b2160
+?RunMainMenu@@YAXXZ	2b810	open	args			low	constant on one side only: FUN_004aafd0#0 ours(0) orig(*)

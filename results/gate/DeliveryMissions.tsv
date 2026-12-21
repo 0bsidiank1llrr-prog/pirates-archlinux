@@ -1,0 +1,21 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??U@YA?AW4eCityFlags@@W40@0@Z		unclaimed						
+??U@YA?AW4eShipFlags@@W40@0@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?PickNationAtWarWith@@YA?AW4eNation@@H@Z	4ea50	identical	1.000	29/29				
+?PlaceShipAtSea@@YAXHHH@Z	4ea90	match	0.870	34/35				
+?SpawnDeliveryMission@@YAHHHW4eShipType@@W4eNation@@W4eMissionType@@@Z	4eb10	open	0.503	424/423		+0xfffffffc	~-g_shipTypes+14 ~-kShipPurpose+2 ~-ShipNationality+4 ~-g_ships+6 ~-kShipTarget+8 ~-g_ships+14 ~-g_ships+26 ~-g_ships+28 ~-kShipRole+2a ~-g_ships+2c ~-g_ships+2e ~-g_ships+30 ~-g_ships+32 ~-ship_record+3e ~-ship_record+40 ~-g_ships+44 ~-g_ships+48 ~-ShipFlags+58 ~-ship_record+5c	
+?rand1@@YAHH@Z		unclaimed						

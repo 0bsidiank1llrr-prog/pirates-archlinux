@@ -1,0 +1,18 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??U@YA?AW4eMapQuestFlag@@W40@0@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?ChooseMapQuestSite@@YAXHHH@Z	91940	match	0.241	455/451		~-0xf	~-g_mapQuests+4 ~-g_mapQuests+40 ~-g_mapQuests+44 ~-g_mapQuests+80 ~-g_mapQuests+c0 ~-g_mapQuests+c8 ~-g_mapQuests+100 ~-g_mapQuests+104 ~-g_mapQuests+108 ~-g_mapQuests+10c ~-g_mapQuests+110 ~-g_mapQuests+118 ~+g_dirToXOffset+4 ~+g_dirToXOffset+8 ~+g_dirToXOffset+c ~+g_dirToYOffset+4 ~+g_dirToYOffset+8 ~+g_dirToYOffset+c	
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DescribeMapFeature@@YAHW4eMapFeature@@HHW4eMapQuestType@@@Z	920a0	match	0.349	265/262				
+?GetRoughDistanceFromComponents@@YAHHH@Z		unclaimed						
+?IsMapQuestFeature@@YA_NHH@Z	91f80	match	0.623	34/27		~+0x0	~-g_mapQuests+84 ~-g_landingParty+84 ~+g_mapQuests ~+g_landingParty	
+?RefreshMapQuestFeatures@@YAXXZ	917a0	open	0.304	112/118	+GetCityAtPosition	-0x520 ~-0x20	-g_cityStats -g_avgMajorCityPlayerFavor +g_landingParty ~-g_mapQuests ~-g_mapQuests+40 ~-g_mapQuests+84 ~-g_mapQuests+88 ~-g_mapQuests+bc ~-g_mapQuests+c8 ~-g_mapQuests+fc	unexplained: -0x520 +g_landingParty
+?RemoveMapQuestAt@@YAXHH@Z	91fd0	match	0.407	58/55			~-g_mapQuests+84	
+?Sign@@YAHH@Z		unclaimed						

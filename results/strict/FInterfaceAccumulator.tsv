@@ -1,0 +1,3 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??_GFInterfaceAccumulator@@UAEPAXI@Z	124540	identical	vtable	?$NiTArray@PAUtagRECT@@	PTR_FUN_00712bf4	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?FinishAccumulating@FInterfaceAccumulator@@UAEXXZ	124590	inlined	small			low	0 5/23 (pushedx2,storedx3 | comparedx19,pushedx2,storedx2)

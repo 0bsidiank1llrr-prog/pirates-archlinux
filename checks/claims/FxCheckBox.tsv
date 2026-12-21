@@ -1,0 +1,5 @@
+??0FxCheckBox@@QAE@PBD0MMMMPAVFxWidget@@@Z	106c60	this in ESI, parent in EAX
+?SetChecked@FxCheckBox@@QAEXH@Z	106cd0	this in EAX, checked in ECX
+?LoadBinary@FxCheckBox@@UAEXAAVNiStream@@@Z	106d00	
+?SaveBinary@FxCheckBox@@UAEXAAVNiStream@@@Z	106d50	
+?OnEvent@FxCheckBox@@UAE_NPAVFxWidget@@HHH@Z	106db0	vtable slot 45

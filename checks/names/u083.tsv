@@ -1,0 +1,52 @@
+326b08	data	g_sceneModelMutex	a Mutex (vtable, handle at 326b0c); locked in Register / ApplyLoadFlags / Unload	HANDLE_00726b0c
+326ac0	data	g_sceneModels	NiTArray<SceneModel*>: Register adds the model, Unload removes it, ReleaseSceneModels empties it	struct2_00726ac0
+326ad8	data	g_attachedSceneModels	NiTPointerMap<SceneModel*, int>: Attach SetAt(model, GetElapsedTimeMs), Detach RemoveAt; UpdateSceneModels walks it	PTR_PTR_00726ad8
+326af4	data	g_effectModels	NiTStringMap<SceneModelPtr> of "PlayEffect," text key effects (LoadTextKeyEffects loads "<name>.NIF")	PTR_PTR_00726af4
+326ba4	data	g_sceneModelsByRoot	NiTPointerMap<NiAVObject*, SceneModel*>: Attach SetAt(root, model) when the parent is g_spModelRoot	stringint_map_00726ba4
+4cabf8	data	g_maxAttachedSceneModels	"Object3d max attach size = %d"; the largest count of g_attachedSceneModels	INT_008cabf8
+4cac00	data	g_hudModelCount	NextHudModelDepth: count / 100 is the depth, count++; UpdateSceneModels zeroes it	g_unkHudModelVariant
+4cac04	data	g_bHudDepthReversed	NextHudModelDepth: -100 instead of 100 when set	CHAR_00h_008cac04
+4e8fe0	data	g_spPennantModel	SetPennant: loaded from "Pennant_Morphing.nif" once, cloned per pennant; ReleaseSceneModels releases it	INT_008e8fe0
+4ca4c8	data	g_pSceneModelLoads	list of background loads: Unload takes the model's off (500b50), ReleaseSceneModels empties it (elements: +0x10 the model)	INT_008ca4c8
+326244	data	g_object3dRemarkGroup	OutputObject3DRemarksF's group ("Object3d")	PTR_s_Object3d_00726244
+4ee20c	data	g_endOfStaticData	ReleaseSceneModels: a model at or below this address is unloaded, above it deleted	INT_008ee20c
+3262ec	data	g_shipExplosionSizes	PlayTextKeyEffect: fx_ship_destruction_explosion size by g_sinkingShipType % 9 (40 without one)	DAT_007262e8
+bc0d0	func	?GetAnimation@SceneModel@@QAEPAVSceneModelAnimation@@H@Z	u083 body	FUN_004bc0d0
+c0870	func	?SetUpdateCulled@SceneModel@@QAEX_N@Z	sets / clears m_flags 0x8000, recursively; Animate updates culled children too when it is set (UpdateDownwardPass instead of the added visible-only pass)	SetUnk8000
+bd700	func	?SetModelLightDirection@@YAXPAVSceneModel@@VNiPoint3@@@Z	m_lightDirection = direction, unitized, and each shadow's	FUN_004bd700
+bd7a0	func	?BlendShadowDirection@SceneModel@@QAEXM@Z	each shadow direction moves towards m_lightDirection by the fraction (Animate passes 0.15)	FUN_004bd7a0
+bd880	func	?FindShadowCasters@SceneModel@@QAEXPAVNiAVObject@@@Z	UserPropBuffer "CastShadow" on the object, then its children	FUN_004bd880
+bdaa0	func	?QueueShadows@SceneModel@@QAEXXZ	adds m_pShadows' entries to g_pShadowManager->+0x20 when shadows are on	FUN_004bdaa0
+bdbc0	func	?SetUpTrail@SceneModel@@QAEXPAVNiAVObject@@@Z	"fx_dummy_trail_top" / "fx_dummy_trail_bottom": a 0x60 trail ("fx_sword_trail.dds") into +0x68	FUN_004bdbc0
+10d2f0	func	??1SceneModelShadow@@QAE@XZ	Unload deletes each m_pShadows entry with it, then operator delete	FUN_0050d2f0
+10f1e0	func	??1SwordTrail@@QAE@XZ	Unload deletes m_pTrail with it, then operator delete	FUN_0050f1e0
+110e60	func	??0ShadowProjector@@QAE@XZ	Clone: new 0x24 then this	FUN_00510e60
+110ed0	func	?Init@ShadowProjector@@QAEXXZ	Clone, right after the constructor	FUN_00510ed0
+111610	func	?Update@ShadowProjector@@QAEXXZ	Animate, after the direction is set	FUN_00511610
+959b0	func	?RemoveReflectiveList@AdvancedLighting@@QAEXPAV?$NiTArray@PAVNiAVObject@@@@@Z	Detach: (g_pAdvancedLighting in EAX, m_pReflective in ECX)	FUN_004959b0
+106550	func	?GetAt@?$NiTMapBase@V?$DFALL@V?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@@QBE_NPBDAAV?$NiPointer@VSceneModel@@@@@Z	engine template instantiation the original calls	
+106550	func	?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QBE_NIAAV?$NiPointer@VSceneModelAnimation@@@@@Z	engine template instantiation the original calls	
+11bfc0	func	?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@QBE_NPAVSceneModel@@AAH@Z	engine template instantiation the original calls	
+1065b0	func	?GetFirstPos@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QBEPAXXZ	engine template instantiation the original calls	
+1065e0	func	?GetNext@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QBEXAAPAXAAIAAV?$NiPointer@VSceneModelAnimation@@@@@Z	engine template instantiation the original calls	
+ed8f0	func	?RemoveAt@?$NiTMapBase@V?$DFALL@V?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@@QAE_NPBD@Z	engine template instantiation the original calls	
+ed8f0	func	?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVNiAVObject@@PAVSceneModel@@@@QAE_NPAVNiAVObject@@@Z	engine template instantiation the original calls	
+ed8f0	func	?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@QAE_NPAVSceneModel@@@Z	engine template instantiation the original calls	
+c2510	func	?SetAt@?$NiTMapBase@V?$DFALL@V?$NiPointer@VSceneModel@@@@@@PBDV?$NiPointer@VSceneModel@@@@@@QAEXPBDV?$NiPointer@VSceneModel@@@@@Z	engine template instantiation the original calls	
+c2510	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IV?$NiPointer@VSceneModelAnimation@@@@@@QAEXIV?$NiPointer@VSceneModelAnimation@@@@@Z	engine template instantiation the original calls	
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVNiAVObject@@PAVSceneModel@@@@QAEXPAVNiAVObject@@PAVSceneModel@@@Z	engine template instantiation the original calls	
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVSceneModel@@H@@QAEXPAVSceneModel@@H@Z	engine template instantiation the original calls	
+fd880	func	?AddFirstEmpty@?$NiTArray@PAV?$NiTArray@PAVNiAVObject@@@@@@QAEIABQAV?$NiTArray@PAVNiAVObject@@@@@Z	engine template instantiation the original calls	
+c2470	func	?AddFirstEmpty@?$NiTArray@PAVNiAVObject@@@@QAEIABQAVNiAVObject@@@Z	engine template instantiation the original calls	
+f5670	func	?SetSize@?$NiTArray@PAVSceneModel@@@@QAEXI@Z	engine template instantiation the original calls	
+181300	func	?SetAt@?$NiTArray@V?$NiPointer@VNiTimeController@@@@@@QAEXIABV?$NiPointer@VNiTimeController@@@@@Z	engine template instantiation the original calls	
+c26f0	func	?SetAt@?$NiTArray@V?$NiPointer@VSceneModelName@@@@@@QAEXIABV?$NiPointer@VSceneModelName@@@@@Z	engine template instantiation the original calls	
+c2410	func	??0?$NiTArray@V?$NiPointer@VNiTimeController@@@@@@QAE@II@Z	engine template instantiation the original calls	
+c2380	func	??0?$NiTPointerMap@IV?$NiPointer@VSceneModelAnimation@@@@@@QAE@I@Z	engine template instantiation the original calls	
+28470	func	??9NiPoint3@@QBE_NABV0@@Z	engine template instantiation the original calls	
+13c450	func	??8NiMatrix3@@QBE_NABV0@@Z	engine template instantiation the original calls	
+138680	func	?Clone@NiObject@@QAEPAV1@XZ	engine template instantiation the original calls	
+c3100	func	?GetEndKeyTime@NiControllerSequence@@QBEMXZ	engine template instantiation the original calls	
+11ac30	func	??4?$NiPointer@VNiNode@@@@QAEAAV0@PAVNiNode@@@Z	engine template instantiation the original calls (SetPennant)	
+328b88	data	?m_RTTI@NiPSysModifierCtlr@@2VNiRTTI@@B	engine RTTI record	NiPSysModifierCtlr_RTTI
+328374	data	?m_RTTI@NiTextureTransformController@@2VNiRTTI@@B	engine RTTI record	NiTextureTransformController_RTTI

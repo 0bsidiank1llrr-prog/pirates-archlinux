@@ -1,0 +1,6 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?CopySavedGame@@YA_NPAD0_N@Z	1d10	inlined+	small			low	0 2/3 (storedx2 | pushed,storedx2); -32(pushed): via ShowTransientPopupMessage; -100(stored): via ShowTransientPopupMessage
+?CopySavedGame@@YA_NPAD0_N@Z	1d10	inlined+	args			low	constant on one side only: struct1_setF#0 ours(*, *) orig("ERROR saving game."|"Game saved.")
+?LoadOrSaveStrings@@YA_NPAUNameRecord@@H@Z	1260	inlined	small			low	0 4/6 (storedx4 | storedx6)
+?LoadSavedGame@@YA_NPAHPADH_N0@Z	22e0	match	args			low	constant on one side only: ind#2 ours(*, 124, *, *) orig(*); string_setFromSubstringFromCharS#0 ours(*, *) orig(*, 124); struct1_setF#0 ours(*, *) orig("ERROR loading game."|"Game loaded.")
+?SaveGame@@YA_NPADPBD_N@Z	1ee0	match	args			low	constant on one side only: SetCursor#2 ours(*) orig(*, "in @CITYNAME|"|"near @CITYNAME|", *, *, *); struct1_setF#1 ours(*, "@PCNAME|", *, *, *, *, *) orig("ERROR saving game."|"Game saved.") (strings: pairing); WordWrap#0 ours(32, 0) orig(); UnkShowMsgOrAskPlayer#0 ours(*, *, *, 0, 0xffffffff, 0, 0, 0xffffffff, 0, 0) orig(*, *, *, 0, 0xffffffff, 0, 0, 0xffffffff, 0, 0, 32, 0); GetClosestCity#0 ours(*, *, 0xffffffff, 0x270f, 0x80000000) orig(*, *, 0xffffffff, 0x270f, 0x80000000, "@PCNAME|", *, *, *); struct1_appendF#1 ours(*, "in @CITYNAME|"|"near @CITYNAME|", *, *, *) orig()

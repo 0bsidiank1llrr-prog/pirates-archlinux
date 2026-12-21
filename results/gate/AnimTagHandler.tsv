@@ -1,0 +1,34 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??B?$NiPointer@VNiTextKeyExtraData@@@@QBEPAVNiTextKeyExtraData@@XZ		unclaimed						
+??C?$NiPointer@VNiControllerSequence@@@@QBEPAVNiControllerSequence@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddNodeTail@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiTextKey@@@@IAEXPAV?$NiTListItem@PAVNiTextKey@@@@@Z		unclaimed						
+?AddTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVNiTextKey@@@@QAEXABQAVNiTextKey@@@Z		unclaimed						
+?CreateCache@FAnimTagHandler@@QAEPAUFAnimTagCache@@PAUFAnimSequence@@M@Z	124de0	inlined	0.472	56/67	+FUN_00506520	~-0xc ~-0x4		
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@PAUFAnimTagCache@@@@QBE_NPAUFAnimSequence@@AAPAUFAnimTagCache@@@Z		unclaimed						
+?GetHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVNiTextKey@@@@QBEABQAVNiTextKey@@XZ		unclaimed						
+?GetHeadPos@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@@@QBEPAXXZ		unclaimed						
+?GetKeys@NiTextKeyExtraData@@QBEPAVNiTextKey@@AAI@Z		unclaimed						
+?GetNext@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@@@QBEABQAUFAnimSequence@@AAPAX@Z		unclaimed						
+?GetSize@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiTextKey@@@@QBEIXZ		unclaimed						
+?GetText@NiTextKey@@QBEPADXZ		unclaimed						
+?GetTextKeys@NiControllerSequence@@QBEPAVNiTextKeyExtraData@@XZ		unclaimed						
+?GetTime@NiTextKey@@QBEMXZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?Invalidate@FAnimTagHandler@@QAEXPAUFAnimSequence@@@Z	124d90	match	0.627	33/34				
+?OutputAnimTagHandlerRemarksF@@YA_NHPBDZZ	124ad0	match	0.227	21/23				
+?ProcessTags@FAnimTagHandler@@QAEXPAVFAnimation@@M@Z	124b10	open	0.446	160/221	-string_resize -memmove +map_strint_lookup +FUN_00412cb0	-0xffffffe0 ~-0x0 ~-0xc ~+0x8	-g_emptysStr -g_emptyStr	unexplained: -g_emptysStr
+?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiTextKey@@@@QAEXXZ		unclaimed						
+?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@PAUFAnimTagCache@@@@QAE_NPAUFAnimSequence@@@Z		unclaimed						
+?RemoveHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVNiTextKey@@@@QAEPAVNiTextKey@@XZ		unclaimed						
+?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@PAUFAnimTagCache@@@@QAEXPAUFAnimSequence@@PAUFAnimTagCache@@@Z		unclaimed						

@@ -1,0 +1,6 @@
+?CreateSinTable@@YAXXZ	95390	from u066's range
+?GetAxisAlignedDistance@@YAHIH@Z	953d0	from u066's range; heading in ECX, distance in EDX
+?GetDirectionFromVector@@YAHHH@Z	db150	from u097's range; x in ESI, y in EAX
+?SafeGetAxisAlignedDistance@@YAHHH@Z	db210	from u097's range; heading in ECX, distance in EAX
+?GetHeadingFromVector@@YAHHH@Z	db270	from u097's range; x in ECX, y in EAX
+?MakeEulerRotation@@YA?AVNiMatrix3@@MMM@Z	dadc0	from u097's range; result in EAX

@@ -1,0 +1,41 @@
+#symbol	rva	note
+?SetScaleZ@FLandscape@@UAEXM@Z	edf00	was FUN_004edf00 (vtable 311868 slot 1)
+?SetTextureScaleX@FLandscape@@UAE_NM_N@Z	edea0	was FUN_004edea0 (slot 2)
+?SetTextureScaleY@FLandscape@@UAE_NM_N@Z	ede40	was FUN_004ede40 (slot 3)
+?SetTextureOffsetX@FLandscape@@UAEXM@Z	edf40	was FUN_004edf40 (slot 4)
+?SetTextureOffsetY@FLandscape@@UAEXM@Z	edf10	was FUN_004edf10 (slot 5)
+??0FLandscape@@QAE@XZ	111900	was FUN_00511900 (this in ESI); Terrain::Terrain calls it
+??_GFLandscape@@UAEPAXI@Z	1119c0	vtable 311868 slot 0
+?OutputLandscapeRemarksF@@YA_NHPBDZZ	1118c0	level in EAX
+?InitLandscape@FLandscape@@QAEHPBD000MMMIIPAI1HH_N2@Z	111a00	was FUN_00511a00 (this in EAX)
+?Shutdown@FLandscape@@QAEHXZ	111c80	was FUN_00511c80 (~LandscapeManager)
+?ShutdownLandscapes@@YAHXZ	111e50	was FUN_00511e50 (DestroyRenderer)
+?InitLandscapes@@YAPAVFFileLoaderFactory@@XZ	111eb0	was FUN_00511eb0 (CreateRenderer)
+?UpdateCellTextures@FLandscape@@QAEXXZ	111f10	was FUN_00511f10 (this in EDI)
+?LoadLandscapeTexture@@YAHPBDH@Z	111f90	was FUN_00511f90 (path in EAX)
+?SetLandscapeTexture@@YAHEPAVNiTexture@@@Z	1120c0	was FUN_005120c0 (id in EBX)
+?SetShadowMap@FLandscape@@QAEHPBDH@Z	112180	was FUN_00512180
+?EnableShadows@FLandscape@@QAEX_N@Z	112240	was FUN_00512240 (this in EDI, bool in BL)
+?ReadMapInfo@FLandscape@@QAEHPBD@Z	1122b0	was FUN_005122b0 (this in ESI)
+?LoadFileData@FLandscape@@QAEHPBD000@Z	112330	string "FLandscape::LoadFileData"
+?AllocateTerrainCells@FLandscape@@QAEHXZ	112590	string "FLandscape::AllocateTerrainCells" (this in EAX)
+?DeleteCells@FLandscape@@QAEHXZ	1126a0	was FUN_005126a0 (this in ESI)
+?OnContextLoaded@FLandscape@@UAEHXZ	112780	vtable 311868 slot 10
+?UnloadMaps@FLandscape@@QAEHXZ	112870	was FUN_00512870 (this in EAX)
+?UnloadCell@FLandscape@@QAEHII@Z	1129a0	was FUN_005129a0 (this in EAX, row in EBX)
+?LoadCell@FLandscape@@QAEPAVFLandscapeCell@@II@Z	112a90	was FUN_00512a90 (this in ESI, row in EBX)
+?CreateCell@FLandscape@@QAEPAVFLandscapeCell@@IIII@Z	112b00	string "FLandscape::CreateCell" (this in EAX)
+?AttachCell@FLandscape@@QAEXII@Z	112d70	string "FLandscape::AttachCell" (this in EAX)
+?WorldToCell@FLandscape@@QAE_NMMPAH0@Z	112e80	was FUN_00512e80 (this in EAX, column in EDI, row in ESI)
+?GetHeight@FLandscape@@QAEMABVNiPoint3@@PAV2@@Z	112f70	was FUN_00512f70 (this in EAX, position in ECX)
+?InterpolateHeight@FLandscape@@SAMABVNiPoint3@@IIPBEMMMHPAV2@@Z	113010	was FUN_00513010 (position EAX, width ECX, heights EDI)
+?GetTerrainCode@FLandscape@@QAE_NABVNiPoint3@@PAI@Z	113540	was FUN_00513540 (this in ESI, position in EAX)
+?GetCellTexture@LandscapeShadowMap@@QAE?AV?$NiPointer@VNiSourceTexture@@@@HH@Z	113730	was FUN_00513730 (this in ESI)
+?CreateCellTexture@LandscapeShadowMap@@QAE?AV?$NiPointer@VNiSourceTexture@@@@HH@Z	113880	was FUN_00513880
+?Unload@LandscapeShadowMap@@QAEXXZ	113b00	was FUN_00513b00 (this in EDI)
+?Load@LandscapeShadowMap@@QAEXPBD@Z	113c00	was FUN_00513c00
+?ReleaseCellTexture@LandscapeShadowMap@@QAEXII@Z	113ca0	was FUN_00513ca0 (this in EAX, column in ECX)
+?SplitFloat@@YAMMPAM@Z	113cf0	was FUN_00513cf0
+?SetPalette@LandscapeShadowMap@@QAEXV?$NiPointer@VNiPalette@@@@@Z	113d50	was FUN_00513d50 (this in EDI)
+?GetPixels@LandscapeShadowMap@@QAEPAEXZ	113d90	was FUN_00513d90 (this in ESI)
+?SetName@FLandscape@@QAEXPBD@Z	113e20	was FUN_00513e20 (u122 range; this in EDI, name in ESI)

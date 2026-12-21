@@ -1,0 +1,70 @@
+#symbol	rva	note
+??0AssetMap@@QAE@I@Z	fb640	was FUN_004fb640
+?Clear@AssetMap@@QAEX_N@Z	fb6a0	was FUN_004fb6a0
+?Find@AssetMap@@QAEPAUAssetEntry@@PBD@Z	fb7c0	was FUN_004fb7c0
+?ScanFolder@AssetMap@@QAEHPBD_N0@Z	fb970	was FUN_004fb970
+?Add@AssetMap@@QAE_NPAUAssetEntry@@_N@Z	fbd10	was FUN_004fbd10
+??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAV?$BasicString@D@@@@MAEPAXI@Z	fbdf0	engine: Gamebryo NiTListBase deleting dtor, compiled from the SDK headers (not transcribed)
+??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUAssetEntry@@@@UAEPAXI@Z	fbe10	engine: Gamebryo NiTMapBase deleting dtor, compiled from the SDK headers (not transcribed)
+??_G?$NiTPointerMap@IPAUAssetEntry@@@@UAEPAXI@Z	fbe50	engine: Gamebryo NiTPointerMap deleting dtor, compiled from the SDK headers (not transcribed)
+??1FpkArchive@@UAE@XZ	fbec0	was FpkArchive_Destruct; was FUN_004fbec0
+??0FpkArchive@@QAE@XZ	fbf10	was FpkArchive_Construct; was FUN_004fbf10
+?AddFolder@AssetMap@@QAEXPAV?$BasicString@D@@@Z	fbf80	was FUN_004fbf80
+??1AssetEntry@@QAE@XZ	fbfd0	was AssetEntry_Destruct; was FUN_004fbfd0
+??_G?$NiTPointerList@PAV?$BasicString@D@@@@UAEPAXI@Z	fc050	engine: Gamebryo NiTPointerList deleting dtor, compiled from the SDK headers (not transcribed)
+??1?$NiTPointerList@PAV?$BasicString@D@@@@UAE@XZ	fc070	engine: Gamebryo NiTPointerList dtor, compiled from the SDK headers (not transcribed)
+?Mount@AssetIndex@@QAEXPBD000PAPAVThread@@@Z	fc0b0	was FUN_004fc0b0
+?UnmountAll@AssetIndex@@QAEXXZ	fc180	was FUN_004fc180
+??_GFpkArchive@@UAEPAXI@Z	fc300	was FpkArchive_DeletingDtor; was FUN_004fc300
+?ScanArchives@AssetIndex@@QAEXPBD0@Z	fc360	was FUN_004fc360
+?OpenArchive@AssetIndex@@QAEHPBD_N@Z	fc690	was FUN_004fc690
+?Refresh@AssetIndex@@QAEXPAUAssetEntry@@@Z	fc7a0	was FUN_004fc7a0
+?FindArchive@AssetIndex@@QAEPAVFpkArchive@@PAUAssetEntry@@@Z	fc970	was FUN_004fc970
+?AssetMissing@@YA_NPBD@Z	fca80	was FUN_004fca80
+?Create@AssetFile@@SAPAV1@PBDHI@Z	fcaa0	was FUN_004fcaa0
+??0AssetFile@@QAE@PBDHI@Z	fcae0	was FUN_004fcae0
+??_GAssetFile@@UAEPAXI@Z	fcb60	was FUN_004fcb60
+??BAssetFile@@UBE_NXZ	fcba0	was FUN_004fcba0
+?Seek@AssetFile@@UAEXHH@Z	fcbb0	was FUN_004fcbb0
+?Read@AssetFile@@UAEIPAXI@Z	fcbc0	was FUN_004fcbc0
+?Write@AssetFile@@UAEIPBXI@Z	fcbd0	was FUN_004fcbd0
+?Open@AssetStream@@UAEHPBDW4eFileMode@@W4eFileFlags@@H@Z	f4b20	behaviour read against asm
+?OpenEntry@AssetStream@@QAEHPAUAssetEntry@@PAVFpkArchive@@W4eFileMode@@W4eFileFlags@@H_N@Z	f4c70	was OpenArchivedAsset; behaviour read against asm
+?Close@AssetStream@@UAEHXZ	f4de0	behaviour read against asm
+?GetLength@AssetStream@@UAEKXZ	f4e50	behaviour read against asm
+?IsOpen@AssetStream@@UAE_NXZ	f4e60	was IsAssetStreamOpen; behaviour read against asm
+?Seek@AssetStream@@UAEKJK@Z	f4e80	was SeekAssetStream; behaviour read against asm
+?Read@AssetStream@@UAEKPAXK@Z	f4ea0	was ReadAssetStream; behaviour read against asm
+?AssetExists@@YA_NPBD@Z	f4ed0	behaviour read against asm
+?ReadAssetFile@@YAPAKPBDW4eFileFlags@@@Z	f4f50	behaviour read against asm
+?CopyAssetFile@@YAHPBD0_N@Z	f50b0	behaviour read against asm
+?MountAssetIndex@@YAPAUAssetIndex@@PBD0@Z	f5290	behaviour read against asm
+?UnmountAssetIndex@@YAXPAUAssetIndex@@@Z	f5330	behaviour read against asm
+?UnmountAllAssetIndexes@@YAX_N@Z	f53b0	behaviour read against asm
+?FindAsset@@YAPAUAssetEntry@@PBDPAPAVFpkArchive@@@Z	f5480	behaviour read against asm
+?FindAssetArchive@@YAPAVFpkArchive@@PAUAssetEntry@@@Z	f5550	behaviour read against asm
+?OpenArchive@FpkArchive@@QAEHPBDPAUAssetMap@@_N@Z	fdf40
+?CloseArchive@FpkArchive@@QAEXXZ	fe030
+?ReadDirectory@FpkArchive@@QAEHPAUAssetMap@@_N@Z	fe080
+?ReadEntry@FpkArchive@@QAEKKPAUAssetEntry@@PAX@Z	fe190
+?Seek@AssetEntry@@QAEIJK@Z	fe220	was AssetEntry_Seek
+?Set@AssetEntry@@QAEXPAV?$BasicString@D@@PBDPBU_FILETIME@@I1@Z	fe2d0
+?HashName@AssetEntry@@QAEXXZ	fe360
+?ReadEntryHeader@FpkArchive@@QAE_NPAUAssetEntry@@@Z	fe3a0
+??0FileCopyJob@@QAE@PAUAssetIndex@@PBD111_N@Z	fe5e0	was FileCopyJob_Construct
+?Run@FileCopyJob@@UAEXXZ	fe720	was FileCopyJob_Run
+?CopyMatching@FileCopyJob@@QAEXPBD0@Z	fe7f0	was FileCopyJob_CopyMatching
+?CopyOneFile@FileCopyJob@@QAEXPBDPBU_WIN32_FIND_DATAA@@@Z	fe9c0	was FileCopyJob_CopyFile
+?IsFileCopyCurrent@@YA_NPBD0@Z	ff020
+?CreateDirs@FileCopyJob@@QAEXPBD@Z	ff0d0	was FileCopyJob_CreateDirs
+?ProgressRoutine@@YGKT_LARGE_INTEGER@@000KKPAX11@Z	ff270
+??_GFileCopyJob@@UAEPAXI@Z	ff290	was FileCopyJob_DeletingDtor
+??1FileCopyJob@@UAE@XZ	ff2b0	was FileCopyJob_Destruct
+?OnExit@FileCopyJob@@UAEXXZ	ff350	was FileCopyJob_Finished
+?OpenWide@AssetStream@@UAEHPBGW4eFileMode@@W4eFileFlags@@H@Z	12be0	was FUN_00412be0
+??1AssetStream@@UAE@XZ	12d10	was FUN_00412d10
+??_GAssetStream@@UAEPAXI@Z	12d50	was FUN_00412d50
+??_GMutex@@UAEPAXI@Z	fad60	was FUN_004fad60
+??0AssetIndex@@QAE@PBD000PAPAVThread@@@Z	d4b00	u095's range
+??_GAssetIndex@@QAEPAXI@Z	d4aa0	u095's range; the deleting destructor (f5330 calls it)
+?ShutdownAssetIndexes@@YAXXZ	d4a30	u095's range

@@ -1,0 +1,52 @@
+#rva	kind	name	evidence	old name
+c3280	func	??0Pedia@@QAE@XZ	called with esi = 4e8fe8 from the static initialiser 2baf60; stores the TextFileStream vtable at +4, the string map at +0x48, NiTArray at +0x5c and +0xdcc	FUN_004c3280
+c3410	func	??1Pedia@@QAE@XZ	called with esi = 4e8fe8 from the atexit stub 2befd0; destroys the members in reverse order, ends with ~TextFileStream (12b40)	FUN_004c3410
+c3690	func	?Init@Pedia@@QAEXXZ	called once with 4e8fe8 from the world set-up (28fd0); loads the titles and sets the alphabet strings	FUN_004c3690
+c3790	func	?Open@Pedia@@QAEXXZ	first call of the pedia screen loop (c9930); opens the text, sets +0 (open) to 1	FUN_004c3790
+c3890	func	?Close@Pedia@@QAEXXZ	the pedia screen loop ends with it (tail jump); clears +0, closes the text file, drains the input	FUN_004c3890
+c3940	func	?GetPediaFileName@@YAXPAV?$BasicString@D@@@Z	"opedia" + the language suffix (ce080) + ".txt"	FUN_004c3940
+c3a20	func	?HasCursorMoved@Pedia@@QAE_NXZ	body: false when +0x88 / +0x8c equal g_cursorX / g_cursorY	FUN_004c3a20
+c3a50	func	?LoadTitles@Pedia@@QAEXXZ	body: reads every line starting with '%' into +0x5c (as written), +0x48 (lower case -> position) and the +0x74 list	FUN_004c3a50
+c3eb0	func	?ReadArticle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	body: seeks to the title's position, appends the lines up to the next '%' line, skipping ';' lines	FUN_004c3eb0
+c42e0	func	?FindArticleTitle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	body: _stricmp over +0x5c for title, then for title + '%', the second match winning	FUN_004c42e0
+c4560	func	?FindTitle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	body: _stricmp over +0x5c, returns the stored spelling or ""	FUN_004c4560
+4e8fe8	data	g_pedia	the static initialiser constructs Pedia here; every pedia function gets this address	g_unkPediaIndex
+4cac40	data	g_pFxWidgetLibrary	Open makes it with 102460 (registers the Fx* loaders with NiStream) when NULL; Close deletes it	PTR_008cac40
+102460	func	??0FxWidgetLibrary@@QAE@XZ	body: *this = 0, then NiStream::RegisterLoader for FxText, FxWidget, ... FxDropDownBox	FUN_00502460
+ce080	func	GetLanguageFileSuffix	body: "_" + the formatter's language code (f5ef0), _strupr; the pedia file is opedia_enu.txt	FUN_004ce080
+ccfd0	func	??H@YA?AV?$BasicString@D@@ABV0@D@Z	body: copies the string in EAX and appends the char argument (Append(&c, c != 0))	FUN_004ccfd0
+cd170	func	?Reset@PediaPicture@@QAEXXZ	body (u091): zeroes the struct at pedia+0xd3c, scale 1.0, releases +0x40, identity-like NiMatrix3 at +0x44	FUN_004cd170
+cd100	func	??_GPediaTopic@@QAEPAXI@Z	body: deletes +4 (next) recursively, frees the String at +0, operator delete when flag 1	FUN_004cd100
+cd250	func	??1PediaUnkDF0@@UAE@XZ	body: vtable 30d8dc, +0x7c = 0, ten Strings at stride 0xc destroyed	FUN_004cd250
+ccc10	func	??_GPediaUnkDF0@@UAEPAXI@Z	slot 0 of vtable 30d8dc	FUN_004ccc10
+cd2a0	func	??1?$StringKeyMap@H@@UAE@XZ	body: vtable 30d918; when +0x11 frees every item's key String, then NiTMap's and NiTMapBase's destructors	FUN_004cd2a0
+ccc30	func	??_G?$StringKeyMap@H@@UAEPAXI@Z	slot 0 of vtable 30d918	FUN_004ccc30
+ccc50	func	?KeyToHashIndex@?$StringKeyMap@H@@UBEIPAV?$BasicString@D@@@Z	slot 1 of 30d918: hash*33 + signed char over *key, % +4	FUN_004ccc50
+ccc80	func	?IsKeysEqual@?$StringKeyMap@H@@UBE_NPAV?$BasicString@D@@0@Z	slot 2: strcmp when +0x10, else _stricmp	FUN_004ccc80
+ccd00	func	?SetValue@?$StringKeyMap@H@@UAEXPAV?$NiTMapItem@PAV?$BasicString@D@@H@@PAV?$BasicString@D@@H@Z	slot 3: new String copy of the key when +0x11	FUN_004ccd00
+ccd60	func	?ClearValue@?$StringKeyMap@H@@UAEXPAV?$NiTMapItem@PAV?$BasicString@D@@H@@@Z	slot 4: deletes the key String when +0x11	FUN_004ccd60
+5a050	func	??1?$NiTArray@V?$BasicString@D@@@@UAE@XZ	engine template: called on pedia+0x5c and +0xdcc (both vtable 304c70) in the destructor	FUN_0045a050
+b0b90	func	?SetSize@?$NiTArray@V?$BasicString@D@@@@QAEXI@Z	engine template: Add's grow step (size + growBy) and Init's SetSize(0x400)	FUN_004b0b90
+b0df0	func	?SetAt@?$NiTArray@V?$BasicString@D@@@@QAEXIABV?$BasicString@D@@@Z	engine template: Add's store, String compares b0f10 / b0fa0 against T(0)	FUN_004b0df0
+b9650	func	?RemoveAll@?$NiTArray@V?$BasicString@D@@@@QAEXXZ	engine template: LoadTitles empties +0x5c with it	FUN_004b9650
+e6420	func	?RemoveAll@?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H@@QAEXXZ	engine template (shared code): LoadTitles empties +0x48	stringint_map_clear
+11bfc0	func	?GetAt@?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H@@QBE_NPAV?$BasicString@D@@AAH@Z	engine template (shared code): ReadArticle's position lookups	map_strint_lookup
+124e90	func	?SetAt@?$NiTMapBase@V?$DFALL@H@@PAV?$BasicString@D@@H@@QAEXPAV?$BasicString@D@@H@Z	engine template (shared code): LoadTitles stores the title's position	FUN_00524e90
+	type	Pedia	the object at 4e8fe8, 0xe70 bytes (checks/layout/Pedia.cpp)
+	type	PediaTopic	12-byte node {String, next, prev}: LoadTitles links new nodes through +4 / +8; deleting dtor cd100
+	type	StringKeyMap	vtable 30d918 over NiTMap (30d8fc) and NiTMapBase (30d8e0); keys String*, +0x10 case-sensitive, +0x11 copies keys
+	type	PediaPicture	the 0x68 bytes at pedia+0xd3c that cd170 resets; u090 reads +0..+0xc as a rectangle
+	type	PediaUnkDF0	vtable 30d8dc at pedia+0xdf0: ten {int, int, String} and a count
+	type	PediaUnkSlot	{String, int}: 200 at pedia+0x90 (c56d0 sets the ints to -1), 200 at +0x6e8
+	type	FxWidgetLibrary	4 bytes; its constructor registers the Fx widget loaders
+	field	Pedia.m_bOpen	+0: Open sets 1, Close 0; the screen loop (c9930) runs while it is set
+	field	Pedia.m_file	+4: TextFileStream vtable stored by the constructor; Open / LoadTitles open the pedia text with it
+	field	Pedia.m_titlePositions	+0x48: LoadTitles' SetAt(lower-case title, Seek(0, FILE_CURRENT))
+	field	Pedia.m_titles	+0x5c: LoadTitles adds each title as written
+	field	Pedia.m_topics	+0x74: LoadTitles' list head
+	field	Pedia.m_letter	+0x80: set to the first letter of m_letters by Init and Open
+	field	Pedia.m_bOwnsWidgetLibrary	+0x84: Open sets it when it made g_pFxWidgetLibrary; Close deletes it then
+	field	Pedia.m_lastCursorX	+0x88 / +0x8c: compared with g_cursorX / g_cursorY; Init sets -1
+	field	Pedia.m_letters	+0xda8: the formatter's text for "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+	field	Pedia.m_spacedLetters	+0xdac: the formatter's text for "A B C ... Z"
+	field	Pedia.m_letterCount	+0xdb0: m_letters' length

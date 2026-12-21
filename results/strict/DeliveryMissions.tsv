@@ -1,0 +1,2 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?SpawnDeliveryMission@@YAHHHW4eShipType@@W4eNation@@W4eMissionType@@@Z	4eb10	open	args			low	constant on one side only: AddMission#0 ours(*, 10, *, *) orig(); rand#8 ours() orig(*, *, *, 0x270f, 0xc0008000); rand#7 ours() orig(*, *, *, 0x270f, 0xc0008000); rand#6 ours() orig(*, *, *, 0x270f, 0xc0008000); rand#5 ours() orig(*, *, *, 0x270f, 0xc0008000); rand#4 ours() orig(10, *, *, *, *); GetClosestCity#0 ours(*, *, *, 0x270f, 0xc0008000) orig()

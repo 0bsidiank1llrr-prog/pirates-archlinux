@@ -1,0 +1,59 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiPointer@VNiKFMTool@@@@QAE@PAVNiKFMTool@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VSceneModel@@@@QAE@PAVSceneModel@@@Z		unclaimed						
+??0AssetStream@@QAE@XZ		unclaimed						
+??0FileStream@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiRefObject@@QAE@XZ		unclaimed						
+??0SceneModel@@QAE@PBDIPAVNiNode@@HHHHIHHHH@Z		unclaimed						
+??0WaitCursor@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiKFMTool@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModel@@@@QAE@XZ		unclaimed						
+??1AssetStream@@UAE@XZ		unclaimed						
+??1FileStream@@UAE@XZ		unclaimed						
+??1NiRefObject@@UAE@XZ		unclaimed						
+??1WaitCursor@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??I@YA?AW4eCityFlags@@W40@0@Z		unclaimed						
+??U@YA?AW4eCityFlags@@W40@0@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_GAssetStream@@UAEPAXI@Z		unclaimed						
+??_GFileStream@@UAEPAXI@Z		unclaimed						
+??_GNiRefObject@@UAEPAXI@Z		unclaimed						
+??_GSceneModel@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?GetElapsedTimeMs@@YAIXZ		unclaimed						
+?GetLength@FileStream@@UAEKXZ		unclaimed						
+?GetRoughDistanceFromComponents@@YAHHH@Z		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?InitializeWorld@@YAX_N@Z	6c8d0	open	0.301	1462/1710	-FUN_004fe190 -BackgroundLoadBegin -BackgroundLoadPoll -BackgroundLoadFinish -stream_read -operator_new +FUN_004f4ea0 +string_clear +FUN_004ed370 +string_setLength	-0xffffffe0 +0x24a +0x250 ~-0x6c ~-0xac ~+0x40	-g_objectDetail -INT_008ca4c8 -INT_008ca4cc -INT_008ca4e0 -g_cityNames +4618f0 +g_avgMajorCityWealthLevel +4cc0d8 +4dbf44 ~-g_featureMap+0x125+125 ~-g_landCountMap+0x124+124 ~-g_landCountMap+0x125+125 ~-g_landCountMap+0x126+126 ~-g_heightMap+24a ~-g_cityLocations ~-g_cityLocations+4 ~-g_cityLocations+2c4 ~-g_cities+10 ~-kHarbourDir+86 ~-g_topPirates+a ~-s__008cba18+0x600+600 ~+g_dirToXOffset+4 ~+g_dirToXOffset+8 ~+g_dirToXOffset+c ~+g_dirToXOffset+10 ~+g_dirToXOffset+14 ~+g_dirToXOffset+18 ~+g_dirToXOffset+1c ~+g_dirToYOffset+4 ~+g_dirToYOffset+8 ~+g_dirToYOffset+c ~+g_dirToYOffset+10 ~+g_dirToYOffset+14 ~+g_dirToYOffset+18 ~+g_dirToYOffset+1c ~+g_featureMap+1+1 ~+g_landCountMap+1+1 ~+g_landCountMap+2+2 ~+g_heightMap+24c ~+g_cityLocations+8 ~+g_cityLocations+2c8 ~+g_cityLocations+2f0 ~+g_cities+11a ~+g_cities+1b3c ~+g_topPirates+26 ~+g_oldEventLog+a	unexplained: -g_objectDetail -INT_008ca4c8 -INT_008ca4cc -INT_008ca4e0 -g_cityNames +4618f0 +g_avgMajorCityWealthLevel +4cc0d8 +4dbf44 +0x24a +0x250 -BackgroundLoadBegin -BackgroundLoadPoll -BackgroundLoadFinish
+?IsOpen@FileStream@@UAE_NXZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?LoadLocationModels@@YAXXZ	6baa0	match	0.589	1082/1039				
+?MarkRandomMission@@YAXXZ	6c5d0	match	0.758	112/115				
+?MarkRandomSettlement@@YAXXZ	6c720	match	0.758	112/115				
+?TakeLocationName@@YAPAUNameRecord@@HH@Z	6c870	match	0.613	31/31				
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						
+?rand1@@YAHH@Z		unclaimed						

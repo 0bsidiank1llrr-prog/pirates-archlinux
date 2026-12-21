@@ -1,0 +1,135 @@
+[
+ {"name": "MainMenu visible case table (0x7273C0) (item labels paired by text order of src/pvp.c:2330; only item 3 = website and case 3 = sim are stated)", "kind": "list", "source": "docs/DEVLOG.md:121,124; src/pvp.c:2330",
+  "values": [
+   {"value": 0, "name": "item 0 -> case 0", "note": "Play Sid Meier's Pirates!"},
+   {"value": 7, "name": "item 1 -> case 7", "note": "Load A Game"},
+   {"value": 13, "name": "item 2 -> case 13", "note": "Change Your System Options"},
+   {"value": 11, "name": "item 3 -> case 11", "note": "Visit The Firaxis Website (patched to 3 by the mod)"},
+   {"value": 12, "name": "item 4 -> case 12", "note": "Visit The Hall Of Champions (per the mod's replacement text order)"},
+   {"value": 14, "name": "item 5 -> case 14", "note": "View Credits"},
+   {"value": 8, "name": "item 6 -> case 8", "note": "Quit"}
+  ]},
+ {"name": "MainMenu hidden 14-item case table (0x7273D0)", "kind": "list", "source": "docs/DEVLOG.md:122",
+  "values": [{"value": "[0,7,13,2,1,3,6,4,5,11,12,14,8,9]", "name": "table", "note": "menu text for it is NOT in the PC build"}]},
+ {"name": "MainMenu switch cases", "kind": "enum", "source": "docs/DEVLOG.md:123-124",
+  "values": [
+   {"value": 1, "name": "FUN_00419370", "note": "Select Difficulty..."},
+   {"value": 2, "name": "FUN_0048c040", "note": ""},
+   {"value": 3, "name": "ShipBattle(0)", "note": "simulator"},
+   {"value": 4, "name": "dance practice loop", "note": ""},
+   {"value": 11, "name": "Firaxis website", "note": ""}
+  ]},
+ {"name": "ShipBattle mode", "kind": "enum", "source": "docs/DEVLOG.md:125-128",
+  "values": [
+   {"value": 0, "name": "simulator", "note": "Pirates!! Ship Battle Simulator.; 1v1 without campaign state; boarding = crew x level text verdict"},
+   {"value": 1, "name": "campaign", "note": "called from FUN_0047fe60; boarding runs the sword duel FUN_0041b1d0"}
+  ]},
+ {"name": "Shot type (ship +0x48)", "kind": "enum", "source": "docs/DEVLOG.md:134",
+  "values": [
+   {"value": 0, "name": "round", "note": ""}, {"value": 1, "name": "chain", "note": ""},
+   {"value": 2, "name": "grape", "note": ""}, {"value": 3, "name": "none/striking", "note": ""}
+  ]},
+ {"name": "Nationality (ship +0x60)", "kind": "enum", "source": "docs/DEVLOG.md:135,297; src/pvp.c:2264",
+  "values": [
+   {"value": 0, "name": "Spanish", "note": "sim leaves the player ship at 0"},
+   {"value": 1, "name": "English", "note": ""}, {"value": 2, "name": "French", "note": ""},
+   {"value": 3, "name": "Dutch", "note": ""}, {"value": 4, "name": "Pirate", "note": "HUD flag icon index for my ship is hardcoded 4 (mov ecx,4 at 0x47B680)"}
+  ]},
+ {"name": "Ship flags (+0x64)", "kind": "flags", "source": "docs/DEVLOG.md:135,189",
+  "values": [{"value": "0x1", "name": "battle sails?", "note": "unverified"}, {"value": "0x2", "name": "ship active", "note": "verified live"}]},
+ {"name": "Ship flags2 (+0x68)", "kind": "flags", "source": "docs/DEVLOG.md:135",
+  "values": [{"value": "0x10", "name": "chain ok", "note": ""}, {"value": "0x20", "name": "grape ok", "note": ""}]},
+ {"name": "Rudder (+0x30)", "kind": "list", "source": "docs/DEVLOG.md:134",
+  "values": [{"value": "-2..2", "name": "rudder range", "note": ""}]},
+ {"name": "Difficulty (0x85C158)", "kind": "enum", "source": "src/pvp.h:32; docs/DEVLOG.md:127",
+  "values": [{"value": 0, "name": "Argh!", "note": "duel weapon dialog only if difficulty != 0"}, {"value": 1, "name": "Aaargh!!", "note": ""}, {"value": 2, "name": "Aaaaaaaaaargh!", "note": ""}]},
+ {"name": "AIDecide return", "kind": "enum", "source": "docs/DEVLOG.md:137; docs/PVP_DESIGN.md:28; src/pvp.c:1398",
+  "values": [{"value": 0, "name": "keep fighting", "note": ""}, {"value": -1, "name": "end battle", "note": "game's own surrender/escape paths"}, {"value": -2, "name": "end battle", "note": ""}]},
+ {"name": "Dialog (FUN_00430160) return", "kind": "enum", "source": "docs/DEVLOG.md:260",
+  "values": [{"value": ">=0", "name": "option index", "note": ""}, {"value": -1, "name": "Esc", "note": ""}, {"value": -2, "name": "timeout", "note": ""}]},
+ {"name": "Battle input events (FUN_0042e410)", "kind": "list", "source": "docs/DEVLOG.md:142-143",
+  "values": [
+   {"value": "0x20", "name": "fire", "note": "Space -> Fire(0,0,-1,-1)"},
+   {"value": "'c','g','r','q'", "name": "shot type", "note": ""},
+   {"value": "'p'", "name": "pause", "note": "toggles 0x85C164 bit 2"},
+   {"value": "0x1B", "name": "Esc menu", "note": ""},
+   {"value": "0x2C8-0x2D0", "name": "keypad clicks", "note": "-> 0x121-0x128 actions"}
+  ]},
+ {"name": "Duel fighter-0 event mapping", "kind": "list", "source": "src/pvp.c:731-746",
+  "values": [
+   {"value": "0x200/0x203", "name": "mouse", "note": "-> 0x128 if MOUSE_MODE==2 else 0x123"},
+   {"value": "0x201/0x204", "name": "mouse", "note": "-> 0x10C if MOUSE_MODE==2 else 0x125"},
+   {"value": "0x202/0x205", "name": "mouse", "note": "-> 0x126 if MOUSE_MODE==2 else 0x124"},
+   {"value": "MOUSE_MODE & 4", "name": "mode bit", "note": "-> 0x127"},
+   {"value": "0x2C8..0x2D0", "name": "keypad", "note": "-> {0x124,0x126,0x121,0x125,0x10C,0x127,0x123,0x128,0x122}; MOUSE_MODE := 0"},
+   {"value": "0x1B", "name": "Esc", "note": "in-duel menu (dropped by the mod)"}
+  ]},
+ {"name": "Duel result res[0]", "kind": "enum", "source": "docs/DEVLOG.md:322",
+  "values": [{"value": 1, "name": "fighter 0 won", "note": ""}, {"value": -1, "name": "fighter 0 lost", "note": ""}]},
+ {"name": "Duel place (ECX)", "kind": "enum", "source": "docs/DEVLOG.md:321",
+  "values": [{"value": 0, "name": "ship deck", "note": ""}, {"value": "5/6", "name": "other places", "note": ""}]},
+ {"name": "Duel weapon", "kind": "list", "source": "docs/DEVLOG.md:324; src/pvp.c:851",
+  "values": [{"value": "0..2", "name": "weapon index", "note": "fighter 1 = rand()%3; fighter 0 = weapon dialog result"}]},
+ {"name": "End-of-battle message substrings (text at 0x86BB48)", "kind": "list", "source": "src/pvp.c:1169-1176",
+  "values": [
+   {"value": "enemy ship sinks", "name": "sunk, win", "note": ""},
+   {"value": "Your ship sinks", "name": "sunk, lose", "note": ""},
+   {"value": "strikes her colors", "name": "struck, win", "note": ""},
+   {"value": "enemy ship slips away", "name": "they escaped", "note": ""},
+   {"value": "your ship slips away", "name": "I escaped", "note": ""}
+  ]},
+ {"name": "End-screen pictures (coordinates as the game uses them)", "kind": "list", "source": "docs/DEVLOG.md:349-350; src/pvp.c:1131-1155",
+  "values": [
+   {"value": "plunder.pcx", "name": "win", "note": "(0xB2,0x36)"},
+   {"value": "hostage.pcx", "name": "lost duel", "note": "(w/2+24, h/4)"},
+   {"value": "sinking.pcx", "name": "sunk", "note": "(0xAE,0x134)"},
+   {"value": "outrun.pcx", "name": "escape", "note": "(w/4, h/2); also used for the mod's menus"}
+  ]},
+ {"name": "Battle HUD / sim strings", "kind": "list", "source": "docs/DEVLOG.md:127-128,293-294,304-305,339",
+  "values": [
+   {"value": "Pirates!! Ship Battle Simulator.", "name": "sim title", "note": "missing in Steam build"},
+   {"value": "Use L/R arrows to steer ship. / Use U/D arrows for full/battle sails. / Press 'space' to fire", "name": "key help", "note": "Pirates!! Console Ship Battle"},
+   {"value": "Pirate @SHIPTYPE '@SHIPNAME'", "name": "my ship HUD title", "note": "0x47B56B"},
+   {"value": "@NATIONALITY @SHIPTYPE", "name": "other ship HUD title", "note": "0x47B52C"},
+   {"value": "The ships collide...", "name": "boarding start", "note": "0x47E5A7"},
+   {"value": "@NUM Pirates vs. @NUM crewmen", "name": "boarding crews", "note": "0x47E638"},
+   {"value": "Spaniards/...", "name": "crew-name switch on nat", "note": "DEVLOG:585"}
+  ]},
+ {"name": "Ship model node names", "kind": "list", "source": "docs/DEVLOG.md:626-639",
+  "values": [
+   {"value": "flag*", "name": "mast flag node", "note": "texture DAT_008eafb4 at apply time"},
+   {"value": "ship_playercolor_*", "name": "", "note": "DAT_008eafb0"},
+   {"value": "ship_sail_emblem_lrg*", "name": "", "note": "DAT_008eafb8"},
+   {"value": "ship_sail_emblem_sml*", "name": "", "note": "DAT_008eafbc"},
+   {"value": "Dummy MainSail", "name": "sail furl", "note": "FUN_004bd2e0"},
+   {"value": "Bone_CNTR_sail_main*", "name": "sail furl", "note": "FUN_004bd2e0"},
+   {"value": "FlagLeft / FlagRight", "name": "", "note": "~decomp line 100923/945"},
+   {"value": "Dummy_pennant", "name": "", "note": ""},
+   {"value": "CustomFlag", "name": "", "note": ""},
+   {"value": "sloop1.nif", "name": "hull model example", "note": ""},
+   {"value": "D_Crew_", "name": "crew models", "note": "FUN_004785f0"},
+   {"value": "flag_<nation>_<side>.dds", "name": "flag textures", "note": "FUN_0043cd40"}
+  ]},
+ {"name": "Retail -> Steam address shift regions", "kind": "list", "source": "docs/DEVLOG.md:404-413",
+  "values": [
+   {"value": "-0x2000", "name": ".data", "note": "uniform"},
+   {"value": "0", "name": ".text below ~0x42C000", "note": "FN_DUEL, MENU_PUSH, CALL_SHIPBATTLE, DUEL_DT_SITE, DUEL_CREWFIGHT_JE"},
+   {"value": "+0x30", "name": ".text ~0x42C000-0x430000", "note": "FN_WAITKEY, FN_DUEL_INPUT, FN_DIALOG"},
+   {"value": "+0xA0", "name": ".text 0x477000-0x481000 battle code", "note": ""},
+   {"value": "-0x15D0", "name": "SETTEXT/APPENDTEXT", "note": "4f7660->4f6090, 4f7680->4f60b0"}
+  ]},
+ {"name": "mod:PK packet types", "kind": "enum", "source": "src/pvp.c:293-295", "values": [
+   {"value": 1, "name": "PK_JOIN", "note": "MOD-INTERNAL"}, {"value": 2, "name": "PK_WELCOME", "note": ""}, {"value": 3, "name": "PK_REJECT", "note": "REJ_FULL=1, REJ_VERSION=2"},
+   {"value": 4, "name": "PK_STATUS", "note": "4 Hz"}, {"value": 5, "name": "PK_LEAVE", "note": ""}, {"value": 6, "name": "PK_STATE", "note": "20 Hz"},
+   {"value": 7, "name": "PK_FIRE", "note": ""}, {"value": 8, "name": "PK_DISCOVER", "note": ""}, {"value": 9, "name": "PK_ANNOUNCE", "note": ""},
+   {"value": 10, "name": "PK_BOARD", "note": ""}, {"value": 11, "name": "PK_DUELREQ", "note": ""}, {"value": 12, "name": "PK_DUELSTART", "note": ""},
+   {"value": 13, "name": "PK_DUELWPN", "note": ""}, {"value": 14, "name": "PK_DUELFR", "note": ""}, {"value": 15, "name": "PK_DUELEND", "note": ""}, {"value": 16, "name": "PK_ABORT", "note": ""}
+  ]},
+ {"name": "mod:pvp.ini keys", "kind": "list", "source": "src/pvp.c:248-287,2407-2416", "values": [
+   {"value": "delay_ms=100", "name": "puppet interpolation delay", "note": ""}, {"value": "snap_dist=3000", "name": "snap", "note": "pos units (x100)"},
+   {"value": "puppet_ai_on_sink=1", "name": "", "note": ""}, {"value": "multi_instance=1", "name": "", "note": ""}, {"value": "no_pause=1", "name": "", "note": ""},
+   {"value": "duel=1", "name": "", "note": ""}, {"value": "duel_delay=3", "name": "lockstep delay frames (1..30)", "note": "~31 ms each"}, {"value": "duel_dt=12", "name": "fixed duel dt (5..20)", "note": ""},
+   {"value": "duel_crew_loss=0", "name": "", "note": ""}, {"value": "max_dist=12000", "name": "call-off distance", "note": "game units / 100; spawn ~6000; warn at 75%"},
+   {"value": "name, port=27960, mirror=1, flag=4, join_addr", "name": "menu-written", "note": ""}
+  ]}
+]

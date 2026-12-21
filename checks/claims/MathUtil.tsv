@@ -1,0 +1,3 @@
+#symbol	rva	note
+?IntersectSegments2D@@YA_NVNiPoint2@@000PAV1@@Z	114ae0	hit in ECX
+?DistanceToSegment2D@@YAMVNiPoint2@@00@Z	114da0	was FUN_00514da0

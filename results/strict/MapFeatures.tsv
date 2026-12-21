@@ -1,0 +1,6 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?ChooseMapQuestSite@@YAXHHH@Z	91940	match	small		15(compared) 25(compared)	medium	
+?ChooseMapQuestSite@@YAXHHH@Z	91940	match	small			low	0 5/14 (comparedx4,regarg | comparedx2,storedx12); 4 1/2 (compared | comparedx2); 5 5/4 (comparedx5 | comparedx4); 9 2/4 (comparedx2 | comparedx4); 16 4/3 (comparedx4 | comparedx3)
+?DescribeMapFeature@@YAHW4eMapFeature@@HHW4eMapQuestType@@@Z	920a0	match	args			low	constant on one side only: struct1_setF#9 ours(*, "2 Dead Trees"|"3 Dead Trees"|"Dead Tree") orig("2 Dead Trees"|"2 Palm Trees"|"3 Dead Trees"|"3 Palm Trees"|"Dead Tree"|"Palm Tree") (strings: pairing)
+?DescribeMapFeature@@YAHW4eMapFeature@@HHW4eMapQuestType@@@Z	920a0	match	order	GetCityAtPosition struct1_setF struct1_setF struct1_setF	struct1_setF struct1_setF struct1_setF struct1_setF	low	same callees, another order from call 0
+?IsMapQuestFeature@@YA_NHH@Z	91f80	match	small	0(compared)		medium	

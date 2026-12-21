@@ -1,0 +1,14 @@
+#rva	kind	name	evidence	old name
+c4640	func	?DrawNavigationLabel@Pedia@@QAEXXZ	strings Home / Back / Forward / Previous / Next for the pause menu button under the cursor (+0x8)	FUN_004c4640
+c4860	func	?ShowNext@Pedia@@QAEXH@Z	body: page 1 the next listed article (c4aa0), page 0 the next index page; sound 0x2d	FUN_004c4860
+c4980	func	?ShowPrevious@Pedia@@QAEXH@Z	body: as c4860 with c5030	FUN_004c4980
+c5840	func	?ApplyHistoryMove@Pedia@@QAEXH@Z	body: when +0x6dc is set, opens the history entry at +0x6d0 (kind 2 article, else index) and closes the page (EBX)	FUN_004c5840
+c5910	func	?HistoryForward@Pedia@@QAEXXZ	caller: Shift+PgUp and the Forward region (c79c0), mouse X2	FUN_004c5910
+c5960	func	?HistoryBack@Pedia@@QAEXXZ	caller: Shift+Home and the Back region (c79c0), mouse X1	FUN_004c5960
+c4aa0	func	?GetNextTopic@Pedia@@QAE?AV?$BasicString@D@@H@Z	body: page 1 the sorted title after +0x80 (wrapping), page 0 counts 280 / line height rows on from +0x80 through the letters (+0xda8)	FUN_004c4aa0
+c5030	func	?GetPreviousTopic@Pedia@@QAE?AV?$BasicString@D@@H@Z	body: as c4aa0 backwards (m_prev at +8)	FUN_004c5030
+c56d0	func	?ClearHistory@Pedia@@QAEXXZ	body: empties the 200 ring entries (value -1), +0x6dc / +0x6d8 / +0x6d0 = -1, +0x6d4 = 0, +0x6e0 = 1; called by Open and Close	FUN_004c56d0
+c59b0	func	?ScrollDown@Pedia@@QAEXH@Z	body: the scrollbar (+0xd30) stepped forward (103780) n times, highlight sound when the step changed; the wheel towards the user	FUN_004c59b0
+c5a60	func	?ScrollUp@Pedia@@QAEXH@Z	body: as c59b0 with 1037e0	FUN_004c5a60
+6dc	field	Pedia::m_historyMove	body: 1 by c5910, 0 by c5960, read and reset to -1 by c5840	m_unk6DC
+6e0	field	Pedia::m_bRecordHistory	body: cleared by c5910 / c5960, c5770 skips one push and sets it again	m_unk6E0

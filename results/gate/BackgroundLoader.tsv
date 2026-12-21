@@ -1,0 +1,180 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiPointer@VNiPalette@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VNiPalette@@@@QAE@PAVNiPalette@@@Z		unclaimed						
+??0?$NiTArray@PAD@@QAE@II@Z		unclaimed						
+??0?$NiTArray@PAVFFileLoader@@@@QAE@II@Z		unclaimed						
+??0?$NiTListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@IAE@XZ		unclaimed						
+??0?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@QAE@I@Z		unclaimed						
+??0?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@QAE@I@Z		unclaimed						
+??0?$NiTPointerList@PAUBackgroundContext@@@@QAE@XZ		unclaimed						
+??0?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QAE@XZ		unclaimed						
+??0?$NiTPointerMap@PAXPAUBackgroundContext@@@@QAE@I@Z		unclaimed						
+??0?$NiTPointerMap@PAXPAX@@QAE@I@Z		unclaimed						
+??0AssetStream@@QAE@XZ		unclaimed						
+??0BackgroundContext@@QAE@XZ	119da0	match	0.873	37/34				
+??0FBMPLoader@@QAE@PBD@Z	11a610	match	0.531	25/24		~+0x4		
+??0FFileBackgroundLoader@@QAE@PAVFFileLoaderFactory@@@Z	118450	match	0.986	69/69				
+??0FFileLoader@@QAE@PBD_N@Z	118f10	inlined	0.770	127/125	+FUN_004f4e50			
+??0FNIFLoader@@QAE@PBD@Z	11a310	match	0.261	12/11		~+0x4		
+??0FTGALoader@@QAE@PBD@Z		unclaimed						
+??0FileStream@@QAE@XZ		unclaimed						
+??0Mutex@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiPalette@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiTArray@PAD@@UAE@XZ		unclaimed						
+??1?$NiTArray@PAVFFileLoader@@@@UAE@XZ		unclaimed						
+??1?$NiTListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@MAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@UAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@UAE@XZ		unclaimed						
+??1?$NiTPointerList@PAUBackgroundContext@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerMap@PAXPAUBackgroundContext@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerMap@PAXPAX@@UAE@XZ		unclaimed						
+??1AssetStream@@UAE@XZ		unclaimed						
+??1BackgroundContext@@QAE@XZ		unclaimed						
+??1FBMPLoader@@UAE@XZ		unclaimed						
+??1FFileBackgroundLoader@@UAE@XZ	1193c0	open	0.412	107/150	-free +1BackgroundContext +1Thread +FUN_004f1dc0			
+??1FFileLoader@@UAE@XZ	11a540	match	0.857	42/42				
+??1FNIFLoader@@UAE@XZ		unclaimed						
+??1FileStream@@UAE@XZ		unclaimed						
+??1Mutex@@UAE@XZ		unclaimed						
+??4?$NiPointer@VNiPalette@@@@QAEAAV0@PAVNiPalette@@@Z		unclaimed						
+??B?$NiPointer@VNiObject@@@@QBEPAVNiObject@@XZ		unclaimed						
+??C?$NiPointer@VNiPalette@@@@QBEPAVNiPalette@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAD@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAVFFileLoader@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@MAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerList@PAUBackgroundContext@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerMap@PAXPAUBackgroundContext@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerMap@PAXPAX@@UAEPAXI@Z		unclaimed						
+??_GAssetStream@@UAEPAXI@Z		unclaimed						
+??_GBackgroundContext@@QAEPAXI@Z		unclaimed						
+??_GFBMPLoader@@UAEPAXI@Z	11a650	identical	1.000	30/30				
+??_GFFileBackgroundLoader@@UAEPAXI@Z	118540	identical	1.000	11/11				
+??_GFFileLoader@@UAEPAXI@Z	11a6e0	identical	1.000	11/11				
+??_GFNIFLoader@@UAEPAXI@Z	11a4f0	identical	1.000	20/20				
+??_GFTGALoader@@UAEPAXI@Z	11a5c0	identical	1.000	12/12				
+??_GFileStream@@UAEPAXI@Z		unclaimed						
+??_GMutex@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddFile@FFileBackgroundLoader@@QAE_NPAXIPBD@Z	119610	match	0.455	68/64		~-0x8 ~+0xc		
+?AddNodeTail@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@IAEXPAV?$NiTListItem@PAUBackgroundContext@@@@@Z		unclaimed						
+?AddTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QAEXABQAUBackgroundContext@@@Z		unclaimed						
+?Allocate@?$NiTPointerAllocator@I@@QAEPAXXZ		unclaimed						
+?ClearValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@MAEXPAV?$NiTMapItem@PAXPAUBackgroundContext@@@@@Z		unclaimed						
+?ClearValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@MAEXPAV?$NiTMapItem@PAXPAX@@@Z		unclaimed						
+?CopyBuffer@FFileBackgroundLoader@@QAE_NPAXIPAPAX@Z	1198f0	inlined+	0.483	159/143	-FUN_004faab0 -FUN_004fad90 -GetCurrentThreadId +FUN_004faa90			via FUN_004faa90: FUN_004faab0, GetCurrentThreadId; also -FUN_004fad90; ins 159/143, expected -9
+?Create@FFileLoaderFactory@@UAEPAVFFileLoader@@PBD@Z	1192d0	match	0.809	92/91				
+?CreateFreeMem@?$NiTAbstractPoolAllocator@I@@SAXXZ		unclaimed						
+?Current@Thread@@SAPAV1@XZ		unclaimed						
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DeleteItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@MAEXPAV?$NiTListItem@PAUBackgroundContext@@@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerMap@PAXPAUBackgroundContext@@@@UAEXPAV?$NiTMapItem@PAXPAUBackgroundContext@@@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerMap@PAXPAX@@UAEXPAV?$NiTMapItem@PAXPAX@@@Z		unclaimed						
+?DestroyAllLoaders@FFileBackgroundLoader@@QAEXXZ	119c20	match	0.765	58/57				
+?DestroyBuffer@FFileBackgroundLoader@@QAEXPAX@Z	119a90	match	0.567	31/36		~-0x60 ~+0x4		
+?DestroyLoaders@FFileBackgroundLoader@@QAEXPAX@Z	119ae0	inlined+	0.434	134/110	-FUN_004fad90	~+0x3c		also -FUN_004fad90; ins 134/110, expected -18
+?DisplayMessage@NiMessageBox@@SAIPBD0PAX@Z		unclaimed						
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?FindPos@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QBEPAXABQAUBackgroundContext@@PAX@Z		unclaimed						
+?GetAllocation@FFileLoader@@UAEPAXXZ		unclaimed						
+?GetAllocation@FNIFLoader@@UAEPAXXZ		unclaimed						
+?GetAt@?$NiTArray@PAD@@QBEABQADI@Z		unclaimed						
+?GetAt@?$NiTArray@PAVFFileLoader@@@@QBEABQAVFFileLoader@@I@Z		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiObject@@@@@@QBEABV?$NiPointer@VNiObject@@@@I@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@QBE_NPAXAAPAUBackgroundContext@@@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@QBE_NPAXAAPAX@Z		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetBuffer@FBMPLoader@@UAEPAXXZ	119fc0	match	0.809	47/47				
+?GetBuffer@FFileLoader@@UAEPAXXZ	1190a0	match	0.864	44/44				
+?GetBuffer@FNIFLoader@@UAEPAXXZ	11a410	match	0.864	44/44				
+?GetBuffer@FTGALoader@@UAEPAXXZ	11a210	match	0.867	45/45				
+?GetContext@FFileBackgroundLoader@@QAEPAUBackgroundContext@@PAX_N1@Z	119ca0	inlined+	0.171	105/94	-FUN_004fad90 +FUN_004fac10 +TlsGetValue +WaitForSingleObject	+0xffffffff ~-0x50	+DWORD_00726c28	ours inlines FUN_004fad90: FUN_004fac10, TlsGetValue, WaitForSingleObject, DWORD_00726c28, 0xffffffff; ins 105/94, expected -18
+?GetEntries@NiPalette@@QAEPAVPaletteEntry@1@XZ		unclaimed						
+?GetFirstPos@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@QBEPAXXZ		unclaimed						
+?GetHeadPos@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QBEPAXXZ		unclaimed						
+?GetLength@FileStream@@UAEKXZ		unclaimed						
+?GetLoader@FFileBackgroundLoader@@QAEPAVFFileLoader@@PAXI@Z	119580	inlined+	0.339	63/55	-FUN_004fad90 +FUN_004fac10 +TlsGetValue +WaitForSingleObject	+0xffffffff ~-0x4 ~+0x8	+DWORD_00726c28	ours inlines FUN_004fad90: FUN_004fac10, TlsGetValue, WaitForSingleObject, DWORD_00726c28, 0xffffffff; ins 63/55, expected -18
+?GetNext@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@QBEXAAPAX0AAPAUBackgroundContext@@@Z		unclaimed						
+?GetNext@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QBEABQAUBackgroundContext@@AAPAX@Z		unclaimed						
+?GetObjectAt@NiStream@@QBEPAVNiObject@@I@Z		unclaimed						
+?GetPalette@FBMPLoader@@QAE?AV?$NiPointer@VNiPalette@@@@XZ	113d20	match	0.286	22/20		~+0x4		
+?GetSize@?$NiTArray@PAD@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAVFFileLoader@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QBEIXZ		unclaimed						
+?GetSize@FBMPLoader@@UAEIXZ	11a6b0	identical	1.000	13/13				
+?GetSize@FFileLoader@@UAEIXZ	11a530	identical	1.000	6/6				
+?GetSize@FTGALoader@@UAEIXZ	11a5f0	match	0.857	7/7				
+?GetValue@TlsSlot@@QBEPAXXZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsContextFinished@FFileBackgroundLoader@@QAE_NPAX@Z	1196c0	inlined+	0.373	83/78	-FUN_004fad90 +FUN_004fac10 +TlsGetValue +WaitForSingleObject	+0xffffffff	+DWORD_00726c28	ours inlines FUN_004fad90: FUN_004fac10, TlsGetValue, WaitForSingleObject, DWORD_00726c28, 0xffffffff; ins 83/78, expected -18
+?IsContextLoaded@FFileBackgroundLoader@@QAE_NPAX@Z	119880	inlined+	0.268	55/42	-FUN_004fad90 +FUN_004fac10 +TlsGetValue +WaitForSingleObject	+0xffffffff ~+0x4	+DWORD_00726c28	ours inlines FUN_004fad90: FUN_004fac10, TlsGetValue, WaitForSingleObject, DWORD_00726c28, 0xffffffff; ins 55/42, expected -18
+?IsKeysEqual@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@MBE_NPAX0@Z		unclaimed						
+?IsKeysEqual@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@MBE_NPAX0@Z		unclaimed						
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?IsOpen@FileStream@@UAE_NXZ		unclaimed						
+?KeyToHashIndex@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@MBEIPAX@Z		unclaimed						
+?KeyToHashIndex@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@MBEIPAX@Z		unclaimed						
+?Load@FFileLoader@@UAEXXZ	119110	open	0.728	79/116	-FUN_00519280 -ReleaseMutex	~-0x1 ~-0x2	-FUN_006ba100 -HANDLE_00727064 +?ehhandler$?Load +?except_list +?s_fileLoadMutex+4	unexplained: -ReleaseMutex -FUN_006ba100 -HANDLE_00727064 +?ehhandler$?Load +?except_list +?s_fileLoadMutex+4
+?Load@FNIFLoader@@UAEXXZ	11a340	match	0.811	54/52				
+?Lock@Mutex@@QAEKK@Z		unclaimed						
+?Lock@Mutex@@QAEKXZ		unclaimed						
+?Lock@NiCriticalSection@@QAEXXZ		unclaimed						
+?MakeIndexedFilePath@@YAPADPBDPADH@Z	11a700	match	0.854	98/94				
+?NewItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@MAEPAV?$NiTListItem@PAUBackgroundContext@@@@XZ		unclaimed						
+?NewItem@?$NiTPointerMap@PAXPAUBackgroundContext@@@@UAEPAV?$NiTMapItem@PAXPAUBackgroundContext@@@@XZ		unclaimed						
+?NewItem@?$NiTPointerMap@PAXPAX@@UAEPAV?$NiTMapItem@PAXPAX@@XZ		unclaimed						
+?NiMessageBox@@YAIPBD0PAX@Z		unclaimed						
+?OnChildExit@Thread@@UAEXPAV1@@Z		unclaimed						
+?OnExit@Thread@@UAEXXZ		unclaimed						
+?OnLoaded@FBMPLoader@@UAEXXZ	11a040	open	0.746	160/167		-0xfffffffe ~-0x26		
+?OnLoaded@FFileLoader@@UAEXXZ		unclaimed						
+?OnLoaded@FNIFLoader@@UAEXXZ	11a3f0	match	0.700	10/10				
+?OnLoaded@FTGALoader@@UAEXXZ	11a280	match	0.577	48/49		~+0x12		
+?OnStart@Thread@@UAEXXZ		unclaimed						
+?OutputBackgroundLoaderRemarksF@@YA_NHPBDZZ	118ed0	match	0.227	21/23				
+?Pause@Thread@@SAXK@Z		unclaimed						
+?Remove@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QAEPAUBackgroundContext@@ABQAU2@@Z		unclaimed						
+?RemoveAll@?$NiTArray@PAD@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTArray@PAVFFileLoader@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@QAEXXZ		unclaimed						
+?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@QAE_NPAX@Z		unclaimed						
+?RemoveHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QAEPAUBackgroundContext@@XZ		unclaimed						
+?RemovePos@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QAEPAUBackgroundContext@@AAPAX@Z		unclaimed						
+?RemoveTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QAEPAUBackgroundContext@@XZ		unclaimed						
+?Run@FFileBackgroundLoader@@UAEXXZ	119e10	inlined+	0.581	154/156	-FUN_004faab0 -GetCurrentThreadId -SetThreadPriority +FUN_004faa90 +FUN_004fab70			via FUN_004faa90: FUN_004faab0, GetCurrentThreadId; via FUN_004fab70: SetThreadPriority; ins 154/156, expected +53
+?SetAt@?$NiTArray@PAD@@QAEXIABQAD@Z		unclaimed						
+?SetAt@?$NiTArray@PAVFFileLoader@@@@QAEXIABQAVFFileLoader@@@Z		unclaimed						
+?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@QAEXPAXPAUBackgroundContext@@@Z		unclaimed						
+?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@QAEXPAX0@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAD@@QAEIIABQAD@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAVFFileLoader@@@@QAEIIABQAVFFileLoader@@@Z		unclaimed						
+?SetSize@?$NiTArray@PAD@@QAEXI@Z		unclaimed						
+?SetSize@?$NiTArray@PAVFFileLoader@@@@QAEXI@Z		unclaimed						
+?SetState@FFileLoader@@QAEXH@Z	119280	match	0.800	23/22		~+0x4		
+?SetValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@MAEXPAV?$NiTMapItem@PAXPAUBackgroundContext@@@@PAXPAUBackgroundContext@@@Z		unclaimed						
+?SetValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@MAEXPAV?$NiTMapItem@PAXPAX@@PAX1@Z		unclaimed						
+?StartLoadingContext@FFileBackgroundLoader@@QAE_NPAX@Z	119780	match	0.339	92/91				
+?Unlock@NiCriticalSection@@QAEXXZ		unclaimed						
+?UnusedSlot4@Thread@@UAE_NXZ		unclaimed						

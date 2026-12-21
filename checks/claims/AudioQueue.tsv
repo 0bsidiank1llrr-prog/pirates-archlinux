@@ -1,0 +1,8 @@
+?OutputAudioQueueRemarksF@@YA_NHPBDZZ	a12f0	was OutputSoundRemarksF2
+??0AudioQueue@@QAE@XZ	a1330	was FUN_004a1330
+??1AudioQueue@@QAE@XZ	a1380	was FUN_004a1380
+?Close@AudioQueue@@QAEXXZ	a13c0	was FUN_004a13c0
+?Post@AudioQueue@@QAE_NUAudioCommand@@@Z	a14b0	was FUN_004a14b0
+??4AudioCommand@@QAEAAU0@ABU0@@Z	a15a0	was FUN_004a15a0; the compiler's assignment
+?Process@AudioQueue@@QAEXXZ	a16b0	was FUN_004a16b0
+?ExecuteAudioCommand@@YAXABUAudioCommand@@@Z	a1780	was FUN_004a1780

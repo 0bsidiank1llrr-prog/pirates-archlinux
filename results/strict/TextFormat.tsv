@@ -1,0 +1,23 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0TextFormatter@@QAE@XZ	f5780	match	vtable	?$NiTArray@H ?$NiTArray@PAUTextVariable@@ ?$NiTArray@PAV?$BasicString@D@@	PTR_FUN_007106a0 PTR_FUN_007106a8 PTR_FUN_007106ac	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0TextFormatter@@QAE@XZ	f5780	match	args			low	constant on one side only: string_resize#1 ours(0xfff) orig(); string_resize#0 ours(0xfff) orig()
+??1TextFormatter@@QAE@XZ	ce670	match	vtable	?$NiTArray@H ?$NiTArray@PAUTextVariable@@ ?$NiTArray@PAV?$BasicString@D@@	PTR_FUN_007106a0 PTR_FUN_007106a8 PTR_FUN_007106ac	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?ClearVariables@TextFormatter@@QAEXXZ	f7630	match	small			low	0 11/2 (comparedx6,storedx5 | compared,stored)
+?ExpandTokens@TextFormatter@@QAEXPAPAV?$BasicString@D@@0PAD@Z	f61a0	open	string			low	-"__FEMALE": via NamePlaceholderSuffix; -"__FEMALE_PLURAL": via NamePlaceholderSuffix; -"__MALE": via NamePlaceholderSuffix; -"__MALE_PLURAL": via NamePlaceholderSuffix; -"__NEUTER": via NamePlaceholderSuffix; -"__NEUTER_PLURAL": via NamePlaceholderSuffix
+?ExpandTokens@TextFormatter@@QAEXPAPAV?$BasicString@D@@0PAD@Z	f61a0	open	string			low	counts ours/original: "%d" 5/14
+?ExpandTokens@TextFormatter@@QAEXPAPAV?$BasicString@D@@0PAD@Z	f61a0	open	small	5(compared)		medium	
+?ExpandTokens@TextFormatter@@QAEXPAPAV?$BasicString@D@@0PAD@Z	f61a0	open	small			low	0 7/32 (comparedx3,storedx4 | comparedx6,storedx26); 1 1/2 (compared | comparedx2); 4 2/11 (pushedx2 | pushedx11); 6 4/13 (comparedx4 | comparedx13)
+?ExpandTokens@TextFormatter@@QAEXPAPAV?$BasicString@D@@0PAD@Z	f61a0	open	args			low	constant on one side only: string_format#4 ours(*, "%d", *) orig(); string_format#3 ours(*, "%d", *) orig(); string_append#5 ours(*) orig("__NEUTER"); operator_new#1 ours(4) orig(4, "%d", *); operator_new#0 ours(4) orig(4, "%d", *)
+?GetLanguageCode@TextFormatter@@UAE?AV?$BasicString@D@@XZ	f5ef0	match	args			low	constant on one side only: string_set#0 ours("deu"|"enc"|"eng"|"enu"|"esp"|"fra"|"ita"|"nld"|"ptb"|"ptg") orig()
+?LoadTokens@TextFormatter@@QAE_NPBD@Z	f5870	inlined	vtable		PTR_FUN_007108ac	low	also stored by FUN_004f8f50
+?LoadTokens@TextFormatter@@QAE_NPBD@Z	f5870	inlined	vtable	?$NiTArray@PAUIniGroup@@		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?LoadTokens@TextFormatter@@QAE_NPBD@Z	f5870	inlined	small			low	0 2/5 (comparedx2 | comparedx5)
+?OnTextFormatted@PiratesTextFormatter@@UAEXPAV?$BasicString@D@@@Z	ce3d0	inlined+	small	11(compared)		medium	
+?OnTextFormatted@PiratesTextFormatter@@UAEXPAV?$BasicString@D@@@Z	ce3d0	inlined+	small			low	compared 21 against 20 (< against <=); 10 1/2 (compared | comparedx2)
+?ParseNameRecord@@YAXPBV?$BasicString@D@@PAUNameRecord@@@Z	ce190	open	small			low	0 3/4 (storedx3 | storedx4)
+?ResolvePlaceholders@TextFormatter@@QAEXPAPAV?$BasicString@D@@0@Z	f6fa0	open	string			low	-"__FEMALE": via PlaceholderSuffixLength; -"__FEMALE_PLURAL": via PlaceholderSuffixLength; -"__MALE": via PlaceholderSuffixLength; -"__MALE_PLURAL": via PlaceholderSuffixLength; -"__NEUTER": via PlaceholderSuffixLength; -"__NEUTER_PLURAL": via PlaceholderSuffixLength
+?ResolvePlaceholders@TextFormatter@@QAEXPAPAV?$BasicString@D@@0@Z	f6fa0	open	small			low	0 5/6 (storedx5 | regarg,storedx5); 6 4/5 (compared,pushedx3 | compared,pushedx2,regargx2); -8(pushedx2): via PlaceholderSuffixLength; -13(pushed): via PlaceholderSuffixLength; -15(pushedx2): via PlaceholderSuffixLength
+?SelectDefaultLanguage@PiratesTextFormatter@@UAEX_N@Z	ce5c0	match	small			low	0 1/4 (stored | pushedx3,stored)
+?SelectDefaultLanguage@PiratesTextFormatter@@UAEX_N@Z	ce5c0	match	args			low	constant on one side only: FUN_004f5bd0#0 ours(*) orig(0); FUN_004f5ce0#1 ours(9, *) orig(0, r:9); FUN_004f5ce0#0 ours(6, *) orig(0, r:6)
+?TextVariable_AddValue@@YAXPAUTextVariable@@PBV?$BasicString@D@@@Z	f80b0	match	vtable	?$NiTArray@V?$BasicString@D@@	PTR_FUN_00704c70	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Translate@TextFormatter@@QAEXPAPAV?$BasicString@D@@0@Z	f6f40	inlined+	small			low	+0(stored): ours inlines string_setS

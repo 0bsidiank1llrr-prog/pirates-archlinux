@@ -1,0 +1,6 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?GetCameraNearFar@@YAXPAVNiCamera@@PAM1@Z	53890	match	params	arg1 arg2	arg1 arg0	high	our parameters 1 and 2 are used as the original uses its 1 and 0: swapped (2.00 against 1.00)
+?SpawnCareerShip@@YAHHW4eCareer@@H@Z	13710	match	small	17(stored)		medium	
+?SpawnCareerShip@@YAHHW4eCareer@@H@Z	13710	match	small			low	1 6/4 (comparedx3,storedx3 | comparedx3,stored); 2 4/8 (comparedx2,storedx2 | comparedx2,regargx3,storedx3); 3 8/13 (comparedx3,storedx5 | comparedx6,storedx7); 4 6/5 (comparedx3,storedx3 | comparedx3,storedx2); 8 3/2 (comparedx2,stored | comparedx2); 12 7/6 (comparedx4,pushedx2,stored | comparedx4,pushedx2)
+?SpawnShip@@YAHHW4eShipType@@@Z	14fc0	open	small			low	-100(compared): via UnkCalculateEconomySmth
+?SpawnTreasureFleet@@YAXXZ	15730	match	small			low	+0(regarg): ours inlines CreateTreasureFleetShip

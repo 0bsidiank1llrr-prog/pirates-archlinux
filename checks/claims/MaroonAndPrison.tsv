@@ -1,0 +1,8 @@
+?MaroonOnDesertIsland@@YAXH@Z	50110	was UnkOnDesertIsland
+?BeginPrisonScene@@YAXXZ	50cf0	was FUN_00450cf0
+?EndPrisonScene@@YAXXZ	51110	was FUN_00451110
+?PlayPrisonIntro@@YAXXZ	51270	was FUN_00451270
+?DrawPrisonScene@@YAXXZ	514c0	was FUN_004514c0
+?SpendTimeInPrison@@YAXH@Z	517b0
+?PlayFoundPersonAnimationAndUpdateState@@YAXHH_N@Z	51e50
+?PlayTreasureDigScene@@YAXXZ	52890	was FUN_00452890

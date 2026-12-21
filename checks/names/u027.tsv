@@ -1,0 +1,2 @@
+#rva	kind	name	evidence	old name
+3fd70	func	GetFamePoints	body: wealth points (1000-gold steps), ranks - 1, pirates defeated and treasures, best romance, relatives and lost cities * 4, quest map pieces, 10 for Montalban; the sailing HUD's "Fame" and the career page's "Achievement Points"	FUN_0043fd70

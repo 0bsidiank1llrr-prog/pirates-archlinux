@@ -1,0 +1,102 @@
+129b50	func	?FreeNameLists@AudioSystem@@QAEX_N@Z	this in ESI; frees the nine name lists, the script ones unless keepScriptNames	FUN_00529b50
+129d60	func	?FindName@AudioSystem@@QAEHHPBD@Z	switch on the list (0..8), the lookups below; -1 past 8	FUN_00529d60
+129ec0	func	?FindContext@AudioSystem@@QAEHPBD@Z	_stricmp over +0x750	FUN_00529ec0
+129f10	func	?FindSoundType@AudioSystem@@QAEHPBD@Z	_stricmp over +0x754	FUN_00529f10
+129f60	func	?FindSoundId@AudioSystem@@QAEHPBD@Z	_stricmp over +0x74c	FUN_00529f60
+129fb0	func	?FindPositionType@AudioSystem@@QAEHPBD@Z	_stricmp over +0x764	FUN_00529fb0
+12a000	func	?FindScriptType@AudioSystem@@QAEHPBD@Z	"" is 0; _stricmp over +0x768	FUN_0052a000
+12a060	func	?FindLoadType@AudioSystem@@QAEHPBD@Z	"" is -1; _stricmp over +0x76c, -1 when not found	FUN_0052a060
+12a0c0	func	?OpenStream@AudioSystem@@QAE_NPAVSharedSoundData@@PBDH@Z	driver slot 4 with type 2 (stream), the data's size of the variant and ".mp3"; the handle into data+0x120	FUN_0052a0c0
+12a140	func	?StealVoice2D@AudioSystem@@QAE_NPAVSound2D@@@Z	std::sort of +0x584 by 131940, then the first sound's slot 3 unless the new one sorts before it	FUN_0052a140
+12a1b0	func	?StealVoice3D@AudioSystem@@QAE_NPAVSound3D@@@Z	the same over +0x594 with 1337b0	FUN_0052a1b0
+12a220	func	?DestroySounds2D@AudioSystem@@QAEXXZ	slot 0 of the first sound until empty, then frees the vector	FUN_0052a220
+12a280	func	?DestroySounds3D@AudioSystem@@QAEXXZ	the same over +0x594	FUN_0052a280
+12a2e0	func	?DestroySoundData@AudioSystem@@QAEXXZ	slot 1 of the first data until empty	FUN_0052a2e0
+12a340	func	?UpdateSoundVolumes@AudioSystem@@QAEXXZ	per sound: fade state (slot 12) 2 -> Stop(true), 1 -> clear the state, else SetVolume(UpdateFade(GetTime()))	FUN_0052a340
+12a460	func	?UpdateSounds2D@AudioSystem@@QAEXM@Z	slot 6 of each 2D sound	FUN_0052a460
+12a490	func	?UpdateSounds3D@AudioSystem@@QAEXM@Z	slot 6 of each 3D sound	FUN_0052a490
+12a4c0	func	?IsInContexts@AudioSystem@@QAE_NHH@Z	a context bit in mask and in the define's +0x44	FUN_0052a4c0
+12a520	func	?UpdateGroups@AudioSystem@@QAEXM@Z	12c400 for each of the five groups with +0x32 set	FUN_0052a520
+12a550	func	?OnSampleEnd@@YAXH@Z	2D sounds, not streamed, slot 57 == handle: slot 21	FUN_0052a550
+12a5a0	func	?On3DSampleEnd@@YAXH@Z	3D sounds, not streamed, +0xc == handle: slot 21	FUN_0052a5a0
+12a5f0	func	?OnStreamEnd@@YAXH@Z	2D sounds, streamed, slot 58 == handle: slot 21	FUN_0052a5f0
+12a640	func	?On3DStreamEnd@@YAXH@Z	3D sounds, streamed, +0x10 == handle: slot 21	FUN_0052a640
+12a690	func	?AllocMilesMemory@@YAPAXI@Z	the driver's +0x28, which its AIL_mem_use_malloc callback 12f4a0 calls: operator new(size + 16), counted in +0x290, 16-aligned	FUN_0052a690
+12a6e0	func	?FreeMilesMemory@@YAXPAX@Z	the driver's +0x2c (AIL_mem_use_free, 12f4c0): back to the block, _msize, delete[]	FUN_0052a6e0
+12b5d0	func	?Alloc@?$SoundPool@VSharedSoundData@@@@QAEPAVSharedSoundData@@XZ	pool in EAX: grows by size*2+1 when no index is free	FUN_0052b5d0
+12b640	func	?Grow@?$SoundPool@VSharedSoundData@@@@QAE_NI@Z	pool in EDI; constructs the objects (vtable 312f28)	FUN_0052b640
+12b7e0	func	?Alloc@?$SoundPool@VSound3D@@@@QAEPAVSound3D@@XZ	pool in EAX	FUN_0052b7e0
+12b850	func	?Grow@?$SoundPool@VSound3D@@@@QAE_NI@Z	pool in EBX; Sound3D constructor 131a30	FUN_0052b850
+12b990	func	?Alloc@?$SoundPool@VSound2D@@@@QAEPAVSound2D@@XZ	pool in EAX	FUN_0052b990
+12ba00	func	?Grow@?$SoundPool@VSound2D@@@@QAE_NI@Z	pool in ESI; constructs (vtable 313280)	FUN_0052ba00
+12bc70	func	?Reset@Sound3DSettings@@QAEXXZ	EAX = this: positions, cones 360, distances 1 / 1000	FUN_0052bc70
+12bd90	func	?Reset@Sound3DParams@@QAEXXZ	ESI = this	FUN_0052bd90
+12be00	func	?Reset@SoundMemory@@QAEXXZ	ECX = this: 32 buffers and sizes, -1 at +0x104 / +0x110; also called on locals	FUN_0052be00
+12bea0	func	?Reset@Sound2DParams@@QAEXXZ	EAX = this	FUN_0052bea0
+12bf10	func	?GetAssetEntryPath@@YA?AV?$BasicString@D@@PAUAssetEntry@@@Z	entry in EAX, result in EDI	FUN_0052bf10
+12bfb0	func	?Free@?$SoundPool@VSharedSoundData@@@@QAEXXZ	pool in EDI; the destructor inlined (vtable 312f28, slot 3 called directly)	FUN_0052bfb0
+12c060	func	?Free@?$SoundPool@VSound2D@@@@QAEXXZ	pool in ESI: slot 5 (1) of each object	FUN_0052c060
+12c060	func	?Free@?$SoundPool@VSound3D@@@@QAEXXZ	the same code (folded)	FUN_0052c060
+12c0c0	func	?Reset@AudioListenerMarkers@@QAEXXZ	EAX = this	FUN_0052c0c0
+12c130	func	?GetVolume@VolumeChannel@@QAEMXZ	ECX = this: own volume times the parent's, recursively (the out-of-line copy of the inline)	FUN_0052c130
+12c150	func	?Chain@VolumeChannel@@QAEXPAU1@@Z	the out-of-line copy of the inline	FUN_0052c150
+12c170	func	?Start@SoundGroup@@QAEXHM@Z	ECX = group, EAX = sound scape id	FUN_0052c170
+12c350	func	?StopAll@SoundGroup@@QAEXXZ	ESI = group: Stop(true) on every sound, empties, resets	FUN_0052c350
+12c400	func	?Update@SoundGroup@@QAEXM@Z	EAX = group: the fade of +0x2c, then 12c5a0 / 12c5f0	FUN_0052c400
+12c4a0	func	?FadeOut@SoundGroup@@QAEXM@Z	ESI = group: from the level to 0	FUN_0052c4a0
+12c4d0	func	?SetVolume@SoundGroup@@QAEXM@Z	ESI = group: +0x28 and +0x2c, each sound's slot 30 with its volume times it	FUN_0052c4d0
+12c550	func	?Remove@SoundGroup@@QAEXPAVSound2D@@@Z	ESI = group, EDX = sound	FUN_0052c550
+12c5a0	func	?ApplyLevel2D@SoundGroup@@AAEXXZ	EDI = group: slot 30 of each playing 2D sound with level * volume * its volume	FUN_0052c5a0
+12c5f0	func	?ApplyLevel3D@SoundGroup@@AAEXXZ	the same for the 3D sounds	FUN_0052c5f0
+12c910	func	?SetMemory@SharedSoundData@@UAE_NPAUSoundMemory@@@Z	slot 0: "SharedSoundData object is already initialized", else copies 0x45 dwords to +8	FUN_0052c910
+12c950	func	?Destroy@SharedSoundData@@UAEXXZ	slot 1: slot 3, SoundMemory::Reset, +0x11c clear, back to the pool	FUN_0052c950
+133980	func	?Release@?$SoundPool@VSharedSoundData@@@@QAEXPAVSharedSoundData@@@Z	pool in EAX, object in EDI: pushes +4 onto the free list, +4 = -1	FUN_00533980
+133980	func	?Release@?$SoundPool@VSound2D@@@@QAEXPAVSound2D@@@Z	the same code (folded)	FUN_00533980
+133980	func	?Release@?$SoundPool@VSound3D@@@@QAEXPAVSound3D@@@Z	the same code (folded)	FUN_00533980
+12a720	func	?reserve@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@QAEXI@Z	library: vector<T*>::reserve, one copy for every pointer (and int) vector	FUN_0052a720
+12a800	func	?_Ufill@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@IAEPAPAVSound2D@@PAPAV3@IABQAV3@@Z	library: vector::_Ufill (count in ESI, value in EDX)	FUN_0052a800
+12a820	func	?_Xlen@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@IBEXXZ	library: vector::_Xlen (throws length_error)	std::vector<luabind...>::_Xlen
+12c690	func	?_Insert_n@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@IAEXViterator@12@IABQAVSound2D@@@Z	library: vector::_Insert_n	FUN_0052c690
+12a720	func	?reserve@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@QAEXI@Z	library: vector<T*>::reserve, one copy for every pointer (and int) vector	FUN_0052a720
+12a800	func	?_Ufill@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@IAEPAPAVSound3D@@PAPAV3@IABQAV3@@Z	library: vector::_Ufill (count in ESI, value in EDX)	FUN_0052a800
+12a820	func	?_Xlen@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@IBEXXZ	library: vector::_Xlen (throws length_error)	std::vector<luabind...>::_Xlen
+12c690	func	?_Insert_n@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@IAEXViterator@12@IABQAVSound3D@@@Z	library: vector::_Insert_n	FUN_0052c690
+12a720	func	?reserve@?$vector@PAVSharedSoundData@@V?$allocator@PAVSharedSoundData@@@std@@@std@@QAEXI@Z	library: vector<T*>::reserve, one copy for every pointer (and int) vector	FUN_0052a720
+12a800	func	?_Ufill@?$vector@PAVSharedSoundData@@V?$allocator@PAVSharedSoundData@@@std@@@std@@IAEPAPAVSharedSoundData@@PAPAV3@IABQAV3@@Z	library: vector::_Ufill (count in ESI, value in EDX)	FUN_0052a800
+12a820	func	?_Xlen@?$vector@PAVSharedSoundData@@V?$allocator@PAVSharedSoundData@@@std@@@std@@IBEXXZ	library: vector::_Xlen (throws length_error)	std::vector<luabind...>::_Xlen
+12c690	func	?_Insert_n@?$vector@PAVSharedSoundData@@V?$allocator@PAVSharedSoundData@@@std@@@std@@IAEXViterator@12@IABQAVSharedSoundData@@@Z	library: vector::_Insert_n	FUN_0052c690
+12a720	func	?reserve@?$vector@HV?$allocator@H@std@@@std@@QAEXI@Z	library: vector<T*>::reserve, one copy for every pointer (and int) vector	FUN_0052a720
+12a800	func	?_Ufill@?$vector@HV?$allocator@H@std@@@std@@IAEPAHPAHIABH@Z	library: vector::_Ufill (count in ESI, value in EDX)	FUN_0052a800
+12a820	func	?_Xlen@?$vector@HV?$allocator@H@std@@@std@@IBEXXZ	library: vector::_Xlen (throws length_error)	std::vector<luabind...>::_Xlen
+12c690	func	?_Insert_n@?$vector@HV?$allocator@H@std@@@std@@IAEXViterator@12@IABH@Z	library: vector::_Insert_n	FUN_0052c690
+12c640	func	?push_back@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@QAEXABQAVSound3D@@@Z	library: vector<Sound3D*>::push_back, out of line (vector in EAX, value in EDI)	FUN_0052c640
+12a870	func	vector<T*>::_Ucopy	library: reserve's copy into the new block (calls 12b030); no symbol of ours	FUN_0052a870
+12b030	func	??$_Uninit_copy@Viterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@PAPAVSound2D@@V?$allocator@PAVSound2D@@@3@@std@@YAPAPAVSound2D@@Viterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@0@0PAPAV1@AAV?$allocator@PAVSound2D@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z	library: std::_Uninit_copy (catch funclet 12b099)	std::_Uninit_copy<type_info>
+12c8e0	func	??$_Copy_opt@PAPAVSound2D@@PAPAV1@@std@@YAPAPAVSound2D@@PAPAV1@00U_Scalar_ptr_iterator_tag@0@@Z	library: memmove copy of pointers (_Insert_n's)	vector<type_info>::_Ucopy
+12a7e5	func	catch funclet of reserve	library: compiler-generated	Catch@0052a7e5
+12b099	func	catch funclet of _Uninit_copy	library: compiler-generated	Catch@0052b099
+12c7e6	func	catch funclet of _Insert_n	library: compiler-generated	Catch@0052c7e6
+12c7f2	func	catch funclet of _Insert_n	library: compiler-generated	Catch@0052c7f2
+12a890	func	??$_Sort@Viterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@HUSound2DLess@@@std@@YAXViterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@0@0HUSound2DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice2D	FUN_0052a890
+12aa70	func	??$_Unguarded_partition@Viterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@USound2DLess@@@std@@YA?AU?$pair@Viterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@V123@@0@Viterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@0@0USound2DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice2D	FUN_0052aa70
+12ac60	func	??$sort_heap@Viterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@USound2DLess@@@std@@YAXViterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@0@0USound2DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice2D	FUN_0052ac60
+12acb0	func	??$_Insertion_sort@Viterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@USound2DLess@@@std@@YAXViterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@0@0USound2DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice2D	FUN_0052acb0
+12b0b0	func	??$_Median@Viterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@USound2DLess@@@std@@YAXViterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@0@00USound2DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice2D	FUN_0052b0b0
+12b160	func	??$_Make_heap@Viterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@HPAVSound2D@@USound2DLess@@@std@@YAXViterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@0@0USound2DLess@@PAHPAPAVSound2D@@@Z	library: std::sort's internals for AudioSystem::StealVoice2D	FUN_0052b160
+12b290	func	??$_Med3@Viterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@USound2DLess@@@std@@YAXViterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@0@00USound2DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice2D	FUN_0052b290
+12b2f0	func	??$_Adjust_heap@Viterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@HPAVSound2D@@USound2DLess@@@std@@YAXViterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@0@HHPAVSound2D@@USound2DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice2D	FUN_0052b2f0
+12b450	func	??$_Push_heap@Viterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@std@@HPAVSound2D@@USound2DLess@@@std@@YAXViterator@?$vector@PAVSound2D@@V?$allocator@PAVSound2D@@@std@@@0@HHPAVSound2D@@USound2DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice2D	FUN_0052b450
+12a980	func	??$_Sort@Viterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@HUSound3DLess@@@std@@YAXViterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@0@0HUSound3DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice3D	FUN_0052a980
+12ad50	func	??$_Unguarded_partition@Viterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@USound3DLess@@@std@@YA?AU?$pair@Viterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@V123@@0@Viterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@0@0USound3DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice3D	FUN_0052ad50
+12af40	func	??$sort_heap@Viterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@USound3DLess@@@std@@YAXViterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@0@0USound3DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice3D	FUN_0052af40
+12af90	func	??$_Insertion_sort@Viterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@USound3DLess@@@std@@YAXViterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@0@0USound3DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice3D	FUN_0052af90
+12b1a0	func	??$_Median@Viterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@USound3DLess@@@std@@YAXViterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@0@00USound3DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice3D	FUN_0052b1a0
+12b250	func	??$_Make_heap@Viterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@HPAVSound3D@@USound3DLess@@@std@@YAXViterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@0@0USound3DLess@@PAHPAPAVSound3D@@@Z	library: std::sort's internals for AudioSystem::StealVoice3D	FUN_0052b250
+12b370	func	??$_Med3@Viterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@USound3DLess@@@std@@YAXViterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@0@00USound3DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice3D	FUN_0052b370
+12b3d0	func	??$_Adjust_heap@Viterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@HPAVSound3D@@USound3DLess@@@std@@YAXViterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@0@HHPAVSound3D@@USound3DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice3D	FUN_0052b3d0
+12b4b0	func	??$_Push_heap@Viterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@std@@HPAVSound3D@@USound3DLess@@@std@@YAXViterator@?$vector@PAVSound3D@@V?$allocator@PAVSound3D@@@std@@@0@HHPAVSound3D@@USound3DLess@@@Z	library: std::sort's internals for AudioSystem::StealVoice3D	FUN_0052b4b0
+12b510	func	std::copy_backward<Sound2D**> (both insertion sorts)	library: folded for the two pointer types	FUN_0052b510
+327080	data	?g_audioRandomSeed@@3IA	the seed of a95b0 (RandomBelow) at every sound call site: SoundGroup::Start, the sound classes, the emitters	DAT_00727080
+a95b0	func	?RandomBelow@@YAIPAII@Z	seed in ECX, n on the stack: seed * 214013 + 2531011, then seed * n * 2^-32 truncated (u074's range; inline in audio/TimeOfDayAudio.h)	FUN_004a95b0
+131940	func	??RSound2DLess@@QBE_NPAVSound2D@@0@Z	EDI = a, ESI = b: +0x20 (unsigned), slot 16, slot 42; a before b when the score is below 0 (u133's range)	FUN_00531940
+1337b0	func	??RSound3DLess@@QBE_NPAVSound3D@@0@Z	the same for Sound3D (u134's range)	FUN_005337b0

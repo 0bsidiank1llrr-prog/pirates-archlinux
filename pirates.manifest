@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- The modern build's application manifest (pirates.vcxproj, modern configurations only; the original exe carries
+     none). Merged with the linker's own, which carries the execution level (asInvoker: pirates.vcxproj's
+     UACExecutionLevel), as the as2 project's as2.manifest is.
+     Per-monitor DPI awareness (v2, with the per-monitor fallback for older Windows 10): Windows no longer bitmap-scales
+     the window on a scaled display (blurry, and the game saw the scaled size); window sizes, monitor rectangles and
+     mouse positions are physical pixels, which is what the back buffer is. Windows 10 / 11 as the supported OS: version
+     queries and compatibility shims answer for what is actually running. Long paths: a game folder or My Games past
+     MAX_PATH opens. The segment heap for what stays on the Windows heap: smaller and hardened. No activeCodePage: the
+     game's strings are the ANSI code page's, as the original's. -->
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <!-- Windows 10 and 11 (one id for both) -->
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/>
+    </application>
+  </compatibility>
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2, PerMonitor</dpiAwareness>
+      <longPathAware xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">true</longPathAware>
+      <heapType xmlns="http://schemas.microsoft.com/SMI/2020/WindowsSettings">SegmentHeap</heapType>
+    </windowsSettings>
+  </application>
+</assembly>

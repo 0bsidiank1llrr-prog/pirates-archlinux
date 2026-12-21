@@ -1,0 +1,61 @@
+# u123 terrain/LandscapeStreaming: names and engine template identifications.
+# rva	kind	name	evidence	old name
+115640	func	?OutputStreamRemarksF@@YA_NHPBDZZ	level in EAX; group pointer 3265a0 ("BackgroundLoader"); every caller is the controller	OutputBackgroundLoaderRemarksF
+3265a0	data	?s_streamRemarkGroup@@3PBDB	points at "BackgroundLoader"; 115640 passes it to OutputRemarksVF	PTR_s_BackgroundLoader_007265a0
+4cad30	data	?s_pStreamController@@3PAVFLandscapeStreamController@@A	GetStreamController makes the 0x180-byte controller once and keeps it here	DAT_008cad30
+327058	data	?g_landscapeMutex@@3VMutex@@A	Mutex (vtable, handle 32705c) the controller and LandscapeConfig take	HANDLE_0072705c
+115680	func	??1FLandscapeStreamController@@UAE@XZ	member destructors 0x170..0x74, then 1193c0	FUN_00515680
+1180f0	func	??0FLandscapeStreamController@@QAE@XZ	vtable 311a88, factory 311860, seven Mutexes, NiPoint3::ZERO	FUN_005180f0
+1163c0	func	?Recalculate@FLandscapeStreamController@@QAEXXZ	"Queueing cell ... for unloading"; the thread pass (Run)	FUN_005163c0
+116880	func	?RequestCells@FLandscapeStreamController@@QAEXPAVFLandscape@@H@Z	"Requiring cell", "Creating cell context"	FUN_00516880
+116c70	func	?Run@FLandscapeStreamController@@UAEXXZ	vtable 311a88 slot 1 (Thread::Run)	FUN_00516c70
+116e10	func	?RefreshLandscape@FLandscapeStreamController@@QAE_NPAVFLandscape@@@Z	unloads the landscape cells, clears its context, Update(NULL)	FUN_00516e10
+117010	func	?RefreshAllLandscapes@FLandscapeStreamController@@QAEXXZ	116e10 for each landscape	FUN_00517010
+117050	func	?UnloadAllCells@FLandscapeStreamController@@QAEXXZ	UnloadCell for each loaded cell, list emptied	FUN_00517050
+117120	func	?IsNearLastPosition@FLandscapeStreamController@@QAE_NHH@Z	|position - last|^2 < radius[n]	FUN_00517120
+1171a0	func	?IsLandscapeInRange@FLandscapeStreamController@@QAE_NPAVFLandscape@@HH@Z	circle around the landscape middle against the position	FUN_005171a0
+117320	func	?IsCellInRange@FLandscapeStreamController@@QAE_NPAVFLandscapeCell@@HH@Z	the same for a cell node	FUN_00517320
+117530	func	?IsCellAreaInRange@FLandscapeStreamController@@QAE_NPAVFLandscape@@HIIH@Z	the same for cell (column, row) of a landscape	FUN_00517530
+117710	func	?GetCellContext@FLandscapeStreamController@@QAEPAUCellLoadContext@@PAVFLandscape@@_N1@Z	"Creating cell context" / "Context expected, but not found"	FUN_00517710
+1177d0	func	??0CellLoadContext@@QAE@XZ	compiler: out-of-line copy of the inline constructor; list (311b1c) + map (3119d0, 37) of a 0x24 object; inline in 116880	FUN_005177d0
+117860	func	?QueueCell@FLandscapeStreamController@@QAEXPAVFLandscape@@GG@Z	key column << 16 | row; adds the context to +0x160	FUN_00517860
+1179b0	func	?LoadNextContext@FLandscapeStreamController@@QAE_NXZ	"Landscape (%s) maps are loaded, waiting for aquisition"	FUN_005179b0
+117b80	func	?LoadNextCells@FLandscapeStreamController@@QAE_NXZ	"Landscape (%s) cell (%dx%d) loaded, waiting for aquisition"	FUN_00517b80
+117e90	func	?NewStreamedCell@FLandscapeStreamController@@QAEPAUStreamedCell@@XZ	pool at +0x148 of 12-byte entries	FUN_00517e90
+118940	func	??_GFLandscapeStreamController@@UAEPAXI@Z	vtable 311a88 slot 0	FUN_00518940
+112590	func	?AllocateTerrainCells@FLandscape@@QAEXXZ	profiler record "FLandscape::AllocateTerrainCells"	FUN_00512590
+112870	func	?UnloadMaps@FLandscape@@QAEHXZ	slot 7, frees the maps, clears m_bLoaded	FUN_00512870
+1129a0	func	?UnloadCell@FLandscape@@QAEHII@Z	slot 9, detaches and deletes cell (column, row); 5 / 14 errors	FUN_005129a0
+112a90	func	?LoadCell@FLandscape@@QAEPAVFLandscapeCell@@II@Z	CreateCell (112b00) then, streamed, m_cells + AttachCell	FUN_00512a90
+112d70	func	?AttachCell@FLandscape@@QAEHII@Z	profiler record "FLandscape::AttachCell"	FUN_00512d70
+# Engine templates: the controller members (no transcription)
+118710	func	??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@@@MAEPAXI@Z	vtable 3119a8	FUN_00518710
+118730	func	??_G?$NiTPointerList@PAVFLandscape@@@@UAEPAXI@Z	vtable 3119ec (m_mapsLoaded / m_mapsToUnload)	FUN_00518730
+118750	func	??1?$NiTPointerList@PAVFLandscape@@@@UAE@XZ	called by 118730	FUN_00518750
+118790	func	??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@MAEPAXI@Z	vtable 311a7c	FUN_00518790
+1187b0	func	??_G?$NiTPointerList@PAUStreamedCell@@@@UAEPAXI@Z	vtable 311aa0 (the cell lists)	FUN_005187b0
+1187d0	func	??1?$NiTPointerList@PAUStreamedCell@@@@UAE@XZ	called by 1187b0	FUN_005187d0
+118810	func	??_G?$NiTArray@PAUStreamedCell@@@@UAEPAXI@Z	vtable 311998 (m_cellPool)	FUN_00518810
+118840	func	??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAUCellLoadContext@@@@MAEPAXI@Z	vtable 311a4c	FUN_00518840
+118860	func	??_G?$NiTPointerList@PAUCellLoadContext@@@@UAEPAXI@Z	vtable 311a64 (m_cellQueue)	FUN_00518860
+118880	func	??1?$NiTPointerList@PAUCellLoadContext@@@@UAE@XZ	called by 118860	FUN_00518880
+1188c0	func	??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@UAEPAXI@Z	vtable 311aac	FUN_005188c0
+118900	func	??_G?$NiTPointerMap@PAVFLandscape@@PAUCellLoadContext@@@@UAEPAXI@Z	vtable 311ae4 (m_cellContexts)	FUN_00518900
+117830	func	??_G?$NiTPointerList@I@@UAEPAXI@Z	vtable 311b1c (CellLoadContext::m_requested)	FUN_00517830
+118090	func	??_G?$NiTListBase@V?$NiTPointerAllocator@I@@I@@MAEPAXI@Z	vtable 31199c	FUN_00518090
+118050	func	??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@UAEPAXI@Z	vtable 3119b4	FUN_00518050
+1180b0	func	??_G?$NiTPointerMap@IPAVFLandscapeCell@@@@UAEPAXI@Z	vtable 3119d0 (CellLoadContext::m_cells)	FUN_005180b0
+# Engine templates elsewhere that this file calls
+f5670	func	?SetSize@?$NiTArray@PAUStreamedCell@@@@QAEXI@Z	NiTArray<T*>::SetSize, one copy for pointer arrays	struct2_resize
+f5720	func	?SetAt@?$NiTArray@PAUStreamedCell@@@@QAEXIABQAUStreamedCell@@@Z	NiTArray<T*>::SetAt, one copy	struct2_4FBA30
+117f90	func	?RemovePos@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUStreamedCell@@@@QAEPAUStreamedCell@@AAPAX@Z	NiTPointerListBase::RemovePos, one body	FUN_00517f90
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@QAEXPAVFLandscape@@PAUCellLoadContext@@@Z	NiTMapBase::SetAt, one body	FUN_00524e90
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@QAEXIPAVFLandscapeCell@@@Z	NiTMapBase::SetAt, one body	FUN_00524e90
+11bfc0	func	?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@QBE_NPAVFLandscape@@AAPAUCellLoadContext@@@Z	NiTMapBase::GetAt, one body	map_strint_lookup
+11bfc0	func	?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@QBE_NIAAPAVFLandscapeCell@@@Z	NiTMapBase::GetAt, one body	map_strint_lookup
+ed8f0	func	?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@QAE_NI@Z	NiTMapBase::RemoveAt, one body	FUN_004ed8f0
+e6420	func	?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAVFLandscapeCell@@@@QAEXXZ	NiTMapBase::RemoveAll, one body	stringint_map_clear
+e6420	func	?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAVFLandscape@@PAUCellLoadContext@@@@QAEXXZ	NiTMapBase::RemoveAll, one body	stringint_map_clear
+1edba0	func	?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@I@@QAEXXZ	NiTListBase::RemoveAll, folded body (116e10 calls it for m_requested)	
+4cad30	data	s_pStreamController	the file static as the object names it	DAT_008cad30
+3265a0	data	s_streamRemarkGroup	the file static as the object names it	PTR_s_BackgroundLoader_007265a0

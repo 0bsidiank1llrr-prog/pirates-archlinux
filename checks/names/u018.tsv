@@ -1,0 +1,17 @@
+2e900	func	CreateSpecialItemModel	body: item in EAX, a switch of 34 .nif names (balanced_sword.nif .. signal_flare.nif), new SceneModel under 4ea008	FUN_0042e900
+2f100	func	CreatePortraitModel	body: portrait in EAX, 37..65: Morgan_128.dds .. cook_128.dds	FUN_0042f100
+2f7d0	func	SetMessagePicture	body: picture in ECX, by picture - picture % 100 (0, 100, 200, 300, 500, 600) into 4dc314; pemf: sets the card's item picture	FUN_0042f7d0
+2fc70	func	DrawMessagePicture	body: by group: DrawHudModel / DrawHudModelAt of 4dc314, or the spyglass view of the ship or the nation's flag	FUN_0042fc70
+2fee0	func	DrawContinueButton	body: y in EAX, CL no hover, x, region id; 4d3a58 animated (7) under the cursor, "Continue" tip, AddClickRegion	FUN_0042fee0
+30190	func	ShowMessageBox	body: the box over g_strBuffer's lines (options start with a space); pvp / pemf: the game's dialog, returns option / -1 Esc / -2 timeout	UnkShowMsgOrAskPlayer
+31400	func	IsDigitCharOutOfLine	body: isdigit for -128..255, 0 otherwise; one caller (input/Input.cpp)	isdigit2
+325408	data	g_messagePictureId	body: SetMessagePicture stores the picture, ShowMessageBox resets it to -1 on closing	INT_00725408
+4dc314	data	g_messagePicture	body: the SceneModelPtr SetMessagePicture fills and DrawMessagePicture draws	INT_008dc314
+46bb4c	data	g_bMessagePictureIsModel	body: set for pictures below 100 and villains below 30; not read in this unit	INT_0086bb4c
+4d5e58	data	g_messagePictureModels	body: SceneModel array (0xc0 stride) cloned for pictures 0..99	DAT_008d5e58
+4d3a58	data	g_continueButtonModel	body: drawn by DrawContinueButton (m_width / m_height at 4d3a8c / 4d3a90)	DAT_008d3a58
+325410	data	g_continueButtonAnimation	body: 7 under the cursor, else 0	INT_00725410
+4ca954	data	g_continueButtonAnimationMs	body: reset when the animation changes, else advanced by the frame's time	INT_008ca954
+32540c	data	g_bNoCopyrightNotice	body: tested before the copyright text the pauseMenuBG.dds boxes draw	CHAR_01h_0072540c
+326b74	data	g_bReleaseBuild	body: 0 formats "Beta Version %s\n", else "Version %s\n"	SHORT_00726b74
+311e0	func	??4?$NiPointer@VSceneModel@@@@QAEAAV0@ABV0@@Z	engine template: NiPointer<SceneModel>::operator=(const NiPointer&) out of line (this ESI, source EDI); SetMessagePicture calls it	FUN_004311e0

@@ -1,0 +1,14 @@
+?StartLandBattleSounds@@YAXXZ	a86a0	was FUN_004a86a0
+?StopLandBattleSounds@@YAXXZ	a88d0	was FUN_004a88d0
+?UpdateLandBattleSounds@@YAXHH@Z	a8a70	was FUN_004a8a70
+?UpdateLandUnitSounds@@YAXXZ	a8cc0	was FUN_004a8cc0
+?GetLandWalkScript@@YAHPAULandUnit@@@Z	a8ed0	was FUN_004a8ed0; unit in EAX
+?GetLandAttackScript@@YAHPAULandUnit@@_N@Z	a8fb0	was FUN_004a8fb0; unit ECX, melee AL
+?GetLandFigureSoundPosition@@YA?AVNiPoint3@@PAULandUnit@@H@Z	a9020	was FUN_004a9020; result ESI, unit EBX
+?PlayLandUnitFireSound@@YAXPAULandUnit@@H_N@Z	a90a0	unit in EAX
+?PlayLandFigureDeathSound@@YAXPAULandUnit@@H@Z	a91e0	unit in EAX
+?PlayLandUnitRoutSound@@YAXPAULandUnit@@_N@Z	a9270	unit in EAX
+?UpdateLandBattleMusic@@YAXXZ	a92d0	was FUN_004a92d0
+?PlayLandEnemySightedSound@@YAXXZ	a93b0	
+?RandomBelow@@YAIPAII@Z	a95b0	inline in core/MathUtil.h; seed in ECX
+?RandomUnit@@YAMPAI@Z	a9600	seed in ECX

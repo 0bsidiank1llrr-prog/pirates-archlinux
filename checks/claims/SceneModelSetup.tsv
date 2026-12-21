@@ -1,0 +1,39 @@
+?SetWarColours@SceneModel@@QAEX_N@Z	bc450	was FUN_004bc450
+?ApplyShipOptions@SceneModel@@QAEXI@Z	bc5c0	was FUN_004bc5c0
+?SetCopperPlating@SceneModel@@QAEXE@Z	bc740	was FUN_004bc740
+?SetCottonSails@SceneModel@@QAEXE@Z	bc790	was FUN_004bc790
+?SetShipNation@SceneModel@@QAEXPBD_N1@Z	bc7e0	was FUN_004bc7e0; this in ESI, code in EDI
+?SetFlagTexture@SceneModel@@QAEXPBDH@Z	bc950	was FUN_004bc950; inline in the header (out-of-line copy from its recursion)
+?SetCrewNation@SceneModel@@QAEXPBD@Z	bc990	was FUN_004bc990; inline in the header
+?SetHullNation@SceneModel@@QAEXPBD@Z	bc9c0	was FUN_004bc9c0; inline in the header
+?SetPennantNation@SceneModel@@QAEXPBD@Z	bc9f0	was FUN_004bc9f0; inline in the header
+?SetSailEmblems@SceneModel@@QAEXPBD@Z	bca20	was FUN_004bca20
+?SetSailDamage@SceneModel@@QAEXH@Z	bca60	damage in EAX, this in ECX
+?SetHullDamage@SceneModel@@QAEXH@Z	bcac0	damage in EAX, this in ECX
+?ShowRopes@SceneModel@@QAEX_N@Z	bcb20	was FUN_004bcb20; this in EAX, show in BL
+?SetSailSpread@SceneModel@@QAEXH@Z	bcb60	this in ESI, percent in ECX
+?TurnSailsWithMainSail@SceneModel@@QAEXXZ	bcc10	was FUN_004bcc10; this in EBX
+?SetHullShader@SceneModel@@QAEX_N@Z	bcd00	was FUN_004bcd00
+?SetZRotation@SceneModel@@QAEXH@Z	bcd30	was FUN_004bcd30
+?DressPlayerModel@@YAXPAVSceneModel@@W4eRank@@W4eNation@@H@Z	bcd90	was UnkSetUpPlayerNicelyDressedModel; model in EBX
+?DressPlayerInRags@@YAXPAVSceneModel@@H@Z	bd520	was FUN_004bd520; model in ESI, aging in EDI
+?SetQuadColour@@YAXPAVSceneModel@@I@Z	bd600	was FUN_004bd600; model in EAX, colour in ECX
+?SetQuadTexture@@YAXPAVSceneModel@@PAVNiTexture@@@Z	bd640	was FUN_004bd640; model in EDI
+?SetModelLightDirection@@YAXPAVSceneModel@@VNiPoint3@@@Z	bd700	was FUN_004bd700
+?BlendShadowDirection@SceneModel@@QAEXM@Z	bd7a0	was FUN_004bd7a0; this in EBX
+?FindShadowCasters@SceneModel@@QAEXPAVNiAVObject@@@Z	bd880	was FUN_004bd880
+?AddShadows@SceneModel@@QAEXPAVNiAVObject@@@Z	bd940	was FUN_004bd940
+?QueueShadows@SceneModel@@QAEXXZ	bdaa0	was FUN_004bdaa0; this on the stack
+?RemoveShadow@SceneModel@@QAE_NPAVNiAVObject@@@Z	bdb30	was FUN_004bdb30; this in EAX, node in EDX
+?SetUpTrail@SceneModel@@QAEXPAVNiAVObject@@@Z	bdbc0	was FUN_004bdbc0; root in EAX, this on the stack
+?RemoveTrail@SceneModel@@QAE_NPAVNiAVObject@@@Z	bdc40	was FUN_004bdc40; this in EDI, node in ECX
+?Load@SceneModel@@QAEXPBDIPAVNiNode@@HHHHIHHHH@Z	bdca0	was FUN_004bdca0; this in ECX, path in EAX, flags in EBX
+?SetLowDetailModel@SceneModel@@QAE_NPBD@Z	bdd90	was FUN_004bdd90
+?LoadText@SceneModel@@QAE_NPBDI@Z	bde20	was FUN_004bde20; this in EDI, colour in EAX
+?OnBackgroundLoaded@SceneModel@@SAXPAVSceneModelLoad@@@Z	bdf20	was FUN_004bdf20
+?LoadNifFile@SceneModel@@QAE_NPBD@Z	bdfc0	was FUN_004bdfc0; this in ESI, path in EAX
+?LoadKfmFile@SceneModel@@QAE_NPBD@Z	be0c0	was FUN_004be0c0; this in EAX
+?LoadAnimations@@YAXPAVSceneModel@@IZZ	be140	was FUN_004be140
+?LoadQuad@SceneModel@@QAE_NPBDHHHHIEHHHH@Z	be3f0	was FUN_004be3f0; this on the stack
+?RemoveShadow@FShadowManager@@QAEXPAUSceneModelShadow@@@Z	c30a0	was FUN_004c30a0 (u087's range); this in EAX, shadow in ECX
+?HideNode@SceneModel@@QAE_NPBD_N@Z	bc210	u083's function: inline in render/SceneModel.h now, out-of-line copy emitted here

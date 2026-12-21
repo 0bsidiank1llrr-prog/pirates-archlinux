@@ -1,0 +1,9481 @@
+[
+ {
+  "name": "Nation",
+  "kind": "enum",
+  "source": "src/core/game.h:243",
+  "values": [
+   {
+    "value": 0,
+    "name": "kSpanish",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "kEnglish",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "kFrench",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "kDutch",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "kPirate",
+    "note": "matches flag-mesh slot 4"
+   },
+   {
+    "value": 5,
+    "name": "(sixth power)",
+    "note": "relations slot 5, at war with all crowns, not identified (game.h:375)"
+   }
+  ]
+ },
+ {
+  "name": "ShipPurpose (ship +0x02)",
+  "kind": "enum",
+  "source": "src/core/game.h:1220",
+  "values": [
+   {
+    "value": 0,
+    "name": "kPurposeMerchant",
+    "note": "plain '@NATIONALITY @SHIPTYPE '@SHIPNAME'' label"
+   },
+   {
+    "value": 1,
+    "name": "kPurposePirateHunter",
+    "note": "'@NATIONALITY pirate-hunter'"
+   },
+   {
+    "value": 2,
+    "name": "kPurposePrivateer",
+    "note": "'@NATIONALITY privateer'"
+   },
+   {
+    "value": 3,
+    "name": "kPurposeRaider",
+    "note": "'@NATIONALITY raider'"
+   },
+   {
+    "value": 4,
+    "name": "kPurposeSmuggler",
+    "note": "'@NATIONALITY smuggler'"
+   },
+   {
+    "value": 5,
+    "name": "(unlabelled)",
+    "note": "written by the game, no label"
+   },
+   {
+    "value": 6,
+    "name": "(unlabelled)",
+    "note": "from two builders, probably escort or similar"
+   }
+  ]
+ },
+ {
+  "name": "Ship factory roles",
+  "kind": "list",
+  "source": "src/core/game.h:1017",
+  "values": [
+   {
+    "value": 0,
+    "name": "FUN_00414FC0(city, kind)",
+    "note": "flags 0x800, nationality from city"
+   },
+   {
+    "value": 4,
+    "name": "FUN_00415290(city, type)",
+    "note": "flags 0x200, nationality from city"
+   },
+   {
+    "value": 3,
+    "name": "FUN_004154F0(type)",
+    "note": "flags 0x1400, nationality 0, port from 0x722A08"
+   }
+  ]
+ },
+ {
+  "name": "Ship flags (+0x58)",
+  "kind": "flags",
+  "source": "src/core/game.h:1746",
+  "values": [
+   {
+    "value": 128,
+    "name": "kShipFlagGoingHome",
+    "note": "0x80, set by FUN_0045B740"
+   },
+   {
+    "value": 512,
+    "name": "kShipFlagInPort",
+    "note": "0x200"
+   },
+   {
+    "value": 2048,
+    "name": "0x800",
+    "note": "set by role-0 factory FUN_00414FC0"
+   },
+   {
+    "value": 5120,
+    "name": "0x1400",
+    "note": "set by role-3 factory"
+   }
+  ]
+ },
+ {
+  "name": "City flags",
+  "kind": "flags",
+  "source": "src/core/game.h:1292",
+  "values": [
+   {
+    "value": 2048,
+    "name": "kCitySentHunter",
+    "note": "0x800, port has a hunter out"
+   }
+  ]
+ },
+ {
+  "name": "Relation values",
+  "kind": "enum",
+  "source": "src/core/game.h:356",
+  "values": [
+   {
+    "value": 1,
+    "name": "kAtWar",
+    "note": ""
+   },
+   {
+    "value": -1,
+    "name": "kTreaty",
+    "note": ""
+   },
+   {
+    "value": 0,
+    "name": "neutral",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "StormState (0x8C8218)",
+  "kind": "enum",
+  "source": "src/core/game.h:150",
+  "values": [
+   {
+    "value": 0,
+    "name": "clear",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "near a storm",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "inside it",
+    "note": "+400 speed, blown along"
+   },
+   {
+    "value": 3,
+    "name": "in the core",
+    "note": "random fleet ship +1 damage, max 70"
+   }
+  ]
+ },
+ {
+  "name": "Screen signatures (ScreenId 0x7263BC pairs, ScreenDepth 0x726A84)",
+  "kind": "list",
+  "source": "src/core/game.h:478",
+  "values": [
+   {
+    "value": "0x0FFFEFDF,0x0FFFFFDF",
+    "name": "sailing / overworld",
+    "note": "depth 3; naval battle reads as this too"
+   },
+   {
+    "value": "0x0FFFEFFA,0x0FFFFFFA",
+    "name": "town",
+    "note": "depth 3"
+   },
+   {
+    "value": "0x0FFBE770,0x0FFBE750",
+    "name": "Load / Save",
+    "note": "depth 4"
+   },
+   {
+    "value": "0x8FFFEFFF,0x8FFFFFFF",
+    "name": "boarding duel",
+    "note": "depth 4-5; once mislabelled battle"
+   },
+   {
+    "value": "0x0FFFEFF0,0x0FFFFFF0",
+    "name": "main menu",
+    "note": "depth 1"
+   }
+  ]
+ },
+ {
+  "name": "Dialog form (ShowMessage eax)",
+  "kind": "enum",
+  "source": "src/core/game.h:686",
+  "values": [
+   {
+    "value": -1,
+    "name": "kFormMessage",
+    "note": "message box, plain acknowledge-and-dismiss card"
+   },
+   {
+    "value": 10,
+    "name": "kFormPolled",
+    "note": "non-blocking town-menu form; renders one frame and returns -2 (nothing picked yet)"
+   }
+  ]
+ },
+ {
+  "name": "Settlement type -> backdrop (FUN_00410BF0)",
+  "kind": "enum",
+  "source": "src/core/game.h:751",
+  "values": [
+   {
+    "value": "0..4",
+    "name": "colonial",
+    "note": "FUN_004108A0(city)"
+   },
+   {
+    "value": 5,
+    "name": "native_back.dds",
+    "note": "Indian village"
+   },
+   {
+    "value": 6,
+    "name": "mission_back.dds",
+    "note": "Jesuit mission"
+   },
+   {
+    "value": "else",
+    "name": "Tm_f_townback_rich.dds",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "RankNames (0x7272B4)",
+  "kind": "list",
+  "source": "src/core/game.h:430",
+  "values": [
+   {
+    "value": 0,
+    "name": "Grunt",
+    "note": "rank 0 = no letter of marque"
+   },
+   {
+    "value": 1,
+    "name": "Grunt",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Captain",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Major",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Colonel",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Admiral",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Baron",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Count",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Marquis",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Duke",
+    "note": "kMaxRank 9"
+   }
+  ]
+ },
+ {
+  "name": "Text tokens (AddText)",
+  "kind": "list",
+  "source": "src/core/game.h:32",
+  "values": [
+   {
+    "value": "@NUM",
+    "name": "@NUM",
+    "note": "consumes one vararg"
+   },
+   {
+    "value": "@HAPPY",
+    "name": "@HAPPY",
+    "note": ""
+   },
+   {
+    "value": "@NAME",
+    "name": "@NAME",
+    "note": ""
+   },
+   {
+    "value": "@CITYNAME",
+    "name": "@CITYNAME",
+    "note": "consumes THREE args (the 12-byte city name record), game.h:339"
+   },
+   {
+    "value": "@NATIONALITY",
+    "name": "@NATIONALITY",
+    "note": "nation index"
+   },
+   {
+    "value": "@CITYTYPE",
+    "name": "@CITYTYPE",
+    "note": ""
+   },
+   {
+    "value": "@LOCTYPE",
+    "name": "@LOCTYPE",
+    "note": "village/town/city int (game.h:330)"
+   },
+   {
+    "value": "@MONTH",
+    "name": "@MONTH",
+    "note": ""
+   },
+   {
+    "value": "@DIFFICULTY",
+    "name": "@DIFFICULTY",
+    "note": ""
+   },
+   {
+    "value": "@SHARE",
+    "name": "@SHARE",
+    "note": ""
+   },
+   {
+    "value": "@SHIPTYPE",
+    "name": "@SHIPTYPE",
+    "note": "in ship label (game.h:66)"
+   },
+   {
+    "value": "@SHIPNAME",
+    "name": "@SHIPNAME",
+    "note": "in ship label"
+   },
+   {
+    "value": "@ITEM",
+    "name": "@ITEM",
+    "note": "__VAR lookup into the [ITEM] list parsed from text.ini at runtime; index past end unguarded (game.h:1970)"
+   }
+  ]
+ },
+ {
+  "name": "World sound ids (PlayWorldSound)",
+  "kind": "list",
+  "source": "src/core/game.h:56",
+  "values": [
+   {
+    "value": 9,
+    "name": "kSoundPlayerHail",
+    "note": "hail at the player's ship"
+   },
+   {
+    "value": 10,
+    "name": "hail (other ship)",
+    "note": "depending on nationality standing"
+   },
+   {
+    "value": 11,
+    "name": "hail (other ship)",
+    "note": "depending on nationality standing"
+   }
+  ]
+ },
+ {
+  "name": "View flags (0x85A164)",
+  "kind": "flags",
+  "source": "src/core/game.h:105",
+  "values": [
+   {
+    "value": 64,
+    "name": "kViewFlagClose",
+    "note": "0x40; label tilt -90 instead of -70"
+   },
+   {
+    "value": 1024,
+    "name": "0x400",
+    "note": "breaks a hunter's chase (game.h:1738)"
+   }
+  ]
+ },
+ {
+  "name": "game.h constants",
+  "kind": "list",
+  "source": "src/core/game.h:61",
+  "values": [
+   {
+    "value": "0.001f",
+    "name": "kWorldScale",
+    "note": "map units -> sound space (game.h:61)"
+   },
+   {
+    "value": "11930464.711111112",
+    "name": "kDegToBam",
+    "note": "2^32/360 (game.h:120)"
+   },
+   {
+    "value": 34,
+    "name": "kWorldTextSize",
+    "note": "PEMF's choice; game labels ~50 (game.h:127)"
+   },
+   {
+    "value": "0xFF000000",
+    "name": "kWorldTextColour",
+    "note": "what both DrawWorldText sites pass (game.h:106)"
+   },
+   {
+    "value": 500,
+    "name": "kWorldTextA7Max",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "kWorldTextA8",
+    "note": ""
+   },
+   {
+    "value": 625,
+    "name": "kWorldTextZ",
+    "note": "name label height; speech 500"
+   },
+   {
+    "value": 256,
+    "name": "kNoticeMax",
+    "note": "0x100 NoticeText capacity"
+   },
+   {
+    "value": 100,
+    "name": "kNoticeTicks",
+    "note": "game's own notice post"
+   },
+   {
+    "value": 1116,
+    "name": "kShipStride",
+    "note": "0x45C"
+   },
+   {
+    "value": 256,
+    "name": "kMaxShips",
+    "note": ""
+   },
+   {
+    "value": 128,
+    "name": "kMaxCities",
+    "note": "engine walks 128 settlement slots"
+   },
+   {
+    "value": 5,
+    "name": "kNationCount",
+    "note": "flag-mesh slots"
+   },
+   {
+    "value": 8,
+    "name": "kRelationStride",
+    "note": "ints per row"
+   },
+   {
+    "value": 6,
+    "name": "kRelationSlots",
+    "note": "4 crowns + Pirate + one more"
+   },
+   {
+    "value": 4,
+    "name": "kNationsWithRank",
+    "note": "crowns only"
+   },
+   {
+    "value": 9,
+    "name": "kMaxRank",
+    "note": ""
+   },
+   {
+    "value": 184,
+    "name": "kCareerStgBytes",
+    "note": "0xB8"
+   },
+   {
+    "value": 216,
+    "name": "kPlayerRecBytes",
+    "note": "0xD8"
+   },
+   {
+    "value": 256,
+    "name": "kRelationBytes",
+    "note": "0x100"
+   },
+   {
+    "value": 148,
+    "name": "kCityAuxStride",
+    "note": "0x94"
+   },
+   {
+    "value": 32,
+    "name": "kCityRecStride",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "kCityNameStride",
+    "note": ""
+   },
+   {
+    "value": 75,
+    "name": "kNoticeStyle",
+    "note": "0x4B HUD text style/size"
+   },
+   {
+    "value": "0xFFFFFFFF",
+    "name": "kNoticeWhite",
+    "note": ""
+   },
+   {
+    "value": "0xFF1A3E1A",
+    "name": "notice strip text colour",
+    "note": "FUN_004741B0 DrawText size 0x32 (game.h:215)"
+   },
+   {
+    "value": 44,
+    "name": "wrap width 0x2C",
+    "note": "default WrapText width used"
+   },
+   {
+    "value": 8,
+    "name": "kMaxTextArgs",
+    "note": "PEMF pushes 8 vararg slots"
+   }
+  ]
+ },
+ {
+  "name": "Format tokens (basic table)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:110",
+  "values": [
+   {
+    "value": "@NUM",
+    "name": "NUM",
+    "note": "consumes int; the number"
+   },
+   {
+    "value": "@HAPPY",
+    "name": "HAPPY",
+    "note": "consumes int (0-4); crew mood word e.g. DEVOTED"
+   },
+   {
+    "value": "@NAME",
+    "name": "NAME",
+    "note": "consumes char*; a name"
+   },
+   {
+    "value": "@CITYNAME",
+    "name": "CITYNAME",
+    "note": "table says consumes nothing; current city (later table: 3 slots)"
+   },
+   {
+    "value": "@NATIONALITY",
+    "name": "NATIONALITY",
+    "note": "table says consumes nothing; nation adjective (later table: 1 slot)"
+   },
+   {
+    "value": "@CITYTYPE",
+    "name": "CITYTYPE",
+    "note": "town / village / mission"
+   },
+   {
+    "value": "@MONTH",
+    "name": "MONTH",
+    "note": "consumes int; month name"
+   },
+   {
+    "value": "@DIFFICULTY",
+    "name": "DIFFICULTY",
+    "note": "difficulty word"
+   },
+   {
+    "value": "@SHARE",
+    "name": "SHARE",
+    "note": "the player's loot percentage"
+   }
+  ]
+ },
+ {
+  "name": "Token argument slots (verified)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:135",
+  "values": [
+   {
+    "value": 1,
+    "name": "@NUM",
+    "note": "any int"
+   },
+   {
+    "value": 1,
+    "name": "@HAPPY",
+    "note": "mood 0-4"
+   },
+   {
+    "value": 3,
+    "name": "@CITYNAME",
+    "note": "0x008DBD08 + index*12, three dwords"
+   },
+   {
+    "value": 1,
+    "name": "@NATIONALITY",
+    "note": "0x00860B74 + index*32, signed byte"
+   },
+   {
+    "value": 1,
+    "name": "@LOCTYPE",
+    "note": "0x00860B80 + index*32, int"
+   }
+  ]
+ },
+ {
+  "name": "text.ini token Type -> kind (TextLoadTokens 0x004F5870)",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:178",
+  "values": [
+   {
+    "value": 0,
+    "name": "__NUM",
+    "note": "one argument"
+   },
+   {
+    "value": 1,
+    "name": "__STR",
+    "note": "one argument; any unknown type string becomes __STR"
+   },
+   {
+    "value": 2,
+    "name": "__CHAR",
+    "note": "one argument"
+   },
+   {
+    "value": 3,
+    "name": "__VAR",
+    "note": "one argument"
+   },
+   {
+    "value": 4,
+    "name": "__GEN",
+    "note": "three arguments: name record {gender, plural, string}"
+   },
+   {
+    "value": 5,
+    "name": "__PER",
+    "note": "three arguments: name record {gender, plural, string}"
+   },
+   {
+    "value": 6,
+    "name": "__MALE",
+    "note": "three arguments: name record {gender, plural, string}"
+   },
+   {
+    "value": 7,
+    "name": "__FEMALE",
+    "note": "three arguments: name record {gender, plural, string}"
+   },
+   {
+    "value": 8,
+    "name": "__NEUTER",
+    "note": "three arguments: name record {gender, plural, string}"
+   },
+   {
+    "value": 9,
+    "name": "__MP",
+    "note": "three arguments: name record {gender, plural, string}"
+   },
+   {
+    "value": 10,
+    "name": "__FP",
+    "note": "three arguments: name record {gender, plural, string}"
+   },
+   {
+    "value": 11,
+    "name": "__NP",
+    "note": "three arguments: name record {gender, plural, string}"
+   },
+   {
+    "value": 12,
+    "name": "__SING",
+    "note": "three arguments: name record {gender, plural, string}"
+   },
+   {
+    "value": 13,
+    "name": "__PLUR",
+    "note": "three arguments: name record {gender, plural, string}"
+   }
+  ]
+ },
+ {
+  "name": "The 72 text tokens by kind (text.ini in Pak1.FPK)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:191",
+  "values": [
+   {
+    "value": "__VAR",
+    "name": "@CITYTYPE",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@LOCTYPE",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@NATIONALITY",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@ANATIONALITY",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@NATION",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@RANK",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@RANKBONUS",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@DIRECTION",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@ITEM",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@SHIPTYPE",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@ORDINAL",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@UPGRADE",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@UPGRADED",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@SPEC",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@SPECED",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@NPCADJECTIVE",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@PROP1",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@APROP1",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@RAREPROP1",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@PROP2",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@APROP2",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@RAREPROP2",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@PROP3",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@BEAUTY",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@QUAYLE",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@DIFFICULTY",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@ADIFFICULTY",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@SHARE",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@MONTH",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@HAPPY",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@DUELINGSKILL",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@RELATIVE",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@ARELATIVE",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@LOSTCITY",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@TREASURE",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@ROCK",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@TEMPLE",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@TOTEM",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@FALLS",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@SHIPWRIGHTBUTTON",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@SAVEGAME_SLOT",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@REPUTATION",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@HEALTH",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@TRADER",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@ECONOMY",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@URBAN",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@DAMAGE",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@KEYBOARD",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@DANCEKEYHELP",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@DUELKEYHELP",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@NAVKEYHELP",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@ONLANDKEYHELP",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@BATTLEKEYHELP",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@LBATTLEKEYHELP",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@LBATTLETURNKEYHELP",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@LBATTLESKEYHELP",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@LAND_PARTY",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@MAPLEGEND",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@SHOT",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@PAUSEMENU",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@UNIQUES",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@SPECIALSKILL",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__VAR",
+    "name": "@ERAS",
+    "note": "one argument: 0-based index into the token's Value = list"
+   },
+   {
+    "value": "__NUM",
+    "name": "@NUM",
+    "note": "one argument"
+   },
+   {
+    "value": "__CHAR",
+    "name": "@CHAR",
+    "note": "one argument"
+   },
+   {
+    "value": "__PER",
+    "name": "@CITYNAME",
+    "note": "three arguments (name record)"
+   },
+   {
+    "value": "__PER",
+    "name": "@SHIPNAME",
+    "note": "three arguments (name record)"
+   },
+   {
+    "value": "__MALE",
+    "name": "@PCNAME",
+    "note": "three arguments (name record)"
+   },
+   {
+    "value": "__MALE",
+    "name": "@TOP10",
+    "note": "three arguments (name record)"
+   },
+   {
+    "value": "__MALE",
+    "name": "@NPCNAME",
+    "note": "three arguments (name record)"
+   },
+   {
+    "value": "__MALE",
+    "name": "@EVILNAME",
+    "note": "three arguments (name record)"
+   },
+   {
+    "value": "__MALE",
+    "name": "@FAMTEXT",
+    "note": "three arguments (name record)"
+   }
+  ]
+ },
+ {
+  "name": "Name record gender",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:186",
+  "values": [
+   {
+    "value": 0,
+    "name": "male",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "female",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "neuter",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "AddText mode",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:215",
+  "values": [
+   {
+    "value": 0,
+    "name": "AddText (0x004F6090)",
+    "note": "replaces the buffer"
+   },
+   {
+    "value": 1,
+    "name": "AddTextAppend / AddTextOption (0x004F60B0)",
+    "note": "appended with strncat"
+   }
+  ]
+ },
+ {
+  "name": "ShowMessage eax form",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:272",
+  "values": [
+   {
+    "value": -1,
+    "name": "Modal message card",
+    "note": "blocks until dismissed; returns -1"
+   },
+   {
+    "value": 10,
+    "name": "Polled town menu",
+    "note": "non-blocking, renders one frame; returns -2 = nothing picked yet"
+   }
+  ]
+ },
+ {
+  "name": "Cargo items ([ITEM] group in text.ini)",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:455",
+  "values": [
+   {
+    "value": 0,
+    "name": "Gold",
+    "note": "0x00869AB4 (= undivided plunder)"
+   },
+   {
+    "value": 1,
+    "name": "Food",
+    "note": "0x00869AB8"
+   },
+   {
+    "value": 2,
+    "name": "Luxuries",
+    "note": "0x00869ABC"
+   },
+   {
+    "value": 3,
+    "name": "Goods",
+    "note": "0x00869AC0"
+   },
+   {
+    "value": 4,
+    "name": "Spice",
+    "note": "0x00869AC4"
+   },
+   {
+    "value": 5,
+    "name": "Sugar",
+    "note": "0x00869AC8"
+   },
+   {
+    "value": 6,
+    "name": "Cannon",
+    "note": "0x00869ACC"
+   }
+  ]
+ },
+ {
+  "name": "City record flags",
+  "kind": "flags",
+  "source": "docs/GAME_API.md:432",
+  "values": [
+   {
+    "value": 1024,
+    "name": "relic",
+    "note": ""
+   },
+   {
+    "value": 65536,
+    "name": "state",
+    "note": ""
+   },
+   {
+    "value": 131072,
+    "name": "state",
+    "note": ""
+   },
+   {
+    "value": 8388608,
+    "name": "state",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Nations (flag-mesh table / PlayerNation)",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:1045",
+  "values": [
+   {
+    "value": 0,
+    "name": "Spanish",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "English",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "French",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Dutch",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Pirate",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Nation relation values",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:1088",
+  "values": [
+   {
+    "value": 1,
+    "name": "at war",
+    "note": ""
+   },
+   {
+    "value": -1,
+    "name": "treaty",
+    "note": ""
+   },
+   {
+    "value": 0,
+    "name": "neutral",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Rank names (char*[10] at 0x007272B4)",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:1108",
+  "values": [
+   {
+    "value": 0,
+    "name": "Grunt",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Grunt",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Captain",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Major",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Colonel",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Admiral",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Baron",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Count",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Marquis",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Duke",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Reputation thresholds",
+  "kind": "list",
+  "source": "docs/GAME_API.md:1134",
+  "values": [
+   {
+    "value": "> 0",
+    "name": "welcome",
+    "note": "ports usable"
+   },
+   {
+    "value": "< 0",
+    "name": "hostile",
+    "note": "that nation's settlements are excluded from port searches"
+   },
+   {
+    "value": "< -1",
+    "name": "price on your head",
+    "note": "an amnesty becomes purchasable"
+   }
+  ]
+ },
+ {
+  "name": "ScreenId samples (dead-end section)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:639",
+  "values": [
+   {
+    "value": 268496735,
+    "name": "",
+    "note": "120 samples"
+   },
+   {
+    "value": 268496762,
+    "name": "",
+    "note": "4 samples"
+   },
+   {
+    "value": 268500831,
+    "name": "",
+    "note": "1 sample"
+   }
+  ]
+ },
+ {
+  "name": "Screen signatures (ScreenId pair, ScreenDepth)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:768",
+  "values": [
+   {
+    "value": "0x0FFFEFDF, 0x0FFFFFDF",
+    "name": "Sailing / overworld",
+    "note": "depth 3"
+   },
+   {
+    "value": "0x0FFFEFFA, 0x0FFFFFFA",
+    "name": "Town",
+    "note": "depth 3"
+   },
+   {
+    "value": "0x0FFBE770, 0x0FFBE750",
+    "name": "Load / Save",
+    "note": "depth 4"
+   },
+   {
+    "value": "0x8FFFEFFF, 0x8FFFFFFF",
+    "name": "Battle",
+    "note": "depth 4-5; DISAGREES with game.h which calls this the boarding duel"
+   },
+   {
+    "value": "0x0FFFEFF0, 0x0FFFFFF0",
+    "name": "Main menu",
+    "note": "depth 1"
+   }
+  ]
+ },
+ {
+  "name": "IDirect3DDevice9 vtable indices hooked",
+  "kind": "list",
+  "source": "docs/GAME_API.md:708",
+  "values": [
+   {
+    "value": 41,
+    "name": "BeginScene",
+    "note": "world-anchored text"
+   },
+   {
+    "value": 42,
+    "name": "EndScene",
+    "note": "screen-space HUD text"
+   },
+   {
+    "value": 17,
+    "name": "Present",
+    "note": "hooked but this game never calls it on the device"
+   }
+  ]
+ },
+ {
+  "name": "Save serializer blocks (0x00401400)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:1164",
+  "values": [
+   {
+    "value": "0x00869A70",
+    "name": "player record",
+    "note": "0xD8 bytes"
+   },
+   {
+    "value": "0x0072C6B8",
+    "name": "pending-career record",
+    "note": "0xB8, only in mode 2 (character creation)"
+   },
+   {
+    "value": "0x0085A168",
+    "name": "relations matrix",
+    "note": "0x100"
+   },
+   {
+    "value": "0x008142F8",
+    "name": "overworld ship array",
+    "note": "0x45C00"
+   },
+   {
+    "value": "0x00860B68",
+    "name": "128 settlement records",
+    "note": "0x1000"
+   }
+  ]
+ },
+ {
+  "name": "Save serializer mode",
+  "kind": "list",
+  "source": "docs/GAME_API.md:1167",
+  "values": [
+   {
+    "value": 2,
+    "name": "character creation",
+    "note": "pending-career record serialised only in this mode"
+   }
+  ]
+ },
+ {
+  "name": "StormIntensity numerator 0x0045FAF6 measured values",
+  "kind": "list",
+  "source": "docs/GAME_API.md:1286",
+  "values": [
+   {
+    "value": 300000,
+    "name": "",
+    "note": "fat white bars that bend with perspective; 27-knot winds"
+   },
+   {
+    "value": 128000,
+    "name": "vanilla",
+    "note": "still large at the heart of a storm"
+   },
+   {
+    "value": 70000,
+    "name": "",
+    "note": "smaller, calmer drops, gentler push"
+   },
+   {
+    "value": 45000,
+    "name": "",
+    "note": "noticeably restrained"
+   }
+  ]
+ },
+ {
+  "name": "Measured distance to nearest port",
+  "kind": "list",
+  "source": "docs/GAME_API.md:940",
+  "values": [
+   {
+    "value": "~1000",
+    "name": "",
+    "note": "sailing right into a harbour"
+   },
+   {
+    "value": "~1500-3000",
+    "name": "",
+    "note": "harbour in sight"
+   },
+   {
+    "value": "~10000+",
+    "name": "",
+    "note": "open sea"
+   },
+   {
+    "value": -1,
+    "name": "",
+    "note": "nothing within the search radius"
+   }
+  ]
+ },
+ {
+  "name": "World-event resolver cases (FUN_0044D2E0)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:612",
+  "values": [
+   {
+    "value": 21,
+    "name": "founding",
+    "note": "promotes a native village into a colony: nation, economy = 100, population, goods = rand % 20"
+   }
+  ]
+ },
+ {
+  "name": "Options cases",
+  "kind": "list",
+  "source": "docs/GAME_API.md:976",
+  "values": [
+   {
+    "value": 530,
+    "name": "Change Sails and Flags picker (FUN_004B7C70)",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Morale level (GetMoraleLevel / @HAPPY)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:332",
+  "values": [
+   {
+    "value": "0..4",
+    "name": "",
+    "note": "index, not a string pointer; 4 renders DEVOTED in the example"
+   }
+  ]
+ },
+ {
+  "name": "ShipPurpose (+0x02) hover labels",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:1725",
+  "values": [
+   {
+    "value": 0,
+    "name": "merchant",
+    "note": "plain '@NATIONALITY @SHIPTYPE '@SHIPNAME'' label"
+   },
+   {
+    "value": 1,
+    "name": "pirate-hunter",
+    "note": "'@NATIONALITY pirate-hunter'; verified in game"
+   },
+   {
+    "value": 2,
+    "name": "privateer",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "raider",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "smuggler",
+    "note": "verified in game (English smuggler)"
+   },
+   {
+    "value": 5,
+    "name": "",
+    "note": "written by the game, no label"
+   },
+   {
+    "value": 6,
+    "name": "",
+    "note": "written by the game, no label; comes out of two builders"
+   }
+  ]
+ },
+ {
+  "name": "Ship builders (role by builder)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:1701",
+  "values": [
+   {
+    "value": "0x00414FC0",
+    "name": "role 0",
+    "note": "(city, kind) cdecl, flags 0x800, nationality from city"
+   },
+   {
+    "value": "0x00415290",
+    "name": "role 4",
+    "note": "eax = city, type on stack, flags 0x200, nationality from city"
+   },
+   {
+    "value": "0x004154F0",
+    "name": "role 3",
+    "note": "(type) cdecl, flags 0x1C00, nationality 0, port from 0x00722A08"
+   }
+  ]
+ },
+ {
+  "name": "Ship flag bits (+0x58)",
+  "kind": "flags",
+  "source": "docs/GAME_API.md:1869",
+  "values": [
+   {
+    "value": 8,
+    "name": "",
+    "note": "needed to enter AI path at 0x0046A345; no builder sets it"
+   },
+   {
+    "value": 16,
+    "name": "",
+    "note": "set by FUN_004135F0"
+   },
+   {
+    "value": 96,
+    "name": "",
+    "note": "0x60 set reciprocally on engagement (0x0046A61E)"
+   },
+   {
+    "value": 128,
+    "name": "going home",
+    "note": "set by FUN_0045B740"
+   },
+   {
+    "value": 512,
+    "name": "in port",
+    "note": "0x200"
+   },
+   {
+    "value": 2048,
+    "name": "",
+    "note": "0x800 set by FUN_00414FC0"
+   },
+   {
+    "value": 5120,
+    "name": "",
+    "note": "0x1400 seen written"
+   },
+   {
+    "value": 32768,
+    "name": "",
+    "note": "0x8000"
+   },
+   {
+    "value": 163840,
+    "name": "",
+    "note": "0x28000"
+   },
+   {
+    "value": 4194304,
+    "name": "",
+    "note": "0x400000 written in five places, read in none; guess 'player declined, do not re-offer'"
+   },
+   {
+    "value": 8388608,
+    "name": "",
+    "note": "0x800000"
+   },
+   {
+    "value": 16640,
+    "name": "",
+    "note": "test ah,0x41 skips the AI path"
+   }
+  ]
+ },
+ {
+  "name": "Overworld ship slot allocation",
+  "kind": "list",
+  "source": "docs/GAME_API.md:1672",
+  "values": [
+   {
+    "value": "0",
+    "name": "player",
+    "note": "also the 'no target' sentinel"
+   },
+   {
+    "value": "1-7",
+    "name": "reserved",
+    "note": ""
+   },
+   {
+    "value": "8-255",
+    "name": "AI pool",
+    "note": "allocator walks from 8 for type -1"
+   }
+  ]
+ },
+ {
+  "name": "Screen depth (ScreenDepth)",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:1902",
+  "values": [
+   {
+    "value": 1,
+    "name": "main menu",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "character creation",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "sailing, town",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Load/Save",
+    "note": "battle 4-5"
+   },
+   {
+    "value": 5,
+    "name": "battle",
+    "note": "4-5"
+   }
+  ]
+ },
+ {
+  "name": "Trade goods (price table index)",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:1931",
+  "values": [
+   {
+    "value": 0,
+    "name": "Gold",
+    "note": "always 1; also hold slot 0 = undivided plunder"
+   },
+   {
+    "value": 1,
+    "name": "Food",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Luxuries",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Goods",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Spice",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Sugar",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Cannon",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Battle ship command field (+0x48)",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:1997",
+  "values": [
+   {
+    "value": 0,
+    "name": "fire",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "board/escort",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "flee",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Combat AI choices (FUN_00478730)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:1994",
+  "values": [
+   {
+    "value": "Fire",
+    "name": "Fire",
+    "note": ""
+   },
+   {
+    "value": "Board",
+    "name": "Board",
+    "note": ""
+   },
+   {
+    "value": "Flee",
+    "name": "Flee",
+    "note": ""
+   },
+   {
+    "value": "Strike",
+    "name": "Strike",
+    "note": ""
+   },
+   {
+    "value": "Escort",
+    "name": "Escort",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Battle sail state strings",
+  "kind": "list",
+  "source": "docs/GAME_API.md:1976",
+  "values": [
+   {
+    "value": "Battle Sails",
+    "name": "Battle Sails",
+    "note": ""
+   },
+   {
+    "value": "Full Sails",
+    "name": "Full Sails",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Sound ids (FUN_004888E0)",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:2155",
+  "values": [
+   {
+    "value": 42,
+    "name": "news sting",
+    "note": "0x2A"
+   },
+   {
+    "value": 57,
+    "name": "card sting",
+    "note": "0x39"
+   }
+  ]
+ },
+ {
+  "name": "Sound play channel (0x0052DD30 param_2)",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:2214",
+  "values": [
+   {
+    "value": 0,
+    "name": "2D",
+    "note": "AIL_start_sample"
+   },
+   {
+    "value": 1,
+    "name": "3D",
+    "note": "AIL_start_3D_sample"
+   },
+   {
+    "value": 2,
+    "name": "stream",
+    "note": "AIL_start_stream"
+   },
+   {
+    "value": 3,
+    "name": "stream",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Sound filename resolution order (FUN_0052CDC0)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:2224",
+  "values": [
+   {
+    "value": "<base>-000.wav, <base>-001.wav, ...",
+    "name": "numbered wav",
+    "note": ""
+   },
+   {
+    "value": "<base>.wav",
+    "name": "single wav",
+    "note": ""
+   },
+   {
+    "value": "<base>-000.mp3, ...",
+    "name": "numbered mp3",
+    "note": ""
+   },
+   {
+    "value": "<base>.mp3",
+    "name": "single mp3",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Storm sound files / cues",
+  "kind": "list",
+  "source": "docs/GAME_API.md:1496",
+  "values": [
+   {
+    "value": "Storm.wav",
+    "name": "",
+    "note": "loose on disk"
+   },
+   {
+    "value": "StormBoom.wav",
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": "StormYell1/2/Neg-NNN.wav",
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": "NAV_THUNDER_LOW",
+    "name": "",
+    "note": "0x0070B814"
+   },
+   {
+    "value": "NAV_THUNDER_MEDIUM",
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": "NAV_THUNDER_HIGH",
+    "name": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Storm effect zones (FUN_00467F90)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:1507",
+  "values": [
+   {
+    "value": "always",
+    "name": "any ship",
+    "note": "speed folds in weather curve, per-type factor, floor 200"
+   },
+   {
+    "value": "inside R",
+    "name": "player",
+    "note": "+400 speed, storm state 2"
+   },
+   {
+    "value": "inside R/(2*DAT_00869B26+3)",
+    "name": "player",
+    "note": "state 3; random fleet ship +1 damage max 70 unless 0x0085A164 & 0x484"
+   },
+   {
+    "value": "near, outside R",
+    "name": "player",
+    "note": "state 1"
+   },
+   {
+    "value": "inside R",
+    "name": "AI ship",
+    "note": "1-in-3 per update +1 damage, max 50"
+   }
+  ]
+ },
+ {
+  "name": "Town menu action ids",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:2327",
+  "values": [
+   {
+    "value": 0,
+    "name": "Talk to the Mayor / Chief / Abbot",
+    "note": "0x004119A9"
+   },
+   {
+    "value": 1,
+    "name": "Visit the Tavern",
+    "note": "0x00411CA1"
+   },
+   {
+    "value": 2,
+    "name": "Trade with the Merchant / Chief / Abbot",
+    "note": "0x004122E7"
+   },
+   {
+    "value": 3,
+    "name": "Consult with the Shipwright",
+    "note": "0x004119E9"
+   },
+   {
+    "value": 4,
+    "name": "Divide the Plunder",
+    "note": "0x00411BC4"
+   },
+   {
+    "value": 5,
+    "name": "Check Status",
+    "note": "0x00411BDC"
+   },
+   {
+    "value": "6+",
+    "name": "Leave",
+    "note": "0x00411BF4 via unsigned JA; includes -1/-2"
+   }
+  ]
+ },
+ {
+  "name": "Town menu leave-row strings",
+  "kind": "list",
+  "source": "docs/GAME_API.md:2399",
+  "values": [
+   {
+    "value": "0x006F5B34",
+    "name": " Sail away",
+    "note": "ordinary colonial case"
+   },
+   {
+    "value": "0x006F5AEC",
+    "name": " Leave Town",
+    "note": ""
+   },
+   {
+    "value": "0x006F5AFC",
+    "name": " Leave Village",
+    "note": ""
+   },
+   {
+    "value": "0x006F5B0C",
+    "name": " Leave Mission",
+    "note": ""
+   },
+   {
+    "value": "0x006F5B1C",
+    "name": " Leave Pirate Haven",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "ShowMessage dialog forms",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:2293",
+  "values": [
+   {
+    "value": -1,
+    "name": "message box",
+    "note": "blocking FUN_00430190 path"
+   },
+   {
+    "value": 10,
+    "name": "polled",
+    "note": "renders one frame, returns -2 for nothing yet"
+   }
+  ]
+ },
+ {
+  "name": "Settlement kind (0x00860B74)",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:2598",
+  "values": [
+   {
+    "value": "0-4",
+    "name": "colonial (five nations)",
+    "note": "letter table 0x006F5FFC; backdrop FUN_004108A0(city)"
+   },
+   {
+    "value": 5,
+    "name": "Indian village",
+    "note": "native_back.dds"
+   },
+   {
+    "value": 6,
+    "name": "Jesuit mission",
+    "note": "mission_back.dds"
+   },
+   {
+    "value": "else",
+    "name": "",
+    "note": "Tm_f_townback_rich.dds"
+   }
+  ]
+ },
+ {
+  "name": "Settlement generation kinds (FUN_0046C8D0)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:2923",
+  "values": [
+   {
+    "value": 4,
+    "name": "pirate haven",
+    "note": "slots >= 0x6C forced to haven"
+   },
+   {
+    "value": 5,
+    "name": "village",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "mission",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Morale level icons",
+  "kind": "list",
+  "source": "docs/GAME_API.md:2732",
+  "values": [
+   {
+    "value": "0x006FD8D4",
+    "name": "moraleIcon_happy.nif",
+    "note": "four icons for five levels"
+   },
+   {
+    "value": "0x006FD8EC",
+    "name": "moraleIcon_content.nif",
+    "note": ""
+   },
+   {
+    "value": "0x006FD904",
+    "name": "moraleIcon_unhappy.nif",
+    "note": ""
+   },
+   {
+    "value": "0x006FD91C",
+    "name": "moraleIcon_mutinous.nif",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Morale byte 0x00869B27 measured (996 plunder, 62 crew, A=B=0)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:2699",
+  "values": [
+   {
+    "value": "-128..-4",
+    "name": "level 0",
+    "note": "expect 516..20"
+   },
+   {
+    "value": -2,
+    "name": "level 1",
+    "note": "expect 12"
+   },
+   {
+    "value": -1,
+    "name": "level 2",
+    "note": "expect 8"
+   },
+   {
+    "value": 0,
+    "name": "level 4",
+    "note": "expect 4"
+   },
+   {
+    "value": "+1..+127",
+    "name": "level 4",
+    "note": "expect 1 (clamped); level 3 unreachable"
+   }
+  ]
+ },
+ {
+  "name": "Debris types (FUN_00476F10)",
+  "kind": "enum",
+  "source": "docs/GAME_API.md:2899",
+  "values": [
+   {
+    "value": 0,
+    "name": "crewman in water + splash",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "crewman in water + splash",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "cannon_barrel.nif",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "cannon_truck.nif",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "barrel_01.nif",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Tavern table crowns (local_154)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:2920",
+  "values": [
+   {
+    "value": 2,
+    "name": "table 0",
+    "note": ""
+   },
+   {
+    "value": 0,
+    "name": "table 1",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "table 2",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "table 3",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Outfit nation letters (0x0070D594)",
+  "kind": "list",
+  "source": "docs/GAME_API.md:2940",
+  "values": [
+   {
+    "value": 0,
+    "name": "S",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "E",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "F",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "D",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "\\0",
+    "note": "Pirate: 0 byte, draws untextured (pink)"
+   }
+  ]
+ },
+ {
+  "name": "City search exclude masks",
+  "kind": "flags",
+  "source": "docs/GAME_API.md:3347",
+  "values": [
+   {
+    "value": "0x80008000",
+    "name": "",
+    "note": "FUN_0045FEE0 in far-out card"
+   },
+   {
+    "value": "0xC0008000",
+    "name": "",
+    "note": "other searches; bit 0x800 (sent hunter) in neither"
+   },
+   {
+    "value": "0x10",
+    "name": "Pirate mask",
+    "note": "FUN_0045FCB0 scans 128 instead of 44"
+   }
+  ]
+ },
+ {
+  "name": "KeyMap.ini sections",
+  "kind": "list",
+  "source": "docs/GAME_API.md:3190",
+  "values": [
+   {
+    "value": "[Battle]",
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": "[Dance]",
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": "[Duel]",
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": "[Fight]",
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": "[Menu]",
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": "[Sail]",
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": "[Shell]",
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": "[Sneak]",
+    "name": "",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Store builds",
+  "kind": "list",
+  "source": "docs/GAME_API.md:3223",
+  "values": [
+   {
+    "value": 3323288,
+    "name": "GOG",
+    "note": "sha256 6e88b90e..., the reference"
+   },
+   {
+    "value": 1189888,
+    "name": "Steam",
+    "note": "packed (PECompact 2); .text virtual size 5,177,344 vs 1,176,576 on disk"
+   },
+   {
+    "value": 3334144,
+    "name": "Challenge Pack",
+    "note": "different build, contains a code cave"
+   }
+  ]
+ },
+ {
+  "name": "Trade goods / cargo slots",
+  "kind": "enum",
+  "source": "docs/JOURNAL.md:799",
+  "values": [
+   {
+    "value": 0,
+    "name": "Gold",
+    "note": "price always 1; cargoLossProtect bit 0"
+   },
+   {
+    "value": 1,
+    "name": "Food",
+    "note": "price 3-9"
+   },
+   {
+    "value": 2,
+    "name": "Luxuries",
+    "note": "price 5-46"
+   },
+   {
+    "value": 3,
+    "name": "Goods",
+    "note": "price 2-20"
+   },
+   {
+    "value": 4,
+    "name": "Spice",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Sugar",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Cannon",
+    "note": "cargoLossProtect bit 6"
+   }
+  ]
+ },
+ {
+  "name": "Flying debris type (FUN_00476F10)",
+  "kind": "enum",
+  "source": "docs/JOURNAL.md:812",
+  "values": [
+   {
+    "value": 0,
+    "name": "crewman in the water + splash",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "crewman in the water + splash",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "cannon_barrel.nif",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "cannon_truck.nif",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "barrel_01.nif",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Storm state DAT_008C8218",
+  "kind": "enum",
+  "source": "docs/JOURNAL.md:272",
+  "values": [
+   {
+    "value": 0,
+    "name": "clear",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "near",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "inside R",
+    "note": "speed +400"
+   },
+   {
+    "value": 3,
+    "name": "core",
+    "note": "random fleet ship +1 damage, max 70, unless 0x0085A164 & 0x484"
+   }
+  ]
+ },
+ {
+  "name": "Ship record flags +0x58 (JOURNAL view)",
+  "kind": "flags",
+  "source": "docs/JOURNAL.md:543",
+  "values": [
+   {
+    "value": 128,
+    "name": "go home",
+    "note": "0x80, set by FUN_0045B740"
+   },
+   {
+    "value": 512,
+    "name": "in port",
+    "note": "0x200 (JOURNAL.md:547)"
+   }
+  ]
+ },
+ {
+  "name": "Ship purpose +0x02 (JOURNAL/SUSPICION view)",
+  "kind": "list",
+  "source": "docs/JOURNAL.md:534",
+  "values": [
+   {
+    "value": 1,
+    "name": "pirate-hunter",
+    "note": "steers for player every tick"
+   },
+   {
+    "value": 3,
+    "name": "raider",
+    "note": "what a hunter becomes when leash/tests fail"
+   }
+  ]
+ },
+ {
+  "name": "City flag bits (0x00860B70)",
+  "kind": "flags",
+  "source": "docs/JOURNAL.md:362",
+  "values": [
+   {
+    "value": 2,
+    "name": "routing bit 2",
+    "note": "limits AI waypoint routing"
+   },
+   {
+    "value": 3221225472,
+    "name": "0xC0000000",
+    "note": "limits AI routing; must be clear for a sign-up city (JOURNAL.md:968)"
+   }
+  ]
+ },
+ {
+  "name": "City location type (0x00860B80)",
+  "kind": "list",
+  "source": "docs/JOURNAL.md:693",
+  "values": [
+   {
+    "value": 5,
+    "name": "village",
+    "note": "town menu remaps raw row 1 -> 2, higher +3"
+   },
+   {
+    "value": 6,
+    "name": "mission",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Character-creation tavern table crowns (local_154 at [esp+0x70])",
+  "kind": "list",
+  "source": "docs/JOURNAL.md:969",
+  "values": [
+   {
+    "value": 2,
+    "name": "table 0",
+    "note": "crown index"
+   },
+   {
+    "value": 0,
+    "name": "table 1",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "table 2",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "table 3",
+    "note": "values above 3 take the default (no walk)"
+   }
+  ]
+ },
+ {
+  "name": "Player outfit nation letter (0x0070D594 \"SEFD\")",
+  "kind": "list",
+  "source": "docs/JOURNAL.md:989",
+  "values": [
+   {
+    "value": 0,
+    "name": "S",
+    "note": "Spanish"
+   },
+   {
+    "value": 1,
+    "name": "E",
+    "note": "English"
+   },
+   {
+    "value": 2,
+    "name": "F",
+    "note": "French"
+   },
+   {
+    "value": 3,
+    "name": "D",
+    "note": "Dutch"
+   },
+   {
+    "value": 4,
+    "name": "\\0",
+    "note": "Pirate: letter is 0 -> pink untextured captain; only pc_<rank>_{s,e,f,d}.dds exist"
+   }
+  ]
+ },
+ {
+  "name": "pirateOutfit setting",
+  "kind": "list",
+  "source": "content/PEMF/suspicion.ini:145",
+  "values": [
+   {
+    "value": 0,
+    "name": "Spanish",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "English",
+    "note": "default"
+   },
+   {
+    "value": 2,
+    "name": "French",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Dutch",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "[NATIONALITY] text entries",
+  "kind": "list",
+  "source": "docs/JOURNAL.md:900",
+  "values": [
+   {
+    "value": 4,
+    "name": "Pirate",
+    "note": "[NATIONALITY] has a 5th entry, Pirate"
+   }
+  ]
+ },
+ {
+  "name": "Sailing view raw-key table (0x00473968)",
+  "kind": "list",
+  "source": "docs/JOURNAL.md:901",
+  "values": [
+   {
+    "value": "Tab",
+    "name": "Tab",
+    "note": ""
+   },
+   {
+    "value": "Esc",
+    "name": "Esc",
+    "note": ""
+   },
+   {
+    "value": "Space",
+    "name": "Space",
+    "note": "enter the nearest port (RELEASE_NOTES_0.2.6.md:33)"
+   },
+   {
+    "value": "+",
+    "name": "+",
+    "note": ""
+   },
+   {
+    "value": "-",
+    "name": "-",
+    "note": ""
+   },
+   {
+    "value": "=",
+    "name": "=",
+    "note": ""
+   },
+   {
+    "value": "A",
+    "name": "A",
+    "note": "load the 'arrival' save (autosave written on reaching a port) (RELEASE_NOTES_0.2.6.md:15)"
+   },
+   {
+    "value": "L",
+    "name": "L",
+    "note": "quick load"
+   },
+   {
+    "value": "P",
+    "name": "P",
+    "note": ""
+   },
+   {
+    "value": "S",
+    "name": "S",
+    "note": "quick save"
+   },
+   {
+    "value": "num1",
+    "name": "num1",
+    "note": ""
+   },
+   {
+    "value": "num8",
+    "name": "num8",
+    "note": ""
+   },
+   {
+    "value": "F3",
+    "name": "F3",
+    "note": "free letters: B C E G H I J K M N O Q R T U X Y Z"
+   }
+  ]
+ },
+ {
+  "name": "KeyMap.ini actions with original default key (name suffix)",
+  "kind": "list",
+  "source": "content/PEMF/KeyMap_WASD.ini:10",
+  "values": [
+   {
+    "value": "P",
+    "name": "Battle.Pause_P",
+    "note": ""
+   },
+   {
+    "value": "c",
+    "name": "Battle.ChainShot_c",
+    "note": "also Num7"
+   },
+   {
+    "value": "g",
+    "name": "Battle.GrapeShot_g",
+    "note": "also Num1"
+   },
+   {
+    "value": "r",
+    "name": "Battle.RoundShot_r",
+    "note": "also Num3"
+   },
+   {
+    "value": "v",
+    "name": "Battle.ToggleChaseView_v",
+    "note": "also Num9"
+   },
+   {
+    "value": "Num8",
+    "name": "Battle.FullSails_Num8",
+    "note": ""
+   },
+   {
+    "value": "Num2",
+    "name": "Battle.ReefedSails_Num2",
+    "note": ""
+   },
+   {
+    "value": "Num4",
+    "name": "Battle.TurnLeft_Num4",
+    "note": ""
+   },
+   {
+    "value": "Num6",
+    "name": "Battle.TurnRight_Num6",
+    "note": ""
+   },
+   {
+    "value": "Space",
+    "name": "Battle.Fire_Space",
+    "note": "also Num5"
+   },
+   {
+    "value": "P",
+    "name": "Dance.Pause_P",
+    "note": ""
+   },
+   {
+    "value": "Num8",
+    "name": "Dance.Forward_Num8",
+    "note": ""
+   },
+   {
+    "value": "Num2",
+    "name": "Dance.Back_Num2",
+    "note": ""
+   },
+   {
+    "value": "Num4",
+    "name": "Dance.Left_Num4",
+    "note": ""
+   },
+   {
+    "value": "Num6",
+    "name": "Dance.Right_Num6",
+    "note": ""
+   },
+   {
+    "value": "Num3",
+    "name": "Dance.CircleLeft_Num3",
+    "note": ""
+   },
+   {
+    "value": "Num1",
+    "name": "Dance.CircleRight_Num1",
+    "note": ""
+   },
+   {
+    "value": "P",
+    "name": "Duel.Pause_P",
+    "note": ""
+   },
+   {
+    "value": "Num4",
+    "name": "Duel.Thrust_Num4",
+    "note": "attack low"
+   },
+   {
+    "value": "Num5",
+    "name": "Duel.Parry_Num5",
+    "note": ""
+   },
+   {
+    "value": "Num7",
+    "name": "Duel.Chop_Num7",
+    "note": "attack high"
+   },
+   {
+    "value": "Num1",
+    "name": "Duel.Slash_Num1",
+    "note": "attack mid"
+   },
+   {
+    "value": "Num8",
+    "name": "Duel.Jump_NUm8",
+    "note": ""
+   },
+   {
+    "value": "Num2",
+    "name": "Duel.Duck_Num2",
+    "note": ""
+   },
+   {
+    "value": "Num6",
+    "name": "Duel.Taunt_Num6",
+    "note": ""
+   },
+   {
+    "value": "P",
+    "name": "Fight.Pause_P",
+    "note": ""
+   },
+   {
+    "value": "Num8",
+    "name": "Fight.Forward_Num8",
+    "note": ""
+   },
+   {
+    "value": "Num2",
+    "name": "Fight.Back_Num2",
+    "note": ""
+   },
+   {
+    "value": "Num4",
+    "name": "Fight.Left_Num4",
+    "note": ""
+   },
+   {
+    "value": "Num6",
+    "name": "Fight.Right_Num6",
+    "note": ""
+   },
+   {
+    "value": "Num7",
+    "name": "Fight.UpLeft_Num7",
+    "note": ""
+   },
+   {
+    "value": "Num9",
+    "name": "Fight.UpRight_Num9",
+    "note": ""
+   },
+   {
+    "value": "Num1",
+    "name": "Fight.DownLeft_Num1",
+    "note": ""
+   },
+   {
+    "value": "Num3",
+    "name": "Fight.DownRight_Num3",
+    "note": ""
+   },
+   {
+    "value": "Tab",
+    "name": "Fight.Target_Tab",
+    "note": "cycle targets"
+   },
+   {
+    "value": "f",
+    "name": "Fight.Fire_f",
+    "note": ""
+   },
+   {
+    "value": "v",
+    "name": "Fight.ChangeView_v",
+    "note": ""
+   },
+   {
+    "value": "v",
+    "name": "Sail.ToggleChaseView_v",
+    "note": ""
+   },
+   {
+    "value": "a",
+    "name": "Sail.AttackShip_a",
+    "note": ""
+   },
+   {
+    "value": "Num8",
+    "name": "Sail.FullSails_Num8",
+    "note": ""
+   },
+   {
+    "value": "Num2",
+    "name": "Sail.ReefedSails_Num2",
+    "note": ""
+   },
+   {
+    "value": "Num4",
+    "name": "Sail.TurnLeft_Num4",
+    "note": ""
+   },
+   {
+    "value": "Num6",
+    "name": "Sail.TurnRight_Num6",
+    "note": ""
+   },
+   {
+    "value": "L",
+    "name": "Sail.QuickLoad_L",
+    "note": "KeyMap has no say: sailing view reads L/S/A directly"
+   },
+   {
+    "value": "S",
+    "name": "Sail.QuickSave_S",
+    "note": ""
+   },
+   {
+    "value": "P",
+    "name": "Sneak.Pause_P",
+    "note": ""
+   },
+   {
+    "value": "Num8",
+    "name": "Sneak.Forward_Num8",
+    "note": ""
+   },
+   {
+    "value": "Num2",
+    "name": "Sneak.Back_Num2",
+    "note": ""
+   },
+   {
+    "value": "Num4",
+    "name": "Sneak.Left_Num4",
+    "note": ""
+   },
+   {
+    "value": "Num6",
+    "name": "Sneak.Right_Num6",
+    "note": ""
+   },
+   {
+    "value": "Shift",
+    "name": "Sneak.Run_Shift",
+    "note": "sections Menu and Shell are empty"
+   }
+  ]
+ },
+ {
+  "name": "Texture formats seen in full-screen art",
+  "kind": "list",
+  "source": "docs/JOURNAL.md:395",
+  "values": [
+   {
+    "value": 827611204,
+    "name": "DXT1",
+    "note": "0x31545844"
+   },
+   {
+    "value": 861165636,
+    "name": "DXT3",
+    "note": "0x33545844"
+   }
+  ]
+ },
+ {
+  "name": "Morale level icons",
+  "kind": "list",
+  "source": "docs/CREW_AND_OFFICERS.md:56",
+  "values": [
+   {
+    "value": "happy",
+    "name": "happy",
+    "note": "four icons for five levels 0..4; tier names come from @HAPPY in text.ini"
+   },
+   {
+    "value": "content",
+    "name": "content",
+    "note": ""
+   },
+   {
+    "value": "unhappy",
+    "name": "unhappy",
+    "note": ""
+   },
+   {
+    "value": "mutinous",
+    "name": "mutinous",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Wind angle units",
+  "kind": "list",
+  "source": "docs/JOURNAL.md:283",
+  "values": [
+   {
+    "value": 1073741824,
+    "name": "90 deg",
+    "note": "0x40000000 = trade wind; 2^32 = 360 deg"
+   },
+   {
+    "value": 357913920,
+    "name": "0x15555540",
+    "note": "constant in wind target 3*(DAT_008CA930*DAT_0085A158 + 0x15555540), ~30 deg x3 = ~90 deg"
+   }
+  ]
+ },
+ {
+  "name": "Camera shake triggers (stock)",
+  "kind": "list",
+  "source": "docs/JOURNAL.md:823",
+  "values": [
+   {
+    "value": "player struck",
+    "name": "player ship struck",
+    "note": "500 ms"
+   },
+   {
+    "value": 77,
+    "name": "event 0x4D",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Vanilla weather / visual constants",
+  "kind": "list",
+  "source": "content/PEMF/storms.ini:21",
+  "values": [
+   {
+    "value": 80,
+    "name": "stormScale",
+    "note": "storms.ini:21"
+   },
+   {
+    "value": 300,
+    "name": "stormHeight",
+    "note": "storms.ini:28"
+   },
+   {
+    "value": 250,
+    "name": "cloudScale",
+    "note": "storms.ini:39"
+   },
+   {
+    "value": 3,
+    "name": "weather slots",
+    "note": "ceiling (storms.ini:42)"
+   },
+   {
+    "value": 500,
+    "name": "cloudHeight",
+    "note": "storms.ini:50"
+   },
+   {
+    "value": 128000,
+    "name": "weatherPower",
+    "note": "intensity = weatherPower / (distance + 4000); ~32 on top, 14 at 5000, 10 at 9000, 4 far out (storms.ini:112)"
+   },
+   {
+    "value": "(playerX/1e6 + 8) * 1000",
+    "name": "storm seed position",
+    "note": "~8000 units due east, eight coarse cells east (storms.ini:201, :300)"
+   },
+   {
+    "value": 350,
+    "name": "storm drift",
+    "note": "west, map units per second, latitude fixed (storms.ini:283)"
+   },
+   {
+    "value": 100,
+    "name": "battle cloud z",
+    "note": "battle always uses fair-weather cloud (storms.ini:394, :420)"
+   },
+   {
+    "value": 1000,
+    "name": "battle cloud scale",
+    "note": "storms.ini:433"
+   },
+   {
+    "value": "4..20",
+    "name": "battle rain intensity clamp",
+    "note": "storms.ini:413"
+   },
+   {
+    "value": 60,
+    "name": "sailing master far-out leagues",
+    "note": "stock prompt distance from nearest PORT (storms.ini:485)"
+   },
+   {
+    "value": 422000,
+    "name": "map width",
+    "note": "about 422,000 city units across (suspicion.ini:75)"
+   }
+  ]
+ },
+ {
+  "name": "ShowMessage eax form (call-site survey)",
+  "kind": "list",
+  "source": "docs/DEVELOPER.md:339",
+  "values": [
+   {
+    "value": -1,
+    "name": "message",
+    "note": "message sites"
+   },
+   {
+    "value": 10,
+    "name": "menu",
+    "note": "menu sites; non-blocking (DEVELOPER.md:456)"
+   }
+  ]
+ },
+ {
+  "name": "Screen depth",
+  "kind": "list",
+  "source": "docs/JOURNAL.md:1038",
+  "values": [
+   {
+    "value": 3,
+    "name": "sailing view",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "IDirect3DDevice9 vtable slots used by PEMF",
+  "kind": "list",
+  "source": "src/core/d3d9hook.h:49",
+  "values": [
+   {
+    "value": 16,
+    "name": "Reset",
+    "note": ""
+   },
+   {
+    "value": 17,
+    "name": "Present",
+    "note": "this game does not call the device's Present (d3d9hook.h:125)"
+   },
+   {
+    "value": 41,
+    "name": "BeginScene",
+    "note": ""
+   },
+   {
+    "value": 42,
+    "name": "EndScene",
+    "note": ""
+   },
+   {
+    "value": 44,
+    "name": "SetTransform",
+    "note": "docs/WIDESCREEN.md:146"
+   },
+   {
+    "value": 81,
+    "name": "DrawPrimitive",
+    "note": ""
+   },
+   {
+    "value": 82,
+    "name": "DrawIndexedPrimitive",
+    "note": "watched for full-screen 2D layers"
+   },
+   {
+    "value": 83,
+    "name": "DrawPrimitiveUP",
+    "note": ""
+   },
+   {
+    "value": 84,
+    "name": "DrawIndexedPrimitiveUP",
+    "note": ""
+   },
+   {
+    "value": 94,
+    "name": "SetVertexShaderConstantF",
+    "note": "docs/WIDESCREEN.md:145"
+   }
+  ]
+ },
+ {
+  "name": "Virtual coordinate spaces",
+  "kind": "list",
+  "source": "docs/WIDESCREEN.md:17",
+  "values": [
+   {
+    "value": "640x480",
+    "name": "Draw",
+    "note": "quad blit, HUD text; 0x0072637C / 0x00726380"
+   },
+   {
+    "value": "1024x768",
+    "name": "Input",
+    "note": "widget hit-test and interaction; GOG 0x007135C8 / 0x007135C4, Steam 0x007135C0 / 0x007135BC"
+   }
+  ]
+ },
+ {
+  "name": "HUD primitive kinds (hudcorners Kind)",
+  "kind": "enum",
+  "source": "src/core/hudcorners.h:93",
+  "values": [
+   {
+    "value": 0,
+    "name": "Model",
+    "note": "FUN_004BBA60, x = 2nd arg"
+   },
+   {
+    "value": 1,
+    "name": "Text",
+    "note": "FUN_004B06C0, x = 2nd arg"
+   },
+   {
+    "value": 2,
+    "name": "Panel",
+    "note": "FUN_004884A0, x = 1st arg"
+   },
+   {
+    "value": 3,
+    "name": "Quad",
+    "note": "FUN_004AF080, x = 6th arg"
+   },
+   {
+    "value": 4,
+    "name": "Icon",
+    "note": "FUN_00412900, x = 1st arg"
+   }
+  ]
+ },
+ {
+  "name": "HUD move modes (hudcorners Mode)",
+  "kind": "enum",
+  "source": "src/core/hudcorners.h:92",
+  "values": [
+   {
+    "value": 0,
+    "name": "Left",
+    "note": "by one margin left"
+   },
+   {
+    "value": 1,
+    "name": "Right",
+    "note": "by one margin right"
+   },
+   {
+    "value": 2,
+    "name": "Side",
+    "note": "x < 320-64 left, x > 320+64 right, else stays"
+   }
+  ]
+ },
+ {
+  "name": "Keypad click-region ids",
+  "kind": "list",
+  "source": "src/core/hudcorners.h:181",
+  "values": [
+   {
+    "value": 200,
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": 201,
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": 202,
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": 203,
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": 204,
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": 205,
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": 206,
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": 207,
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": 208,
+    "name": "",
+    "note": ""
+   },
+   {
+    "value": 210,
+    "name": "",
+    "note": "0xD2"
+   },
+   {
+    "value": 211,
+    "name": "",
+    "note": "0xD3"
+   },
+   {
+    "value": 212,
+    "name": "",
+    "note": "0xD4"
+   }
+  ]
+ },
+ {
+  "name": "Frustum correction kinds (widescreen Kind)",
+  "kind": "enum",
+  "source": "src/core/widescreen.h:166",
+  "values": [
+   {
+    "value": 0,
+    "name": "None",
+    "note": "unchanged"
+   },
+   {
+    "value": 1,
+    "name": "World",
+    "note": "exactly 4:3 world camera; l/r scaled by 3W/4H (Hor+)"
+   },
+   {
+    "value": 2,
+    "name": "Ui",
+    "note": "far/near 5/3, l/r -/+0.5, t <= 0.375; set t/b +/-0.375, l/r -/+0.375*W/H"
+   },
+   {
+    "value": 3,
+    "name": "Card",
+    "note": "world camera while 0x008CADEC set; t/b scaled by 4H/3W (cover)"
+   }
+  ]
+ },
+ {
+  "name": "Full-screen quad classes",
+  "kind": "enum",
+  "source": "src/core/widescreen.h:788",
+  "values": [
+   {
+    "value": 0,
+    "name": "None",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Painting",
+    "note": "textured DXT 640x480 quad: cover"
+   },
+   {
+    "value": 2,
+    "name": "Strip",
+    "note": "untextured or frame copy spanning 640/642: exact full width"
+   },
+   {
+    "value": 3,
+    "name": "Map",
+    "note": "sailing map parchment z -200..240: stays 4:3, parchment side strips"
+   }
+  ]
+ },
+ {
+  "name": "widescreen.ini keys",
+  "kind": "list",
+  "source": "content/PEMF/widescreen.ini:19",
+  "values": [
+   {
+    "value": 1,
+    "name": "enabled",
+    "note": "master switch"
+   },
+   {
+    "value": 1,
+    "name": "unlockModes",
+    "note": "offer every resolution"
+   },
+   {
+    "value": 1,
+    "name": "widenWorld",
+    "note": "Hor+ 3D"
+   },
+   {
+    "value": 1,
+    "name": "centerUi",
+    "note": "height-fit UI + mouse correction"
+   },
+   {
+    "value": 1,
+    "name": "hudCorners",
+    "note": "needs centerUi"
+   },
+   {
+    "value": 0,
+    "name": "autoShots",
+    "note": "seconds between automatic screenshots"
+   }
+  ]
+ },
+ {
+  "name": "DebrisType (FUN_00476F10 type)",
+  "kind": "enum",
+  "source": "src/core/combatfx.h:11",
+  "values": [
+   {
+    "value": 0,
+    "name": "crewman in the water",
+    "note": "with a splash"
+   },
+   {
+    "value": 1,
+    "name": "crewman in the water",
+    "note": "with a splash"
+   },
+   {
+    "value": 2,
+    "name": "cannon_barrel.nif",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "cannon_truck.nif",
+    "note": "a gun carriage"
+   },
+   {
+    "value": 4,
+    "name": "barrel_01.nif",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "ShotSide (FUN_00477CB0 side)",
+  "kind": "enum",
+  "source": "src/core/combatfx.h:17",
+  "values": [
+   {
+    "value": 0,
+    "name": "player",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "SailingRawKeyDispatch (0x00473968 slots)",
+  "kind": "list",
+  "source": "src/core/sailkeys.h:23",
+  "values": [
+   {
+    "value": 65,
+    "name": "'A'",
+    "note": "slot 5 -> 0x00472FF7 -> FUN_004022e0(\"arrival\") LOAD"
+   },
+   {
+    "value": 76,
+    "name": "'L'",
+    "note": "slot 6 -> 0x00472FF0 -> FUN_004022e0(\"quick\") LOAD"
+   },
+   {
+    "value": 83,
+    "name": "'S'",
+    "note": "slot 8 -> 0x00472FCA -> FUN_00401ee0(\"quick\") SAVE"
+   },
+   {
+    "value": 12,
+    "name": "default slot",
+    "note": "-> 0x00473731, falls through, does nothing"
+   }
+  ]
+ },
+ {
+  "name": "SailingKeysReadStraightFromKeyboard",
+  "kind": "list",
+  "source": "content/PEMF/KeyMap_WASD.ini:18",
+  "values": [
+   {
+    "value": "Space",
+    "name": "enter the nearest port",
+    "note": "when close to one; not controllable from KeyMap.ini"
+   }
+  ]
+ },
+ {
+  "name": "SailingKeysFreeInStockTable",
+  "kind": "list",
+  "source": "content/PEMF/keys.ini:5",
+  "values": [
+   {
+    "value": "B",
+    "name": "B",
+    "note": ""
+   },
+   {
+    "value": "C",
+    "name": "C",
+    "note": ""
+   },
+   {
+    "value": "E",
+    "name": "E",
+    "note": ""
+   },
+   {
+    "value": "G",
+    "name": "G",
+    "note": ""
+   },
+   {
+    "value": "H",
+    "name": "H",
+    "note": ""
+   },
+   {
+    "value": "I",
+    "name": "I",
+    "note": ""
+   },
+   {
+    "value": "J",
+    "name": "J",
+    "note": ""
+   },
+   {
+    "value": "K",
+    "name": "K",
+    "note": ""
+   },
+   {
+    "value": "M",
+    "name": "M",
+    "note": ""
+   },
+   {
+    "value": "N",
+    "name": "N",
+    "note": ""
+   },
+   {
+    "value": "O",
+    "name": "O",
+    "note": ""
+   },
+   {
+    "value": "Q",
+    "name": "Q",
+    "note": ""
+   },
+   {
+    "value": "R",
+    "name": "R",
+    "note": ""
+   },
+   {
+    "value": "T",
+    "name": "T",
+    "note": ""
+   },
+   {
+    "value": "U",
+    "name": "U",
+    "note": ""
+   },
+   {
+    "value": "X",
+    "name": "X",
+    "note": ""
+   },
+   {
+    "value": "Y",
+    "name": "Y",
+    "note": ""
+   },
+   {
+    "value": "Z",
+    "name": "Z",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "OutfitLetter (0x0070D594[nation])",
+  "kind": "enum",
+  "source": "src/core/piratestart.h:55",
+  "values": [
+   {
+    "value": 0,
+    "name": "S",
+    "note": "Spanish"
+   },
+   {
+    "value": 1,
+    "name": "E",
+    "note": "English"
+   },
+   {
+    "value": 2,
+    "name": "F",
+    "note": "French"
+   },
+   {
+    "value": 3,
+    "name": "D",
+    "note": "Dutch"
+   },
+   {
+    "value": 4,
+    "name": "\\0",
+    "note": "Pirate: empty -> PC_Grunt_.dds missing, model draws pink"
+   }
+  ]
+ },
+ {
+  "name": "TavernTableCrownOrder (local at [esp+0x70])",
+  "kind": "list",
+  "source": "src/core/piratestart.h:19",
+  "values": [
+   {
+    "value": 2,
+    "name": "table 0",
+    "note": ""
+   },
+   {
+    "value": 0,
+    "name": "table 1",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "table 2",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "table 3",
+    "note": ""
+   },
+   {
+    "value": ">3",
+    "name": "default",
+    "note": "no walk, straight on"
+   }
+  ]
+ },
+ {
+  "name": "CityIndexRanges",
+  "kind": "list",
+  "source": "src/core/piratestart.h:80",
+  "values": [
+   {
+    "value": "0..0x2B",
+    "name": "named colonial cities",
+    "note": "indices below 0x2C"
+   },
+   {
+    "value": 128,
+    "name": "slots",
+    "note": "kSlots"
+   },
+   {
+    "value": 4,
+    "name": "pirate haven nation byte",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "HarbourDirection range",
+  "kind": "list",
+  "source": "src/core/piratestart.h:79",
+  "values": [
+   {
+    "value": "0..23",
+    "name": "harbour direction",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "WindConstants",
+  "kind": "list",
+  "source": "src/core/wind.h:6",
+  "values": [
+   {
+    "value": 1073741824,
+    "name": "90 degrees",
+    "note": "the trade wind; full turn = 2^32"
+   },
+   {
+    "value": 357913920,
+    "name": "kBias",
+    "note": "target = 3 * (term + kBias); x3 ~ 90 degrees"
+   },
+   {
+    "value": 2863311531,
+    "name": "kInv3",
+    "note": "3 * kInv3 == 1 mod 2^32"
+   },
+   {
+    "value": 32,
+    "name": "easing divisor",
+    "note": "wind += (target - wind) / 32"
+   }
+  ]
+ },
+ {
+  "name": "WeatherIntensityCurve (FUN_0045FA70)",
+  "kind": "list",
+  "source": "src/core/storms.h:1316",
+  "values": [
+   {
+    "value": 128000,
+    "name": "numerator",
+    "note": "0x1F400; intensity = 128000 / (distance + 4000)"
+   },
+   {
+    "value": 32,
+    "name": "on top of the storm",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "at 5,000 map units",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "at 9,000",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "at 28,000",
+    "note": ""
+   },
+   {
+    "value": 2000,
+    "name": "slot 1/2 distance penalty",
+    "note": ""
+   },
+   {
+    "value": "4..20",
+    "name": "battle clamp",
+    "note": "battle intensity written at 0x0047EE97"
+   }
+  ]
+ },
+ {
+  "name": "WeatherDrawImmediates (vanilla)",
+  "kind": "list",
+  "source": "src/core/storms.h:14",
+  "values": [
+   {
+    "value": 80,
+    "name": "storm scale",
+    "note": "EBX*80"
+   },
+   {
+    "value": 300,
+    "name": "storm height",
+    "note": "0x12C"
+   },
+   {
+    "value": 250,
+    "name": "fair cloud scale",
+    "note": "0xFA"
+   },
+   {
+    "value": 3,
+    "name": "weather slots",
+    "note": "hard ceiling"
+   },
+   {
+    "value": 500,
+    "name": "fair cloud height",
+    "note": "0x1F4"
+   },
+   {
+    "value": 1000,
+    "name": "battle cloud scale",
+    "note": "EDX = 0x3E8"
+   },
+   {
+    "value": 100,
+    "name": "battle cloud z",
+    "note": "measured"
+   }
+  ]
+ },
+ {
+  "name": "FarOutCardTimer",
+  "kind": "list",
+  "source": "src/core/sailmaster.h:36",
+  "values": [
+   {
+    "value": 500,
+    "name": "threshold multiplier",
+    "note": "([0x0085A158]+1)*500 + due"
+   },
+   {
+    "value": 250,
+    "name": "quiet rearm ticks",
+    "note": ""
+   },
+   {
+    "value": 99999,
+    "name": "silence after speaking, ticks",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "distance gate",
+    "note": "> 11 = 60 leagues; 1 unit = 5 leagues"
+   }
+  ]
+ },
+ {
+  "name": "CombatFxImmediates (stock)",
+  "kind": "list",
+  "source": "src/core/combatfx.h:18",
+  "values": [
+   {
+    "value": 70,
+    "name": "smoke/flash size",
+    "note": "mov edx at 0x0047E56D"
+   },
+   {
+    "value": 100,
+    "name": "blowout playback rate percent",
+    "note": "push at 0x0047DF75"
+   }
+  ]
+ },
+ {
+  "name": "HoldSlots (PEMF cargo-loss view)",
+  "kind": "list",
+  "source": "src/core/storms.h:1349",
+  "values": [
+   {
+    "value": 0,
+    "name": "gold/plunder",
+    "note": ""
+   },
+   {
+    "value": "1..6",
+    "name": "trade goods",
+    "note": "storms.h:1349"
+   },
+   {
+    "value": "bit 6",
+    "name": "cannon",
+    "note": "cargoLossProtect bitmask, storms.h:83 -- DISAGREES with :1349 calling 1..6 trade goods"
+   }
+  ]
+ },
+ {
+  "name": "SaveNames",
+  "kind": "list",
+  "source": "src/core/sailkeys.h:23",
+  "values": [
+   {
+    "value": "arrival",
+    "name": "autosave written on reaching a port",
+    "note": ""
+   },
+   {
+    "value": "quick",
+    "name": "quick save/load",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "GameVolumeGlobals",
+  "kind": "list",
+  "source": "src/core/gameaudio.h:12",
+  "values": [
+   {
+    "value": "0x00726388",
+    "name": "MasterVolume",
+    "note": ""
+   },
+   {
+    "value": "0x0072638C",
+    "name": "MusicVolume",
+    "note": ""
+   },
+   {
+    "value": "0x00726390",
+    "name": "SFXVolume",
+    "note": ""
+   },
+   {
+    "value": "0x00726394",
+    "name": "DanceVolume",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "KeyMap.ini [Battle] commands (stock default = name suffix)",
+  "kind": "list",
+  "source": "content/PEMF/KeyMap_WASD.ini:30",
+  "values": [
+   {
+    "value": "Pause_P",
+    "name": "Pause",
+    "note": "stock key P"
+   },
+   {
+    "value": "ChainShot_c",
+    "name": "ChainShot",
+    "note": "stock key c; also Num7"
+   },
+   {
+    "value": "GrapeShot_g",
+    "name": "GrapeShot",
+    "note": "stock key g; also Num1"
+   },
+   {
+    "value": "RoundShot_r",
+    "name": "RoundShot",
+    "note": "stock key r; also Num3"
+   },
+   {
+    "value": "ToggleChaseView_v",
+    "name": "ToggleChaseView",
+    "note": "stock key v; also Num9"
+   },
+   {
+    "value": "FullSails_Num8",
+    "name": "FullSails",
+    "note": "stock key Num8"
+   },
+   {
+    "value": "ReefedSails_Num2",
+    "name": "ReefedSails",
+    "note": "stock key Num2"
+   },
+   {
+    "value": "TurnLeft_Num4",
+    "name": "TurnLeft",
+    "note": "stock key Num4"
+   },
+   {
+    "value": "TurnRight_Num6",
+    "name": "TurnRight",
+    "note": "stock key Num6"
+   },
+   {
+    "value": "Fire_Space",
+    "name": "Fire",
+    "note": "stock key Space; also Num5"
+   }
+  ]
+ },
+ {
+  "name": "KeyMap.ini [Dance] commands (stock default = name suffix)",
+  "kind": "list",
+  "source": "content/PEMF/KeyMap_WASD.ini:44",
+  "values": [
+   {
+    "value": "Pause_P",
+    "name": "Pause",
+    "note": "stock key P"
+   },
+   {
+    "value": "Forward_Num8",
+    "name": "Forward",
+    "note": "stock key Num8"
+   },
+   {
+    "value": "Back_Num2",
+    "name": "Back",
+    "note": "stock key Num2"
+   },
+   {
+    "value": "Left_Num4",
+    "name": "Left",
+    "note": "stock key Num4"
+   },
+   {
+    "value": "Right_Num6",
+    "name": "Right",
+    "note": "stock key Num6"
+   },
+   {
+    "value": "CircleLeft_Num3",
+    "name": "CircleLeft",
+    "note": "stock key Num3"
+   },
+   {
+    "value": "CircleRight_Num1",
+    "name": "CircleRight",
+    "note": "stock key Num1"
+   }
+  ]
+ },
+ {
+  "name": "KeyMap.ini [Duel] commands (stock default = name suffix)",
+  "kind": "list",
+  "source": "content/PEMF/KeyMap_WASD.ini:55",
+  "values": [
+   {
+    "value": "Pause_P",
+    "name": "Pause",
+    "note": "stock key P"
+   },
+   {
+    "value": "Thrust_Num4",
+    "name": "Thrust",
+    "note": "stock key Num4; attack low"
+   },
+   {
+    "value": "Parry_Num5",
+    "name": "Parry",
+    "note": "stock key Num5"
+   },
+   {
+    "value": "Chop_Num7",
+    "name": "Chop",
+    "note": "stock key Num7; attack high"
+   },
+   {
+    "value": "Slash_Num1",
+    "name": "Slash",
+    "note": "stock key Num1; attack mid"
+   },
+   {
+    "value": "Jump_NUm8",
+    "name": "Jump",
+    "note": "stock key NUm8; sic"
+   },
+   {
+    "value": "Duck_Num2",
+    "name": "Duck",
+    "note": "stock key Num2"
+   },
+   {
+    "value": "Taunt_Num6",
+    "name": "Taunt",
+    "note": "stock key Num6"
+   }
+  ]
+ },
+ {
+  "name": "KeyMap.ini [Fight] commands (stock default = name suffix)",
+  "kind": "list",
+  "source": "content/PEMF/KeyMap_WASD.ini:67",
+  "values": [
+   {
+    "value": "Pause_P",
+    "name": "Pause",
+    "note": "stock key P"
+   },
+   {
+    "value": "Forward_Num8",
+    "name": "Forward",
+    "note": "stock key Num8"
+   },
+   {
+    "value": "Back_Num2",
+    "name": "Back",
+    "note": "stock key Num2"
+   },
+   {
+    "value": "Left_Num4",
+    "name": "Left",
+    "note": "stock key Num4"
+   },
+   {
+    "value": "Right_Num6",
+    "name": "Right",
+    "note": "stock key Num6"
+   },
+   {
+    "value": "UpLeft_Num7",
+    "name": "UpLeft",
+    "note": "stock key Num7"
+   },
+   {
+    "value": "UpRight_Num9",
+    "name": "UpRight",
+    "note": "stock key Num9"
+   },
+   {
+    "value": "DownLeft_Num1",
+    "name": "DownLeft",
+    "note": "stock key Num1"
+   },
+   {
+    "value": "DownRight_Num3",
+    "name": "DownRight",
+    "note": "stock key Num3"
+   },
+   {
+    "value": "Target_Tab",
+    "name": "Target",
+    "note": "stock key Tab; cycle targets"
+   },
+   {
+    "value": "Fire_f",
+    "name": "Fire",
+    "note": "stock key f; fire at chosen target"
+   },
+   {
+    "value": "ChangeView_v",
+    "name": "ChangeView",
+    "note": "stock key v; zoom level"
+   }
+  ]
+ },
+ {
+  "name": "KeyMap.ini [Sail] commands (stock default = name suffix)",
+  "kind": "list",
+  "source": "content/PEMF/KeyMap_WASD.ini:88",
+  "values": [
+   {
+    "value": "ToggleChaseView_v",
+    "name": "ToggleChaseView",
+    "note": "stock key v"
+   },
+   {
+    "value": "AttackShip_a",
+    "name": "AttackShip",
+    "note": "stock key a"
+   },
+   {
+    "value": "FullSails_Num8",
+    "name": "FullSails",
+    "note": "stock key Num8"
+   },
+   {
+    "value": "ReefedSails_Num2",
+    "name": "ReefedSails",
+    "note": "stock key Num2"
+   },
+   {
+    "value": "TurnLeft_Num4",
+    "name": "TurnLeft",
+    "note": "stock key Num4"
+   },
+   {
+    "value": "TurnRight_Num6",
+    "name": "TurnRight",
+    "note": "stock key Num6"
+   },
+   {
+    "value": "QuickLoad_L",
+    "name": "QuickLoad",
+    "note": "stock key L; ini entry is for a different handler than the raw table"
+   },
+   {
+    "value": "QuickSave_S",
+    "name": "QuickSave",
+    "note": "stock key S"
+   }
+  ]
+ },
+ {
+  "name": "KeyMap.ini [Sneak] commands (stock default = name suffix)",
+  "kind": "list",
+  "source": "content/PEMF/KeyMap_WASD.ini:105",
+  "values": [
+   {
+    "value": "Pause_P",
+    "name": "Pause",
+    "note": "stock key P"
+   },
+   {
+    "value": "Forward_Num8",
+    "name": "Forward",
+    "note": "stock key Num8"
+   },
+   {
+    "value": "Back_Num2",
+    "name": "Back",
+    "note": "stock key Num2"
+   },
+   {
+    "value": "Left_Num4",
+    "name": "Left",
+    "note": "stock key Num4"
+   },
+   {
+    "value": "Right_Num6",
+    "name": "Right",
+    "note": "stock key Num6"
+   },
+   {
+    "value": "Run_Shift",
+    "name": "Run",
+    "note": "stock key Shift"
+   }
+  ]
+ },
+ {
+  "name": "KeyMap.ini sections",
+  "kind": "list",
+  "source": "content/PEMF/KeyMap_WASD.ini:30",
+  "values": [
+   {
+    "value": "Battle",
+    "name": "Battle",
+    "note": ""
+   },
+   {
+    "value": "Dance",
+    "name": "Dance",
+    "note": ""
+   },
+   {
+    "value": "Duel",
+    "name": "Duel",
+    "note": ""
+   },
+   {
+    "value": "Fight",
+    "name": "Fight",
+    "note": ""
+   },
+   {
+    "value": "Menu",
+    "name": "Menu",
+    "note": ""
+   },
+   {
+    "value": "Sail",
+    "name": "Sail",
+    "note": ""
+   },
+   {
+    "value": "Shell",
+    "name": "Shell",
+    "note": ""
+   },
+   {
+    "value": "Sneak",
+    "name": "Sneak",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "TownMenuAction",
+  "kind": "enum",
+  "source": "src/core/townmenu.h:19",
+  "values": [
+   {
+    "value": 0,
+    "name": "Talk to the Mayor/Chief/Abbot",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Visit the Tavern",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Trade with the Merchant/etc",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Consult with the Shipwright",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Divide the Plunder",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Check Status",
+    "note": ""
+   },
+   {
+    "value": "6+",
+    "name": "LEAVE the settlement",
+    "note": "guard CMP ESI,5 / JA unsigned: -1 and -2 also leave"
+   }
+  ]
+ },
+ {
+  "name": "TownMenuVillageMissionRemap",
+  "kind": "list",
+  "source": "src/core/townmenu.h:325",
+  "values": [
+   {
+    "value": 1,
+    "name": "-> 2",
+    "note": "in a village or mission (0x00860B80 = 5 or 6), at 0x00411925"
+   },
+   {
+    "value": "n>1",
+    "name": "-> n+3",
+    "note": "anything higher +3"
+   }
+  ]
+ },
+ {
+  "name": "TradeGood",
+  "kind": "enum",
+  "source": "src/core/market.h:11",
+  "values": [
+   {
+    "value": 0,
+    "name": "Gold",
+    "note": "entry always 1"
+   },
+   {
+    "value": 1,
+    "name": "Food",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Luxuries",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Goods",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Spice",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Sugar",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Cannon",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "EngineMoraleLevel",
+  "kind": "enum",
+  "source": "sdk/pemf_sdk.h:79",
+  "values": [
+   {
+    "value": 0,
+    "name": "PEMF_MORALE_MUTINOUS",
+    "note": "the GAME's five levels as get_morale_level() reports them"
+   },
+   {
+    "value": 1,
+    "name": "PEMF_MORALE_ANGRY",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "PEMF_MORALE_UNHAPPY",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "PEMF_MORALE_CONTENT",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "PEMF_MORALE_DEVOTED",
+    "note": "names come from @HAPPY out of text.ini (crewmorale.h:11)"
+   }
+  ]
+ },
+ {
+  "name": "CityNationByte",
+  "kind": "enum",
+  "source": "sdk/pemf_sdk.h:92",
+  "values": [
+   {
+    "value": "0..4",
+    "name": "nation",
+    "note": "the five nations"
+   },
+   {
+    "value": 5,
+    "name": "PEMF_KIND_NATIVE",
+    "note": "an Indian village"
+   },
+   {
+    "value": 6,
+    "name": "PEMF_KIND_MISSION",
+    "note": "a Jesuit mission"
+   }
+  ]
+ },
+ {
+  "name": "TextTokenSlots",
+  "kind": "list",
+  "source": "src/core/content.h:243",
+  "values": [
+   {
+    "value": 1,
+    "name": "@NATIONALITY",
+    "note": "slots consumed"
+   },
+   {
+    "value": 3,
+    "name": "@CITYNAME",
+    "note": "three-word name record, not a string pointer"
+   },
+   {
+    "value": 1,
+    "name": "@LOCTYPE",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "@HAPPY",
+    "note": "wants a 0-4 mood value"
+   },
+   {
+    "value": 1,
+    "name": "@NUM",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "ScreenSignature (corrected 2026-08-12)",
+  "kind": "list",
+  "source": "src/core/triggers.h:136",
+  "values": [
+   {
+    "value": "0x0FFFEFDF / 0x0FFFFFDF",
+    "name": "overworld AND the ship battle",
+    "note": "depth 3"
+   },
+   {
+    "value": "0x0FFFEFFA / 0x0FFFFFFA",
+    "name": "town",
+    "note": "depth 3"
+   },
+   {
+    "value": "0x0FFBE750",
+    "name": "Load / Save",
+    "note": "depth 4 (triggers.h:63 also lists 0x0FFBE770)"
+   },
+   {
+    "value": "0x8FFFEFFF / 0x8FFFFFFF",
+    "name": "BOARDING -- the deck duel",
+    "note": "depth 4-5; earlier notes called this battle"
+   },
+   {
+    "value": "0x0FFFEFF0 / 0x0FFFFFF0",
+    "name": "main menu",
+    "note": "depth 1 (triggers.h:65)"
+   }
+  ]
+ },
+ {
+  "name": "SailingFreeKeys",
+  "kind": "list",
+  "source": "src/core/core.cpp:1024",
+  "values": [
+   {
+    "value": "B",
+    "name": "B",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "C",
+    "name": "C",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "E",
+    "name": "E",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "G",
+    "name": "G",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "H",
+    "name": "H",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "I",
+    "name": "I",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "J",
+    "name": "J",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "K",
+    "name": "K",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "M",
+    "name": "M",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "N",
+    "name": "N",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "O",
+    "name": "O",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "Q",
+    "name": "Q",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "R",
+    "name": "R",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "T",
+    "name": "T",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "U",
+    "name": "U",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "X",
+    "name": "X",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "Y",
+    "name": "Y",
+    "note": "not used by the sailing view key table 0x00473968"
+   },
+   {
+    "value": "Z",
+    "name": "Z",
+    "note": "not used by the sailing view key table 0x00473968"
+   }
+  ]
+ },
+ {
+  "name": "FlagFilePrefixNation",
+  "kind": "list",
+  "source": "src/core/core.cpp:917",
+  "values": [
+   {
+    "value": 0,
+    "name": "flag_spa",
+    "note": "Spanish"
+   },
+   {
+    "value": 1,
+    "name": "flag_eng",
+    "note": "English"
+   },
+   {
+    "value": 2,
+    "name": "flag_fre",
+    "note": "French"
+   },
+   {
+    "value": 3,
+    "name": "flag_dut",
+    "note": "Dutch"
+   },
+   {
+    "value": "black",
+    "name": "flag_pir",
+    "note": "the black flag (core.cpp:940); files found by pattern flag_*.dds"
+   }
+  ]
+ },
+ {
+  "name": "ShipFlagBits (gpb slice)",
+  "kind": "flags",
+  "source": "src/core/core.cpp:2180",
+  "values": [
+   {
+    "value": 8,
+    "name": "",
+    "note": "the AI branch at 0x0046A345 tests it before anything else"
+   },
+   {
+    "value": 128,
+    "name": "going home",
+    "note": "suspicion.h:781"
+   }
+  ]
+ },
+ {
+  "name": "ViewFlags 0x0085A164 (gpb slice)",
+  "kind": "flags",
+  "source": "src/core/suspicion.h:824",
+  "values": [
+   {
+    "value": 1024,
+    "name": "",
+    "note": "calls a pirate-hunter off (0x0046AEFD)"
+   }
+  ]
+ },
+ {
+  "name": "KnownExeSizes",
+  "kind": "list",
+  "source": "tools/check_install.ps1:102",
+  "values": [
+   {
+    "value": 3323288,
+    "name": "GOG (stock)",
+    "note": "fully supported"
+   },
+   {
+    "value": 1189888,
+    "name": "Steam (DRM-packed)",
+    "note": "supported; comment says sizes tell 'the three shipped builds' apart but only two are listed"
+   }
+  ]
+ },
+ {
+  "name": "SaveFileExtensions",
+  "kind": "list",
+  "source": "src/core/session.h:53",
+  "values": [
+   {
+    "value": ".pirates_savegame",
+    "name": "kSaveExt",
+    "note": "the game's save file"
+   },
+   {
+    "value": ".pemf",
+    "name": "kSidecarExt",
+    "note": "PEMF sidecar"
+   }
+  ]
+ },
+ {
+  "name": "ship_record.purpose (+0x02)",
+  "kind": "enum",
+  "source": "re/out/offsets.json:173",
+  "values": [
+   {
+    "value": 0,
+    "name": "merchant",
+    "note": "no hover label"
+   },
+   {
+    "value": 1,
+    "name": "pirate-hunter",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "privateer",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "raider",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "smuggler",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "unlabelled",
+    "note": "written by the game, no label"
+   },
+   {
+    "value": 6,
+    "name": "unlabelled",
+    "note": "written by the game, no label"
+   }
+  ]
+ },
+ {
+  "name": "Nation (flag-mesh table order)",
+  "kind": "enum",
+  "source": "re/experiments/flags/README.md:75",
+  "values": [
+   {
+    "value": 0,
+    "name": "Spanish",
+    "note": "proto 0x00860B40, live 0x00860B54"
+   },
+   {
+    "value": 1,
+    "name": "English",
+    "note": "proto 0x00860B44, live 0x00860B58"
+   },
+   {
+    "value": 2,
+    "name": "French",
+    "note": "proto 0x00860B48, live 0x00860B5C"
+   },
+   {
+    "value": 3,
+    "name": "Dutch",
+    "note": "proto 0x00860B4C, live 0x00860B60"
+   },
+   {
+    "value": 4,
+    "name": "Pirate",
+    "note": "proto 0x00860B50, live 0x00860B64"
+   }
+  ]
+ },
+ {
+  "name": "Nation relations value",
+  "kind": "enum",
+  "source": "re/experiments/nations/README.md:43",
+  "values": [
+   {
+    "value": 1,
+    "name": "at war",
+    "note": ""
+   },
+   {
+    "value": -1,
+    "name": "treaty",
+    "note": ""
+   },
+   {
+    "value": 0,
+    "name": "neutral",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Relations matrix slots",
+  "kind": "list",
+  "source": "re/experiments/nations/README.md:67",
+  "values": [
+   {
+    "value": 4,
+    "name": "Pirate",
+    "note": "permanently at war with all four crowns"
+   },
+   {
+    "value": 5,
+    "name": "unidentified sixth power",
+    "note": "at war with every crown, neutral toward pirates (slot 4)"
+   }
+  ]
+ },
+ {
+  "name": "Rank (index into char*[10] at 0x007272B4)",
+  "kind": "enum",
+  "source": "re/experiments/nations/README.md:109",
+  "values": [
+   {
+    "value": 0,
+    "name": "Grunt",
+    "note": "rank 0 = no letter of marque"
+   },
+   {
+    "value": 1,
+    "name": "Grunt",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Captain",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Major",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Colonel",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Admiral",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Baron",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Count",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Marquis",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Duke",
+    "note": "promotion check refuses above 9"
+   }
+  ]
+ },
+ {
+  "name": "Reputation thresholds (0x00869A78 + nation*2)",
+  "kind": "list",
+  "source": "re/experiments/shipyard/README.md:216",
+  "values": [
+   {
+    "value": "> 0",
+    "name": "welcome",
+    "note": ""
+   },
+   {
+    "value": "< 0",
+    "name": "ports closed",
+    "note": "that nation's settlements are skipped by the port search (0x00406265 and five sibling sites)"
+   },
+   {
+    "value": "< -1",
+    "name": "price on your head",
+    "note": "'the @NATIONALITY have put a price on your head', amnesty offered (0x0040B5DC)"
+   },
+   {
+    "value": ">= 3",
+    "name": "promotion eligible",
+    "note": "promotion check 0x0040D38F compares reputation against 3 (nations/README.md:105)"
+   }
+  ]
+ },
+ {
+  "name": "ScreenId signature (with ScreenDepth)",
+  "kind": "list",
+  "source": "re/experiments/screen_state/README.md:95",
+  "values": [
+   {
+    "value": "0x0FFFEFDF / 0x0FFFFFDF",
+    "name": "sailing / overworld",
+    "note": "depth 3; one bit of the id flickers"
+   },
+   {
+    "value": "0x0FFFEFFA / 0x0FFFFFFA",
+    "name": "town",
+    "note": "depth 3"
+   },
+   {
+    "value": "0x0FFBE770 / 0x0FFBE750",
+    "name": "Load / Save",
+    "note": "depth 4; 'session: SAVE detected' landed exactly on 0x0FFBE750"
+   },
+   {
+    "value": "0x8FFFEFFF / 0x8FFFFFFF",
+    "name": "battle",
+    "note": "depth 4-5; render-pass count switches 5 -> 1"
+   },
+   {
+    "value": "0x0FFFEFF0 / 0x0FFFFFF0",
+    "name": "main menu",
+    "note": "depth 1"
+   }
+  ]
+ },
+ {
+  "name": "ScreenDepth (0x00726A84)",
+  "kind": "enum",
+  "source": "re/experiments/career_state/README.md:100",
+  "values": [
+   {
+    "value": 1,
+    "name": "main menu",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "character creation",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "sailing, town",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Load/Save",
+    "note": ""
+   },
+   {
+    "value": "4-5",
+    "name": "battle",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Ship slot allocation",
+  "kind": "list",
+  "source": "re/experiments/shipyard/README.md:39",
+  "values": [
+   {
+    "value": 0,
+    "name": "player",
+    "note": ""
+   },
+   {
+    "value": "1-7",
+    "name": "reserved",
+    "note": ""
+   },
+   {
+    "value": "8-255",
+    "name": "AI pool",
+    "note": "free slot = type word -1 at +0x00"
+   }
+  ]
+ },
+ {
+  "name": "Ship builders (role / flags)",
+  "kind": "list",
+  "source": "re/experiments/shipyard/README.md:56",
+  "values": [
+   {
+    "value": "0x00414FC0",
+    "name": "(city, kind) cdecl",
+    "note": "role 3, flags 0x800, nationality from city (game.h: role 0)"
+   },
+   {
+    "value": "0x00415290",
+    "name": "eax = city, type on stack",
+    "note": "role 4, flags 0x200, nationality from city"
+   },
+   {
+    "value": "0x004154F0",
+    "name": "(type) cdecl",
+    "note": "role 3, flags 0x1C00, nationality 0, port from 0x00722A08 (game.h: flags 0x1400)"
+   }
+  ]
+ },
+ {
+  "name": "Ship record flags (+0x58) bits named in re/",
+  "kind": "flags",
+  "source": "re/experiments/nations/README.md:284",
+  "values": [
+   {
+    "value": 4194304,
+    "name": "0x400000",
+    "note": "set on vessels spawned because two nations are at war (0x0040AFF8)"
+   },
+   {
+    "value": 2048,
+    "name": "0x800",
+    "note": "set by FUN_00414FC0"
+   },
+   {
+    "value": 512,
+    "name": "0x200",
+    "note": "set by FUN_00415290"
+   },
+   {
+    "value": 7168,
+    "name": "0x1C00",
+    "note": "set by FUN_004154F0"
+   }
+  ]
+ },
+ {
+  "name": "PlaySoundCue sound ids",
+  "kind": "list",
+  "source": "re/out/offsets.json:94",
+  "values": [
+   {
+    "value": 42,
+    "name": "0x2A news sting",
+    "note": ""
+   },
+   {
+    "value": 57,
+    "name": "0x39 card",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Storm thunder cues",
+  "kind": "list",
+  "source": "re/out/offsets.json:299",
+  "values": [
+   {
+    "value": "NAV_THUNDER_LOW",
+    "name": "NAV_THUNDER_LOW",
+    "note": "cue strings at 0x0070B814"
+   },
+   {
+    "value": "NAV_THUNDER_MEDIUM",
+    "name": "NAV_THUNDER_MEDIUM",
+    "note": ""
+   },
+   {
+    "value": "NAV_THUNDER_HIGH",
+    "name": "NAV_THUNDER_HIGH",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "AddText format tokens (offsets.json list)",
+  "kind": "list",
+  "source": "re/out/offsets.json:14",
+  "values": [
+   {
+    "value": "@NUM",
+    "name": "@NUM",
+    "note": ""
+   },
+   {
+    "value": "@HAPPY",
+    "name": "@HAPPY",
+    "note": ""
+   },
+   {
+    "value": "@NAME",
+    "name": "@NAME",
+    "note": ""
+   },
+   {
+    "value": "@CITYNAME",
+    "name": "@CITYNAME",
+    "note": ""
+   },
+   {
+    "value": "@NATIONALITY",
+    "name": "@NATIONALITY",
+    "note": ""
+   },
+   {
+    "value": "@CITYTYPE",
+    "name": "@CITYTYPE",
+    "note": ""
+   },
+   {
+    "value": "@MONTH",
+    "name": "@MONTH",
+    "note": ""
+   },
+   {
+    "value": "@DIFFICULTY",
+    "name": "@DIFFICULTY",
+    "note": ""
+   },
+   {
+    "value": "@SHARE",
+    "name": "@SHARE",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "Cargo items as read by @ITEM probe (2026-07-26)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/README.md:78",
+  "values": [
+   {
+    "value": 0,
+    "name": "Gold",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Food",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Luxuries",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Goods",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Spice",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Sugar",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Cannon",
+    "note": "index 7 -> EXCEPTION 0xC0000005, @ITEM not bounds checked; engine trade screen loops items 0-5"
+   }
+  ]
+ },
+ {
+  "name": "text.ini variable Types",
+  "kind": "list",
+  "source": "re/experiments/trade_goods/text.ini:3",
+  "values": [
+   {
+    "value": "__NUM",
+    "name": "__NUM",
+    "note": "numeric; 2 permutations: 1 and any other number"
+   },
+   {
+    "value": "__STR",
+    "name": "__STR",
+    "note": "debugging only; 1 permutation"
+   },
+   {
+    "value": "__CHAR",
+    "name": "__CHAR",
+    "note": "single character; 1 permutation"
+   },
+   {
+    "value": "__INITIAL",
+    "name": "__INITIAL",
+    "note": "listed, not described"
+   },
+   {
+    "value": "__VAR",
+    "name": "__VAR",
+    "note": "lookup value; 1 permutation per Value; can be linked"
+   },
+   {
+    "value": "__GEN",
+    "name": "__GEN",
+    "note": "FTextGenVarData string+gender+plurality; 6 permutations"
+   },
+   {
+    "value": "__PER",
+    "name": "__PER",
+    "note": "person's name; 2 permutations"
+   },
+   {
+    "value": "__MALE",
+    "name": "__MALE",
+    "note": "masculine singular"
+   },
+   {
+    "value": "__FEMALE",
+    "name": "__FEMALE",
+    "note": "feminine singular"
+   },
+   {
+    "value": "__NEUTER",
+    "name": "__NEUTER",
+    "note": "neuter singular"
+   },
+   {
+    "value": "__MP",
+    "name": "__MP",
+    "note": "masculine plural"
+   },
+   {
+    "value": "__FP",
+    "name": "__FP",
+    "note": "feminine plural"
+   },
+   {
+    "value": "__NP",
+    "name": "__NP",
+    "note": "neuter plural"
+   },
+   {
+    "value": "__SING",
+    "name": "__SING",
+    "note": "singular, 3 genders"
+   },
+   {
+    "value": "__PLUR",
+    "name": "__PLUR",
+    "note": "plural, 3 genders"
+   }
+  ]
+ },
+ {
+  "name": "Weather power dial (0x0045FAF6 mov eax imm)",
+  "kind": "list",
+  "source": "re/out/offsets.json:318",
+  "values": [
+   {
+    "value": 300000,
+    "name": "fat bending bars + 27kt winds",
+    "note": "measured"
+   },
+   {
+    "value": 128000,
+    "name": "vanilla",
+    "note": ""
+   },
+   {
+    "value": 70000,
+    "name": "calmer",
+    "note": ""
+   },
+   {
+    "value": 45000,
+    "name": "restrained",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [NUM] (Type = __NUM)",
+  "kind": "list",
+  "source": "re/experiments/trade_goods/text.ini:77",
+  "values": []
+ },
+ {
+  "name": "text.ini [CHAR] (Type = __CHAR)",
+  "kind": "list",
+  "source": "re/experiments/trade_goods/text.ini:80",
+  "values": []
+ },
+ {
+  "name": "text.ini [PCNAME] (Type = __MALE)",
+  "kind": "list",
+  "source": "re/experiments/trade_goods/text.ini:83",
+  "values": []
+ },
+ {
+  "name": "text.ini [CITYNAME] (Type = __PER)",
+  "kind": "list",
+  "source": "re/experiments/trade_goods/text.ini:86",
+  "values": []
+ },
+ {
+  "name": "text.ini [CITYTYPE] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:89",
+  "values": [
+   {
+    "value": 0,
+    "name": "Capital",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Port",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Town",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Colony",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Trading Post",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Stronghold",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Village",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Outpost",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Haven",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Village",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "Mission",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "Settlement",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [LOCTYPE] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:104",
+  "values": [
+   {
+    "value": 0,
+    "name": "City",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Colony",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Town",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Trading Post",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Haven",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Village",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Mission",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Settlement",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [SHIPNAME] (Type = __PER)",
+  "kind": "list",
+  "source": "re/experiments/trade_goods/text.ini:115",
+  "values": []
+ },
+ {
+  "name": "text.ini [NATIONALITY] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:118",
+  "values": [
+   {
+    "value": 0,
+    "name": "Spanish",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "English",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "French",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Dutch",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Pirate",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Indian",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Jesuit",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Settlement",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [ANATIONALITY] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:129",
+  "values": [
+   {
+    "value": 0,
+    "name": "a Spanish",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "an English",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "a French",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "a Dutch",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "a Pirate",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "an Indian",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "a Jesuit",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "a Settlement",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [NATION] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:140",
+  "values": [
+   {
+    "value": 0,
+    "name": "Spain",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "England",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "France",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Holland",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Pirate",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [RANK] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:148",
+  "values": [
+   {
+    "value": 0,
+    "name": "Mr.",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Mr.",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Captain",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Major",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Colonel",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Admiral",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Baron",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Count",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Marquis",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Duke",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [RANKBONUS] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:161",
+  "values": [
+   {
+    "value": 0,
+    "name": "nada",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "nada",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "As a result, crew recruiting will be easier",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Henceforth, ship repairs will be cheaper",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "As a result, merchants will trade more goods",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Henceforth, ship upgrades will be cheaper",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "As a result, crew recruiting will be much easier",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Henceforth, ship repairs will be done at cost",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "As a result, merchants will trade many more goods",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Henceforth, ship upgrades will be done at cost",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [DIRECTION] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:174",
+  "values": [
+   {
+    "value": 0,
+    "name": "North",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "NorthEast",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "East",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "SouthEast",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "South",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "SouthWest",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "West",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "NorthWest",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [ITEM] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:185",
+  "values": [
+   {
+    "value": 0,
+    "name": "Gold",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Food",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Luxuries",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Goods",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Spice",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Sugar",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Cannon",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Rum",
+    "note": "index 7 'Rum' is present in this copy; trade_goods/README.md says the stock list has 7 (index 7 access-violates) -- this file may be the modified experiment copy"
+   }
+  ]
+ },
+ {
+  "name": "text.ini [SHIPTYPE] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:196",
+  "values": [
+   {
+    "value": 0,
+    "name": "War Canoe",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Sloop",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Brigantine",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Coastal Barque",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Fluyt",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Merchantman",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Frigate",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Fast Galleon",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Trade Galleon",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Pinnace",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "Sloop of War",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "Brig",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "Barque",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "Large Fluyt",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "Large Merchantman",
+    "note": ""
+   },
+   {
+    "value": 15,
+    "name": "Large Frigate",
+    "note": ""
+   },
+   {
+    "value": 16,
+    "name": "War Galleon",
+    "note": ""
+   },
+   {
+    "value": 17,
+    "name": "Royal Galleon",
+    "note": ""
+   },
+   {
+    "value": 18,
+    "name": "Mail Runner",
+    "note": ""
+   },
+   {
+    "value": 19,
+    "name": "Royal Sloop",
+    "note": ""
+   },
+   {
+    "value": 20,
+    "name": "Brig of War",
+    "note": ""
+   },
+   {
+    "value": 21,
+    "name": "Ocean Barque",
+    "note": ""
+   },
+   {
+    "value": 22,
+    "name": "West Indiaman",
+    "note": ""
+   },
+   {
+    "value": 23,
+    "name": "East Indiaman",
+    "note": ""
+   },
+   {
+    "value": 24,
+    "name": "Ship of the Line",
+    "note": ""
+   },
+   {
+    "value": 25,
+    "name": "Flag Galleon",
+    "note": ""
+   },
+   {
+    "value": 26,
+    "name": "Treasure Galleon",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [ORDINAL] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:226",
+  "values": [
+   {
+    "value": 0,
+    "name": "10th",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "1st",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "2nd",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "3rd",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "4th",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "5th",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "6th",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "7th",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "8th",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "9th",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "10th",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "11th",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [UPGRADE] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:241",
+  "values": [
+   {
+    "value": 0,
+    "name": "UPGRADED",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "Copper plating",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Cotton Sails",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Triple Hammocks",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Iron Scantlings",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Chain Shot",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Grape Shot",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Fine-grain powder",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Bronze Cannon",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [UPGRADED] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:253",
+  "values": [
+   {
+    "value": 0,
+    "name": "UPGRADE",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "turn more quickly",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "sail faster",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "carry more crew",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "resist damage",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "damage enemy sails",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "damage enemy crew",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "fire farther",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "fire more accurately",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [SPEC] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:265",
+  "values": [
+   {
+    "value": 0,
+    "name": "SPECED",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "Carpenter",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Sailmaker",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Cooper",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Gunner",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Surgeon",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Navigator",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Quartermaster",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Cook",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [SPECED] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:277",
+  "values": [
+   {
+    "value": 0,
+    "name": "SPEC",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "make hull repairs at sea",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "make sail repairs at sea",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "preserve food in sturdy barrels",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "train gunners in rapid firing",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "heal wounded crewmen",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "increase our fleet's speed",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "enforce discipline at sea",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "prepare tasty meals at sea",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [TOP10] (Type = __MALE)",
+  "kind": "list",
+  "source": "re/experiments/trade_goods/text.ini:289",
+  "values": []
+ },
+ {
+  "name": "text.ini [NPCNAME] (Type = __MALE)",
+  "kind": "list",
+  "source": "re/experiments/trade_goods/text.ini:292",
+  "values": []
+ },
+ {
+  "name": "text.ini [NPCADJECTIVE] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:295",
+  "values": [
+   {
+    "value": 0,
+    "name": "libertine",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "embezzler",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "spy",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "blackmailer",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "traitor",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [EVILNAME] (Type = __MALE)",
+  "kind": "list",
+  "source": "re/experiments/trade_goods/text.ini:303",
+  "values": []
+ },
+ {
+  "name": "text.ini [FAMTEXT] (Type = __MALE)",
+  "kind": "list",
+  "source": "re/experiments/trade_goods/text.ini:306",
+  "values": []
+ },
+ {
+  "name": "text.ini [PROP1] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:309",
+  "values": [
+   {
+    "value": 0,
+    "name": "PROP2",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "PROP3",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "APROP1",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "APROP2",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "RAREPROP1",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "RAREPROP2",
+    "note": "Link"
+   },
+   {
+    "value": 6,
+    "name": "Set of Balanced Swords",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "One-shot Pistol",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Leather Vest",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Fencing Shirt (puffy)",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "Quality Spyglass",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "Dutch Rutter",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "Weather Glass",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "3-stringed Fiddle",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "False Mustache",
+    "note": ""
+   },
+   {
+    "value": 15,
+    "name": "Medicinal Herbs",
+    "note": ""
+   },
+   {
+    "value": 16,
+    "name": "Shrunken Head",
+    "note": ""
+   },
+   {
+    "value": 17,
+    "name": "Golden Cross",
+    "note": ""
+   },
+   {
+    "value": 18,
+    "name": "Ruby Ring",
+    "note": ""
+   },
+   {
+    "value": 19,
+    "name": "Calfskin Boots",
+    "note": ""
+   },
+   {
+    "value": 20,
+    "name": "French Chapeau",
+    "note": ""
+   },
+   {
+    "value": 21,
+    "name": "Lockpicking Kit",
+    "note": ""
+   },
+   {
+    "value": 22,
+    "name": "Signaling Mirror",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [APROP1] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:335",
+  "values": [
+   {
+    "value": 0,
+    "name": "PROP1",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "PROP2",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "PROP3",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "APROP2",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "RAREPROP1",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "RAREPROP2",
+    "note": "Link"
+   },
+   {
+    "value": 6,
+    "name": "a Set of Balanced Swords",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "a One-shot Pistol",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "a Leather Vest",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "a Fencing Shirt (puffy)",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "a Quality Spyglass",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "a Dutch Rutter",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "a Weather Glass",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "a 3-stringed Fiddle",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "a False Mustache",
+    "note": ""
+   },
+   {
+    "value": 15,
+    "name": "Medicinal Herbs",
+    "note": ""
+   },
+   {
+    "value": 16,
+    "name": "a Shrunken Head",
+    "note": ""
+   },
+   {
+    "value": 17,
+    "name": "a Golden Cross",
+    "note": ""
+   },
+   {
+    "value": 18,
+    "name": "a Ruby Ring",
+    "note": ""
+   },
+   {
+    "value": 19,
+    "name": "Calfskin Boots",
+    "note": ""
+   },
+   {
+    "value": 20,
+    "name": "a French Chapeau",
+    "note": ""
+   },
+   {
+    "value": 21,
+    "name": "a Lockpicking Kit",
+    "note": ""
+   },
+   {
+    "value": 22,
+    "name": "a Signaling Mirror",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [RAREPROP1] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:361",
+  "values": [
+   {
+    "value": 0,
+    "name": "PROP1",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "PROP2",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "PROP3",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "APROP1",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "APROP2",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "RAREPROP2",
+    "note": "Link"
+   },
+   {
+    "value": 6,
+    "name": "these rare Balanced Swords",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "this rare One-shot Pistol",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "this rare Leather Vest",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "this rare Fencing Shirt (puffy)",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "this rare Quality Spyglass",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "this rare Dutch Rutter",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "this rare Weather Glass",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "this rare 3-stringed Fiddle",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "this rare False Mustache",
+    "note": ""
+   },
+   {
+    "value": 15,
+    "name": "these rare Medicinal Herbs",
+    "note": ""
+   },
+   {
+    "value": 16,
+    "name": "this rare Shrunken Head",
+    "note": ""
+   },
+   {
+    "value": 17,
+    "name": "this rare Golden Cross",
+    "note": ""
+   },
+   {
+    "value": 18,
+    "name": "this rare Ruby Ring",
+    "note": ""
+   },
+   {
+    "value": 19,
+    "name": "these rare Calfskin Boots",
+    "note": ""
+   },
+   {
+    "value": 20,
+    "name": "this rare French Chapeau",
+    "note": ""
+   },
+   {
+    "value": 21,
+    "name": "this rare Lockpicking Kit",
+    "note": ""
+   },
+   {
+    "value": 22,
+    "name": "this rare Signaling Mirror",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [PROP2] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:387",
+  "values": [
+   {
+    "value": 0,
+    "name": "PROP1",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "PROP3",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "APROP1",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "APROP2",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "RAREPROP1",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "RAREPROP2",
+    "note": "Link"
+   },
+   {
+    "value": 6,
+    "name": "Set of Perfectly Balanced Swords",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Brace of Pistols",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Metal Cuiraiss",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Silk Fencing Shirt",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "Fine Telescope",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "Spanish Rutter",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "Precision Barometer",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "Concertina",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "Theatrical Disguise",
+    "note": ""
+   },
+   {
+    "value": 15,
+    "name": "Incan Mystic Salve",
+    "note": ""
+   },
+   {
+    "value": 16,
+    "name": "Carved Shaman Stick",
+    "note": ""
+   },
+   {
+    "value": 17,
+    "name": "Sacred Relic",
+    "note": ""
+   },
+   {
+    "value": 18,
+    "name": "Diamond Necklace",
+    "note": ""
+   },
+   {
+    "value": 19,
+    "name": "Dancing Slippers",
+    "note": ""
+   },
+   {
+    "value": 20,
+    "name": "Ostrich Feather Hat",
+    "note": ""
+   },
+   {
+    "value": 21,
+    "name": "Skeleton Key",
+    "note": ""
+   },
+   {
+    "value": 22,
+    "name": "Signal Flare",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [APROP2] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:413",
+  "values": [
+   {
+    "value": 0,
+    "name": "PROP1",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "PROP2",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "PROP3",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "APROP1",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "RAREPROP1",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "RAREPROP2",
+    "note": "Link"
+   },
+   {
+    "value": 6,
+    "name": "a Set of Perfectly Balanced Swords",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "a Brace of Pistols",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "a Metal Cuiraiss",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "a Silk Fencing Shirt",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "a Fine Telescope",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "a Spanish Rutter",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "a Precision Barometer",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "a Concertina",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "a Theatrical Disguise",
+    "note": ""
+   },
+   {
+    "value": 15,
+    "name": "Incan Mystic Salve",
+    "note": ""
+   },
+   {
+    "value": 16,
+    "name": "a Carved Shaman Stick",
+    "note": ""
+   },
+   {
+    "value": 17,
+    "name": "a Sacred Relic",
+    "note": ""
+   },
+   {
+    "value": 18,
+    "name": "a Diamond Necklace",
+    "note": ""
+   },
+   {
+    "value": 19,
+    "name": "Dancing Slippers",
+    "note": ""
+   },
+   {
+    "value": 20,
+    "name": "an Ostrich Feather Hat",
+    "note": ""
+   },
+   {
+    "value": 21,
+    "name": "a Skeleton Key",
+    "note": ""
+   },
+   {
+    "value": 22,
+    "name": "a Signal Flare",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [RAREPROP2] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:439",
+  "values": [
+   {
+    "value": 0,
+    "name": "PROP1",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "PROP2",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "PROP3",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "APROP1",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "APROP2",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "RAREPROP1",
+    "note": "Link"
+   },
+   {
+    "value": 6,
+    "name": "these rare Perfectly Balanced Swords",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "this rare Brace of Pistols",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "this rare Metal Cuiraiss",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "this rare Silk Fencing Shirt",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "this rare Fine Telescope",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "this rare Spanish Rutter",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "this rare Precision Barometer",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "this rare Concertina",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "this rare Theatrical Disguise",
+    "note": ""
+   },
+   {
+    "value": 15,
+    "name": "this rare Incan Mystic Salve",
+    "note": ""
+   },
+   {
+    "value": 16,
+    "name": "this rare Carved Shaman Stick",
+    "note": ""
+   },
+   {
+    "value": 17,
+    "name": "this rare Sacred Relic",
+    "note": ""
+   },
+   {
+    "value": 18,
+    "name": "this rare Diamond Necklace",
+    "note": ""
+   },
+   {
+    "value": 19,
+    "name": "these rare Dancing Slippers",
+    "note": ""
+   },
+   {
+    "value": 20,
+    "name": "this rare Ostrich Feather Hat",
+    "note": ""
+   },
+   {
+    "value": 21,
+    "name": "this rare Skeleton Key",
+    "note": ""
+   },
+   {
+    "value": 22,
+    "name": "this rare Signal Flare",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [PROP3] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:465",
+  "values": [
+   {
+    "value": 0,
+    "name": "PROP1",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "PROP2",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "APROP1",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "APROP2",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "RAREPROP1",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "RAREPROP2",
+    "note": "Link"
+   },
+   {
+    "value": 6,
+    "name": "these master-crafted weapons attack with lightning speed",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "this new-fangled weapon is useful during close combat",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "this rugged garment provides some protection during sword fighting",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "this loose-fitting shirt allows you quicker dueling moves",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "this fine instrument improves visibility on the high seas",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "this reveals the location of many hidden settlements",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "this instrument aids sailing near storms and hurricanes",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "this instrument improves crew morale on long voyages",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "this will help you to trade with merchants in enemy cities",
+    "note": ""
+   },
+   {
+    "value": 15,
+    "name": "this will help to prolong your life",
+    "note": ""
+   },
+   {
+    "value": 16,
+    "name": "this will impress the native indian leaders",
+    "note": ""
+   },
+   {
+    "value": 17,
+    "name": "this will improve relations with the Jesuit missionaries",
+    "note": ""
+   },
+   {
+    "value": 18,
+    "name": "this will help win the heart of the governor's daughter",
+    "note": ""
+   },
+   {
+    "value": 19,
+    "name": "these will improve your dancing skills",
+    "note": ""
+   },
+   {
+    "value": 20,
+    "name": "this will help guarantee an invitation to the ball",
+    "note": ""
+   },
+   {
+    "value": 21,
+    "name": "this will help you escape from captivity",
+    "note": ""
+   },
+   {
+    "value": 22,
+    "name": "this will signal passing ships",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [BEAUTY] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:491",
+  "values": [
+   {
+    "value": 0,
+    "name": "rather plain",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "attractive",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "beautiful",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [QUAYLE] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:497",
+  "values": [
+   {
+    "value": 0,
+    "name": "Pickpocket",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Pauper",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Clerk",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Fisherman",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Mortician",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Bartender",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Constable",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Butler",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Farmer",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Parson",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "Merchant",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "Innkeeper",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "Shipwright",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "Fencing Master",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "Magistrate",
+    "note": ""
+   },
+   {
+    "value": 15,
+    "name": "Surgeon",
+    "note": ""
+   },
+   {
+    "value": 16,
+    "name": "Mayor",
+    "note": ""
+   },
+   {
+    "value": 17,
+    "name": "Bishop",
+    "note": ""
+   },
+   {
+    "value": 18,
+    "name": "Governor",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [DIFFICULTY] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:519",
+  "values": [
+   {
+    "value": 0,
+    "name": "ADIFFICULTY",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "SHARE",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "Apprentice",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Journeyman",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Adventurer",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Rogue",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Swashbuckler",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [ADIFFICULTY] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:529",
+  "values": [
+   {
+    "value": 0,
+    "name": "DIFFICULTY",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "SHARE",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "an Apprentice",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "a Journeyman",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "an Adventurer",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "a Rogue",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "a Swashbuckler",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [SHARE] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:539",
+  "values": [
+   {
+    "value": 0,
+    "name": "DIFFICULTY",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "ADIFFICULTY",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "5",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "10",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "20",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "30",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "50",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [MONTH] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:549",
+  "values": [
+   {
+    "value": 0,
+    "name": "January",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "February",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "March",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "April",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "May",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "June",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "July",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "August",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "September",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "October",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "November",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "December",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [HAPPY] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:564",
+  "values": [
+   {
+    "value": 0,
+    "name": "MUTINOUS",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "UNHAPPY",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "CONTENT",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "HAPPY",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "VERY HAPPY",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [DUELINGSKILL] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:572",
+  "values": [
+   {
+    "value": 0,
+    "name": "IDLE",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "High Chop",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Jump",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Swing",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Parry",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Dodge",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Duck",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Low Slash",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Quick Thrust",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Taunt",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [RELATIVE] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:585",
+  "values": [
+   {
+    "value": 0,
+    "name": "ARELATIVE",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "sister",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "uncle",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "aunt",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "grandfather",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [ARELATIVE] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:593",
+  "values": [
+   {
+    "value": 0,
+    "name": "RELATIVE",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "a sister",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "an uncle",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "an aunt",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "a grandfather",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [LOSTCITY] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:601",
+  "values": [
+   {
+    "value": 0,
+    "name": "Incas",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Aztecs",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Maya",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Olmec",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [TREASURE] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:608",
+  "values": [
+   {
+    "value": 0,
+    "name": "Skull",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Blood",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Devil's",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Black",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Knife",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Cutlass",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Hangman's",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Gallows",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Lookout",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Dagger",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "Blade",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "Powder",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "Captain's",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "Governor",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "Anchor",
+    "note": ""
+   },
+   {
+    "value": 15,
+    "name": "Shark",
+    "note": ""
+   },
+   {
+    "value": 16,
+    "name": "Jellyfish",
+    "note": ""
+   },
+   {
+    "value": 17,
+    "name": "Thunder",
+    "note": ""
+   },
+   {
+    "value": 18,
+    "name": "Rum",
+    "note": ""
+   },
+   {
+    "value": 19,
+    "name": "Cutthroat",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [ROCK] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:631",
+  "values": [
+   {
+    "value": 0,
+    "name": "Rock",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Point",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Stone",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Head",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Reef",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Shallows",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Cape",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [TEMPLE] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:641",
+  "values": [
+   {
+    "value": 0,
+    "name": "Coast",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Bay",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Beach",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Cove",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Marsh",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Creek",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Landing",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [TOTEM] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:651",
+  "values": [
+   {
+    "value": 0,
+    "name": "Hill",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Springs",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Valley",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Hollow",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Clearing",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Glade",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Knoll",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [FALLS] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:661",
+  "values": [
+   {
+    "value": 0,
+    "name": "Falls",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Spray",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Drop",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Falls",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Pool",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Drop",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Pool",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [SHIPWRIGHTBUTTON] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:671",
+  "values": [
+   {
+    "value": 0,
+    "name": "Ignore",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Repair",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Sell",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Upgrade",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Go To Next Ship",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Go To Previous Ship",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Exit",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Go To Ship #1",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Go To Ship #2",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Go To Ship #3",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "Go To Ship #4",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "Go To Ship #5",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "Go To Ship #6",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "Go To Ship #7",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "Go To Ship #8",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [SAVEGAME_SLOT] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:689",
+  "values": [
+   {
+    "value": 0,
+    "name": "slot1",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "slot2",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "slot3",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "slot4",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "slot5",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "slot6",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "slot7",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "slot8",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "slot9",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "slot10",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "slot11",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "slot12",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "slot13",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "slot14",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "slot15",
+    "note": ""
+   },
+   {
+    "value": 15,
+    "name": "quick",
+    "note": ""
+   },
+   {
+    "value": 16,
+    "name": "arrival",
+    "note": ""
+   },
+   {
+    "value": 17,
+    "name": "battle",
+    "note": ""
+   },
+   {
+    "value": 18,
+    "name": "quit",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [REPUTATION] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:711",
+  "values": [
+   {
+    "value": 0,
+    "name": "cowardly",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "promising",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "well-known",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "famous",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "notorious",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "infamous",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [HEALTH] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:720",
+  "values": [
+   {
+    "value": 0,
+    "name": "excellent",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "fine",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "good",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "fair",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "poor",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "poor",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "failing",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "failing",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [TRADER] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:731",
+  "values": [
+   {
+    "value": 0,
+    "name": "Merchant",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Plunder!",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Overboard",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [ECONOMY] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:737",
+  "values": [
+   {
+    "value": 0,
+    "name": "Poor",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Modest",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Prosperous",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Wealthy",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [URBAN] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:744",
+  "values": [
+   {
+    "value": 0,
+    "name": "Farmers",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Landowners",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Colonists",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Citizens",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Craftsmen",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Merchants",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [DAMAGE] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:753",
+  "values": [
+   {
+    "value": 0,
+    "name": "Minor Damage",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Some Damage",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Lost a Mast",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Hull Leaking",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Ship Sinking",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [KEYBOARD] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:761",
+  "values": [
+   {
+    "value": 0,
+    "name": "NAVKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "ONLANDKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "BATTLEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "DANCEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "DUELKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "7",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "8",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "9",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "4",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "5",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "6",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "1",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "2",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "3",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [DANCEKEYHELP] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:778",
+  "values": [
+   {
+    "value": 0,
+    "name": "KEYBOARD",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "NAVKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "ONLANDKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "BATTLEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "DUELKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "Turn\\nLeft",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "\\nFwd",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Turn\\nRight",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "\\nLeft",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "--",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "\\nRight",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "Turn\\nRight",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "\\nBack",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "Turn\\nLeft",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [DUELKEYHELP] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:795",
+  "values": [
+   {
+    "value": 0,
+    "name": "KEYBOARD",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "NAVKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "ONLANDKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "BATTLEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "DANCEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "\\nChop",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "\\nJump",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "\\n",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "\\nThrust",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "\\nParry",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "\\nTaunt",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "\\nSlash",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "\\nDuck",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "\\n",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [NAVKEYHELP] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:812",
+  "values": [
+   {
+    "value": 0,
+    "name": "KEYBOARD",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "ONLANDKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "BATTLEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "DANCEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "DUELKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "\\nPause",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Full\\nSails",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Change\\nView",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Turn\\nLeft",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "\\nAttack!",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "Turn\\nRight",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "Fleet\\nStatus",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "Reefed\\nSails",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "\\nMap",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [ONLANDKEYHELP] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:829",
+  "values": [
+   {
+    "value": 0,
+    "name": "KEYBOARD",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "NAVKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "BATTLEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "DANCEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "DUELKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "\\nPause",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Move\\nForward",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "\\nSpyglass",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Turn\\nLeft",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Return\\nto Ship",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "Turn\\nRight",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "Fleet\\nStatus",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "\\n",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "\\nMap",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [BATTLEKEYHELP] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:846",
+  "values": [
+   {
+    "value": 0,
+    "name": "KEYBOARD",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "NAVKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "ONLANDKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "DANCEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "DUELKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "Chain\\nShot",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Full\\nSails",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Change\\nView",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Turn\\nLeft",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "\\nFIRE!",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "Turn\\nRight",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "Grape\\nShot",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "Reefed\\nSails",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "Round\\nShot",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [LBATTLEKEYHELP] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:863",
+  "values": [
+   {
+    "value": 0,
+    "name": "KEYBOARD",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "NAVKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "ONLANDKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "DANCEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "DUELKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "LBATTLETURNKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 6,
+    "name": "\\nMove",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "\\nMove",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "\\nMove",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "\\nMove",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "\\nFIRE!",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "\\nMove",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "\\nMove",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "\\nMove",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "\\nMove",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [LBATTLETURNKEYHELP] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:881",
+  "values": [
+   {
+    "value": 0,
+    "name": "KEYBOARD",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "NAVKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "ONLANDKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "DANCEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "DUELKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "LBATTLEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 6,
+    "name": "\\nTurn",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "\\nTurn",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "\\nTurn",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "\\nTurn",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "\\n",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "\\nTurn",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "\\nTurn",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "\\nTurn",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "\\nTurn",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [LBATTLESKEYHELP] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:899",
+  "values": [
+   {
+    "value": 0,
+    "name": "KEYBOARD",
+    "note": "Link"
+   },
+   {
+    "value": 1,
+    "name": "NAVKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 2,
+    "name": "ONLANDKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 3,
+    "name": "DANCEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 4,
+    "name": "DUELKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 5,
+    "name": "LBATTLEKEYHELP",
+    "note": "Link"
+   },
+   {
+    "value": 6,
+    "name": "Next\\nUnit",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Skip\\nTurn",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "\\nZoom",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Toggle\\nGrid",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "Center\\nView",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "Switch\\nTarget",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "\\n",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "\\n",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "\\nRetreat!",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [LAND_PARTY] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:917",
+  "values": [
+   {
+    "value": 0,
+    "name": "Pirates",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Buccaneers",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Infantry",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Cavalry",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Artillery",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Archers",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "Grenadoes",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Scouts",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Guards",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Officers",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [MAPLEGEND] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:930",
+  "values": [
+   {
+    "value": 0,
+    "name": "Mona Passage",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Jamaica Channel",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Windward Passage",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Guadeloupe Passage",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Dominica Passage",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "St.Lucia Channel",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "St.Vincent Passage",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Windward Islands",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Anguila Passage",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "Straits of Florida",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "Yucatan Channel",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [SHOT] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:947",
+  "values": [
+   {
+    "value": 0,
+    "name": "Round Shot",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Chain Shot",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Grape Shot",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "FIXING",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [PAUSEMENU] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:954",
+  "values": [
+   {
+    "value": 0,
+    "name": "Ignore",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Status",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Fleet Status",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Personal Status",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Captain's Log",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Treasure Map",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "World Map",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "Top 10 Pirates",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Pirate-O-Pedia",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "System Options",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "Load/Save",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "Ignore",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "Return To Game",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "Ignore",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "Ignore",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [UNIQUES] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:972",
+  "values": [
+   {
+    "value": 0,
+    "name": "Antigua often has decently-priced goods for sale.",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Caribbean traders will often find an excellent market for spice here.",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Sugar often fetches a good price here.",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Sugar is often quite plentiful here.",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "The merchants usually will deal only with reputable Spanish traders.",
+    "note": ""
+   },
+   {
+    "value": 5,
+    "name": "Coro often has goods for sale.",
+    "note": ""
+   },
+   {
+    "value": 6,
+    "name": "As the main port city for the province of New Andalusia, Cumana is often in need of goods.",
+    "note": ""
+   },
+   {
+    "value": 7,
+    "name": "The wealthy merchants of Curacao are usually looking for spices and sugar to transport back to Europe.",
+    "note": ""
+   },
+   {
+    "value": 8,
+    "name": "Eleutheran merchants are often in the market for luxuries.",
+    "note": ""
+   },
+   {
+    "value": 9,
+    "name": "The local merchants are usually broke and have little to sell.",
+    "note": ""
+   },
+   {
+    "value": 10,
+    "name": "Gibraltar merchants usually offer moderate prices for luxuries.",
+    "note": ""
+   },
+   {
+    "value": 11,
+    "name": "The merchants usually will deal only with reputable Spanish traders.",
+    "note": ""
+   },
+   {
+    "value": 12,
+    "name": "Food sometimes is available here.",
+    "note": ""
+   },
+   {
+    "value": 13,
+    "name": "Merchants in this modest port are often looking to purchase goods.",
+    "note": ""
+   },
+   {
+    "value": 14,
+    "name": "This port is often highly-regulated, and merchants will usually deal only with reputable Spanish traders.",
+    "note": ""
+   },
+   {
+    "value": 15,
+    "name": "Local merchants usually don't have much to sell.",
+    "note": ""
+   },
+   {
+    "value": 16,
+    "name": "There's usually a good market for luxuries and goods here.",
+    "note": ""
+   },
+   {
+    "value": 17,
+    "name": "This town is too small and too poor to hold much interest for a trader.",
+    "note": ""
+   },
+   {
+    "value": 18,
+    "name": "Merchants from this town often have a lot of sugar for sale.",
+    "note": ""
+   },
+   {
+    "value": 19,
+    "name": "When available, food is usually pretty inexpensive here.",
+    "note": ""
+   },
+   {
+    "value": 20,
+    "name": "Food is often plentiful here.",
+    "note": ""
+   },
+   {
+    "value": 21,
+    "name": "Nassau is too poor and too small to be of much interest.",
+    "note": ""
+   },
+   {
+    "value": 22,
+    "name": "Merchants here will usually trade only with reputable Spanish sailors.",
+    "note": ""
+   },
+   {
+    "value": 23,
+    "name": "Panama is often very highly regulated. Its merchants will trade usually only with reputable Spanish sailors.",
+    "note": ""
+   },
+   {
+    "value": 24,
+    "name": "Merchants in this town often offer competitive prices for goods.",
+    "note": ""
+   },
+   {
+    "value": 25,
+    "name": "Merchants in this town are often in the market for goods.",
+    "note": ""
+   },
+   {
+    "value": 26,
+    "name": "Port Royale is a haven for English merchants smuggling to and from the Spanish Main.",
+    "note": ""
+   },
+   {
+    "value": 27,
+    "name": "Merchants in this important city are often reluctant to trade with foreigners.",
+    "note": ""
+   },
+   {
+    "value": 28,
+    "name": "There is little of interest to a trader in this primitive city.",
+    "note": ""
+   },
+   {
+    "value": 29,
+    "name": "Luxuries and goods often find a ready market in this inland town.",
+    "note": ""
+   },
+   {
+    "value": 30,
+    "name": "Rio de la Hacha often has spice and sugar available in quantity.",
+    "note": ""
+   },
+   {
+    "value": 31,
+    "name": "Prices for all goods except food are high, and most times the law is vigorously enforced.",
+    "note": ""
+   },
+   {
+    "value": 32,
+    "name": "There's usually little to buy or sell at this garrison town.",
+    "note": ""
+   },
+   {
+    "value": 33,
+    "name": "This town often will pay good prices for luxuries.",
+    "note": ""
+   },
+   {
+    "value": 34,
+    "name": "Like all the great cities, prices are high and trade law is vigorously enforced.",
+    "note": ""
+   },
+   {
+    "value": 35,
+    "name": "Large farmsteads nearby mean this city often has low food prices.",
+    "note": ""
+   },
+   {
+    "value": 36,
+    "name": "There's usually little for sale here, and the locals are too poor to buy much, either.",
+    "note": ""
+   },
+   {
+    "value": 37,
+    "name": "Merchants of St. Eustatius usually offer high prices for goods and luxuries.",
+    "note": ""
+   },
+   {
+    "value": 38,
+    "name": "Spice often fetches a good price in St. Kitts.",
+    "note": ""
+   },
+   {
+    "value": 39,
+    "name": "Sugar is often plentiful at this port.",
+    "note": ""
+   },
+   {
+    "value": 40,
+    "name": "Prices and quantities for trade items fluctuate wildly here.",
+    "note": ""
+   },
+   {
+    "value": 41,
+    "name": "Prices and quantities of most trade goods are quite low in this backwater town.",
+    "note": ""
+   },
+   {
+    "value": 42,
+    "name": "This isolated town often offers good prices for luxuries and goods.",
+    "note": ""
+   },
+   {
+    "value": 43,
+    "name": "Food is often plentiful and reasonably-priced here.",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [SPECIALSKILL] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:1019",
+  "values": [
+   {
+    "value": 0,
+    "name": "Skill at Fencing",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "Skill at Gunnery",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "Skill at Navigation",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "Skill at Medicine",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "Wit and Charm",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "name": "text.ini [ERAS] (Type = __VAR)",
+  "kind": "enum",
+  "source": "re/experiments/trade_goods/text.ini:1027",
+  "values": [
+   {
+    "value": 0,
+    "name": "1600 - Merchants and Smugglers",
+    "note": ""
+   },
+   {
+    "value": 1,
+    "name": "1620 - The New Colonists",
+    "note": ""
+   },
+   {
+    "value": 2,
+    "name": "1640 - War for Profit",
+    "note": ""
+   },
+   {
+    "value": 3,
+    "name": "1660 - The Buccaneer Heroes",
+    "note": ""
+   },
+   {
+    "value": 4,
+    "name": "1680 - Pirates' Sunset",
+    "note": ""
+   }
+  ]
+ }
+]

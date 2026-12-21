@@ -1,0 +1,9 @@
+??1AdvancedLighting@@QAE@XZ	954c0	this in EDI
+?Init@AdvancedLighting@@QAEXXZ	95510	this in EDI
+?RenderWorldGlow@AdvancedLighting@@QAEXXZ	955d0	this in EAX
+?LoadSettings@AdvancedLighting@@QAEXPBD0@Z	957c0	this on the stack
+?RenderReflectiveGlow@AdvancedLighting@@QAEXXZ	95850	this in EBX
+?RemoveReflectiveList@AdvancedLighting@@QAEXPAV?$NiTArray@PAVNiAVObject@@@@@Z	959b0	this in EAX, list in ECX
+?DrawWorldBlur@AdvancedLighting@@SAXXZ	95a10
+?DrawReflectiveBlur@AdvancedLighting@@SAXXZ	95dc0
+?DrawReflectiveLists@AdvancedLighting@@SAXXZ	96170

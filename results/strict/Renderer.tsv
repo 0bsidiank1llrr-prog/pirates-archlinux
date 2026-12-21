@@ -1,0 +1,12 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?BackgroundLoadOnExit@GameStream@@UAEXXZ	100730	inlined	small			low	0 3/2 (pushed,regarg,stored | pushed,stored)
+?ChooseDeviceDesc@@YA?AW4DeviceDesc@NiDX9Renderer@@XZ	1009f0	match	small		3(regarg)	medium	
+?ChooseDeviceDesc@@YA?AW4DeviceDesc@NiDX9Renderer@@XZ	1009f0	match	small			low	1 1/2 (pushed | pushed,regarg)
+?CreateBackgroundStream@@YAXXZ	fffb0	match	vtable	GameTexturePalette NiRefObject	PTR_FUN_00710b30	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreateRenderer@@YAHPAVNiDX9Renderer@@HPAUHWND__@@HH_N@Z	100080	match	vtable	?$NiTPointerList@PAVSceneModelLoad@@	PTR_FUN_00710ac8	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreateRenderer@@YAHPAVNiDX9Renderer@@HPAUHWND__@@HH_N@Z	100080	match	small			low	0 25/18 (comparedx18,pushedx3,storedx4 | comparedx11,pushedx3,storedx4)
+?GetNextSearchPath@GameSearchPath@@UAE_NPAD@Z	ffd80	identical	string			low	counts ours/original: "" 4/1
+?GetTexture@GameTexturePalette@@UAEPAVNiTexture@@PBDPAV2@@Z	ffac0	inlined	small			low	0 1/2 (stored | storedx2)
+?LoadNif@@YAPAVNiNode@@PBD@Z	100600	match	small			low	0 3/4 (pushedx3 | pushed,regargx3)
+?SetGamma@@YAXM@Z	100950	match	float			low	width (4 float, 8 double): 65535 ours 8, original 4
+?SetTrilinearFiltering@@YAX_N@Z	d05f0	open	small			low	2 2/3 (pushed,stored | pushedx2,stored)

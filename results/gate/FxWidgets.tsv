@@ -1,0 +1,259 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??$?5DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?5GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?6DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?6GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_ostream@GU?$char_traits@G@std@@@0@AAV10@ABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@DABV10@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@0@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@G@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@PBG@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@GABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@PBGABV10@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@D@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@G@Z		unclaimed						
+??$use_facet@V?$ctype@D@std@@@std@@YAABV?$ctype@D@0@ABVlocale@0@@Z		unclaimed						
+??$use_facet@V?$ctype@G@std@@@std@@YAABV?$ctype@G@0@ABVlocale@0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiPointer@VFxWidget@@@@QAE@PAVFxWidget@@@Z		unclaimed						
+??0?$NiPointer@VGameCamera@@@@QAE@PAVGameCamera@@@Z		unclaimed						
+??0?$NiPointer@VNiAccumulator@@@@QAE@PAVNiAccumulator@@@Z		unclaimed						
+??0?$NiRect@M@@QAE@MMMM@Z		unclaimed						
+??0?$NiTArray@PAUtagRECT@@@@QAE@II@Z		unclaimed						
+??0?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@IAE@XZ		unclaimed						
+??0?$NiTListBase@V?$NiTPointerAllocator@I@@PAX@@IAE@XZ		unclaimed						
+??0?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@@@QAE@I@Z		unclaimed						
+??0?$NiTPointerList@PAVFxWidgetListener@@@@QAE@XZ		unclaimed						
+??0?$NiTPointerList@PAX@@QAE@XZ		unclaimed						
+??0?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@QAE@XZ		unclaimed						
+??0?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAX@@QAE@XZ		unclaimed						
+??0?$NiTPointerMap@PBDPAVFxWidget@@@@QAE@I@Z		unclaimed						
+??0?$NiTStringPointerMap@PAVFxWidget@@@@QAE@I_N@Z		unclaimed						
+??0?$NiTStringTemplateMap@V?$NiTPointerMap@PBDPAVFxWidget@@@@PAVFxWidget@@@@QAE@I_N@Z		unclaimed						
+??0FInterface@@QAE@XZ	102460	match	0.959	38/35				
+??0FInterfaceAccumulator@@QAE@XZ		unclaimed						
+??0FxButton@@IAE@XZ		unclaimed						
+??0FxButton@@QAE@PBD0MMMPAVFxWidget@@@Z		unclaimed						
+??0FxCheckBox@@IAE@XZ		unclaimed						
+??0FxDragWidget@@IAE@XZ		unclaimed						
+??0FxDragWidget@@QAE@PBD0MMMMPAVFxWidget@@@Z		unclaimed						
+??0FxDropDownBox@@IAE@XZ		unclaimed						
+??0FxScrollbar@@IAE@XZ		unclaimed						
+??0FxScrollbar@@QAE@PBD0000MMMMMMPAVFxWidget@@_N@Z	103270	match	0.332	231/197				
+??0FxText@@IAE@XZ		unclaimed						
+??0FxWidgetManager@@QAE@XZ	103ca0	match	0.551	194/187				
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0ProfileRecord@@QAE@PBD@Z		unclaimed						
+??0_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VFxWidget@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VGameCamera@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAccumulator@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiTArray@PAUtagRECT@@@@UAE@XZ		unclaimed						
+??1?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@MAE@XZ		unclaimed						
+??1?$NiTListBase@V?$NiTPointerAllocator@I@@PAX@@MAE@XZ		unclaimed						
+??1?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerList@PAVFxWidgetListener@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerList@PAX@@UAE@XZ		unclaimed						
+??1?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAX@@UAE@XZ		unclaimed						
+??1?$NiTPointerMap@PBDPAVFxWidget@@@@UAE@XZ		unclaimed						
+??1?$NiTStringTemplateMap@V?$NiTPointerMap@PBDPAVFxWidget@@@@PAVFxWidget@@@@UAE@XZ		unclaimed						
+??1FxWidgetManager@@QAE@XZ	103ef0	open	0.898	88/79	-FUN_00504910 -FUN_00504950 +FUN_00506520 +FUN_00522010			unexplained: +FUN_00522010
+??1_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??4?$NiPointer@VFxWidget@@@@QAEAAV0@PAVFxWidget@@@Z		unclaimed						
+??4?$NiPointer@VGameCamera@@@@QAEAAV0@PAVGameCamera@@@Z		unclaimed						
+??4?$NiPointer@VNiAVObject@@@@QAEAAV0@PAVNiAVObject@@@Z		unclaimed						
+??4?$NiPointer@VNiAccumulator@@@@QAEAAV0@PAVNiAccumulator@@@Z		unclaimed						
+??4?$NiPointer@VNiNode@@@@QAEAAV0@PAVNiNode@@@Z		unclaimed						
+??8?$NiPointer@VFxWidget@@@@QBE_NPAVFxWidget@@@Z		unclaimed						
+??8?$NiPointer@VGameCamera@@@@QBE_NPAVGameCamera@@@Z		unclaimed						
+??B?$NiPointer@VFxWidget@@@@QBEPAVFxWidget@@XZ		unclaimed						
+??B?$NiPointer@VGameCamera@@@@QBEPAVGameCamera@@XZ		unclaimed						
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??B?$NiPointer@VNiAccumulator@@@@QBEPAVNiAccumulator@@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??B?$NiPointer@VNiRenderer@@@@QBEPAVNiRenderer@@XZ		unclaimed						
+??Bsentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??C?$NiPointer@VFxWidget@@@@QBEPAVFxWidget@@XZ		unclaimed						
+??C?$NiPointer@VGameCamera@@@@QBEPAVGameCamera@@XZ		unclaimed						
+??C?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??C?$NiPointer@VNiAccumulator@@@@QBEPAVNiAccumulator@@XZ		unclaimed						
+??C?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAUtagRECT@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@MAEPAXI@Z		unclaimed						
+??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAX@@MAEPAXI@Z		unclaimed						
+??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerList@PAVFxWidgetListener@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerList@PAX@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAX@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerMap@PBDPAVFxWidget@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTStringPointerMap@PAVFxWidget@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTStringTemplateMap@V?$NiTPointerMap@PBDPAVFxWidget@@@@PAVFxWidget@@@@UAEPAXI@Z		unclaimed						
+??_GFInterfaceAccumulator@@UAEPAXI@Z		unclaimed						
+??_GFxButton@@UAEPAXI@Z		unclaimed						
+??_GFxCheckBox@@UAEPAXI@Z		unclaimed						
+??_GFxDragWidget@@UAEPAXI@Z		unclaimed						
+??_GFxDropDownBox@@UAEPAXI@Z		unclaimed						
+??_GFxScrollbar@@UAEPAXI@Z		unclaimed						
+??_GFxText@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddNodeTail@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@IAEXPAV?$NiTListItem@PAVFxWidgetListener@@@@@Z		unclaimed						
+?AddTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@QAEXABQAVFxWidgetListener@@@Z		unclaimed						
+?AddTrack@FxScrollbar@@AAEXPBDABV?$NiRect@M@@M@Z	1039e0	match	0.275	160/153				
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?AddWidget@FxWidgetManager@@QAEXPAVFxWidget@@@Z	103fb0	inlined	0.904	68/67	+FUN_00503fb0			
+?Allocate@?$NiTPointerAllocator@I@@QAEPAXXZ		unclaimed						
+?AttachWidget@FxWidget@@UAEXPAV1@@Z		unclaimed						
+?ClearValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@@@MAEXPAV?$NiTMapItem@PBDPAVFxWidget@@@@@Z		unclaimed						
+?ClearValue@?$NiTStringTemplateMap@V?$NiTPointerMap@PBDPAVFxWidget@@@@PAVFxWidget@@@@MAEXPAV?$NiTMapItem@PBDPAVFxWidget@@@@@Z		unclaimed						
+?CreateFreeMem@?$NiTAbstractPoolAllocator@I@@SAXXZ		unclaimed						
+?CreateObject@FxButton@@SAPAVNiObject@@XZ	102b10	match	0.933	23/22				
+?CreateObject@FxCheckBox@@SAPAVNiObject@@XZ	102ad0	match	0.933	23/22				
+?CreateObject@FxDragWidget@@SAPAVNiObject@@XZ	102b50	match	0.933	23/22				
+?CreateObject@FxDropDownBox@@SAPAVNiObject@@XZ	102720	match	0.933	23/22				
+?CreateObject@FxEditBox@@SAPAVNiObject@@XZ	102970	match	0.571	9/12				
+?CreateObject@FxListBox@@SAPAVNiObject@@XZ	102820	match	0.571	9/12				
+?CreateObject@FxRadioButton@@SAPAVNiObject@@XZ	102990	match	0.571	9/12				
+?CreateObject@FxScrollbar@@SAPAVNiObject@@XZ	1027a0	match	0.933	23/22				
+?CreateObject@FxText@@SAPAVNiObject@@XZ	102c00	match	0.936	24/23				
+?CreateObject@FxWidget@@SAPAVNiObject@@XZ	102bd0	match	0.909	17/16				
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DeleteItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@MAEXPAV?$NiTListItem@PAVFxWidgetListener@@@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAX@@MAEXPAV?$NiTListItem@PAX@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerMap@PBDPAVFxWidget@@@@UAEXPAV?$NiTMapItem@PBDPAVFxWidget@@@@@Z		unclaimed						
+?DetachWidget@FxWidgetManager@@QAEXPAVFxWidget@@@Z	104160	match	0.793	28/30				
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?FindPos@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@QBEPAXABQAVFxWidgetListener@@PAX@Z		unclaimed						
+?Get@Profiler@@SAPAV1@XZ		unclaimed						
+?GetArrayCount@NiNode@@QBEIXZ		unclaimed						
+?GetAt@?$NiTArray@PAVRecord@NiPick@@@@QBEABQAVRecord@NiPick@@I@Z		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEABV?$NiPointer@VNiAVObject@@@@I@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@@@QBE_NPBDAAPAVFxWidget@@@Z		unclaimed						
+?GetAt@NiNode@@QBEPAVNiAVObject@@I@Z		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetHeadPos@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@QBEPAXXZ		unclaimed						
+?GetName@NiObjectNET@@QBEPBDXZ		unclaimed						
+?GetNext@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@QBEABQAVFxWidgetListener@@AAPAX@Z		unclaimed						
+?GetParent@NiAVObject@@QAEPAVNiNode@@XZ		unclaimed						
+?GetParent@Record@NiPick@@QAEPAVNiNode@@XZ		unclaimed						
+?GetPosition@FxWidget@@QBE?AVNiPoint3@@XZ		unclaimed						
+?GetRTTI@FInterfaceAccumulator@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@FxButton@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@FxCheckBox@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@FxDragWidget@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@FxDropDownBox@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@FxScrollbar@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@FxText@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRenderer@NiCamera@@QBEPAVNiRenderer@@XZ		unclaimed						
+?GetResults@NiPick@@QAEAAV?$NiTArray@PAVRecord@NiPick@@@@XZ		unclaimed						
+?GetSize@?$NiTArray@PAVRecord@NiPick@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEIXZ		unclaimed						
+?GetSorter@NiRenderer@@QAEPAVNiAccumulator@@XZ		unclaimed						
+?GetStep@FxScrollbar@@QBEHXZ	103840	match	0.500	14/14				
+?GetStepX@FxDragWidget@@QBEHXZ		unclaimed						
+?GetStepY@FxDragWidget@@QBEHXZ		unclaimed						
+?GetTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetViewFrustum@NiCamera@@QBEABVNiFrustum@@XZ		unclaimed						
+?GetViewPort@NiCamera@@QBEABV?$NiRect@M@@XZ		unclaimed						
+?GetWorldDirection@NiCamera@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetWorldLocation@NiCamera@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetWorldRightVector@NiCamera@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetWorldTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetWorldUpVector@NiCamera@@QBEABVNiPoint3@@XZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?HitTest@FxWidgetManager@@QAEPAVFxWidget@@II@Z	104310	match	0.923	139/145				
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsKeysEqual@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@@@MBE_NPBD0@Z		unclaimed						
+?IsKeysEqual@?$NiTStringTemplateMap@V?$NiTPointerMap@PBDPAVFxWidget@@@@PAVFxWidget@@@@MBE_NPBD0@Z		unclaimed						
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?IsKindOf@NiObject@@SA_NPBVNiRTTI@@PBV1@@Z		unclaimed						
+?Istr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed						
+?KeyToHashIndex@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@@@MBEIPBD@Z		unclaimed						
+?KeyToHashIndex@?$NiTStringTemplateMap@V?$NiTPointerMap@PBDPAVFxWidget@@@@PAVFxWidget@@@@MBEIPBD@Z		unclaimed						
+?LinkObject@FxScrollbar@@UAEXAAVNiStream@@@Z	103c60	identical	1.000	18/18	-FUN_0053bf20 +FUN_00503c60			
+?LoadBinary@FxButton@@UAEXAAVNiStream@@@Z	10c4a0	identical	1.000	12/12				
+?LoadBinary@FxScrollbar@@UAEXAAVNiStream@@@Z	103bc0	identical	1.000	18/18				
+?Lock@NiCriticalSection@@QAEXXZ		unclaimed						
+?NewItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@MAEPAV?$NiTListItem@PAVFxWidgetListener@@@@XZ		unclaimed						
+?NewItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAX@@MAEPAV?$NiTListItem@PAX@@XZ		unclaimed						
+?NewItem@?$NiTPointerMap@PBDPAVFxWidget@@@@UAEPAV?$NiTMapItem@PBDPAVFxWidget@@@@XZ		unclaimed						
+?NiAbs@@YAMM@Z		unclaimed						
+?OnAdded@FxWidget@@UAEXXZ		unclaimed						
+?OnEvent@FxScrollbar@@UAE_NPAVFxWidget@@HHH@Z	103560	match	0.667	148/149				
+?OnKey@FxScrollbar@@UAE_NH_N@Z	1036e0	identical	1.000	30/30				
+?OnMouse@FInterface@@QAE_NIIJ@Z	1025d0	match	0.384	48/51		~-0x4 ~+0xc		
+?OnMouse@FxWidgetManager@@QAE_NIII@Z	1045a0	open	0.354	160/168		+0x4000 +0x1000 +0x2000 ~-0x10 ~-0x20 ~-0x40		
+?OnRemoved@FxWidget@@UAEXXZ		unclaimed						
+?OnTrackClick@FxScrollbar@@AAEXHH@Z	103890	match	0.287	82/92				
+?Ostr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed						
+?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAX@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@@@QAEXXZ		unclaimed						
+?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@@@QAE_NPBD@Z		unclaimed						
+?RemoveHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@QAEPAVFxWidgetListener@@XZ		unclaimed						
+?RemovePos@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@QAEPAVFxWidgetListener@@AAPAX@Z		unclaimed						
+?RemoveTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxWidgetListener@@@@QAEPAVFxWidgetListener@@XZ		unclaimed						
+?RemoveWidget@FxWidgetManager@@QAEXPAVFxWidget@@@Z	104070	inlined	0.451	88/85	+FUN_00504070			
+?Render@FInterface@@QAEXI@Z	102510	open	0.672	59/57		~-0x8	+?$S7	
+?Render@FxWidgetManager@@QAEXI@Z	1041a0	inlined	0.659	85/94	+SetSorter	~+0x4		
+?SaveBinary@FxButton@@UAEXAAVNiStream@@@Z	124500	identical	1.000	13/13				
+?SaveBinary@FxScrollbar@@UAEXAAVNiStream@@@Z	103c00	identical	1.000	31/31				
+?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@@@QAEXPBDPAVFxWidget@@@Z		unclaimed						
+?SetFocus@FxWidgetManager@@QAEXPAVFxWidget@@@Z	1044d0	match	0.462	31/34				
+?SetIntersectType@NiPick@@QAEXW4IntersectType@1@@Z		unclaimed						
+?SetObserveAppCullFlag@NiPick@@QAEX_N@Z		unclaimed						
+?SetScene@NiCamera@@QAEXPAVNiNode@@@Z		unclaimed						
+?SetSorter@NiRenderer@@QAEXPAVNiAccumulator@@@Z		unclaimed						
+?SetStepCount@FxScrollbar@@QAEXH@Z	103730	match	0.216	19/18		~+0x4		
+?SetTarget@NiPick@@QAEXPAVNiAVObject@@@Z		unclaimed						
+?SetTranslate@NiAVObject@@QAEXABVNiPoint3@@@Z		unclaimed						
+?SetValue@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFxWidget@@@@MAEXPAV?$NiTMapItem@PBDPAVFxWidget@@@@PBDPAVFxWidget@@@Z		unclaimed						
+?SetValue@?$NiTStringTemplateMap@V?$NiTPointerMap@PBDPAVFxWidget@@@@PAVFxWidget@@@@MAEXPAV?$NiTMapItem@PBDPAVFxWidget@@@@PBDPAVFxWidget@@@Z		unclaimed						
+?SetViewFrustum@NiCamera@@QAEXABVNiFrustum@@@Z		unclaimed						
+?StepBack@FxScrollbar@@QAEXXZ	1037e0	match	0.654	27/25				
+?StepForward@FxScrollbar@@QAEXXZ	103780	match	0.654	27/25				
+?Unlock@NiCriticalSection@@QAEXXZ		unclaimed						
+?Unused35@FxWidget@@UAEXH@Z		unclaimed						
+?Unused36@FxWidget@@UAEXXZ		unclaimed						
+?Unused37@FxWidget@@UAEXXZ		unclaimed						
+?Update@FInterface@@QAEXM@Z	102660	open	0.684	59/58		~-0x8	+?$S8	
+?Update@FxWidgetManager@@QAEXM@Z	1042a0	match	0.817	34/37		~+0x41		
+?UpdateFocus@FxWidgetManager@@QAEXPAVFxWidget@@I@Z	104530	match	0.676	37/31		~-0x4 ~+0x8		
+?fabs@@YAMM@Z		unclaimed						
+_fabsf		unclaimed						
