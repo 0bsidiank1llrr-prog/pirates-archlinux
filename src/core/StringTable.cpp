@@ -242,6 +242,34 @@ static int LoadCatalogue(const std::string& content,
     return translations->empty() ? STE_BAD_FORMAT : STE_OK;
 }
 
+static int LoadDynamicCatalogue(const String* path,
+                                  std::unordered_map<unsigned int, std::string>* translations) {
+    std::string extraPath(path->m_chars);
+    const size_t separator = extraPath.find_last_of("/\\");
+    const size_t filename = separator == std::string::npos ? 0 : separator + 1;
+    if (_stricmp(extraPath.c_str() + filename, "strings.tsv") != 0) {
+        return STE_OK;
+    }
+    extraPath.replace(filename, std::string::npos, "strings-dynamic.tsv");
+
+    AssetStream extraFile;
+    if (extraFile.Open(extraPath.c_str(), FM_Read, FF_None, FILE_STREAM_BUFFER_SIZE) != 0) {
+        return STE_OK;
+    }
+    const DWORD length = extraFile.GetLength();
+    if (length == 0) {
+        extraFile.Close();
+        return STE_BAD_FORMAT;
+    }
+    std::string content(length, '\0');
+    if (extraFile.Read(content.data(), length) != length) {
+        extraFile.Close();
+        return STE_READ_FAILED;
+    }
+    extraFile.Close();
+    return LoadCatalogue(content, translations);
+}
+
 StringCacheSlot::StringCacheSlot(String text, DWORD lastUsed) : text(text), lastUsed(lastUsed) {
 }
 
@@ -318,6 +346,9 @@ int StringTable::Open(const String* path, bool useBlockCache, bool makeCurrent) 
                         result = STE_READ_FAILED;
                     } else {
                         result = LoadCatalogue(content, &m_translations);
+                        if (result == STE_OK) {
+                            result = LoadDynamicCatalogue(path, &m_translations);
+                        }
                     }
                 }
                 m_isUtf8Catalogue = result == STE_OK;

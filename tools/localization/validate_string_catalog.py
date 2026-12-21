@@ -29,45 +29,44 @@ def parse_hash(value: str, line: int) -> int:
 
 
 def validate_catalogue(path: Path) -> int:
-    with path.open("r", encoding="utf-8-sig", newline="") as stream:
-        reader = csv.DictReader(stream, delimiter="\t")
-        required = {"hash", "source", "translation"}
-        if reader.fieldnames is None or not required.issubset(reader.fieldnames):
-            raise ValueError("catalogue header must contain hash, source and translation columns")
+    paths = [path]
+    dynamic = path.with_name("strings-dynamic.tsv")
+    if path.name == "strings.tsv" and dynamic.is_file():
+        paths.append(dynamic)
 
-        seen: set[int] = set()
-        count = 0
-        for row in reader:
-            source = row.get("source") or ""
-            translation = row.get("translation") or ""
-            if not source and not translation and not (row.get("hash") or ""):
-                continue
-            line = reader.line_num
-            key_hash = parse_hash(row.get("hash") or "", line)
-            if key_hash in seen:
-                raise ValueError(f"line {line}: duplicate hash 0x{key_hash:08X}")
-            seen.add(key_hash)
-
-            if source:
-                encoding = (row.get("source_encoding") or "").strip() or "cp1252"
-                expected = source_hash(source, encoding)
-                if expected != key_hash:
-                    raise ValueError(
-                        f"line {line}: source hashes to 0x{expected:08X}, not 0x{key_hash:08X}"
-                    )
-            for character, replacement in (("—", "-"), ("–", "-"), ("Ё", "Е"), ("ё", "е")):
-                if character in translation:
-                    raise ValueError(
-                        f"line {line}: {character!r} is missing from the Russian bitmap font; "
-                        f"use {replacement!r} instead"
-                    )
-            try:
-                translation.encode("cp1251")
-            except UnicodeEncodeError as error:
-                character = translation[error.start:error.end]
-                raise ValueError(f"line {line}: {character!r} is not supported by CP1251") from error
-            count += 1
-        return count
+    seen: set[int] = set()
+    count = 0
+    for catalogue in paths:
+        with catalogue.open("r", encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream, delimiter="\t")
+            required = {"hash", "source", "translation"}
+            if reader.fieldnames is None or not required.issubset(reader.fieldnames):
+                raise ValueError(f"{catalogue}: catalogue header must contain hash, source and translation columns")
+            for row in reader:
+                source = row.get("source") or ""
+                translation = row.get("translation") or ""
+                if not source and not translation and not (row.get("hash") or ""):
+                    continue
+                line = reader.line_num
+                key_hash = parse_hash(row.get("hash") or "", line)
+                if key_hash in seen:
+                    raise ValueError(f"{catalogue}:{line}: duplicate hash 0x{key_hash:08X}")
+                seen.add(key_hash)
+                if source:
+                    encoding = (row.get("source_encoding") or "").strip() or "cp1252"
+                    expected = source_hash(source, encoding)
+                    if expected != key_hash:
+                        raise ValueError(f"{catalogue}:{line}: source hashes to 0x{expected:08X}, not 0x{key_hash:08X}")
+                for character, replacement in (("—", "-"), ("–", "-"), ("Ё", "Е"), ("ё", "е")):
+                    if character in translation:
+                        raise ValueError(f"{catalogue}:{line}: {character!r} is missing from the Russian bitmap font; use {replacement!r} instead")
+                try:
+                    translation.encode("cp1251")
+                except UnicodeEncodeError as error:
+                    character = translation[error.start:error.end]
+                    raise ValueError(f"{catalogue}:{line}: {character!r} is not supported by CP1251") from error
+                count += 1
+    return count
 
 
 def main() -> int:
@@ -78,7 +77,7 @@ def main() -> int:
         count = validate_catalogue(args.catalogue)
     except (OSError, UnicodeError, ValueError, csv.Error) as error:
         parser.error(str(error))
-    print(f"Validated {count} translation entries in {args.catalogue}")
+    print(f"Validated {count} translation entries across the catalogue files beside {args.catalogue}")
     return 0
 
 

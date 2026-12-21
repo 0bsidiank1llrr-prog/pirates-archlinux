@@ -35,7 +35,7 @@ The columns are:
 
 Curated entries retain their exact source text, including leading spaces, line breaks, trailing spaces and token
 placeholders. Curated translations take precedence over imported 1C rows with the same hash. The merged catalogue
-contains 15,712 unique translations.
+contains 18,386 unique translations.
 
 Validate edits from the project root with:
 
@@ -89,7 +89,7 @@ Both runtime files are placed at the root of `localization/ru/`, not in `lang0/`
 
 ## Current coverage
 
-- 15,712 unique code-embedded translations in the UTF-8 `strings.tsv` catalogue, including the imported Russian 1C corpus and curated runtime strings.
+- 18,386 unique code-embedded translations in the UTF-8 `strings.tsv` catalogue, including the imported Russian 1C corpus and curated runtime strings.
 - The curated keys cover the main and system menus, difficulty and era descriptions, town menus and arrival descriptions, the Hall of Champions, player status and career screens, fleet and trade screens, relations, tavern and governor interactions, duels, land battles, stealth scenes and gameplay messages.
 - All 636 values in the GOG `text.ini` token groups.
 - Russian subtitles for both opening sequences.
@@ -105,3 +105,8 @@ the companion repository's `Assets/ALLFILES/` directory. They override the Engli
 Russian locale is selected. The GOG high-resolution font atlases are not compatible with the 1C glyph maps; the
 runtime therefore skips those generic HD atlases for Russian and uses the matching original 1C textures.
 Russian-specific HD atlases can later be added under `localization/ru/pirates64_assets/fonts/` without affecting English.
+
+
+### Dynamic text entries
+
+In addition to `strings.tsv`, the runtime loads the optional `strings-dynamic.tsv` sidecar into the same lookup table. It contains hashes for strings after Russian `text.ini` token values have been expanded (ship types, nationalities, city types, names, ranks, governor dialogue, crew recruitment, sailing prompts, career statistics, retirement summaries, and map labels). Token values are normalized exactly as the runtime overlay normalizes them before hashing. The localization validator checks both files together and rejects duplicate hashes.
