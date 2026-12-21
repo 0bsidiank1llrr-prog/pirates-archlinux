@@ -544,6 +544,13 @@ Wealth"	"Показать
 10C451BE	"In fact a juicy поселенческий Пинас was seen this morning headed in that direction!
 "	"Оказалось, что превосходный пинас поселения видели сегодня утром плывущим в этом направлении!
 "	cp1251
+10D65F13	"Your courage has impressed the enemy; an eager group of 1 sailors volunteer to join your crew of @__NUM0.
+ Welcome aboard lads.
+ We've got enough men.
+"	"Ваша отвага впечатлила противника. Количество матросов, желающих присоединиться к вашей команде: 1. Численность вашей команды: @__NUM0.
+ Добро пожаловать на борт, ребята.
+ У нас достаточно матросов.
+"	cp1252
 10E6EE65	"The governor's привлекательная daughter enters the room, 'Герцог @PCNAME__MALE0, how nice to see you again.'
 "	"Привлекательная дочь губернатора входит в комнату. 'Герцог @PCNAME__MALE0, как приятно снова видеть вас.'
 "	cp1251
@@ -1730,6 +1737,13 @@ Wealth"	"Показать
 3324E3EF	@CITYNAME__MALE0 is a Бедная французский Столица.	@CITYNAME__MALE0 - бедная французская столица.	cp1251
 333CF6CF	индейский: Майор (1/@__NUM0)	Индейцы: Майор (1/@__NUM0)	cp1251
 33430808	Friendly поселенческий Город	Дружественный город поселения	cp1251
+334DD146	"Your courage has impressed the enemy; an eager group of 1 sailors volunteer to join your crew of 1.
+ Welcome aboard lads.
+ We've got enough men.
+"	"Ваша отвага впечатлила противника. Количество матросов, желающих присоединиться к вашей команде: 1. Численность вашей команды: 1.
+ Добро пожаловать на борт, ребята.
+ У нас достаточно матросов.
+"	cp1252
 33512401	Барк (1 tons)	Барк (1 т)	cp1251
 3359B6BC	Процветающая иезуитский Поселение	Процветающее поселение иезуитов	cp1251
 335C31BD	 голландский Фрегат '@SHIPNAME__FEMALE0'	 Голландский фрегат '@SHIPNAME__FEMALE0'	cp1251
@@ -3512,6 +3526,13 @@ Wealth"	"Показать
 698CC4A0	"As this map will show, the nearest enemy city is the голландский city of @CITYNAME__MALE0, which lies a short distance to the Север.
 "	"Как ясно из этой карты, ближайший вражеский город это голландский порт @CITYNAME__MALE0, который расположен недалеко на севере.
 "	cp1251
+699B0E33	"Your courage has impressed the enemy; an eager group of @__NUM0 sailors volunteer to join your crew of 1.
+ Welcome aboard lads.
+ We've got enough men.
+"	"Ваша отвага впечатлила противника. Количество матросов, желающих присоединиться к вашей команде: @__NUM0. Численность вашей команды: 1.
+ Добро пожаловать на борт, ребята.
+ У нас достаточно матросов.
+"	cp1252
 699CDDDE	"In fact a juicy английский Флагманский галеон was seen this morning headed in that direction!
 "	"Кстати, неплохой английский флагманский галеон видели сегодня утром, и направлялся он как раз в ту сторону!
 "	cp1251
