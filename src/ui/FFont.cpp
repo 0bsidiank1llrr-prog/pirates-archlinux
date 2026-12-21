@@ -12,6 +12,7 @@
 #include <wchar.h>
 
 #include "core/AssetIndex.h"
+#include "core/TextFormat.h"
 #include "core/MathUtil.h"
 #include "game/GameGlobals.h"
 #include "render/Renderer.h"
@@ -190,6 +191,16 @@ static NiSourceTexture* LoadSharperFontTexture(const char* fntName, unsigned int
     if (length < 4 || sizeof(folder) - 1 + length - 4 + sizeof(suffix) > sizeof(path) || madeWidth == 0 ||
         madeHeight == 0) {
         return NULL;
+    }
+    // Russian ships its own .fnt glyph maps and original atlases. Do not pair them with the generic GOG HD
+    // atlases: their glyph positions differ. A Russian HD copy may be installed under the same virtual path in
+    // localization/ru/pirates64_assets/fonts/ when generated.
+    if (g_textFormatter.m_language == LANGUAGE_RUSSIAN) {
+        char localizedPath[512];
+        sprintf(localizedPath, "localization\\ru\\%s%.*s%s", folder, (int)(length - 4), fntName, suffix);
+        if (!DoesPathExist(localizedPath)) {
+            return NULL;
+        }
     }
     sprintf(path, "%s%.*s%s", folder, (int)(length - 4), fntName, suffix);
     if (!AssetExists(path)) {

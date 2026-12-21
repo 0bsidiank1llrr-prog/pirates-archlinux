@@ -42,3 +42,8 @@ expansion, including placeholders such as `@__NUM0`.
 This is a first translation pass, not a complete localization. The encyclopedia, credits, names, and most hard-coded
 interface strings still need translation. The bitmap fonts also need Cyrillic glyphs before all Russian text can
 display correctly.
+
+
+## Russian bitmap fonts
+
+The five bitmap font pairs in this directory are the matching 1C Russian `.fnt` and `.dds` resources, sourced from [pirates-archlinux-rus](https://github.com/knightofflamingsword-beep/pirates-archlinux-rus/tree/main/Assets/ALLFILES). They override the English GOG font assets only when the Russian locale is selected. The GOG high-resolution font atlases are not compatible with the 1C glyph maps; the runtime therefore skips those generic HD atlases for Russian and uses the matching original 1C textures. Russian-specific HD atlases can later be added under `localization/ru/pirates64_assets/fonts/` without affecting English.
