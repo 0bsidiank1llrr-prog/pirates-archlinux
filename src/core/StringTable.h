@@ -70,8 +70,7 @@ enum eStringTableError {
     STE_DUPLICATE_HASH = 16,
 };
 
-// A string table file (STBL): a header, a key-hash index, then fixed-size entries of a length word and the
-// characters.
+// A localization lookup table. Russian translations use a UTF-8 catalogue; other languages can use the original STBL format.
 class StringTable {
 public:
     StringTable();
