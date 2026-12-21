@@ -26228,3 +26228,9 @@ Reconnect it and press <A> to carry on with the controller, or press Enter to ca
 Подключите его снова и нажмите <A>, чтобы продолжить игру с контроллером, или нажмите Enter, чтобы продолжить с клавиатурой и мышью.
 "	cp1252
 17DF6CC2	Upgrade:	Улучшение:	cp1252
+7B3047FD	Controls: WASD	Управление: WASD	cp1252
+F71FD1B3	Controls: Numpad	Управление: цифровой блок	cp1252
+315539E8	Ship Hails: Normal	Сообщения кораблей: стандартно	cp1252
+0AA26304	Ship Hails: Slow	Сообщения кораблей: дольше	cp1252
+3CC7417B	Ship Hails: Slower	Сообщения кораблей: ещё дольше	cp1252
+D5AF7170	Ship Hails: Slowest	Сообщения кораблей: максимально долго	cp1252
