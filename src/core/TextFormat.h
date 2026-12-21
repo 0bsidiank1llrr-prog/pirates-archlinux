@@ -12,7 +12,7 @@ class StringTable;
 
 // ---- The text formatter
 
-// The languages a string table exists for (str_XXX.STR). The game's own numbering.
+// The game's language identifiers, used to select localized resources and translation catalogues.
 enum eLanguage {
     LANGUAGE_DUTCH = 4,
     LANGUAGE_ENGLISH_US = 6,  // the language the text is written in: nothing to translate

@@ -1,5 +1,7 @@
 #include "core/StringTable.h"
 
+#include <NiTArray.h>
+
 #include <stdint.h>
 #include <string.h>
 
