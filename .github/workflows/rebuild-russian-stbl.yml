@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Test catalogue migration tools
-        run: python -m unittest discover -s tools/localization -p 'test_*.py'
+        run: cd tools/localization && python -m unittest test_export_string_catalog
 
       - name: Export legacy translations
         run: |
