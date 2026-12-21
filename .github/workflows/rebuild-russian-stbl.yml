@@ -29,10 +29,10 @@ jobs:
 
       - name: Remove the binary table and obsolete builder
         run: |
-          rm localization/ru/str_RUS.STR
-          rm tools/localization/build_string_table.py
-          rm tools/localization/test_build_string_table.py
-          rm .github/workflows/rebuild-russian-stbl.yml
+          rm -f localization/ru/str_RUS.STR
+          rm -f tools/localization/build_string_table.py
+          rm -f tools/localization/test_build_string_table.py
+          rm -f .github/workflows/rebuild-russian-stbl.yml
 
       - name: Commit UTF-8 catalogue
         run: |
