@@ -1,38 +1,44 @@
 # Russian localization
 
-This folder is the Russian loose-file overlay. Put only translated/replacement files here; the original GOG
-`Assets/` directory remains untouched.
+This directory contains the Russian loose-file overlay. Original GOG assets remain outside this repository.
 
-Mirror the paths requested by the game. The initial text resources go here:
+## Build the text overlay
 
-```text
-localization/ru/
-├── text.ini
-├── lang0/
-│   ├── citynames_enu.txt
-│   ├── credits_enu.txt
-│   ├── location_names_enu.txt
-│   ├── opedia_enu.txt
-│   ├── piratenames_enu.txt
-│   ├── piratesopening1_enu.txt
-│   ├── piratesopening2_enu.txt
-│   └── shipnames_enu.txt
-├── strings.tsv
-└── str_rus.str          # generated; do not edit by hand
+The UTF-8 translation catalogue is in `catalogue.tsv`. It currently translates the game's token values in
+`text.ini` and the subtitles in the two opening sequences. The builder checks every source phrase against the
+extracted GOG version before replacing it, so it will stop rather than silently apply a translation to a different
+source file.
+
+From the project root, run:
+
+```bash
+python tools/localization/build_overlay.py --unpacked /path/to/fpk/unpacked
 ```
 
-The `_enu` suffix is intentional: the GOG game requests these loose resources under their original English filenames.
-The file contents are the translations. Keep filenames lowercase for Linux.
+The `--unpacked` path must contain `Pak1/text.ini` and `lang0/` from the locally extracted GOG assets. The
+builder writes these runtime files into this directory:
 
-Edit `strings.tsv` as UTF-8 with two tab-separated columns, `source` and `translation`. Leave a translation cell
-empty until that entry is translated. Build the binary table with:
+- `text.ini`
+- `lang0/piratesopening1_enu.txt`
+- `lang0/piratesopening2_enu.txt`
+
+Runtime text files are encoded as CP1251, without a UTF-8 BOM. Edit `catalogue.tsv` in UTF-8 and rebuild; do not
+edit the generated files by hand. The game expects the original `_enu` filenames, so those suffixes are intentional.
+
+## String table
+
+Edit `strings.tsv` as UTF-8 with two tab-separated columns, `source` and `translation`. Build the binary table
+with:
 
 ```bash
 python tools/localization/build_string_table.py localization/ru/strings.tsv
 ```
 
-The output is CP1251 and is named `str_rus.str`. The source text must match the exact string seen by the runtime after
-token expansion, including placeholders such as `@__NUM0`.
+The output is `str_rus.str` in CP1251. The source text must match the exact string seen by the runtime after token
+expansion, including placeholders such as `@__NUM0`.
 
-No GOG or third-party localization assets are copied into this repository. The original bitmap fonts still need a
-Cyrillic-capable replacement before every Russian character can be displayed correctly.
+## Remaining work
+
+This is a first translation pass, not a complete localization. The encyclopedia, credits, names, and most hard-coded
+interface strings still need translation. The bitmap fonts also need Cyrillic glyphs before all Russian text can
+display correctly.
