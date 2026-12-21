@@ -1,11 +1,5 @@
-# D3DX 9 for the native build: Wine's d3dx9 (effects, shaders, textures, math) and its shader
-# assembler, compiled as an ordinary static library. HLSL goes through libvkd3d-shader.
-#   wine/   vendored Wine sources (see wine/README), changed as little as practical ("PIRATES:" comments)
-#   port/   what replaces Win32 and the missing pieces: file access, BMP decoding, d3dcompiler's entry
-#           points on vkd3d-shader, the effect (.fx) compiler
-#   test/   d3dx_test
-# Link line for a program using it:  libd3dx.a -lpthread -lm  (libvkd3d-shader is inside libd3dx.a),
-# plus PiratesFopen() from winshim (linux/compat/pirates_crt.h) and the IDirect3D* objects passed in.
+# D3DX 9 for the native build: Wine's d3dx9 source, compiled as a static library.
+# HLSL compilation is provided by Arch's system libvkd3d-shader.
 find_package(FLEX REQUIRED)
 find_package(BISON REQUIRED)
 
@@ -13,7 +7,6 @@ set(D3DX_WINE ${CMAKE_CURRENT_SOURCE_DIR}/wine)
 set(D3DX_GEN ${CMAKE_CURRENT_BINARY_DIR}/generated)
 file(MAKE_DIRECTORY ${D3DX_GEN})
 
-# The asmshader_ prefix comes from the .y and .l files themselves.
 bison_target(d3dx_asmshader_parser ${D3DX_WINE}/d3dcompiler_43/asmshader.y ${D3DX_GEN}/asmshader.tab.c
   DEFINES_FILE ${D3DX_GEN}/asmshader.tab.h)
 flex_target(d3dx_asmshader_lexer ${D3DX_WINE}/d3dcompiler_43/asmshader.l ${D3DX_GEN}/asmshader.yy.c)
@@ -42,65 +35,18 @@ set(D3DX_SOURCES
   port/image_bmp.c
   port/guids.c)
 
-# libvkd3d-shader goes into libd3dx.a itself, as one object. The archive in the build image holds GCC
-# LTO objects, which the game's linker (clang driving ld without GCC's plugin) cannot read, so GCC
-# links it into a single native relocatable object first ("gcc -r"; also fine if the archive were not
-# LTO). Everything but the vkd3d_shader_* API is then made local: the rest are generic names
-# (list, string buffer and byte code helpers) that should not meet other libraries' symbols.
-set(D3DX_VKD3D_OBJECT ${D3DX_GEN}/vkd3d_shader.o)
-set(D3DX_VKD3D_ARCHIVE ${VKD3D_PREFIX}/lib/libvkd3d-shader.a)
-if(APPLE)
-  # ld64: "clang -r -Wl,-all_load" makes the one relocatable object, and nmedit makes the symbols that are not the
-  # vkd3d_shader_* API local (-s takes the list of those to leave global; link_vkd3d_macos.cmake writes it).
-  set(D3DX_VKD3D_EXPORTS ${D3DX_GEN}/vkd3d_shader.exports)
-  add_custom_command(OUTPUT ${D3DX_VKD3D_OBJECT}
-    COMMAND ${CMAKE_COMMAND} -DARCHIVE=${D3DX_VKD3D_ARCHIVE} -DOUT=${D3DX_VKD3D_OBJECT}
-            -DEXPORTS=${D3DX_VKD3D_EXPORTS} -DARCH=${CMAKE_OSX_ARCHITECTURES} -DMIN=${CMAKE_OSX_DEPLOYMENT_TARGET}
-            -P ${CMAKE_CURRENT_SOURCE_DIR}/link_vkd3d_macos.cmake
-    DEPENDS ${D3DX_VKD3D_ARCHIVE} ${CMAKE_CURRENT_SOURCE_DIR}/link_vkd3d_macos.cmake
-    COMMENT "Linking libvkd3d-shader into one object"
-    VERBATIM)
-else()
-  add_custom_command(OUTPUT ${D3DX_VKD3D_OBJECT}
-    COMMAND gcc -r -nostdlib -O2 -fPIC -flinker-output=nolto-rel
-            -Wl,--whole-archive ${D3DX_VKD3D_ARCHIVE} -Wl,--no-whole-archive -o ${D3DX_VKD3D_OBJECT}.tmp.o
-    COMMAND objcopy --wildcard --keep-global-symbol=vkd3d_shader_* ${D3DX_VKD3D_OBJECT}.tmp.o ${D3DX_VKD3D_OBJECT}
-    COMMAND ${CMAKE_COMMAND} -E rm -f ${D3DX_VKD3D_OBJECT}.tmp.o
-    DEPENDS ${D3DX_VKD3D_ARCHIVE}
-    COMMENT "Linking libvkd3d-shader into one object"
-    VERBATIM)
-endif()
-set_source_files_properties(${D3DX_VKD3D_OBJECT} PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)
-if(APPLE AND NOT EXISTS ${D3DX_VKD3D_ARCHIVE})
-  message(WARNING "${D3DX_VKD3D_ARCHIVE} does not exist: libd3dx is built without vkd3d-shader (the link will lack vkd3d_shader_*)")
-  set(D3DX_VKD3D_OBJECT)
-endif()
-
-add_library(d3dx STATIC ${D3DX_SOURCES} ${D3DX_VKD3D_OBJECT})
-# win_compat turns -ffast-math on for the game. Wine's code (NaN handling in the preshader interpreter,
-# float conversions in the pixel format code) is written for IEEE semantics. A per-source option is
-# used because it lands after the usage requirements on the command line; a target option would not.
+add_library(d3dx STATIC ${D3DX_SOURCES})
 set_source_files_properties(${D3DX_SOURCES} PROPERTIES COMPILE_OPTIONS "-fno-fast-math")
 set_target_properties(d3dx PROPERTIES C_STANDARD 17 C_EXTENSIONS ON)
-# Private include directories come before win_compat's: wine/include has this build's wine/debug.h and
-# the list/rbtree headers that the Wine 9.0 SDK package does not ship where "wine/..." finds them.
 target_include_directories(d3dx BEFORE PRIVATE
   ${D3DX_WINE}/include
   ${D3DX_WINE}/d3dx9_36
   ${D3DX_WINE}/d3dcompiler_43
   ${CMAKE_CURRENT_SOURCE_DIR}/port
   ${D3DX_GEN})
-target_include_directories(d3dx SYSTEM PRIVATE ${VKD3D_PREFIX}/include/vkd3d)
-# The d3dx9_43 flavour of Wine's shared d3dx9 source.
 target_compile_definitions(d3dx PRIVATE D3DX_SDK_VERSION=43 D3D_COMPILER_VERSION=43 __WINESRC__ _GNU_SOURCE)
-target_compile_options(d3dx PRIVATE "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/port/d3dx_port.h"
-  -w)
-if(APPLE)
-  # Apple's <wchar.h> poisons the wide C functions in C under 16-bit wchar_t (-fshort-wchar), which breaks
-  # pirates_crt.h's #defines of them (the wide functions are winshim's).
-  target_compile_options(d3dx PRIVATE -U__WCHAR_MAX__)
-endif()
-target_link_libraries(d3dx PRIVATE win_compat)
+target_compile_options(d3dx PRIVATE "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/port/d3dx_port.h" -w)
+target_link_libraries(d3dx PRIVATE win_compat PkgConfig::VKD3D_SHADER)
 target_link_libraries(d3dx INTERFACE pthread m)
 
 add_subdirectory(test)

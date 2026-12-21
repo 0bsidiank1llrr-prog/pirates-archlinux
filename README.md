@@ -1,102 +1,52 @@
-# Sid Meier's Pirates! (2004), rebuilt
+# Sid Meier's Pirates! — Arch Linux
 
-> Note from Pan: apologies for the deluge of slop here, this was a "hands-off" (or in other words, quite vibecoded)
-> project. I've always loved playing Pirates! but the lack of widescreen and clunky controls always drove me mad.
-> Not to speak about the part where I alt-tab and the game crashes randomly, making it a game of twisted Russian
-> Roulette of whether my last battle would get lost and get to reload at the latest arrival ;)
->
-> The good news is that Claude doesn't get tired staring at Assembly, so here we fucking go!
+A native x86-64 Linux rebuild of the 2004 Firaxis game, targeted specifically at Arch Linux. The game uses SDL3 for
+windowing, input and audio, and DXVK Native for Direct3D 9 on Vulkan. It does not use Wine to run.
 
-The 2004 Firaxis remake of Sid Meier's Pirates!, decompiled function by function into C++ and rebuilt as a native
-64-bit Windows game. The reconstruction plays the same as the original; on top of it come the things the original
-gets wrong on a modern PC, each one kept identifiable as a change:
+The original game data is not included. You need a legitimate GOG, Steam or retail installation of Sid Meier's
+Pirates! and its `Assets/` directory.
 
-- **Widescreen at any aspect ratio**, ultrawide included, with the mouse landing where you click, and modern
-  resolutions in the options (the original offers 4:3 only).
-- **Instant alt-tab**: Direct3D 9 runs on Vulkan through [DXVK](https://github.com/doitsujin/dxvk).
-- **WASD controls** as an alternative to the number pad, and **controllers** (Xbox, PlayStation, Switch Pro and most
-  others) with on-screen button prompts.
-- **Fixes for the original's bugs.** Fixes that change how the game plays are on by default and can each be turned
-  off in Options, "Gameplay Fixes...".
-- **Challenge settings**, off by default: Adam Milazzo's Challenge Pack, rebuilt in the game's code.
-- Anisotropic filtering, multi-monitor, a resizable window, Steam presence, crash and freeze reports.
+## Build
 
-`changelog.txt` lists every difference from the original, newest first.
+Install the build dependencies:
 
-## Playing it
+~~~bash
+sudo pacman -S --needed base-devel clang cmake ffmpeg flex bison git glslang ninja pkgconf python sdl3 vkd3d vulkan-headers vulkan-icd-loader wine meson
+~~~
 
-Download `Pirates64.7z` from [Releases](https://github.com/Pannoniae/pirates64/releases) and unpack it into your
-Pirates! folder (the one with `Pirates!.exe` and `Assets`), then run `pirates64.exe`. The original exe beside it
-keeps working, your saves load in both, and nothing of the game's own files is replaced.
+Then build:
 
-You need:
+~~~bash
+./build.sh
+~~~
 
-- **The game.** The GOG, Steam or retail CD version. Its data (`Assets/`) is not in this repository.
-- **A graphics card and driver with Vulkan 1.4**, for DXVK. There is no fallback to Windows' Direct3D 9.
+The executable is created at `build/linux/pirates64`. On the first build the script prepares the Gamebryo source
+tree and downloads and builds the pinned DXVK Native SDL3 backend. Later builds are incremental.
 
-The `README.txt` in the archive covers settings, controls, saves and what to send when it crashes.
+The `wine` package is needed only for Windows SDK headers during compilation. The game itself is a native Linux
+executable and does not launch through Wine. Install the Vulkan driver appropriate for your graphics card.
 
-There are also Linux (x86-64) and macOS (Apple silicon, arm64) builds, which use SDL3 instead of the Windows APIs; how to build
-and run them is in [`linux/README.md`](linux/README.md) and [`macos/README.md`](macos/README.md).
+## Run
 
-## Building it
+The game needs a writable working directory containing the original game's `Assets/` and `custom/` directories,
+plus `pirates64_assets/` and `KeyMap_WASD.ini` from `dist/`. The original game data must remain in your own
+installation; it is not redistributed here.
 
-Needs Visual Studio 2022 or newer with the C++ desktop workload, Python 3.11 or newer, and Git on the `PATH`.
-Everything else is in the repository: the engine's source, the libraries and their DLLs.
+For example, from a directory containing those files:
 
-    python build.py --dev               # Release x64 -> build/msbuild/x64/Release/pirates64.exe
-    python build.py --dev --debug       # Debug
-    python build.py --dev -p Win32      # 32-bit
-    python build.py -b                  # build Release x64 and pack release/Pirates64.7z (needs 7-Zip)
+~~~bash
+/path/to/pirates-archlinux/build/linux/pirates64
+~~~
 
-The first build also builds the engine (Gamebryo 1.2.2, from `third_party/gamebryo-1.2.2/source` with our
-`port.patch`), which takes a few minutes; later builds reuse it.
+You can also set `PIRATES_GAME_DIR` to that directory. Saves are stored under
+`~/.local/share/pirates64/Documents` by default. Set `PIRATES64_DEBUG=1` to print game diagnostics to stderr.
 
-To run or debug what you built, the game needs its data beside the exe. Copy `pirates.user.props.example` to
-`pirates.user.props` and set `PiratesAssetsDir` to a folder holding a **copy** of your install's `Assets` and `custom`
-(the build links them in; the game writes its settings beside them, so not your real install), and `PiratesGameDir`
-for the debugger's working directory.
+See `dist/README.txt` for controls, settings and save locations, and `docs/features/gamepad.md` for controller
+configuration.
 
-## How it was made
+## Project layout
 
-The target is the GOG `Pirates!.exe` (v1.0.2.0, compiled 2007-02-16, MSVC 7.1 with link-time code generation, no
-PDB). Its code is half statically linked libraries, Gamebryo 1.1.2 and D3DX, matched byte for byte and named; the
-other half, the game's own 2,895 functions, is the reconstruction.
-
-Each function in `src/` is tied to its original by a row in `checks/claims/`. The gate (`tools/gate/`) compiles each
-source file with the game's own compiler, Visual C++ .NET 2003, and compares every function with the original,
-instruction by instruction. `python tools/gate/progress.py` gives the current count. The gate is a way to find
-mistakes, not the goal: the goal is that the game behaves the same.
-
-The game shipped against a modified Gamebryo 1.1.2, which exists only as 32-bit libraries. The 64-bit build uses
-Gamebryo 1.2.2 built from source instead, with Firaxis's changes ported into it (`docs/engine_changes.md`).
-
-| path | what |
-|---|---|
-| `src/` | the game, by subsystem (`STYLE.md` says how it is written) |
-| `checks/` | which original function each source function is, and the known exceptions |
-| `tools/` | the analysis (scripted Ghidra, the function map between compiles, the library matcher), the gate, the asset tools, the packager |
-| `third_party/` | Gamebryo 1.2.2 (source), D3DX 9, Miles 9.3, Bink, SDL3, DXVK, Steamworks |
-| `docs/` | the feature designs (`docs/features/`), the engine changes, what earlier Pirates! projects established (`docs/prior/`) |
-| `results/` | the gate's verdicts |
-| `NOTES.md`, `LEDGER.md` | the lab notebook, and the state of things |
-
-The analysis tooling and the matching build (the gate's compiler and the original libraries) read inputs that are
-not in the repository: the game's exe, the VS .NET 2003 discs, the 2003 Platform SDK, the DirectX Summer 2004 SDK
-and the Gamebryo 1.1.2 SDK, all under `artifacts/` (paths in `config.toml`). You only need them to work on the
-reconstruction itself, not to build or play the game.
-
-## Thanks
-
-To **Adam Milazzo** ([adammil.net](http://www.adammil.net)). His annotated IDA database of the game
-(`pirates.idb`) is where this reconstruction started, and many of the names in `src/` are his. The Challenge
-settings (Iron-man careers, slower aging, top pirates who never surrender, a crew that wants paying, the minor-nation
-relations, useful disguises and artifacts, realistic cannonball speed) are his Challenge Pack: the ideas and the
-design are his.
-
-To the other Pirates! projects whose findings are collected in `docs/prior/`: nicolas-found42's
-sid-meiers-pirates, pemfofficial's PEMF, DENYHAX's sidmeierspirates-pvp and twitchplayskh's Pirates-Unbound.
-
-Sid Meier's Pirates! belongs to Firaxis Games and 2K. This is a fan project, not affiliated with them. The
-middleware belongs to its makers: Gamebryo (Gamebase), Miles and Bink (RAD Game Tools), D3DX (Microsoft), DXVK and
-SDL (zlib licence), Steamworks (Valve).
+- `src/`: reconstructed game source.
+- `linux/`: Arch/Linux platform layer, native dependencies and build configuration.
+- `third_party/`: source code used by the engine and compatibility layers.
+- `dist/`: Linux runtime assets and key map; no copyrighted game data.

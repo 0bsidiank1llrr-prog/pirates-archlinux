@@ -1,50 +1,53 @@
-"""Writes build/casefix/: symlinks for headers that the sources include under another letter case than the file
-has on disk (Windows does not care; Linux does). Run after port.py prepare.
+"""Create build/casefix/: aliases for headers included with a different letter case.
+
+Run after the Gamebryo Linux patch has been applied:
 
     python3 linux/tools/casefix.py [extra include dir ...]
 """
-import os, re, subprocess, sys
+
+import os
+import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'build', 'casefix')
 SOURCES = [os.path.join(ROOT, 'build', 'gamebryo', 'src'), os.path.join(ROOT, 'src')]
 HEADER_DIRS = [os.path.join(ROOT, 'linux', 'compat', 'include')] + sys.argv[1:]
 
-have = {}   # lower-case name -> path, for every header the build can reach by a plain name
+have = {}
 for top in SOURCES:
     for dirpath, _, names in os.walk(top):
-        for n in names:
-            if n.lower().endswith(('.h', '.inl')):
-                have.setdefault(n.lower(), os.path.join(dirpath, n))
-for d in HEADER_DIRS:
-    if os.path.isdir(d):
-        for n in os.listdir(d):
-            have.setdefault(n.lower(), os.path.join(d, n))
+        for name in names:
+            if name.lower().endswith(('.h', '.inl')):
+                have.setdefault(name.lower(), os.path.join(dirpath, name))
+for directory in HEADER_DIRS:
+    if os.path.isdir(directory):
+        for name in os.listdir(directory):
+            have.setdefault(name.lower(), os.path.join(directory, name))
 
-# Where the system's own headers are: a name found there is not ours to shadow (macOS: the SDK, not /usr/include).
 SYSTEM_DIRS = ['/usr/include']
-if sys.platform == 'darwin':
-    sdk = subprocess.run(['xcrun', '--show-sdk-path'], capture_output=True, text=True).stdout.strip()
-    if sdk:
-        SYSTEM_DIRS += [sdk + '/usr/include', sdk + '/usr/include/c++/v1']
 
 os.makedirs(OUT, exist_ok=True)
-for n in os.listdir(OUT):
-    os.unlink(os.path.join(OUT, n))
+for name in os.listdir(OUT):
+    os.unlink(os.path.join(OUT, name))
 count = 0
 for top in SOURCES:
     for dirpath, _, names in os.walk(top):
-        for n in names:
-            if not n.lower().endswith(('.h', '.inl', '.cpp')):
+        for name in names:
+            if not name.lower().endswith(('.h', '.inl', '.cpp')):
                 continue
-            text = open(os.path.join(dirpath, n), encoding='latin1').read()
-            for inc in re.findall(r'^[ \t]*#[ \t]*include[ \t]*[<"]([^>"]+)[>"]', text, re.M):
-                if '/' in inc or '\\' in inc:
+            path = os.path.join(dirpath, name)
+            with open(path, encoding='latin1') as source:
+                contents = source.read()
+            for include in re.findall(r'^[ \t]*#[ \t]*include[ \t]*[<"]([^>"]+)[>"]', contents, re.M):
+                if '/' in include or '\\' in include:
                     continue
-                real = have.get(inc.lower())
-                if any(os.path.exists(d + '/' + inc) for d in SYSTEM_DIRS):
+                real = have.get(include.lower())
+                if any(os.path.exists(os.path.join(directory, include)) for directory in SYSTEM_DIRS):
                     continue
-                if real and os.path.basename(real) != inc and not os.path.lexists(os.path.join(OUT, inc)):
-                    os.symlink(real, os.path.join(OUT, inc))
+                link = os.path.join(OUT, include)
+                if real and os.path.basename(real) != include and not os.path.lexists(link):
+                    os.symlink(real, link)
                     count += 1
+
 print('%d case fixes -> %s' % (count, OUT))

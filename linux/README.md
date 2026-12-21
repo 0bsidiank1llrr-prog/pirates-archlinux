@@ -1,66 +1,55 @@
-# The native Linux build
+# Native Arch Linux build
 
-The same `src/` and engine as the Windows x64 build, compiled with clang for x86-64 Linux. No Wine at run time.
-What Windows and its middleware provide is replaced by:
+The native Linux build uses the same game and Gamebryo source as the reconstruction, compiled for x86-64 with Clang.
+SDL3 handles windowing, input and audio; DXVK Native provides Direct3D 9 on Vulkan. Wine is not used to run the game.
 
-| path | stands in for | on |
-|---|---|---|
-| `compat/` | the Microsoft compiler's keywords and C runtime names; `<windows.h>` is Wine's SDK headers (headers only) | glibc |
-| `../src/platform/SdlHost.*` | the window, the event loop, keys, mouse cursor, monitors (user32): the game calls SDL here itself | SDL3 |
-| `winshim/` | the kernel32 / shell32 / winmm calls the game and engine make (files, threads, timers); the program's entry | SDL3 |
-| `d3dx/` | D3DX 9 (`d3dx9_43.dll`) | Wine's d3dx9 sources built natively, vkd3d-shader for HLSL |
-| `miles/` | Miles Sound System (`mss64.dll`): the 52 calls the game makes | a software mixer on an SDL3 audio stream, with an optional software HRTF for headphones |
-| `bink/` | Bink (`binkw64.dll`): the 10 calls the game makes | FFmpeg's Bink decoder |
-| DXVK, built natively | Direct3D 9 (`d3d9x64.dll`) | Vulkan 1.4 |
+## Dependencies
 
-## Building
+On Arch Linux:
 
-Needs docker, Python 3.11 and git. Everything else is in the image.
+~~~bash
+sudo pacman -S --needed base-devel clang cmake ffmpeg flex bison git glslang ninja pkgconf python sdl3 vkd3d vulkan-headers vulkan-icd-loader wine meson
+~~~
 
-    docker build -t pirates64-linux-build linux/docker       # once: clang 20, SDL3, DXVK, vkd3d, FFmpeg
-    python3 tools/gamebryo/port.py prepare                    # once: the engine working copy, build/gamebryo/src
-    python3 linux/tools/enginepatch.py apply                  # once: the engine's Linux changes on top
-    python3 linux/tools/gensources.py                         # the source lists, from the Visual Studio projects
-    docker run --rm -u $(id -u):$(id -g) -v $PWD:$PWD -w $PWD pirates64-linux-build \
-        python3 linux/tools/casefix.py /usr/include/wine/wine/windows    # headers included in another letter case
-    linux/build.sh                                            # -> build/linux/pirates64
-    linux/package/build-appimage.sh [--bundle-game DIR]       # -> release/Pirates64-<build>-x86_64.AppImage
+The `wine` package supplies Windows SDK headers used at compile time only. The executable runs natively and does
+not need Wine. A working Vulkan driver for the GPU is required.
 
-`CMAKE_ARGS=-DPIRATES_ASAN=ON BUILD_DIR=build/linux-asan linux/build.sh` builds with AddressSanitizer.
+## Build
 
-## Running what you built
+From the repository root:
 
-The game runs from the current directory (or `PIRATES_GAME_DIR`), which must hold the original's `Assets` and
-`custom`, plus `pirates64_assets` and `KeyMap_WASD.ini` from `dist/` (links will do), and be writable (`Config.ini`).
-It needs `libSDL3.so.0` and `libdxvk_d3d9.so.0` from the image's `/opt/deps/lib` in `build/linux/lib`.
-Saves are in `$PIRATES64_DOCUMENTS/My Games/<folder name>/` (default `~/.local/share/pirates64/Documents`).
-`PIRATES64_DEBUG=1` sends the game's debug output to stderr. `/headlesstest /script=<file>` works as on Windows.
+~~~bash
+./build.sh
+~~~
 
-Controllers are read through SDL on both platforms; what each button does, the options and their `Config.ini` keys
-are in `docs/features/gamepad.md` and `dist/README.txt`. Linux-only: a Steam Deck (or a pad Steam Input presents)
-gets the Deck's glyphs, and at a name field the game asks Steam for its on-screen keyboard (`SteamKeyboard = 0` in
-`[Modern]` turns that off). Setting up the AppImage on a Deck is in `README-steamdeck.md`, which the AppImage also
-prints with `--steamdeck`.
+This prepares the Gamebryo working tree and applies the Linux patch, regenerates the source list and case-correct
+header links, builds DXVK Native SDL3 v3.2.1 once, then builds the game with CMake and Ninja. No Docker or separate
+build environment is involved.
 
-## What differs from the Windows build
+Output: `build/linux/pirates64`.
 
-- Source changes are under `#if defined(PIRATES_LINUX)`, in most places together with `|| defined(PIRATES_MACOS)` because the macOS build shares them: the window, the message loops and the monitors in
-  `platform/Application.cpp` and `WinMain.cpp` are written on SDL there, and each user32 call elsewhere (key
-  state, cursor, window geometry) has its `platform/SdlHost.h` counterpart beside it (`linux/tools/sdlcalls.py`
-  did the single-call sites). The game's input vocabulary stays Windows' (WM_ message numbers, VK_ key codes:
-  `KeyMap.ini` is written in them); SdlHost turns SDL's events into it. The rest are a handful: records through
-  `...` in the text formatter, the image bounds in `IsStaticSceneModel`, SDL's shutdown in `Gamepad.cpp` or are plain portability fixes that compile the same on Windows (`va_copy`, `LONG` for an
-  interlocked counter, two missing includes, an `i64` suffix).
-- A few things SDL has no call for stay on POSIX inside `winshim/`, each marked there: truncating a file, creating one
-  exclusively, mapping the archives (`mmap`), the single-instance lock file, `chdir`, and `/proc/self/exe`.
-- `cpu_gate.cpp` and `CrashHandler.cpp` are not built (`winshim/cpucheck.cpp` is the Linux AVX2 and FMA check, a constructor that shows a message box and exits): a crash prints a stack to stderr, there is no hang watchdog
-  and no minidump.
-- No Steam presence, no file type registration, no shortcuts (the Windows shell's).
-- 3D sound is this project's stereo panner, not Miles's; movies' sound is a voice of the same mixer. With `HeadphoneAudio`
-  (`[Modern]` in `Config.ini`, or Options, Audio Settings, "3D Headphone Audio": Off / On) 1 or 2, positioned sounds are
-  instead rendered by a software HRTF (SADIE II subject D1, the University of York's dummy-head measurements, Apache 2.0;
-  `miles/src/hrtf.cpp`) from their direction, height included, for headphones: front/back and height cues, still plain
-  stereo for music, the interface and movies. It applies at the next start, is off by default, and is cheap (about 1.4 per cent of a core
-  for 32 moving voices on an Apple M-series chip; not measured on a Deck); with a muted SDL audio driver it stays off. No reverb or head tracking on it. Details:
-  `docs/features/headphone_audio.md`.
-- The number pad is the arrow block, as on Windows with Num Lock off (Num Lock is not consulted; its digits only type into text fields), and the animated wait cursor is the system's.
+Useful overrides:
+
+~~~bash
+BUILD_DIR=build/linux-asan CMAKE_ARGS=-DPIRATES_ASAN=ON ./build.sh
+WINE_INCLUDE=/custom/wine/windows ./build.sh
+~~~
+
+The first invocation needs network access to clone the pinned DXVK source and its submodules. Build products and
+the DXVK checkout are kept under `build/`.
+
+## Running
+
+Run the executable with a working directory containing the original game's `Assets/` and `custom/` directories,
+plus `pirates64_assets/` and `KeyMap_WASD.ini` from `dist/`. The directory must be writable because the game
+creates `Config.ini` there.
+
+~~~bash
+PIRATES_GAME_DIR=/path/to/game-data build/linux/pirates64
+~~~
+
+Saves are stored under `$PIRATES64_DOCUMENTS/My Games/<folder name>/`, defaulting to
+`~/.local/share/pirates64/Documents`. Set `PIRATES64_DEBUG=1` to send diagnostics to stderr.
+
+Controllers are handled by SDL3. Button mappings and options are documented in `docs/features/gamepad.md` and
+`dist/README.txt`.
