@@ -56,8 +56,9 @@ their `lang0/` path.
 
 The current Russian locale lives in `localization/ru/`. The GOG build requests external resources using the original
 `_ENU` filenames. Name lists, the encyclopedia and credits are looked up at the locale root (for example,
-`CityNames_ENU.txt` and `opedia_enu.txt`); opening-movie subtitles are read from `lang0/`. The compiled Russian
-string table is also at the locale root and must keep the exact case-sensitive filename `str_RUS.STR`.
+`CityNames_ENU.txt`, `opedia_ENU.txt` and `Credits_ENU.txt`); opening-movie subtitles are read from `lang0/`.
+The compiled Russian string table is also at the locale root and must keep the exact case-sensitive filename
+`str_RUS.STR`.
 
 The game's code-embedded strings use a separate STBL table. Edit the UTF-8 tab-separated
 `localization/ru/strings.tsv` catalogue. To rebuild the full table from the Russian 1C string corpus, pass the
@@ -85,9 +86,18 @@ The tool checks the GOG and 1C section layout and entry counts before writing th
 CP1251. It produces `CityNames_ENU.txt`, `Location_Names_ENU.txt`, `ShipNames_ENU.txt` and
 `PirateNames_ENU.txt`.
 
-The Russian locale currently includes the imported string-table corpus, all 636 token values, opening subtitles,
-the four name lists and matching 1C Cyrillic bitmap font replacements. The credits and encyclopedia files are the
-next standalone resources to be added.
+Build the Russian Pirateopedia and credits from the 1C source files with:
+
+```bash
+python tools/localization/build_long_text.py --one-c-source /path/to/pirates-archlinux-rus/Assets/ALLFILES
+```
+
+The tool writes `opedia_ENU.txt` and `Credits_ENU.txt` at the locale root. It converts the UTF-8 source to
+CP1251, removes the BOM, normalizes Ё/ё to Е/е for the supplied bitmap fonts and checks the article links and
+credits formatting directives.
+
+The Russian locale includes the imported string-table corpus, all 636 token values, opening subtitles, the four
+name lists, the Pirateopedia, credits and matching 1C Cyrillic bitmap font replacements.
 
 ## Project layout
 

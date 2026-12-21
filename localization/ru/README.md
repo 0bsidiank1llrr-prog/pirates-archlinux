@@ -66,6 +66,23 @@ files at the root of `localization/ru/`, matching the paths requested by the gam
 - `ShipNames_ENU.txt`
 - `PirateNames_ENU.txt`
 
+## Pirateopedia and credits
+
+The companion 1C repository supplies the complete Russian `opedia_enu.txt` and `credits_enu.txt` resources
+under `Assets/ALLFILES/`. Build them from the project root with:
+
+```bash
+python tools/localization/build_long_text.py --one-c-source /path/to/pirates-archlinux-rus/Assets/ALLFILES
+```
+
+The builder checks the Pirateopedia's article markers and inline links, as well as the credits formatting
+directives consumed by the game. It removes the UTF-8 BOM, converts the text to CP1251 and normalizes Ё/ё to Е/е
+for the supplied bitmap fonts. Unsupported accented Latin letters in credits are reduced to their base Latin letter
+so names remain readable in the game's narrow-text renderer. The Russian Pirateopedia also includes the 1C
+artillery article, which is an additional entry compared with the extracted GOG text.
+
+Both runtime files are placed at the root of `localization/ru/`, not in `lang0/`.
+
 ## Current coverage
 
 - 12,855 hard-coded strings in `str_RUS.STR`, including the main-menu title and options.
@@ -73,7 +90,7 @@ files at the root of `localization/ru/`, matching the paths requested by the gam
 - Russian subtitles for both opening sequences.
 - 47 city names, 140 location names, 618 ship names and 82 pirate names.
 
-The standalone `credits_enu.txt` and `opedia_enu.txt` resources are the next localization stage.
+- The Russian Pirateopedia and credits.
 
 ## Russian bitmap fonts
 
