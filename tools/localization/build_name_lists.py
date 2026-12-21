@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -47,7 +48,10 @@ def structure(text: str, resource: str) -> list[tuple[str, str]]:
 
 
 def encode_runtime_text(text: str, resource: str) -> bytes:
-    """Encode narrow game text as CP1251; the 1C bitmap fonts use Е instead of Ё."""
+    """Encode CP1251 text, removing 1C-only markup and normalizing Ё for game fonts."""
+    # The 1C files mark some title-case fragments as ^U[text]. The game parser
+    # does not understand that markup in name records, so keep only the visible text.
+    text = re.sub(r"\^U\[([^\]]+)\]", r"\1", text)
     text = text.replace("Ё", "Е").replace("ё", "е")
     try:
         return text.encode("cp1251")

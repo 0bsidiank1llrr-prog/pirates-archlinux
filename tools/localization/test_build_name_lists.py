@@ -91,6 +91,18 @@ class NameListBuilderTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "M/F/N"):
                 build_name_lists(gog, one_c, root / "output")
 
+    def test_strips_1c_uppercase_markup_from_names(self):
+        from build_name_lists import encode_runtime_text
+
+        result = encode_runtime_text(
+            "^U[Сент]-Киттс, M; ^U[Пор]-^U[де]-Пэ, M",
+            "citynames_enu.txt",
+        )
+        self.assertEqual(
+            result.decode("cp1251"),
+            "Сент-Киттс, M; Пор-де-Пэ, M",
+        )
+
     def test_rejects_characters_outside_cp1251(self):
         from build_name_lists import encode_runtime_text
 

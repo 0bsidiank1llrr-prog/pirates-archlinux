@@ -57,9 +57,10 @@ python tools/localization/build_name_lists.py \
 
 The builder compares the line and section layout against the GOG originals in `fpk/unpacked/lang0/`, including
 section labels and entry counts. It validates that the localized lists have valid M/F/N gender markers without
-forcing Russian names to keep the grammatical gender of their English originals. It then converts the UTF-8 1C
-files to CP1251, removes the UTF-8 BOM and normalizes Ё/ё to Е/е for the supplied bitmap fonts. It writes these
-files at the root of `localization/ru/`, matching the paths requested by the game:
+forcing Russian names to keep the grammatical gender of their English originals. It removes the 1C-only
+`^U[...]` markup (which the game does not parse in name records), converts the UTF-8 files to CP1251, removes
+the UTF-8 BOM and normalizes Ё/ё to Е/е for the supplied bitmap fonts. It writes these files at the root of
+`localization/ru/`, matching the paths requested by the game:
 
 - `CityNames_ENU.txt`
 - `Location_Names_ENU.txt`
