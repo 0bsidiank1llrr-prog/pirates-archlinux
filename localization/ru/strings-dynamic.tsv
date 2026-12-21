@@ -9952,7 +9952,7 @@ D76014CC	"As this map will show, the nearest enemy city is the голландс�
 "	cp1251
 D764BCD9	@CITYNAME__MALE0 is a Богатая поселенческий Деревня.	@CITYNAME__MALE0 - богатая поселенческая деревня.	cp1251
 D7729184	"I trust you will tend to the Бриг '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
-"	"Я доверяю вам управление бригом '$1', который должен доставить мирный договор в @CITYNAME__FEMALE1.
+"	"Я доверяю вам управление бригом '@SHIPNAME__FEMALE0', который должен доставить мирный договор в @CITYNAME__FEMALE1.
 "	cp1251
 D7729693	" I believe she's пиратский Флагманский галеон bound for @CITYNAME0', the barmaid whispers.
 "	" Судно под пиратским флагом типа Флагманский галеон направляется в @CITYNAME0, - шепчет служанка.
@@ -11444,7 +11444,7 @@ F7BC4CC7	"In fact a juicy индейский Военный шлюп was seen th
 F7C2E79E	Press keypad '5' to attack английский Галеон с сокровищами	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать английский галеон с сокровищами.	cp1251
 F7E4125D	@CITYNAME0 is a Скромная поселенческий Порт.	@CITYNAME0 - скромный поселенческий порт.	cp1251
 F7E62131	"I trust you will tend to the Бригантина '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
-"	"Я надеюсь, что вы присмотрите за бригантиной $1, которая должна доставить ультиматум в город @CITYNAME__FEMALE1.
+"	"Я надеюсь, что вы присмотрите за бригантиной '@SHIPNAME__FEMALE0', которая должна доставить ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 F7F4A1E6	 английский Боевой галеон '@SHIPNAME0'	 Английский боевой галеон '@SHIPNAME0'	cp1251
 F7F7B696	Press <X> to attack французский Военный бриг	Нажмите <X>, чтобы атаковать французский военный бриг.	cp1251
