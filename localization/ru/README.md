@@ -25,25 +25,33 @@ builder writes these runtime files into this directory:
 Runtime text files are encoded as CP1251, without a UTF-8 BOM. Edit `catalogue.tsv` in UTF-8 and rebuild; do not
 edit the generated files by hand. The game expects the original `_enu` filenames, so those suffixes are intentional.
 
-## String table
+## Main menu and code-embedded strings
 
-Edit `strings.tsv` as UTF-8 with two tab-separated columns, `source` and `translation`. Build the binary table
-with:
+The main-menu title and its complete list of options are hard-coded in the game and translated through a separate
+STBL string table. The UTF-8 TSV catalogue is `strings.tsv`; each source must match the exact runtime text,
+including leading spaces, newlines and trailing newlines.
+
+Build the table from the project root:
 
 ```bash
 python tools/localization/build_string_table.py localization/ru/strings.tsv
 ```
 
-The output is `str_rus.str` in CP1251. The source text must match the exact string seen by the runtime after token
-expansion, including placeholders such as `@__NUM0`.
+This creates `localization/ru/str_RUS.STR`, the exact filename requested by the game. Translation values are stored
+in CP1251. Keep the table in the root of `localization/ru/`, not under `lang0/`. Add further hard-coded interface
+strings to `strings.tsv` as localization continues.
 
-## Remaining work
+## Current coverage
 
-This is a first translation pass, not a complete localization. The encyclopedia, credits, names, and most hard-coded
-interface strings still need translation. The bitmap fonts also need Cyrillic glyphs before all Russian text can
-display correctly.
-
+The string table currently translates the main-menu title and all seven main-menu options. Other hard-coded screens,
+credits, encyclopedia text and names still need translation. The separate `text.ini` catalogue covers token values,
+and the two opening subtitle files are localized.
 
 ## Russian bitmap fonts
 
-The five bitmap font pairs in this directory are the matching 1C Russian `.fnt` and `.dds` resources, sourced from [pirates-archlinux-rus](https://github.com/knightofflamingsword-beep/pirates-archlinux-rus/tree/main/Assets/ALLFILES). They override the English GOG font assets only when the Russian locale is selected. The GOG high-resolution font atlases are not compatible with the 1C glyph maps; the runtime therefore skips those generic HD atlases for Russian and uses the matching original 1C textures. Russian-specific HD atlases can later be added under `localization/ru/pirates64_assets/fonts/` without affecting English.
+The five bitmap font pairs in this directory are the matching 1C Russian `.fnt` and `.dds` resources, sourced from
+[pirates-archlinux-rus](https://github.com/knightofflamingsword-beep/pirates-archlinux-rus/tree/main/Assets/ALLFILES).
+They override the English GOG font assets only when the Russian locale is selected. The GOG high-resolution font
+atlases are not compatible with the 1C glyph maps; the runtime therefore skips those generic HD atlases for Russian
+and uses the matching original 1C textures. Russian-specific HD atlases can later be added under
+`localization/ru/pirates64_assets/fonts/` without affecting English.

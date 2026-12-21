@@ -55,25 +55,27 @@ The folder mirrors the resource paths the game requests: for example, `text.ini`
 under `lang0/`.
 
 The current Russian locale lives in `localization/ru/`. The GOG build requests its external text resources using the
-original `_enu` filenames, so Russian copies keep those filenames (for example, `lang0/opedia_enu.txt`). Keep paths
-and filenames lowercase for the case-sensitive Linux filesystem. Other locale folders use these tags: `en`,
-`en-gb`, `en-ca`, `de`, `fr`, `it`, `nl`, `pt`, `pt-br` and `es`.
+original `_enu` filenames, so Russian copies keep those names (for example, `lang0/opedia_enu.txt`). These loose
+resource paths use lowercase filenames. The compiled Russian string table is the exception: the game requests the
+exact case-sensitive filename `str_RUS.STR` from the root of the locale folder. Other locale tags are `en`, `en-gb`,
+`en-ca`, `de`, `fr`, `it`, `nl`, `pt`, `pt-br` and `es`.
 
 The game's code-embedded strings use a separate STBL table. Edit the UTF-8 tab-separated
-`localization/ru/strings.tsv` catalogue and build `str_rus.str` with:
+`localization/ru/strings.tsv` catalogue and build `str_RUS.STR` with:
 
 ```bash
 python tools/localization/build_string_table.py localization/ru/strings.tsv
 ```
 
-The source column must exactly match the string after the game's token expansion (including numbered placeholders).
-The tool hashes source text using the same byte-wise algorithm as the game and writes Russian translations as CP1251.
+The source column must exactly match the string after the game's token expansion, including spaces, line breaks and
+numbered placeholders. The tool uses the game's byte-wise source hash and writes Russian translations as CP1251.
 For another language, pass its three-letter table tag, numeric language ID and target encoding; for example,
-`--language-tag fra --language-id 13 --translation-encoding cp1252`.
+`--language-tag FRA --language-id 13 --translation-encoding cp1252`.
 
-The repository does not ship GOG game data or a completed translation. The Russian folder contains the catalogue
-template only. Cyrillic bitmap font replacements are a separate remaining task: the original GOG font atlases do not
-provide the full Russian glyph set, so a replacement `.fnt`/texture pair still needs to be generated and tested.
+The repository does not ship GOG game data or a completed translation. The Russian folder includes an initial
+translated string table, token catalogue, opening subtitles and matching 1C Cyrillic bitmap font replacements.
+The current string table covers only the main-menu title and options; other hard-coded interface text, credits,
+encyclopedia content and names remain to be translated.
 
 ## Project layout
 

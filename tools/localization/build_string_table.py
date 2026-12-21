@@ -105,13 +105,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("catalogue", type=Path, help="UTF-8 TSV with source and translation columns")
     parser.add_argument("-o", "--output", type=Path, help="output STBL path")
-    parser.add_argument("--language-tag", default="rus", help="three-letter output filename tag (default: rus)")
+    parser.add_argument("--language-tag", default="RUS", help="three-letter output filename tag (default: RUS)")
     parser.add_argument("--language-id", type=int, default=25, help="game language ID stored in the STBL header")
     parser.add_argument("--source-encoding", default="cp1252", help="encoding used for source-string hashing")
     parser.add_argument("--translation-encoding", default="cp1251", help="encoding used for translated strings")
     args = parser.parse_args()
 
-    output = args.output or args.catalogue.with_name(f"str_{args.language_tag.lower()}.str")
+    output = args.output or args.catalogue.with_name(f"str_{args.language_tag.upper()}.STR")
     try:
         entries = read_catalog(args.catalogue)
         result = build_table(
