@@ -911,7 +911,7 @@ void WideString::Format(const wchar_t* format, ...) {
     va_end(args);
 }
 
-// As String::FormatV. Narrow characters and strings in the arguments are converted in the "C" locale.
+// As String::FormatV. Narrow arguments use Windows-1251; numeric formatting uses the "C" locale.
 template <>
 void WideString::FormatV(const wchar_t* format, va_list args) {
     va_list argsSave;
