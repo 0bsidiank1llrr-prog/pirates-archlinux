@@ -28,7 +28,7 @@ def source_hash(source: str, encoding: str = "cp1252") -> int:
     return value
 
 
-def read_catalog(path: Path) -> list[tuple[str, str]]:
+def read_catalog(path: Path) -> list[tuple[str, str] | tuple[str, str, str]]:
     """Read source/translation rows from a UTF-8 TSV file."""
     with path.open("r", encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream, delimiter="\t")
@@ -44,7 +44,11 @@ def read_catalog(path: Path) -> list[tuple[str, str]]:
                 continue
             if not source:
                 raise ValueError(f"line {reader.line_num}: translation has no source text")
-            entries.append((source, translation))
+            source_encoding = (row.get("source_encoding") or "").strip()
+            if source_encoding:
+                entries.append((source, translation, source_encoding))
+            else:
+                entries.append((source, translation))
         return entries
 
 
@@ -111,7 +115,7 @@ def read_base_table(data: bytes) -> dict[int, bytes]:
 
 
 def build_table(
-    entries: list[tuple[str, str]],
+    entries: list[tuple[str, str] | tuple[str, str, str]],
     language_id: int = 25,
     source_encoding: str = "cp1252",
     translation_encoding: str = "cp1251",
@@ -123,18 +127,27 @@ def build_table(
 
     rows_by_hash = read_base_table(base_table) if base_table is not None else {}
     seen: dict[int, str] = {}
-    for source, translation in entries:
+    for entry in entries:
+        if len(entry) == 2:
+            source, translation = entry
+            row_source_encoding = source_encoding
+        elif len(entry) == 3:
+            source, translation, row_source_encoding = entry
+            row_source_encoding = row_source_encoding or source_encoding
+        else:
+            raise ValueError("each catalogue row must contain source, translation and optional source encoding")
+
         if not source:
             raise ValueError("source text cannot be empty")
 
-        source_bytes = source.encode(source_encoding)
+        source_bytes = source.encode(row_source_encoding)
         text_bytes = translation.encode(translation_encoding)
-        if b"\\0" in source_bytes or b"\\0" in text_bytes:
+        if b"\0" in source_bytes or b"\0" in text_bytes:
             raise ValueError("source and translation strings cannot contain NUL bytes")
         if len(text_bytes) > INT32_MAX:
             raise ValueError("a translation is too long for the game's string reader")
 
-        key = source_hash(source, source_encoding)
+        key = source_hash(source, row_source_encoding)
         previous = seen.get(key)
         if previous is not None:
             raise ValueError(
@@ -156,7 +169,7 @@ def build_table(
         index.extend(INDEX_ENTRY.pack(key, entry_index))
         data.extend(ENTRY_LENGTH.pack(len(text)))
         data.extend(text)
-        data.extend(b"\\0" * (entry_size - len(text)))
+        data.extend(b"\0" * (entry_size - len(text)))
 
     header = HEADER.pack(b"STBL", 1, language_id, 0, count, entry_size, index_size)
     result = header + bytes(index) + bytes(data)
