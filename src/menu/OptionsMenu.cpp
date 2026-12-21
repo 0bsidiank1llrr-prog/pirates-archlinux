@@ -1433,8 +1433,14 @@ void RunOptionsPage(bool filesEnabled)
 #endif
         if (first == OPT_MAIN_FIRST) {
             String version;
-            version.Format(g_app.m_version.major < 1 ? "Beta Version %s\n" : "Version %s\n",
-                           g_versionText.m_chars);
+            const char* versionFormat = g_app.m_version.major < 1
+                                            ? (g_textFormatter.m_language == LANGUAGE_RUSSIAN
+                                                   ? "Бета-версия %s\n"
+                                                   : "Beta Version %s\n")
+                                            : (g_textFormatter.m_language == LANGUAGE_RUSSIAN
+                                                   ? "Версия %s\n"
+                                                   : "Version %s\n");
+            version.Format(versionFormat, g_versionText.m_chars);
             g_hudTextSize = 50;
 #ifdef PIRATES_MODERN
             // In the pause menu the pad's legend is drawn where the version is, bottom right over the tabs (the tab

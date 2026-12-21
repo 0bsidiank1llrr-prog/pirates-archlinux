@@ -98,6 +98,12 @@ Both runtime files are placed at the root of `localization/ru/`, not in `lang0/`
 
 The source review covers the code-defined text paths listed above. A final play-through is still needed to catch text that may be supplied by other game assets or only shown in less common situations.
 
+## Pause menu map background
+
+The Russian pause-menu backdrop is supplied as `pauseMenuBG.dds`, sourced from the companion
+`pirates-archlinux-rus/Assets/ALLFILES/pausemenubg.dds` resource. It overrides the original menu background
+through the Russian loose-file overlay, including the map's geographic labels.
+
 ## Russian bitmap fonts
 
 The five bitmap font pairs in this directory are the matching 1C Russian `.fnt` and `.dds` resources, sourced from
