@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Merge a legacy STBL table into the editable UTF-8 translation catalogue."""
+"""One-time importer for moving legacy STBL translations into the editable UTF-8 catalogue."""
 
 from __future__ import annotations
 

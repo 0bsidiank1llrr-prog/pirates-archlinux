@@ -1,6 +1,9 @@
 name: Import Russian translations into UTF-8 catalogue
 
 on:
+  push:
+    paths:
+      - tools/localization/export_string_catalog.py
   workflow_dispatch:
 
 permissions:
