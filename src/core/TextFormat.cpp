@@ -156,6 +156,9 @@ void TextFormatter::SelectDefaultLanguage(bool useBlockCache) {
     case LANG_ITALIAN:
         language = LANGUAGE_ITALIAN;
         break;
+    case LANG_RUSSIAN:
+        language = LANGUAGE_RUSSIAN;
+        break;
     case LANG_DUTCH:
         language = LANGUAGE_DUTCH;
         break;
@@ -204,6 +207,9 @@ void TextFormatter::GetStringTableName(int language, String* name) {
     case LANGUAGE_ENGLISH_CANADA:
         *name = "str_ENC.STR";
         return;
+    case LANGUAGE_RUSSIAN:
+        *name = "str_ENC.STR";
+        return;
     case LANGUAGE_FRENCH:
         *name = "str_FRA.STR";
         return;
@@ -240,6 +246,9 @@ String TextFormatter::GetLanguageCode() {
         break;
     case LANGUAGE_ENGLISH_CANADA:
         code = "enc";
+        break;
+    case LANGUAGE_RUSSIAN:
+        code = "enc";  // 1C's localized resource suffix.
         break;
     case LANGUAGE_FRENCH:
         code = "fra";

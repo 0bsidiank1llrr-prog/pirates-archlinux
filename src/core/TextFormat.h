@@ -22,6 +22,7 @@ enum eLanguage {
     LANGUAGE_FRENCH = 13,
     LANGUAGE_GERMAN = 17,
     LANGUAGE_ITALIAN = 23,
+    LANGUAGE_RUSSIAN = 25,  // The 1C localization stores its strings in str_ENC.STR.
     LANGUAGE_PORTUGUESE = 30,
     LANGUAGE_PORTUGUESE_BRAZIL = 31,
     LANGUAGE_SPANISH = 36,
