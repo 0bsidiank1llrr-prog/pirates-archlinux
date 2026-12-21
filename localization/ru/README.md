@@ -44,14 +44,36 @@ this port. Russian text is kept in CP1251. Curated TSV translations override an 
 When no `--base-table` is supplied, the builder reuses an existing output table so a normal rebuild does not discard
 the imported corpus.
 
+## City, village, ship and pirate names
+
+The four Russian name lists are supplied by the companion 1C repository under `Assets/ALLFILES/`. Build them
+from the project root with:
+
+```bash
+python tools/localization/build_name_lists.py \
+  --gog-unpacked /path/to/fpk/unpacked \
+  --one-c-source /path/to/pirates-archlinux-rus/Assets/ALLFILES
+```
+
+The builder compares the line and section layout against the GOG originals in `fpk/unpacked/lang0/`, including
+section labels and entry counts. It validates that the localized lists have valid M/F/N gender markers without
+forcing Russian names to keep the grammatical gender of their English originals. It then converts the UTF-8 1C
+files to CP1251, removes the UTF-8 BOM and normalizes Ё/ё to Е/е for the supplied bitmap fonts. It writes these
+files at the root of `localization/ru/`, matching the paths requested by the game:
+
+- `CityNames_ENU.txt`
+- `Location_Names_ENU.txt`
+- `ShipNames_ENU.txt`
+- `PirateNames_ENU.txt`
+
 ## Current coverage
 
 - 12,855 hard-coded strings in `str_RUS.STR`, including the main-menu title and options.
 - All 636 values in the GOG `text.ini` token groups.
 - Russian subtitles for both opening sequences.
+- 47 city names, 140 location names, 618 ship names and 82 pirate names.
 
-The standalone `credits_enu.txt`, `opedia_enu.txt`, city/location/pirate/ship name lists and remaining visual
-assets are separate resources. They are the next localization stage.
+The standalone `credits_enu.txt` and `opedia_enu.txt` resources are the next localization stage.
 
 ## Russian bitmap fonts
 

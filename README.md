@@ -51,13 +51,13 @@ configuration.
 
 Language files are loaded as loose-file overlays from `localization/<tag>/`. The overlay is mounted ahead of the
 original `Assets/` index, so a translated file replaces the matching game resource without modifying an FPK archive.
-The folder mirrors the resource paths the game requests: for example, `text.ini` at its root and external name lists
-under `lang0/`.
+Files are placed at the locale root when the game requests a root-level resource; opening-movie subtitle files keep
+their `lang0/` path.
 
-The current Russian locale lives in `localization/ru/`. The GOG build requests its external text resources using the
-original `_enu` filenames, so Russian copies keep those names (for example, `lang0/opedia_enu.txt`). The compiled
-Russian string table is the exception: the game requests the exact case-sensitive filename `str_RUS.STR` from the
-root of the locale folder.
+The current Russian locale lives in `localization/ru/`. The GOG build requests external resources using the original
+`_ENU` filenames. Name lists, the encyclopedia and credits are looked up at the locale root (for example,
+`CityNames_ENU.txt` and `opedia_enu.txt`); opening-movie subtitles are read from `lang0/`. The compiled Russian
+string table is also at the locale root and must keep the exact case-sensitive filename `str_RUS.STR`.
 
 The game's code-embedded strings use a separate STBL table. Edit the UTF-8 tab-separated
 `localization/ru/strings.tsv` catalogue. To rebuild the full table from the Russian 1C string corpus, pass the
@@ -73,13 +73,25 @@ The builder imports only translated rows from the sparse 1C table, then merges t
 imported translations even when `--base-table` is omitted. The output uses the language ID expected by this port
 and stores Russian text as CP1251.
 
-The Russian locale currently includes the imported string-table corpus, a complete catalogue for the 636 token
-values, opening subtitles and matching 1C Cyrillic bitmap font replacements. Some standalone resources—such as the
-credits, encyclopedia and name lists—are being added separately.
+Build the four translated name lists against the locally extracted GOG files and the companion 1C assets:
+
+```bash
+python tools/localization/build_name_lists.py \
+  --gog-unpacked /path/to/fpk/unpacked \
+  --one-c-source /path/to/pirates-archlinux-rus/Assets/ALLFILES
+```
+
+The tool checks the GOG and 1C section layout and entry counts before writing the root-level game resources as
+CP1251. It produces `CityNames_ENU.txt`, `Location_Names_ENU.txt`, `ShipNames_ENU.txt` and
+`PirateNames_ENU.txt`.
+
+The Russian locale currently includes the imported string-table corpus, all 636 token values, opening subtitles,
+the four name lists and matching 1C Cyrillic bitmap font replacements. The credits and encyclopedia files are the
+next standalone resources to be added.
 
 ## Project layout
 
 - `src/`: reconstructed game source.
-- `linux/`: Arch/Linux platform layer, native dependencies and build configuration.
-- `third_party/`: source code used by the engine and compatibility layers.
+- `linux/`: Arch/Linux platform layer, native dependencies and compatibility layers.
+- `third_party/`: source code used by the engine and other third-party code.
 - `dist/`: Linux runtime assets and key map; no copyrighted game data.
