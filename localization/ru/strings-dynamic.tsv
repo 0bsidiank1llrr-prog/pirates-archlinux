@@ -90,7 +90,7 @@ hash	source	translation	source_encoding
 "	cp1251
 01A31096	@CITYNAME0 is a Богатая испанский Поселение.	@CITYNAME0 - богатое испанское поселение.	cp1251
 01B8573F	"As this map will show, the nearest enemy city is the английский city of @CITYNAME__FEMALE0, which lies a short distance to the Север.
-"	"Как ясно из этой карты, ближайший вражеский город это английский порт @CITYNAME__FEMALE0, который расположен недалеко на севере.
+"	"Как ясно из этой карты, ближайший вражеский город — английский порт @CITYNAME__FEMALE0, который находится неподалёку к северу.
 "	cp1251
 01B9564B	"I trust you will tend to the Торговый галеон '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
 "	"Я надеюсь, что вы присмотрите за торговым галеоном '@SHIPNAME__FEMALE0' который должен доставить ультиматум в город @CITYNAME__MALE1.
@@ -129,7 +129,7 @@ hash	source	translation	source_encoding
 02481A09	 голландский Прибрежная барка '@SHIPNAME__FEMALE0'	 Голландский каботажный барк '@SHIPNAME__FEMALE0'	cp1251
 02491C73	английский: Герцог (1/1)	Англия: Герцог (1/1)	cp1251
 0264BD1C	индейский: Капитан (@__NUM0/1)	Индейцы: Капитан (@__NUM0/1)	cp1251
-0267E5D3	 индейский Бригантина '@SHIPNAME__MALE0'	" индейский бригантина ""@SHIPNAME__MALE0"""	cp1251
+0267E5D3	 индейский Бригантина '@SHIPNAME__MALE0'	" индейская бригантина ""@SHIPNAME__MALE0"""	cp1251
 026A930D	"In fact a juicy французский Линейный корабль was seen this morning headed in that direction!
 "	"Оказалось, что превосходный французский линейный корабль видели сегодня утром плывущим в этом направлении!
 "	cp1251
@@ -8759,7 +8759,7 @@ BD6B2EE0	"In fact a juicy индейский Бриг was seen this morning head
 "	"Кстати, неплохой индейский бриг видели сегодня утром, и направлялся он как раз в ту сторону!
 "	cp1251
 BD723022	поселенческий Большое торговое судно '@SHIPNAME__MALE0'	"поселенческий большой торговый корабль ""@SHIPNAME__MALE0"""	cp1251
-BD79CE3D	Процветающая голландский Торговый пост	Процветающая голландский фактория	cp1251
+BD79CE3D	Процветающая голландский Торговый пост	Процветающая голландская фактория	cp1251
 BD863C73	'The best place to sell the Товары you're hauling is a small wealthy city like @CITYNAME0, they're paying @__NUM0  per ton.'	'Товар «Товары» выгоднее всего продавать в небольшом богатом городе вроде @CITYNAME0: там дают @__NUM0  за тонну.'	cp1251
 BD8BDB9A	 голландский Военный шлюп '@SHIPNAME0'	 Датский военный шлюп '@SHIPNAME0'	cp1251
 BD9D7661	 The offer will be carried by the Боевой галеон '@SHIPNAME__MALE0'.	" Предложение повезет боевой галеон ""@SHIPNAME__MALE0""."	cp1251
