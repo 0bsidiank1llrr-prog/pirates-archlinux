@@ -1604,3 +1604,490 @@ The поселенческий Поселение of @CITYNAME0 (pop. @__NUM0) .
 " Check Status
 "	" Проверить статус
 "	cp1252
+"The Hall Of Champions!"	"Зал славы!"	"cp1252"
+"There are currently no champions.
+Will you be the first?"	"В Зале славы пока нет ни одного капитана.
+Станешь первым?"	"cp1252"
+"Total
+Score"	"Общий
+счёт"	"cp1252"
+"Rank
+Gained"	"Полученное
+звание"	"cp1252"
+"Pirates
+Retired"	"Побеждённые
+пираты"	"cp1252"
+"Romances
+Acquired"	"Романтические
+победы"	"cp1252"
+"Career
+Entered"	"Профессия
+при отставке"	"cp1252"
+"Name &
+Difficulty"	"Имя и
+сложность"	"cp1252"
+"Difficulty"	"Сложность"	"cp1252"
+"Clear Entries"	"Очистить записи"	"cp1252"
+"This will clear all Hall Of Champions entries. Are you sure?
+ Yes
+ No
+"	"Все записи Зала славы будут удалены. Продолжить?
+ Да
+ Нет
+"	"cp1252"
+"Fleet stores"	"Запасы флота"	"cp1252"
+"Special items"	"Особые предметы"	"cp1252"
+"Achievement Points: @__NUM0"	"Очки славы: @__NUM0"	"cp1252"
+"(click an icon to relive your adventures)"	"(нажмите на значок, чтобы вспомнить свои приключения)"	"cp1252"
+"Wealth: @__NUM0 gold"	"Богатство: @__NUM0 золотых"	"cp1252"
+"Land: @__NUM0 acres"	"Земельные владения: @__NUM0 акров"	"cp1252"
+"Wealth Points: (@__NUM0/@__NUM1)"	"Очки богатства: (@__NUM0/@__NUM1)"	"cp1252"
+"Pirates Defeated: (@__NUM0/@__NUM1)"	"Побеждённые пираты: (@__NUM0/@__NUM1)"	"cp1252"
+"Treasure Found: (@__NUM0/@__NUM1)"	"Найденные сокровища: (@__NUM0/@__NUM1)"	"cp1252"
+"Lost Relatives Quest: (@__NUM0/@__NUM1)"	"Поиски родственников: (@__NUM0/@__NUM1)"	"cp1252"
+"Lost Cities Quest: (@__NUM0/@__NUM1)"	"Поиски затерянных городов: (@__NUM0/@__NUM1)"	"cp1252"
+"Romance: (@__NUM0/@__NUM1)"	"Романтические победы: (@__NUM0/@__NUM1)"	"cp1252"
+"City: @CITYNAME__MALE0"	"Город: @CITYNAME__MALE0"	"cp1252"
+"City: @CITYNAME__FEMALE0"	"Город: @CITYNAME__FEMALE0"	"cp1252"
+"Romance: "	"Романтические победы: "	"cp1252"
+"No Rank"	"Без звания"	"cp1252"
+"Letter of Marque"	"Каперский патент"	"cp1252"
+"Spanish Daughter"	"Испанка"	"cp1252"
+"French Daughter"	"Француженка"	"cp1252"
+"English Daughter"	"Англичанка"	"cp1252"
+"Dutch Daughter"	"Голландка"	"cp1252"
+"Villain Avenged"	"Отомщено злодею"	"cp1252"
+"Relatives Rescued"	"Спасённые родственники"	"cp1252"
+"Treasures"	"Сокровища"	"cp1252"
+"Romance"	"Романтические победы"	"cp1252"
+"Fame"	"Слава"	"cp1252"
+"Lost Cities Found"	"Найденные затерянные города"	"cp1252"
+"Wedding"	"Свадьба"	"cp1252"
+"Marquis Montalban"	"Маркиз Монтальбан"	"cp1252"
+"Another dance?
+ Sure.
+ No, thanks.
+"	"Станцуем ещё раз?
+ Конечно.
+ Нет, спасибо.
+"	"cp1252"
+"Are you sure you want to quit?
+ Yes 
+ No
+"	"Вы действительно хотите выйти?
+ Да 
+ Нет
+"	"cp1252"
+"Are you sure you want to delete this game?
+ Yes 
+ No
+"	"Удалить это сохранение?
+ Да 
+ Нет
+"	"cp1252"
+"You will lose all unsaved progress in the current game. Are you sure?
+ Yes 
+ No
+"	"Весь несохранённый прогресс будет потерян. Продолжить?
+ Да 
+ Нет
+"	"cp1252"
+"Empty Slot"	"Пустая ячейка"	"cp1252"
+"Quests"	"Задания"	"cp1252"
+"Choose the letters of your name, then Done to continue."	"Составьте своё имя по буквам и нажмите «Готово», чтобы продолжить."	"cp1252"
+"Type your name and press ENTER to continue."	"Введите имя и нажмите ENTER, чтобы продолжить."	"cp1252"
+"The best choice for the new player. Includes numerous play suggestions and milder opponents."	"Лучший выбор для новичка: игра будет чаще давать подсказки, а противники окажутся менее опасными."	"cp1252"
+"Try Journeyman once you've gotten your sea legs. Opponents are tougher and swordfights more decisive."	"Когда освоитесь в море, попробуйте уровень «Подмастерье»: противники станут сильнее, а дуэли — опаснее."	"cp1252"
+"Adventurer is for the experienced pirate. Sea battles are more dangerous and villains more treacherous."	"Уровень «Искатель приключений» предназначен для опытных пиратов. Морские сражения станут опаснее, а злодеи — коварнее."	"cp1252"
+"Only the bold will attempt the Rogue level. Skilled opponents will constantly challenge your command of the seas."	"Лишь самые смелые выберут уровень «Разбойник». Умелые противники будут постоянно оспаривать ваше господство на море."	"cp1252"
+"For the consumate sea-dog, Swashbuckler will test every aspect of your pirating skills!"	"Для бывалого морского волка уровень «Фехтовальщик» станет испытанием всех ваших пиратских навыков!"	"cp1252"
+"Improves your quickness and reflexes during swordfighting."	"Повышает скорость и реакцию во время фехтовальных поединков."	"cp1252"
+"Improves your aim and accuracy during ship battles."	"Повышает меткость и точность стрельбы в морских сражениях."	"cp1252"
+"Improves your seamanship and helps in sailing against the wind."	"Улучшает навыки мореплавания и помогает идти против ветра."	"cp1252"
+"Improves your health and extends your career as a pirate."	"Укрепляет здоровье и позволяет дольше оставаться пиратом."	"cp1252"
+"Very useful when romancing the lovely local governors' daughters."	"Очень полезно при ухаживании за прекрасными дочерьми местных губернаторов."	"cp1252"
+"After the 1590s the Spanish Empire begins a slow slide into decay and chaos, both militarily and economically. "	"После 1590-х годов Испанская империя постепенно приходит в упадок и погружается в хаос — как в военном, так и в экономическом отношении. "	"cp1252"
+"Conversely, England and France are growing, vital nations. "	"В то же время Англия и Франция набирают силу и становятся влиятельными державами. "	"cp1252"
+"The reputed riches, pleasant climate, and emptiness of the Americas all beckon, and a miscellaneous assortment of Frenchmen and Englishmen start new colonial ventures."	"Слухи о богатствах, мягкий климат и обширные незаселённые земли Америки манят переселенцев. Французы и англичане основывают здесь новые колонии."	"cp1252"
+"The new colonial ports are a godsend to privateers, who now have legal employ thanks to renewed warfare in Europe. "	"Новые колониальные порты становятся настоящим подарком для каперов: из-за возобновившихся войн в Европе у них появляется законная работа. "	"cp1252"
+"Pinnaces and barques with piratical intent are everywhere in the Caribbean. Spanish strength continues to wane, especially at sea. "	"По всему Карибскому морю рыщут пинасы и барки с пиратскими намерениями. Могущество Испании продолжает слабеть, особенно на море. "	"cp1252"
+"A well outfitted force can even attempt to capture the treasure fleet on the high seas."	"Хорошо оснащённый флот уже может попытаться захватить испанскую серебряную флотилию прямо в открытом море."	"cp1252"
+"Opportunities abound and success awaits. "	"Возможностей предостаточно — успех ждёт смельчаков. "	"cp1252"
+"Spain is almost always at war with somebody, and not uncommonly with everybody! "	"Испания почти постоянно воюет с кем-нибудь, а порой и со всеми сразу! "	"cp1252"
+"Since Spanish military power is a joke, the opportunities for plunder are legion. "	"Военная мощь Испании оставляет желать лучшего, поэтому возможностей для грабежа хоть отбавляй. "	"cp1252"
+"After a rich cruise against the hapless Spanish, no voyage is complete without a wild party at Tortuga, Barbados, or Curacao!"	"После удачного похода против испанцев ни одно плавание не обходится без шумной попойки на Тортуге, Барбадосе или Кюрасао!"	"cp1252"
+"This era is sometimes called the ""Golden Age of Buccaneering."" "	"Эту эпоху иногда называют «золотым веком флибустьеров». "	"cp1252"
+"There's plenty of warfare to legalize your actions, and a plethora of rich Spanish and non-Spanish ports to either raid or use as bases, as you prefer. "	"Войны дают пиратам законное прикрытие, а богатые испанские и другие порты можно грабить или использовать как базы — на ваш выбор. "	"cp1252"
+"Because of her military weakness, Spain's ships and towns are the popular target for buccaneers and pirates of all nationalities."	"Из-за военной слабости Испании её корабли и города становятся главными целями флибустьеров и пиратов всех стран."	"cp1252"
+"Prospects in this era appear as good as the 1660s and 1670s. "	"Перспективы в эту эпоху не хуже, чем в 1660-х и 1670-х годах. "	"cp1252"
+"However pirate-hunting warships appear more frequently, while the non-Spanish ports are larger and better fortified. "	"Однако охотники за пиратами встречаются всё чаще, а не испанские порты становятся крупнее и лучше укрепляются. "	"cp1252"
+"Take advantage of pirate amnesties when offered, so you are prepared for a sudden outbreak of peace."	"Пользуйтесь амнистиями для пиратов, когда их объявляют, чтобы быть готовым к внезапному наступлению мира."	"cp1252"
+"Crew Signups"	"Набор команды"	"cp1252"
+"Name: "	"Имя: "	"cp1252"
+"Experience"	"Опыт"	"cp1252"
+"Skill"	"Навык"	"cp1252"
+"Start Date"	"Дата начала"	"cp1252"
+"Object Detail"	"Детализация объектов"	"cp1252"
+"World Detail"	"Детализация мира"	"cp1252"
+"Change Video Resolution"	"Разрешение экрана"	"cp1252"
+"Display Mode"	"Режим отображения"	"cp1252"
+"Monitor"	"Монитор"	"cp1252"
+"Confine Mouse to Window"	"Ограничить курсор окном"	"cp1252"
+"Texture Filtering"	"Фильтрация текстур"	"cp1252"
+"Antialiasing"	"Сглаживание"	"cp1252"
+"Vertical Sync"	"Вертикальная синхронизация"	"cp1252"
+"Frame Rate Limit"	"Ограничение частоты кадров"	"cp1252"
+"Field of View"	"Поле зрения"	"cp1252"
+"Enable Trilinear Filtering"	"Включить трилинейную фильтрацию"	"cp1252"
+"Disable Shaders"	"Отключить шейдеры"	"cp1252"
+"Exit Video Settings"	"Назад"	"cp1252"
+"Dance Music Volume"	"Громкость музыки танцев"	"cp1252"
+"3D Sound Driver"	"Драйвер 3D-звука"	"cp1252"
+"3D Headphone Audio"	"Объёмный звук в наушниках"	"cp1252"
+"Exit Audio Settings"	"Назад"	"cp1252"
+"Video Settings"	"Настройки видео"	"cp1252"
+"Audio Settings"	"Настройки звука"	"cp1252"
+"Modify Your Ship's Sails And Flags"	"Настроить паруса и флаги корабля"	"cp1252"
+"Controller Layout"	"Раскладка контроллера"	"cp1252"
+"Controls and Timing"	"Управление и время"	"cp1252"
+"Gameplay Fixes..."	"Исправления игрового процесса..."	"cp1252"
+"Challenge Settings"	"Настройки испытания"	"cp1252"
+"Career"	"Карьера"	"cp1252"
+"Iron-man (New Careers)"	"Режим «Железная воля» (новая карьера)"	"cp1252"
+"Aging"	"Старение"	"cp1252"
+"Crew"	"Команда"	"cp1252"
+"Crew Wants Paying"	"Команде нужна оплата"	"cp1252"
+"Battle"	"Сражения"	"cp1252"
+"Top Pirates Never Surrender"	"Знаменитые пираты не сдаются"	"cp1252"
+"Cannonball Speed"	"Скорость пушечных ядер"	"cp1252"
+"Promotions"	"Повышения"	"cp1252"
+"Favor Needed"	"Необходимое расположение"	"cp1252"
+"Promotions Spend Favor"	"Повышения требуют расположения"	"cp1252"
+"No Governor Discount"	"Без скидки губернатора"	"cp1252"
+"Relations Settings"	"Настройки отношений"	"cp1252"
+"Exit Challenge Settings"	"Назад"	"cp1252"
+"Relations"	"Отношения"	"cp1252"
+"Indian Relations"	"Отношения с индейцами"	"cp1252"
+"Jesuit Relations"	"Отношения с иезуитами"	"cp1252"
+"Pirate Haven Relations"	"Отношения с пиратскими гаванями"	"cp1252"
+"Disguises on Foot"	"Маскировка на суше"	"cp1252"
+"Attacks Make You Wanted"	"Нападения повышают розыск"	"cp1252"
+"Attacks Cost Rank"	"Нападения снижают звание"	"cp1252"
+"Endless Wars"	"Бесконечные войны"	"cp1252"
+"Enemy Merchants Refuse"	"Вражеские купцы отказываются торговать"	"cp1252"
+"Exit Relations Settings"	"Назад"	"cp1252"
+"Stick Dead Zone"	"Мёртвая зона стика"	"cp1252"
+"Dead Zone Shape"	"Форма мёртвой зоны"	"cp1252"
+"Vibration"	"Вибрация"	"cp1252"
+"Nintendo Button Layout"	"Раскладка кнопок Nintendo"	"cp1252"
+"Duel Button Chord Time"	"Время комбинации кнопок дуэли"	"cp1252"
+"Dance Timing"	"Тайминг танца"	"cp1252"
+"Duel Timing"	"Тайминг дуэли"	"cp1252"
+"Steam On-screen Keyboard"	"Экранная клавиатура Steam"	"cp1252"
+"Exit Controls and Timing"	"Назад"	"cp1252"
+"Abandon Game"	"Покинуть игру"	"cp1252"
+"Return to Game"	"Вернуться в игру"	"cp1252"
+"Not Supported"	"Не поддерживается"	"cp1252"
+"Default"	"По умолчанию"	"cp1252"
+"The game will now attempt to switch resolution. You will have 10 seconds to confirm the new setting."	"Сейчас игра переключит разрешение. У вас будет 10 секунд, чтобы подтвердить новые настройки."	"cp1252"
+"
+
+Press Escape to reject the change.
+"	"
+
+Нажмите Escape, чтобы отменить изменение.
+"	"cp1252"
+"Do you wish to use these settings?
+ Yes
+ No
+"	"Использовать эти настройки?
+ Да
+ Нет
+"	"cp1252"
+"Select the Texture Filtering
+"	"Выберите фильтрацию текстур
+"	"cp1252"
+"You must restart the game for this
+setting to take full effect.
+"	"Чтобы настройки вступили в силу,
+перезапустите игру.
+"	"cp1252"
+"Select the 3D Sound Driver
+ Default
+"	"Выберите драйвер 3D-звука
+ По умолчанию
+"	"cp1252"
+"Select the Display Mode
+"	"Выберите режим отображения
+"	"cp1252"
+"Select the Monitor
+"	"Выберите монитор
+"	"cp1252"
+"Select the Antialiasing
+"	"Выберите сглаживание
+"	"cp1252"
+"Select the Frame Rate Limit
+"	"Выберите ограничение частоты кадров
+"	"cp1252"
+"Gameplay Fixes (Off: as the original)
+"	"Исправления игрового процесса (выкл. — как в оригинале)
+"	"cp1252"
+"Divide plunder in town and then retire to see the conclusion of your story, otherwise you will lose all unsaved progress in the current game. Are you sure you want to quit?
+ Yes 
+ No
+"	"Разделите добычу в городе и выйдите в отставку, чтобы увидеть завершение своей истории. Иначе вы потеряете весь несохранённый прогресс. Всё равно выйти?
+ Да 
+ Нет
+"	"cp1252"
+"Change Sails and Flags"	"Настройка парусов и флагов"	"cp1252"
+"You have no custom flags that can be used."	"У вас нет собственных флагов."	"cp1252"
+"Select Previous Flag"	"Предыдущий флаг"	"cp1252"
+"Select Next Flag"	"Следующий флаг"	"cp1252"
+"Cancel Selection And Return To System Options"	"Отменить выбор и вернуться к настройкам системы"	"cp1252"
+"Accept This Sail And Return To System Options"	"Применить паруса и вернуться к настройкам системы"	"cp1252"
+"Seeking passage to the New
+World, you inquire at a public house."	"В поисках пути в Новый
+Свет вы заходите в таверну."	"cp1252"
+"If ye be lookin' for passage
+to the Americas, ye can sign up here."	"Коли ищешь корабль,
+идущий в Америку, нанимайся здесь."	"cp1252"
+"Ye need to sign on as part of a crew.  The
+captains at yonder tables will gladly take ye aboard."	"Тебе нужно наняться в команду. Капитаны за теми
+столами с радостью возьмут тебя на борт."	"cp1252"
+"There be French, Spanish, Dutch and English ships a'
+lookin' for able-bodied lads such as yerself.  Take yer pick!"	"Французские, испанские, голландские и английские корабли
+ищут крепких парней вроде тебя. Выбирай любой!"	"cp1252"
+"Prices..."	"Цены..."	"cp1252"
+"Select City"	"Выбрать город"	"cp1252"
+"Zoom In"	"Приблизить"	"cp1252"
+"Zoom Out"	"Отдалить"	"cp1252"
+"Up"	"Вверх"	"cp1252"
+"Down"	"Вниз"	"cp1252"
+"Left"	"Влево"	"cp1252"
+"Right"	"Вправо"	"cp1252"
+"International Relations"	"Международные отношения"	"cp1252"
+"Gained Fame"	"Получена слава"	"cp1252"
+"Your flagship..."	"Ваш флагман..."	"cp1252"
+"Fiance"	"Жених"	"cp1252"
+"Annoying Captain"	"Назойливый капитан"	"cp1252"
+"'I have an amazing story to tell you, my love. "	"«У меня для тебя удивительная история, любовь моя. "	"cp1252"
+"I will trust it to you for safekeeping.'
+"	"Я доверю её тебе на хранение».
+"	"cp1252"
+"I see by the scar on your cheek that you have been wounded in battle. Perhaps a brief session with my fencing master will sharpen your skills."	"Судя по шраму на твоей щеке, ты был ранен в бою. Возможно, несколько уроков у моего мастера фехтования помогут тебе отточить мастерство."	"cp1252"
+"'Darling! How wonderful to see you again. Surely you will accompany me to this evening's grand ball.' Do you...
+ Accept her invitation.
+ Beat a hasty retreat.
+"	"«Дорогой! Как я рада снова тебя видеть. Ты ведь придёшь со мной сегодня на бал?»
+ Принять приглашение.
+ Поспешно уйти.
+"	"cp1252"
+"However, your generous gift has come to the attention of my fiance, a very jealous senior lieutenant. "	"Однако о твоём щедром подарке узнал мой жених — очень ревнивый старший лейтенант. "	"cp1252"
+"In fact, he has challenged you to a duel upon your next visit!
+"	"Он даже вызвал тебя на дуэль при следующей встрече!
+"	"cp1252"
+"My jealous fiance awaits you by the fountain. "	"Мой ревнивый жених ждёт тебя у фонтана. "	"cp1252"
+"I pray no harm will come to you.'
+"	"Молюсь, чтобы с тобой ничего не случилось».
+"	"cp1252"
+" Oh darn, I forgot my sword.
+"	" Вот беда, я забыл шпагу.
+"	"cp1252"
+"'Since you were last here the men have set out to sea seeking plunder. They should return in a few months.'
+"	"«С тех пор как вы были здесь в последний раз, команда ушла в море за добычей. Они должны вернуться через несколько месяцев».
+"	"cp1252"
+"My men have gambled away their last golden doubloons. It is time to take to the seas to plunder and pillage! "	"Мои люди проиграли в карты последние золотые дублоны. Пора снова выйти в море за добычей! "	"cp1252"
+"You'll soon regret stealing my buried treasure."	"Ты ещё пожалеешь, что похитил мои закопанные сокровища."	"cp1252"
+" Now go away you little pile of dog poop or I'll give you the Black Spot.
+"	" А теперь убирайся, ничтожество, иначе получишь чёрную метку.
+"	"cp1252"
+"Our farmers have developed a disease-resistant variety of sugar cane, which we gladly share with our fellow colonists.
+"	"Наши фермеры вывели устойчивый к болезням сорт сахарного тростника и с радостью поделятся им с соседними колониями.
+"	"cp1252"
+"'So you have returned? Things here are much the same as last time you visited.'"	"«Вернулись? Здесь всё почти так же, как во время вашего прошлого визита»."	"cp1252"
+"'Back so soon? Not much has happened since your last visit.'"	"«Уже снова здесь? С вашего прошлого визита мало что изменилось»."	"cp1252"
+"'Your face looks very familiar. Our war canoe is presently under repair.'"	"«Ваше лицо мне знакомо. Сейчас наша боевая пирога находится в ремонте»."	"cp1252"
+" Excellent, I'll note that in my log.
+"	" Прекрасно, я отмечу это в журнале.
+"	"cp1252"
+"You are marooned on a deserted island. "	"Вы оказались на необитаемом острове. "	"cp1252"
+"By avoiding the town guards, you may be able to sneak out of town!
+ Sounds dangerous.
+ I'll try it.
+"	"Уклоняясь от городской стражи, вы можете незаметно выбраться из города!
+ Звучит опасно.
+ Попробую.
+"	"cp1252"
+"'Well, maybe some other time.'
+"	"«Что ж, может быть, в другой раз».
+"	"cp1252"
+"Gold Plundered"	"Захвачено золота"	"cp1252"
+"Ships Captured"	"Захваченные корабли"	"cp1252"
+"Towns Ransacked"	"Разграбленные города"	"cp1252"
+"Promotions Earned"	"Полученные повышения"	"cp1252"
+"Treasures Found"	"Найденные сокровища"	"cp1252"
+"Unique Items"	"Уникальные предметы"	"cp1252"
+"Previous"	"Назад"	"cp1252"
+"Next"	"Далее"	"cp1252"
+"Evil villain who wronged your family"	"Злодей, погубивший вашу семью"	"cp1252"
+"Geyser"	"Гейзер"	"cp1252"
+"2 Dead Trees"	"2 сухих дерева"	"cp1252"
+"3 Dead Trees"	"3 сухих дерева"	"cp1252"
+"2 Palm Trees"	"2 пальмы"	"cp1252"
+"3 Palm Trees"	"3 пальмы"	"cp1252"
+"The ships collide with a mighty crash! "	"Корабли сталкиваются с оглушительным грохотом! "	"cp1252"
+"As your crew rushes to attack, the enemy captain approaches with his sword drawn!
+"	"Пока ваша команда бросается в атаку, капитан противника приближается с обнажённой шпагой!
+"	"cp1252"
+"Select your weapon...
+ Longsword (Versatile)
+ Rapier (Quick attack)
+ Cutlass (Solid defense)
+"	"Выберите оружие...
+ Длинный меч (универсальный)
+ Рапира (быстрая атака)
+ Абордажная сабля (надёжная защита)
+"	"cp1252"
+"Advantage"	"Преимущество"	"cp1252"
+" (Longsword)"	" (длинный меч)"	"cp1252"
+" (Rapier)"	" (рапира)"	"cp1252"
+" (Cutlass)"	" (абордажная сабля)"	"cp1252"
+"Select Stage Time...
+ Noon
+ Sunset (1 pistol)
+ Night (2 pistols)
+"	"Выберите время поединка...
+ Полдень
+ Закат (1 пистолет)
+ Ночь (2 пистолета)
+"	"cp1252"
+"Select Character...
+ 01
+ 02
+ 03
+ 04
+"	"Выберите персонажа...
+ 01
+ 02
+ 03
+ 04
+"	"cp1252"
+"Select Bad Guy...
+ Chatterly
+ Farthingsworth
+ Connery
+ Shawshank
+ Faulkes
+ Evil Foreigner
+ Mendoza
+ Raymondo
+ Montalban
+"	"Выберите противника...
+ Чаттерли
+ Фартингсворт
+ Коннери
+ Шоушенк
+ Фолкс
+ Злой чужеземец
+ Мендоса
+ Раймондо
+ Монтальбан
+"	"cp1252"
+"Select Bad Guy...
+ First Mate
+ Mendoza
+ Raymondo
+ Montalban
+"	"Выберите противника...
+ Старпом
+ Мендоса
+ Раймондо
+ Монтальбан
+"	"cp1252"
+" Pirate Captain 1 (Morgan variant)
+ Pirate Captain 2 (Blackbeard variant)
+ Pirate Captain 3 (Kidd variant)
+"	" Пиратский капитан 1 (вариант Моргана)
+ Пиратский капитан 2 (вариант Чёрной Бороды)
+ Пиратский капитан 3 (вариант Кидда)
+"	"cp1252"
+" Pirate Captain 4 (Bonnet variant)
+ Pirate Captain 5 (L'Olonnais variant)
+ Pirate Captain 6 (Roberts variant)
+"	" Пиратский капитан 4 (вариант Бонне)
+ Пиратский капитан 5 (вариант Олоне)
+ Пиратский капитан 6 (вариант Робертса)
+"	"cp1252"
+" Pirate Captain 7 (Rackham variant)
+ Pirate Captain 8 (Uber Villain variant)
+"	" Пиратский капитан 7 (вариант Рэкхема)
+ Пиратский капитан 8 (вариант главного злодея)
+"	"cp1252"
+"Quests:"	"Задания:"	"cp1252"
+"Wait for me!"	"Подождите меня!"	"cp1252"
+"Your goal is to defeat the enemy and reach the city gates.
+"	"Ваша цель — разгромить противника и добраться до городских ворот.
+"	"cp1252"
+"You have reached the fort's gates!"	"Вы добрались до ворот форта!"	"cp1252"
+"The broken defenders scatter and run!"	"Сломленные защитники разбегаются!"	"cp1252"
+"Sound the retreat and give up the battle?
+ No, fight on.
+ Yes, retreat.
+"	"Подать сигнал к отступлению и сдаться?
+ Нет, продолжать бой.
+ Да, отступить.
+"	"cp1252"
+"Ctrl"	"Ctrl"	"cp1252"
+"Shift"	"Shift"	"cp1252"
+"Troop Placement"	"Расстановка войск"	"cp1252"
+"Change start location"	"Изменить начальную позицию"	"cp1252"
+"Start the battle!"	"Начать сражение!"	"cp1252"
+"As the range increases the enemy ship slips away into the gathering dusk.
+"	"По мере увеличения расстояния вражеский корабль исчезает в сгущающихся сумерках.
+"	"cp1252"
+"As the range increases your ship slips away into the gathering dusk.
+"	"По мере увеличения расстояния ваш корабль исчезает в сгущающихся сумерках.
+"	"cp1252"
+"The enemy warship crashes alongside.
+You grab your sword to repel boarders!
+"	"Вражеский военный корабль с грохотом подходит вплотную.
+Вы хватаете шпагу, чтобы отбить абордаж!
+"	"cp1252"
+"The enemy vessel is crushed in a violent collision!
+"	"Вражеский корабль разбивается при мощном столкновении!
+"	"cp1252"
+"Indians"	"Индейцы"	"cp1252"
+"No Upgrades"	"Нет улучшений"	"cp1252"
+"Out of range"	"Вне дальности"	"cp1252"
+"The demoralized crew quickly surrenders. "	"Деморализованная команда быстро сдаётся. "	"cp1252"
+"Forest: /3"	"Лес: /3"	"cp1252"
+"You must have at least 10 crew members to form a landing party.
+"	"Для высадки необходимо не менее 10 членов команды.
+"	"cp1252"
+"No current quests."	"Текущих заданий нет."	"cp1252"
+"quick"	"быстро"	"cp1252"
+"Congratulations, you have earned your first fame point! You collect points for...
+- plundering gold, 
+- receiving promotions, 
+- defeating notorious pirates, 
+- finding buried treasures, 
+- romancing governor's daughters, 
+- rescuing your lost relatives, 
+- discovering lost cities, 
+- and defeating the evil Marquis de la Montalban!
+"	"Поздравляем! Вы заработали первое очко славы. Очки начисляются за:
+- захват золота;
+- получение повышений;
+- победы над знаменитыми пиратами;
+- поиск зарытых сокровищ;
+- романы с дочерьми губернаторов;
+- спасение пропавших родственников;
+- открытие затерянных городов;
+- победу над злым маркизом де Монтальбаном!
+"	"cp1252"
+"We recommend using the keypad to sail your ship unless you are playing on a laptop computer. "	"Для управления кораблём рекомендуем использовать цифровую клавиатуру, если только вы не играете на ноутбуке. "	"cp1252"
+"Refer to the keypad layout in the lower right corner of the screen.
+"	"Схема клавиатуры показана в правом нижнем углу экрана.
+"	"cp1252"
+"With your last ship destroyed, you are washed up on a deserted island. Many months pass before you are rescued by a passing pirate ship. "	"Ваш последний корабль уничтожен, и вас выбрасывает на необитаемый остров. Проходит много месяцев, прежде чем вас подбирает проходящий пиратский корабль. "	"cp1252"
+"Buried Treasure Landmark!"	"Ориентир: зарытые сокровища!"	"cp1252"
