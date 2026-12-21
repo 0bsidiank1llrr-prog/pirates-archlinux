@@ -21779,3 +21779,229 @@ A3FC24D3	иезуитский smuggler	иезуитский контрабанд
 AE9D638A	поселенческий privateer	поселенческий капер	cp1251
 607733CF	поселенческий raider	поселенческий рейдер	cp1251
 FF454F3E	поселенческий smuggler	поселенческий контрабандист	cp1251
+6F54A308	"Times are tough in @CITYNAME__MALE0. A hardy band of 1 men offers to join your current crew of 1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__MALE0 сейчас тяжелые времена. Отряд из 1 матросов хочет присоединиться к вашей команде, в которой уже 1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+263CB5F5	"Times are tough in @CITYNAME__MALE0. A hardy band of 1 men offers to join your current crew of @__NUM0.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__MALE0 сейчас тяжелые времена. Отряд из 1 матросов хочет присоединиться к вашей команде, в которой уже @__NUM0 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+F991A175	"Times are tough in @CITYNAME__MALE0. A hardy band of @__NUM0 men offers to join your current crew of 1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__MALE0 сейчас тяжелые времена. Отряд из @__NUM0 матросов хочет присоединиться к вашей команде, в которой уже 1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+AC673C63	"Times are tough in @CITYNAME__MALE0. A hardy band of @__NUM0 men offers to join your current crew of @__NUM1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__MALE0 сейчас тяжелые времена. Отряд из @__NUM0 матросов хочет присоединиться к вашей команде, в которой уже @__NUM1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+7398EFD3	"Times are tough in @CITYNAME__FEMALE0. A hardy band of 1 men offers to join your current crew of 1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__FEMALE0 сейчас тяжелые времена. Отряд из 1 матросов хочет присоединиться к вашей команде, в которой уже 1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+A1F82F00	"Times are tough in @CITYNAME__FEMALE0. A hardy band of 1 men offers to join your current crew of @__NUM0.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__FEMALE0 сейчас тяжелые времена. Отряд из 1 матросов хочет присоединиться к вашей команде, в которой уже @__NUM0 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+754D1A80	"Times are tough in @CITYNAME__FEMALE0. A hardy band of @__NUM0 men offers to join your current crew of 1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__FEMALE0 сейчас тяжелые времена. Отряд из @__NUM0 матросов хочет присоединиться к вашей команде, в которой уже 1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+5DDA11AE	"Times are tough in @CITYNAME__FEMALE0. A hardy band of @__NUM0 men offers to join your current crew of @__NUM1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__FEMALE0 сейчас тяжелые времена. Отряд из @__NUM0 матросов хочет присоединиться к вашей команде, в которой уже @__NUM1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+B6C77FA0	"Jobs are scarce in @CITYNAME__MALE0. An experienced band of 1 men offers to join your current crew of 1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__MALE0 мало работы. Опытный отряд из 1 матросов хочет присоединиться к вашей команде, в которой уже 1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+7BF8A48D	"Jobs are scarce in @CITYNAME__MALE0. An experienced band of 1 men offers to join your current crew of @__NUM0.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__MALE0 мало работы. Опытный отряд из 1 матросов хочет присоединиться к вашей команде, в которой уже @__NUM0 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+4F4D900D	"Jobs are scarce in @CITYNAME__MALE0. An experienced band of @__NUM0 men offers to join your current crew of 1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__MALE0 мало работы. Опытный отряд из @__NUM0 матросов хочет присоединиться к вашей команде, в которой уже 1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+7B71BCFB	"Jobs are scarce in @CITYNAME__MALE0. An experienced band of @__NUM0 men offers to join your current crew of @__NUM1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__MALE0 мало работы. Опытный отряд из @__NUM0 матросов хочет присоединиться к вашей команде, в которой уже @__NUM1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+12CD8F8B	"Jobs are scarce in @CITYNAME__FEMALE0. An experienced band of 1 men offers to join your current crew of 1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__FEMALE0 мало работы. Опытный отряд из 1 матросов хочет присоединиться к вашей команде, в которой уже 1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+97C3B8B8	"Jobs are scarce in @CITYNAME__FEMALE0. An experienced band of 1 men offers to join your current crew of @__NUM0.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__FEMALE0 мало работы. Опытный отряд из 1 матросов хочет присоединиться к вашей команде, в которой уже @__NUM0 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+6B18A438	"Jobs are scarce in @CITYNAME__FEMALE0. An experienced band of @__NUM0 men offers to join your current crew of 1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__FEMALE0 мало работы. Опытный отряд из @__NUM0 матросов хочет присоединиться к вашей команде, в которой уже 1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+7E440566	"Jobs are scarce in @CITYNAME__FEMALE0. An experienced band of @__NUM0 men offers to join your current crew of @__NUM1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"В городе @CITYNAME__FEMALE0 мало работы. Опытный отряд из @__NUM0 матросов хочет присоединиться к вашей команде, в которой уже @__NUM1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+8B0E75DF	"The locals are mostly content, yet a eager band of 1 men offers to join your current crew of 1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"Местные жители в целом довольны жизнью, но отряд из 1 матросов хочет присоединиться к вашей команде, в которой уже 1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+54B50E0C	"The locals are mostly content, yet a eager band of 1 men offers to join your current crew of @__NUM0.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"Местные жители в целом довольны жизнью, но отряд из 1 матросов хочет присоединиться к вашей команде, в которой уже @__NUM0 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+2809F98C	"The locals are mostly content, yet a eager band of @__NUM0 men offers to join your current crew of 1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"Местные жители в целом довольны жизнью, но отряд из @__NUM0 матросов хочет присоединиться к вашей команде, в которой уже 1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+C43D09BA	"The locals are mostly content, yet a eager band of @__NUM0 men offers to join your current crew of @__NUM1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"Местные жители в целом довольны жизнью, но отряд из @__NUM0 матросов хочет присоединиться к вашей команде, в которой уже @__NUM1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+37970051	"Despite the booming economy, an adventurous band of 1 men offers to join your current crew of 1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"Несмотря на процветание города, отряд отважных моряков из 1 человек хочет вступить в вашу команду, в которой уже 1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+736C25FE	"Despite the booming economy, an adventurous band of 1 men offers to join your current crew of @__NUM0.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"Несмотря на процветание города, отряд отважных моряков из 1 человек хочет вступить в вашу команду, в которой уже @__NUM0 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+46C1117E	"Despite the booming economy, an adventurous band of @__NUM0 men offers to join your current crew of 1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"Несмотря на процветание города, отряд отважных моряков из @__NUM0 человек хочет вступить в вашу команду, в которой уже 1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+1036CF2C	"Despite the booming economy, an adventurous band of @__NUM0 men offers to join your current crew of @__NUM1.
+ Welcome aboard mates!
+ Sorry lads, we're full.
+"	"Несмотря на процветание города, отряд отважных моряков из @__NUM0 человек хочет вступить в вашу команду, в которой уже @__NUM1 человек.
+ Добро пожаловать на борт, товарищи!
+ Извините, ребята, свободных мест нет.
+"	cp1251
+39A5EFC6	A motley collection of @CITYNAME__MALE0's finest have gathered at the tavern this evening.	Сегодня вечером в таверне собрались лучшие жители города @CITYNAME__MALE0	cp1251
+7177C311	A motley collection of @CITYNAME__FEMALE0's finest have gathered at the tavern this evening.	Сегодня вечером в таверне собрались лучшие жители города @CITYNAME__FEMALE0	cp1251
+E2379D19	" Your inquiries here are completed.
+"	" На сегодня все расспросы окончены.
+"	cp1251
+FD5E0496	" Who would you like to talk to?
+"	" С кем вы хотите поговорить?
+"	cp1251
+AA8BD856	"'Shhh, can't talk now. The captain of the guard'll lock me up for loose talk.'
+"	"«Тсс, сейчас не могу говорить. Капитан стражи посадит меня за болтовню».
+"	cp1251
+1068AE00	"'Where's your parrot?' he asks.
+"	"«Где твой попугай?» - спрашивает он.
+"	cp1251
+5A5E4A0E	"'There's a whole lot of stinkin' rich folks in this town. A pirate attack might put the fear of God in 'em!'
+"	"«В этом городе полно чертовски богатых людей. Пиратский налет быстро бы вправил им мозги!»
+"	cp1251
+F3EE21B1	'Guards, take this pathetic creature and escort him to the prison. 	«Стража, схватите это жалкое создание и отведите его в тюрьму. 	cp1251
+A95483EB	'You are a master swordsman, sir. I will reveal to you the truth that you seek. 	«Вы великий мастер фехтования, сэр. Я открою вам правду, которую вы ищете. 	cp1251
+8483D83A	"This map should help you in your quest to restore your family.'
+"	"Эта карта поможет вам в поисках родных».
+"	cp1251
+135BDA79	The governor's daughter is held hostage in a back room. 	Дочь губернатора удерживают в плену в задней комнате. 	cp1251
+C77F52FA	" I see. I'll note that in my log.
+"	" Понятно. Запишу это в свой журнал.
+"	cp1251
+DF9F096E	" Hmmmm, I'll note that in my log.
+"	" Хм-м, запишу это в свой журнал.
+"	cp1251
+9CDEF2A6	" Well, I'll note that in my log.
+"	" Что ж, запишу это в свой журнал.
+"	cp1251
+4E3EE3F0	"The barmaid is annoyed by the pushy captain of the guard. 'Buzz off you young whippersnapper or I'll run you through,' he threatens. You reply...
+"	"Служанка раздражена назойливым капитаном стражи. «Проваливай, молокосос, или я проткну тебя шпагой!» - угрожает он. Что вы ответите?
+"	cp1251
+47AD827A	" Pardon my insolence, sir.
+ I'll teach you some manners, knave!
+"	" Прошу простить мою дерзость, сэр.
+ Сейчас я научу тебя манерам, негодяй!
+"	cp1251
+E51578E3	"'My, but you're a bold one. That quick sword of yours will come in handy around these parts. Looks like more men are looking to join your crew.'
+"	"Ну и смельчак же вы! Ваша быстрая шпага здесь еще пригодится. Похоже, еще больше матросов хотят вступить в вашу команду».
+"	cp1251
+FC378808	Your сестра is held captive in a remote location. 	Ваш родственник находится в плену в далеком краю. 	cp1251
+15D289A5	Your дядя is held captive in a remote location. 	Ваш родственник находится в плену в далеком краю. 	cp1251
+55E86BE7	Your тетя is held captive in a remote location. 	Ваш родственник находится в плену в далеком краю. 	cp1251
+15D1B421	Your дедушка is held captive in a remote location. 	Ваш родственник находится в плену в далеком краю. 	cp1251
+12F4B127	You have certainly earned your reward.' (1 )	Вы заслужили награду!' (1 )	cp1251
+CB7CABF4	You have certainly earned your reward.' (@__NUM0 )	Вы заслужили награду!' (@__NUM0 )	cp1251
+9CF19589	'Oh dear Г-н @PCNAME__MALE0, I dreamt every night that you would come to rescue me! 	«Дорогой Г-н @PCNAME__MALE0, каждую ночь я мечтала, что вы придете меня спасти! 	cp1251
+C66FFD0C	'Oh dear Капитан @PCNAME__MALE0, I dreamt every night that you would come to rescue me! 	«Дорогой Капитан @PCNAME__MALE0, каждую ночь я мечтала, что вы придете меня спасти! 	cp1251
+42E9D53F	'Oh dear Майор @PCNAME__MALE0, I dreamt every night that you would come to rescue me! 	«Дорогой Майор @PCNAME__MALE0, каждую ночь я мечтала, что вы придете меня спасти! 	cp1251
+22D757AD	'Oh dear Полковник @PCNAME__MALE0, I dreamt every night that you would come to rescue me! 	«Дорогой Полковник @PCNAME__MALE0, каждую ночь я мечтала, что вы придете меня спасти! 	cp1251
+D9FD48FF	'Oh dear Адмирал @PCNAME__MALE0, I dreamt every night that you would come to rescue me! 	«Дорогой Адмирал @PCNAME__MALE0, каждую ночь я мечтала, что вы придете меня спасти! 	cp1251
+03955678	'Oh dear Барон @PCNAME__MALE0, I dreamt every night that you would come to rescue me! 	«Дорогой Барон @PCNAME__MALE0, каждую ночь я мечтала, что вы придете меня спасти! 	cp1251
+A2945133	'Oh dear Граф @PCNAME__MALE0, I dreamt every night that you would come to rescue me! 	«Дорогой Граф @PCNAME__MALE0, каждую ночь я мечтала, что вы придете меня спасти! 	cp1251
+8CF54961	'Oh dear Маркиз @PCNAME__MALE0, I dreamt every night that you would come to rescue me! 	«Дорогой Маркиз @PCNAME__MALE0, каждую ночь я мечтала, что вы придете меня спасти! 	cp1251
+9534E40B	'Oh dear Герцог @PCNAME__MALE0, I dreamt every night that you would come to rescue me! 	«Дорогой Герцог @PCNAME__MALE0, каждую ночь я мечтала, что вы придете меня спасти! 	cp1251
