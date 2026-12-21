@@ -21,30 +21,30 @@ Edit `catalogue.tsv` in UTF-8 and rebuild; do not edit generated files by hand. 
 
 ## Main menu and code-embedded strings
 
-The main-menu title and options, as well as code-built town descriptions, are translated through a separate STBL
-string table. The UTF-8 TSV catalogue is `strings.tsv`; each source must match the exact runtime text, including
-leading spaces, line breaks, trailing spaces and token placeholders left by the formatter. Rows with Russian
-token values in the source can set the optional `source_encoding` column to `cp1251`.
+All code-embedded translations, including the imported Russian 1C corpus, live in the UTF-8 TSV file
+`strings.tsv`. The game reads this file directly at startup and builds its lookup index in memory. No `.STR`
+file is generated or required.
 
-The Russian 1C corpus is in the companion repository
-[`pirates-archlinux-rus`](https://github.com/knightofflamingsword-beep/pirates-archlinux-rus), at
-`Assets/ALLFILES/str_enc.str`. Rebuild the table from the project root with:
+The columns are:
+
+- `hash`: the original 32-bit game hash in hexadecimal.
+- `source`: the original phrase when it is known; blank for imported 1C entries that only preserve a hash.
+- `translation`: the Russian translation, edited as normal UTF-8 text.
+- `source_encoding`: the source encoding used to calculate the hash (`cp1252` by default, `cp1251` for
+  source phrases that already contain Russian token values).
+
+Curated entries retain their exact source text, including leading spaces, line breaks, trailing spaces and token
+placeholders. Curated translations take precedence over imported 1C rows with the same hash. The merged catalogue
+contains 15,712 unique translations.
+
+Validate edits from the project root with:
 
 ```bash
-python tools/localization/build_string_table.py localization/ru/strings.tsv \
-  --base-table /path/to/pirates-archlinux-rus/Assets/ALLFILES/str_enc.str
+python tools/localization/validate_string_catalog.py localization/ru/strings.tsv
 ```
 
-The 1C table contains 18,293 source hashes but stores text only for translated entries. The builder filters the
-untranslated index references, imports the 12,853 available translations, then merges the curated entries in
-`strings.tsv`. The current table also includes 1,584 variants of the six town-arrival descriptions, covering all
-token nationalities, city types and city-name genders. Its exact case-sensitive path is the root of
-`localization/ru/`, not `lang0/`.
-
-The source table's language field is not used by the game's STBL reader; the builder writes the language ID used by
-this port. Russian text is kept in CP1251. Curated TSV translations override an imported row with the same hash.
-When no `--base-table` is supplied, the builder reuses an existing output table so a normal rebuild does not discard
-the imported corpus.
+The runtime converts UTF-8 translations to the game's CP1251 byte representation when loading the catalogue.
+That conversion is required by the existing one-byte text and bitmap-font renderer; it does not create another file.
 
 ## City, village, ship and pirate names
 
@@ -88,8 +88,7 @@ Both runtime files are placed at the root of `localization/ru/`, not in `lang0/`
 
 ## Current coverage
 
-- 12,853 translated entries imported from the Russian 1C STBL corpus.
-- 2,855 curated runtime string keys in `strings.tsv`; the merged table contains 15,707 unique translated keys.
+- 15,712 unique code-embedded translations in the UTF-8 `strings.tsv` catalogue, including the imported Russian 1C corpus and curated runtime strings.
 - The curated keys cover the main and system menus, difficulty and era descriptions, town menus and arrival descriptions, the Hall of Champions, player status and career screens, fleet and trade screens, relations, tavern and governor interactions, duels, land battles, stealth scenes and gameplay messages.
 - All 636 values in the GOG `text.ini` token groups.
 - Russian subtitles for both opening sequences.

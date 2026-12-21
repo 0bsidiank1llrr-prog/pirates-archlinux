@@ -1,36 +1,40 @@
-name: Rebuild Russian string table
+name: Import Russian translations into UTF-8 catalogue
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - localization/ru/strings.tsv
-      - tools/localization/build_string_table.py
-      - .github/workflows/rebuild-russian-stbl.yml
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  rebuild:
+  migrate:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Rebuild STBL
-        run: python tools/localization/build_string_table.py localization/ru/strings.tsv
+      - name: Test catalogue migration tools
+        run: python -m unittest discover -s tools/localization -p 'test_*.py'
 
-      - name: Commit rebuilt table
+      - name: Export legacy translations
         run: |
-          if git diff --quiet -- localization/ru/str_RUS.STR; then
-            echo "Russian string table is already up to date."
-            exit 0
-          fi
+          python tools/localization/export_string_catalog.py \
+            --string-table localization/ru/str_RUS.STR \
+            --catalogue localization/ru/strings.tsv \
+            --expected-count 15712
+          python tools/localization/validate_string_catalog.py localization/ru/strings.tsv
 
+      - name: Remove the binary table and obsolete builder
+        run: |
+          rm localization/ru/str_RUS.STR
+          rm tools/localization/build_string_table.py
+          rm tools/localization/test_build_string_table.py
+          rm .github/workflows/rebuild-russian-stbl.yml
+
+      - name: Commit UTF-8 catalogue
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add localization/ru/str_RUS.STR
-          git commit -m "Rebuild Russian string table from catalogue"
+          git add -A
+          git commit -m "Move Russian translations to UTF-8 catalogue"
           git push

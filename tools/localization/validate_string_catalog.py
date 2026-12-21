@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Validate a UTF-8 Russian translation catalogue and its source hashes."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import sys
+from pathlib import Path
+
+
+def source_hash(source: str, encoding: str = "cp1252") -> int:
+    value = 0
+    for byte in source.encode(encoding):
+        value = (value * 33 + (byte if byte < 0x80 else byte - 0x100)) & 0xFFFFFFFF
+    return value
+
+
+def parse_hash(value: str, line: int) -> int:
+    value = value.strip()
+    if value.lower().startswith("0x"):
+        value = value[2:]
+    if not value or len(value) > 8:
+        raise ValueError(f"line {line}: invalid hash {value!r}")
+    try:
+        return int(value, 16)
+    except ValueError as error:
+        raise ValueError(f"line {line}: invalid hash {value!r}") from error
+
+
+def validate_catalogue(path: Path) -> int:
+    with path.open("r", encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream, delimiter="\t")
+        required = {"hash", "source", "translation"}
+        if reader.fieldnames is None or not required.issubset(reader.fieldnames):
+            raise ValueError("catalogue header must contain hash, source and translation columns")
+
+        seen: set[int] = set()
+        count = 0
+        for row in reader:
+            source = row.get("source") or ""
+            translation = row.get("translation") or ""
+            if not source and not translation and not (row.get("hash") or ""):
+                continue
+            line = reader.line_num
+            key_hash = parse_hash(row.get("hash") or "", line)
+            if key_hash in seen:
+                raise ValueError(f"line {line}: duplicate hash 0x{key_hash:08X}")
+            seen.add(key_hash)
+
+            if source:
+                encoding = (row.get("source_encoding") or "").strip() or "cp1252"
+                expected = source_hash(source, encoding)
+                if expected != key_hash:
+                    raise ValueError(
+                        f"line {line}: source hashes to 0x{expected:08X}, not 0x{key_hash:08X}"
+                    )
+            try:
+                translation.encode("cp1251")
+            except UnicodeEncodeError as error:
+                character = translation[error.start:error.end]
+                raise ValueError(f"line {line}: {character!r} is not supported by CP1251") from error
+            count += 1
+        return count
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("catalogue", type=Path, help="UTF-8 TSV catalogue")
+    args = parser.parse_args()
+    try:
+        count = validate_catalogue(args.catalogue)
+    except (OSError, UnicodeError, ValueError, csv.Error) as error:
+        parser.error(str(error))
+    print(f"Validated {count} translation entries in {args.catalogue}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

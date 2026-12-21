@@ -57,22 +57,23 @@ their `lang0/` path.
 The current Russian locale lives in `localization/ru/`. The GOG build requests external resources using the original
 `_ENU` filenames. Name lists, the encyclopedia and credits are looked up at the locale root (for example,
 `CityNames_ENU.txt`, `opedia_ENU.txt` and `Credits_ENU.txt`); opening-movie subtitles are read from `lang0/`.
-The compiled Russian string table is also at the locale root and must keep the exact case-sensitive filename
-`str_RUS.STR`.
 
-The game's code-embedded strings use a separate STBL table. Edit the UTF-8 tab-separated
-`localization/ru/strings.tsv` catalogue. To rebuild the full table from the Russian 1C string corpus, pass the
-`str_enc.str` file from the companion `pirates-archlinux-rus` repository:
+All code-embedded translations are stored directly in the UTF-8 tab-separated
+`localization/ru/strings.tsv` catalogue. The game loads this file at startup and builds its hash index in memory;
+there is no compiled `.STR` file and no translation build step. Each row has a hexadecimal `hash`, an optional
+`source` phrase for context, a `translation`, and an optional `source_encoding`. The 1C entries whose original
+English phrase is unavailable have an empty `source` field but keep their original hash and Russian translation.
+Edit the `translation` field to update a translation. When changing a source phrase, update its hash too.
+
+Validate the catalogue with:
 
 ```bash
-python tools/localization/build_string_table.py localization/ru/strings.tsv \
-  --base-table /path/to/pirates-archlinux-rus/Assets/ALLFILES/str_enc.str
+python tools/localization/validate_string_catalog.py localization/ru/strings.tsv
 ```
 
-The builder imports only translated rows from the sparse 1C table, then merges the curated entries in
-`strings.tsv`. Curated entries take precedence. If the output table already exists, ordinary rebuilds preserve its
-imported translations even when `--base-table` is omitted. The output uses the language ID expected by this port
-and stores Russian text as CP1251.
+The game keeps its existing CP1251 text representation internally because the supplied bitmap fonts use the
+original one-byte character map. The UTF-8 catalogue is converted when it is loaded; no generated string-table
+binary is needed.
 
 Build the four translated name lists against the locally extracted GOG files and the companion 1C assets:
 

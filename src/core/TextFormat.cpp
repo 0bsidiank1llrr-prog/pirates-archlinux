@@ -216,7 +216,7 @@ void TextFormatter::GetStringTableName(int language, String* name) {
         *name = "str_ENC.STR";
         return;
     case LANGUAGE_RUSSIAN:
-        *name = "str_RUS.STR";
+        *name = "strings.tsv";
         return;
     case LANGUAGE_FRENCH:
         *name = "str_FRA.STR";
