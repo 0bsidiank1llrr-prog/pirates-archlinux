@@ -11843,12 +11843,12 @@ E7B47597	Sail Damage: @NUM%	Повреждение парусов: @NUM%	cp1252
 D2E68689	Unfortunately, you need @NUM gold.	К сожалению, для этого требуется @NUM золотых монет.	cp1252
 E81B7DD0	Gold: @NUM	Золото: @NUM	cp1252
 204A6B58	Space in hold: @NUM tons	Свободное место в трюме: @NUM тонн	cp1252
-7474D8EA	Upgrade: @UPGRADE
-@NUM gold	Улучшение: @UPGRADE
-@NUM золотых монет	cp1252
-532FE183	Repair
-@NUM gold	Починить
-@NUM золотых монет	cp1252
-F8DEE9B0	Sell
-@NUM gold	Продать
-@NUM золотых монет	cp1252
+7474D8EA	"Upgrade: @UPGRADE
+@NUM gold"	"Улучшение: @UPGRADE
+@NUM золотых монет"	cp1252
+532FE183	"Repair
+@NUM gold"	"Починить
+@NUM золотых монет"	cp1252
+F8DEE9B0	"Sell
+@NUM gold"	"Продать
+@NUM золотых монет"	cp1252
