@@ -45,6 +45,14 @@ static inline bool IsCharacterIn(int c) {
     return c >= -128 && c < 256;
 }
 
+// The Linux build deliberately keeps LC_CTYPE at "C". In that locale, isprint() does not recognize
+// CP1251 Cyrillic bytes, even though they are ordinary text glyphs in the Russian bitmap fonts. Treat the
+// Russian alphabet as printable so BuildFontText applies the caller's text colour instead of forcing it white.
+static inline bool IsPrintableTextCharacter(char c) {
+    unsigned char value = (unsigned char)c;
+    return isprint(value) != 0 || (g_textFormatter.m_language == LANGUAGE_RUSSIAN && value >= 0xc0);
+}
+
 // The blending of a font's texts: source alpha over destination (dest: ALPHA_INVSRCALPHA) or added to it (dest:
 // ALPHA_ONE); texels of alpha 0 are not drawn.
 static __forceinline void SetFontBlend(NiAlphaPropertyPtr& alpha, NiAlphaProperty::AlphaFunction dest) {
@@ -397,7 +405,7 @@ void BuildFontText(FFont* font, NiPoint3 position, const char* text, int flags, 
             out->m_trailingSpaces = 0;
             NiColorA white;
             const NiColorA* glyphColour;
-            if (IsCharacterIn(c) && isprint((unsigned char)c)) {
+            if (IsCharacterIn(c) && IsPrintableTextCharacter(c)) {
                 glyphColour = &font->m_markupColor;
             } else {
                 white = NiColorA(1.0f, 1.0f, 1.0f, 1.0f);
