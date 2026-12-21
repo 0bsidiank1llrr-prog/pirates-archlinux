@@ -1653,7 +1653,7 @@ INT WINAPI MultiByteToWideChar(UINT, DWORD, LPCSTR in, INT inLength, LPWSTR out,
         count = outSize;
     }
     for (int i = 0; i < count; ++i) {
-        out[i] = (WCHAR)Windows1252ToWide((unsigned char)in[i]);
+        out[i] = (WCHAR)Windows1251ToWide((unsigned char)in[i]);
     }
     return count;
 }
@@ -1678,7 +1678,7 @@ INT WINAPI WideCharToMultiByte(UINT, DWORD, LPCWSTR in, INT inLength, LPSTR out,
         count = outSize;
     }
     for (int i = 0; i < count; ++i) {
-        out[i] = WideToWindows1252(in[i]);
+        out[i] = WideToWindows1251(in[i]);
     }
     return count;
 }
