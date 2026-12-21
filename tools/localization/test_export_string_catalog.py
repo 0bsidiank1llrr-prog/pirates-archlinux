@@ -63,6 +63,18 @@ class StringCatalogueTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "source hashes to"):
                 validate_catalogue(catalogue)
 
+    def test_validator_rejects_characters_missing_from_the_russian_bitmap_font(self):
+        for character in ("—", "–", "Ё", "ё"):
+            with self.subTest(character=character), tempfile.TemporaryDirectory() as directory:
+                catalogue = Path(directory) / "strings.tsv"
+                catalogue.write_text(
+                    "hash\tsource\ttranslation\tsource_encoding\n"
+                    f"00000001\t\tТекст {character} символ\t\n",
+                    encoding="utf-8",
+                )
+                with self.assertRaisesRegex(ValueError, "Russian bitmap font"):
+                    validate_catalogue(catalogue)
+
     def test_multiline_and_quoted_fields_survive_export(self):
         source_hash_value = source_hash("first\nsecond", "ascii")
         base = make_stbl([(source_hash_value, "первая\nвторая")])

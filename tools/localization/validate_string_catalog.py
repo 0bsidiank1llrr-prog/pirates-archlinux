@@ -55,6 +55,12 @@ def validate_catalogue(path: Path) -> int:
                     raise ValueError(
                         f"line {line}: source hashes to 0x{expected:08X}, not 0x{key_hash:08X}"
                     )
+            for character, replacement in (("—", "-"), ("–", "-"), ("Ё", "Е"), ("ё", "е")):
+                if character in translation:
+                    raise ValueError(
+                        f"line {line}: {character!r} is missing from the Russian bitmap font; "
+                        f"use {replacement!r} instead"
+                    )
             try:
                 translation.encode("cp1251")
             except UnicodeEncodeError as error:

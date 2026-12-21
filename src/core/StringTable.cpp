@@ -107,6 +107,15 @@ static bool AppendCp1251(unsigned int codePoint, std::string* output) {
         0x0451, 0x2116, 0x0454, 0x00BB, 0x0458, 0x0405, 0x0455, 0x0457,
     };
 
+    // The supplied 1C bitmap fonts have no separate glyphs for Ё/ё or typographic dashes.
+    if (codePoint == 0x0401) {
+        codePoint = 0x0415;
+    } else if (codePoint == 0x0451) {
+        codePoint = 0x0435;
+    } else if (codePoint == 0x2013 || codePoint == 0x2014) {
+        codePoint = '-';
+    }
+
     if (codePoint == 0 || codePoint == 0xFFFD) {
         return false;
     }
