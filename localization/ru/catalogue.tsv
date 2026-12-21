@@ -603,7 +603,7 @@ text.ini	ERAS:2	1640 - War for Profit	1640 - Война ради наживы
 text.ini	ERAS:3	1660 - The Buccaneer Heroes	1660 - Герои буканьеры
 text.ini	ERAS:4	1680 - Pirates' Sunset	1680 - Закат пиратства
 lang0/piratesopening1_enu.txt	3	It began with a celebration.	Всё началось с праздника.
-lang0/piratesopening1_enu.txt	4	Indebted for years to the Marquis de la Montalban	Семья долгие годы была в долгу у маркиза де ла Монтальбана,
+lang0/piratesopening1_enu.txt	4	Indebted for years to the Marquis de la Montalban,	Семья долгие годы была в долгу у маркиза де ла Монтальбана,
 lang0/piratesopening1_enu.txt	5	a family’s prosperity was soon to be restored.	и вскоре её благополучие должно было вернуться.
 lang0/piratesopening1_enu.txt	6	Their fleet was due to arrive on the morrow -	На следующий день должен был прибыть их флот -
 lang0/piratesopening1_enu.txt	7	- carrying both their hopes and their salvation.	- неся с собой надежду и спасение.
@@ -617,12 +617,12 @@ lang0/piratesopening1_enu.txt	14	But one of them would not be a slave!	Но од
 lang0/piratesopening1_enu.txt	15	And so it was that the brave\n young scion escaped his family’s fate -	Так отважный\n юноша избежал участи своей семьи -
 lang0/piratesopening1_enu.txt	16	- swearing to save them and one\n day avenge the Marquis’ foul deed.	- поклявшись спасти родных и однажды\n отомстить маркизу за его подлое злодеяние.
 lang0/piratesopening1_enu.txt	17	10 years later	Десять лет спустя
-lang0/piratesopening1_enu.txt	18	Now grown to his full measure	Повзрослевший и возмужавший,
+lang0/piratesopening1_enu.txt	18	Now grown to his full measure,	Повзрослевший и возмужавший,
 lang0/piratesopening1_enu.txt	19	the young adventurer began his quest\n to find his family and restore their fortune.	юный искатель приключений отправился на поиски семьи,\n чтобы спасти её и вернуть былое состояние.
 lang0/piratesopening2_enu.txt	3	The crossing was fraught with terror and cruelty.	Переход через океан был полон ужаса и жестокости.
 lang0/piratesopening2_enu.txt	4	The captain drove the ship and her crew to breaking.	Капитан довёл корабль и его команду до изнеможения.
-lang0/piratesopening2_enu.txt	5	Pushed beyond all decency	Не выдержав бесчеловечного обращения, команда подняла мятеж!
-lang0/piratesopening2_enu.txt	6	Free and under full sail	Теперь корабль и команда свободны и под твоим началом,\n паруса надуты ветром -
+lang0/piratesopening2_enu.txt	5	Pushed beyond all decency, the crew mutinies!	Не выдержав бесчеловечного обращения, команда подняла мятеж!
+lang0/piratesopening2_enu.txt	6	Free and under full sail, the\n ship and its crew at your command -	Теперь корабль и команда свободны и под твоим началом,\n паруса надуты ветром -
 lang0/piratesopening2_enu.txt	7	- you make your way into the Caribbean.	- и ты держишь путь в Карибское море.
 lang0/piratesopening2_enu.txt	8	A fortune to be had.	Богатство ждёт впереди.
 lang0/piratesopening2_enu.txt	9	A family to rescue.	Семью нужно спасти.
