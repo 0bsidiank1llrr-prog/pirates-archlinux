@@ -248,7 +248,8 @@ String TextFormatter::GetLanguageCode() {
         code = "enc";
         break;
     case LANGUAGE_RUSSIAN:
-        code = "enc";  // 1C's localized resource suffix.
+        // The 1C release stores its loose localized text resources under the original _enu suffix.
+        code = "enu";
         break;
     case LANGUAGE_FRENCH:
         code = "fra";
@@ -740,6 +741,10 @@ void PiratesTextFormatter::SelectDefaultLanguage(bool useBlockCache) {
             g_bTalkLikeAPirateDay = true;
             g_bCanadian = false;
         }
+    }
+    // Canadian mode is an English variant; it must not replace the 1C Russian string table.
+    if (m_language == LANGUAGE_RUSSIAN) {
+        return;
     }
     if (m_language == LANGUAGE_ENGLISH_CANADA) {
         if (!g_bCanadian) {
