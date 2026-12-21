@@ -1601,3 +1601,6 @@ The поселенческий Поселение of @CITYNAME0 (pop. @__NUM0) i
 The поселенческий Поселение of @CITYNAME0 (pop. @__NUM0) is clean and prosperous. 	@CITYNAME0 — поселение в землях поселенцев (население: @__NUM0). Здесь царят чистота и достаток. 	cp1251
 The поселенческий Поселение of @CITYNAME0 (pop. @__NUM0) is brimming with wealth. 	@CITYNAME0 — поселение в землях поселенцев (население: @__NUM0). Здесь царит изобилие. 	cp1251
 The поселенческий Поселение of @CITYNAME0 (pop. @__NUM0) . 	@CITYNAME0 — поселение в землях поселенцев (население: @__NUM0). 	cp1251
+" Check Status
+"	" Проверить статус
+"	cp1252
