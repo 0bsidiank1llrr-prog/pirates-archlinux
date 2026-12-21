@@ -88,12 +88,15 @@ Both runtime files are placed at the root of `localization/ru/`, not in `lang0/`
 
 ## Current coverage
 
-- 12,855 hard-coded strings in `str_RUS.STR`, including the main-menu title and options.
+- 12,853 translated entries imported from the Russian 1C STBL corpus.
+- 2,855 curated runtime string keys in `strings.tsv`; the merged table contains 15,707 unique translated keys.
+- The curated keys cover the main and system menus, difficulty and era descriptions, town menus and arrival descriptions, the Hall of Champions, player status and career screens, fleet and trade screens, relations, tavern and governor interactions, duels, land battles, stealth scenes and gameplay messages.
 - All 636 values in the GOG `text.ini` token groups.
 - Russian subtitles for both opening sequences.
 - 47 city names, 140 location names, 618 ship names and 82 pirate names.
-
 - The Russian Pirateopedia and credits.
+
+The source review covers the code-defined text paths listed above. A final play-through is still needed to catch text that may be supplied by other game assets or only shown in less common situations.
 
 ## Russian bitmap fonts
 
