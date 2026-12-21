@@ -4003,7 +4003,6 @@ Wealth"	"Показать
 "	cp1251
 78D19E0F	Press keypad '5' to attack французский Торговое судно	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать французское торговое судно.	cp1251
 78F4B58E	Romance: (1/@__NUM0)	Романтические успехи: (1/@__NUM0)	cp1251
-78F5715C	We've got enough men.	У нас достаточно матросов.	cp1252
 78FDCDAB	'We're bound for @CITYNAME__MALE0.' (испанский Поселение)	'Мы держим курс на @CITYNAME__MALE0.' (испанское поселение)	cp1251
 792E9F8F	Бедная иезуитский Деревня	бедная иезуитская деревня	cp1251
 7953A518	Богатая английский Поселение	Богатое английское поселение	cp1251
@@ -4988,7 +4987,6 @@ Events"	"Скрыть
 96948E89	голландский Торговый галеон '@SHIPNAME__MALE0'	Голландский торговый галеон '@SHIPNAME__MALE0'	cp1251
 969D6584	 пиратский Линейный корабль '@SHIPNAME__MALE0'	 Пиратский линейный корабль '@SHIPNAME__MALE0'	cp1251
 96A3D5DA	 голландский Боевой галеон '@SHIPNAME__FEMALE0'	 Голландский боевой галеон '@SHIPNAME__FEMALE0'	cp1251
-96BF59E7	Welcome aboard lads.	Ребята, добро пожаловать на борт!	cp1252
 96D205E8	The пиратский Деревня of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - пиратская деревня (население: @__NUM0). 	cp1251
 970F76D0	 The offer will be carried by the Почтовый корабль '@SHIPNAME__MALE0'.	 Предложение будет отправлено на почтовом баркасе '@SHIPNAME__MALE0'.	cp1251
 97117366	иезуитский Фрегат '@SHIPNAME__FEMALE0'	Фрегат иезуитов '@SHIPNAME__FEMALE0'	cp1251
@@ -6563,6 +6561,13 @@ C851651E	"I trust you will tend to the Быстрый галеон '@SHIPNAME__M
 "	"Я доверяю вам управление быстрым галеоном '@SHIPNAME__MALE0', который должен доставить мирный договор в город @CITYNAME__FEMALE1.
 "	cp1251
 C8538C29	 The offer will be carried by the Большой фрегат '@SHIPNAME__MALE0'.	 Предложение будет отправлено на большом фрегате '@SHIPNAME__MALE0'.	cp1251
+C85743A1	"Your courage has impressed the enemy; an eager group of @__NUM0 sailors volunteer to join your crew of @__NUM1.
+ Welcome aboard lads.
+ We've got enough men.
+"	"Ваша отвага впечатлила противника. Количество матросов, желающих присоединиться к вашей команде: @__NUM0. Численность вашей команды: @__NUM1.
+ Добро пожаловать на борт, ребята.
+ У нас достаточно матросов.
+"	cp1252
 C8759AF6	 The ultimatum will be carried by the Торговый галеон '@SHIPNAME__FEMALE0'.	 Ультиматум доставит торговый галеон '@SHIPNAME__FEMALE0'.	cp1251
 C881FF53	Press <X> to attack голландский Торговый галеон	Нажмите <X>, чтобы атаковать голландский торговый галеон.	cp1251
 C88BA85E	Press <X> to attack пиратский Океанская барка	Нажмите <X>, чтобы атаковать пиратская океанская барка.	cp1251
@@ -6859,7 +6864,6 @@ D2F2C7D0	"I am about to send the Brig '@SHIPNAME__MALE0' to blockade @CITYNAME__
 "	"Я собираюсь направить бриг '@SHIPNAME__MALE0', чтобы блокировать город @CITYNAME__MALE1. Возможно вы захотите отправиться туда же и захватить сокровища испанцев!
 "	cp1251
 D2F8334F	@CITYNAME__FEMALE0 is a Бедная испанский Крепость.	@CITYNAME__FEMALE0 - бедная испанская крепость.	cp1251
-D2F8F280	Your courage has impressed the enemy; an eager group of @__NUM0 sailors volunteer to join your crew of @__NUM1.	Ваша отвага впечатлила противника. Количество матросов, готовых присоединиться к вам: @__NUM0. Численность вашей команды: @__NUM1.	cp1252
 D2FB0AB1	Press <X> to attack поселенческий Океанская барка	Нажмите <X>, чтобы атаковать поселенческая океанская барка.	cp1251
 D3106073	индейский Шлюп '@SHIPNAME__MALE0'	Индейский шлюп '@SHIPNAME__MALE0'	cp1251
 D31554AE	The King has ordered me to dispatch an offer of peace to the английский city of @CITYNAME__FEMALE0.	Король приказал отвезти предложение мира в английский город @CITYNAME__FEMALE0.	cp1251
