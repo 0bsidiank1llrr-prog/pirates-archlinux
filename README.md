@@ -47,6 +47,34 @@ You can also set `PIRATES_GAME_DIR` to that directory. Saves are stored under
 See `dist/README.txt` for controls, settings and save locations, and `docs/features/gamepad.md` for controller
 configuration.
 
+## Localization
+
+Language files are loaded as loose-file overlays from `localization/<tag>/`. The overlay is mounted ahead of the
+original `Assets/` index, so a translated file replaces the matching game resource without modifying an FPK archive.
+The folder mirrors the resource paths the game requests: for example, `text.ini` at its root and external name lists
+under `lang0/`.
+
+The current Russian locale lives in `localization/ru/`. The GOG build requests its external text resources using the
+original `_enu` filenames, so Russian copies keep those filenames (for example, `lang0/opedia_enu.txt`). Keep paths
+and filenames lowercase for the case-sensitive Linux filesystem. Other locale folders use these tags: `en`,
+`en-gb`, `en-ca`, `de`, `fr`, `it`, `nl`, `pt`, `pt-br` and `es`.
+
+The game's code-embedded strings use a separate STBL table. Edit the UTF-8 tab-separated
+`localization/ru/strings.tsv` catalogue and build `str_rus.str` with:
+
+```bash
+python tools/localization/build_string_table.py localization/ru/strings.tsv
+```
+
+The source column must exactly match the string after the game's token expansion (including numbered placeholders).
+The tool hashes source text using the same byte-wise algorithm as the game and writes Russian translations as CP1251.
+For another language, pass its three-letter table tag, numeric language ID and target encoding; for example,
+`--language-tag fra --language-id 13 --translation-encoding cp1252`.
+
+The repository does not ship GOG game data or a completed translation. The Russian folder contains the catalogue
+template only. Cyrillic bitmap font replacements are a separate remaining task: the original GOG font atlases do not
+provide the full Russian glyph set, so a replacement `.fnt`/texture pair still needs to be generated and tested.
+
 ## Project layout
 
 - `src/`: reconstructed game source.

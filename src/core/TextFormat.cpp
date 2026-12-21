@@ -170,6 +170,14 @@ void TextFormatter::SelectDefaultLanguage(bool useBlockCache) {
         }
         break;
     }
+    // A locale is an overlay of loose files. Mount it before checking its string table and loading text.ini.
+    String localizationDirectory;
+    GetLocalizationDirectory(language, &localizationDirectory);
+    if (localizationDirectory.Length() != 0 && DoesPathExist(localizationDirectory.m_chars)) {
+        String virtualRoot = localizationDirectory;
+        virtualRoot += "/";
+        MountAssetIndex(localizationDirectory.m_chars, virtualRoot.m_chars);
+    }
     if (!HasStringTable(language)) {
         language = LANGUAGE_ENGLISH_US;
     }
@@ -208,7 +216,7 @@ void TextFormatter::GetStringTableName(int language, String* name) {
         *name = "str_ENC.STR";
         return;
     case LANGUAGE_RUSSIAN:
-        *name = "str_ENC.STR";
+        *name = "str_RUS.STR";
         return;
     case LANGUAGE_FRENCH:
         *name = "str_FRA.STR";
@@ -232,6 +240,45 @@ void TextFormatter::GetStringTableName(int language, String* name) {
     name->Clear();
 }
 
+void TextFormatter::GetLocalizationDirectory(int language, String* name) {
+    switch (language) {
+    case LANGUAGE_DUTCH:
+        *name = "localization/nl";
+        return;
+    case LANGUAGE_ENGLISH_US:
+        *name = "localization/en";
+        return;
+    case LANGUAGE_ENGLISH_UK:
+        *name = "localization/en-gb";
+        return;
+    case LANGUAGE_ENGLISH_CANADA:
+        *name = "localization/en-ca";
+        return;
+    case LANGUAGE_RUSSIAN:
+        *name = "localization/ru";
+        return;
+    case LANGUAGE_FRENCH:
+        *name = "localization/fr";
+        return;
+    case LANGUAGE_GERMAN:
+        *name = "localization/de";
+        return;
+    case LANGUAGE_ITALIAN:
+        *name = "localization/it";
+        return;
+    case LANGUAGE_PORTUGUESE:
+        *name = "localization/pt";
+        return;
+    case LANGUAGE_PORTUGUESE_BRAZIL:
+        *name = "localization/pt-br";
+        return;
+    case LANGUAGE_SPANISH:
+        *name = "localization/es";
+        return;
+    }
+    name->Clear();
+}
+
 String TextFormatter::GetLanguageCode() {
     String code;
     switch (m_language) {
@@ -248,7 +295,7 @@ String TextFormatter::GetLanguageCode() {
         code = "enc";
         break;
     case LANGUAGE_RUSSIAN:
-        // The 1C release stores its loose localized text resources under the original _enu suffix.
+        // GOG's loose text resources are named with the original _enu suffix; the locale overlay keeps those names.
         code = "enu";
         break;
     case LANGUAGE_FRENCH:
@@ -275,6 +322,12 @@ String TextFormatter::GetLanguageCode() {
 
 // A language with no string table name counts as present.
 bool TextFormatter::HasStringTable(int language) {
+    // A locale may translate text.ini and loose text files without having a compiled string table yet.
+    String localizationDirectory;
+    GetLocalizationDirectory(language, &localizationDirectory);
+    if (localizationDirectory.Length() != 0 && DoesPathExist(localizationDirectory.m_chars)) {
+        return true;
+    }
     String fileName;
     GetStringTableName(language, &fileName);
     return fileName.Length() == 0 || AssetExists(fileName.m_chars);
@@ -742,7 +795,7 @@ void PiratesTextFormatter::SelectDefaultLanguage(bool useBlockCache) {
             g_bCanadian = false;
         }
     }
-    // Canadian mode is an English variant; it must not replace the 1C Russian string table.
+    // Canadian mode is an English variant; it must not replace the independent Russian locale.
     if (m_language == LANGUAGE_RUSSIAN) {
         return;
     }

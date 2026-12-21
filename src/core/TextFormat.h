@@ -22,7 +22,7 @@ enum eLanguage {
     LANGUAGE_FRENCH = 13,
     LANGUAGE_GERMAN = 17,
     LANGUAGE_ITALIAN = 23,
-    LANGUAGE_RUSSIAN = 25,  // The 1C localization stores its strings in str_ENC.STR.
+    LANGUAGE_RUSSIAN = 25,  // The Russian locale is supplied by localization/ru.
     LANGUAGE_PORTUGUESE = 30,
     LANGUAGE_PORTUGUESE_BRAZIL = 31,
     LANGUAGE_SPANISH = 36,
@@ -90,6 +90,7 @@ public:
     virtual void OnTextFormatted(String* text) {
     }
     virtual void GetStringTableName(int language, String* name);
+    void GetLocalizationDirectory(int language, String* name);
     virtual void SelectDefaultLanguage(bool useBlockCache);
 
     bool LoadTokens(const char* iniPath);

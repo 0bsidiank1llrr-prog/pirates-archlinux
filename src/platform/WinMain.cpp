@@ -1177,11 +1177,11 @@ bool InitEngine(HWND hWnd, int width, int height, bool fullscreen, bool lockable
     HCURSOR previousCursor = GetCursor();
     SetCursor(waitCursor);
 #endif
-    if (g_textFormatter.LoadTokens("Text.INI")) {
+    g_textFormatter.SelectDefaultLanguage(true);
+    if (g_textFormatter.LoadTokens("text.ini")) {
         g_textFormatter.m_output = g_strBuffer;
         g_textFormatter.m_outputSize = sizeof(g_strBuffer);
         g_textFormatter.m_tokenPrefix = '@';
-        g_textFormatter.SelectDefaultLanguage(true);
     }
     if (error != 0) {
         DWORD directXVersion;
