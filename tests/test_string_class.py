@@ -81,6 +81,7 @@ int main(){ std::string line; int ch;
         else if(op=="replacec"){ String s(a.c_str()); int n=s.Replace((char)std::stoi(p[2]),(char)std::stoi(p[3])); std::printf("%d\t",n); PH(s); std::printf("\n"); }
         else if(op=="replaces"){ String s(a.c_str()); int n=s.Replace(b.c_str(),c.c_str()); std::printf("%d\t",n); PH(s); std::printf("\n"); }
         else if(op=="collapse"){ String s(a.c_str()); int n=s.CollapseRuns((char)std::stoi(p[2])); std::printf("%d\t",n); PH(s); std::printf("\n"); }
+        else if(op=="trimspace"){ String s(a.c_str()); s.TrimStart(); s.TrimEnd(); PH(s); std::printf("\n"); }
         else if(op=="trim"){ String s(a.c_str()); s.Trim((char)std::stoi(p[2])); PH(s); std::printf("\n"); }
         else if(op=="trimset"){ String s(a.c_str()); s.TrimStart(b.c_str()); s.TrimEnd(c.c_str()); PH(s); std::printf("\n"); }
         else if(op=="token"){ String s(a.c_str()); int pos=0; bool first=true; while(pos>=0){ String part=s.Tokenize(&pos,(char)std::stoi(p[2])); if(!first)std::printf("\t"); first=false; PH(part); } std::printf("\n"); }
@@ -343,6 +344,18 @@ class StringClassTests(unittest.TestCase):
         narrow, wide = self.op("wideconv").split("\t")
         self.assertEqual(bytes.fromhex(narrow), b"ASCII")
         self.assertEqual(wide, "0000004100000053000000430000004900000049")
+
+
+    def test_findoneof_count_and_reversefind_use_utf8_byte_positions(self):
+        raw = "éB".encode("utf-8")
+        self.assertEqual(self.op(f"oneof\t{self.hx(raw)}\t{self.hx(raw[1:2])}\t0"), "1")
+        self.assertEqual(self.op(f"count\t{self.hx(raw)}\t{self.hx(raw[:1])}\t0"), "1")
+        self.assertEqual(self.op(f"rfind\t{self.hx(raw)}\t{self.hx(raw[1:2])}\t2"), "1")
+
+    def test_default_trim_and_trailing_empty_token(self):
+        self.assertEqual(self.op(f"trimspace\t{self.hx(b' \tvalue \t')}"), self.hx(b"value"))
+        tokens = self.op(f"token\t{self.hx(b'a,b,')}\t44").split("\t")
+        self.assertEqual([bytes.fromhex(x) for x in tokens], [b"a", b"b", b""])
 
 
 if __name__ == "__main__":
