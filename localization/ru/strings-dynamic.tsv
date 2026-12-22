@@ -90,7 +90,7 @@ hash	source	translation	source_encoding
 "	cp1251
 01A31096	@CITYNAME0 is a Богатая испанский Поселение.	@CITYNAME0 - богатое испанское поселение.	cp1251
 01B8573F	"As this map will show, the nearest enemy city is the английский city of @CITYNAME__FEMALE0, which lies a short distance to the Север.
-"	"Как ясно из этой карты, ближайший вражеский город  -  английский порт @CITYNAME__FEMALE0, который находится неподалеку к северу.
+"	"Как ясно из этой карты, ближайший вражеский город - английский порт @CITYNAME__FEMALE0, который находится неподалеку к северу.
 "	cp1251
 01B9564B	"I trust you will tend to the Торговый галеон '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
 "	"Я надеюсь, что вы присмотрите за торговым галеоном '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
