@@ -32,3 +32,9 @@ target_include_directories(keycharcheck PRIVATE ${ROOT}/src)
 target_link_libraries(keycharcheck PRIVATE win_compat SDL3::SDL3)
 add_test(NAME linux.keycharcheck COMMAND keycharcheck)
 set_tests_properties(linux.keycharcheck PROPERTIES LABELS "linux;unit" TIMEOUT 30)
+
+# Microsoft CRT dialect used by the game for config, save and UI text formatting.
+add_executable(crtcheck crtcheck.cpp)
+target_link_libraries(crtcheck PRIVATE win_compat winshim SDL3::SDL3 pthread dl)
+add_test(NAME winshim.microsoft_crt COMMAND crtcheck)
+set_tests_properties(winshim.microsoft_crt PROPERTIES LABELS "linux;unit" TIMEOUT 30)
