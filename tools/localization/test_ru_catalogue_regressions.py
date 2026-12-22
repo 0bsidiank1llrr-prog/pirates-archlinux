@@ -27,18 +27,18 @@ NATIONALITY_MASCULINE = (
     "пиратский|поселенческий|иезуитский"
 )
 BAD_BRIGANTINE_AGREEMENT = re.compile(
-    rf"\\b(?:{NATIONALITY_MASCULINE})\\s+бригантин(?:а|ы|е|у|ой|ою)\\b",
+    rf"\b(?:{NATIONALITY_MASCULINE})\s+бригантин(?:а|ы|е|у|ой|ою)\b",
     re.IGNORECASE,
 )
 BAD_CANOE_AGREEMENT = re.compile(
-    rf"\\b(?:{NATIONALITY_MASCULINE})\\s+боев(?:ое|ая|ый)\\s+каноэ\\b",
+    rf"\b(?:{NATIONALITY_MASCULINE})\s+боев(?:ое|ая|ый)\s+каноэ\b",
     re.IGNORECASE,
 )
 BAD_NEUTER_CANOE_MODIFIER = re.compile(
-    rf"\\bнеплохой\\s+(?:{NATIONALITY_MASCULINE.replace('|', 'ое|')})ое?\\s+боевое\\s+каноэ\\b",
+    r"\bнеплохой\s+(?:английское|испанское|французское|голландское|индейское|"
+    r"пиратское|поселенческое|иезуитское)\s+боевое\s+каноэ\b",
     re.IGNORECASE,
 )
-
 
 def read_rows(path: Path) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8-sig", newline="") as stream:
