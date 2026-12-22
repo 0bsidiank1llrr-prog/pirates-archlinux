@@ -52,7 +52,13 @@ def parse_keymap(text):
 class WasdKeymapTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        raw = KEYMAP.read_bytes()
+        if KEYMAP.exists():
+            raw = KEYMAP.read_bytes()
+        else:
+            # Sparse CI checkout may omit dist; read the tracked blob directly from Git.
+            raw = subprocess.check_output(
+                ["git", "show", "HEAD:dist/KeyMap_WASD.ini"], cwd=ROOT
+            )
         # Current shipped file is UTF-8 with BOM (not UTF-16 LE); preserve that exact contract.
         if not raw.startswith(b"\xef\xbb\xbf"):
             raise AssertionError("KeyMap_WASD.ini must retain its UTF-8 BOM")
