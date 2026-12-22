@@ -56,7 +56,15 @@ def validate_pedia(text: str) -> None:
     images = 0
     for line_number, line in enumerate(text.splitlines(), start=1):
         if line.startswith("%"):
-            if not line.startswith("%%") and (len(line) < 3 or not line.endswith("%")):
+            # The resource uses both %Title% and %Title forms. A doubled
+            # prefix (%%Section) is also used for section headings.
+            if line.startswith("%%"):
+                title = line[2:].strip()
+            else:
+                title = line[1:].strip()
+                if title.endswith("%"):
+                    title = title[:-1].strip()
+            if not title or "%" in title:
                 raise ValueError(
                     f"opedia_enu.txt:{line_number}: malformed article title marker"
                 )
@@ -129,6 +137,7 @@ def main() -> int:
 
     for path in written:
         print(f"wrote {path}")
+
     return 0
 
 
