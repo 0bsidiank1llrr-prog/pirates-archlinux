@@ -22,6 +22,22 @@ STATIC_SINGULAR_ERRORS = (
     re.compile(r"(?<![\w@])1\s+золотых\b"),
 )
 PLACEHOLDER = re.compile(r"@[A-Z_][A-Z0-9_]*")
+NATIONALITY_MASCULINE = (
+    "английский|испанский|французский|голландский|индейский|"
+    "пиратский|поселенческий|иезуитский"
+)
+BAD_BRIGANTINE_AGREEMENT = re.compile(
+    rf"\\b(?:{NATIONALITY_MASCULINE})\\s+бригантин(?:а|ы|е|у|ой|ою)\\b",
+    re.IGNORECASE,
+)
+BAD_CANOE_AGREEMENT = re.compile(
+    rf"\\b(?:{NATIONALITY_MASCULINE})\\s+боев(?:ое|ая|ый)\\s+каноэ\\b",
+    re.IGNORECASE,
+)
+BAD_NEUTER_CANOE_MODIFIER = re.compile(
+    rf"\\bнеплохой\\s+(?:{NATIONALITY_MASCULINE.replace('|', 'ое|')})ое?\\s+боевое\\s+каноэ\\b",
+    re.IGNORECASE,
+)
 
 
 def read_rows(path: Path) -> list[dict[str, str]]:
@@ -90,6 +106,22 @@ class RussianCatalogueRegressionTests(unittest.TestCase):
         self.assertTrue(any(re.search(r"@__NUM1 д(?:ень|ней)", value) for value in translations))
         self.assertTrue(any("@__NUM1 золотых" in value for value in translations))
         self.assertTrue(any("@__NUM1 день" in value for value in translations))
+
+    def test_ship_type_adjectives_match_brigantine_and_canoe_grammatical_gender(self):
+        for path in (STRINGS, DYNAMIC):
+            with self.subTest(catalogue=path.name):
+                for row in read_rows(path):
+                    translation = row.get("translation") or ""
+                    for pattern in (
+                        BAD_BRIGANTINE_AGREEMENT,
+                        BAD_CANOE_AGREEMENT,
+                        BAD_NEUTER_CANOE_MODIFIER,
+                    ):
+                        self.assertIsNone(
+                            pattern.search(translation),
+                            f"{path.name}: ship-type agreement error in hash "
+                            f"{row.get('hash')}: {translation!r}",
+                        )
 
     def test_fluet_ship_name_translation_preserves_runtime_placeholders(self):
         rows = {
