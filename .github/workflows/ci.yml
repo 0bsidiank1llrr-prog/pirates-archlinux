@@ -26,6 +26,7 @@ jobs:
             !/resources/
             !/dist/pirates64_assets/
             /dist/KeyMap_WASD.ini
+            /dist/KeyMap_Vim.ini
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
