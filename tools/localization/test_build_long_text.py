@@ -68,5 +68,38 @@ class LongTextBuilderTests(unittest.TestCase):
             self.assertIn("йод".encode("cp1251"), pedia)
 
 
+    def test_build_localizes_english_credit_role_labels(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "one-c"
+            output = root / "locale"
+            source.mkdir()
+            (source / "credits_enu.txt").write_text(
+                "|100|CEO компании Firaxis Games\\nJeff Briggs\\n"
+                "|100|Маркетинг и PR\\nKelley Gilmore\\n"
+                "|100|IT-менеджер\\nKen Ford\\n"
+                "|100|PR\\nАнатолий Субботин\\n"
+                "The Civ IV Team\\n",
+                encoding="utf-8",
+            )
+            (source / "opedia_enu.txt").write_text(
+                "%Порт%\\n#pedia_port.dds, 0, 0, 256, 256, 75\\n"
+                "Город <L:Антигуа>Антигуа</L>.\\n",
+                encoding="utf-8",
+            )
+
+            build_long_text(source, output)
+            credits = (output / "Credits_ENU.txt").read_bytes().decode("cp1251")
+
+            self.assertIn("|100|Генеральный директор компании Firaxis Games", credits)
+            self.assertIn("|100|Маркетинг и связи с общественностью", credits)
+            self.assertIn("|100|Менеджер по информационным технологиям", credits)
+            self.assertIn("|100|Связи с общественностью", credits)
+            self.assertIn("Команда Civ IV", credits)
+            self.assertIn("Jeff Briggs", credits)
+            self.assertNotIn("CEO компании Firaxis Games", credits)
+            self.assertNotIn("IT-менеджер", credits)
+
+
 if __name__ == "__main__":
     unittest.main()
