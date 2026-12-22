@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from validate_string_catalog import parse_hash, source_hash, validate_catalogue
+from validate_string_catalog import parse_hash, source_hash, validate_catalogue, validate_runtime_text_ini
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -63,9 +63,34 @@ class StringCatalogueValidatorTests(unittest.TestCase):
         self.assertEqual(parse_hash("0x9e7d3959", 1), 0x9E7D3959)
 
     def test_rejects_missing_or_malformed_hash(self):
-        for value in ("", "123456789", "not-hex"):
+        for value in ("", "123456789", "not-hex", "1_0", "+1", "-1"):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, "invalid hash"):
                 parse_hash(value, 7)
+
+    def test_runtime_text_ini_must_match_catalogue_translation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            catalogue = root / "catalogue.tsv"
+            runtime = root / "text.ini"
+            with catalogue.open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(
+                    stream,
+                    fieldnames=("resource", "key", "source", "translation"),
+                    delimiter="\t",
+                    lineterminator="\n",
+                )
+                writer.writeheader()
+                writer.writerow({
+                    "resource": "text.ini",
+                    "key": "SHIPTYPE:0",
+                    "source": "War Canoe",
+                    "translation": "Боевое каноэ",
+                })
+            runtime.write_bytes("[SHIPTYPE]\nType = __VAR\nValue = Боевое каноэ\n".encode("cp1251"))
+            self.assertEqual(validate_runtime_text_ini(catalogue, runtime), 1)
+            runtime.write_bytes("[SHIPTYPE]\nType = __VAR\nValue = Боевая каноэ\n".encode("cp1251"))
+            with self.assertRaisesRegex(ValueError, "differs from catalogue"):
+                validate_runtime_text_ini(catalogue, runtime)
 
     def test_accepts_matching_placeholders_and_repetitions(self):
         source = (

@@ -48,7 +48,7 @@ hash	source	translation	source_encoding
 ""@SHIPNAME0""? (Большой торговый корабль, пушки: @__NUM0/экипаж: 1)
 "	cp1251
 00F0C48F	The King has ordered me to dispatch an ultimatum to the пиратский city of @CITYNAME__MALE0 which will surely lead to war with Пираты.	Король приказал мне доставить ультиматум в пиратский город @CITYNAME__MALE0, что непременно приведет к войне с пиратами.	cp1251
-00F25116	индейский Боевая каноэ headed for @CITYNAME0	Под индейским флагом идет судно типа Боевая каноэ, направляющееся к @CITYNAME0	cp1251
+A87F68CA	индейский Боевое каноэ headed for @CITYNAME0	Под индейским флагом идет судно типа Боевое каноэ, направляющееся к @CITYNAME0	cp1251
 00F53D43	The King has ordered me to dispatch an offer of peace to the иезуитский city of @CITYNAME__FEMALE0.	Король приказал мне отправить мирное предложение в город иезуитов @CITYNAME__FEMALE0.	cp1251
 01106018	"In fact a juicy поселенческий Военный бриг was seen this morning headed in that direction!
 "	"Кстати, неплохой поселенческий военный бриг видели сегодня утром, и направлялся он как раз в ту сторону!
@@ -199,7 +199,7 @@ hash	source	translation	source_encoding
 03E9A160	"As this map will show, the nearest enemy city is the английский city of @CITYNAME0, which lies a long distance to the Юго-запад.
 "	"Как ясно из этой карты, ближайшим вражеским городом является английский город @CITYNAME0, расположенный на большом расстоянии к юго-западу отсюда.
 "	cp1251
-03F94FCB	голландский Боевая каноэ '@SHIPNAME__MALE0'	Голландское боевое каноэ '@SHIPNAME__MALE0'	cp1251
+4B1263FF	голландский Боевое каноэ '@SHIPNAME__MALE0'	Голландское боевое каноэ '@SHIPNAME__MALE0'	cp1251
 04012652	@CITYNAME__MALE0 is a Бедная английский Форпост.	@CITYNAME__MALE0 - бедный английский аванпост.	cp1251
 0402D58B	'We're bound for @CITYNAME0.' (иезуитский Гавань)	'Мы держим курс на @CITYNAME0.' (иезуитская гавань)	cp1251
 04045A8D	@CITYNAME__MALE0 is a Скромная французский Миссия.	@CITYNAME__MALE0 - скромная французская миссия.	cp1251
@@ -317,7 +317,7 @@ hash	source	translation	source_encoding
 06D792BF	"As this map will show, the nearest enemy city is the голландский city of @CITYNAME__FEMALE0, which lies a long distance to the Юг.
 "	"Как видно на этой карте, ближайший вражеский город это голландский город @CITYNAME__FEMALE0, который находится далеко к югу отсюда.
 "	cp1251
-06DCEA88	 испанский Боевая каноэ '@SHIPNAME__MALE0'	" испанское боевое каноэ ""@SHIPNAME__MALE0"""	cp1251
+4DF5FEBC	 испанский Боевое каноэ '@SHIPNAME__MALE0'	" испанское боевое каноэ ""@SHIPNAME__MALE0"""	cp1251
 06E5A2CC	 французский Военный бриг '@SHIPNAME__MALE0'	 Французский военный бриг '@SHIPNAME__MALE0'	cp1251
 06F3B286	@CITYNAME0 is a Скромная пиратский Крепость.	@CITYNAME0 - скромная пиратская крепость.	cp1251
 06F82DDD	The испанский Колония of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - испанская колония (население: @__NUM0). 	cp1251
@@ -331,8 +331,8 @@ hash	source	translation	source_encoding
 "	"Как видно на этой карте, ближайший вражеский город это пиратский город @CITYNAME__FEMALE0, который находится недалеко к югу отсюда.
 "	cp1251
 07213299	индейский: Г-н (@__NUM0/1)	Индейцы: Г-н (@__NUM0/1)	cp1251
-072B54D4	"Which ship shall we attack with our flagship
-'@SHIPNAME__MALE0'? (Боевая каноэ, 1 guns/1 men)
+027DB588	"Which ship shall we attack with our flagship
+'@SHIPNAME__MALE0'? (Боевое каноэ, 1 guns/1 men)
 "	"Какой корабль мы будем атаковать нашим флагманом
 ""@SHIPNAME__MALE0""? (боевое каноэ, пушки: 1/экипаж: 1)
 "	cp1251
@@ -352,7 +352,7 @@ hash	source	translation	source_encoding
 '@SHIPNAME__FEMALE0'? (большое торговое судно, 1 орудие/1 человек)
 "	cp1251
 07BABF0A	Press <X> to attack испанский Военный бриг	Нажмите <X>, чтобы атаковать испанский военный бриг.	cp1251
-07C43B60	"In fact a juicy поселенческий Боевая каноэ was seen this morning headed in that direction!
+D0D28294	"In fact a juicy поселенческий Боевое каноэ was seen this morning headed in that direction!
 "	"Кстати, сегодня утром в том направлении заметили поселенческое боевое каноэ!
 "	cp1251
 07C7495E	Press <X> to attack испанский Военный шлюп	Нажмите <X>, чтобы атаковать испанский военный шлюп.	cp1251
@@ -478,7 +478,7 @@ Wealth"	"Показать
 0B1E7737	@CITYNAME0 is a Процветающая голландский Деревня.	@CITYNAME0 - процветающая голландская деревня.	cp1251
 0B226F12	голландский Боевой галеон '@SHIPNAME0'	Голландский боевой галеон '@SHIPNAME0'	cp1251
 0B2272F0	Treasure Found: (1/@__NUM0)	Найденные сокровища: (1/@__NUM0)	cp1251
-0B23C56D	Press keypad '5' to attack иезуитский Боевая каноэ	"Нажмите ""5"" на цифровой панели, чтобы атаковать иезуитское боевое каноэ"	cp1251
+25533E21	Press keypad '5' to attack иезуитский Боевое каноэ	"Нажмите ""5"" на цифровой панели, чтобы атаковать иезуитское боевое каноэ"	cp1251
 0B2460D4	"I trust you will tend to the Фрегат '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
 "	"Я доверяю вам управление фрегатом '@SHIPNAME__MALE0', который доставит ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
@@ -546,7 +546,7 @@ Wealth"	"Показать
 0CF04B56	"As this map will show, the nearest enemy city is the пиратский city of @CITYNAME__MALE0, which lies a short distance to the Северо-запад.
 "	"Как ясно из этой карты, ближайшим вражеским городом является пиратский город @CITYNAME__MALE0, расположенный на небольшом расстоянии к северо-западу отсюда.
 "	cp1251
-0CF64FEA	поселенческий Боевая каноэ '@SHIPNAME__FEMALE0'	"поселенческое боевое каноэ ""@SHIPNAME__FEMALE0"""	cp1251
+7EA5411E	поселенческий Боевое каноэ '@SHIPNAME__FEMALE0'	"поселенческое боевое каноэ ""@SHIPNAME__FEMALE0"""	cp1251
 0CF66E74	@CITYNAME__FEMALE0 is a Бедная голландский Поселение.	@CITYNAME__FEMALE0 -- это бедное голландское поселение.	cp1251
 0D024655	Скромная поселенческий Деревня	скромная поселенческая деревня	cp1251
 0D100D49	The индейский Порт of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - индейский порт (население: @__NUM0). 	cp1251
@@ -650,8 +650,8 @@ Wealth"	"Показать
 "	"Какой корабль атаковать флагманом?
 '@SHIPNAME__FEMALE0'? (барк, @__NUM0 орудий/1 человек)
 "	cp1251
-0F3A8E4F	"Which ship shall we attack with our flagship
-'@SHIPNAME__MALE0'? (Боевая каноэ, @__NUM0 guns/@__NUM1 men)
+07EF9D03	"Which ship shall we attack with our flagship
+'@SHIPNAME__MALE0'? (Боевое каноэ, @__NUM0 guns/@__NUM1 men)
 "	"Какой корабль атаковать флагманом?
 '@SHIPNAME__MALE0'? (боевое каноэ, @__NUM0 орудий/@__NUM1 человек)
 "	cp1251
@@ -765,7 +765,7 @@ Wealth"	"Показать
  С честью приму это предложение.
  Возможно, в другой раз.
 "	cp1251
-11513EFF	английский Боевая каноэ '@SHIPNAME__MALE0'	Английское боевое каноэ '@SHIPNAME__MALE0'	cp1251
+586A5333	английский Боевое каноэ '@SHIPNAME__MALE0'	Английское боевое каноэ '@SHIPNAME__MALE0'	cp1251
 11657AF6	французский Галеон с сокровищами headed for @CITYNAME0	Под французским флагом идет судно типа Галеон с сокровищами, направляющееся к @CITYNAME0	cp1251
 116B0C94	 английский Ост-индский торговец '@SHIPNAME__FEMALE0'	" английский ист-индийский ""купец"" ""@SHIPNAME__FEMALE0"""	cp1251
 116E1604	"After 1 years of action and adventure, it is finally time to retire.
@@ -812,7 +812,7 @@ Wealth"	"Показать
 1260631B	пиратский Боевой галеон '@SHIPNAME__FEMALE0'	Пиратский боевой галеон '@SHIPNAME__FEMALE0'	cp1251
 126EAA67	Процветающая английский Миссия	процветающая английская миссия	cp1251
 12762F19	'It's rumored that there's a skilled Навигатор on board the '@SHIPNAME0'. 	«Говорят, умелый специалист Навигатор находится на борту корабля «@SHIPNAME0». 	cp1251
-1279A977	 французский Боевая каноэ '@SHIPNAME0'	 Французское боевое каноэ '@SHIPNAME0'	cp1251
+C534A6AB	 французский Боевое каноэ '@SHIPNAME0'	 Французское боевое каноэ '@SHIPNAME0'	cp1251
 127EBA10	французский: Граф (1/1)	Франция: Граф (1/1)	cp1251
 127EF1A9	'We're bound for @CITYNAME0.' (иезуитский Деревня)	'Мы держим курс на @CITYNAME0.' (иезуитская деревня)	cp1251
 129BBB74	'Майор @PCNAME__MALE0, I understand you are quite a successful young swashbuckler. 	"""Майор @PCNAME__MALE0, вы, как я погляжу, весьма успешный молодой головорез. "	cp1251
@@ -828,7 +828,7 @@ Wealth"	"Показать
 12DFDD6B	"As this map will show, the nearest enemy city is the английский city of @CITYNAME0, which lies a short distance to the Юг.
 "	"Как ясно из этой карты, ближайшим вражеским городом является английский город @CITYNAME0, расположенный на небольшом расстоянии к югу отсюда.
 "	cp1251
-12E76D1F	 французский Боевая каноэ '@SHIPNAME__FEMALE0'	 Французское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
+84965E53	 французский Боевое каноэ '@SHIPNAME__FEMALE0'	 Французское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
 12EEB32E	@CITYNAME__MALE0 is a Бедная испанский Колония.	@CITYNAME__MALE0 - бедная испанская колония.	cp1251
 1318BA81	Press <X> to attack иезуитский Вест-индский торговец	Нажмите <X>, чтобы атаковать иезуитского вест-индского торговца.	cp1251
 131AE11A	@CITYNAME__MALE0 is a Богатая индейский Форпост.	@CITYNAME__MALE0 - богатый индейский аванпост.	cp1251
@@ -886,8 +886,8 @@ Wealth"	"Показать
 1419E4A7	"I trust you will tend to the Океанская барка '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
 "	"Я доверяю вам управление океанским барком '@SHIPNAME__FEMALE0', который должен доставить мирный договор в город @CITYNAME__FEMALE1.
 "	cp1251
-1432CEF5	" I believe she's пиратский Боевая каноэ bound for @CITYNAME0', the barmaid whispers.
-"	" Судно под пиратским флагом типа Боевая каноэ направляется в @CITYNAME0, - шепчет служанка.
+A34F42A9	" I believe she's пиратский Боевое каноэ bound for @CITYNAME0', the barmaid whispers.
+"	" Судно под пиратским флагом типа Боевое каноэ направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
 1435AE41	" I believe she's английский Шлюп bound for @CITYNAME0', the barmaid whispers.
 "	" Судно под английским флагом типа Шлюп направляется в @CITYNAME0, - шепчет служанка.
@@ -987,7 +987,7 @@ Wealth"	"Показать
 15F4DBCD	"The bartender scratches his head, 'The evil шпион @NPCNAME__MALE0? Last I heard he had left @CITYNAME1 and was headed in the direction of @CITYNAME2.'
 "	"Трактирщик чешет затылок: «шпион @NPCNAME__MALE0? Последнее, что я слышал, он покинул @CITYNAME1 и направился в сторону @CITYNAME2».
 "	cp1251
-15F72BDA	 индейский Боевая каноэ '@SHIPNAME__MALE0'	" индейское боевое каноэ ""@SHIPNAME__MALE0"""	cp1251
+5D10400E	 индейский Боевое каноэ '@SHIPNAME__MALE0'	" индейское боевое каноэ ""@SHIPNAME__MALE0"""	cp1251
 15FA4722	английский Фрегат headed for @CITYNAME0	Под английским флагом идет судно типа Фрегат, направляющееся к @CITYNAME0	cp1251
 160392A6	The иезуитский Порт of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - иезуитский порт (население: @__NUM0). 	cp1251
 16060F6D	французский Бригантина '@SHIPNAME__MALE0'	Французская бригантина '@SHIPNAME__MALE0'	cp1251
@@ -1009,7 +1009,7 @@ Wealth"	"Показать
 16A78134	@CITYNAME__FEMALE0 is a Процветающая индейский Форпост.	@CITYNAME__FEMALE0 - процветающий индейский аванпост.	cp1251
 16B00E98	@CITYNAME__MALE0 is a Процветающая иезуитский Торговый пост.	@CITYNAME__MALE0 - процветающий иезуитский торговый пост.	cp1251
 16B8826A	 Someday you might be promoted to Капитан.	 Когда-нибудь вы станете капитаном.	cp1251
-16BCD397	 иезуитский Боевая каноэ '@SHIPNAME0'	 Иезуитское боевое каноэ '@SHIPNAME0'	cp1251
+C977D0CB	 иезуитский Боевое каноэ '@SHIPNAME0'	 Иезуитское боевое каноэ '@SHIPNAME0'	cp1251
 16C9AA06	голландский Линейный корабль '@SHIPNAME0'	"голландский линейный корабль ""@SHIPNAME0"""	cp1251
 16D5B8F6	 Soon you will be promoted to Капитан.	 Скоро вы получите звание капитана.	cp1251
 16D728EB	@CITYNAME__MALE0 is a Процветающая французский Столица.	@CITYNAME__MALE0 - процветающая французская столица.	cp1251
@@ -1057,8 +1057,8 @@ Wealth"	"Показать
 "	"Как видно на этой карте, ближайший вражеский город это голландский город @CITYNAME0, который находится недалеко к северо-востоку отсюда.
 "	cp1251
 17EFDD48	The King has ordered me to dispatch an ultimatum to the индейский city of @CITYNAME__FEMALE0 which will surely lead to war with Пираты.	Король приказал мне направить ультиматум в индейский город @CITYNAME__FEMALE0, что, безусловно, приведет к войне с пиратами.	cp1251
-1804964C	"Which ship shall we attack with our flagship
-'@SHIPNAME__FEMALE0'? (Боевая каноэ, @__NUM0 guns/1 men)
+BF91AE00	"Which ship shall we attack with our flagship
+'@SHIPNAME__FEMALE0'? (Боевое каноэ, @__NUM0 guns/1 men)
 "	"Какой корабль мы атакуем нашим флагманом
 '@SHIPNAME__FEMALE0'? (боевое каноэ, @__NUM0 орудий/1 человек)
 "	cp1251
@@ -1230,7 +1230,7 @@ Wealth"	"Показать
 "	cp1251
 1BD7A4BE	индейский Океанская барка headed for @CITYNAME0	Под индейским флагом идет судно типа Океанская барка, направляющееся к @CITYNAME0	cp1251
 1BE55C4A	иезуитский Прибрежная барка '@SHIPNAME0'	Иезуитский каботажный барк '@SHIPNAME0'	cp1251
-1C0069ED	"I trust you will tend to the Боевая каноэ '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
+07D230A1	"I trust you will tend to the Боевое каноэ '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
 "	"Полагаюсь на вас: разберитесь с кораблем типа «Боевое каноэ» «@SHIPNAME__MALE0», который доставляет ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 1C018135	'We're bound for @CITYNAME__MALE0.' (испанский Торговый пост)	'Мы держим курс на @CITYNAME__MALE0.' (испанский торговый пост)	cp1251
@@ -1347,7 +1347,7 @@ Wealth"	"Показать
 "	cp1251
 1EBCF0B2	The пиратский Город of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - пиратский город (население: @__NUM0). 	cp1251
 1EBF0FF5	Friendly пиратский Город	дружественный пиратский большой город	cp1251
-1EC671D4	"I trust you will tend to the Боевая каноэ '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
+4624B588	"I trust you will tend to the Боевое каноэ '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
 "	"Полагаюсь на вас: проследите за кораблем типа «Боевое каноэ» «@SHIPNAME__MALE0», который доставляет мирный договор в город @CITYNAME__FEMALE1.
 "	cp1251
 1EC94122	@CITYNAME0 is a Богатая французский Поселение.	@CITYNAME0 -- это богатое французское поселение.	cp1251
@@ -1372,7 +1372,7 @@ Wealth"	"Показать
 1F3F3A46	"'Oh Полковник @PCNAME__MALE0, I am the luckiest woman in the Western Hemisphere!'
 "	"«Ах, Полковник @PCNAME__MALE0, я самая счастливая женщина в Западном полушарии!»
 "	cp1251
-1F5D2F75	"In fact a juicy французский Боевая каноэ was seen this morning headed in that direction!
+E86B76A9	"In fact a juicy французский Боевое каноэ was seen this morning headed in that direction!
 "	"Кстати, сегодня утром в том направлении заметили французское боевое каноэ!
 "	cp1251
 1F65ACE8	 поселенческий Флагманский галеон '@SHIPNAME__FEMALE0'	" поселенческий флагманский галеон ""@SHIPNAME__FEMALE0"""	cp1251
@@ -1398,7 +1398,7 @@ Wealth"	"Показать
 1FE94BD5	@CITYNAME__MALE0 is a Скромная английский Столица.	@CITYNAME__MALE0 - скромная английская столица.	cp1251
 1FF3A204	 французский Большой флейт '@SHIPNAME0'	 Французский большой флейт '@SHIPNAME0'	cp1251
 1FF80478	французский Океанская барка headed for @CITYNAME0	Под французским флагом идет судно типа Океанская барка, направляющееся к @CITYNAME0	cp1251
-1FFAE121	Press keypad '5' to attack испанский Боевая каноэ	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать испанское боевое каноэ.	cp1251
+3A2A59D5	Press keypad '5' to attack испанский Боевое каноэ	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать испанское боевое каноэ.	cp1251
 1FFF8431	Press keypad '5' to attack индейский Торговый галеон	"Нажмите ""5"" на цифровой панели, чтобы атаковать индейский торговый галеон"	cp1251
 20100BC5	" I believe she's иезуитский Флейт bound for @CITYNAME0', the barmaid whispers.
 "	" Судно под иезуитским флагом типа Флейт направляется в @CITYNAME0, - шепчет служанка.
@@ -1486,7 +1486,7 @@ Wealth"	"Показать
 "	cp1251
 21B7E5CD	 голландский Торговое судно '@SHIPNAME__MALE0'	 Голландский торговый корабль '@SHIPNAME__MALE0'	cp1251
 21CA62D0	'We're bound for @CITYNAME0.' (французский Город)	'Мы держим курс на @CITYNAME0.' (французский город)	cp1251
-21CC70CB	испанский Боевая каноэ '@SHIPNAME0'	Испанское боевое каноэ '@SHIPNAME0'	cp1251
+D4876DFF	испанский Боевое каноэ '@SHIPNAME0'	Испанское боевое каноэ '@SHIPNAME0'	cp1251
 21ECE5D8	@CITYNAME__FEMALE0 is a Богатая индейский Колония.	@CITYNAME__FEMALE0 -- это богатая индейская колония.	cp1251
 21F03667	"Which ship shall we attack with our flagship
 '@SHIPNAME__MALE0'? (Галеон с сокровищами, 1 guns/@__NUM0 men)
@@ -1648,7 +1648,7 @@ Wealth"	"Показать
 25315036	@CITYNAME0 is a Бедная английский Город.	@CITYNAME0 это бедный английский городок.	cp1251
 253B94CA	@CITYNAME0 is a Скромная пиратский Порт.	@CITYNAME0 - скромный пиратский порт.	cp1251
 25412F28	@CITYNAME__FEMALE0 is a Процветающая иезуитский Деревня.	@CITYNAME__FEMALE0 - процветающая иезуитская деревня.	cp1251
-25414377	иезуитский Боевая каноэ '@SHIPNAME0'	боевое каноэ иезуитов '@SHIPNAME0'	cp1251
+D7FC40AB	иезуитский Боевое каноэ '@SHIPNAME0'	боевое каноэ иезуитов '@SHIPNAME0'	cp1251
 25470D02	пиратский Прибрежная барка '@SHIPNAME0'	Пиратский каботажный барк '@SHIPNAME0'	cp1251
 254735F9	Press <X> to attack голландский Боевой галеон	Нажмите <X>, чтобы атаковать голландский боевой галеон.	cp1251
 254B89C5	@CITYNAME0 is поселенческий city. 	@CITYNAME0 - поселенческий город. 	cp1251
@@ -1745,7 +1745,7 @@ Wealth"	"Показать
 26E9BC0F	пиратский Фрегат headed for @CITYNAME0	Под пиратским флагом идет судно типа Фрегат, направляющееся к @CITYNAME0	cp1251
 26EA0F87	иезуитский Океанская барка '@SHIPNAME__FEMALE0'	Иезуитский океанский барк '@SHIPNAME__FEMALE0'	cp1251
 26F38CCB	 французский Большой фрегат '@SHIPNAME__FEMALE0'	 французский большой фрегат '@SHIPNAME__FEMALE0'	cp1251
-27036B87	голландский Боевая каноэ headed for @CITYNAME0	Под голландским флагом идет судно типа Боевая каноэ, направляющееся к @CITYNAME0	cp1251
+CE90833B	голландский Боевое каноэ headed for @CITYNAME0	Под голландским флагом идет судно типа Боевое каноэ, направляющееся к @CITYNAME0	cp1251
 2706D1E2	испанский Торговый галеон headed for @CITYNAME0	Под испанским флагом идет судно типа Торговый галеон, направляющееся к @CITYNAME0	cp1251
 27200B88	@CITYNAME__FEMALE0 is a Бедная поселенческий Поселение.	@CITYNAME__FEMALE0 - бедное поселенческое поселение.	cp1251
 2727B668	Press keypad '5' to attack пиратский Большое торговое судно	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать пиратское большое торговое судно.	cp1251
@@ -1807,7 +1807,7 @@ Wealth"	"Показать
 281B659D	@CITYNAME0 is a Бедная поселенческий Столица.	@CITYNAME0 - бедная поселенческая столица.	cp1251
 28333655	 индейский Линейный корабль '@SHIPNAME0'	 индейский линейный корабль '@SHIPNAME0'	cp1251
 2855E286	 поселенческий Фрегат '@SHIPNAME__MALE0'	 фрегат поселения '@SHIPNAME__MALE0'	cp1251
-286453D7	пиратский Боевая каноэ '@SHIPNAME__FEMALE0'	Пиратское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
+9A13450B	пиратский Боевое каноэ '@SHIPNAME__FEMALE0'	Пиратское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
 286CCE7A	"I trust you will tend to the Галеон с сокровищами '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
 "	"Я доверяю вам управление казначейским галеоном '@SHIPNAME__FEMALE0', который должен доставить мирный договор в город @CITYNAME__MALE1.
 "	cp1251
@@ -2254,7 +2254,7 @@ Wealth"	"Показать
 309EE401	@CITYNAME__FEMALE0 is a Процветающая английский Столица.	@CITYNAME__FEMALE0 - процветающая английская столица.	cp1251
 30A2DBC2	The King has ordered me to dispatch an ultimatum to the иезуитский city of @CITYNAME__FEMALE0 which will surely lead to war with Пираты.	Король приказал мне направить ультиматум в город иезуитов @CITYNAME__FEMALE0, что, безусловно, приведет к войне с пиратами.	cp1251
 30A627A0	The King has ordered me to dispatch an ultimatum to the индейский city of @CITYNAME0 which will surely lead to war with Пираты.	Король приказал мне направить ультиматум в индейский город @CITYNAME0, что, безусловно, приведет к войне с пиратами.	cp1251
-30AA5265	 индейский Боевая каноэ '@SHIPNAME__FEMALE0'	 Индейское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
+A2594399	 индейский Боевое каноэ '@SHIPNAME__FEMALE0'	 Индейское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
 30D2C736	" I believe she's иезуитский Шлюп bound for @CITYNAME0', the barmaid whispers.
 "	" Судно под иезуитским флагом типа Шлюп направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
@@ -2309,7 +2309,7 @@ Wealth"	"Показать
 31AA85DE	"As this map will show, the nearest enemy city is the испанский city of @CITYNAME0, which lies a long distance to the Восток.
 "	"Как ясно из этой карты, ближайшим вражеским городом является испанский город @CITYNAME0, который расположен на большом расстоянии к востоку отсюда.
 "	cp1251
-31AC041F	поселенческий Боевая каноэ '@SHIPNAME__MALE0'	Поселенческое боевое каноэ '@SHIPNAME__MALE0'	cp1251
+78C51853	поселенческий Боевое каноэ '@SHIPNAME__MALE0'	Поселенческое боевое каноэ '@SHIPNAME__MALE0'	cp1251
 31AFE277	"I trust you will tend to the Быстрый галеон '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
 "	"Я доверяю вам управление быстрым галеоном '@SHIPNAME__FEMALE0', который доставит ультиматум в @CITYNAME__MALE1.
 "	cp1251
@@ -2328,7 +2328,7 @@ Wealth"	"Показать
 32206808	поселенческий Пинас '@SHIPNAME__FEMALE0'	"поселенческий пинас ""@SHIPNAME__FEMALE0"""	cp1251
 322D306B	@CITYNAME0 is a Скромная индейский Форпост.	@CITYNAME0 - скромный индейский аванпост.	cp1251
 322FEEDC	The пиратский Миссия of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - пиратская миссия (население: @__NUM0). 	cp1251
-3257AF5B	поселенческий Боевая каноэ headed for @CITYNAME0	Под поселенческим флагом идет судно типа Боевая каноэ, направляющееся к @CITYNAME0	cp1251
+D9E4C70F	поселенческий Боевое каноэ headed for @CITYNAME0	Под поселенческим флагом идет судно типа Боевое каноэ, направляющееся к @CITYNAME0	cp1251
 325BAE86	@CITYNAME__FEMALE0 is a Процветающая пиратский Форпост.	@CITYNAME__FEMALE0 - процветающий пиратский аванпост.	cp1251
 326061E8	Press <X> to attack индейский Барк	Нажмите <X>, чтобы атаковать индейский барк.	cp1251
 3260A4E9	Press <X> to attack индейский Бриг	Нажмите <X>, чтобы атаковать индейский бриг.	cp1251
@@ -2357,7 +2357,7 @@ Wealth"	"Показать
 32C54EC0	"As this map will show, the nearest enemy city is the голландский city of @CITYNAME__FEMALE0, which lies a long distance to the Северо-запад.
 "	"Как ясно из этой карты, ближайшим вражеским городом является голландский город @CITYNAME__FEMALE0, расположенный на большом расстоянии к северо-западу отсюда.
 "	cp1251
-32DA5014	 французский Боевая каноэ '@SHIPNAME__MALE0'	 французское боевое каноэ '@SHIPNAME__MALE0'	cp1251
+79F36448	 французский Боевое каноэ '@SHIPNAME__MALE0'	 французское боевое каноэ '@SHIPNAME__MALE0'	cp1251
 32DC60A1	"As this map will show, the nearest enemy city is the иезуитский city of @CITYNAME__FEMALE0, which lies a long distance to the Запад.
 "	"Как ясно из этой карты, ближайшим вражеским городом является город иезуитов @CITYNAME__FEMALE0, расположенный на большом расстоянии к западу отсюда.
 "	cp1251
@@ -2544,7 +2544,7 @@ Wealth"	"Показать
 '@SHIPNAME__MALE0'? (линейный корабль, 1 орудие/1 человек)
 "	cp1251
 366868EE	 поселенческий Военный шлюп '@SHIPNAME0'	 военный шлюп поселения '@SHIPNAME0'	cp1251
-366F72EA	 английский Боевая каноэ '@SHIPNAME__FEMALE0'	 Английское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
+A81E641E	 английский Боевое каноэ '@SHIPNAME__FEMALE0'	 Английское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
 36830D07	 пиратский Военный бриг '@SHIPNAME0'	 Пиратский военный бриг '@SHIPNAME0'	cp1251
 3693DA25	'We're bound for @CITYNAME0.' (поселенческий Миссия)	'Мы держим курс на @CITYNAME0.' (поселенческая миссия)	cp1251
 36A0ACF0	"As this map will show, the nearest enemy city is the индейский city of @CITYNAME0, which lies a long distance to the Восток.
@@ -2634,7 +2634,7 @@ Wealth"	"Показать
 387CE1C9	"As this map will show, the nearest enemy city is the иезуитский city of @CITYNAME__MALE0, which lies a short distance to the Север.
 "	"Как ясно из этой карты, ближайшим вражеским городом является город иезуитов @CITYNAME__MALE0, расположенный на небольшом расстоянии к северу отсюда.
 "	cp1251
-38822FE4	Press <X> to attack индейский Боевая каноэ	Нажмите <X>, чтобы атаковать индейское боевое каноэ.	cp1251
+52B1A898	Press <X> to attack индейский Боевое каноэ	Нажмите <X>, чтобы атаковать индейское боевое каноэ.	cp1251
 388579DD	"Which ship shall we attack with our flagship
 '@SHIPNAME__FEMALE0'? (Торговый галеон, 1 guns/1 men)
 "	"Какой корабль атаковать флагманом?
@@ -2675,7 +2675,7 @@ Wealth"	"Показать
 394A6EAD	" I believe she's пиратский Военный бриг bound for @CITYNAME0', the barmaid whispers.
 "	" Судно под пиратским флагом типа Военный бриг направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
-395CEBEE	голландский Боевая каноэ '@SHIPNAME0'	Голландское боевое каноэ '@SHIPNAME0'	cp1251
+EC17E922	голландский Боевое каноэ '@SHIPNAME0'	Голландское боевое каноэ '@SHIPNAME0'	cp1251
 3968EBB8	английский Бригантина '@SHIPNAME__MALE0'	Английская бригантина '@SHIPNAME__MALE0'	cp1251
 3969A04B	'We're bound for @CITYNAME0.' (французский Гавань)	'Мы держим курс на @CITYNAME0.' (французская гавань)	cp1251
 399A535D	"As this map will show, the nearest enemy city is the английский city of @CITYNAME__FEMALE0, which lies a short distance to the Восток.
@@ -2899,7 +2899,7 @@ Wealth"	"Показать
 3E55427B	Богатая индейский Колония	Богатая индейская колония	cp1251
 3E6731E9	иезуитский: Адмирал (1/@__NUM0)	Иезуиты: Адмирал (1/@__NUM0)	cp1251
 3E749B90	@CITYNAME0 is a Процветающая голландский Колония.	@CITYNAME0 -- это процветающая голландская колония.	cp1251
-3E838C0A	 поселенческий Боевая каноэ '@SHIPNAME__FEMALE0'	 Поселенческое боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
+B0327D3E	 поселенческий Боевое каноэ '@SHIPNAME__FEMALE0'	 Поселенческое боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
 3E944A49	поселенческий Фрегат '@SHIPNAME0'	Фрегат поселения '@SHIPNAME0'	cp1251
 3E9890BE	"In fact a juicy поселенческий Флагманский галеон was seen this morning headed in that direction!
 "	"Кстати, неплохой поселенческий флагманский галеон видели сегодня утром, и направлялся он как раз в ту сторону!
@@ -2922,7 +2922,7 @@ Wealth"	"Показать
 "	cp1251
 3ED470F2	'We're bound for @CITYNAME__FEMALE0.' (индейский Торговый пост)	'Мы держим курс на @CITYNAME__FEMALE0.' (индейский торговый пост)	cp1251
 3EDF6EEF	Press <X> to attack английский Галеон с сокровищами	Нажмите <X>, чтобы атаковать английский галеон с сокровищами.	cp1251
-3EEE49AD	"I trust you will tend to the Боевая каноэ '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
+2AC01061	"I trust you will tend to the Боевое каноэ '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
 "	"Я доверяю вам заботу о боевом каноэ ""@SHIPNAME__FEMALE0"", который повезет ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 3EEE87B7	"Which ship shall we attack with our flagship
@@ -2985,7 +2985,7 @@ Wealth"	"Показать
 4076AE48	Богатая индейский Форпост	богатый индейский аванпост	cp1251
 4087BDED	@CITYNAME0 is a Бедная пиратский Поселение.	@CITYNAME0 -- это бедное пиратское поселение.	cp1251
 4087CABE	'Г-н @PCNAME__MALE0, I understand you are quite a successful young swashbuckler. 	'господин @PCNAME__MALE0, насколько я понимаю, вы довольно успешный молодой головорез. 	cp1251
-408A1442	 английский Боевая каноэ '@SHIPNAME0'	 Английское боевое каноэ '@SHIPNAME0'	cp1251
+F3451176	 английский Боевое каноэ '@SHIPNAME0'	 Английское боевое каноэ '@SHIPNAME0'	cp1251
 408A6967	Press <X> to attack индейский Вест-индский торговец	Нажмите <X>, чтобы атаковать индейского вест-индского торговца.	cp1251
 40A39157	Press <X> to attack иезуитский Бригантина	Нажмите <X>, чтобы атаковать иезуитскую бригантину.	cp1251
 40A50BF6	@CITYNAME0 is a Скромная индейский Поселение.	@CITYNAME0 - скромное индейское поселение.	cp1251
@@ -3009,7 +3009,7 @@ Wealth"	"Показать
 "	" Судно под французским флагом типа Бригантина направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
 417A7609	@CITYNAME__FEMALE0 is a Процветающая индейский Торговый пост.	@CITYNAME__FEMALE0 -- это процветающая индейская фактория.	cp1251
-417A8BBE	Press <X> to attack иезуитский Боевая каноэ	Нажмите <X>, чтобы атаковать иезуитское боевое каноэ.	cp1251
+5BAA0472	Press <X> to attack иезуитский Боевое каноэ	Нажмите <X>, чтобы атаковать иезуитское боевое каноэ.	cp1251
 417A991F	"Полковник @PCNAME__MALE0, your deeds have not gone unnoticed at court. Would you swear your allegiance to the пиратский crown?
  I would be honored.
  Perhaps another time.
@@ -3022,7 +3022,7 @@ Wealth"	"Показать
 419C74DA	"I trust you will tend to the Большой флейт '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
 "	"Я надеюсь, что вы присмотрите за большим флейтом '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
 "	cp1251
-419DA66A	Боевая каноэ (@__NUM0 tons)	Боевая каноэ (@__NUM0 т)	cp1251
+8F0CC09E	Боевое каноэ (@__NUM0 tons)	Боевое каноэ (@__NUM0 т)	cp1251
 419E78A2	"As Искатель приключений captain, your 20 percent share of the loot comes to 1 .
 "	"Поскольку вы стали капитаном-искателем приключений, ваши 20 процентов от награбленного увеличиваются до 1 .
 "	cp1251
@@ -3068,7 +3068,7 @@ Wealth"	"Показать
 ""@SHIPNAME0""? (фрегат, пушки: 1/экипаж: 1)
 "	cp1251
 4249E886	Бедная индейский Миссия	бедная индейская миссия	cp1251
-4250B636	Press <X> to attack пиратский Боевая каноэ	Нажмите <X>, чтобы атаковать пиратское боевое каноэ.	cp1251
+5C802EEA	Press <X> to attack пиратский Боевое каноэ	Нажмите <X>, чтобы атаковать пиратское боевое каноэ.	cp1251
 426F5D1A	Богатая английский Порт	богатый английский порт	cp1251
 4273283E	Press <X> to attack пиратский Флейт	Нажмите <X>, чтобы атаковать пиратский флейт.	cp1251
 427F5392	иезуитский Почтовый корабль '@SHIPNAME__FEMALE0'	Торговый баркас иезуитов '@SHIPNAME__FEMALE0'	cp1251
@@ -3125,8 +3125,8 @@ Wealth"	"Показать
 "	cp1251
 43A5ED4C	The King has ordered me to dispatch an offer of peace to the испанский city of @CITYNAME__MALE0.	Король приказал мне отправить мирное предложение в испанский город @CITYNAME__MALE0.	cp1251
 43AB0312	 иезуитский Прибрежная барка '@SHIPNAME__FEMALE0'	 каботажный барк иезуитов '@SHIPNAME__FEMALE0'	cp1251
-43B46B11	" I believe she's испанский Боевая каноэ bound for @CITYNAME0', the barmaid whispers.
-"	" Судно под испанским флагом типа Боевая каноэ направляется в @CITYNAME0, - шепчет служанка.
+D2D0DEC5	" I believe she's испанский Боевое каноэ bound for @CITYNAME0', the barmaid whispers.
+"	" Судно под испанским флагом типа Боевое каноэ направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
 43B69C70	"I trust you will tend to the Линейный корабль '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
 "	"Я доверяю вам управление линейным кораблем '@SHIPNAME__FEMALE0', который доставит ультиматум в @CITYNAME__FEMALE1.
@@ -3222,7 +3222,7 @@ Wealth"	"Показать
 "	cp1251
 4558FDA9	The английский Столица of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - английская столица (население: @__NUM0). 	cp1251
 4559D757	@CITYNAME0 is a Процветающая индейский Поселение.	@CITYNAME0 - процветающее индейское поселение.	cp1251
-455D3080	"In fact a juicy английский Боевая каноэ was seen this morning headed in that direction!
+0E6B77B4	"In fact a juicy английский Боевое каноэ was seen this morning headed in that direction!
 "	"Кстати, сегодня утром в том направлении заметили английское боевое каноэ!
 "	cp1251
 456DFE4C	@CITYNAME__FEMALE0 is a Процветающая поселенческий Колония.	@CITYNAME__FEMALE0 -- это процветающая колония поселения.	cp1251
@@ -3382,7 +3382,7 @@ Wealth"	"Показать
 48E162B7	"The governor's довольно невзрачная daughter enters the room, 'Darling! How wonderful to see you again.'
 "	"Дочь губернатора, довольно невзрачная, входит в комнату: «Дорогой! Как же я рада снова тебя видеть!»
 "	cp1251
-48E64873	испанский Боевая каноэ '@SHIPNAME__FEMALE0'	Испанское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
+BA9539A7	испанский Боевое каноэ '@SHIPNAME__FEMALE0'	Испанское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
 48E64FA0	"I trust you will tend to the Военный шлюп '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
 "	"Я доверяю вам управление военным шлюпом '@SHIPNAME__FEMALE0', который должен доставить мирный договор в @CITYNAME__MALE1.
 "	cp1251
@@ -3457,8 +3457,8 @@ Wealth"	"Показать
 49F492B7	иезуитский Вест-индский торговец '@SHIPNAME__MALE0'	"иезуитский Вест-индийский ""купец"" ""@SHIPNAME__MALE0"""	cp1251
 49F4C484	@CITYNAME__FEMALE0 is a Богатая поселенческий Деревня.	@CITYNAME__FEMALE0 - богатая поселенческая деревня.	cp1251
 49FEA671	голландский Ост-индский торговец headed for @CITYNAME0	Под голландским флагом идет судно типа Ост-индский торговец, направляющееся к @CITYNAME0	cp1251
-4A154D28	" I believe she's английский Боевая каноэ bound for @CITYNAME0', the barmaid whispers.
-"	" Судно под английским флагом типа Боевая каноэ направляется в @CITYNAME0, - шепчет служанка.
+D931C0DC	" I believe she's английский Боевое каноэ bound for @CITYNAME0', the barmaid whispers.
+"	" Судно под английским флагом типа Боевое каноэ направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
 4A1882B0	"Which ship shall we attack with our flagship
 '@SHIPNAME0'? (Бригантина, 1 guns/1 men)
@@ -3468,8 +3468,8 @@ Wealth"	"Показать
 4A30752B	"I am happy to increase the size of your estate by @__NUM0 acres.
 "	"Я рад увеличить площадь вашего поместья на @__NUM0 акров.
 "	cp1251
-4A517D21	"Which ship shall we attack with our flagship
-'@SHIPNAME__MALE0'? (Боевая каноэ, @__NUM0 guns/1 men)
+F1DE94D5	"Which ship shall we attack with our flagship
+'@SHIPNAME__MALE0'? (Боевое каноэ, @__NUM0 guns/1 men)
 "	"Какой корабль мы будем атаковать нашим флагманом
 ""@SHIPNAME__MALE0""? (боевое каноэ, пушки: @__NUM0/экипаж: 1)
 "	cp1251
@@ -3525,8 +3525,8 @@ Wealth"	"Показать
 "	"Я доверяю вам заботу о королевском шлюпе ""@SHIPNAME__MALE0"", который повезет ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 4AD36892	@CITYNAME0 is a Процветающая голландский Торговый пост.	@CITYNAME0 это процветающая голландская фактория.	cp1251
-4AD49DE8	" I believe she's поселенческий Боевая каноэ bound for @CITYNAME0', the barmaid whispers.
-"	" Судно под поселенческим флагом типа Боевая каноэ направляется в @CITYNAME0, - шепчет служанка.
+D9F1119C	" I believe she's поселенческий Боевое каноэ bound for @CITYNAME0', the barmaid whispers.
+"	" Судно под поселенческим флагом типа Боевое каноэ направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
 4AD57DE1	 индейский Фрегат '@SHIPNAME__MALE0'	 Индейский фрегат '@SHIPNAME__MALE0'	cp1251
 4AD59C34	 испанский Большой фрегат '@SHIPNAME__MALE0'	" испанский большой фрегат ""@SHIPNAME__MALE0"""	cp1251
@@ -3543,7 +3543,7 @@ Wealth"	"Показать
 4B3B6787	 поселенческий Бриг '@SHIPNAME0'	 Колонизационный бриг '@SHIPNAME0'	cp1251
 4B660E29	Бедная испанский Форпост	бедный испанский аванпост	cp1251
 4B6AA707	@CITYNAME__FEMALE0 is a Богатая французский Столица.	@CITYNAME__FEMALE0 - богатая французская столица.	cp1251
-4B6C9C9D	индейский Боевая каноэ '@SHIPNAME0'	индейское боевое каноэ '@SHIPNAME0'	cp1251
+FE2799D1	индейский Боевое каноэ '@SHIPNAME0'	индейское боевое каноэ '@SHIPNAME0'	cp1251
 4B760773	"I trust you will tend to the Быстрый галеон '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
 "	"Я надеюсь, что вы присмотрите за быстрым галеоном '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__MALE1.
 "	cp1251
@@ -3571,7 +3571,7 @@ Wealth"	"Показать
 4C0062DC	" I believe she's голландский Флейт bound for @CITYNAME0', the barmaid whispers.
 "	" Судно под голландским флагом типа Флейт направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
-4C257E3B	английский Боевая каноэ headed for @CITYNAME0	Под английским флагом идет судно типа Боевая каноэ, направляющееся к @CITYNAME0	cp1251
+F3B295EF	английский Боевое каноэ headed for @CITYNAME0	Под английским флагом идет судно типа Боевое каноэ, направляющееся к @CITYNAME0	cp1251
 4C2BDDCA	@CITYNAME__FEMALE0 is a Процветающая французский Гавань.	@CITYNAME__FEMALE0 - процветающая французская гавань.	cp1251
 4C2D6845	 французский Галеон с сокровищами '@SHIPNAME__FEMALE0'	 французский галеон с сокровищами '@SHIPNAME__FEMALE0'	cp1251
 4C4009B1	@CITYNAME__FEMALE0 is a Скромная голландский Порт.	@CITYNAME__FEMALE0 - скромный голландский порт.	cp1251
@@ -3697,7 +3697,7 @@ Wealth"	"Показать
 4F0E00F1	"In fact a juicy испанский Флейт was seen this morning headed in that direction!
 "	"Вообще-то, лакомая добыча, испанский флейт, был замечен этим утром и направлялся в ту сторону!
 "	cp1251
-4F0E8422	английский Боевая каноэ '@SHIPNAME0'	Английское боевое каноэ '@SHIPNAME0'	cp1251
+01C98156	английский Боевое каноэ '@SHIPNAME0'	Английское боевое каноэ '@SHIPNAME0'	cp1251
 4F18A0F9	"In fact a juicy французский Боевой галеон was seen this morning headed in that direction!
 "	"Оказалось, что превосходный французский боевой галеон видели сегодня утром плывущим в этом направлении!
 "	cp1251
@@ -3721,8 +3721,8 @@ Wealth"	"Показать
 "	" Судно под испанским флагом типа Ост-индский торговец направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
 4F62F4B4	голландский: Граф (1/@__NUM0)	Голландия: Граф (1/@__NUM0)	cp1251
-4F702C12	"Which ship shall we attack with our flagship
-'@SHIPNAME0'? (Боевая каноэ, @__NUM0 guns/@__NUM1 men)
+48253AC6	"Which ship shall we attack with our flagship
+'@SHIPNAME0'? (Боевое каноэ, @__NUM0 guns/@__NUM1 men)
 "	"Какой корабль атаковать флагманом?
 '@SHIPNAME0'? (боевое каноэ, @__NUM0 орудий/@__NUM1 человек)
 "	cp1251
@@ -3936,7 +3936,7 @@ Wealth"	"Показать
 53FF6F3F	" @CITYNAME__MALE0 (иезуитский, @__NUM0 leagues away.)
 "	" @CITYNAME__MALE0 (иезуиты, @__NUM0 лиг пути.)
 "	cp1251
-54137068	 The offer will be carried by the Боевая каноэ '@SHIPNAME__FEMALE0'.	 Предложение доставит корабль боевое каноэ «@SHIPNAME__FEMALE0».	cp1251
+FBA0881C	 The offer will be carried by the Боевое каноэ '@SHIPNAME__FEMALE0'.	 Предложение доставит корабль боевое каноэ «@SHIPNAME__FEMALE0».	cp1251
 542B5186	испанский Колония	Испанская колония	cp1251
 543AF64B	@TOP10__MALE0, (the 8-й most notorious pirate in the Caribbean), sails out of the pirate haven '@CITYNAME1' near the city of @CITYNAME2. 	@TOP10__MALE0 (8-й по известности пират Карибского моря) вышел из пиратской гавани «@CITYNAME1» неподалеку от города @CITYNAME2. 	cp1251
 544306C4	"The bartender motions you over, 'The evil предатель @__CHAR0. @NPCNAME__MALE0 is on his way here, he set sail from @CITYNAME1 1 days ago.'
@@ -3950,8 +3950,8 @@ Wealth"	"Показать
 54562E12	"I trust you will tend to the Почтовый корабль '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
 "	"Я доверяю вам управление почтовым баркасом '@SHIPNAME__FEMALE0', который должен доставить мирный договор в город @CITYNAME__FEMALE1.
 "	cp1251
-545DD923	" I believe she's индейский Боевая каноэ bound for @CITYNAME0', the barmaid whispers.
-"	" Судно под индейским флагом типа Боевая каноэ направляется в @CITYNAME0, - шепчет служанка.
+E37A4CD7	" I believe she's индейский Боевое каноэ bound for @CITYNAME0', the barmaid whispers.
+"	" Судно под индейским флагом типа Боевое каноэ направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
 5468A5E6	The пиратский Торговый пост of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - пиратский торговый пост (население: @__NUM0). 	cp1251
 54755E25	"Герцог @PCNAME__MALE0, your deeds have not gone unnoticed at court. Would you swear your allegiance to the французский crown?
@@ -3964,7 +3964,7 @@ Wealth"	"Показать
 547B9BBC	"In fact a juicy испанский Прибрежная барка was seen this morning headed in that direction!
 "	"Кстати, неплохой испанский каботажный барк видели сегодня утром, и направлялся он как раз в ту сторону!
 "	cp1251
-5480671F	 английский Боевая каноэ '@SHIPNAME__MALE0'	" английское боевое каноэ ""@SHIPNAME__MALE0"""	cp1251
+9B997B53	 английский Боевое каноэ '@SHIPNAME__MALE0'	" английское боевое каноэ ""@SHIPNAME__MALE0"""	cp1251
 54809B9A	@CITYNAME0 is a Богатая пиратский Миссия.	@CITYNAME0 - богатая пиратская миссия.	cp1251
 548D5662	'We're bound for @CITYNAME__MALE0.' (английский Поселение)	'Мы держим курс на @CITYNAME__MALE0.' (английское поселение)	cp1251
 548F6487	 индейский Торговое судно '@SHIPNAME__FEMALE0'	" индейский торговый корабль ""@SHIPNAME__FEMALE0"""	cp1251
@@ -4118,7 +4118,7 @@ Wealth"	"Показать
 58B08AEA	"The governor's довольно невзрачная daughter enters the room, 'Герцог @PCNAME__MALE0, how nice to see you again.'
 "	"Довольно обычная дочь губернатора входит в залу и обращается к тебе: 'Герцог @PCNAME__MALE0, как мне приятно видеть вас снова.'
 "	cp1251
-58B46EA9	"I trust you will tend to the Боевая каноэ '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
+4486355D	"I trust you will tend to the Боевое каноэ '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
 "	"Я доверяю вам заботу о боевом каноэ ""@SHIPNAME__MALE0"", который повезет мирный договор в город @CITYNAME__MALE1.
 "	cp1251
 58C47001	'We're bound for @CITYNAME__MALE0.' (испанский Город)	'Мы держим курс на @CITYNAME__MALE0.' (испанский город)	cp1251
@@ -4182,7 +4182,7 @@ Wealth"	"Показать
 5A3C64CB	Бедная поселенческий Поселение	бедное поселенческое поселение	cp1251
 5A3EFFB1	Процветающая французский Форпост	процветающий французский аванпост	cp1251
 5A4A0616	@CITYNAME0 is a Богатая голландский Столица.	@CITYNAME0 - богатая голландская столица.	cp1251
-5A4A800E	 голландский Боевая каноэ '@SHIPNAME0'	 голландское боевое каноэ '@SHIPNAME0'	cp1251
+0D057D42	 голландский Боевое каноэ '@SHIPNAME0'	 голландское боевое каноэ '@SHIPNAME0'	cp1251
 5A5E18D1	The пиратский Форпост of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - пиратский форпост (население: @__NUM0). 	cp1251
 5A821C72	Friendly английский Поселение	Дружественное английское поселение	cp1251
 5A82406E	'We're returning to @CITYNAME__MALE0.' (индейский Деревня)	'Мы возвращаемся в @CITYNAME__MALE0.' (индейская деревня)	cp1251
@@ -4194,7 +4194,7 @@ Wealth"	"Показать
 5AA09898	"As this map will show, the nearest enemy city is the индейский city of @CITYNAME__FEMALE0, which lies a long distance to the Восток.
 "	"Как видно на этой карте, ближайший вражеский город это индейский город @CITYNAME__FEMALE0, который находится далеко к востоку отсюда.
 "	cp1251
-5AA49438	Press keypad '5' to attack английский Боевая каноэ	"Нажмите ""5"" на цифровой панели, чтобы атаковать английское боевое каноэ"	cp1251
+74D40CEC	Press keypad '5' to attack английский Боевое каноэ	"Нажмите ""5"" на цифровой панели, чтобы атаковать английское боевое каноэ"	cp1251
 5AAE51C2	французский: Барон (@__NUM0/1)	Франция: Барон (@__NUM0/1)	cp1251
 5AB1AAD8	 английский Шлюп '@SHIPNAME__MALE0'	 Английский шлюп '@SHIPNAME__MALE0'	cp1251
 5AB1C8DE	Lost Cities Quest: (1/@__NUM0)	Поиск затерянных городов: (1/@__NUM0)	cp1251
@@ -4437,8 +4437,8 @@ Wealth"	"Показать
 "	" Судно под испанским флагом типа Королевский шлюп направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
 5FE41AAE	The пиратский Форпост of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - пиратский форпост (население: @__NUM0). 	cp1251
-5FE72B04	"Which ship shall we attack with our flagship
-'@SHIPNAME0'? (Боевая каноэ, 1 guns/@__NUM0 men)
+077442B8	"Which ship shall we attack with our flagship
+'@SHIPNAME0'? (Боевое каноэ, 1 guns/@__NUM0 men)
 "	"Какой корабль атаковать флагманом?
 '@SHIPNAME0'? (боевое каноэ, 1 орудие/@__NUM0 человек)
 "	cp1251
@@ -4451,7 +4451,7 @@ Wealth"	"Показать
 60104FF9	'Майор @PCNAME__MALE0, I knew that your courage would not desert you. 	'Майор @PCNAME__MALE0, у меня не было сомнений в том, что вы снова проявите свою храбрость. 	cp1251
 601599FA	поселенческий Военный бриг '@SHIPNAME0'	Колонизационный военный бриг '@SHIPNAME0'	cp1251
 601970BB	 The offer will be carried by the Почтовый корабль '@SHIPNAME__FEMALE0'.	" Предложение повезет почтовый баркас ""@SHIPNAME__FEMALE0""."	cp1251
-601CDB3B	"In fact a juicy индейский Боевая каноэ was seen this morning headed in that direction!
+292B226F	"In fact a juicy индейский Боевое каноэ was seen this morning headed in that direction!
 "	"Кстати, сегодня утром заметили неплохое индейское боевое каноэ, направлявшееся как раз в ту сторону!
 "	cp1251
 6021ADCF	пиратский: Полковник (@__NUM0/1)	Пираты: Полковник (@__NUM0/1)	cp1251
@@ -4869,7 +4869,7 @@ Wealth"	"Показать
 67981379	@CITYNAME__FEMALE0 is a Богатая французский Деревня.	@CITYNAME__FEMALE0 - богатая французская деревня.	cp1251
 67A87E9B	 французский Фрегат '@SHIPNAME__MALE0'	 Французский фрегат '@SHIPNAME__MALE0'	cp1251
 67B604E4	Процветающая голландский Гавань	процветающая голландская гавань	cp1251
-67B84E69	"In fact a juicy испанский Боевая каноэ was seen this morning headed in that direction!
+30C6959D	"In fact a juicy испанский Боевое каноэ was seen this morning headed in that direction!
 "	"Кстати, сегодня утром заметили неплохое испанское боевое каноэ, направлявшееся как раз в ту сторону!
 "	cp1251
 67C2B24D	The King has ordered me to dispatch an ultimatum to the английский city of @CITYNAME0 which will surely lead to war with Испания.	Король приказал мне направить ультиматум в английский город @CITYNAME0, что, безусловно, приведет к войне с Испанией.	cp1251
@@ -5039,7 +5039,7 @@ Wealth"	"Показать
 6AD15B41	"As this map will show, the nearest enemy city is the иезуитский city of @CITYNAME0, which lies a short distance to the Северо-запад.
 "	"Как видно на этой карте, ближайший вражеский город это иезуитский город @CITYNAME0, который находится недалеко к северо-западу отсюда.
 "	cp1251
-6AD5C2CA	английский Боевая каноэ '@SHIPNAME__FEMALE0'	Английское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
+DC84B3FE	английский Боевое каноэ '@SHIPNAME__FEMALE0'	Английское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
 6ADD72F9	"Which ship shall we attack with our flagship
 '@SHIPNAME0'? (Торговое судно, 1 guns/1 men)
 "	"Какой корабль атаковать флагманом?
@@ -5134,7 +5134,7 @@ Wealth"	"Показать
 6CF66B66	@CITYNAME0 is a Бедная французский Гавань.	@CITYNAME0 - бедная французская гавань.	cp1251
 6D00D1B9	@CITYNAME__MALE0 is a Бедная пиратский Деревня.	@CITYNAME__MALE0 - бедная пиратская деревня.	cp1251
 6D028F11	@CITYNAME0 is a Процветающая иезуитский Миссия.	@CITYNAME0 - процветающая иезуитская миссия.	cp1251
-6D0E90B8	Press keypad '5' to attack поселенческий Боевая каноэ	"Нажмите ""5"" на цифровой панели, чтобы атаковать поселенческое боевое каноэ"	cp1251
+873E096C	Press keypad '5' to attack поселенческий Боевое каноэ	"Нажмите ""5"" на цифровой панели, чтобы атаковать поселенческое боевое каноэ"	cp1251
 6D1552DD	"In fact a juicy индейский Торговое судно was seen this morning headed in that direction!
 "	"Оказалось, что превосходный индейский торговый корабль видели сегодня утром плывущим в этом направлении!
 "	cp1251
@@ -5174,7 +5174,7 @@ Wealth"	"Показать
 "	"Я доверяю вам управление вест-индийским ""купцом"" '@SHIPNAME__MALE0', который доставит ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 6DDC5102	'We're bound for @CITYNAME__MALE0.' (поселенческий Поселение)	'Мы держим курс на @CITYNAME__MALE0.' (поселенческое поселение)	cp1251
-6DDE112F	"I trust you will tend to the Боевая каноэ '@SHIPNAME0' which is delivering a peace treaty to @CITYNAME1.
+617929E3	"I trust you will tend to the Боевое каноэ '@SHIPNAME0' which is delivering a peace treaty to @CITYNAME1.
 "	"Полагаюсь на вас: проследите за кораблем типа «Боевое каноэ» «@SHIPNAME0», который доставляет мирный договор в город @CITYNAME1.
 "	cp1251
 6DF17FB4	"
@@ -5282,7 +5282,7 @@ Wealth"	"Показать
 "	" Судно под поселенческим флагом типа Военный бриг направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
 6FFA9B03	голландский Большой флейт '@SHIPNAME__FEMALE0'	Голландский большой флейт '@SHIPNAME__FEMALE0'	cp1251
-6FFE28CC	пиратский Боевая каноэ '@SHIPNAME__MALE0'	Пиратское боевое каноэ '@SHIPNAME__MALE0'	cp1251
+B7173D00	пиратский Боевое каноэ '@SHIPNAME__MALE0'	Пиратское боевое каноэ '@SHIPNAME__MALE0'	cp1251
 700066B8	французский Бригантина '@SHIPNAME__FEMALE0'	"французская бригантина ""@SHIPNAME__FEMALE0"""	cp1251
 702D2EDB	@CITYNAME0 is a Бедная индейский Миссия.	@CITYNAME0 - бедная индейская миссия.	cp1251
 703C6BD9	@CITYNAME__MALE0 is a Богатая пиратский Порт.	@CITYNAME__MALE0 - богатый пиратский порт.	cp1251
@@ -5298,7 +5298,7 @@ Wealth"	"Показать
 704ED1EF	@CITYNAME__MALE0 is a Процветающая английский Город.	@CITYNAME__MALE0 -- это процветающий английский город.	cp1251
 705C651A	Press keypad '5' to attack поселенческий Торговое судно	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать поселенческое торговое судно.	cp1251
 706CF851	Press keypad '5' to attack иезуитский Боевой галеон	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать иезуитский боевой галеон.	cp1251
-707BB83F	 поселенческий Боевая каноэ '@SHIPNAME__MALE0'	 Поселенческое боевое каноэ '@SHIPNAME__MALE0'	cp1251
+B794CC73	 поселенческий Боевое каноэ '@SHIPNAME__MALE0'	 Поселенческое боевое каноэ '@SHIPNAME__MALE0'	cp1251
 70824F8F	" I believe she's индейский Большой фрегат bound for @CITYNAME0', the barmaid whispers.
 "	" Судно под индейским флагом типа Большой фрегат направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
@@ -5462,7 +5462,7 @@ Wealth"	"Показать
 743F45E0	@CITYNAME0 is a Бедная английский Поселение.	@CITYNAME0 -- это бедное английское поселение.	cp1251
 74588777	@CITYNAME0 is a Богатая иезуитский Форпост.	@CITYNAME0 - богатый иезуитский аванпост.	cp1251
 745DDFB9	пиратский Быстрый галеон '@SHIPNAME0'	"пиратский быстрый галеон ""@SHIPNAME0"""	cp1251
-74614D30	иезуитский Боевая каноэ headed for @CITYNAME0	Под иезуитским флагом идет судно типа Боевая каноэ, направляющееся к @CITYNAME0	cp1251
+1BEE64E4	иезуитский Боевое каноэ headed for @CITYNAME0	Под иезуитским флагом идет судно типа Боевое каноэ, направляющееся к @CITYNAME0	cp1251
 7464E8D9	 The offer will be carried by the Шлюп '@SHIPNAME0'.	" Предложение повезет шлюп ""@SHIPNAME0""."	cp1251
 748322FD	поселенческий Торговое судно headed for @CITYNAME0	Под поселенческим флагом идет судно типа Торговое судно, направляющееся к @CITYNAME0	cp1251
 74886E40	"The governor's красивая daughter enters the room, 'Адмирал @PCNAME__MALE0, how nice to see you again.'
@@ -5487,8 +5487,8 @@ Wealth"	"Показать
 "	cp1251
 74FB640A	@CITYNAME__MALE0 is a Процветающая поселенческий Гавань.	@CITYNAME__MALE0 - процветающая поселенческая гавань.	cp1251
 750135EF	@CITYNAME0 is a Богатая английский Порт.	@CITYNAME0 - богатый английский порт.	cp1251
-75249BBA	"Which ship shall we attack with our flagship
-'@SHIPNAME__FEMALE0'? (Боевая каноэ, @__NUM0 guns/@__NUM1 men)
+6DD9AA6E	"Which ship shall we attack with our flagship
+'@SHIPNAME__FEMALE0'? (Боевое каноэ, @__NUM0 guns/@__NUM1 men)
 "	"Какой корабль атаковать флагманом?
 '@SHIPNAME__FEMALE0'? (боевое каноэ, @__NUM0 орудий/@__NUM1 человек)
 "	cp1251
@@ -5500,7 +5500,7 @@ Wealth"	"Показать
 "	"Я надеюсь, что вы присмотрите за королевским шлюпом '@SHIPNAME0', который должен доставить ультиматум в город @CITYNAME1.
 "	cp1251
 75781E47	английский Бриг '@SHIPNAME0'	"английский бриг ""@SHIPNAME0"""	cp1251
-7587086D	Press keypad '5' to attack французский Боевая каноэ	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать французское боевое каноэ.	cp1251
+8FB68121	Press keypad '5' to attack французский Боевое каноэ	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать французское боевое каноэ.	cp1251
 758FEA32	"Полковник @PCNAME__MALE0, your deeds have not gone unnoticed at court. Would you swear your allegiance to the английский crown?
  I would be honored.
  Perhaps another time.
@@ -5569,7 +5569,7 @@ Wealth"	"Показать
 "	"Какой корабль атаковать флагманом?
 '@SHIPNAME__FEMALE0'? (вест-индский торговец, 1 орудие/@__NUM0 человек)
 "	cp1251
-76B698DE	Press <X> to attack французский Боевая каноэ	Нажмите <X>, чтобы атаковать французское боевое каноэ.	cp1251
+90E61192	Press <X> to attack французский Боевое каноэ	Нажмите <X>, чтобы атаковать французское боевое каноэ.	cp1251
 76BF84EA	"Which ship shall we attack with our flagship
 '@SHIPNAME__FEMALE0'? (Торговый галеон, @__NUM0 guns/1 men)
 "	"Какой корабль мы атакуем нашим флагманом
@@ -5635,7 +5635,7 @@ Wealth"	"Показать
 "	"Я собираюсь направить бриг '@SHIPNAME__MALE0', чтобы блокировать город @CITYNAME__FEMALE1. Возможно, вы захотите отправиться туда же и захватить сокровища иезуитов!
 "	cp1251
 784E2FE8	@CITYNAME__MALE0 is a Богатая английский Крепость.	@CITYNAME__MALE0 - богатая английская крепость.	cp1251
-78640169	Press <X> to attack поселенческий Боевая каноэ	Нажмите <X>, чтобы атаковать поселенческое боевое каноэ.	cp1251
+92937A1D	Press <X> to attack поселенческий Боевое каноэ	Нажмите <X>, чтобы атаковать поселенческое боевое каноэ.	cp1251
 78656711	'We're returning to @CITYNAME0.' (английский Торговый пост)	'Мы возвращаемся в @CITYNAME0.' (английский торговый пост)	cp1251
 78668C1D	французский Королевский шлюп headed for @CITYNAME0	Под французским флагом идет судно типа Королевский шлюп, направляющееся к @CITYNAME0	cp1251
 7878879C	Press <X> to attack английский Почтовый корабль	Нажмите <X>, чтобы атаковать английский почтовый корабль.	cp1251
@@ -5764,7 +5764,7 @@ Wealth"	"Показать
 "	"Какой корабль мы будем атаковать нашим флагманом
 ""@SHIPNAME0""? (шлюп, пушки: @__NUM0/экипаж: 1)
 "	cp1251
-7AE31DD8	"I trust you will tend to the Боевая каноэ '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
+A241618C	"I trust you will tend to the Боевое каноэ '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
 "	"Я доверяю вам заботу о боевом каноэ ""@SHIPNAME__FEMALE0"", который повезет ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
 7AE36050	The иезуитский Деревня of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - иезуитская деревня (население: @__NUM0). 	cp1251
@@ -6264,7 +6264,7 @@ Wealth"	"Показать
 84F50AA6	"I am about to send the Brig '@SHIPNAME__FEMALE0' to blockade @CITYNAME__FEMALE1. Perhaps you would like to tag along and pluck a few испанский prizes!
 "	"Я собираюсь послать бриг '@SHIPNAME__FEMALE0', чтобы блокировать @CITYNAME__FEMALE1. Возможно, вы захотите последовать за ним, чтобы перехватить несколько испанских судов!
 "	cp1251
-8500158C	"In fact a juicy голландский Боевая каноэ was seen this morning headed in that direction!
+4E0E5CC0	"In fact a juicy голландский Боевое каноэ was seen this morning headed in that direction!
 "	"Кстати, сегодня утром в том направлении заметили голландское боевое каноэ!
 "	cp1251
 850DCC57	испанский Военный шлюп '@SHIPNAME0'	Испанский боевой шлюп '@SHIPNAME0'	cp1251
@@ -6326,7 +6326,7 @@ Wealth"	"Показать
 "	"Как ясно из этой карты, ближайший вражеский город это пиратский порт @CITYNAME0, который расположен на большом расстоянии на северо-восток.
 "	cp1251
 8639A0D8	The голландский Форпост of @CITYNAME__FEMALE0 (pop. @__NUM0). 	@CITYNAME__FEMALE0 - голландский форпост (население: @__NUM0). 	cp1251
-863CD7CD	"In fact a juicy пиратский Боевая каноэ was seen this morning headed in that direction!
+4F4B1F01	"In fact a juicy пиратский Боевое каноэ was seen this morning headed in that direction!
 "	"Кстати, сегодня утром в том направлении заметили пиратское боевое каноэ!
 "	cp1251
 8642B737	"As this map will show, the nearest enemy city is the английский city of @CITYNAME0, which lies a long distance to the Север.
@@ -6337,7 +6337,7 @@ Wealth"	"Показать
 86722319	"As this map will show, the nearest enemy city is the поселенческий city of @CITYNAME__FEMALE0, which lies a long distance to the Юго-восток.
 "	"Как видно на этой карте, ближайший вражеский город это поселенческий город @CITYNAME__FEMALE0, который находится далеко к юго-востоку отсюда.
 "	cp1251
-8679A152	Press <X> to attack испанский Боевая каноэ	Нажмите <X>, чтобы атаковать испанское боевое каноэ.	cp1251
+A0A91A06	Press <X> to attack испанский Боевое каноэ	Нажмите <X>, чтобы атаковать испанское боевое каноэ.	cp1251
 867FFD44	@CITYNAME__FEMALE0 is a Скромная голландский Форпост.	@CITYNAME__FEMALE0 - скромный голландский аванпост.	cp1251
 868419BB	голландский Бриг '@SHIPNAME__FEMALE0'	Голландский бриг '@SHIPNAME__FEMALE0'	cp1251
 8690C5DC	индейский: Капитан (1/@__NUM0)	Индейцы: Капитан (1/@__NUM0)	cp1251
@@ -6379,10 +6379,10 @@ Wealth"	"Показать
 87630A3A	" I believe she's голландский Галеон с сокровищами bound for @CITYNAME0', the barmaid whispers.
 "	" Судно под голландским флагом типа Галеон с сокровищами направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
-876D6A14	иезуитский Боевая каноэ '@SHIPNAME__MALE0'	боевое каноэ иезуитов '@SHIPNAME__MALE0'	cp1251
+CE867E48	иезуитский Боевое каноэ '@SHIPNAME__MALE0'	боевое каноэ иезуитов '@SHIPNAME__MALE0'	cp1251
 877A1882	'We're returning to @CITYNAME0.' (индейский Миссия)	'Мы возвращаемся в @CITYNAME0.' (индейская миссия)	cp1251
 877EFBDE	 индейский Боевой галеон '@SHIPNAME__MALE0'	 индейский боевой галеон '@SHIPNAME__MALE0'	cp1251
-87962645	индейский Боевая каноэ '@SHIPNAME__FEMALE0'	индейское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
+F9451779	индейский Боевое каноэ '@SHIPNAME__FEMALE0'	индейское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
 879FB051	"In fact a juicy пиратский Барк was seen this morning headed in that direction!
 "	"Оказалось, что превосходный пиратский барк видели сегодня утром плывущим в этом направлении!
 "	cp1251
@@ -6498,7 +6498,7 @@ Wealth"	"Показать
 "	cp1251
 89BBA9E3	@CITYNAME__MALE0 is a Бедная французский Гавань.	@CITYNAME__MALE0 - бедная французская гавань.	cp1251
 89BBF9EB	The французский Торговый пост of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - французский торговый пост (население: @__NUM0). 	cp1251
-89C623F4	французский Боевая каноэ '@SHIPNAME__MALE0'	Французское боевое каноэ '@SHIPNAME__MALE0'	cp1251
+D0DF3828	французский Боевое каноэ '@SHIPNAME__MALE0'	Французское боевое каноэ '@SHIPNAME__MALE0'	cp1251
 89CEACEA	испанский Галеон с сокровищами headed for @CITYNAME0	Под испанским флагом идет судно типа Галеон с сокровищами, направляющееся к @CITYNAME0	cp1251
 89CF045B	 The shipwright can supply Картечь. 	 Верфь предлагает улучшение: Картечь. 	cp1251
 89D522B6	 The ultimatum will be carried by the Галеон с сокровищами '@SHIPNAME0'.	" Ультиматум повезет казначейский галеон ""@SHIPNAME0""."	cp1251
@@ -6867,7 +6867,7 @@ Events"	"Скрыть
 90CC9D48	Бедная английский Столица	бедная английская столица	cp1251
 90CE0434	Press <X> to attack испанский Торговое судно	Нажмите <X>, чтобы атаковать испанское торговое судно.	cp1251
 90F7182F	@CITYNAME0 is a Процветающая иезуитский Крепость.	@CITYNAME0 - процветающая иезуитская крепость.	cp1251
-90FB5A89	Press <X> to attack английский Боевая каноэ	Нажмите <X>, чтобы атаковать английское боевое каноэ.	cp1251
+AB2AD33D	Press <X> to attack английский Боевое каноэ	Нажмите <X>, чтобы атаковать английское боевое каноэ.	cp1251
 91027EF8	"Which ship shall we attack with our flagship
 '@SHIPNAME__MALE0'? (Боевой галеон, 1 guns/1 men)
 "	"Какой корабль атаковать флагманом?
@@ -7098,7 +7098,7 @@ Events"	"Скрыть
 96A3D5DA	 голландский Боевой галеон '@SHIPNAME__FEMALE0'	 Голландский боевой галеон '@SHIPNAME__FEMALE0'	cp1251
 96D205E8	The пиратский Деревня of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - пиратская деревня (население: @__NUM0). 	cp1251
 96EBFBC3	английский Океанская барка headed for @CITYNAME0	Под английским флагом идет судно типа Океанская барка, направляющееся к @CITYNAME0	cp1251
-96F1644F	 пиратский Боевая каноэ '@SHIPNAME0'	" пиратское боевое каноэ ""@SHIPNAME0"""	cp1251
+49AC6183	 пиратский Боевое каноэ '@SHIPNAME0'	" пиратское боевое каноэ ""@SHIPNAME0"""	cp1251
 970F76D0	 The offer will be carried by the Почтовый корабль '@SHIPNAME__MALE0'.	 Предложение будет отправлено на почтовом баркасе '@SHIPNAME__MALE0'.	cp1251
 97117366	иезуитский Фрегат '@SHIPNAME__FEMALE0'	Фрегат иезуитов '@SHIPNAME__FEMALE0'	cp1251
 97230048	" I believe she's иезуитский Королевский галеон bound for @CITYNAME0', the barmaid whispers.
@@ -7382,8 +7382,8 @@ Events"	"Скрыть
 9CB90D88	"As this map will show, the nearest enemy city is the английский city of @CITYNAME__MALE0, which lies a short distance to the Юг.
 "	"Как ясно из этой карты, ближайшим вражеским городом является английский город @CITYNAME__MALE0, расположенный на небольшом расстоянии к югу отсюда.
 "	cp1251
-9CB9A9BF	"Which ship shall we attack with our flagship
-'@SHIPNAME__FEMALE0'? (Боевая каноэ, 1 guns/1 men)
+980C0A73	"Which ship shall we attack with our flagship
+'@SHIPNAME__FEMALE0'? (Боевое каноэ, 1 guns/1 men)
 "	"Какой корабль мы будем атаковать нашим флагманом
 ""@SHIPNAME__FEMALE0""? (боевое каноэ, пушки: 1/экипаж: 1)
 "	cp1251
@@ -7434,7 +7434,7 @@ Events"	"Скрыть
  Возможно, в другой раз.
 "	cp1251
 9D9DED79	@CITYNAME__FEMALE0 is a Бедная английский Гавань.	@CITYNAME__FEMALE0 - бедная английская гавань.	cp1251
-9DA2107D	Боевая каноэ (1 tons)	Боевая каноэ (1 т)	cp1251
+682693B1	Боевое каноэ (1 tons)	Боевое каноэ (1 т)	cp1251
 9DAB987A	The пиратский Крепость of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - пиратская крепость (население: @__NUM0). 	cp1251
 9DB50010	Галеон с сокровищами (@__NUM0 tons)	Галеон с сокровищами (@__NUM0 т)	cp1251
 9DB5BB8B	Press keypad '5' to attack голландский Фрегат	Нажмите на клавиатуре цифру '5', чтобы атаковать голландский фрегат	cp1251
@@ -7736,12 +7736,12 @@ A4099715	 Soon you will be promoted to Герцог.	 Скоро вы получ
 A40ACEEA	Скромная французский Деревня	скромная французская деревня	cp1251
 A40AE173	 The shipwright can supply Мелкозернистый порох. 	 Верфь предлагает улучшение: Мелкозернистый порох. 	cp1251
 A41645B4	 поселенческий Ост-индский торговец '@SHIPNAME__FEMALE0'	" ист-индийский ""купец"" поселения '@SHIPNAME__FEMALE0'"	cp1251
-A41D344D	 The ultimatum will be carried by the Боевая каноэ '@SHIPNAME__MALE0'.	" Ультиматум повезет боевое каноэ ""@SHIPNAME__MALE0""."	cp1251
+CE58CF01	 The ultimatum will be carried by the Боевое каноэ '@SHIPNAME__MALE0'.	" Ультиматум повезет боевое каноэ ""@SHIPNAME__MALE0""."	cp1251
 A4240135	'The best place to sell the Пряности you're hauling is right here in @CITYNAME0, the merchant's paying 1  per ton.'	'Лучшее место, чтобы продать товар «Пряности», - здесь, в городе @CITYNAME0. Купец платит 1  за тонну.'	cp1251
 A42C8ABA	Бедная пиратский Порт	бедный пиратский порт	cp1251
 A437E8DF	 французский Королевский галеон '@SHIPNAME__MALE0'	 Французский королевский галеон '@SHIPNAME__MALE0'	cp1251
 A43D5946	английский Фрегат '@SHIPNAME__MALE0'	Английский фрегат '@SHIPNAME__MALE0'	cp1251
-A442B73F	 иезуитский Боевая каноэ '@SHIPNAME__FEMALE0'	 Иезуитское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
+15F1A873	 иезуитский Боевое каноэ '@SHIPNAME__FEMALE0'	 Иезуитское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
 A445CE07	"I trust you will tend to the Прибрежная барка '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
 "	"Я надеюсь, что вы присмотрите за каботажным барком '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
@@ -7874,7 +7874,7 @@ A79A0200	 испанский Королевский шлюп '@SHIPNAME__FEMALE0
 A79F19EC	@CITYNAME0 is a Бедная индейский Гавань.	@CITYNAME0 - бедная индейская гавань.	cp1251
 A7AD6F6C	Press keypad '5' to attack голландский Флейт	"Нажмите ""5"" на цифровой панели, чтобы атаковать голландский флейт"	cp1251
 A7C0F4AF	 голландский Шлюп '@SHIPNAME__FEMALE0'	 Голландский шлюп '@SHIPNAME__FEMALE0'	cp1251
-A7C53696	голландский Боевая каноэ '@SHIPNAME__FEMALE0'	"голландское боевое каноэ ""@SHIPNAME__FEMALE0"""	cp1251
+197427CA	голландский Боевое каноэ '@SHIPNAME__FEMALE0'	"голландское боевое каноэ ""@SHIPNAME__FEMALE0"""	cp1251
 A7CD4DC6	"Which ship shall we attack with our flagship
 '@SHIPNAME__FEMALE0'? (Военный шлюп, @__NUM0 guns/@__NUM1 men)
 "	"Какой корабль атаковать флагманом?
@@ -8106,7 +8106,7 @@ ACF277FC	" I believe she's голландский Океанская барка 
 "	cp1251
 ACF4F315	The французский Гавань of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - французская гавань (население: @__NUM0). 	cp1251
 ACFB895F	@CITYNAME0 is a Бедная французский Торговый пост.	@CITYNAME0 -- это бедная французская фактория.	cp1251
-AD0D7BEB	 голландский Боевая каноэ '@SHIPNAME__MALE0'	 голландское боевое каноэ '@SHIPNAME__MALE0'	cp1251
+F426901F	 голландский Боевое каноэ '@SHIPNAME__MALE0'	 голландское боевое каноэ '@SHIPNAME__MALE0'	cp1251
 AD35AF85	Press keypad '5' to attack английский Королевский шлюп	"Нажмите ""5"" на цифровой панели, чтобы атаковать английский королевский шлюп"	cp1251
 AD37C4EE	"Which ship shall we attack with our flagship
 '@SHIPNAME0'? (Ост-индский торговец, 1 guns/@__NUM0 men)
@@ -8168,7 +8168,7 @@ AE40D1AA	"Which ship shall we attack with our flagship
 '@SHIPNAME0'? (почтовый корабль, 1 орудие/1 человек)
 "	cp1251
 AE4FFDC7	иезуитский Почтовый корабль '@SHIPNAME__MALE0'	Почтовый баркас иезуитов '@SHIPNAME__MALE0'	cp1251
-AE6D6388	"I trust you will tend to the Боевая каноэ '@SHIPNAME0' which is delivering an ultimatum to @CITYNAME1.
+1742BF3C	"I trust you will tend to the Боевое каноэ '@SHIPNAME0' which is delivering an ultimatum to @CITYNAME1.
 "	"Полагаюсь на вас: разберитесь с кораблем типа «Боевое каноэ» «@SHIPNAME0», который доставляет ультиматум в город @CITYNAME1.
 "	cp1251
 AE848DF3	@CITYNAME0 is a Процветающая иезуитский Порт.	@CITYNAME0 - процветающий иезуитский порт.	cp1251
@@ -8233,8 +8233,8 @@ B04D58AE	"Which ship shall we attack with our flagship
 '@SHIPNAME__MALE0'? (большой флейт, @__NUM0 орудий/1 человек)
 "	cp1251
 B05CB7D8	The голландский Поселение of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - голландское поселение (население: @__NUM0). 	cp1251
-B060C4A4	"Which ship shall we attack with our flagship
-'@SHIPNAME0'? (Боевая каноэ, @__NUM0 guns/1 men)
+57EDDC58	"Which ship shall we attack with our flagship
+'@SHIPNAME0'? (Боевое каноэ, @__NUM0 guns/1 men)
 "	"Какой корабль мы атакуем нашим флагманом
 '@SHIPNAME0'? (боевое каноэ, @__NUM0 орудий/1 человек)
 "	cp1251
@@ -8521,7 +8521,7 @@ B73D46A0	голландский Бригантина headed for @CITYNAME0	По�
 B748E0E4	'The shipwright in @CITYNAME0 can upgrade your ship with Железный набор корпуса if you like. 	«Корабельный мастер в городе @CITYNAME0 может установить Железный набор корпуса, если пожелаете. 	cp1251
 B7687220	 The town has a population of 1 Ремесленники.	 В городе проживает 1 ремесленник.	cp1251
 B77BB111	Press keypad '5' to attack голландский Большой флейт	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать голландский большой флейт.	cp1251
-B7972294	"I trust you will tend to the Боевая каноэ '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
+DEF56648	"I trust you will tend to the Боевое каноэ '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__MALE1.
 "	"Полагаюсь на вас: проследите за кораблем типа «Боевое каноэ» «@SHIPNAME__FEMALE0», который доставляет мирный договор в город @CITYNAME__MALE1.
 "	cp1251
 B797AF26	испанский Пинас '@SHIPNAME__MALE0'	Испанский пинас '@SHIPNAME__MALE0'	cp1251
@@ -8531,7 +8531,7 @@ B7ACE086	"
 "	"
  У меня как раз есть кожаный жилет!
 "	cp1251
-B7D8CCEC	 пиратский Боевая каноэ '@SHIPNAME__MALE0'	" пиратское боевое каноэ ""@SHIPNAME__MALE0"""	cp1251
+FEF1E120	 пиратский Боевое каноэ '@SHIPNAME__MALE0'	" пиратское боевое каноэ ""@SHIPNAME__MALE0"""	cp1251
 B7EFABF8	@CITYNAME0 is a Бедная испанский Деревня.	@CITYNAME0 - бедная испанская деревня.	cp1251
 B7F1ADD1	@CITYNAME0 is a Бедная поселенческий Гавань.	@CITYNAME0 - бедная поселенческая гавань.	cp1251
 B7F1E56C	@CITYNAME__FEMALE0 is a Бедная иезуитский Деревня.	@CITYNAME__FEMALE0 - бедная иезуитская деревня.	cp1251
@@ -8689,7 +8689,7 @@ BB7E40A7	@CITYNAME__MALE0 is a Богатая английский Столиц�
 BB85A831	"In fact a juicy голландский Бриг was seen this morning headed in that direction!
 "	"Оказалось, что превосходный голландский бриг видели сегодня утром плывущим в этом направлении!
 "	cp1251
-BB8630E8	пиратский Боевая каноэ headed for @CITYNAME0	Под пиратским флагом идет судно типа Боевая каноэ, направляющееся к @CITYNAME0	cp1251
+6313489C	пиратский Боевое каноэ headed for @CITYNAME0	Под пиратским флагом идет судно типа Боевое каноэ, направляющееся к @CITYNAME0	cp1251
 BB869339	@CITYNAME__FEMALE0 is a Процветающая французский Поселение.	@CITYNAME__FEMALE0 это процветающее французское поселение.	cp1251
 BB87DA76	'Маркиз @PCNAME__MALE0, I understand you are quite a successful young swashbuckler. 	"""Маркиз @PCNAME__MALE0, вы, как я погляжу, весьма успешный молодой головорез. "	cp1251
 BB96394D	"I trust you will tend to the Бриг '@SHIPNAME0' which is delivering an ultimatum to @CITYNAME1.
@@ -8832,7 +8832,7 @@ BEDEC1EE	голландский: Полковник (@__NUM0/1)	Голланди
 BEEC0393	'We're returning to @CITYNAME0.' (индейский Гавань)	'Мы возвращаемся в @CITYNAME0.' (индейская гавань)	cp1251
 BEFCF8A2	@CITYNAME0 is a Бедная пиратский Форпост.	@CITYNAME0 - бедный пиратский аванпост.	cp1251
 BF01E750	Процветающая голландский Столица	процветающая голландская столица	cp1251
-BF024668	испанский Боевая каноэ '@SHIPNAME__MALE0'	Испанское боевое каноэ '@SHIPNAME__MALE0'	cp1251
+061B5A9C	испанский Боевое каноэ '@SHIPNAME__MALE0'	Испанское боевое каноэ '@SHIPNAME__MALE0'	cp1251
 BF050E5A	@CITYNAME__MALE0 is a Скромная голландский Город.	@CITYNAME__MALE0 -- это скромный голландский город.	cp1251
 BF05414C	Скромная иезуитский Гавань	скромная иезуитская гавань	cp1251
 BF0E2B49	поселенческий Ост-индский торговец '@SHIPNAME__MALE0'	"Ист-индийский ""купец"" поселения '@SHIPNAME__MALE0'"	cp1251
@@ -8923,7 +8923,7 @@ C052D8B3	пиратский Барк '@SHIPNAME0'	Пиратский барк '@
 C05C763C	The King has ordered me to dispatch an ultimatum to the испанский city of @CITYNAME0 which will surely lead to war with Англия.	Король приказал мне направить ультиматум в испанский город @CITYNAME0, что, безусловно, приведет к войне с Англией.	cp1251
 C0695D24	'We're returning to @CITYNAME__FEMALE0.' (иезуитский Поселение)	'Мы возвращаемся в @CITYNAME__FEMALE0.' (иезуитское поселение)	cp1251
 C0791AD9	@CITYNAME0 is a Скромная испанский Форпост.	@CITYNAME0 - скромный испанский аванпост.	cp1251
-C083F142	поселенческий Боевая каноэ '@SHIPNAME0'	"поселенческое боевое каноэ ""@SHIPNAME0"""	cp1251
+733EEE76	поселенческий Боевое каноэ '@SHIPNAME0'	"поселенческое боевое каноэ ""@SHIPNAME0"""	cp1251
 C0871DF2	"I trust you will tend to the Торговый галеон '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
 "	"Я доверяю вам заботу о торговом галеоне ""@SHIPNAME__MALE0"", который повезет мирный договор в город @CITYNAME__FEMALE1.
 "	cp1251
@@ -8944,7 +8944,7 @@ C0FAF0A0	английский: Барон (1/1)	Англия: Барон (1/1)	c
 C104DB91	 индейский Большой фрегат '@SHIPNAME__FEMALE0'	 Индейский большой фрегат '@SHIPNAME__FEMALE0'	cp1251
 C1165A24	 поселенческий Бриг '@SHIPNAME__MALE0'	" Поселенческий бриг ""@SHIPNAME__MALE0"""	cp1251
 C1252880	@CITYNAME0 is a Процветающая иезуитский Деревня.	@CITYNAME0 - процветающая иезуитская деревня.	cp1251
-C125CC7F	"I trust you will tend to the Боевая каноэ '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
+3923CD33	"I trust you will tend to the Боевое каноэ '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
 "	"Полагаюсь на вас: проследите за кораблем типа «Боевое каноэ» «@SHIPNAME__FEMALE0», который доставляет мирный договор в город @CITYNAME__FEMALE1.
 "	cp1251
 C143D4FB	@CITYNAME0 is a Богатая голландский Порт.	@CITYNAME0 - богатый голландский порт.	cp1251
@@ -9235,8 +9235,8 @@ C74C5EE9	"As this map will show, the nearest enemy city is the голландс�
 C757B45F	@CITYNAME0 is a Богатая французский Столица.	@CITYNAME0 - богатая французская столица.	cp1251
 C758822C	английский Торговое судно '@SHIPNAME__FEMALE0'	Английский торговый корабль '@SHIPNAME__FEMALE0'	cp1251
 C76DEFEA	пиратский Флагманский галеон '@SHIPNAME__MALE0'	Пиратский флагманский галеон '@SHIPNAME__MALE0'	cp1251
-C78AFCAC	"Which ship shall we attack with our flagship
-'@SHIPNAME__FEMALE0'? (Боевая каноэ, 1 guns/@__NUM0 men)
+6F181460	"Which ship shall we attack with our flagship
+'@SHIPNAME__FEMALE0'? (Боевое каноэ, 1 guns/@__NUM0 men)
 "	"Какой корабль атаковать флагманом?
 '@SHIPNAME__FEMALE0'? (боевое каноэ, 1 орудие/@__NUM0 человек)
 "	cp1251
@@ -9363,7 +9363,7 @@ CA9097C3	индейский Галеон с сокровищами '@SHIPNAME0'	
 CA98B9BB	"I trust you will tend to the Прибрежная барка '@SHIPNAME0' which is delivering an ultimatum to @CITYNAME1.
 "	"Я доверяю вам управление каботажным барком '@SHIPNAME0', который доставит ультиматум в @CITYNAME1.
 "	cp1251
-CA9C9234	 иезуитский Боевая каноэ '@SHIPNAME__MALE0'	 Иезуитское боевое каноэ '@SHIPNAME__MALE0'	cp1251
+11B5A668	 иезуитский Боевое каноэ '@SHIPNAME__MALE0'	 Иезуитское боевое каноэ '@SHIPNAME__MALE0'	cp1251
 CAA83554	пиратский Бриг '@SHIPNAME0'	Пиратский бриг '@SHIPNAME0'	cp1251
 CABCDE00	"The governor's довольно невзрачная daughter enters the room, 'Маркиз @PCNAME__MALE0, how nice to see you again.'
 "	"В комнату входит некрасивая дочь губернатора. 'Маркиз @PCNAME__MALE0, как приятно снова видеть вас.'
@@ -9430,7 +9430,7 @@ CBF21FF1	"I trust you will tend to the Барк '@SHIPNAME__MALE0' which is deli
 "	cp1251
 CBF6B0CA	'We're returning to @CITYNAME__FEMALE0.' (голландский Деревня)	'Мы возвращаемся в @CITYNAME__FEMALE0.' (голландская деревня)	cp1251
 CC029162	'The best place to sell the Предметы роскоши you're hauling is a small but prosperous city like @CITYNAME0, they're paying @__NUM0  per ton.'	'Товар «Предметы роскоши» выгоднее всего продавать в небольшом процветающем городе вроде @CITYNAME0: там дают @__NUM0  за тонну.'	cp1251
-CC067CEB	 испанский Боевая каноэ '@SHIPNAME0'	" испанское боевое каноэ ""@SHIPNAME0"""	cp1251
+7EC17A1F	 испанский Боевое каноэ '@SHIPNAME0'	" испанское боевое каноэ ""@SHIPNAME0"""	cp1251
 CC17D7AF	" I believe she's испанский Флагманский галеон bound for @CITYNAME0', the barmaid whispers.
 "	" Судно под испанским флагом типа Флагманский галеон направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
@@ -9506,7 +9506,7 @@ CE087790	"As this map will show, the nearest enemy city is the голландс�
 CE1213DD	'We're bound for @CITYNAME__MALE0.' (индейский Миссия)	'Мы держим курс на @CITYNAME__MALE0.' (индейская миссия)	cp1251
 CE148245	Процветающая пиратский Гавань	процветающая пиратская гавань	cp1251
 CE14B5A3	 пиратский Большой фрегат '@SHIPNAME__FEMALE0'	" пиратский большой фрегат ""@SHIPNAME__FEMALE0"""	cp1251
-CE1C87BA	индейский Боевая каноэ '@SHIPNAME__MALE0'	Индейское боевое каноэ '@SHIPNAME__MALE0'	cp1251
+15359BEE	индейский Боевое каноэ '@SHIPNAME__MALE0'	Индейское боевое каноэ '@SHIPNAME__MALE0'	cp1251
 CE1D43C2	The английский Город of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - английский город (население: @__NUM0). 	cp1251
 CE38142D	 The offer will be carried by the Бриг '@SHIPNAME__FEMALE0'.	 Предложение будет отправлено на бриге '@SHIPNAME__FEMALE0'.	cp1251
 CE420B35	 английский Почтовый корабль '@SHIPNAME0'	 английский почтовый баркас '@SHIPNAME0'	cp1251
@@ -9539,7 +9539,7 @@ CF07585E	"Полковник @PCNAME__MALE0, your deeds have not gone unnoticed 
 "	cp1251
 CF0805F8	Богатая поселенческий Миссия	богатая поселенческая миссия	cp1251
 CF22053E	@CITYNAME__FEMALE0 is a Скромная индейский Миссия.	@CITYNAME__FEMALE0 - скромная индейская миссия.	cp1251
-CF3BA73D	 The offer will be carried by the Боевая каноэ '@SHIPNAME__MALE0'.	" Предложение повезет боевое каноэ ""@SHIPNAME__MALE0""."	cp1251
+F97741F1	 The offer will be carried by the Боевое каноэ '@SHIPNAME__MALE0'.	" Предложение повезет боевое каноэ ""@SHIPNAME__MALE0""."	cp1251
 CF3BF076	The поселенческий Торговый пост of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - поселенческий торговый пост (население: @__NUM0). 	cp1251
 CF4346B5	 голландский Быстрый галеон '@SHIPNAME__MALE0'	 Голландский быстрый галеон '@SHIPNAME__MALE0'	cp1251
 CF46CEA5	'We're returning to @CITYNAME0.' (пиратский Гавань)	'Мы возвращаемся в @CITYNAME0.' (пиратская гавань)	cp1251
@@ -9552,7 +9552,7 @@ CF80F6D5	"Which ship shall we attack with our flagship
 "	"Какой корабль атаковать флагманом?
 '@SHIPNAME0'? (вест-индский торговец, @__NUM0 орудий/@__NUM1 человек)
 "	cp1251
-CF83A655	"In fact a juicy иезуитский Боевая каноэ was seen this morning headed in that direction!
+9891ED89	"In fact a juicy иезуитский Боевое каноэ was seen this morning headed in that direction!
 "	"Кстати, сегодня утром заметили неплохое иезуитское боевое каноэ, направлявшееся как раз в ту сторону!
 "	cp1251
 CF9BDF72	"I am about to send the Brig '@SHIPNAME__FEMALE0' to blockade @CITYNAME__FEMALE1. Perhaps you would like to tag along and pluck a few иезуитский prizes!
@@ -9599,8 +9599,8 @@ D073603B	@CITYNAME__MALE0 is a Бедная пиратский Гавань.	@CI
 D07C9F10	"In fact a juicy голландский Барк was seen this morning headed in that direction!
 "	"Кстати, неплохой голландский барк видели сегодня утром, и направлялся он как раз в ту сторону!
 "	cp1251
-D0952254	" I believe she's голландский Боевая каноэ bound for @CITYNAME0', the barmaid whispers.
-"	" Судно под голландским флагом типа Боевая каноэ направляется в @CITYNAME0, - шепчет служанка.
+5FB19608	" I believe she's голландский Боевое каноэ bound for @CITYNAME0', the barmaid whispers.
+"	" Судно под голландским флагом типа Боевое каноэ направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
 D09A5078	The индейский Гавань of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - индейская гавань (население: @__NUM0). 	cp1251
 D09B571B	индейский Пинас '@SHIPNAME0'	Индейский пинас '@SHIPNAME0'	cp1251
@@ -9658,15 +9658,15 @@ D15715FA	'We're returning to @CITYNAME__MALE0.' (английский Город
 D1571CAE	@CITYNAME__MALE0 is a Бедная английский Гавань.	@CITYNAME__MALE0 - бедная английская гавань.	cp1251
 D1571EBA	пиратский Королевский галеон '@SHIPNAME0'	Пиратский королевский галеон '@SHIPNAME0'	cp1251
 D157C09F	@CITYNAME__MALE0 is a Богатая иезуитский Миссия.	@CITYNAME__MALE0 - богатая иезуитская миссия.	cp1251
-D1595CDD	" I believe she's французский Боевая каноэ bound for @CITYNAME0', the barmaid whispers.
-"	" Судно под французским флагом типа Боевая каноэ направляется в @CITYNAME0, - шепчет служанка.
+6075D091	" I believe she's французский Боевое каноэ bound for @CITYNAME0', the barmaid whispers.
+"	" Судно под французским флагом типа Боевое каноэ направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
 D16440DB	"As this map will show, the nearest enemy city is the индейский city of @CITYNAME0, which lies a short distance to the Юго-запад.
 "	"Как ясно из этой карты, ближайшим вражеским городом является индейский город @CITYNAME0, расположенный на небольшом расстоянии к юго-западу отсюда.
 "	cp1251
 D16C9C23	The King has ordered me to dispatch an offer of peace to the французский city of @CITYNAME__FEMALE0.	Король приказал мне доставить предложение мира во французский город @CITYNAME__FEMALE0.	cp1251
 D16EBC3F	 французский Флейт '@SHIPNAME0'	 французский флейт '@SHIPNAME0'	cp1251
-D1787FF7	 пиратский Боевая каноэ '@SHIPNAME__FEMALE0'	" пиратское боевое каноэ ""@SHIPNAME__FEMALE0"""	cp1251
+4327712B	 пиратский Боевое каноэ '@SHIPNAME__FEMALE0'	" пиратское боевое каноэ ""@SHIPNAME__FEMALE0"""	cp1251
 D19B6D30	'We're returning to @CITYNAME0.' (испанский Миссия)	'Мы возвращаемся в @CITYNAME0.' (испанская миссия)	cp1251
 D1D1EB6D	"Which ship shall we attack with our flagship
 '@SHIPNAME__MALE0'? (Флагманский галеон, @__NUM0 guns/@__NUM1 men)
@@ -9687,7 +9687,7 @@ D1F203EE	"As this map will show, the nearest enemy city is the поселенч�
 D1FEFC2B	"I trust you will tend to the Пинас '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__FEMALE1.
 "	"Я доверяю вам заботу о пинасе ""@SHIPNAME__MALE0"", который повезет ультиматум в город @CITYNAME__FEMALE1.
 "	cp1251
-D2036FB3	Press keypad '5' to attack индейский Боевая каноэ	"Нажмите ""5"" на цифровой панели, чтобы атаковать индейское боевое каноэ"	cp1251
+EC32E867	Press keypad '5' to attack индейский Боевое каноэ	"Нажмите ""5"" на цифровой панели, чтобы атаковать индейское боевое каноэ"	cp1251
 D20460A6	The французский Порт of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - французский порт (население: @__NUM0). 	cp1251
 D2076C5B	Скромная французский Миссия	скромная французская миссия	cp1251
 D20B2DF8	'Майор @PCNAME__MALE0, I was so hoping you would return. 	'Майор @PCNAME__MALE0, мне так хотелось, чтобы вы вернулись. 	cp1251
@@ -9707,8 +9707,8 @@ D269550D	@CITYNAME__FEMALE0 is a Богатая индейский Столиц�
 D26A422A	 пиратский Пинас '@SHIPNAME__MALE0'	 пиратский пинас '@SHIPNAME__MALE0'	cp1251
 D26F5EE7	голландский Бригантина '@SHIPNAME0'	Голландская бригантина '@SHIPNAME0'	cp1251
 D27131DA	'We're bound for @CITYNAME__MALE0.' (испанский Деревня)	'Мы держим курс на @CITYNAME__MALE0.' (испанская деревня)	cp1251
-D287F617	"Which ship shall we attack with our flagship
-'@SHIPNAME0'? (Боевая каноэ, 1 guns/1 men)
+CDDA56CB	"Which ship shall we attack with our flagship
+'@SHIPNAME0'? (Боевое каноэ, 1 guns/1 men)
 "	"Какой корабль мы будем атаковать нашим флагманом
 ""@SHIPNAME0""? (боевое каноэ, пушки: 1/экипаж: 1)
 "	cp1251
@@ -9743,7 +9743,7 @@ D31554AE	The King has ordered me to dispatch an offer of peace to the англи
 D31E418E	"In fact a juicy индейский Прибрежная барка was seen this morning headed in that direction!
 "	"Оказалось, что превосходный индейский каботажный барк видели сегодня утром плывущим в этом направлении!
 "	cp1251
-D3270D62	 поселенческий Боевая каноэ '@SHIPNAME0'	 Поселенческое боевое каноэ '@SHIPNAME0'	cp1251
+85E20A96	 поселенческий Боевое каноэ '@SHIPNAME0'	 Поселенческое боевое каноэ '@SHIPNAME0'	cp1251
 D33548B4	индейский Торговый галеон headed for @CITYNAME0	Под индейским флагом идет судно типа Торговый галеон, направляющееся к @CITYNAME0	cp1251
 D34546F5	"In fact a juicy пиратский Океанская барка was seen this morning headed in that direction!
 "	"Оказалось, что превосходный пиратский океанский барк видели сегодня утром плывущим в этом направлении!
@@ -9769,7 +9769,7 @@ D3EE692B	"I trust you will tend to the Большой фрегат '@SHIPNAME__F
 "	"Я надеюсь, что вы присмотрите за большим фрегатом '@SHIPNAME__FEMALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
 D3FED3C9	испанский Бриг headed for @CITYNAME0	Под испанским флагом идет судно типа Бриг, направляющееся к @CITYNAME0	cp1251
-D417B8FF	французский Боевая каноэ '@SHIPNAME__FEMALE0'	"французское боевое каноэ ""@SHIPNAME__FEMALE0"""	cp1251
+45C6AA33	французский Боевое каноэ '@SHIPNAME__FEMALE0'	"французское боевое каноэ ""@SHIPNAME__FEMALE0"""	cp1251
 D428551D	английский Колония	Английская колония	cp1251
 D4318125	голландский Флагманский галеон headed for @CITYNAME0	Под голландским флагом идет судно типа Флагманский галеон, направляющееся к @CITYNAME0	cp1251
 D43C53F7	@CITYNAME0 is a Скромная пиратский Деревня.	@CITYNAME0 - скромная пиратская деревня.	cp1251
@@ -10011,7 +10011,7 @@ D87AF439	"As this map will show, the nearest enemy city is the пиратски�
 "	cp1251
 D891E08B	французский Военный шлюп '@SHIPNAME__FEMALE0'	Французский боевой шлюп '@SHIPNAME__FEMALE0'	cp1251
 D89A84CA	 английский Океанская барка '@SHIPNAME0'	 английский океанский барк '@SHIPNAME0'	cp1251
-D8A9071F	иезуитский Боевая каноэ '@SHIPNAME__FEMALE0'	Иезуитское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
+4A57F853	иезуитский Боевое каноэ '@SHIPNAME__FEMALE0'	Иезуитское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
 D8BF32DD	"Which ship shall we attack with our flagship
 '@SHIPNAME__FEMALE0'? (Большое торговое судно, @__NUM0 guns/@__NUM1 men)
 "	"Какой корабль мы будем атаковать нашим флагманом
@@ -10047,8 +10047,8 @@ D9515ED6	индейский: Граф (1/1)	Индейцы: Граф (1/1)	cp125
 D951E249	@CITYNAME__FEMALE0 is a Скромная испанский Столица.	@CITYNAME__FEMALE0 - скромная испанская столица.	cp1251
 D95B0766	@CITYNAME0 is a Скромная испанский Порт.	@CITYNAME0 - скромный испанский порт.	cp1251
 D9619D81	английский: Капитан (@__NUM0/1)	Англия: Капитан (@__NUM0/1)	cp1251
-D9628B1D	" I believe she's иезуитский Боевая каноэ bound for @CITYNAME0', the barmaid whispers.
-"	" Судно под иезуитским флагом типа Боевая каноэ направляется в @CITYNAME0, - шепчет служанка.
+687EFED1	" I believe she's иезуитский Боевое каноэ bound for @CITYNAME0', the barmaid whispers.
+"	" Судно под иезуитским флагом типа Боевое каноэ направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
 D962CA3B	"As Ученик captain, your 20 percent share of the loot comes to 1 .
 "	"Как капитан уровня «Ученик», ваша доля добычи (20%) составляет 1 .
@@ -10155,7 +10155,7 @@ DBCB19DB	пиратский Большой фрегат '@SHIPNAME0'	Пират�
 DBD15E6D	"I trust you will tend to the Королевский галеон '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
 "	"Я надеюсь, что вы присмотрите за королевским галеоном '@SHIPNAME__MALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
 "	cp1251
-DBD1F605	Press keypad '5' to attack пиратский Боевая каноэ	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать пиратское боевое каноэ.	cp1251
+F6016EB9	Press keypad '5' to attack пиратский Боевое каноэ	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать пиратское боевое каноэ.	cp1251
 DBD7D423	Скромная иезуитский Колония	скромная иезуитская колония	cp1251
 DBE5B1F0	Press keypad '5' to attack английский Военный бриг	"Нажмите ""5"" на цифровой панели, чтобы атаковать английский военный бриг"	cp1251
 DBF210C5	Процветающая английский Крепость	процветающая английская крепость	cp1251
@@ -10175,7 +10175,7 @@ DC0F61B7	"Which ship shall we attack with our flagship
 DC10D798	@CITYNAME__FEMALE0 is a Скромная французский Поселение.	@CITYNAME__FEMALE0 -- это скромное французское поселение.	cp1251
 DC17A66E	 голландский Вест-индский торговец '@SHIPNAME__MALE0'	" голландский Вест-индийский ""купец"" ""@SHIPNAME__MALE0"""	cp1251
 DC17A755	 испанский Большой флейт '@SHIPNAME__MALE0'	 Испанский большой флейт '@SHIPNAME__MALE0'	cp1251
-DC2B2CC0	 The offer will be carried by the Боевая каноэ '@SHIPNAME0'.	 Предложение доставит корабль боевое каноэ «@SHIPNAME0».	cp1251
+E645D074	 The offer will be carried by the Боевое каноэ '@SHIPNAME0'.	 Предложение доставит корабль боевое каноэ «@SHIPNAME0».	cp1251
 DC2B7663	@CITYNAME0 is a Процветающая испанский Крепость.	@CITYNAME0 - процветающая испанская крепость.	cp1251
 DC3279C3	Богатая испанский Порт	богатый испанский порт	cp1251
 DC367912	'The best place to sell the Сахар you're hauling is a large prosperous city like @CITYNAME0, they're paying @__NUM0  per ton.'	'Товар «Сахар» выгоднее всего продавать в большом процветающем городе вроде @CITYNAME0: там дают @__NUM0  за тонну.'	cp1251
@@ -10232,7 +10232,7 @@ DD82BD87	"As this map will show, the nearest enemy city is the иезуитск�
 DD8DF174	Friendly голландский Город	Дружественный голландский город	cp1251
 DD9A6820	 The offer will be carried by the Военный бриг '@SHIPNAME__FEMALE0'.	 Предложение будет отправлено на военном бриге '@SHIPNAME__FEMALE0'.	cp1251
 DD9EB34C	голландский Бриг headed for @CITYNAME0	Под голландским флагом идет судно типа Бриг, направляющееся к @CITYNAME0	cp1251
-DDA63B10	французский Боевая каноэ headed for @CITYNAME0	Под французским флагом идет судно типа Боевая каноэ, направляющееся к @CITYNAME0	cp1251
+853352C4	французский Боевое каноэ headed for @CITYNAME0	Под французским флагом идет судно типа Боевое каноэ, направляющееся к @CITYNAME0	cp1251
 DDB621E0	 индейский Вест-индский торговец '@SHIPNAME0'	" Индейский вест-индийский ""купец"" '@SHIPNAME0'"	cp1251
 DDBBDF20	Press keypad '5' to attack английский Океанская барка	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать английскую океанскую барку.	cp1251
 DDBC3A8B	Wealth Points: (@__NUM0/1)	Очки богатства: (@__NUM0/1)	cp1251
@@ -10642,7 +10642,7 @@ E678DE46	 The offer will be carried by the Пинас '@SHIPNAME__FEMALE0'.	 П�
 E68CD226	Процветающая французский Торговый пост	Процветающая французская фактория	cp1251
 E68E45C1	Скромная голландский Деревня	скромная голландская деревня	cp1251
 E68E56B8	Бедная пиратский Поселение	бедное пиратское поселение	cp1251
-E694EAB6	 голландский Боевая каноэ '@SHIPNAME__FEMALE0'	 Голландское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
+5843DBEA	 голландский Боевое каноэ '@SHIPNAME__FEMALE0'	 Голландское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
 E6A5DB7F	@CITYNAME__MALE0 is a Бедная пиратский Форпост.	@CITYNAME__MALE0 - бедный пиратский аванпост.	cp1251
 E6A92FD2	Press keypad '5' to attack пиратский Королевский шлюп	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать пиратский королевский шлюп.	cp1251
 E6C3231E	 голландский Почтовый корабль '@SHIPNAME__MALE0'	 голландский почтовый баркас '@SHIPNAME__MALE0'	cp1251
@@ -10678,7 +10678,7 @@ E7833C52	"I trust you will tend to the Пинас '@SHIPNAME__FEMALE0' which is 
 "	"Я доверяю вам управление пинасом '@SHIPNAME__FEMALE0', который должен доставить мирный договор в город @CITYNAME__MALE1.
 "	cp1251
 E78A8459	Процветающая иезуитский Столица	процветающая иезуитская столица	cp1251
-E78C8178	 The ultimatum will be carried by the Боевая каноэ '@SHIPNAME__FEMALE0'.	 Ультиматум будет отправлен на боевом каноэ '@SHIPNAME__FEMALE0'.	cp1251
+8F19992C	 The ultimatum will be carried by the Боевое каноэ '@SHIPNAME__FEMALE0'.	 Ультиматум будет отправлен на боевом каноэ '@SHIPNAME__FEMALE0'.	cp1251
 E799F06C	"I trust you will tend to the Линейный корабль '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
 "	"Я надеюсь, что вы присмотрите за линейным кораблем '@SHIPNAME__MALE0', который должен доставить предложение мира в город @CITYNAME__FEMALE1.
 "	cp1251
@@ -10799,7 +10799,7 @@ EA638D9A	"As this map will show, the nearest enemy city is the испански�
 "	cp1251
 EA85B0EC	@CITYNAME__MALE0 is a Богатая голландский Город.	@CITYNAME__MALE0 - богатый голландский город.	cp1251
 EA8F5C46	индейский Военный шлюп '@SHIPNAME__MALE0'	Индейский боевой шлюп '@SHIPNAME__MALE0'	cp1251
-EAAF8C82	"I trust you will tend to the Боевая каноэ '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
+D2381636	"I trust you will tend to the Боевое каноэ '@SHIPNAME__MALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
 "	"Полагаюсь на вас: разберитесь с кораблем типа «Боевое каноэ» «@SHIPNAME__MALE0», который доставляет ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 EAB3ACDB	The пиратский Порт of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - пиратский порт (население: @__NUM0). 	cp1251
@@ -10890,7 +10890,7 @@ EC0CC919	@CITYNAME__FEMALE0 is a Процветающая пиратский К�
 EC203973	 пиратский Фрегат '@SHIPNAME__MALE0'	 Пиратский фрегат '@SHIPNAME__MALE0'	cp1251
 EC2CC7E5	@CITYNAME__FEMALE0 is a Бедная индейский Порт.	@CITYNAME__FEMALE0 - бедный индейский порт.	cp1251
 EC2FEF78	'We're returning to @CITYNAME0.' (испанский Колония)	'Мы возвращаемся в @CITYNAME0.' (испанская колония)	cp1251
-EC46B904	испанский Боевая каноэ headed for @CITYNAME0	Под испанским флагом идет судно типа Боевая каноэ, направляющееся к @CITYNAME0	cp1251
+93D3D0B8	испанский Боевое каноэ headed for @CITYNAME0	Под испанским флагом идет судно типа Боевое каноэ, направляющееся к @CITYNAME0	cp1251
 EC66A1AE	 поселенческий Боевой галеон '@SHIPNAME__FEMALE0'	 боевой галеон поселения '@SHIPNAME__FEMALE0'	cp1251
 EC6AF35F	"In fact a juicy иезуитский Быстрый галеон was seen this morning headed in that direction!
 "	"Вообще-то, лакомая добыча, иезуитский быстрый галеон, был замечен этим утром и направлялся в ту сторону!
@@ -10909,7 +10909,7 @@ ECA39A1D	Почтовый корабль (@__NUM0 tons)	Почтовый кор�
 ECB3A4BA	"As this map will show, the nearest enemy city is the иезуитский city of @CITYNAME__FEMALE0, which lies a short distance to the Северо-восток.
 "	"Как видно на этой карте, ближайший вражеский город это иезуитский город @CITYNAME__FEMALE0, который находится недалеко к северо-востоку отсюда.
 "	cp1251
-ECB7582F	пиратский Боевая каноэ '@SHIPNAME0'	Пиратское боевое каноэ '@SHIPNAME0'	cp1251
+9F725563	пиратский Боевое каноэ '@SHIPNAME0'	Пиратское боевое каноэ '@SHIPNAME0'	cp1251
 ECBD8984	"Майор @PCNAME__MALE0, your deeds have not gone unnoticed at court. Would you swear your allegiance to the английский crown?
  I would be honored.
  Perhaps another time.
@@ -11145,7 +11145,7 @@ F1744172	"'Полковник @PCNAME__MALE0, I believe you have a very importan
  Прошу руки вашей дочери.
  Прошу прощения, мне пора.
 "	cp1251
-F18C1557	французский Боевая каноэ '@SHIPNAME0'	Французское боевое каноэ '@SHIPNAME0'	cp1251
+A447128B	французский Боевое каноэ '@SHIPNAME0'	Французское боевое каноэ '@SHIPNAME0'	cp1251
 F199FAE0	"As this map will show, the nearest enemy city is the индейский city of @CITYNAME__FEMALE0, which lies a short distance to the Северо-восток.
 "	"Как ясно из этой карты, ближайшим вражеским городом является индейский город @CITYNAME__FEMALE0, расположенный на небольшом расстоянии к северо-востоку отсюда.
 "	cp1251
@@ -11163,7 +11163,7 @@ F1D290F5	The King has ordered me to dispatch an ultimatum to the поселен�
 F1D482A3	@CITYNAME__MALE0 is a Скромная испанский Порт.	@CITYNAME__MALE0 - скромный испанский порт.	cp1251
 F1DAF60D	@CITYNAME0 is a Богатая английский Поселение.	@CITYNAME0 это богатое английское поселение.	cp1251
 F1E97ADE	'We're bound for @CITYNAME__FEMALE0.' (поселенческий Гавань)	'Мы держим курс на @CITYNAME__FEMALE0.' (поселенческая гавань)	cp1251
-F1FA7493	 испанский Боевая каноэ '@SHIPNAME__FEMALE0'	 Испанское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
+63A965C7	 испанский Боевое каноэ '@SHIPNAME__FEMALE0'	 Испанское боевое каноэ '@SHIPNAME__FEMALE0'	cp1251
 F1FEA083	Press <X> to attack пиратский Королевский шлюп	Нажмите <X>, чтобы атаковать пиратский королевский шлюп.	cp1251
 F20665A8	"In fact a juicy поселенческий Океанская барка was seen this morning headed in that direction!
 "	"Оказалось, что превосходный океанский барк поселения видели сегодня утром плывущим в этом направлении!
@@ -11328,7 +11328,7 @@ F57F4EBB	@CITYNAME__FEMALE0 is a Скромная испанский Дерев�
 F592D178	The испанский Миссия of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - испанская миссия (население: @__NUM0). 	cp1251
 F59BCFD0	Friendly пиратский Гавань	Дружественный пиратский порт	cp1251
 F5A4ABE9	поселенческий Быстрый галеон '@SHIPNAME__MALE0'	Быстроходный галеон поселения '@SHIPNAME__MALE0'	cp1251
-F5A6A8BD	 индейский Боевая каноэ '@SHIPNAME0'	" индейское боевое каноэ ""@SHIPNAME0"""	cp1251
+A861A5F1	 индейский Боевое каноэ '@SHIPNAME0'	" индейское боевое каноэ ""@SHIPNAME0"""	cp1251
 F5ACC20C	" I believe she's голландский Военный бриг bound for @CITYNAME0', the barmaid whispers.
 "	" Судно под голландским флагом типа Военный бриг направляется в @CITYNAME0, - шепчет служанка.
 "	cp1251
@@ -11461,7 +11461,7 @@ F810FA00	"I trust you will tend to the Почтовый корабль '@SHIPNAM
 F815A5B6	Press keypad '5' to attack английский Пинас	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать английский пинас.	cp1251
 F815CB41	The поселенческий Торговый пост of @CITYNAME__FEMALE0 (pop. @__NUM0). 	@CITYNAME__FEMALE0 - поселенческий торговый пост (население: @__NUM0). 	cp1251
 F81B0A5F	 иезуитский Флейт '@SHIPNAME0'	 флейт иезуитов '@SHIPNAME0'	cp1251
-F8295DA4	Press keypad '5' to attack голландский Боевая каноэ	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать голландское боевое каноэ.	cp1251
+1258D658	Press keypad '5' to attack голландский Боевое каноэ	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать голландское боевое каноэ.	cp1251
 F8373FEF	"
  I just happen to have Голландская лоция!
 "	"
@@ -11503,7 +11503,7 @@ F93ABA49	"I trust you will tend to the Быстрый галеон '@SHIPNAME__F
 F93E60B7	 The ultimatum will be carried by the Ост-индский торговец '@SHIPNAME__MALE0'.	" Ультиматум будет доставлен на ист-индийском ""купце"" '@SHIPNAME__MALE0'."	cp1251
 F94D0B6D	@CITYNAME__MALE0 is a Процветающая голландский Колония.	@CITYNAME__MALE0 - процветающая голландская колония.	cp1251
 F95156EA	Скромная иезуитский Деревня	скромная иезуитская деревня	cp1251
-F958EE15	Press <X> to attack голландский Боевая каноэ	Нажмите <X>, чтобы атаковать голландское боевое каноэ.	cp1251
+138866C9	Press <X> to attack голландский Боевое каноэ	Нажмите <X>, чтобы атаковать голландское боевое каноэ.	cp1251
 F95D5F87	The голландский Деревня of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - голландская деревня (население: @__NUM0). 	cp1251
 F965E8FE	The поселенческий Деревня of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - поселенческая деревня (население: @__NUM0). 	cp1251
 F96DE216	Press keypad '5' to attack индейский Вест-индский торговец	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать индейского вест-индского торговца.	cp1251
@@ -11528,8 +11528,8 @@ F9B13E40	The английский Гавань of @CITYNAME0 (pop. @__NUM0). 	@C
 F9B1A975	Press <X> to attack поселенческий Военный шлюп	Нажмите <X>, чтобы атаковать поселенческий военный шлюп.	cp1251
 F9C4F0A8	французский Линейный корабль headed for @CITYNAME0	Под французским флагом идет судно типа Линейный корабль, направляющееся к @CITYNAME0	cp1251
 F9C60C95	The испанский Поселение of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - испанское поселение (население: @__NUM0). 	cp1251
-F9D7E381	"Which ship shall we attack with our flagship
-'@SHIPNAME__MALE0'? (Боевая каноэ, 1 guns/@__NUM0 men)
+A164FB35	"Which ship shall we attack with our flagship
+'@SHIPNAME__MALE0'? (Боевое каноэ, 1 guns/@__NUM0 men)
 "	"Какой корабль атаковать флагманом?
 '@SHIPNAME__MALE0'? (боевое каноэ, 1 орудие/@__NUM0 человек)
 "	cp1251
@@ -11567,7 +11567,7 @@ FA5FE91A	"In fact a juicy французский Бриг was seen this morning 
 FA6B377D	"In fact a juicy французский Флейт was seen this morning headed in that direction!
 "	"Оказалось, что превосходный французский флейт видели сегодня утром плывущим в этом направлении!
 "	cp1251
-FA6C2DD0	 The ultimatum will be carried by the Боевая каноэ '@SHIPNAME0'.	" Ультиматум повезет боевое каноэ ""@SHIPNAME0""."	cp1251
+0486D184	 The ultimatum will be carried by the Боевое каноэ '@SHIPNAME0'.	" Ультиматум повезет боевое каноэ ""@SHIPNAME0""."	cp1251
 FA705C0E	@CITYNAME__MALE0 is a Процветающая иезуитский Поселение.	@CITYNAME__MALE0 -- это процветающее поселение иезуитов.	cp1251
 FA7127FA	Friendly английский Колония	Дружественная английская колония	cp1251
 FA74A6CA	"As this map will show, the nearest enemy city is the испанский city of @CITYNAME__MALE0, which lies a short distance to the Запад.

@@ -287,7 +287,7 @@ text.ini	QUAYLE:10	Merchant	Купец
 text.ini	QUAYLE:11	Innkeeper	Трактирщик
 text.ini	QUAYLE:12	Shipwright	Корабельный мастер
 text.ini	QUAYLE:13	Fencing Master	Мастер фехтования
-text.ini	QUAYLE:14	Magistrate	Магистрат
+text.ini	QUAYLE:14	Magistrate	Судья
 text.ini	QUAYLE:15	Surgeon	Хирург
 text.ini	QUAYLE:16	Mayor	Мэр
 text.ini	QUAYLE:17	Bishop	Епископ
@@ -408,10 +408,10 @@ text.ini	REPUTATION:0	cowardly	Трусливый
 text.ini	REPUTATION:1	promising	Подающий надежды
 text.ini	REPUTATION:2	well-known	Известный
 text.ini	REPUTATION:3	famous	Знаменитый
-text.ini	REPUTATION:4	notorious	Прославленный
+text.ini	REPUTATION:4	notorious	Печально известный
 text.ini	REPUTATION:5	infamous	Печально известный
 text.ini	HEALTH:0	excellent	ОТЛИЧНОЕ
-text.ini	HEALTH:1	fine	ХОРОШЕЕ
+text.ini	HEALTH:1	fine	В НОРМЕ
 text.ini	HEALTH:2	good	ХОРОШЕЕ
 text.ini	HEALTH:3	fair	УДОВЛЕТВОРИТЕЛЬНОЕ
 text.ini	HEALTH:4	poor	ПЛОХОЕ
@@ -420,7 +420,7 @@ text.ini	HEALTH:6	failing	КРИТИЧЕСКОЕ
 text.ini	HEALTH:7	failing	КРИТИЧЕСКОЕ
 text.ini	TRADER:0	Merchant	Торговец
 text.ini	TRADER:1	Plunder!	Добыча!
-text.ini	TRADER:2	Overboard	За бортом
+text.ini	TRADER:2	Overboard	За борт
 text.ini	ECONOMY:0	Poor	Бедная
 text.ini	ECONOMY:1	Modest	Скромная
 text.ini	ECONOMY:2	Prosperous	Процветающая
@@ -432,7 +432,7 @@ text.ini	URBAN:3	Citizens	Горожане
 text.ini	URBAN:4	Craftsmen	Ремесленники
 text.ini	URBAN:5	Merchants	Торговцы
 text.ini	DAMAGE:0	Minor Damage	Небольшие повреждения
-text.ini	DAMAGE:1	Some Damage	Серьёзные повреждения
+text.ini	DAMAGE:1	Some Damage	Есть повреждения
 text.ini	DAMAGE:2	Lost a Mast	Потеряна мачта
 text.ini	DAMAGE:3	Hull Leaking	Пробоина в корпусе
 text.ini	DAMAGE:4	Ship Sinking	Корабль тонет
@@ -520,7 +520,7 @@ text.ini	LAND_PARTY:8	Guards	Стражники
 text.ini	LAND_PARTY:9	Officers	Офицеры
 text.ini	MAPLEGEND:0	Mona Passage	Пролив Мона
 text.ini	MAPLEGEND:1	Jamaica Channel	Ямайский пролив
-text.ini	MAPLEGEND:2	Windward Passage	Наветренный проход
+text.ini	MAPLEGEND:2	Windward Passage	Наветренный пролив
 text.ini	MAPLEGEND:3	Guadeloupe Passage	Гваделупский проход
 text.ini	MAPLEGEND:4	Dominica Passage	Доминикский проход
 text.ini	MAPLEGEND:5	St.Lucia Channel	Пролив Сент-Люсия
@@ -528,7 +528,7 @@ text.ini	MAPLEGEND:6	St.Vincent Passage	Пролив Сент-Винсент
 text.ini	MAPLEGEND:7	Windward Islands	Наветренные острова
 text.ini	MAPLEGEND:8	Anguila Passage	Пролив Ангилья
 text.ini	MAPLEGEND:9	Straits of Florida	Флоридский пролив
-text.ini	MAPLEGEND:10	Yucatan Channel	Юкатанский канал
+text.ini	MAPLEGEND:10	Yucatan Channel	Юкатанский пролив
 text.ini	SHOT:0	Round Shot	Круглое ядро
 text.ini	SHOT:1	Chain Shot	Цепное ядро
 text.ini	SHOT:2	Grape Shot	Картечь
@@ -551,7 +551,7 @@ text.ini	PAUSEMENU:14	Ignore	Игнорировать
 text.ini	UNIQUES:0	Antigua often has decently-priced goods for sale.	В Антигуа часто можно купить товары по умеренным ценам.
 text.ini	UNIQUES:1	Caribbean traders will often find an excellent market for spice here.	Карибские торговцы часто находят здесь отличный рынок для пряностей.
 text.ini	UNIQUES:2	Sugar often fetches a good price here.	За сахар здесь часто дают хорошую цену.
-text.ini	UNIQUES:3	Sugar is often quite plentiful here.	Здесь обычно в избытке сахара.
+text.ini	UNIQUES:3	Sugar is often quite plentiful here.	Здесь обычно много сахара.
 text.ini	UNIQUES:4	The merchants usually will deal only with reputable Spanish traders.	Местные купцы обычно торгуют только с благонадёжными испанскими торговцами.
 text.ini	UNIQUES:5	Coro often has goods for sale.	В Коро часто продаются разные товары.
 text.ini	UNIQUES:6	As the main port city for the province of New Andalusia, Cumana is often in need of goods.	Как главный порт провинции Новая Андалусия, Кумана часто нуждается в товарах.
@@ -600,7 +600,7 @@ text.ini	SPECIALSKILL:4	Wit and Charm	Остроумие и обаяние
 text.ini	ERAS:0	1600 - Merchants and Smugglers	1600 - Купцы и контрабандисты
 text.ini	ERAS:1	1620 - The New Colonists	1620 - Новые колонисты
 text.ini	ERAS:2	1640 - War for Profit	1640 - Война ради наживы
-text.ini	ERAS:3	1660 - The Buccaneer Heroes	1660 - Герои буканьеры
+text.ini	ERAS:3	1660 - The Buccaneer Heroes	1660 - Герои-буканьеры
 text.ini	ERAS:4	1680 - Pirates' Sunset	1680 - Закат пиратства
 text.ini	SHARE:0	5	5
 text.ini	SHARE:1	10	10
@@ -623,7 +623,7 @@ text.ini	SAVEGAME_SLOT:12	slot13	Сохранение 13
 text.ini	SAVEGAME_SLOT:13	slot14	Сохранение 14
 text.ini	SAVEGAME_SLOT:14	slot15	Сохранение 15
 text.ini	SAVEGAME_SLOT:15	quick	Быстрое сохранение
-text.ini	SAVEGAME_SLOT:16	arrival	Начало
+text.ini	SAVEGAME_SLOT:16	arrival	Прибытие
 text.ini	SAVEGAME_SLOT:17	battle	Бой
 text.ini	SAVEGAME_SLOT:18	quit	Выход
 text.ini	KEYBOARD:0	7	7
