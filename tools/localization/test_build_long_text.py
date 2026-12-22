@@ -27,6 +27,16 @@ class LongTextBuilderTests(unittest.TestCase):
             "Город <L:Антигуа>Антигуа</L> на острове.\n"
         )
 
+    def test_accepts_single_prefix_pedia_article_title_marker(self):
+        validate_pedia(
+            "%Курсы к ветру\n#pedia_diagram_wind.dds, 0, 0, 1024, 512, 75\n"
+            "Описание схемы.\n"
+        )
+
+    def test_rejects_empty_pedia_article_title_marker(self):
+        with self.assertRaisesRegex(ValueError, "malformed article title marker"):
+            validate_pedia("%\n#pedia_port.dds, 0, 0, 256, 256, 75\n")
+
     def test_rejects_unbalanced_pedia_links(self):
         with self.assertRaisesRegex(ValueError, "unbalanced"):
             validate_pedia("%Порт%\n#pedia_port.dds, 0, 0, 256, 256, 75\nОписание <L:Антигуа>Антигуа.\n")
