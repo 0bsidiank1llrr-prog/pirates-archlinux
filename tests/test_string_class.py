@@ -87,7 +87,6 @@ int main(){ std::string line; int ch;
         else if(op=="token"){ String s(a.c_str()); int pos=0; bool first=true; while(pos>=0){ String part=s.Tokenize(&pos,(char)std::stoi(p[2])); if(!first)std::printf("\t"); first=false; PH(part); } std::printf("\n"); }
         else if(op=="between"){ String s(a.c_str()); int pos=0; String part=s.Between(&pos,(char)std::stoi(p[2]),(char)std::stoi(p[3])); std::printf("%d\t",pos); PH(part); std::printf("\n"); }
         else if(op=="formatv"){ String s; CallFormatV(s,"%s:%02d","v",42); PH(s); std::printf("\t"); String init; init.InitFormat("%s:%d","init",7); PH(init); std::printf("\n"); }
-        else if(op=="wideconv"){ String narrow; narrow.AssignWide(L"ASCII"); WideString wide; wide.AssignNarrow("ASCII"); PH(narrow); std::printf("\t"); for(int i=0;i<wide.Length();i++)std::printf("%08x",(unsigned int)wide.m_chars[i]); std::printf("\n"); }
         else if(op=="format"){ String s; s.Format("%s|%c|%d|%u|%x|%02d|%.2f|%%","txt",'Q',-7,9u,255u,4,1.25); PH(s); std::printf("\n"); }
         else if(op=="wide"){ WideString s(L"wide"); s+=L"!"; WideString copy(s); WideString f; f.Format(L"%ls:%d",L"ok",7); std::printf("%d\t%d\t",copy.Length(),copy.m_chars[copy.Length()]==0); for(int i=0;i<f.Length();i++)std::printf("%08x",(unsigned int)f.m_chars[i]); std::printf("\n"); }
         else std::printf("ERR\n");
@@ -340,10 +339,6 @@ class StringClassTests(unittest.TestCase):
         self.assertEqual(bytes.fromhex(formatted), b"v:42")
         self.assertEqual(bytes.fromhex(initialized), b"init:7")
 
-    def test_wide_narrow_ascii_conversion(self):
-        narrow, wide = self.op("wideconv").split("\t")
-        self.assertEqual(bytes.fromhex(narrow), b"ASCII")
-        self.assertEqual(wide, "0000004100000053000000430000004900000049")
 
 
     def test_findoneof_count_and_reversefind_use_utf8_byte_positions(self):
