@@ -11861,3 +11861,10 @@ DCD8864B	The shipwright offers to upgrade your ship with Картечь (нан�
 A9261994	The shipwright offers to upgrade your ship with Мелкозернистый порох (стрелять на большее расстояние). 	Корабельный мастер предлагает улучшить ваш корабль: Мелкозернистый порох (стрелять на большее расстояние). 	cp1251
 E0B73D85	The shipwright offers to upgrade your ship with Бронзовые пушки (стрелять точнее). 	Корабельный мастер предлагает улучшить ваш корабль: Бронзовые пушки (стрелять точнее). 	cp1251
 7E0BD30A	@NATION0 is at war with @NATION1	@NATION0 и @NATION1 находятся в состоянии войны	cp1252
+4277498C	"You have reached @CITYNAME0. Do you...
+ Sail into port.
+ Form a landing party.
+ Sail away."	"Вы прибыли в @CITYNAME0. Что будете делать?
+ Войти в порт.
+ Высадить десант.
+ Плыть дальше."	cp1251

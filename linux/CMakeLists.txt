@@ -2,6 +2,8 @@
 cmake_minimum_required(VERSION 3.25)
 project(pirates64 C CXX)
 
+include(CTest)
+
 get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
 
 find_package(SDL3 CONFIG REQUIRED)
@@ -54,11 +56,12 @@ set(PIRATES_PLATFORM_LABEL Linux)
 include(${CMAKE_CURRENT_SOURCE_DIR}/common.cmake)
 pirates_add_libraries()
 
-add_executable(randcheck EXCLUDE_FROM_ALL tests/randcheck.cpp)
-target_link_libraries(randcheck PRIVATE win_compat winshim SDL3::SDL3 pthread dl)
-
 target_link_libraries(pirates64 PRIVATE win_compat
   -Wl,--start-group ${ENGINE_LIBS} winshim d3dx miles bink -Wl,--end-group
   SDL3::SDL3 ${DXVK_D3D9_LIBRARY} pthread dl m
   -static-libstdc++ -static-libgcc)
 set_target_properties(pirates64 PROPERTIES BUILD_RPATH "\$ORIGIN/lib" INSTALL_RPATH "\$ORIGIN/lib")
+
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()

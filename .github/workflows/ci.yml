@@ -74,6 +74,8 @@ jobs:
           key: deps-${{ steps.tc.outputs.hash }}-${{ hashFiles('build.sh', 'linux/build.sh') }}
       - name: Build
         run: ./build.sh
+      - name: Run native CTest suite
+        run: ctest --test-dir build/linux --output-on-failure
       # tar preserves executable bits and library symlinks.
       - name: Package build
         if: github.event_name == 'workflow_dispatch'
