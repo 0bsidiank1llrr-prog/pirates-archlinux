@@ -56,15 +56,12 @@ set(PIRATES_PLATFORM_LABEL Linux)
 include(${CMAKE_CURRENT_SOURCE_DIR}/common.cmake)
 pirates_add_libraries()
 
-if(BUILD_TESTING)
-  add_executable(randcheck tests/randcheck.cpp)
-  target_link_libraries(randcheck PRIVATE win_compat winshim SDL3::SDL3 pthread dl)
-  add_test(NAME linux.randcheck COMMAND randcheck)
-  set_tests_properties(linux.randcheck PROPERTIES LABELS "linux;unit" TIMEOUT 30)
-endif()
-
 target_link_libraries(pirates64 PRIVATE win_compat
   -Wl,--start-group ${ENGINE_LIBS} winshim d3dx miles bink -Wl,--end-group
   SDL3::SDL3 ${DXVK_D3D9_LIBRARY} pthread dl m
   -static-libstdc++ -static-libgcc)
 set_target_properties(pirates64 PROPERTIES BUILD_RPATH "\$ORIGIN/lib" INSTALL_RPATH "\$ORIGIN/lib")
+
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()
