@@ -178,11 +178,11 @@ class RussianCatalogueRegressionTests(unittest.TestCase):
         declared_types = {}
         current_group = None
         for line in TEXT_INI.read_text(encoding="utf-8").splitlines():
-            section = re.match(r"^\\s*\\[([A-Za-z0-9_]+)\\]\\s*$", line)
+            section = re.match(r"^\s*\[([A-Za-z0-9_]+)\]\s*$", line)
             if section:
                 current_group = section.group(1).upper()
                 continue
-            value_type = re.match(r"^\\s*Type\\s*=\\s*(__[A-Za-z]+)\\s*$", line, re.IGNORECASE)
+            value_type = re.match(r"^\s*Type\s*=\s*(__[A-Za-z]+)\s*$", line, re.IGNORECASE)
             if current_group and value_type:
                 declared_types[current_group] = value_type.group(1).upper()
 
@@ -192,7 +192,7 @@ class RussianCatalogueRegressionTests(unittest.TestCase):
             for row in read_rows(path):
                 translation = row.get("translation") or ""
                 for match in PLACEHOLDER.finditer(translation):
-                    token = re.sub(r"\\d+$", "", match.group(0)[1:].upper())
+                    token = re.sub(r"\d+$", "", match.group(0)[1:].upper())
                     suffix = None
                     if token.startswith("__"):
                         group = token[2:]
