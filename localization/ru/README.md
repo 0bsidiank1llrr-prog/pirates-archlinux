@@ -82,10 +82,11 @@ python tools/localization/build_long_text.py --one-c-source /path/to/pirates-arc
 ```
 
 The builder checks the Pirateopedia's article markers and inline links, as well as the credits formatting
-directives consumed by the game. It removes the UTF-8 BOM, converts the text to CP1251 and normalizes Ё/ё to Е/е
-for the supplied bitmap fonts. Unsupported accented Latin letters in credits are reduced to their base Latin letter
-so names remain readable in the game's narrow-text renderer. The Russian Pirateopedia also includes the 1C
-artillery article, which is an additional entry compared with the extracted GOG text.
+directives consumed by the game. It also localizes the remaining English credit-role labels (CEO, IT manager,
+PR and the Civ IV team) while preserving company and personal names. It removes the UTF-8 BOM, converts the text
+to CP1251 and normalizes Ё/ё to Е/е for the supplied bitmap fonts. Unsupported accented Latin letters in credits
+are reduced to their base Latin letter so names remain readable in the game's narrow-text renderer. The Russian
+Pirateopedia also includes the 1C artillery article, which is an additional entry compared with the extracted GOG text.
 
 Both runtime files are placed at the root of `localization/ru/`, not in `lang0/`.
 

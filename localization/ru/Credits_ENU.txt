@@ -21,7 +21,7 @@ Dan Magaha
 |100|Исполнительный продюсер
 Steve Martin
 
-|100|CEO компании Firaxis Games
+|100|Генеральный директор компании Firaxis Games
 Jeff Briggs
 
 
@@ -143,7 +143,7 @@ Timothy McCracken
 |100|Директор по маркетингу
 Lindsay Riehl
 
-|100|Маркетинг и PR
+|100|Маркетинг и связи с общественностью
 Kelley Gilmore
 Michael Fetterman
 
@@ -194,7 +194,7 @@ Dan Gleason
 Susan Meier
 Donna Milesky
 Jeff Morris
-The Civ IV Team
+Команда Civ IV
 Stacey Clement
 Jon Hockaday
 Eduardo Baraf
@@ -255,7 +255,7 @@ Michael Gilmartin
 Chuck Nunez
 Bill Carroll
 
-|100|IT-менеджер
+|100|Менеджер по информационным технологиям
 |100|Западный регион
 Ken Ford
 
@@ -533,7 +533,7 @@ Max Gebhardt
 |100|Маркетинг
 Николай Барышников
 Светлана Горобец
-|100|PR
+|100|Связи с общественностью
 Анатолий Субботин
 Алексей Артеменко
 |100|Упаковка и руководство пользователя

@@ -14,6 +14,28 @@ ROOT = Path(__file__).resolve().parents[2]
 RU = ROOT / "localization" / "ru"
 STRINGS = RU / "strings.tsv"
 DYNAMIC = RU / "strings-dynamic.tsv"
+TEXT_INI = RU / "text.ini"
+
+GENDER_SUFFIXES = (
+    "__FEMALE",
+    "__NEUTER",
+    "__MALE",
+    "__MP",
+    "__FP",
+    "__NP",
+)
+ALLOWED_GENDER_SUFFIXES = {
+    "__GEN": set(GENDER_SUFFIXES),
+    "__PER": {"__MALE", "__FEMALE"},
+    "__MALE": {"__MALE"},
+    "__FEMALE": {"__FEMALE"},
+    "__NEUTER": {"__NEUTER"},
+    "__MP": {"__MP"},
+    "__FP": {"__FP"},
+    "__NP": {"__NP"},
+    "__SING": {"__MALE", "__FEMALE", "__NEUTER"},
+    "__PLUR": {"__MP", "__FP", "__NP"},
+}
 README = RU / "README.md"
 
 UNSUPPORTED_GLYPHS = re.compile(r"[Ёё—–]")
@@ -150,6 +172,54 @@ class RussianCatalogueRegressionTests(unittest.TestCase):
             normalized_placeholders(row["source"]),
             normalized_placeholders(row["translation"]),
         )
+
+
+    def test_all_placeholders_reference_declared_text_ini_groups(self):
+        declared_types = {}
+        current_group = None
+        for line in TEXT_INI.read_text(encoding="cp1251").splitlines():
+            section = re.match(r"^\s*\[([A-Za-z0-9_]+)\]\s*$", line)
+            if section:
+                current_group = section.group(1).upper()
+                continue
+            value_type = re.match(r"^\s*Type\s*=\s*(__[A-Za-z]+)\s*$", line, re.IGNORECASE)
+            if current_group and value_type:
+                declared_types[current_group] = value_type.group(1).upper()
+
+        self.assertTrue(declared_types, "text.ini contains no parsed token declarations")
+        unique_tokens = set()
+        for path in (STRINGS, DYNAMIC):
+            for row in read_rows(path):
+                translation = row.get("translation") or ""
+                for match in PLACEHOLDER.finditer(translation):
+                    token = re.sub(r"\d+$", "", match.group(0)[1:].upper())
+                    suffix = None
+                    if token.startswith("__"):
+                        group = token[2:]
+                    else:
+                        suffix = next(
+                            (candidate for candidate in GENDER_SUFFIXES if token.endswith(candidate)),
+                            None,
+                        )
+                        group = token[:-len(suffix)] if suffix else token
+
+                    key = (group, suffix)
+                    if key in unique_tokens:
+                        continue
+                    unique_tokens.add(key)
+                    self.assertIn(
+                        group,
+                        declared_types,
+                        f"{path.name}: {match.group(0)} references missing text.ini group {group}",
+                    )
+                    declared_type = declared_types[group]
+                    if suffix:
+                        self.assertIn(
+                            suffix,
+                            ALLOWED_GENDER_SUFFIXES.get(declared_type, set()),
+                            f"{path.name}: {match.group(0)} is incompatible with "
+                            f"{group} type {declared_type}",
+                        )
 
 
 if __name__ == "__main__":
