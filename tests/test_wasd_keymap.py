@@ -52,10 +52,9 @@ def parse_keymap(text):
 class WasdKeymapTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        if KEYMAP.exists():
-            raw = KEYMAP.read_bytes()
-        else:
-            # Sparse CI checkout may omit dist; read the tracked blob directly from Git.
+        raw = KEYMAP.read_bytes() if KEYMAP.exists() else b""
+        if not raw.startswith(b"\\xef\\xbb\\xbf"):
+            # Sparse CI checkout may omit or leave the path unmaterialized; read the tracked blob.
             raw = subprocess.check_output(
                 ["git", "show", "HEAD:dist/KeyMap_WASD.ini"], cwd=ROOT
             )
