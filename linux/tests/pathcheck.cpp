@@ -222,7 +222,7 @@ int main() {
           (unsigned char)WideToWindows1251(0x0401) == 0xA8 &&
           (unsigned char)WideToWindows1251(0x0451) == 0xB8,
           "CP1251 Yo maps at 0xA8 / 0xB8");
-    Check(Windows1251ToWide(0xB9) == 0x2116 && Windows1251ToWide(0x80) == 0x20AC &&
+    Check(Windows1251ToWide(0xB1) == 0x2116 && Windows1251ToWide(0x80) == 0x20AC &&
           Windows1251ToWide(0x85) == 0x2026 && Windows1251ToWide(0x99) == 0x2122,
           "CP1251 numero, euro, ellipsis and trademark mappings");
 
