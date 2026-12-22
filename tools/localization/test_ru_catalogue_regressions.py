@@ -86,6 +86,20 @@ class RussianCatalogueRegressionTests(unittest.TestCase):
         # unsupported bitmap-font glyphs and CP1251 encodability.
         self.assertGreater(validate_catalogue(STRINGS), 18_397)
 
+    def test_tavern_war_status_template_is_translated(self):
+        rows = {
+            row["hash"].upper(): row
+            for row in read_rows(DYNAMIC)
+            if row.get("hash")
+        }
+        row = rows.get("7E0BD30A")
+        self.assertIsNotNone(row, "tavern war-status template is missing")
+        self.assertEqual(row["source"], "@NATION0 is at war with @NATION1")
+        self.assertEqual(
+            row["translation"],
+            "@NATION0 находится в состоянии войны с @NATION1",
+        )
+
     def test_catalogue_headers_and_record_shapes_are_stable(self):
         expected = ["hash", "source", "translation", "source_encoding"]
         for path in (STRINGS, DYNAMIC):
