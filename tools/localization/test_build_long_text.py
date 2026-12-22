@@ -29,7 +29,7 @@ class LongTextBuilderTests(unittest.TestCase):
 
     def test_rejects_unbalanced_pedia_links(self):
         with self.assertRaisesRegex(ValueError, "unbalanced"):
-            validate_pedia("%Порт%\nОписание <L:Антигуа>Антигуа.\n")
+            validate_pedia("%Порт%\n#pedia_port.dds, 0, 0, 256, 256, 75\nОписание <L:Антигуа>Антигуа.\n")
 
     def test_validates_credits_format_directives(self):
         validate_credits("|100|Дизайнер\nSid Meier\n|75;capt kidd 48pt|Производство\n")
