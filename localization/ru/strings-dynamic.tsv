@@ -90,7 +90,7 @@ hash	source	translation	source_encoding
 "	cp1251
 01A31096	@CITYNAME0 is a Богатая испанский Поселение.	@CITYNAME0 - богатое испанское поселение.	cp1251
 01B8573F	"As this map will show, the nearest enemy city is the английский city of @CITYNAME__FEMALE0, which lies a short distance to the Север.
-"	"Как ясно из этой карты, ближайший вражеский город — английский порт @CITYNAME__FEMALE0, который находится неподалёку к северу.
+"	"Как ясно из этой карты, ближайший вражеский город  -  английский порт @CITYNAME__FEMALE0, который находится неподалеку к северу.
 "	cp1251
 01B9564B	"I trust you will tend to the Торговый галеон '@SHIPNAME__FEMALE0' which is delivering an ultimatum to @CITYNAME__MALE1.
 "	"Я надеюсь, что вы присмотрите за торговым галеоном '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
@@ -5492,7 +5492,7 @@ Wealth"	"Показать
 "	"Какой корабль атаковать флагманом?
 '@SHIPNAME__FEMALE0'? (боевое каноэ, @__NUM0 орудий/@__NUM1 человек)
 "	cp1251
-752CF738	французский Боевой галеон '@SHIPNAME__MALE0'	"Французcкий боевой галеон ""@SHIPNAME__MALE0"""	cp1251
+752CF738	французский Боевой галеон '@SHIPNAME__MALE0'	"Французский боевой галеон ""@SHIPNAME__MALE0"""	cp1251
 754BDA34	иезуитский Барк headed for @CITYNAME0	Под иезуитским флагом идет судно типа Барк, направляющееся к @CITYNAME0	cp1251
 755A87DC	@CITYNAME0 is a Богатая поселенческий Деревня.	@CITYNAME0 - богатая поселенческая деревня.	cp1251
 7566D763	'We're bound for @CITYNAME0.' (пиратский Гавань)	'Мы держим курс на @CITYNAME0.' (пиратская гавань)	cp1251
@@ -11640,7 +11640,7 @@ FB810E31	"'Father, I have much to tell you. However, I believe when Г-н @PCNAM
 FB86D249	"Which ship shall we attack with our flagship
 '@SHIPNAME__MALE0'? (Флейт, @__NUM0 guns/1 men)
 "	"Какой корабль мы будем атаковать нашим флагманом
-""@SHIPNAME__FEMALE0""? (флейт, пушки: @__NUM0/экипаж: 1)
+""@SHIPNAME__MALE0""? (флейт, пушки: @__NUM0/экипаж: 1)
 "	cp1251
 FB93D7C8	"The governor's привлекательная daughter enters the room, 'My Mr. @PCNAME__MALE0, you are quite a handsome young ruffian. Perhaps when you have achieved the rank of Капитан, you could escort me to the grand ball!'
 "	"Привлекательная дочь губернатора входит в залу: 'Дорогой @PCNAME__MALE0, вы довольно симпатичный молодой головорез. Возможно, что когда вы получите титул капитана, вы сможете стать моим партнером на балу'
