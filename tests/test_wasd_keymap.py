@@ -4,6 +4,7 @@ The file is consumed as an INI-style text file by the game. Keep its encoding,
 section coverage, command bindings and number-pad direction aliases stable.
 """
 from pathlib import Path
+import subprocess
 import re
 import unittest
 
