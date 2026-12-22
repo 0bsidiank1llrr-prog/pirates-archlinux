@@ -60,7 +60,7 @@ class WasdKeymapTests(unittest.TestCase):
             )
         # Current shipped file is UTF-8 with BOM (not UTF-16 LE); preserve that exact contract.
         if not raw.startswith(b"\xef\xbb\xbf"):
-            raise AssertionError("KeyMap_WASD.ini must retain its UTF-8 BOM")
+            raise AssertionError(f"KeyMap_WASD.ini must retain its UTF-8 BOM; got {raw[:12].hex()} ({len(raw)} bytes)")
         if raw.count(b"\n") != raw.count(b"\r\n"):
             raise AssertionError("KeyMap_WASD.ini must retain CRLF line endings")
         cls.sections = parse_keymap(raw.decode("utf-8-sig"))
