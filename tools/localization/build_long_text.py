@@ -14,6 +14,21 @@ RESOURCE_FILES = {
     "opedia_enu.txt": "opedia_ENU.txt",
 }
 
+CREDIT_LABEL_TRANSLATIONS = {
+    "|100|CEO компании Firaxis Games": "|100|Генеральный директор компании Firaxis Games",
+    "|100|Маркетинг и PR": "|100|Маркетинг и связи с общественностью",
+    "|100|IT-менеджер": "|100|Менеджер по информационным технологиям",
+    "|100|PR": "|100|Связи с общественностью",
+    "The Civ IV Team": "Команда Civ IV",
+}
+
+
+def localize_credits(text: str) -> str:
+    """Translate remaining English role labels while preserving names and layout."""
+    for source, translation in CREDIT_LABEL_TRANSLATIONS.items():
+        text = text.replace(source, translation)
+    return text
+
 
 def read_utf8(path: Path) -> str:
     """Read a UTF-8 1C resource, removing its optional UTF-8 BOM."""
@@ -92,6 +107,7 @@ def validate_credits(text: str) -> None:
 def build_long_text(source_dir: Path, output_dir: Path) -> list[Path]:
     """Build root-level credits and Pirateopedia files for the Russian locale."""
     sources = {name: read_utf8(source_dir / name) for name in RESOURCE_FILES}
+    sources["credits_enu.txt"] = localize_credits(sources["credits_enu.txt"])
     validate_credits(sources["credits_enu.txt"])
     validate_pedia(sources["opedia_enu.txt"])
 
