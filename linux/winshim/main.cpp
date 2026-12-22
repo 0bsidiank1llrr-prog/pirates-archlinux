@@ -1,7 +1,7 @@
 // The program's entry on Linux: what the Windows exe's startup code and CrashHandler.cpp do there.
 //
-// The game finds its data beside itself ("Assets\Pak0.FPK" from the exe's folder) and writes Config.ini there. On
-// Linux the game's folder is the current directory, or PIRATES_GAME_DIR.
+// The game reads its extracted data from resources/Assets and the default settings from resources/Config.ini. On
+// Linux the game folder is the current directory, or PIRATES_GAME_DIR.
 #include <SDL3/SDL.h>
 
 #include <execinfo.h>
@@ -47,8 +47,8 @@ static void CrashSignal(int signal) {
 #ifdef __APPLE__
 // ---- macOS: where the game's files are
 //
-// A Mac build has no folder of its own to hold the player's install (the .app is read-only and holds no assets). The
-// game folder is, in order: PIRATES_GAME_DIR (already entered); the current directory when it holds Assets/Pak0.FPK
+// A Mac build has no folder of its own to hold the player's data (the .app is read-only and holds no assets). The
+// game folder is, in order: PIRATES_GAME_DIR (already entered); the current directory when it holds resources/Assets
 // (development); the "GameFolder" key of the config's [Modern] group; or the one the player picks in a folder dialog,
 // which is then written to that key. The config is ~/Library/Application Support/pirates64/Config.ini (beside the
 // Documents folder, PIRATES64_DOCUMENTS's parent when that is set); the game reads and keeps the key like any other.
@@ -56,7 +56,7 @@ static void CrashSignal(int signal) {
 
 static bool HasAssets(const std::string& folder) {
     struct stat info;
-    return stat((folder + "/Assets/Pak0.FPK").c_str(), &info) == 0;
+    return stat((folder + "/resources/Assets/Pak0").c_str(), &info) == 0 && S_ISDIR(info.st_mode);
 }
 
 static std::string MacConfigPath() {
@@ -163,7 +163,7 @@ static void SDLCALL OnFolderPicked(void* userdata, const char* const* list, int)
     pick->done = true;
 }
 
-// A folder that is, or holds, the install: what the player chose, or its parent when they chose Assets itself.
+// Accept the game folder, its resources/ directory, or the resources/Assets directory itself.
 static bool FindAssetsRoot(std::string* folder) {
     while (folder->size() > 1 && folder->back() == '/') {
         folder->pop_back();
@@ -172,9 +172,22 @@ static bool FindAssetsRoot(std::string* folder) {
         return true;
     }
     size_t slash = folder->find_last_of('/');
-    if (slash != std::string::npos && folder->substr(slash + 1) == "Assets" && slash > 0 &&
-        HasAssets(folder->substr(0, slash))) {
-        *folder = folder->substr(0, slash);
+    if (slash == std::string::npos || slash == 0) {
+        return false;
+    }
+    std::string leaf = folder->substr(slash + 1);
+    std::string parent = folder->substr(0, slash);
+    if (leaf == "Assets") {
+        size_t parentSlash = parent.find_last_of('/');
+        if (parentSlash != std::string::npos && parent.substr(parentSlash + 1) == "resources") {
+            parent = parent.substr(0, parentSlash);
+        }
+        if (HasAssets(parent)) {
+            *folder = parent;
+            return true;
+        }
+    } else if (leaf == "resources" && HasAssets(parent)) {
+        *folder = parent;
         return true;
     }
     return false;
@@ -208,8 +221,8 @@ static bool EnterGameFolder() {
             return true;
         }
         SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Sid Meier's Pirates!",
-                                 "That folder does not hold Assets/Pak0.FPK. Choose the folder of an installed "
-                                 "Sid Meier's Pirates! (the one with Pirates!.exe and Assets).",
+                                 "That folder does not hold resources/Assets/Pak0. Choose the game folder containing "
+                                 "the resources directory.",
                                  NULL);
     }
 }

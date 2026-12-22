@@ -10,8 +10,11 @@ and fixes for bugs of the original. pirates64_changelog.txt lists every differen
 
 Install
 -------
-Unpack the whole archive into your Pirates! folder, the one that holds Pirates!.exe and the Assets folder.
-Then run pirates64.exe from there. The original Pirates!.exe beside it keeps working as before.
+For this Linux port, run `pirates64` from a working directory containing `resources/Assets/` and
+`resources/custom/`. The default configuration template is `resources/Config.ini`; the original Windows
+`Pirates!.exe` is not required.
+Copy `pirates64_assets/` and `KeyMap_WASD.ini` from `dist/` into that working directory. Set
+`PIRATES_GAME_DIR` to the working directory when launching from elsewhere.
 
 Graphics: DXVK and Vulkan
 -------------------------
@@ -30,10 +33,9 @@ browse to pirates64.exe in your Pirates! folder and add it; it still shows as Si
 
 Settings and saves
 ------------------
-- Settings: Config.ini in the Pirates! folder, written by the game on its first run with every setting in it.
-  The first time, it copies your settings from the original's Config.ini (Documents\My Games\<name of your
-  Pirates! folder>\Config.ini) when there is one. If the Pirates! folder cannot be written to (for example
-  under Program Files), the settings go to Config64.ini in that My Games folder instead.
+- Settings: Config.ini in the working directory, written by the game on its first run with every setting in it.
+  The defaults are copied from resources/Config.ini. If the working directory cannot be written to, the settings go
+  to Config64.ini in the user game directory instead.
 - Saved games, the Hall of Fame and KeyMap.ini stay where the original keeps them, in
   Documents\My Games\<name of your Pirates! folder>\. Your existing careers load, and the original can load
   saves made with this version.

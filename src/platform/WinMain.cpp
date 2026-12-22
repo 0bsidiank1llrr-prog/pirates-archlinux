@@ -309,9 +309,9 @@ static const char* const CONFIG_STEAM_PRESENCE = "SteamPresence";
 // latency, for FIX_DanceHeardBeat).
 static const char* const CONFIG_DANCE_AUDIO_OFFSET = "DanceAudioOffset";
 
-// The release is unpacked into the game's folder, beside the original's exe. Our Config.ini lives there too (the
-// original keeps its own in My Games, so the two never collide); an unwritable game folder falls back to
-// Config64.ini in My Games. Saves, KeyMap.ini and champ.ion stay in My Games, shared with the original.
+// Game data is read from resources/Assets; resources/Config.ini is the read-only default settings template.
+// The live Config.ini stays beside the executable (or falls back to Config64.ini in My Games when that folder is
+// unwritable). Saves, KeyMap.ini and champ.ion stay in My Games, shared with the original.
 static const char* const CONFIG_REGISTER_SAVE_FILES = "RegisterSaveFiles";
 static const char* const CONFIG_CREATE_SHORTCUTS = "CreateShortcuts";
 static const char* const CONFIG_FALLBACK_FILE_NAME = "Config64.ini";
@@ -356,8 +356,8 @@ static void GetDesktopSize(int* width, int* height) {
 #endif
 }
 
-// Picks the config file, once, while the current directory is the exe's folder. A new one is seeded from the
-// original's My Games\<folder>\Config.ini when that exists.
+// Picks the writable config file once. Existing per-user settings win; otherwise a new file is seeded from
+// resources/Config.ini.
 static void ResolveConfigPath() {
 #if defined(PIRATES_MACOS)
     // Never in the game's folder (a bundle's is read-only, and the player's install is not ours to write to): beside the
@@ -370,11 +370,18 @@ static void ResolveConfigPath() {
     int separator = documents.ReverseFind('\\');
     s_configPath = (separator >= 0 ? documents.Mid(0, separator) : documents) + "\\" + CONFIG_FILE_NAME;
     s_bConfigInGameFolder = false;
+    bool configExists = DoesPathExist(s_configPath.m_chars);
+    if (!configExists) {
+        CopyFileA("resources\\Config.ini", s_configPath.m_chars, TRUE);
+    }
     IniFile existing;
-    s_bConfigCreated = !existing.Load(s_configPath.m_chars) || !existing.SetGroup(CONFIG_GROUP);
+    s_bConfigCreated = !configExists || !existing.Load(s_configPath.m_chars) || !existing.SetGroup(CONFIG_GROUP);
     return;
 #endif
     String original = GetUserGameDirectory() + CONFIG_FILE_NAME;
+    if (!DoesPathExist(original.m_chars)) {
+        original = "resources\\Config.ini";
+    }
     String local;
     GetCurrentDirectoryA(MAX_PATH, local.GetBuffer(MAX_PATH));
     local.ReleaseBuffer();
@@ -1160,7 +1167,8 @@ bool InitEngine(HWND hWnd, int width, int height, bool fullscreen, bool lockable
     }
     int error = CreateRenderer(NULL, fullscreen, hWnd, width, height, lockableBackBuffer);
     ShutdownAssetIndexes();
-    g_pBaseAssetIndex = new AssetIndex("Assets", NULL, NULL, NULL, NULL);
+    // The extracted Pak0..Pak8 and lang0 folders are scanned recursively as loose resources.
+    g_pBaseAssetIndex = new AssetIndex("resources/Assets", NULL, NULL, NULL, NULL);
     LoadWaitCursor();
     HCURSOR waitCursor = g_hWaitCursor;
     if (waitCursor == NULL) {
@@ -1251,6 +1259,9 @@ bool InitEngine(HWND hWnd, int width, int height, bool fullscreen, bool lockable
     }
     if (DoesPathExist("custom")) {
         MountAssetIndex("custom", NULL);
+    }
+    if (DoesPathExist("resources\\custom")) {
+        MountAssetIndex("resources\\custom", NULL);
     }
     if (DoesPathExist((GetUserGameDirectory() + "custom").m_chars)) {
         MountAssetIndex((GetUserGameDirectory() + "custom").m_chars, NULL);
@@ -1749,19 +1760,18 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         SetCurrentDirectoryA(exeDir);
     }
 #ifdef PIRATES_MODERN
-    // The release is unpacked into the game's folder; everything below reads the install's Assets\ from here.
-    if (GetFileAttributesA("Assets\\Pak0.FPK") == INVALID_FILE_ATTRIBUTES) {
+    // The original FPK archives are extracted into resources/Assets/Pak0..Pak8; the index reads those loose files.
+    DWORD pak0Attributes = GetFileAttributesA("resources\\Assets\\Pak0");
+    if (pak0Attributes == INVALID_FILE_ATTRIBUTES || (pak0Attributes & FILE_ATTRIBUTE_DIRECTORY) == 0) {
 #if defined(PIRATES_LINUX) || defined(PIRATES_MACOS)
         SdlMessageBox(
-                    "Assets\\Pak0.FPK was not found beside this program.\n\nUnpack this release into the folder of "
-                    "an installed Sid Meier's Pirates! (the one that holds Pirates!.exe and Assets) and run it from "
-                    "there.",
+                    "resources/Assets/Pak0 was not found beside this program.\n\nKeep the resources/Assets folder "
+                    "in the game directory and run pirates64 from that directory (or set PIRATES_GAME_DIR).",
                     "Sid Meier's Pirates!", MB_OK | MB_ICONERROR);
 #else
         MessageBoxA(NULL,
-                    "Assets\\Pak0.FPK was not found beside this program.\n\nUnpack this release into the folder of "
-                    "an installed Sid Meier's Pirates! (the one that holds Pirates!.exe and Assets) and run it from "
-                    "there.",
+                    "resources/Assets/Pak0 was not found beside this program.\\n\\nKeep the resources/Assets folder "
+                    "in the game directory and run pirates64 from that directory (or set PIRATES_GAME_DIR).",
                     "Sid Meier's Pirates!", MB_OK | MB_ICONERROR);
 #endif
         return 1;

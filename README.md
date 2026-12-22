@@ -3,8 +3,9 @@
 A native x86-64 Linux rebuild of the 2004 Firaxis game, targeted specifically at Arch Linux. The game uses SDL3 for
 windowing, input and audio, and DXVK Native for Direct3D 9 on Vulkan. It does not use Wine to run.
 
-The original game data is not included. You need a legitimate GOG, Steam or retail installation of Sid Meier's
-Pirates! and its `Assets/` directory.
+The original game resources used by the port are kept under `resources/`, separate from the source code. The extracted
+loose files are indexed directly from `resources/Assets/`; there is no need to reconstruct or repack the original FPKs.
+The resource files come from a legitimate GOG, Steam or retail copy of Sid Meier's Pirates!.
 
 ## Build
 
@@ -31,11 +32,15 @@ Linux executable and does not launch through Wine. Install the Vulkan driver app
 
 ## Run
 
-The game needs a writable working directory containing the original game's `Assets/` and `custom/` directories,
-plus `pirates64_assets/` and `KeyMap_WASD.ini` from `dist/`. The original game data must remain in your own
-installation; it is not redistributed here.
+The game needs a writable working directory containing `resources/Assets/` and `resources/custom/`.
+`resources/Config.ini` supplies the default settings on the first run; the game writes its active `Config.ini`
+beside the executable, or uses `Config64.ini` in the user game directory when that folder is not writable.
+The extracted resource files are read directly, so the original FPK archives are not needed at runtime.
 
-For example, from a directory containing those files:
+Copy `pirates64_assets/` and `KeyMap_WASD.ini` from `dist/` into the working directory. The keypad images and
+key map are used by the optional WASD control scheme.
+
+For example, from a directory containing `resources/` and the copied runtime files:
 
 ```bash
 /path/to/pirates-archlinux/build/linux/pirates64
@@ -50,7 +55,7 @@ configuration.
 ## Localization
 
 Language files are loaded as loose-file overlays from `localization/<tag>/`. The overlay is mounted ahead of the
-original `Assets/` index, so a translated file replaces the matching game resource without modifying an FPK archive.
+base `resources/Assets/` index, so a translated file replaces the matching game resource without modifying an FPK archive.
 Files are placed at the locale root when the game requests a root-level resource; opening-movie subtitle files keep
 their `lang0/` path.
 
