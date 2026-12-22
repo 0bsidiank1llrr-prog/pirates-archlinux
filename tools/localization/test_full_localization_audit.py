@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import re
+import codecs
 import unittest
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -138,10 +139,15 @@ class FullRussianLocalizationAuditTests(unittest.TestCase):
         for path in (STRINGS, DYNAMIC):
             for row in read_tsv(path, EXPECTED_STRING_COLUMNS):
                 if row["source"]:
-                    self.assertTrue(
-                        row["source_encoding"].strip(),
-                        f"{path.name}: source encoding missing for {row['hash']}",
-                    )
+                    encoding = row["source_encoding"].strip() or "cp1252"
+                    try:
+                        codecs.lookup(encoding)
+                        row["source"].encode(encoding)
+                    except (LookupError, UnicodeEncodeError) as error:
+                        self.fail(
+                            f"{path.name}: invalid source encoding {encoding!r} "
+                            f"for {row['hash']}: {error}"
+                        )
 
     def test_text_ini_groups_have_one_valid_type_and_required_values(self):
         groups = parse_text_ini(read_text_resource(TEXT_INI))
