@@ -76,7 +76,7 @@ jobs:
       - name: Build
         run: ./build.sh
       - name: Run native CTest suite
-        run: ctest --test-dir build/linux --output-on-failure
+        run: ctest --test-dir build/linux --output-on-failure --timeout 30
       # tar preserves executable bits and library symlinks.
       - name: Package build
         if: github.event_name == 'workflow_dispatch'
