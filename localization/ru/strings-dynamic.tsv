@@ -393,7 +393,7 @@ hash	source	translation	source_encoding
 08EEEED3	" A discreet payment of 1 gold pieces will allow us to forgive your previous offenses against the пиратский crown.
  'That seems reasonable.'
  'I'll pass.'
-"	" Скромная сумма в 1 золотых позволит нам забыть нанесенный вами ранее пиратской Короне ущерб.
+"	" Скромная сумма в 1 золотой позволит нам забыть нанесенный вами ранее пиратской Короне ущерб.
  'Разумное предложение.'
  'Нет, это не по мне.'
 "	cp1251
@@ -581,11 +581,11 @@ Wealth"	"Показать
 0DFA65E3	поселенческий Шлюп '@SHIPNAME__FEMALE0'	Колонизационный шлюп '@SHIPNAME__FEMALE0'	cp1251
 0E14AC45	The King has ordered me to dispatch an ultimatum to the французский city of @CITYNAME0 which will surely lead to war with Голландия.	Король приказал мне направить ультиматум во французский город @CITYNAME0, что, безусловно, приведет к войне с Голландией.	cp1251
 0E1A6079	"The bartender motions you over, 'The evil развратник @NPCNAME__MALE0 was seen in town, but set sail 1 days ago in the direction of @CITYNAME1.'
-"	"Трактирщик подзывает вас и шепчет: «развратник @NPCNAME__MALE0 видели в городе; 1 дней назад он отплыл в сторону @CITYNAME1».
+"	"Трактирщик подзывает вас и шепчет: «@NPCNAME__MALE0, развратник, был замечен в городе и день назад отплыл в сторону @CITYNAME1».
 "	cp1251
 0E1C7B6B	The испанский Город of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - испанский город (население: @__NUM0). 	cp1251
 0E25084E	"The bartender motions you over, 'The evil расхититель казны @NPCNAME__MALE0 was seen in town, but set sail 1 days ago in the direction of @CITYNAME1.'
-"	"Трактирщик подзывает вас и шепчет: «расхититель казны @NPCNAME__MALE0 видели в городе; 1 дней назад он отплыл в сторону @CITYNAME1».
+"	"Трактирщик подзывает вас и шепчет: «@NPCNAME__MALE0, расхититель казны, был замечен в городе и день назад отплыл в сторону @CITYNAME1».
 "	cp1251
 0E3A8F22	@CITYNAME__FEMALE0 is a Богатая пиратский Поселение.	@CITYNAME__FEMALE0 -- это богатое пиратское поселение.	cp1251
 0E449CF2	@CITYNAME0 is a Процветающая английский Город.	@CITYNAME0 -- это процветающий английский город.	cp1251
@@ -1427,7 +1427,7 @@ Wealth"	"Показать
 2053D7FB	" A discreet payment of 1 gold pieces will allow us to forgive your previous offenses against the французский crown.
  'That seems reasonable.'
  'I'll pass.'
-"	" Небольшая сумма в 1 золотых позволит нам простить ваши прошлые преступления против французской короны.
+"	" Небольшая сумма в 1 золотой позволит нам простить ваши прошлые преступления против французской короны.
  ""Звучит разумно.""
  ""Посмею отказаться."""	cp1251
 205B3C56	испанский Королевский галеон '@SHIPNAME0'	"Испанский королевский галеон ""@SHIPNAME0"""	cp1251
@@ -2521,13 +2521,13 @@ Wealth"	"Показать
 "	cp1251
 35C59DEF	голландский Боевой галеон '@SHIPNAME__MALE0'	Голландский боевой галеон '@SHIPNAME__MALE0'	cp1251
 35DA74E5	"The bartender motions you over, 'The evil предатель @NPCNAME__MALE0 was seen in town, but set sail 1 days ago in the direction of @CITYNAME1.'
-"	"Трактирщик подзывает вас и шепчет: «предатель @NPCNAME__MALE0 видели в городе; 1 дней назад он отплыл в сторону @CITYNAME1».
+"	"Трактирщик подзывает вас и шепчет: «@NPCNAME__MALE0, предатель, был замечен в городе и день назад отплыл в сторону @CITYNAME1».
 "	cp1251
 35F47C22	The пиратский Крепость of @CITYNAME__FEMALE0 (pop. @__NUM0). 	@CITYNAME__FEMALE0 - пиратская крепость (население: @__NUM0). 	cp1251
 35F7FEBA	@CITYNAME__FEMALE0 is a Скромная иезуитский Порт.	@CITYNAME__FEMALE0 - скромный иезуитский порт.	cp1251
 3605757F	поселенческий Боевой галеон headed for @CITYNAME0	Под поселенческим флагом идет судно типа Боевой галеон, направляющееся к @CITYNAME0	cp1251
 360CA246	"The bartender motions you over, 'The evil развратник @__CHAR0. @NPCNAME__MALE0 is on his way here, he set sail from @CITYNAME1 @__NUM1 days ago.'
-"	"Трактирщик подзывает вас: «Злодей развратник @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 @__NUM1 дней назад».
+"	"Трактирщик подзывает вас: «Злодей развратник @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 @__NUM1 день назад».
 "	cp1251
 361FDE93	" I believe she's английский Королевский галеон bound for @CITYNAME0', the barmaid whispers.
 "	" Судно под английским флагом типа Королевский галеон направляется в @CITYNAME0, - шепчет служанка.
@@ -3655,7 +3655,7 @@ Wealth"	"Показать
 4E0A6836	 французский Торговое судно '@SHIPNAME__MALE0'	 Французский торговый корабль '@SHIPNAME__MALE0'	cp1251
 4E1ED8AB	поселенческий Военный шлюп '@SHIPNAME__MALE0'	Боевой шлюп поселения '@SHIPNAME__MALE0'	cp1251
 4E2381B2	"The bartender motions you over, 'The evil предатель @__CHAR0. @NPCNAME__MALE0 is on his way here, he set sail from @CITYNAME1 @__NUM1 days ago.'
-"	"Трактирщик подзывает вас: «Злодей предатель @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 @__NUM1 дней назад».
+"	"Трактирщик подзывает вас: «Злодей предатель @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 @__NUM1 день назад».
 "	cp1251
 4E291AEE	"As this map will show, the nearest enemy city is the поселенческий city of @CITYNAME__MALE0, which lies a short distance to the Юго-восток.
 "	"Как ясно из этой карты, ближайшим вражеским городом является город поселения @CITYNAME__MALE0, расположенный на небольшом расстоянии к юго-востоку отсюда.
@@ -3940,7 +3940,7 @@ Wealth"	"Показать
 542B5186	испанский Колония	Испанская колония	cp1251
 543AF64B	@TOP10__MALE0, (the 8-й most notorious pirate in the Caribbean), sails out of the pirate haven '@CITYNAME1' near the city of @CITYNAME2. 	@TOP10__MALE0 (8-й по известности пират Карибского моря) вышел из пиратской гавани «@CITYNAME1» неподалеку от города @CITYNAME2. 	cp1251
 544306C4	"The bartender motions you over, 'The evil предатель @__CHAR0. @NPCNAME__MALE0 is on his way here, he set sail from @CITYNAME1 1 days ago.'
-"	"Трактирщик подзывает вас: «Злодей предатель @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 1 дней назад».
+"	"Трактирщик подзывает вас: «Злодей-предатель @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 день назад».
 "	cp1251
 5448E250	индейский Королевский галеон '@SHIPNAME__FEMALE0'	Индейский королевский галеон '@SHIPNAME__FEMALE0'	cp1251
 544D1F78	индейский Торговое судно headed for @CITYNAME0	Под индейским флагом идет судно типа Торговое судно, направляющееся к @CITYNAME0	cp1251
@@ -4561,7 +4561,7 @@ Wealth"	"Показать
 6195EA06	" A discreet payment of 1 gold pieces will allow us to forgive your previous offenses against the английский crown.
  'That seems reasonable.'
  'I'll pass.'
-"	" Скромная сумма в 1 золотых позволит нам забыть нанесенный вами английской Короне ущерб.
+"	" Скромная сумма в 1 золотой позволит нам забыть нанесенный вами английской Короне ущерб.
  'Разумное предложение.'
  'Нет, это не по мне.'
 "	cp1251
@@ -4652,7 +4652,7 @@ Wealth"	"Показать
 "	cp1251
 635F2748	The King has ordered me to dispatch an ultimatum to the пиратский city of @CITYNAME__FEMALE0 which will surely lead to war with Англия.	Король поручил мне направить ультиматум в пиратский город @CITYNAME__FEMALE0 что, несомненно, приведет нашу страну к войне с Англией.	cp1251
 6360935B	"The bartender motions you over, 'The evil расхититель казны @__CHAR0. @NPCNAME__MALE0 is on his way here, he set sail from @CITYNAME1 @__NUM1 days ago.'
-"	"Трактирщик подзывает вас: «Злодей расхититель казны @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 @__NUM1 дней назад».
+"	"Трактирщик подзывает вас: «Злодей расхититель казны @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 @__NUM1 день назад».
 "	cp1251
 6379A044	'We're bound for @CITYNAME0.' (иезуитский Торговый пост)	'Мы держим курс на @CITYNAME0.' (иезуитский торговый пост)	cp1251
 637A6A9F	"I am about to send the Brig '@SHIPNAME__FEMALE0' to blockade @CITYNAME__MALE1. Perhaps you would like to tag along and pluck a few пиратский prizes!
@@ -4929,7 +4929,7 @@ Wealth"	"Показать
 69444FA7	The индейский Поселение of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - индейское поселение (население: @__NUM0). 	cp1251
 6947C3A0	 The ultimatum will be carried by the Флейт '@SHIPNAME__FEMALE0'.	 Ультиматум доставит флейт '@SHIPNAME__FEMALE0'.	cp1251
 69544858	"The bartender motions you over, 'The evil развратник @__CHAR0. @NPCNAME__MALE0 is on his way here, he set sail from @CITYNAME1 1 days ago.'
-"	"Трактирщик подзывает вас: «Злодей развратник @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 1 дней назад».
+"	"Трактирщик подзывает вас: «Злодей-развратник @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 день назад».
 "	cp1251
 6956D9A1	'The best place to sell the Сахар you're hauling is a large wealthy city like @CITYNAME0, they're paying 1  per ton.'	'Товар «Сахар» выгоднее всего продавать в большом богатом городе вроде @CITYNAME0: там дают 1  за тонну.'	cp1251
 695DBA25	Press keypad '5' to attack английский Большой флейт	Нажмите клавишу «5» на цифровой клавиатуре, чтобы атаковать английский большой флейт.	cp1251
@@ -5356,7 +5356,7 @@ Wealth"	"Показать
 "	"Я доверяю вам заботу о шлюпе ""@SHIPNAME0"", который повезет мирный договор в город @CITYNAME1.
 "	cp1251
 71E24DAD	"The bartender motions you over, 'The evil расхититель казны @__CHAR0. @NPCNAME__MALE0 is on his way here, he set sail from @CITYNAME1 1 days ago.'
-"	"Трактирщик подзывает вас: «Злодей расхититель казны @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 1 дней назад».
+"	"Трактирщик подзывает вас: «Злодей-расхититель казны @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 день назад».
 "	cp1251
 71E4454F	'The best place to sell the Товары you're hauling is a city like @CITYNAME0, they're paying 1  per ton.'	'Товар «Товары» выгоднее всего продавать в городе вроде @CITYNAME0: там дают 1  за тонну.'	cp1251
 71F37E45	поселенческий Ост-индский торговец headed for @CITYNAME0	Под поселенческим флагом идет судно типа Ост-индский торговец, направляющееся к @CITYNAME0	cp1251
@@ -5790,7 +5790,7 @@ Wealth"	"Показать
 "	"Вообще-то, лакомая добыча, французский торговый галеон, был замечен этим утром и направлялся в ту сторону!
 "	cp1251
 7B3FC109	"The bartender motions you over, 'The evil шпион @NPCNAME__MALE0 was seen in town, but set sail 1 days ago in the direction of @CITYNAME1.'
-"	"Трактирщик подзывает вас и шепчет: «шпион @NPCNAME__MALE0 видели в городе; 1 дней назад он отплыл в сторону @CITYNAME1».
+"	"Трактирщик подзывает вас и шепчет: «@NPCNAME__MALE0, шпион, был замечен в городе и день назад отплыл в сторону @CITYNAME1».
 "	cp1251
 7B479CD2	The King has ordered me to dispatch an offer of peace to the голландский city of @CITYNAME0.	Король приказал мне отправить мирное предложение в голландский город @CITYNAME0.	cp1251
 7B481D4F	"As you approach the town of @CITYNAME__MALE0 the harbor batteries open fire! Do you...
@@ -6139,7 +6139,7 @@ Wealth"	"Показать
 "	cp1251
 8204C392	The испанский Столица of @CITYNAME__MALE0 (pop. @__NUM0). 	@CITYNAME__MALE0 - испанская столица (население: @__NUM0). 	cp1251
 820C66D6	"The bartender motions you over, 'The evil шпион @__CHAR0. @NPCNAME__MALE0 is on his way here, he set sail from @CITYNAME1 @__NUM1 days ago.'
-"	"Трактирщик подзывает вас: «Злодей шпион @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 @__NUM1 дней назад».
+"	"Трактирщик подзывает вас: «Злодей шпион @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 @__NUM1 день назад».
 "	cp1251
 82122F08	The King has ordered me to dispatch an ultimatum to the индейский city of @CITYNAME0 which will surely lead to war with Испания.	Король приказал мне направить ультиматум в индейский город @CITYNAME0, что, безусловно, приведет к войне с Испанией.	cp1251
 8218DE1E	"Which ship shall we attack with our flagship
@@ -6293,7 +6293,7 @@ Wealth"	"Показать
 "	"Как ясно из этой карты, ближайшим вражеским городом является испанский город @CITYNAME0, расположенный на большом расстоянии к северу отсюда.
 "	cp1251
 855D3EA7	"The bartender motions you over, 'The evil шантажист @NPCNAME__MALE0 was seen in town, but set sail 1 days ago in the direction of @CITYNAME1.'
-"	"Трактирщик подзывает вас и шепчет: «шантажист @NPCNAME__MALE0 видели в городе; 1 дней назад он отплыл в сторону @CITYNAME1».
+"	"Трактирщик подзывает вас и шепчет: «@NPCNAME__MALE0, шантажист, был замечен в городе и день назад отплыл в сторону @CITYNAME1».
 "	cp1251
 8561B2B9	The голландский Крепость of @CITYNAME0 (pop. @__NUM0). 	@CITYNAME0 - голландская крепость (население: @__NUM0). 	cp1251
 8575B2E4	'Герцог @PCNAME__MALE0, I was so hoping you would return. 	'Герцог @PCNAME__MALE0, мне так хотелось, чтобы вы вернулись. 	cp1251
@@ -6478,7 +6478,7 @@ Wealth"	"Показать
 "	"Трактирщик подзывает вас и шепчет: «шпион @NPCNAME__MALE0 видели в городе; @__NUM0 дней назад он отплыл в сторону @CITYNAME1».
 "	cp1251
 897FC3F4	"The bartender motions you over, 'The evil шантажист @__CHAR0. @NPCNAME__MALE0 is on his way here, he set sail from @CITYNAME1 @__NUM1 days ago.'
-"	"Трактирщик подзывает вас: «Злодей шантажист @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 @__NUM1 дней назад».
+"	"Трактирщик подзывает вас: «Злодей шантажист @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 @__NUM1 день назад».
 "	cp1251
 89813729	За сахар здесь часто дают хорошую цену.	Сахар часто идет здесь по хорошей цене.	cp1251
 89839494	пиратский: Майор (1/1)	Пираты: Майор (1/1)	cp1251
@@ -6744,7 +6744,7 @@ Events"	"Скрыть
 8E79D1D2	" A discreet payment of 1 gold pieces will allow us to forgive your previous offenses against the голландский crown.
  'That seems reasonable.'
  'I'll pass.'
-"	" Скромная сумма в 1 золотых позволит нам забыть нанесенный вами голландской Короне ранее ущерб.
+"	" Скромная сумма в 1 золотой позволит нам забыть нанесенный вами голландской Короне ранее ущерб.
  'Разумное предложение.'
  'Нет, это не по мне.'
 "	cp1251
@@ -6818,7 +6818,7 @@ Events"	"Скрыть
 "	"Я надеюсь, что вы присмотрите за флагманским галеоном '@SHIPNAME__FEMALE0', который должен доставить ультиматум в город @CITYNAME__MALE1.
 "	cp1251
 903FE0E8	"The bartender motions you over, 'The evil шпион @__CHAR0. @NPCNAME__MALE0 is on his way here, he set sail from @CITYNAME1 1 days ago.'
-"	"Трактирщик подзывает вас: «Злодей шпион @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 1 дней назад».
+"	"Трактирщик подзывает вас: «Злодей-шпион @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 день назад».
 "	cp1251
 9041E7DD	"I trust you will tend to the Флагманский галеон '@SHIPNAME__FEMALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
 "	"Я доверяю вам заботу о флагманском галеоне ""@SHIPNAME__FEMALE0"", который повезет мирный договор в город @CITYNAME__FEMALE1.
@@ -10720,7 +10720,7 @@ E8A45D2E	"The governor's довольно невзрачная daughter enters t
 "	cp1251
 E8B049CB	@CITYNAME0 is a Процветающая английский Деревня.	@CITYNAME0 - процветающая английская деревня.	cp1251
 E8B33F86	"The bartender motions you over, 'The evil шантажист @__CHAR0. @NPCNAME__MALE0 is on his way here, he set sail from @CITYNAME1 1 days ago.'
-"	"Трактирщик подзывает вас: «Злодей шантажист @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 1 дней назад».
+"	"Трактирщик подзывает вас: «Злодей-шантажист @__CHAR0. @NPCNAME__MALE0 направляется сюда; он отплыл из @CITYNAME1 день назад».
 "	cp1251
 E8BDF23A	@CITYNAME0 is a Скромная испанский Город.	@CITYNAME0 -- это скромный испанский город.	cp1251
 E8BF0EE1	"I trust you will tend to the Королевский шлюп '@SHIPNAME__MALE0' which is delivering a peace treaty to @CITYNAME__FEMALE1.
