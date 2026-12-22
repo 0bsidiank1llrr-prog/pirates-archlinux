@@ -25,3 +25,10 @@ add_test(NAME winshim.sync_and_time COMMAND synccheck)
 add_executable(misccheck misccheck.cpp)
 target_link_libraries(misccheck PRIVATE win_compat winshim SDL3::SDL3 pthread dl)
 add_test(NAME winshim.misc_shell_com_version_mmio COMMAND misccheck)
+
+# Physical US-layout character translation used by the WASD and Vim custom maps.
+add_executable(keycharcheck keycharcheck.cpp)
+target_include_directories(keycharcheck PRIVATE ${ROOT}/src)
+target_link_libraries(keycharcheck PRIVATE win_compat SDL3::SDL3)
+add_test(NAME linux.keycharcheck COMMAND keycharcheck)
+set_tests_properties(linux.keycharcheck PROPERTIES LABELS "linux;unit" TIMEOUT 30)
