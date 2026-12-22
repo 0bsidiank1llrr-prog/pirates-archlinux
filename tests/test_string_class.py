@@ -69,6 +69,9 @@ int main(){ std::string line; int ch;
         else if(op=="ext"){ String s(a.c_str()); String r=s.Extension(); PH(r); std::printf("\n"); }
         else if(op=="unescape"){ String s(a.c_str()); s.Unescape(); PH(s); std::printf("\n"); }
         else if(op=="cap"){ std::printf("%d\n", String::CapacityFor(std::stoi(p[1]))); }
+        else if(op=="construct"){ String sized(a.c_str(),std::stoi(p[2])); String repeated((char)std::stoi(p[3]),std::stoi(p[4])); PH(sized); std::printf("\t%d\t",sized.Length()); PH(repeated); std::printf("\t%d\n",repeated.Length()); }
+        else if(op=="concat"){ String lhs(a.c_str()),rhs(b.c_str()); String joined=lhs+rhs; String withChar=lhs+'!'; PH(joined); std::printf("\t"); PH(withChar); std::printf("\n"); }
+        else if(op=="long"){ String s(a.c_str()); std::printf("%d\t%d\t%d\t",s.Length(),s.Capacity(),s.m_chars[s.Length()]==0); PH(s); std::printf("\n"); }
         else if(op=="life"){ String s(a.c_str()); String copy(s); String assigned; assigned=copy; assigned+=b.c_str(); assigned.AppendChar('!'); std::printf("%d\t%d\t%d\t",assigned.Length(),assigned.Capacity(),assigned.m_chars[assigned.Length()]==0); PH(copy); std::printf("\t"); PH(assigned); std::printf("\t"); assigned.Clear(); assigned.AppendChar('R'); std::printf("%d\t",assigned.Length()); PH(assigned); std::printf("\n"); }
         else if(op=="insertc"){ String s(a.c_str()); s.Insert(std::stoi(p[2]),(char)std::stoi(p[3])); PH(s); std::printf("\n"); }
         else if(op=="inserts"){ String s(a.c_str()); s.Insert(std::stoi(p[2]),c.c_str()); PH(s); std::printf("\n"); }
@@ -285,6 +288,47 @@ class StringClassTests(unittest.TestCase):
         self.assertEqual(int(length), 5)
         self.assertEqual(terminated, "1")
         self.assertEqual(formatted, "0000006f0000006b0000003a00000037")
+
+
+    def test_length_and_repeated_character_constructors(self):
+        out = self.op(f"construct\t{self.hx(b'abcdef')}\t3\t90\t5")
+        sized, sized_length, repeated, repeated_length = out.split("\t")
+        self.assertEqual(bytes.fromhex(sized), b"abc")
+        self.assertEqual(sized_length, "3")
+        self.assertEqual(bytes.fromhex(repeated), b"ZZZZZ")
+        self.assertEqual(repeated_length, "5")
+
+    def test_concatenation_operators(self):
+        joined, with_char = self.op(f"concat\t{self.hx(b'left')}\t{self.hx(b'right')}").split("\t")
+        self.assertEqual(bytes.fromhex(joined), b"leftright")
+        self.assertEqual(bytes.fromhex(with_char), b"left!")
+
+    def test_long_string_growth_and_high_byte_copy(self):
+        raw = (b"A\xc3\xa9\xff" * 100)
+        length, capacity, terminated, value = self.op(f"long\t{self.hx(raw)}").split("\t")
+        self.assertEqual(int(length), len(raw))
+        self.assertGreaterEqual(int(capacity), len(raw))
+        self.assertEqual(terminated, "1")
+        self.assertEqual(bytes.fromhex(value), raw)
+
+    def test_word_wrap_legacy_utf8_bytes_tabs_and_existing_newlines(self):
+        raw = "é B".encode("utf-8")
+        count, wrapped = self.op(f"wrap\t{self.hx(raw)}\t3").split("\t")
+        self.assertEqual(int(count), 2)
+        self.assertEqual(bytes.fromhex(wrapped), "é\nB".encode("utf-8"))
+        tabs = self.op(f"wrap\t{self.hx(b'a\t\tb')}\t2").split("\t")
+        self.assertEqual(int(tabs[0]), 2)
+        self.assertEqual(bytes.fromhex(tabs[1]), b"a\nb")
+        existing = self.op(f"wrap\t{self.hx(b'aa\nbb')}\t2").split("\t")
+        self.assertEqual(int(existing[0]), 2)
+        self.assertEqual(bytes.fromhex(existing[1]), b"aa\nbb")
+
+    def test_zero_length_and_empty_edit_operations(self):
+        source = self.hx(b"abc")
+        self.assertEqual(self.op(f"delete\t{source}\t1\t0"), source)
+        self.assertEqual(self.op(f"inserts\t{source}\t1\t{self.hx(b'')}"), source)
+        self.assertEqual(self.op(f"erase\t{source}\t{self.hx(b'')}"), source)
+        self.assertEqual(self.op(f"replacec\t{source}\t97\t97").split("\t")[0], "0")
 
 
 if __name__ == "__main__":
