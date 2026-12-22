@@ -97,7 +97,7 @@ class RussianCatalogueRegressionTests(unittest.TestCase):
         self.assertEqual(row["source"], "@NATION0 is at war with @NATION1")
         self.assertEqual(
             row["translation"],
-            "@NATION0 находится в состоянии войны с @NATION1",
+            "@NATION0 и @NATION1 находятся в состоянии войны",
         )
 
     def test_catalogue_headers_and_record_shapes_are_stable(self):
