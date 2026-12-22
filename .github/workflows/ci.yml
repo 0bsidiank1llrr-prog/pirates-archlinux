@@ -24,16 +24,11 @@ jobs:
           sparse-checkout: |
             /*
             !/resources/
-            !/dist/*
+            !/dist/pirates64_assets/
             /dist/KeyMap_WASD.ini
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      # The file is in the Git tree but may be omitted by sparse checkout.
-      - name: Materialize WASD keymap fixture
-        run: |
-          mkdir -p dist
-          git show "$GITHUB_SHA:dist/KeyMap_WASD.ini" > dist/KeyMap_WASD.ini
       - name: Tool tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
       - name: Localization tests
