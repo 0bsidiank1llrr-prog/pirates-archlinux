@@ -69,7 +69,7 @@ class NameListBuilderTests(unittest.TestCase):
                     runtime_data.decode("cp1251").encode("cp1251"),
                     runtime_data,
                 )
-                self.assertFalse(runtime_data.startswith(b"\\xef\\xbb\\xbf"))
+                self.assertFalse(runtime_data.startswith(b"\xef\xbb\xbf"))
 
     def test_allows_russian_grammatical_gender_to_differ_from_english(self):
         with tempfile.TemporaryDirectory() as directory:
