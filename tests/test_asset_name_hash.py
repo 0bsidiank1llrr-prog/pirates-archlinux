@@ -97,7 +97,8 @@ class AssetNameHashTests(unittest.TestCase):
         d = Path(cls.temp.name)
         (d / "shim.h").write_text(SHIM, encoding="utf-8")
         (d / "crt_excerpt.cpp").write_text(
-            strlwr.group(0) + "\n\n" + strnset.group(0) + "\n\n"
+            "#include <ctype.h>\n" + strlwr.group(0) + "\n\n"
+            + strnset.group(0) + "\n\n"
             + wtoi.group(0).replace("PiratesWtoi", "_wtoi") + "\n", encoding="utf-8")
         (d / "driver.cpp").write_text(driver, encoding="utf-8")
         cls.exe = d / "asset_harness"

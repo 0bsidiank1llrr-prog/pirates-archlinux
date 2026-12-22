@@ -24,7 +24,7 @@ jobs:
           sparse-checkout: |
             /*
             !/resources/
-            !/dist/
+            !/dist/*
             /dist/KeyMap_WASD.ini
       - uses: actions/setup-python@v7
         with:
