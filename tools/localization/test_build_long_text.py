@@ -75,16 +75,16 @@ class LongTextBuilderTests(unittest.TestCase):
             output = root / "locale"
             source.mkdir()
             (source / "credits_enu.txt").write_text(
-                "|100|CEO компании Firaxis Games\\nJeff Briggs\\n"
-                "|100|Маркетинг и PR\\nKelley Gilmore\\n"
-                "|100|IT-менеджер\\nKen Ford\\n"
-                "|100|PR\\nАнатолий Субботин\\n"
-                "The Civ IV Team\\n",
+                "|100|CEO компании Firaxis Games\nJeff Briggs\n"
+                "|100|Маркетинг и PR\nKelley Gilmore\n"
+                "|100|IT-менеджер\nKen Ford\n"
+                "|100|PR\nАнатолий Субботин\n"
+                "The Civ IV Team\n",
                 encoding="utf-8",
             )
             (source / "opedia_enu.txt").write_text(
-                "%Порт%\\n#pedia_port.dds, 0, 0, 256, 256, 75\\n"
-                "Город <L:Антигуа>Антигуа</L>.\\n",
+                "%Порт%\n#pedia_port.dds, 0, 0, 256, 256, 75\n"
+                "Город <L:Антигуа>Антигуа</L>.\n",
                 encoding="utf-8",
             )
 
