@@ -69,9 +69,9 @@ int main(){ std::string line; int ch;
         else if(op=="ext"){ String s(a.c_str()); String r=s.Extension(); PH(r); std::printf("\n"); }
         else if(op=="unescape"){ String s(a.c_str()); s.Unescape(); PH(s); std::printf("\n"); }
         else if(op=="cap"){ std::printf("%d\n", String::CapacityFor(std::stoi(p[1]))); }
-        else if(op=="life"){ String s(a.c_str()); String copy(s); String assigned; assigned=copy; assigned+=b.c_str(); assigned.AppendChar('!'); std::printf("%d\t%d\t%d\t",assigned.Length(),assigned.Capacity(),assigned.m_chars[assigned.Length()]==0); PH(copy); std::printf("\t"); PH(assigned); assigned.Clear(); assigned.AppendChar('R'); std::printf("%d\t",assigned.Length()); PH(assigned); std::printf("\n"); }
+        else if(op=="life"){ String s(a.c_str()); String copy(s); String assigned; assigned=copy; assigned+=b.c_str(); assigned.AppendChar('!'); std::printf("%d\t%d\t%d\t",assigned.Length(),assigned.Capacity(),assigned.m_chars[assigned.Length()]==0); PH(copy); std::printf("\t"); PH(assigned); std::printf("\t"); assigned.Clear(); assigned.AppendChar('R'); std::printf("%d\t",assigned.Length()); PH(assigned); std::printf("\n"); }
         else if(op=="insertc"){ String s(a.c_str()); s.Insert(std::stoi(p[2]),(char)std::stoi(p[3])); PH(s); std::printf("\n"); }
-        else if(op=="inserts"){ String s(a.c_str()); s.Insert(std::stoi(p[2]),b.c_str()); PH(s); std::printf("\n"); }
+        else if(op=="inserts"){ String s(a.c_str()); s.Insert(std::stoi(p[2]),c.c_str()); PH(s); std::printf("\n"); }
         else if(op=="delete"){ String s(a.c_str()); s.Delete(std::stoi(p[2]),std::stoi(p[3])); PH(s); std::printf("\n"); }
         else if(op=="erase"){ String s(a.c_str()); s.EraseAll(b.c_str()); PH(s); std::printf("\n"); }
         else if(op=="replacec"){ String s(a.c_str()); int n=s.Replace((char)std::stoi(p[2]),(char)std::stoi(p[3])); std::printf("%d\t",n); PH(s); std::printf("\n"); }
