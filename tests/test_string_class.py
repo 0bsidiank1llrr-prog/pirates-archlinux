@@ -69,7 +69,7 @@ int main(){ std::string line; int ch;
         else if(op=="ext"){ String s(a.c_str()); String r=s.Extension(); PH(r); std::printf("\n"); }
         else if(op=="unescape"){ String s(a.c_str()); s.Unescape(); PH(s); std::printf("\n"); }
         else if(op=="cap"){ std::printf("%d\n", String::CapacityFor(std::stoi(p[1]))); }
-        else if(op=="life"){ String s(a.c_str()); String copy(s); String assigned; assigned=copy; assigned+=b.c_str(); assigned.AppendChar('!'); std::printf("%d\t%d\t%d\t",assigned.Length(),assigned.Capacity(),assigned.m_chars[assigned.Length()]==0); PH(copy); std::printf("\t"); PH(assigned); std::printf("\n"); assigned.Clear(); assigned.AppendChar('R'); std::printf("%d\t",assigned.Length()); PH(assigned); std::printf("\n"); }
+        else if(op=="life"){ String s(a.c_str()); String copy(s); String assigned; assigned=copy; assigned+=b.c_str(); assigned.AppendChar('!'); std::printf("%d\t%d\t%d\t",assigned.Length(),assigned.Capacity(),assigned.m_chars[assigned.Length()]==0); PH(copy); std::printf("\t"); PH(assigned); assigned.Clear(); assigned.AppendChar('R'); std::printf("%d\t",assigned.Length()); PH(assigned); std::printf("\n"); }
         else if(op=="insertc"){ String s(a.c_str()); s.Insert(std::stoi(p[2]),(char)std::stoi(p[3])); PH(s); std::printf("\n"); }
         else if(op=="inserts"){ String s(a.c_str()); s.Insert(std::stoi(p[2]),b.c_str()); PH(s); std::printf("\n"); }
         else if(op=="delete"){ String s(a.c_str()); s.Delete(std::stoi(p[2]),std::stoi(p[3])); PH(s); std::printf("\n"); }
@@ -214,14 +214,12 @@ class StringClassTests(unittest.TestCase):
 
     def test_lifecycle_copy_append_clear_and_terminator(self):
         out = self.op("life\t" + self.hx(b"base") + "\t" + self.hx(b"+tail"))
-        first, second = out.splitlines()
-        length, capacity, terminated, copied, assigned = first.split("\t")
+        length, capacity, terminated, copied, assigned, cleared_length, reused = out.split("\t")
         self.assertEqual(bytes.fromhex(copied), b"base")
         self.assertEqual(bytes.fromhex(assigned), b"base+tail!")
         self.assertEqual(int(length), len(b"base+tail!"))
         self.assertGreaterEqual(int(capacity), int(length))
         self.assertEqual(terminated, "1")
-        cleared_length, reused = second.split("\t")
         self.assertEqual(cleared_length, "1")
         self.assertEqual(bytes.fromhex(reused), b"R")
 
