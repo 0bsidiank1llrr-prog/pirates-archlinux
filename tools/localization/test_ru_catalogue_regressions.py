@@ -177,7 +177,7 @@ class RussianCatalogueRegressionTests(unittest.TestCase):
     def test_all_placeholders_reference_declared_text_ini_groups(self):
         declared_types = {}
         current_group = None
-        for line in TEXT_INI.read_text(encoding="utf-8").splitlines():
+        for line in TEXT_INI.read_text(encoding="cp1251").splitlines():
             section = re.match(r"^\s*\[([A-Za-z0-9_]+)\]\s*$", line)
             if section:
                 current_group = section.group(1).upper()
