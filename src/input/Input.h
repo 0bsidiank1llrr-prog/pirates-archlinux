@@ -14,9 +14,9 @@ class NiCamera;
 class NiStream;
 
 // The input layer: the window's keyboard and mouse messages, the gamepad read through a key map per input type
-// ("Shell", "Menu", "Map", "Duel", "Sail", "Sneak", "Dance", "Fight", "Battle"), the user's key bindings
-// (KeyMap.ini), the click regions of the current screen, and the debug keys and debug text that ride on the input
-// read.
+// ("Shell", "Menu", "Map", "Duel", "Sail", "Sneak", "Dance", "Fight", "Battle"), the user's keyboard bindings
+// (KeyMap.ini or the selected custom map), the click regions of the current screen, and the debug keys and debug text
+// that ride on the input read.
 
 // What GetRawInput returns, besides 0 for nothing: a typed character as it is, a gamepad channel 0x80 + the channel,
 // a key 0x100 + its virtual key, a click on a click region 0x200 + the region's id.
@@ -123,8 +123,8 @@ bool GamepadButtonFired(int pad, int channel);
 float GetInputAxis(int key, const char* inputType);
 bool IsInputActive(int key, const char* inputType);
 
-// Reads KeyMap.ini from the user's game directory, after writing it from the language's KeyMap_<LANG>.ini when there
-// is none.
+// Loads the active keyboard map. The original scheme creates the user's KeyMap.ini from KeyMap_<LANG>.ini on
+// first run; the modern custom schemes prefer the user's language-independent map to the copy beside the executable.
 void LoadKeyMaps();
 
 #ifdef PIRATES_MODERN
@@ -132,7 +132,8 @@ void LoadKeyMaps();
 enum eControlScheme {
     CTRL_SCHEME_Numpad = 0,  // KeyMap.ini, the original's
     CTRL_SCHEME_Wasd = 1,    // KeyMap_WASD.ini
-    CTRL_SCHEME_COUNT = 2,
+    CTRL_SCHEME_Vim = 2,     // KeyMap_Vim.ini
+    CTRL_SCHEME_COUNT = 3,
 };
 extern int g_controlScheme;
 // Throws the key maps away and loads them again, from the file g_controlScheme now selects.
@@ -145,8 +146,8 @@ void GetBoundKeyLabel(int gameKey, const char* inputType, char* label, size_t la
 // close a message box (ui/MessageBox.cpp): Enter (the main one or the number pad's), Space, numpad 5, and the
 // gamepad's A. The original's own keys for such a screen are only Escape or a click. Only a fresh press counts: not a
 // held key's auto-repeat, and not a key pressed before the screen's first frame was shown, so an Enter held or
-// pressed for the box before cannot close the screen unseen. The set is the same in both control schemes: the WASD
-// map leaves the "Menu" group empty and binds neither Enter nor Space there. One object per showing of the screen,
+// pressed for the box before cannot close the screen unseen. The set is the same in every keyboard scheme: each
+// custom map leaves the "Menu" group empty and binds neither Enter nor Space there. One object per showing of the screen,
 // given every input the screen reads, in order (GetRawInput's codes, after the screen's key map, if any): the first
 // read, which comes after the first frame, arms it.
 class DismissKeys {
@@ -182,8 +183,8 @@ struct PadTownMenuScope {
 inline int GetInput(const char* inputType) {
     int key = GetRawInput(inputType);
 #ifdef PIRATES_MODERN
-    // Not a pad's key: its maps give the game's own keys already, and the bindings are the keyboard's (the WASD map
-    // binds 'a' to turning left, so the pad's attack, which is 'a', turned the ship instead).
+    // Not a pad's key: its maps give the game's own keys already, and custom keyboard bindings must not be applied
+    // to them (a keyboard scheme may bind 'a' to turning left, but the pad's attack must remain an attack).
     if (inputType != NULL && g_boundKeyToGameKey != NULL && !WasRawInputFromGamepad()) {
 #else
     if (inputType != NULL && g_boundKeyToGameKey != NULL) {
