@@ -14,9 +14,9 @@ class NameListBuilderTests(unittest.TestCase):
 
         originals = {
             "citynames_enu.txt": "#CITY_NAMES\nAntigua, M\nBarbados, M\n",
-            "location_names_enu.txt": "#SPANISH VILLAGE NAMES\nHavana, M\n",
-            "shipnames_enu.txt": "#SPANISH MERCHANT SHIPS\nNina, M\n",
-            "piratenames_enu.txt": "; Names stay in this order\n#TOP10\nHenry Morgan\n",
+            "location_names_enu.txt": "#SPANISH VILLAGE NAMES\nHavana, M\nAlbuquerque-Nuevo, M\n",
+            "shipnames_enu.txt": "#SPANISH MERCHANT SHIPS\nNina, M\nAntonio, M\n",
+            "piratenames_enu.txt": "; Names stay in this order\n#TOP10\nHenry Morgan\nCaptain Kidd\n",
         }
         for name, original in originals.items():
             (gog / "lang0" / name).write_text(original, encoding="utf-8-sig")
@@ -26,8 +26,11 @@ class NameListBuilderTests(unittest.TestCase):
                     original.replace("Antigua", "Антигуа")
                     .replace("Barbados", "Барбадос")
                     .replace("Havana", "Гавана")
+                    .replace("Albuquerque-Nuevo", "Альбукерке-Нуэво")
                     .replace("Nina", "Нинья")
+                    .replace("Antonio", "Антонио")
                     .replace("Henry Morgan", "Генри Морган")
+                    .replace("Captain Kidd", "Кэп Инкогнито")
                 )
             (one_c / name).write_text(value, encoding="utf-8-sig")
         return gog, one_c
