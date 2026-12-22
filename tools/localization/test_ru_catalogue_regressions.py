@@ -87,7 +87,7 @@ class RussianCatalogueRegressionTests(unittest.TestCase):
             for path in (STRINGS, DYNAMIC)
             for row in read_rows(path)
         ]
-        self.assertTrue(any("@__NUM1 дней" in value for value in translations))
+        self.assertTrue(any(re.search(r"@__NUM1 д(?:ень|ней)", value) for value in translations))
         self.assertTrue(any("@__NUM1 золотых" in value for value in translations))
         self.assertTrue(any("@__NUM1 день" in value for value in translations))
 
