@@ -1267,9 +1267,9 @@ bool InitEngine(HWND hWnd, int width, int height, bool fullscreen, bool lockable
         MountAssetIndex((GetUserGameDirectory() + "custom").m_chars, NULL);
     }
     OutputMainRemarksF(RL_Info, "FPU is %s precision", (_control87(0, 0) & _MCW_PC) == _PC_24 ? "SINGLE" : "DOUBLE");
-    LoadShaderLibrary("assets/shaders/lib", "assets/shaders/fx/", "NiD3DXEffectShaderLib.nl9");
-    LoadShaderLibrary("assets/shaders/lib", "assets/shaders/fx/", "NSBShaderLib.nl9");
-    NiShaderFactory::SetShaderProgramFileDirectory("assets/shaders/fx/DX9");
+    LoadShaderLibrary("assets/shaders/lib", "resources/Assets/Shaders/FX/", "NiD3DXEffectShaderLib.nl9");
+    LoadShaderLibrary("assets/shaders/lib", "resources/Assets/Shaders/FX/", "NSBShaderLib.nl9");
+    NiShaderFactory::SetShaderProgramFileDirectory("resources/Assets/Shaders/FX/DX9");
     g_spRenderer->SetBackgroundColor(NiColor(94 / 255.0f, 164 / 255.0f, 226 / 255.0f));
     g_pScreenFlash = new ScreenFlash;
 
