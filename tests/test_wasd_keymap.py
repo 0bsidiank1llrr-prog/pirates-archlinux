@@ -58,12 +58,13 @@ class WasdKeymapTests(unittest.TestCase):
             raw = subprocess.check_output(
                 ["git", "show", "HEAD:dist/KeyMap_WASD.ini"], cwd=ROOT
             )
-        # Current shipped file is UTF-8 with BOM (not UTF-16 LE); preserve that exact contract.
-        if not raw.startswith(b"\xef\xbb\xbf"):
-            raise AssertionError(f"KeyMap_WASD.ini must retain its UTF-8 BOM; got {raw[:12].hex()} ({len(raw)} bytes)")
-        if raw.count(b"\n") != raw.count(b"\r\n"):
+        # The shipped file is UTF-16 LE with BOM and CRLF; pin the actual on-disk encoding.
+        if not raw.startswith(b"\xff\xfe"):
+            raise AssertionError(f"KeyMap_WASD.ini must retain its UTF-16 LE BOM; got {raw[:12].hex()} ({len(raw)} bytes)")
+        decoded = raw.decode("utf-16")
+        if decoded.count("\n") != decoded.count("\r\n"):
             raise AssertionError("KeyMap_WASD.ini must retain CRLF line endings")
-        cls.sections = parse_keymap(raw.decode("utf-8-sig"))
+        cls.sections = parse_keymap(decoded)
 
     def test_all_game_keymap_sections_are_present(self):
         self.assertEqual(set(self.sections), SECTIONS)
