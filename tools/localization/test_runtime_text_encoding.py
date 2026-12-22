@@ -33,11 +33,14 @@ class RuntimeTextEncodingTests(unittest.TestCase):
         for relative_path in RUNTIME_TEXT_FILES:
             with self.subTest(path=relative_path):
                 data = (ROOT / relative_path).read_bytes()
-                self.assertFalse(data.startswith(b"\\xef\\xbb\\xbf"), "runtime files must not have a UTF-8 BOM")
-                with self.assertRaises(UnicodeDecodeError, msg=f"{relative_path} appears to be UTF-8"):
+                self.assertFalse(data.startswith(bytes.fromhex("efbbbf")),
+                                 "runtime files must not have a UTF-8 BOM")
+                with self.assertRaises(UnicodeDecodeError,
+                                       msg=f"{relative_path} appears to be UTF-8"):
                     data.decode("utf-8")
                 decoded = data.decode("cp1251")
-                self.assertRegex(decoded, r"[А-Яа-я]", "expected Russian text in the CP1251 resource")
+                self.assertRegex(decoded, r"[А-Яа-я]",
+                                 "expected Russian text in the CP1251 resource")
 
     def test_runtime_text_files_use_glyphs_shared_by_all_russian_fonts(self):
         glyph_tables = [
@@ -45,7 +48,7 @@ class RuntimeTextEncodingTests(unittest.TestCase):
             for relative_path in RUSSIAN_FONTS
         ]
         supported = set.intersection(*glyph_tables)
-        ignored = {ord(" "), ord("\\t"), ord("\\r"), ord("\\n")}
+        ignored = set(b" \t\r\n")
         for relative_path in RUNTIME_TEXT_FILES:
             data = (ROOT / relative_path).read_bytes()
             # Vertical bars in Credits_ENU.txt delimit formatting directives; they are not drawn glyphs.
