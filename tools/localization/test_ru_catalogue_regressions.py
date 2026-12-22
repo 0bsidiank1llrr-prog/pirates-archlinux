@@ -123,6 +123,19 @@ class RussianCatalogueRegressionTests(unittest.TestCase):
                             f"{row.get('hash')}: {translation!r}",
                         )
 
+    def test_all_known_source_entries_preserve_runtime_placeholders(self):
+        for path in (STRINGS, DYNAMIC):
+            with self.subTest(catalogue=path.name):
+                for row in read_rows(path):
+                    source = row.get("source") or ""
+                    if not source:
+                        continue
+                    self.assertEqual(
+                        normalized_placeholders(source),
+                        normalized_placeholders(row.get("translation") or ""),
+                        f"{path.name}: placeholder mismatch in hash {row.get('hash')}",
+                    )
+
     def test_fluet_ship_name_translation_preserves_runtime_placeholders(self):
         rows = {
             row["hash"].upper(): row
