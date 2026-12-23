@@ -55,11 +55,12 @@ int WordWrap(int width, int indent) {
         }
     }
     CopyToGameTextBuffer(text.m_chars);
-    int lines;
-    if (text.Length() == 0) {
-        lines = 0;
-    } else {
-        lines = text.Count('\n', 0) + 1;
+    int lines = 0;
+    if (g_strBuffer[0] != '\0') {
+        lines = 1;
+        for (const char* p = g_strBuffer; *p != '\0'; ++p) {
+            if (*p == '\n') ++lines;
+        }
     }
     return lines;
 }
