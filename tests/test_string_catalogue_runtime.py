@@ -826,7 +826,7 @@ static inline int HarnessVsprintf(char* output, const char* format, va_list args
 static inline int HarnessVsnprintf(char* output, size_t size, const char* format, va_list args) {
     va_list copy;
     va_copy(copy, args);
-    char temporary[4096];
+    char temporary[8192];
     int length = HarnessVsprintf(temporary, format, copy);
     va_end(copy);
     if (length < 0) return length;
