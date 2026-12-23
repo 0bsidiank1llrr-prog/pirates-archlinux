@@ -5,6 +5,12 @@
 #include <NiPixelData.h>
 #include <NiSourceTexture.h>
 #include <ctype.h>
+#ifdef PIRATES_MODERN
+#include <cstdint>
+#include <string>
+#include <string_view>
+#include <vector>
+#endif
 #include <limits.h>
 #include <new>
 #include <stdio.h>
@@ -14,6 +20,10 @@
 
 #include "core/AssetIndex.h"
 #include "core/TextFormat.h"
+#ifdef PIRATES_MODERN
+#include "core/Utf8.h"
+#include "ui/UnicodeFontFormat.h"
+#endif
 #include "core/MathUtil.h"
 #include "game/GameGlobals.h"
 #include "render/Renderer.h"
@@ -53,6 +63,333 @@ static inline bool IsPrintableTextCharacter(char c) {
     unsigned char value = (unsigned char)c;
     return isprint(value) != 0 || (g_textFormatter.m_language == LANGUAGE_RUSSIAN && value >= 0xc0);
 }
+
+#ifdef PIRATES_MODERN
+static bool DecodeNextFontCodePoint(std::string_view text, size_t byteOffset, unsigned int& codePoint,
+                                    size_t& nextByteOffset) {
+    char32_t decoded = 0;
+    size_t next = byteOffset;
+    if (Utf8::DecodeNext(text, byteOffset, decoded, next) == Utf8::DecodeStatus::Success) {
+        codePoint = static_cast<unsigned int>(decoded);
+        nextByteOffset = next;
+        return true;
+    }
+    if (byteOffset >= text.size()) {
+        return false;
+    }
+    codePoint = static_cast<unsigned int>('?');
+    nextByteOffset = byteOffset + 1;
+    return true;
+}
+
+static FontGlyph* GetUnicodeGlyph(FFont* font, unsigned int codePoint) {
+    FontGlyph* glyph = font->GetGlyphCodePoint(codePoint);
+    return glyph != NULL ? glyph : font->GetGlyphCodePoint('?');
+}
+
+static unsigned int CountUnicodeGlyphs(FFont* font, const char* text) {
+    const std::string_view view(text != NULL ? text : "");
+    unsigned int count = 0;
+    for (size_t offset = 0; offset < view.size();) {
+        if (view[offset] == '<') {
+            const unsigned int tagLength = font->ParseMarkup(view.data(), static_cast<unsigned int>(offset), true);
+            if (tagLength != 0) {
+                offset += tagLength;
+                continue;
+            }
+        }
+        unsigned int padTagLength = 0;
+        if (ParsePadButtonTag(view.data() + offset, &padTagLength) >= 0) {
+            offset += padTagLength;
+            continue;
+        }
+        unsigned int codePoint = 0;
+        size_t nextOffset = offset;
+        if (!DecodeNextFontCodePoint(view, offset, codePoint, nextOffset)) {
+            break;
+        }
+        if (codePoint != ' ' && codePoint != '\n') {
+            ++count;
+        }
+        offset = nextOffset;
+    }
+    return count;
+}
+
+static String VisibleUnicodeCharacters(FFont* font, const char* text) {
+    String visible;
+    const std::string_view view(text != NULL ? text : "");
+    for (size_t offset = 0; offset < view.size();) {
+        if (view[offset] == '<') {
+            const unsigned int tagLength = font->ParseMarkup(view.data(), static_cast<unsigned int>(offset), true);
+            if (tagLength != 0) {
+                offset += tagLength;
+                continue;
+            }
+        }
+        unsigned int padTagLength = 0;
+        if (ParsePadButtonTag(view.data() + offset, &padTagLength) >= 0) {
+            offset += padTagLength;
+            continue;
+        }
+        const size_t start = offset;
+        unsigned int codePoint = 0;
+        size_t nextOffset = offset;
+        if (!DecodeNextFontCodePoint(view, offset, codePoint, nextOffset)) {
+            break;
+        }
+        if (codePoint != ' ' && codePoint != '\n') {
+            const char replacement = '?';
+            const size_t byteCount = nextOffset - start;
+            const bool valid = Utf8::IsValid(view.substr(start, byteCount));
+            const size_t appendLength = valid ? byteCount : 1;
+            const int oldLength = visible.Length();
+            visible.SetLength(oldLength + static_cast<int>(appendLength));
+            if (valid) {
+                memcpy(visible.m_chars + oldLength, view.data() + start, appendLength);
+            } else {
+                visible.m_chars[oldLength] = replacement;
+            }
+            visible.m_chars[oldLength + appendLength] = '\0';
+        }
+        offset = nextOffset;
+    }
+    return visible;
+}
+
+static float MeasureUnicodeText(FFont* font, const char* text, bool firstLineOnly) {
+    const std::string_view view(text != NULL ? text : "");
+    float widest = 0.0f;
+    float width = 0.0f;
+    for (size_t offset = 0; offset < view.size();) {
+        if (view[offset] == '<') {
+            const unsigned int tagLength = font->ParseMarkup(view.data(), static_cast<unsigned int>(offset), true);
+            if (tagLength != 0) {
+                offset += tagLength;
+                continue;
+            }
+        }
+        unsigned int padTagLength = 0;
+        if (ParsePadButtonTag(view.data() + offset, &padTagLength) >= 0) {
+            width += GetPadGlyphAdvance(font);
+            offset += padTagLength;
+            continue;
+        }
+        unsigned int codePoint = 0;
+        size_t nextOffset = offset;
+        if (!DecodeNextFontCodePoint(view, offset, codePoint, nextOffset)) {
+            break;
+        }
+        if (codePoint == '\n') {
+            if (firstLineOnly) {
+                return width;
+            }
+            if (widest < width) {
+                widest = width;
+            }
+            width = 0.0f;
+        } else {
+            FontGlyph* glyph = GetUnicodeGlyph(font, codePoint);
+            width += glyph->width + font->m_spacing - glyph->overhang;
+        }
+        offset = nextOffset;
+    }
+    return widest < width ? width : widest;
+}
+
+static void BuildUnicodeFontText(FFont* font, NiPoint3 position, const char* text, int flags, FFontText* out,
+                                 bool append, NiColorA colour) {
+    const std::string_view view(text != NULL ? text : "");
+    float left = position.x;
+    float x = position.x;
+    float top = position.z;
+    font->m_textColor = colour;
+    font->m_markupColor = colour;
+    if (!append) {
+        left = 0.5f;
+        top = 0.0f;
+    }
+
+    const int horizontal = flags & FTF_LEFT;
+    if (horizontal) {
+        x = left;
+    } else if (flags & FTF_RIGHT) {
+        x = left - MeasureText(font, text, true);
+    } else if (flags & FTF_CENTRED) {
+        x = left - TruncateToPlaces(MeasureText(font, text, true) * 0.5f, 0);
+    }
+    if (flags & FTF_MIDDLE) {
+        top = TruncateToPlaces(MeasureTextHeight(text, font) * 0.5f + top, 0);
+    }
+    if (!append) {
+        out->m_lineTop = top + 0.5f;
+        out->m_padGlyphCount = 0;
+    }
+    if (out->m_trailingSpaces > 0) {
+        FontGlyph* space = font->GetGlyphCodePoint(' ');
+        x += (space->width + font->m_spacing) * out->m_trailingSpaces;
+    }
+
+    const float invWidth = 1.0f / font->m_textureWidth;
+    const float invHeight = 1.0f / font->m_textureHeight;
+    out->Reserve(font->CountGlyphs(text), append);
+    for (size_t offset = 0; offset < view.size();) {
+        if (view[offset] == '<') {
+            const unsigned int tagLength = font->ParseMarkup(view.data(), static_cast<unsigned int>(offset), false);
+            if (tagLength != 0) {
+                offset += tagLength;
+                continue;
+            }
+        }
+        unsigned int padTagLength = 0;
+        const int padButton = ParsePadButtonTag(view.data() + offset, &padTagLength);
+        if (padButton >= 0) {
+            out->m_trailingSpaces = 0;
+            x = out->AddPadGlyph(padButton, x);
+            offset += padTagLength;
+            continue;
+        }
+
+        unsigned int codePoint = 0;
+        size_t nextOffset = offset;
+        if (!DecodeNextFontCodePoint(view, offset, codePoint, nextOffset)) {
+            break;
+        }
+        FontGlyph* glyph = GetUnicodeGlyph(font, codePoint);
+        if (codePoint == ' ') {
+            out->m_trailingSpaces++;
+        } else if (codePoint == '\n') {
+            out->m_trailingSpaces = 0;
+            out->m_lineTop -= font->m_lineHeight;
+            if (horizontal) {
+                x = left;
+            } else if (flags & FTF_RIGHT) {
+                x = left - MeasureText(font, view.data() + nextOffset, true);
+            } else if (flags & FTF_CENTRED) {
+                x = left - MeasureText(font, view.data() + nextOffset, true) * 0.5f;
+            }
+        } else {
+            out->m_trailingSpaces = 0;
+            const NiColorA* glyphColour =
+                codePoint >= 0x20 && codePoint != 0x7f ? &font->m_markupColor : NULL;
+            NiColorA white(1.0f, 1.0f, 1.0f, 1.0f);
+            out->AddQuad(out->m_lineTop - glyph->baseline, x, glyph->width, font->m_lineHeight, glyph->v,
+                         glyph->u, invWidth * glyph->width, invHeight * font->m_lineHeight,
+                         glyphColour != NULL ? *glyphColour : white);
+        }
+        if (codePoint != '\n') {
+            x += glyph->width + font->m_spacing - glyph->overhang;
+        }
+        offset = nextOffset;
+    }
+    out->UpdateGeometry();
+    if (!append) {
+        out->m_spRoot->SetTranslate(position);
+    }
+}
+
+struct UnicodeFontWrapToken {
+    size_t begin;
+    size_t end;
+    float advance;
+    bool space;
+    bool newline;
+};
+
+static float WrapUnicodeText(FFont* font, float width, const char* text, char* out) {
+    const std::string_view view(text != NULL ? text : "");
+    std::vector<UnicodeFontWrapToken> tokens;
+    tokens.reserve(view.size());
+
+    for (size_t offset = 0; offset < view.size();) {
+        const size_t begin = offset;
+        if (view[offset] == '<') {
+            const unsigned int tagLength = font->ParseMarkup(view.data(), static_cast<unsigned int>(offset), true);
+            if (tagLength != 0) {
+                offset += tagLength;
+                tokens.push_back({begin, offset, 0.0f, false, false});
+                continue;
+            }
+        }
+        unsigned int padTagLength = 0;
+        if (ParsePadButtonTag(view.data() + offset, &padTagLength) >= 0) {
+            offset += padTagLength;
+            tokens.push_back({begin, offset, GetPadGlyphAdvance(font), false, false});
+            continue;
+        }
+
+        unsigned int codePoint = 0;
+        size_t nextOffset = offset;
+        if (!DecodeNextFontCodePoint(view, offset, codePoint, nextOffset)) {
+            break;
+        }
+        const bool space = codePoint == ' ';
+        const bool newline = codePoint == '\n';
+        float advance = 0.0f;
+        if (!newline) {
+            FontGlyph* glyph = GetUnicodeGlyph(font, codePoint);
+            advance = glyph->width + font->m_spacing - glyph->overhang;
+        }
+        tokens.push_back({begin, nextOffset, advance, space, newline});
+        offset = nextOffset;
+    }
+
+    std::string wrapped;
+    wrapped.reserve(view.size() + tokens.size() / 8);
+    size_t lineStart = 0;
+    size_t tokenIndex = 0;
+    size_t lastSpace = static_cast<size_t>(-1);
+    float lineWidth = 0.0f;
+    float lines = 0.0f;
+
+    while (tokenIndex < tokens.size()) {
+        const UnicodeFontWrapToken& token = tokens[tokenIndex];
+        if (token.newline) {
+            if (token.begin > lineStart) {
+                wrapped.append(view.data() + lineStart, token.begin - lineStart);
+            }
+            wrapped.push_back('\n');
+            lineStart = token.end;
+            ++lines;
+            ++tokenIndex;
+            lineWidth = 0.0f;
+            lastSpace = static_cast<size_t>(-1);
+            continue;
+        }
+
+        if (token.space) {
+            lastSpace = tokenIndex;
+        }
+        if (width < lineWidth + token.advance && lastSpace != static_cast<size_t>(-1)) {
+            const UnicodeFontWrapToken& breakToken = tokens[lastSpace];
+            if (breakToken.begin > lineStart) {
+                wrapped.append(view.data() + lineStart, breakToken.begin - lineStart);
+            }
+            wrapped.push_back('\n');
+            lineStart = breakToken.end;
+            ++lines;
+            tokenIndex = lastSpace + 1;
+            while (tokenIndex < tokens.size() && tokens[tokenIndex].space) {
+                lineStart = tokens[tokenIndex].end;
+                ++tokenIndex;
+            }
+            lineWidth = 0.0f;
+            lastSpace = static_cast<size_t>(-1);
+            continue;
+        }
+
+        lineWidth += token.advance;
+        ++tokenIndex;
+    }
+
+    if (lineStart < view.size()) {
+        wrapped.append(view.data() + lineStart, view.size() - lineStart);
+    }
+    memcpy(out, wrapped.data(), wrapped.size());
+    out[wrapped.size()] = '\0';
+    return font->m_lineHeight * lines;
+}
+#endif
 
 // The blending of a font's texts: source alpha over destination (dest: ALPHA_INVSRCALPHA) or added to it (dest:
 // ALPHA_ONE); texels of alpha 0 are not drawn.
@@ -102,6 +439,16 @@ FFont::FFont() {
     m_path = NULL;
     m_defaultColor = NiColorA::WHITE;
     m_pkGeometryGroup = NULL;
+#ifdef PIRATES_MODERN
+    m_glyphMap = NULL;
+    m_glyphs = NULL;
+    m_lineHeight = 0.0f;
+    m_textureWidth = 0;
+    m_textureHeight = 0;
+    m_spacing = 1.0f;
+    m_unicodeFont = false;
+    m_loaded = false;
+#endif
 }
 
 FFont::~FFont() {
@@ -184,6 +531,10 @@ void FFont::CreateFromImage(const char* imagePath, const wchar_t* chars, bool sa
     SetFontBlend(m_spAlpha[1], NiAlphaProperty::ALPHA_ONE);
     ReadGlyphs(chars, save);
     m_spacing = 1.0f;
+#ifdef PIRATES_MODERN
+    m_unicodeFont = false;
+    m_loaded = m_spTexture != NULL && m_glyphMap != NULL;
+#endif
 }
 
 #ifdef PIRATES_MODERN
@@ -192,26 +543,32 @@ void FFont::CreateFromImage(const char* imagePath, const wchar_t* chars, bool sa
 // size, with its mipmaps (at 1024 x 768 the text is drawn at a quarter of the copy's size or less). The .fnt's u, v
 // are fractions of the texture and hold for both. NULL when there is none or it is not such a copy of a madeWidth x
 // madeHeight texture.
-static NiSourceTexture* LoadSharperFontTexture(const char* fntName, unsigned int madeWidth, unsigned int madeHeight) {
+static NiSourceTexture* LoadSharperFontTexture(const char* fontName, unsigned int madeWidth,
+                                                   unsigned int madeHeight, bool unicodeFont) {
     static const char folder[] = "pirates64_assets\\fonts\\";
     static const char suffix[] = "_hd.dds";
+    static const char unicodeSuffix[] = "_ufnt";
     char path[256];
-    size_t length = strlen(fntName);  // "<name>.fnt"
-    if (length < 4 || sizeof(folder) - 1 + length - 4 + sizeof(suffix) > sizeof(path) || madeWidth == 0 ||
-        madeHeight == 0) {
+    const char* extension = strrchr(fontName, '.');
+    size_t stemLength = extension != NULL ? (size_t)(extension - fontName) : strlen(fontName);
+    size_t extraLength = unicodeFont ? sizeof(unicodeSuffix) - 1 : 0;
+    if (stemLength == 0 || sizeof(folder) - 1 + stemLength + extraLength + sizeof(suffix) > sizeof(path) ||
+        madeWidth == 0 || madeHeight == 0) {
         return NULL;
     }
-    // Russian ships its own .fnt glyph maps and original atlases. Do not pair them with the generic GOG HD
+    // Russian ships its own glyph maps and original atlases. Do not pair them with the generic GOG HD
     // atlases: their glyph positions differ. A Russian HD copy may be installed under the same virtual path in
     // localization/ru/pirates64_assets/fonts/ when generated.
     if (g_textFormatter.m_language == LANGUAGE_RUSSIAN) {
         char localizedPath[512];
-        sprintf(localizedPath, "localization\\ru\\%s%.*s%s", folder, (int)(length - 4), fntName, suffix);
+        sprintf(localizedPath, "localization\\ru\\%s%.*s%s%s", folder, (int)stemLength, fontName,
+                unicodeFont ? unicodeSuffix : "", suffix);
         if (!DoesPathExist(localizedPath)) {
             return NULL;
         }
     }
-    sprintf(path, "%s%.*s%s", folder, (int)(length - 4), fntName, suffix);
+    sprintf(path, "%s%.*s%s%s", folder, (int)stemLength, fontName,
+            unicodeFont ? unicodeSuffix : "", suffix);
     if (!AssetExists(path)) {
         return NULL;
     }
@@ -235,6 +592,304 @@ static NiSourceTexture* LoadSharperFontTexture(const char* fntName, unsigned int
 
 // The .fnt: the character count n, the n characters (UTF-16), the texture's width and height and the line height
 // as it was made, then n + 1 FontGlyphs (the last the space).
+#ifdef PIRATES_MODERN
+bool FFont::Load(const char* path) {
+    if (path == NULL) {
+        return false;
+    }
+
+    const char* requestedName = SkipDirectory(path);
+    char selectedPath[512];
+    const size_t pathLength = strlen(path);
+    if (pathLength >= sizeof(selectedPath)) {
+        return false;
+    }
+    memcpy(selectedPath, path, pathLength + 1);
+
+    const char* descriptorName = SkipDirectory(selectedPath);
+    const char* descriptorExtension = strrchr(descriptorName, '.');
+    const bool unicodeFile = descriptorExtension != NULL && _stricmp(descriptorExtension, ".ufnt") == 0;
+
+    const auto clearLoadedData = [this]() {
+        if (m_glyphs != NULL) {
+            delete[] m_glyphs;
+            m_glyphs = NULL;
+        }
+        if (m_glyphMap != NULL) {
+            delete m_glyphMap;
+            m_glyphMap = NULL;
+        }
+        m_spTexture = NULL;
+        m_spTexturing = NULL;
+        m_spVertexColor = NULL;
+        m_spAlpha[0] = NULL;
+        m_spAlpha[1] = NULL;
+        if (m_path != NULL) {
+            delete[] m_path;
+            m_path = NULL;
+        }
+        m_lineHeight = 0.0f;
+        m_textureWidth = 0;
+        m_textureHeight = 0;
+        m_spacing = 1.0f;
+        m_unicodeFont = false;
+        m_loaded = false;
+    };
+
+    const auto setRequestedName = [this, requestedName]() {
+        if (m_path != NULL) {
+            delete[] m_path;
+        }
+        m_path = new char[strlen(requestedName) + 1];
+        strcpy(m_path, requestedName);
+    };
+
+    const auto tryLegacyFallback = [this, path, requestedName, unicodeFile, &clearLoadedData,
+                                    &setRequestedName]() -> bool {
+        clearLoadedData();
+        if (!unicodeFile) {
+            return false;
+        }
+
+        const char* extension = strrchr(path, '.');
+        if (extension == NULL || _stricmp(extension, ".ufnt") != 0) {
+            return false;
+        }
+        size_t stemLength = static_cast<size_t>(extension - path);
+        static const char pairedFontSuffix[] = "_unicode";
+        const size_t pairedFontSuffixLength = sizeof(pairedFontSuffix) - 1;
+        if (stemLength >= pairedFontSuffixLength &&
+            memcmp(path + stemLength - pairedFontSuffixLength, pairedFontSuffix, pairedFontSuffixLength) == 0) {
+            stemLength -= pairedFontSuffixLength;
+        }
+        char fallbackPath[512];
+        if (stemLength + sizeof(".fnt") > sizeof(fallbackPath)) {
+            return false;
+        }
+        memcpy(fallbackPath, path, stemLength);
+        strcpy(fallbackPath + stemLength, ".fnt");
+
+        if (Load(fallbackPath)) {
+            setRequestedName();
+            return true;
+        }
+        if (_stricmp(fallbackPath, "newfontwithbuttons_150.fnt") != 0 &&
+            Load("newfontwithbuttons_150.fnt")) {
+            setRequestedName();
+            return true;
+        }
+        clearLoadedData();
+        return false;
+    };
+
+    clearLoadedData();
+
+    char fullPath[512];
+    if (strrchr(selectedPath, '\\') == NULL && strrchr(selectedPath, '/') == NULL) {
+        if (strlen(selectedPath) >= sizeof(fullPath)) {
+            return tryLegacyFallback();
+        }
+        strcpy(fullPath, selectedPath);
+        for (unsigned int i = 0; i < g_assetSearchDirCount; i++) {
+            sprintf(fullPath, "%s%s", g_assetSearchDirs[i], selectedPath);
+            if (AssetExists(fullPath)) {
+                break;
+            }
+        }
+    } else {
+        strcpy(fullPath, selectedPath);
+    }
+
+    AssetStream file;
+    if (file.Open(fullPath, FM_Read, FF_None, 0x8000) != FR_Ok) {
+        if (tryLegacyFallback()) {
+            return true;
+        }
+        String message;
+        message.InitFormat("Unable to load font %s", requestedName);
+        NiMessageBox(message.m_chars, "Error", NULL);
+        return false;
+    }
+
+    unsigned int madeWidth = 0;
+    unsigned int madeHeight = 0;
+    NiSourceTexture* sharper = NULL;
+
+    if (unicodeFile) {
+        const DWORD length = file.GetLength();
+        const std::size_t maximumSize = UnicodeFontFormat::kHeaderSize +
+            static_cast<std::size_t>(UnicodeFontFormat::kMaxGlyphCount) * UnicodeFontFormat::kRecordSize;
+        if (length < UnicodeFontFormat::kHeaderSize || length > maximumSize) {
+            file.Close();
+            if (tryLegacyFallback()) {
+                return true;
+            }
+            String message;
+            message.InitFormat("Invalid Unicode font file %s", requestedName);
+            NiMessageBox(message.m_chars, "Error", NULL);
+            return false;
+        }
+
+        std::vector<std::uint8_t> bytes(static_cast<std::size_t>(length));
+        const DWORD read = file.AssetStream::Read(bytes.data(), length);
+        file.Close();
+        UnicodeFontFormat::FontData decoded;
+        if (read != length || !UnicodeFontFormat::Decode(bytes.data(), bytes.size(), decoded)) {
+            if (tryLegacyFallback()) {
+                return true;
+            }
+            String message;
+            message.InitFormat("Invalid Unicode font file %s", requestedName);
+            NiMessageBox(message.m_chars, "Error", NULL);
+            return false;
+        }
+
+        m_textureWidth = decoded.textureWidth;
+        m_textureHeight = decoded.textureHeight;
+        madeWidth = decoded.textureWidth;
+        madeHeight = decoded.textureHeight;
+        m_lineHeight = decoded.lineHeight;
+        m_glyphs = new FontGlyph[decoded.glyphs.size()];
+        m_glyphMap = new FontGlyphMap(FONT_GLYPH_HASH_SIZE);
+        for (std::size_t i = 0; i < decoded.glyphs.size(); ++i) {
+            const UnicodeFontFormat::GlyphRecord& record = decoded.glyphs[i];
+            FontGlyph& glyph = m_glyphs[i];
+            glyph.u = record.u;
+            glyph.v = record.v;
+            glyph.width = record.width;
+            glyph.uWidth = record.uWidth;
+            glyph.baseline = record.baseline;
+            glyph.overhang = record.overhang;
+            m_glyphMap->SetAt(record.codePoint, &glyph);
+        }
+        m_unicodeFont = true;
+    } else {
+        DWORD length = file.GetLength();
+        unsigned int count = 0;
+        if (length < 4 || file.AssetStream::Read(&count, 4) != 4 ||
+            count < 2 || count > UnicodeFontFormat::kMaxGlyphCount) {
+            file.Close();
+            String message;
+            message.InitFormat("Invalid font file %s", requestedName);
+            NiMessageBox(message.m_chars, "Error", NULL);
+            return false;
+        }
+        const std::size_t expectedLength = 4 + static_cast<std::size_t>(count) * 2 + 12 +
+            (static_cast<std::size_t>(count) + 1) * sizeof(FontGlyph);
+        if (length != expectedLength) {
+            file.Close();
+            String message;
+            message.InitFormat("Invalid font file %s", requestedName);
+            NiMessageBox(message.m_chars, "Error", NULL);
+            return false;
+        }
+
+        wchar_t* chars = new wchar_t[count + 1];
+        m_glyphs = new FontGlyph[count + 1];
+        const DWORD charBytes = count * sizeof(wchar_t);
+        const DWORD glyphBytes = (count + 1) * sizeof(FontGlyph);
+        if (file.AssetStream::Read(chars, charBytes) != charBytes ||
+            file.AssetStream::Read(&madeWidth, 4) != 4 ||
+            file.AssetStream::Read(&madeHeight, 4) != 4 ||
+            file.AssetStream::Read(&m_lineHeight, 4) != 4 ||
+            file.AssetStream::Read(m_glyphs, glyphBytes) != glyphBytes) {
+            delete[] chars;
+            file.Close();
+            if (tryLegacyFallback()) {
+                return true;
+            }
+            String message;
+            message.InitFormat("Invalid font file %s", requestedName);
+            NiMessageBox(message.m_chars, "Error", NULL);
+            return false;
+        }
+        file.Close();
+        chars[count] = 0;
+
+        m_textureWidth = madeWidth;
+        m_textureHeight = madeHeight;
+        m_glyphMap = new FontGlyphMap(FONT_GLYPH_HASH_SIZE);
+        for (unsigned int i = 0; i < count; i++) {
+            m_glyphMap->SetAt(static_cast<unsigned int>(chars[i]), &m_glyphs[i]);
+        }
+        m_glyphMap->SetAt(' ', &m_glyphs[count]);
+        delete[] chars;
+        m_unicodeFont = false;
+    }
+
+    char texturePath[512];
+    const size_t descriptorLength = strlen(descriptorName);
+    const size_t descriptorStemLength = descriptorExtension != NULL
+        ? static_cast<size_t>(descriptorExtension - descriptorName) : descriptorLength;
+    const char* textureSuffix = unicodeFile ? "_ufnt.dds" : ".dds";
+    if (descriptorStemLength + strlen(textureSuffix) >= sizeof(texturePath)) {
+        if (tryLegacyFallback()) {
+            return true;
+        }
+        return false;
+    }
+    memcpy(texturePath, descriptorName, descriptorStemLength);
+    strcpy(texturePath + descriptorStemLength, textureSuffix);
+
+    sharper = LoadSharperFontTexture(descriptorName, madeWidth, madeHeight, unicodeFile);
+    if (sharper != NULL) {
+        m_spTexture = sharper;
+        m_textureWidth = madeWidth;
+        m_textureHeight = madeHeight;
+    } else {
+        if (!AssetExists(texturePath)) {
+            char* textureExtension = strrchr(texturePath, '.');
+            if (textureExtension != NULL) {
+                strcpy(textureExtension, ".tga");
+            }
+        }
+        m_spTexture = static_cast<NiSourceTexture*>(LoadTexture(texturePath, NULL));
+        if (m_spTexture == NULL) {
+            if (tryLegacyFallback()) {
+                return true;
+            }
+            String message;
+            message.InitFormat("Missing font texture %s", texturePath);
+            NiMessageBox(message.m_chars, "Error", NULL);
+            return false;
+        }
+
+        if (unicodeFile) {
+            if (m_spTexture->GetWidth() != madeWidth || m_spTexture->GetHeight() != madeHeight) {
+                if (tryLegacyFallback()) {
+                    return true;
+                }
+                String message;
+                message.InitFormat("Unicode font texture size does not match %s", requestedName);
+                NiMessageBox(message.m_chars, "Error", NULL);
+                return false;
+            }
+        } else {
+            // Preserve the legacy loader's texture-derived layout dimensions.
+            m_textureHeight = m_spTexture->GetHeight();
+            m_textureWidth = m_spTexture->GetWidth();
+        }
+    }
+
+    m_spTexturing = new NiTexturingProperty;
+    m_spTexturing->SetBaseTexture(m_spTexture);
+    m_spTexturing->SetBaseFilterMode(sharper != NULL ? NiTexturingProperty::FILTER_TRILERP_ALWAYS
+                                                     : NiTexturingProperty::FILTER_TRILERP);
+    m_spVertexColor = new NiVertexColorProperty;
+    m_spVertexColor->SetSourceMode(NiVertexColorProperty::SOURCE_EMISSIVE);
+    m_spVertexColor->SetLightingMode(NiVertexColorProperty::LIGHTING_E);
+    m_spAlpha[0] = new NiAlphaProperty;
+    SetFontBlend(m_spAlpha[0], NiAlphaProperty::ALPHA_INVSRCALPHA);
+    m_spAlpha[1] = new NiAlphaProperty;
+    SetFontBlend(m_spAlpha[1], NiAlphaProperty::ALPHA_ONE);
+
+    m_path = new char[strlen(requestedName) + 1];
+    strcpy(m_path, requestedName);
+    m_spacing = 1.0f;
+    m_loaded = true;
+    return true;
+}
+#else
 void FFont::Load(const char* path) {
     char fullPath[512];
     if (strrchr(path, '\\') == NULL && strrchr(path, '/') == NULL) {
@@ -321,7 +976,20 @@ void FFont::Load(const char* path) {
     m_spacing = 1.0f;
 }
 
+#endif
+
 FFontText* CreateFontText(FFont* font, NiPoint3 position, const char* text, int flags, NiColorA colour) {
+#ifdef PIRATES_MODERN
+    if (font == NULL || !font->IsLoaded()) {
+        font = g_pFontList;
+        while (font != NULL && !font->IsLoaded()) {
+            font = font->m_pNext;
+        }
+        if (font == NULL) {
+            return NULL;
+        }
+    }
+#endif
     if (colour.r == -1.0f && colour.g == -1.0f && colour.b == -1.0f && colour.a == -1.0f) {
         colour = font->m_defaultColor;
     }
@@ -338,6 +1006,16 @@ void FFontText::Append(const char* text, NiColorA colour) {
 
 void BuildFontText(FFont* font, NiPoint3 position, const char* text, int flags, FFontText* out, bool append,
                    NiColorA colour) {
+#ifdef PIRATES_MODERN
+    if (font == NULL || out == NULL || !font->IsLoaded()) {
+        return;
+    }
+    if (font->m_unicodeFont) {
+        BuildUnicodeFontText(font, position, text, flags, out, append, colour);
+        return;
+    }
+#endif
+
     float left = position.x;
     float x = position.x;
     float top = position.z;
@@ -435,6 +1113,15 @@ void BuildFontText(FFont* font, NiPoint3 position, const char* text, int flags, 
 }
 
 float MeasureText(FFont* font, const char* text, bool firstLineOnly) {
+#ifdef PIRATES_MODERN
+    if (font == NULL || !font->IsLoaded()) {
+        return 0.0f;
+    }
+    if (font->m_unicodeFont) {
+        return MeasureUnicodeText(font, text, firstLineOnly);
+    }
+#endif
+
     float widest = 0.0f;
     float width = 0.0f;
     unsigned int length = strlen(text);
@@ -478,6 +1165,11 @@ float MeasureText(FFont* font, const char* text, bool firstLineOnly) {
 }
 
 float MeasureTextHeight(const char* text, FFont* font) {
+#ifdef PIRATES_MODERN
+    if (font == NULL || !font->IsLoaded()) {
+        return 0.0f;
+    }
+#endif
     if (text == NULL) {
         return font->m_lineHeight;
     }
@@ -492,6 +1184,18 @@ float MeasureTextHeight(const char* text, FFont* font) {
 }
 
 float WrapText(FFont* font, float width, const char* text, char* out) {
+#ifdef PIRATES_MODERN
+    if (font == NULL || !font->IsLoaded()) {
+        if (out != NULL && text != NULL) {
+            strcpy(out, text);
+        }
+        return 0.0f;
+    }
+    if (font->m_unicodeFont) {
+        return WrapUnicodeText(font, width, text, out);
+    }
+#endif
+
     float lineWidth = 0.0f;
     unsigned int length = strlen(text);
     int outPos = 0;
@@ -706,6 +1410,15 @@ void FFont::SaveFnt(const char* path, const wchar_t* chars) {
 }
 
 unsigned int FFont::CountGlyphs(const char* text) {
+#ifdef PIRATES_MODERN
+    if (!m_loaded) {
+        return 0;
+    }
+    if (m_unicodeFont) {
+        return CountUnicodeGlyphs(this, text);
+    }
+#endif
+
     unsigned int length = strlen(text);
     unsigned int count = 0;
     for (unsigned int i = 0; i < length; i++) {
@@ -731,6 +1444,15 @@ unsigned int FFont::CountGlyphs(const char* text) {
 }
 
 String FFont::VisibleCharacters(const char* text) {
+#ifdef PIRATES_MODERN
+    if (!m_loaded) {
+        return String();
+    }
+    if (m_unicodeFont) {
+        return VisibleUnicodeCharacters(this, text);
+    }
+#endif
+
     String visible;
     unsigned int length = strlen(text);
     for (unsigned int i = 0; i < length; i++) {
