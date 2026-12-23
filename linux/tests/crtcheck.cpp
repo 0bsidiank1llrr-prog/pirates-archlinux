@@ -167,6 +167,12 @@ int main() {
     Check(invalidWidthResult == -1 && buf[0] == '\0',
           "formatting errors leave a bounded destination as an empty string");
 
+    char overLimit[64];
+    memset(overLimit, 'X', sizeof(overLimit));
+    int overLimitResult = snprintf(overLimit, sizeof(overLimit), "%.*s", 1048577, "x");
+    Check(overLimitResult == -1 && overLimit[0] == '\\0',
+          "formatting rejects precision above the documented one-MiB limit");
+
     char guarded[12];
     memset(guarded, '#', sizeof(guarded));
     int guardedLength = snprintf(guarded + 2, 4, "%s", "abcdef");
