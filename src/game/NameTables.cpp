@@ -8,6 +8,9 @@
 #include "core/TextFile.h"
 #include "core/TextFormat.h"
 #include "game/GameGlobals.h"
+#ifdef PIRATES_MODERN
+#include "game/SaveGame.h"
+#endif
 #include "game/GameState.h"
 #include "game/ShipSpawn.h"
 
@@ -136,6 +139,9 @@ void NamePlayerShipsRevenge()
     g_textFormatter.SetText("Revenge");
     for (int i = 0; i < FLEET_SIZE; i++) {
         g_playerShipNames[i].text = g_strBuffer;
+#ifdef PIRATES_MODERN
+        UpdateUtf8PlayerShipNameFromLegacy(i);
+#endif
     }
 }
 
