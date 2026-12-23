@@ -364,10 +364,15 @@ void MakeFlagship(int shipIndex) {
     String oldName(names[0].text);
 #ifdef PIRATES_MODERN
     const std::string oldUtf8Name = GetUtf8PlayerShipName(0);
+    const std::string promotedUtf8Name = GetUtf8PlayerShipName(shipIndex);
 #endif
     g_ships[0].type = ST_None;
     CaptureShip(shipIndex);
     RemoveShipFromFleet(shipIndex);
+#ifdef PIRATES_MODERN
+    // CaptureShip rebuilds the legacy slot-0 name from CP1251; restore the promoted ship's full UTF-8 name.
+    SetUtf8PlayerShipName(0, promotedUtf8Name);
+#endif
 
     int last = g_player.nShips - 1;
     g_ships[last] = oldFlagship;
