@@ -147,6 +147,8 @@ void TestEncodeRejectsInvalidNames() {
     std::vector<std::uint8_t> out{1, 2, 3};
     n.player_name.assign(1025, 'x');
     CHECK(!Encode(n, out) && out == std::vector<std::uint8_t>({1, 2, 3}));
+    n.player_name = "R0bert"; // ASCII digit zero is valid name content
+    CHECK(Encode(n, out));
     n.player_name = std::string("a\0b", 3);
     CHECK(!Encode(n, out));
     n.player_name = "\xEF\xBB\xBFname"; // UTF-8 BOM is not part of schema text
