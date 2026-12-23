@@ -164,7 +164,7 @@ int main() {
 
     memset(buf, 'X', sizeof(buf));
     int invalidWidthResult = snprintf(buf, sizeof(buf), "abc%*d", INT_MIN, 1);
-    Check(invalidWidthResult == -1 && buf[0] == '\\0',
+    Check(invalidWidthResult == -1 && buf[0] == '\0',
           "formatting errors leave a bounded destination as an empty string");
 
     char guarded[12];
