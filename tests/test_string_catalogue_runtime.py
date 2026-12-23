@@ -686,5 +686,182 @@ int main(int argc, char** argv) {
         self.assertEqual(entries, {1: b"Static"})
 
 
+class StringTableLookupAndEntryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        compiler = next((shutil.which(name) for name in ("c++", "g++", "clang++")
+                         if shutil.which(name)), None)
+        if compiler is None:
+            raise unittest.SkipTest("no C++ compiler available")
+
+        source = (ROOT / "src/core/StringTable.cpp").read_text(encoding="utf-8")
+        header = (ROOT / "src/core/StringTable.h").read_text(encoding="utf-8")
+        enum = re.search(r"enum eStringTableError\s*\{[^}]*\};", header)
+        if not enum:
+            raise AssertionError("eStringTableError not found")
+        lookup = extract_cpp_function(source, "bool StringTable::Lookup(")
+        read_entry = extract_cpp_function(source, "bool StringTable::ReadEntry(")
+        prefix = r"""
+#include <algorithm>
+#include <cstdio>
+#include <cstring>
+#include <map>
+#include <string>
+#include <unordered_map>
+#include <vector>
+using DWORD = unsigned int;
+static const int FILE_BEGIN = 0;
+""" + enum.group(0) + r"""
+static int ReleaseMutex(void*) { return 1; }
+struct Mutex { void* m_handle = nullptr; void Lock() {} };
+static Mutex g_fileMutex;
+class String {
+public:
+    std::string value;
+    const char* c_str() const { return value.c_str(); }
+    void Assign(const char* data, int length) { value.assign(data, static_cast<size_t>(length)); }
+    char* GetBuffer(int length) { value.resize(static_cast<size_t>(length)); return value.data(); }
+    void ReleaseBuffer(int length) { value.resize(static_cast<size_t>(length)); }
+    void AssignWide(const wchar_t*) { value.clear(); }
+};
+class WideString {
+public:
+    std::wstring value;
+    const wchar_t* m_chars = L"";
+    wchar_t* GetBuffer(int length) { value.resize(static_cast<size_t>(length)); return value.data(); }
+    void ReleaseBuffer(int length) { value.resize(static_cast<size_t>(length)); m_chars = value.c_str(); }
+};
+class FileStream {
+public:
+    bool open = true;
+    std::vector<unsigned char> data;
+    size_t position = 0;
+    bool IsOpen() const { return open; }
+    bool Seek(DWORD offset, int) {
+        if (offset > data.size()) return false;
+        position = offset;
+        return true;
+    }
+    DWORD Read(void* destination, DWORD size) {
+        size_t count = std::min<size_t>(size, data.size() - position);
+        if (count) std::memcpy(destination, data.data() + position, count);
+        position += count;
+        return static_cast<DWORD>(count);
+    }
+};
+template <typename K, typename V>
+class NiTMap {
+public:
+    bool GetAt(K key, V& value) const {
+        auto found = values.find(key);
+        if (found == values.end()) return false;
+        value = found->second;
+        return true;
+    }
+    std::map<K, V> values;
+};
+class Cache {
+public:
+    bool Find(unsigned int, String*) { return false; }
+    void Insert(unsigned int, String*) {}
+};
+struct StringTable {
+    bool m_isUtf8Catalogue = false;
+    std::unordered_map<unsigned int, std::string> m_translations;
+    NiTMap<unsigned int, unsigned int>* m_keys = nullptr;
+    Cache m_cache;
+    void* m_block = nullptr;
+    FileStream m_file;
+    unsigned int m_count = 0;
+    unsigned int m_entrySize = 0;
+    unsigned int m_dataOffset = 0;
+    int m_wideChars = 0;
+    bool Lookup(unsigned int, String*);
+    bool ReadEntry(unsigned int, String*);
+    bool GetFromBlock(unsigned int, String*) { return false; }
+};
+""" + "\n"
+        main = r"""
+int main(int argc, char** argv) {
+    if (argc != 3) return 2;
+    StringTable table;
+    String out;
+    const std::string mode(argv[1]);
+    if (mode == "lookup-utf8") {
+        table.m_isUtf8Catalogue = true;
+        table.m_translations[7] = "translated";
+        bool found = table.Lookup(static_cast<unsigned int>(std::strtoul(argv[2], nullptr, 10)), &out);
+        std::printf("%d %s\n", found ? 1 : 0, out.value.c_str());
+        return 0;
+    }
+    if (mode == "lookup-stbl") {
+        NiTMap<unsigned int, unsigned int> keys;
+        keys.values[7] = 0;
+        table.m_keys = &keys;
+        table.m_count = 1;
+        table.m_entrySize = 9;
+        table.m_dataOffset = 0;
+        table.m_file.data = {3, 0, 0, 0, 'o', 'l', 'd'};
+        bool found = table.Lookup(static_cast<unsigned int>(std::strtoul(argv[2], nullptr, 10)), &out);
+        std::printf("%d %s\n", found ? 1 : 0, out.value.c_str());
+        return 0;
+    }
+    if (mode == "read-entry") {
+        table.m_count = 1;
+        table.m_entrySize = 3;
+        table.m_dataOffset = 0;
+        table.m_file.data.clear();
+        int c;
+        while ((c = std::getchar()) != EOF) table.m_file.data.push_back(static_cast<unsigned char>(c));
+        bool found = table.ReadEntry(static_cast<unsigned int>(std::strtoul(argv[2], nullptr, 10)), &out);
+        std::printf("%d ", found ? 1 : 0);
+        for (unsigned char ch : out.value) std::printf("%02x", ch);
+        std::printf("\n");
+        return 0;
+    }
+    return 2;
+}
+"""
+        harness = prefix + lookup + "\n" + read_entry + "\n" + main
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        cpp = Path(cls.temp.name) / "lookup_entry_harness.cpp"
+        cls.exe = Path(cls.temp.name) / "lookup_entry_harness"
+        cpp.write_text(harness, encoding="utf-8")
+        result = subprocess.run(
+            [compiler, "-std=c++17", "-O1", "-w", str(cpp), "-o", str(cls.exe)],
+            capture_output=True, text=True, timeout=180
+        )
+        if result.returncode:
+            raise AssertionError("Lookup/ReadEntry harness compilation failed:\n" + result.stderr)
+
+    def run_driver(self, mode, key, data=b""):
+        result = subprocess.run(
+            [str(self.exe), mode, str(key)], input=data,
+            capture_output=True, timeout=30
+        )
+        self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", "replace"))
+        return result.stdout.decode("ascii").strip()
+
+    def test_utf8_catalogue_lookup_returns_translation_and_missing_hash_is_false(self):
+        self.assertEqual(self.run_driver("lookup-utf8", 7), "1 translated")
+        self.assertEqual(self.run_driver("lookup-utf8", 8), "0")
+
+    def test_legacy_stbl_lookup_uses_hash_index_and_missing_hash_is_false(self):
+        self.assertEqual(self.run_driver("lookup-stbl", 7), "1 old")
+        self.assertEqual(self.run_driver("lookup-stbl", 8), "0")
+
+    def test_read_entry_reads_length_prefixed_payload_at_index(self):
+        import struct
+        payload = struct.pack("<I", 3) + b"old"
+        self.assertEqual(self.run_driver("read-entry", 0, payload), "1 6f6c64")
+        self.assertEqual(self.run_driver("read-entry", 1, payload), "0")
+
+    def test_read_entry_rejects_truncated_length_and_payload(self):
+        import struct
+        self.assertEqual(self.run_driver("read-entry", 0, b"\x03\x00"), "0")
+        self.assertEqual(self.run_driver("read-entry", 0, struct.pack("<I", 4) + b"abc"), "0")
+
+
 if __name__ == "__main__":
     unittest.main()
