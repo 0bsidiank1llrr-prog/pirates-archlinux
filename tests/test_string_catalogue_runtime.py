@@ -504,6 +504,30 @@ int main(int argc, char** argv) {
             ["11", "04030201 67305985"],
         )
 
+    def test_read_index_uses_eight_byte_steps_even_for_non_aligned_sizes(self):
+        import struct
+        one_pair = struct.pack("<2I", 0x01020304, 5)
+        two_pairs = one_pair + struct.pack("<2I", 0xA0B0C0D0, 9)
+
+        # The loop condition is read < m_indexSize, but each iteration consumes 8 bytes.
+        # A declared size below 8 still consumes one complete pair.
+        self.assertEqual(
+            self.run_driver("index", one_pair, 7),
+            ["0", "01020304 5"],
+        )
+        self.assertEqual(
+            self.run_driver("index", two_pairs, 9),
+            ["0", "01020304 5", "a0b0c0d0 9"],
+        )
+        self.assertEqual(
+            self.run_driver("index", two_pairs, 15),
+            ["0", "01020304 5", "a0b0c0d0 9"],
+        )
+        self.assertEqual(
+            self.run_driver("index", two_pairs, 17),
+            ["11", "01020304 5", "a0b0c0d0 9"],
+        )
+
 
 
 
