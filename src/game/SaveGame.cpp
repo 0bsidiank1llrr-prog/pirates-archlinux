@@ -1,6 +1,10 @@
 #include "game/SaveGame.h"
 
 #include <string.h>
+#include <vector>
+
+#include "core/Utf8.h"
+#include "core/Utf8NamesCodec.h"
 
 #include "core/AssetIndex.h"
 #include "core/FileStream.h"
@@ -112,6 +116,7 @@ enum {
     // IronManFight: the fight in progress (kind IMF_None: none). In every Iron-man save, as the last chunk before the
     // end, where PatchIronManFightInSave finds it.
     SAVE_CHUNK_IRON_MAN_FIGHT = 3,
+    SAVE_CHUNK_UTF8_NAMES = Utf8NamesCodec::P64X_TAG_UTF8_NAMES,
 };
 
 static bool WriteSaveChunk(unsigned int tag, const void* data, unsigned int size) {
@@ -123,6 +128,94 @@ static bool WriteSaveChunk(unsigned int tag, const void* data, unsigned int size
     return ok;
 }
 
+// Full UTF-8 names live separately from the byte-oriented NameRecord::text fields.
+static Utf8NamesCodec::Names s_utf8Names;
+static bool s_utf8NamesInitialized;
+
+static char32_t LegacyCp1251CodePoint(unsigned char byte) noexcept {
+    static constexpr char32_t high[128] = {
+        0x0402, 0x0403, 0x201A, 0x0453, 0x201E, 0x2026, 0x2020, 0x2021,
+        0x20AC, 0x2030, 0x0409, 0x2039, 0x040A, 0x040C, 0x040B, 0x040F,
+        0x0452, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014,
+        0xFFFD, 0x2122, 0x0459, 0x203A, 0x045A, 0x045C, 0x045B, 0x045F,
+        0x00A0, 0x040E, 0x045E, 0x0408, 0x00A4, 0x0490, 0x00A6, 0x00A7,
+        0x0401, 0x00A9, 0x0404, 0x00AB, 0x00AC, 0x00AD, 0x00AE, 0x0407,
+        0x00B0, 0x00B1, 0x0406, 0x0456, 0x0491, 0x00B5, 0x00B6, 0x00B7,
+        0x0451, 0x2116, 0x0454, 0x00BB, 0x0458, 0x0405, 0x0455, 0x0457,
+        0x0410, 0x0411, 0x0412, 0x0413, 0x0414, 0x0415, 0x0416, 0x0417,
+        0x0418, 0x0419, 0x041A, 0x041B, 0x041C, 0x041D, 0x041E, 0x041F,
+        0x0420, 0x0421, 0x0422, 0x0423, 0x0424, 0x0425, 0x0426, 0x0427,
+        0x0428, 0x0429, 0x042A, 0x042B, 0x042C, 0x042D, 0x042E, 0x042F,
+        0x0430, 0x0431, 0x0432, 0x0433, 0x0434, 0x0435, 0x0436, 0x0437,
+        0x0438, 0x0439, 0x043A, 0x043B, 0x043C, 0x043D, 0x043E, 0x043F,
+        0x0440, 0x0441, 0x0442, 0x0443, 0x0444, 0x0445, 0x0446, 0x0447,
+        0x0448, 0x0449, 0x044A, 0x044B, 0x044C, 0x044D, 0x044E, 0x044F,
+    };
+    return byte < 0x80 ? byte : high[byte - 0x80];
+}
+
+static bool LegacyCp1251ToUtf8(const String& legacy, std::string& utf8) {
+    std::string converted;
+    const int length = legacy.Length();
+    if (length < 0) return false;
+    converted.reserve(static_cast<std::size_t>(length) * 2);
+    for (int i = 0; i < length; ++i) {
+        if (!Utf8::Encode(LegacyCp1251CodePoint(static_cast<unsigned char>(legacy.m_chars[i])), converted))
+            return false;
+    }
+    utf8.swap(converted);
+    return true;
+}
+
+void ResetUtf8NamesFromLegacy() {
+    Utf8NamesCodec::Names names;
+    bool ok = LegacyCp1251ToUtf8(g_playerName.text, names.playerName);
+    for (int i = 0; i < CITY_COUNT; ++i)
+        ok &= LegacyCp1251ToUtf8(g_cityNames[i].text, names.cityNames[i]);
+    for (int i = 0; i < FLEET_SIZE; ++i)
+        ok &= LegacyCp1251ToUtf8(g_playerShipNames[i].text, names.playerShipNames[i]);
+    if (ok) {
+        s_utf8Names = std::move(names);
+        s_utf8NamesInitialized = true;
+    } else {
+        s_utf8NamesInitialized = false;
+    }
+}
+
+static void EnsureUtf8NamesInitialized() {
+    if (!s_utf8NamesInitialized) ResetUtf8NamesFromLegacy();
+}
+
+void UpdateUtf8PlayerNameFromLegacy() {
+    EnsureUtf8NamesInitialized();
+    std::string converted;
+    if (LegacyCp1251ToUtf8(g_playerName.text, converted)) s_utf8Names.playerName.swap(converted);
+}
+
+void UpdateUtf8PlayerShipNameFromLegacy(int shipIndex) {
+    if (shipIndex < 0 || shipIndex >= FLEET_SIZE) return;
+    EnsureUtf8NamesInitialized();
+    std::string converted;
+    if (LegacyCp1251ToUtf8(g_playerShipNames[shipIndex].text, converted))
+        s_utf8Names.playerShipNames[shipIndex].swap(converted);
+}
+
+static bool RemainingSaveBytes(unsigned int count) {
+    const DWORD length = g_stream.GetLength();
+    const DWORD position = g_stream.Seek(0, FILE_CURRENT);
+    return position <= length && count <= length - position;
+}
+
+static bool SkipSaveChunk(unsigned int size) {
+    unsigned char skipped[256];
+    while (size != 0) {
+        const unsigned int step = size < sizeof(skipped) ? size : static_cast<unsigned int>(sizeof(skipped));
+        if (g_stream.Read(skipped, step) != step) return false;
+        size -= step;
+    }
+    return true;
+}
+
 static bool LoadOrSaveExtension() {
     unsigned short population[CITY_COUNT];
     if (!g_bLoadingSave) {
@@ -132,39 +225,76 @@ static bool LoadOrSaveExtension() {
             population[i] = g_cityStats[i].populationLevel;
         }
         ok &= WriteSaveChunk(SAVE_CHUNK_CITY_POPULATION, population, sizeof(population));
-        if (g_bIronManCareer) {
+        if (g_bIronManCareer)
             ok &= WriteSaveChunk(SAVE_CHUNK_IRON_MAN, g_ironManSaveName, sizeof(g_ironManSaveName));
-            ok &= WriteSaveChunk(SAVE_CHUNK_IRON_MAN_FIGHT, &g_ironManFight, sizeof(g_ironManFight));
+        EnsureUtf8NamesInitialized();
+        std::vector<std::uint8_t> utf8Payload;
+        const Utf8NamesCodec::Result encoded = Utf8NamesCodec::Encode(s_utf8Names, utf8Payload);
+        if (encoded == Utf8NamesCodec::Result::Success) {
+            ok &= WriteSaveChunk(SAVE_CHUNK_UTF8_NAMES, utf8Payload.data(),
+                                 static_cast<unsigned int>(utf8Payload.size()));
+        } else {
+            ok = false;
         }
+        if (g_bIronManCareer)
+            ok &= WriteSaveChunk(SAVE_CHUNK_IRON_MAN_FIGHT, &g_ironManFight, sizeof(g_ironManFight));
         ok &= WriteSaveChunk(SAVE_CHUNK_END, NULL, 0);
         return ok;
     }
-    // No extension (the original's save, or one it saved again): its fields stand. A damaged one is ignored from
-    // the damage on; the chunks before it stay. The loaded career is Iron-man only if its save says so.
+    // Restore the explicit legacy CP1251 representation first. A valid tag 4 replaces it only at END.
+    ResetUtf8NamesFromLegacy();
     g_bIronManCareer = false;
     g_ironManSaveName[0] = '\0';
     memset(&g_ironManFight, 0, sizeof(g_ironManFight));
     g_bIronManResolving = false;
     unsigned int magic = 0;
-    if (g_stream.Read(&magic, 4) != 4 || magic != SAVE_EXTENSION_MAGIC) {
+    if (!RemainingSaveBytes(4) || g_stream.Read(&magic, 4) != 4 || magic != SAVE_EXTENSION_MAGIC)
         return true;
-    }
+
+    Utf8NamesCodec::Names stagedUtf8Names;
+    bool sawUtf8Names = false;
+    bool utf8NamesValid = true;
     for (;;) {
-        unsigned int tag;
-        unsigned int size;
-        if (g_stream.Read(&tag, 4) != 4 || g_stream.Read(&size, 4) != 4 || tag == SAVE_CHUNK_END) {
+        unsigned int tag = 0;
+        unsigned int size = 0;
+        if (!RemainingSaveBytes(8) || g_stream.Read(&tag, 4) != 4 || g_stream.Read(&size, 4) != 4)
+            return true;
+        if (tag == SAVE_CHUNK_END) {
+            if (size != 0) return true;
+            if (sawUtf8Names && utf8NamesValid) {
+                s_utf8Names = std::move(stagedUtf8Names);
+                s_utf8NamesInitialized = true;
+            }
             return true;
         }
-        if (tag == SAVE_CHUNK_CITY_POPULATION && size == sizeof(population)) {
-            if (g_stream.Read(population, size) != size) {
-                return true;
+        if (!RemainingSaveBytes(size)) return true;
+
+        if (tag == SAVE_CHUNK_UTF8_NAMES) {
+            if (sawUtf8Names) {
+                utf8NamesValid = false;
+                if (!SkipSaveChunk(size)) return true;
+                continue;
             }
-            // A level is taken only where the byte agrees with it, in case something edited the byte since.
+            sawUtf8Names = true;
+            if (size > Utf8NamesCodec::MAX_PAYLOAD_BYTES) {
+                utf8NamesValid = false;
+                if (!SkipSaveChunk(size)) return true;
+                continue;
+            }
+            std::vector<std::uint8_t> payload(size);
+            if (size != 0 && g_stream.Read(payload.data(), size) != size) return true;
+            Utf8NamesCodec::Names decoded;
+            if (Utf8NamesCodec::Decode(payload, decoded) == Utf8NamesCodec::Result::Success)
+                stagedUtf8Names = std::move(decoded);
+            else
+                utf8NamesValid = false;
+            continue;
+        }
+        if (tag == SAVE_CHUNK_CITY_POPULATION && size == sizeof(population)) {
+            if (g_stream.Read(population, size) != size) return true;
             for (int i = 0; i < CITY_COUNT; ++i) {
                 int byte = population[i] > CITY_BYTE_POPULATION_MAX ? CITY_BYTE_POPULATION_MAX : population[i];
-                if (g_cityStats[i].populationLevel == byte) {
-                    g_cityStats[i].populationLevel = population[i];
-                }
+                if (g_cityStats[i].populationLevel == byte) g_cityStats[i].populationLevel = population[i];
             }
             continue;
         }
@@ -179,22 +309,12 @@ static bool LoadOrSaveExtension() {
         }
         if (tag == SAVE_CHUNK_IRON_MAN_FIGHT && size == sizeof(g_ironManFight)) {
             IronManFight fight;
-            if (g_stream.Read(&fight, size) != size) {
-                return true;
-            }
+            if (g_stream.Read(&fight, size) != size) return true;
             if (fight.kind > IMF_None && fight.kind <= IMF_Prison && fight.scenes >= 0
-                && fight.scenes <= IRON_MAN_MAX_SCENES) {
-                g_ironManFight = fight;
-            }
+                && fight.scenes <= IRON_MAN_MAX_SCENES) g_ironManFight = fight;
             continue;
         }
-        for (unsigned char skipped[256]; size != 0;) {
-            unsigned int step = size < sizeof(skipped) ? size : (unsigned int)sizeof(skipped);
-            if (g_stream.Read(skipped, step) != step) {
-                return true;
-            }
-            size -= step;
-        }
+        if (!SkipSaveChunk(size)) return true;
     }
 }
 
