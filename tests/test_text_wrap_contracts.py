@@ -27,6 +27,11 @@ typedef long long __int64;
 #include <cstdarg>
 #include <cwctype>
 #include <cwchar>
+#include <cctype>
+#include <string>
+#include <string_view>
+#include <vector>
+#include "core/Utf8.h"
 static inline int HarnessVswprintf(wchar_t* b, const wchar_t* f, va_list a) {
     return vswprintf(b, 4096, f, a);
 }
@@ -59,15 +64,23 @@ int g_hudWidth = 0;
 // Deterministic substitute for the Gamebryo font measurement boundary.
 // Ordinary ASCII characters and the legacy ellipsis occupy one unit; 'W' occupies two.
 double MeasureTextScaled(FFont*, const char* text) {
+    const std::string_view view(text != NULL ? text : "");
     double line = 0.0;
     double widest = 0.0;
-    for (const unsigned char* p = reinterpret_cast<const unsigned char*>(text); *p != 0; ++p) {
-        if (*p == '\n') {
+    for (size_t offset = 0; offset < view.size();) {
+        char32_t codePoint = 0;
+        size_t nextOffset = 0;
+        if (Utf8::DecodeNext(view, offset, codePoint, nextOffset) != Utf8::DecodeStatus::Success) {
+            codePoint = static_cast<unsigned char>(view[offset]);
+            nextOffset = offset + 1;
+        }
+        if (codePoint == '\n') {
             if (line > widest) widest = line;
             line = 0.0;
         } else {
-            line += (*p == 'W') ? 2.0 : 1.0;
+            line += (codePoint == 'W') ? 2.0 : 1.0;
         }
+        offset = nextOffset;
     }
     return line > widest ? line : widest;
 }
@@ -214,8 +227,16 @@ class TextWrapContractTests(unittest.TestCase):
             "int WordWrapToThreeLines(int width) {",
             "bool TruncateTextToWidth(int maxWidth, FFont* font) {",
         )
+        helper_markers = (
+            "static bool IsUtf8MultibyteText(const char* text) {",
+            "static size_t Utf8PrefixByteLength(std::string_view text, size_t maximumBytes) {",
+            "static bool Utf8IsSpace(char32_t codePoint) {",
+            "static bool Utf8IsPunctuation(char32_t codePoint) {",
+            "static std::string Utf8WordWrap(std::string_view input, int width) {",
+        )
+        helpers = "\n\n".join(extract_cpp_definition(wrap_source, marker) for marker in helper_markers)
         copy_helper = extract_cpp_definition(wrap_source, "static void CopyToGameTextBuffer(const char* text) {")
-        functions = copy_helper + "\n\n" + "\n\n".join(
+        functions = helpers + "\n\n" + copy_helper + "\n\n" + "\n\n".join(
             extract_cpp_definition(wrap_source, marker) for marker in markers
         )
 
@@ -243,7 +264,8 @@ class TextWrapContractTests(unittest.TestCase):
                 "-DPIRATES_BUGFIX", "-DPIRATES_MODERN", "-I", str(ROOT / "src"),
                 "-include", str(directory / "shim.h"),
                 str(directory / "driver.cpp"), str(ROOT / "src/core/String.cpp"),
-                str(directory / "crt_excerpt.cpp"), "-o", str(cls.executable),
+                str(ROOT / "src/core/Utf8.cpp"), str(directory / "crt_excerpt.cpp"),
+                "-o", str(cls.executable),
             ],
             capture_output=True,
             text=True,
@@ -253,7 +275,7 @@ class TextWrapContractTests(unittest.TestCase):
             raise AssertionError("failed to compile the TextWrap production harness:\n" + build.stderr)
 
     def run_text(self, operation, value, *args):
-        raw = value.encode("ascii") if isinstance(value, str) else value
+        raw = value.encode("utf-8") if isinstance(value, str) else value
         result = subprocess.run(
             [str(self.executable), operation, *(str(arg) for arg in args)],
             input=raw,
@@ -314,8 +336,27 @@ class TextWrapContractTests(unittest.TestCase):
         lines, wrapped = self.run_text("wrap", b"", 5, 0)
         self.assertEqual((lines, wrapped), (0, b""))
 
-    def test_utf8_truncation_is_characterized_at_a_byte_boundary(self):
-        raw = "Привет".encode("utf-8")
+    def test_utf8_truncation_keeps_complete_code_points_and_uses_unicode_ellipsis(self):
+        changed, result = self.run_text("line", "Привет", 5)
+        self.assertEqual(changed, 1)
+        self.assertEqual(result.decode("utf-8"), "Прив…")
+
+    def test_utf8_word_wrap_counts_cyrillic_code_points_not_bytes(self):
+        _lines, result = self.run_text("wrap", "Привет мир", 7, 0)
+        self.assertEqual(result.decode("utf-8"), "Привет\nмир")
+
+    def test_utf8_word_wrap_preserves_mixed_latin_and_cyrillic_text(self):
+        _lines, result = self.run_text("wrap", "Hello мир 123", 8, 0)
+        decoded = result.decode("utf-8")
+        self.assertEqual(" ".join(decoded.replace("\n", " ").split()), "Hello мир 123")
+
+    def test_utf8_width_truncation_uses_code_point_glyph_metrics(self):
+        changed, result = self.run_text("width", "WWПривет", 5)
+        self.assertEqual(changed, 1)
+        self.assertEqual(result.decode("utf-8"), "WW…")
+
+    def test_invalid_utf8_cp1251_input_keeps_the_legacy_byte_truncation_path(self):
+        raw = bytes([0xcf, 0xf0, 0xe8, 0xe2, 0xe5, 0xf2])
         changed, result = self.run_text("line", raw, 5)
         self.assertEqual(changed, 1)
         self.assertEqual(result, raw[:4] + b"\x85")

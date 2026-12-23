@@ -82,9 +82,60 @@ static bool DecodeNextFontCodePoint(std::string_view text, size_t byteOffset, un
     return true;
 }
 
+// The original .fnt atlas was authored with Windows-1251 slots. Modern UTF-8 text
+// first looks up its Unicode scalar value, then falls back to the corresponding
+// CP1251 slot for legacy atlases. .ufnt files never use that compatibility path.
+static unsigned int UnicodeToLegacyFontSlot(unsigned int codePoint) {
+    static const unsigned int windows1251[128] = {
+        0x0402, 0x0403, 0x201a, 0x0453, 0x201e, 0x2026, 0x2020, 0x2021,
+        0x20ac, 0x2030, 0x0409, 0x2039, 0x040a, 0x040c, 0x040b, 0x040f,
+        0x0452, 0x2018, 0x2019, 0x201c, 0x201d, 0x2022, 0x2013, 0x2014,
+        0xfffd, 0x2122, 0x0459, 0x203a, 0x045a, 0x045c, 0x045b, 0x045f,
+        0x00a0, 0x040e, 0x045e, 0x0408, 0x00a4, 0x0490, 0x00a6, 0x00a7,
+        0x0401, 0x00a9, 0x0404, 0x00ab, 0x00ac, 0x00ad, 0x00ae, 0x0407,
+        0x00b0, 0x00b1, 0x0406, 0x0456, 0x0491, 0x00b5, 0x00b6, 0x00b7,
+        0x0451, 0x2116, 0x0454, 0x00bb, 0x0458, 0x0405, 0x0455, 0x0457,
+        0x0410, 0x0411, 0x0412, 0x0413, 0x0414, 0x0415, 0x0416, 0x0417,
+        0x0418, 0x0419, 0x041a, 0x041b, 0x041c, 0x041d, 0x041e, 0x041f,
+        0x0420, 0x0421, 0x0422, 0x0423, 0x0424, 0x0425, 0x0426, 0x0427,
+        0x0428, 0x0429, 0x042a, 0x042b, 0x042c, 0x042d, 0x042e, 0x042f,
+        0x0430, 0x0431, 0x0432, 0x0433, 0x0434, 0x0435, 0x0436, 0x0437,
+        0x0438, 0x0439, 0x043a, 0x043b, 0x043c, 0x043d, 0x043e, 0x043f,
+        0x0440, 0x0441, 0x0442, 0x0443, 0x0444, 0x0445, 0x0446, 0x0447,
+        0x0448, 0x0449, 0x044a, 0x044b, 0x044c, 0x044d, 0x044e, 0x044f,
+    };
+    for (unsigned int i = 0; i < 128; ++i) {
+        if (windows1251[i] == codePoint && codePoint != 0xfffd) {
+            return i + 0x80;
+        }
+    }
+    return 0;
+}
+
 static FontGlyph* GetUnicodeGlyph(FFont* font, unsigned int codePoint) {
     FontGlyph* glyph = font->GetGlyphCodePoint(codePoint);
+    if (glyph == NULL && !font->m_unicodeFont) {
+        const unsigned int legacySlot = UnicodeToLegacyFontSlot(codePoint);
+        if (legacySlot != 0) {
+            glyph = font->GetGlyphCodePoint(legacySlot);
+        }
+    }
     return glyph != NULL ? glyph : font->GetGlyphCodePoint('?');
+}
+
+static bool UsesUtf8FontText(FFont* font, const char* text) {
+    if (font->m_unicodeFont) {
+        return true;
+    }
+    if (text == NULL) {
+        return false;
+    }
+    const std::string_view view(text);
+    bool hasMultibyte = false;
+    for (unsigned char byte : view) {
+        hasMultibyte = hasMultibyte || byte >= 0x80;
+    }
+    return hasMultibyte && Utf8::IsValid(view);
 }
 
 static unsigned int CountUnicodeGlyphs(FFont* font, const char* text) {
@@ -226,8 +277,10 @@ static void BuildUnicodeFontText(FFont* font, NiPoint3 position, const char* tex
         out->m_padGlyphCount = 0;
     }
     if (out->m_trailingSpaces > 0) {
-        FontGlyph* space = font->GetGlyphCodePoint(' ');
-        x += (space->width + font->m_spacing) * out->m_trailingSpaces;
+        FontGlyph* space = GetUnicodeGlyph(font, ' ');
+        if (space != NULL) {
+            x += (space->width + font->m_spacing) * out->m_trailingSpaces;
+        }
     }
 
     const float invWidth = 1.0f / font->m_textureWidth;
@@ -297,6 +350,9 @@ struct UnicodeFontWrapToken {
 };
 
 static float WrapUnicodeText(FFont* font, float width, const char* text, char* out) {
+    if (out == NULL) {
+        return 0.0f;
+    }
     const std::string_view view(text != NULL ? text : "");
     std::vector<UnicodeFontWrapToken> tokens;
     tokens.reserve(view.size());
@@ -1010,7 +1066,7 @@ void BuildFontText(FFont* font, NiPoint3 position, const char* text, int flags, 
     if (font == NULL || out == NULL || !font->IsLoaded()) {
         return;
     }
-    if (font->m_unicodeFont) {
+    if (UsesUtf8FontText(font, text)) {
         BuildUnicodeFontText(font, position, text, flags, out, append, colour);
         return;
     }
@@ -1117,7 +1173,7 @@ float MeasureText(FFont* font, const char* text, bool firstLineOnly) {
     if (font == NULL || !font->IsLoaded()) {
         return 0.0f;
     }
-    if (font->m_unicodeFont) {
+    if (UsesUtf8FontText(font, text)) {
         return MeasureUnicodeText(font, text, firstLineOnly);
     }
 #endif
@@ -1191,7 +1247,7 @@ float WrapText(FFont* font, float width, const char* text, char* out) {
         }
         return 0.0f;
     }
-    if (font->m_unicodeFont) {
+    if (UsesUtf8FontText(font, text)) {
         return WrapUnicodeText(font, width, text, out);
     }
 #endif
@@ -1414,7 +1470,7 @@ unsigned int FFont::CountGlyphs(const char* text) {
     if (!m_loaded) {
         return 0;
     }
-    if (m_unicodeFont) {
+    if (UsesUtf8FontText(this, text)) {
         return CountUnicodeGlyphs(this, text);
     }
 #endif
@@ -1448,7 +1504,7 @@ String FFont::VisibleCharacters(const char* text) {
     if (!m_loaded) {
         return String();
     }
-    if (m_unicodeFont) {
+    if (UsesUtf8FontText(this, text)) {
         return VisibleUnicodeCharacters(this, text);
     }
 #endif
