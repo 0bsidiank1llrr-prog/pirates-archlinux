@@ -1079,7 +1079,7 @@ static int FormatMicrosoftImpl(char* buffer, size_t size, const char* format, va
 static int FormatMicrosoft(char* buffer, size_t size, const char* format, va_list args) {
     int result = FormatMicrosoftImpl(buffer, size, format, args);
     if (result < 0 && buffer != NULL && size > 0) {
-        buffer[0] = '\\0';
+        buffer[0] = '\0';
     }
     return result;
 }
