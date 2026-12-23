@@ -520,9 +520,11 @@ class StringTableDynamicCatalogueTests(unittest.TestCase):
         if begin < 0 or end <= begin or not enum:
             raise AssertionError("catalogue loader extraction markers not found")
         prefix = r"""
+#include <algorithm>
 #include <cstddef>
 #include <cstdio>
 #include <cctype>
+#include <cstring>
 #include <string>
 #include <unordered_map>
 #include <utility>
