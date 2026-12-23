@@ -159,7 +159,7 @@ class StringWide16Tests(unittest.TestCase):
         crt = (ROOT / "linux/winshim/crt.cpp").read_text(encoding="utf-8")
         extract = lambda marker: extract_cpp_definition(crt, marker)
         max_formatted_output = re.search(
-            r"static const size_t kMaxFormattedOutput\\s*=\\s*[^;]+;", crt
+            r"static const size_t kMaxFormattedOutput\s*=\s*[^;]+;", crt
         )
         if max_formatted_output is None:
             raise AssertionError("kMaxFormattedOutput declaration not found in crt.cpp")
