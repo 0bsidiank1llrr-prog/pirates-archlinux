@@ -23,6 +23,15 @@ int main(int argc, char** argv) {
         std::printf("%d\n", Cp1251::EncodeCodePoint(U'A', nullptr) ? 1 : 0);
         return 0;
     }
+    if (argc == 2 && std::strcmp(argv[1], "decode") == 0) {
+        unsigned int byte = 0;
+        while (std::scanf("%x", &byte) == 1) {
+            if (byte > 0xFF) return 4;
+            std::printf("%x\n", static_cast<unsigned int>(
+                Cp1251::DecodeCodePoint(static_cast<unsigned char>(byte))));
+        }
+        return 0;
+    }
     if (argc != 1) {
         return 2;
     }
@@ -163,6 +172,25 @@ class Cp1251CompatibilityTests(unittest.TestCase):
     def test_rejects_unsupported_chinese_latin_and_emoji(self):
         codepoints = [0x4E2D, 0x00E9, 0x1F600]
         self.assertEqual(self.run_codepoints(codepoints), ["0"] * len(codepoints))
+
+    def test_explicit_cp1251_decoder_maps_all_256_bytes(self):
+        payload = "".join(f"{byte:02x}\n" for byte in range(256))
+        result = subprocess.run(
+            [str(self.exe), "decode"],
+            input=payload,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        actual = [int(value, 16) for value in result.stdout.splitlines()]
+        expected = []
+        for byte in range(256):
+            try:
+                expected.append(ord(bytes((byte,)).decode("cp1251")))
+            except UnicodeDecodeError:
+                expected.append(0xFFFD)
+        self.assertEqual(actual, expected)
 
     def test_rejects_a_null_output_pointer(self):
         result = subprocess.run(
