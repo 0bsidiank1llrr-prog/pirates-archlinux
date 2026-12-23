@@ -534,7 +534,9 @@ class FFontRuntimeContractTests(unittest.TestCase):
             "static inline bool IsCharacterIn(int c) {",
             "static inline bool IsPrintableTextCharacter(char c) {",
             "static bool DecodeNextFontCodePoint(",
+            "static unsigned int UnicodeToLegacyFontSlot(unsigned int codePoint) {",
             "static FontGlyph* GetUnicodeGlyph(",
+            "static bool UsesUtf8FontText(FFont* font, const char* text) {",
             "static unsigned int CountUnicodeGlyphs(",
             "static String VisibleUnicodeCharacters(",
             "static float MeasureUnicodeText(",
@@ -654,7 +656,7 @@ class FFontRuntimeContractTests(unittest.TestCase):
         self.assertAlmostEqual(float(width), float(low_width))
         self.assertAlmostEqual(float(width), 4.0)  # U+4E2D is truncated to byte 0x2d ('-') by the char API.
 
-    def test_countglyphs_and_visiblecharacters_are_byte_oriented_for_unicode_inputs(self):
+    def test_countglyphs_and_visiblecharacters_count_utf8_scalars_in_legacy_fonts(self):
         samples = (
             "Hello World",
             "café",
@@ -667,11 +669,12 @@ class FFontRuntimeContractTests(unittest.TestCase):
         )
         for sample in samples:
             raw = sample.encode("utf-8")
-            expected = sum(byte not in (0x20, 0x0a) for byte in raw)
+            expected = len(sample) - sample.count(" ") - sample.count("\n")
+            expected_visible = sample.replace(" ", "").replace("\n", "").encode("utf-8")
             with self.subTest(sample=sample):
                 count, _width, _first, _height, visible = self.run_harness("metrics", raw)[0].split("\t")
                 self.assertEqual(int(count), expected)
-                self.assertEqual(bytes.fromhex(visible), bytes(byte for byte in raw if byte not in (0x20, 0x0a)))
+                self.assertEqual(bytes.fromhex(visible), expected_visible))
 
     def test_invalid_utf8_is_counted_as_opaque_bytes_without_decoding(self):
         raw = bytes.fromhex("c0af80e282")
@@ -743,13 +746,13 @@ class FFontRuntimeContractTests(unittest.TestCase):
                 self.assertEqual(int(parsed[0]), 0)
                 self.assertEqual(tuple(map(float, parsed[1:])), (0.1, 0.2, 0.3, 0.4))
 
-    def test_utf8_bytes_are_measured_and_wrapped_around_markup(self):
+    def test_utf8_scalars_are_measured_and_wrapped_around_markup_in_legacy_fonts(self):
         tag = b"<COLOR:255,0,0,255>"
         russian_pair = "Я Я".encode("utf-8")
         count, width, _first, _height, visible = self.run_harness("metrics", tag + russian_pair)[0].split("\t")
-        self.assertEqual(int(count), 4)  # two UTF-8 bytes per Cyrillic letter; spaces do not count as glyphs
+        self.assertEqual(int(count), 2)  # one Unicode scalar per Cyrillic letter
         self.assertEqual(bytes.fromhex(visible), "ЯЯ".encode("utf-8"))  # spaces are omitted
-        self.assertGreater(float(width), 0.0)
+        self.assertAlmostEqual(float(width), 14.0)  # CP1251 slot width + spacing, with the space advance
 
         height, wrapped_hex = self.run_harness("wrap", tag + russian_pair, 12)[0].split("\t")
         wrapped = bytes.fromhex(wrapped_hex)
