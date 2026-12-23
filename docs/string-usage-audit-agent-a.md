@@ -161,11 +161,11 @@
 `OpenText` → `DetectEncoding` → `LoadText`:
 
 - BOM `EF BB BF`: при `PIRATES_BUGFIX` выставляется narrow mode и чтение начинается после 3 байт.
-- BOM `FF FE` или `FE FF`: включается wide mode, пропускаются 2 байта.
-- BOM `00 00 FE FF`: тоже выставляется wide mode и пропускаются 4 байта. Это не доказывает полноценную поддержку UTF-32; downstream storage остаётся `wchar_t`/16-bit contract.
+- BOM `FF FE` или `FE FF`: включается один и тот же wide mode, пропускаются 2 байта. В `DetectEncoding` нет отдельной ветки byte swapping для UTF-16BE; на little-endian Linux target чтение BE payload непосредственно в `wchar_t` не эквивалентно корректному UTF-16BE decode.
+- BOM `00 00 FE FF`: выставляется тот же wide mode и пропускаются 4 байта. Дальше `LoadText` делит byte count на 2 и читает в `wchar_t` buffer; это не полноценная поддержка UTF-32 и не должно описываться как таковая.
 - Без распознанного BOM включается narrow mode и чтение начинается с нулевого offset.
 
-Важно: `m_bWide == 0` означает только narrow byte buffer. Он не означает UTF-8. В файле без BOM кодировка из этого класса не определяется.
+Важно: `m_bWide == 0` означает только narrow byte buffer. Он не означает UTF-8. В файле без BOM кодировка из этого класса не определяется. Для UTF-16BE/UTF-32 BOM ветки также нельзя считать доказательством корректного декодирования без endian/width-specific handling.
 
 `ReadLineNarrow` при wide mode читает `WideString`, затем вызывает `AssignWide`; иначе возвращает narrow line без дополнительного decode. `ReadTextLines` использует ту же схему.
 
