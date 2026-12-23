@@ -314,6 +314,9 @@ bool CaptureShip(int shipIndex) {
             s.maneuverability = 3;
             GetShipName(shipIndex);
             AssignShipName(g_playerShipNames[i], g_sTmpShipName);
+#ifdef PIRATES_MODERN
+            UpdateUtf8PlayerShipNameFromLegacy(i);
+#endif
             return true;
         }
     }
@@ -338,6 +341,9 @@ void RemoveShipFromFleet(int shipIndex) {
         g_ships[i] = g_ships[i + 1];
         ResetShipWake(i);
         AssignShipName(names[i], names[i + 1]);
+#ifdef PIRATES_MODERN
+        MoveUtf8PlayerShipName(i + 1, i);
+#endif
     }
 #ifdef PIRATES_BUGFIX
     // The slot emptied is the fleet's last; 3 is left from a fleet of four.
@@ -356,6 +362,9 @@ void MakeFlagship(int shipIndex) {
     int nameGender = names[0].gender;
     int namePlural = names[0].plural;
     String oldName(names[0].text);
+#ifdef PIRATES_MODERN
+    const std::string oldUtf8Name = GetUtf8PlayerShipName(0);
+#endif
     g_ships[0].type = ST_None;
     CaptureShip(shipIndex);
     RemoveShipFromFleet(shipIndex);
@@ -365,6 +374,9 @@ void MakeFlagship(int shipIndex) {
     names[last].text = oldName.m_chars;
     names[last].gender = nameGender;
     names[last].plural = namePlural;
+#ifdef PIRATES_MODERN
+    SetUtf8PlayerShipName(last, oldUtf8Name);
+#endif
     Ship& moved = g_ships[g_player.nShips - 1];
     int x = moved.xPosHi;
     moved.xPosHi = g_ships[0].xPosHi;
