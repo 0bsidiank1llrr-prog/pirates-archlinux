@@ -1672,6 +1672,9 @@ void FFontText::SetColor(NiColorA colour) {
 }
 
 void FFontText::SetQuadColor(unsigned int quad, NiColorA colour) {
+    if (quad >= m_quadCount) {
+        return;
+    }
     m_colors[quad * 4] = colour;
     m_colors[quad * 4 + 1] = colour;
     m_colors[quad * 4 + 2] = colour;

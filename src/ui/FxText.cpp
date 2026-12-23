@@ -145,7 +145,7 @@ void FxText::SetColor(NiColorA color) {
                 codePoint = '?';
                 nextOffset = offset + 1;
             }
-            if ((codePoint < 0x20 || codePoint == 0x7f) && quad < m_pText->m_quadCount) {
+            if (codePoint < 0x20 || codePoint == 0x7f) {
                 m_pText->SetQuadColor(quad, white);
             }
             ++quad;

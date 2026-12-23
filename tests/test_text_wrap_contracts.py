@@ -337,6 +337,18 @@ class TextWrapContractTests(unittest.TestCase):
         _, output = self.run_text("wrap", value, 4, 3)
         self.assertLessEqual(len(output), 4095)
 
+    def test_utf8_indent_expansion_truncates_only_at_a_codepoint_boundary(self):
+        value = " ".join(["корабль"] * 260)
+        raw = value.encode("utf-8")
+        self.assertLess(len(raw), 4096)
+
+        _lines, result = self.run_text("wrap", value, 32, 8)
+        self.assertGreater(len(result), 4090)
+        self.assertLessEqual(len(result), 4095)
+        decoded = result.decode("utf-8")
+        self.assertTrue(decoded.startswith("корабль"))
+        self.assertGreater(decoded.count("\n"), 10)
+
     def test_empty_input_is_not_truncated_and_wraps_to_zero_lines(self):
         changed, result = self.run_text("line", b"", 5)
         self.assertEqual((changed, result), (0, b""))
