@@ -766,6 +766,14 @@ class FFontRuntimeContractTests(unittest.TestCase):
         self.assertAlmostEqual(float(height), 0.0)
         self.assertEqual(bytes.fromhex(wrapped), b"")
 
+    def test_buildfonttext_emits_one_quad_per_utf8_scalar_for_legacy_fonts(self):
+        lines = self.run_harness("build", "ЯЖ".encode("utf-8"), 1, 0)
+        header = lines[0].split("|")
+        self.assertEqual(header[0], "H")
+        self.assertEqual(int(header[1]), 2)
+        quads = [line for line in lines if line.startswith("Q|")]
+        self.assertEqual(len(quads), 2)
+
     def test_buildfonttext_emits_production_quad_positions_uvs_and_triangle_order(self):
         lines = self.run_harness("build", b"AB\nC", 1, 0)
         header = lines[0].split("|")
