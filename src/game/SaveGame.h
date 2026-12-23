@@ -24,6 +24,12 @@ struct OldPlayerData {
 };
 
 void ResetPlayer(bool bResetMissions, eResetPlayer resetType);
+#ifdef PIRATES_MODERN
+// Persistent UTF-8 names are kept separate from the byte-oriented legacy NameRecord strings.
+void ResetUtf8NamesFromLegacy();
+void UpdateUtf8PlayerNameFromLegacy();
+void UpdateUtf8PlayerShipNameFromLegacy(int shipIndex);
+#endif
 bool LoadOrSaveStrings(NameRecord* strings, int count);
 bool LoadOrSaveGameCore(int mode);
 String GetSaveFilePath(const char* saveName);
