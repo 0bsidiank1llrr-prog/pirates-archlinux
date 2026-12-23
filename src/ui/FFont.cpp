@@ -137,8 +137,8 @@ static FontGlyph* GetUnicodeGlyph(FFont* font, unsigned int codePoint) {
     return glyph != NULL ? glyph : font->GetGlyphCodePoint('?');
 }
 
-static bool UsesUtf8FontText(FFont* font, const char* text) {
-    if (font->m_unicodeFont) {
+bool FFont::UsesUtf8Text(const char* text) const {
+    if (m_unicodeFont) {
         return true;
     }
     if (text == NULL) {
@@ -1080,7 +1080,7 @@ void BuildFontText(FFont* font, NiPoint3 position, const char* text, int flags, 
     if (font == NULL || out == NULL || !font->IsLoaded()) {
         return;
     }
-    if (UsesUtf8FontText(font, text)) {
+    if (font->UsesUtf8Text(text)) {
         BuildUnicodeFontText(font, position, text, flags, out, append, colour);
         return;
     }
@@ -1187,7 +1187,7 @@ float MeasureText(FFont* font, const char* text, bool firstLineOnly) {
     if (font == NULL || !font->IsLoaded()) {
         return 0.0f;
     }
-    if (UsesUtf8FontText(font, text)) {
+    if (font->UsesUtf8Text(text)) {
         return MeasureUnicodeText(font, text, firstLineOnly);
     }
 #endif
@@ -1261,7 +1261,7 @@ float WrapText(FFont* font, float width, const char* text, char* out) {
         }
         return 0.0f;
     }
-    if (UsesUtf8FontText(font, text)) {
+    if (font->UsesUtf8Text(text)) {
         return WrapUnicodeText(font, width, text, out);
     }
 #endif
@@ -1484,7 +1484,7 @@ unsigned int FFont::CountGlyphs(const char* text) {
     if (!m_loaded) {
         return 0;
     }
-    if (UsesUtf8FontText(this, text)) {
+    if (UsesUtf8Text(text)) {
         return CountUnicodeGlyphs(this, text);
     }
 #endif
@@ -1518,7 +1518,7 @@ String FFont::VisibleCharacters(const char* text) {
     if (!m_loaded) {
         return String();
     }
-    if (UsesUtf8FontText(this, text)) {
+    if (UsesUtf8Text(text)) {
         return VisibleUnicodeCharacters(this, text);
     }
 #endif

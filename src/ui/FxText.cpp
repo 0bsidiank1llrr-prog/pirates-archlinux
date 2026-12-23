@@ -107,7 +107,7 @@ float FxText::GetTextWidth(int count) {
     m_text.Unlock();
     String prefix;
 #ifdef PIRATES_MODERN
-    if (m_pText->m_font->IsUnicodeFont() && count >= 0) {
+    if (m_pText->m_font->UsesUtf8Text(m_text.m_chars) && count >= 0) {
         const std::string_view text(m_text.m_chars != NULL ? m_text.m_chars : "");
         std::size_t byteOffset = 0;
         if (Utf8::ByteOffsetForCodePoint(text, static_cast<std::size_t>(count), byteOffset)) {
@@ -132,8 +132,8 @@ void FxText::SetColor(NiColorA color) {
     m_pText->SetColor(color);
     String visible = m_pText->m_font->VisibleCharacters(m_text.m_chars);
 #ifdef PIRATES_MODERN
-    if (m_pText->m_font->IsUnicodeFont()) {
-        // VisibleCharacters is UTF-8 for Unicode fonts: advance the quad index by scalar, not by byte.
+    if (m_pText->m_font->UsesUtf8Text(m_text.m_chars)) {
+        // VisibleCharacters is UTF-8 for UTF-8 text with either legacy or Unicode fonts.
         const std::string_view bytes(visible.m_chars != NULL ? visible.m_chars : "");
         std::size_t offset = 0;
         unsigned int quad = 0;
@@ -145,7 +145,7 @@ void FxText::SetColor(NiColorA color) {
                 codePoint = '?';
                 nextOffset = offset + 1;
             }
-            if (codePoint < 0x20 || codePoint == 0x7f) {
+            if ((codePoint < 0x20 || codePoint == 0x7f) && quad < m_pText->m_quadCount) {
                 m_pText->SetQuadColor(quad, white);
             }
             ++quad;

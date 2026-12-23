@@ -102,6 +102,8 @@ public:
     bool IsUnicodeFont() const {
         return m_unicodeFont;
     }
+    // Whether this text uses Unicode code-point indexing with this font, including UTF-8 on legacy .fnt atlases.
+    bool UsesUtf8Text(const char* text) const;
     bool IsLoaded() const {
         return m_loaded;
     }

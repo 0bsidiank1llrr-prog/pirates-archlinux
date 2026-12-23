@@ -39,6 +39,14 @@ class FFont {
 public:
     bool unicode = true;
     bool IsUnicodeFont() const { return unicode; }
+    bool UsesUtf8Text(const char* text) const {
+        if (unicode) return true;
+        if (text == NULL) return false;
+        const std::string_view view(text);
+        bool hasMultibyte = false;
+        for (unsigned char byte : view) hasMultibyte = hasMultibyte || byte >= 0x80;
+        return hasMultibyte && Utf8::IsValid(view);
+    }
     String VisibleCharacters(const char* text) const { return String(text); }
 };
 
@@ -46,8 +54,11 @@ class FFontText {
 public:
     FFont* m_font = NULL;
     std::vector<unsigned int> whiteQuads;
+    unsigned int m_quadCount = 0;
+    bool outOfBounds = false;
     void SetColor(NiColorA) {}
     void SetQuadColor(unsigned int quad, NiColorA color) {
+        if (quad >= m_quadCount) { outOfBounds = true; return; }
         if (color.r == 1.0f && color.g == 1.0f && color.b == 1.0f && color.a == 1.0f) {
             whiteQuads.push_back(quad);
         }
@@ -70,12 +81,15 @@ __SET_COLOR__
 int main(int argc, char** argv) {
     if (argc != 2) return 2;
     FFont font;
+    font.unicode = false;
     FFontText drawn;
     drawn.m_font = &font;
+    drawn.m_quadCount = 5;
     FxText text;
     text.m_pText = &drawn;
     text.m_text.Set(argv[1]);
     text.SetColor(NiColorA(0.5f, 0.6f, 0.7f, 1.0f));
+    if (drawn.outOfBounds) return 3;
     for (size_t i = 0; i < drawn.whiteQuads.size(); ++i) {
         if (i != 0) std::putchar(',');
         std::printf("%u", drawn.whiteQuads[i]);
