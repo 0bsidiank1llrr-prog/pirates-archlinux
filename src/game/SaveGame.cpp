@@ -270,6 +270,27 @@ void UpdateUtf8PlayerShipNameFromLegacy(int shipIndex) {
     }
 }
 
+std::string GetUtf8PlayerShipName(int shipIndex) {
+    if (shipIndex < 0 || shipIndex >= FLEET_SIZE) return std::string();
+    EnsureUtf8NamesInitialized();
+    return s_utf8Names.playerShipNames[shipIndex];
+}
+
+void SetUtf8PlayerShipName(int shipIndex, const std::string& name) {
+    if (shipIndex < 0 || shipIndex >= FLEET_SIZE) return;
+    EnsureUtf8NamesInitialized();
+    s_utf8Names.playerShipNames[shipIndex] = name;
+    s_shipNameLegacySnapshots[shipIndex] = LegacyBytes(g_playerShipNames[shipIndex].text);
+}
+
+void MoveUtf8PlayerShipName(int fromIndex, int toIndex) {
+    if (fromIndex < 0 || fromIndex >= FLEET_SIZE || toIndex < 0 || toIndex >= FLEET_SIZE)
+        return;
+    EnsureUtf8NamesInitialized();
+    s_utf8Names.playerShipNames[toIndex] = s_utf8Names.playerShipNames[fromIndex];
+    s_shipNameLegacySnapshots[toIndex] = LegacyBytes(g_playerShipNames[toIndex].text);
+}
+
 static bool RemainingSaveBytes(unsigned int count) {
     const DWORD length = g_stream.GetLength();
     const DWORD position = g_stream.Seek(0, FILE_CURRENT);
