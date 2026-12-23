@@ -502,5 +502,184 @@ int main(int argc, char** argv) {
         self.assertEqual(self.run_driver("index", b"\x01\x02\x03\x04" * 2, 9), ["11"])
 
 
+
+
+class StringTableDynamicCatalogueTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        compiler = next((shutil.which(name) for name in ("c++", "g++", "clang++")
+                         if shutil.which(name)), None)
+        if compiler is None:
+            raise unittest.SkipTest("no C++ compiler available")
+
+        source = (ROOT / "src/core/StringTable.cpp").read_text(encoding="utf-8")
+        header = (ROOT / "src/core/StringTable.h").read_text(encoding="utf-8")
+        begin, end = source.find(BEGIN), source.find(END)
+        dynamic = extract_cpp_function(source, "static int LoadDynamicCatalogue(")
+        enum = re.search(r"enum eStringTableError\s*\{[^}]*\};", header)
+        if begin < 0 or end <= begin or not enum:
+            raise AssertionError("catalogue loader extraction markers not found")
+        prefix = r"""
+#include <cstddef>
+#include <cstdio>
+#include <cctype>
+#include <string>
+#include <unordered_map>
+#include <utility>
+#include <vector>
+using DWORD = unsigned int;
+""" + enum.group(0) + r"""
+static const int FM_Read = 0;
+static const int FF_None = 0;
+static const int FILE_STREAM_BUFFER_SIZE = 4096;
+static int _stricmp(const char* left, const char* right) {
+    while (*left && *right) {
+        int a = std::tolower(static_cast<unsigned char>(*left++));
+        int b = std::tolower(static_cast<unsigned char>(*right++));
+        if (a != b) return a - b;
+    }
+    return std::tolower(static_cast<unsigned char>(*left)) -
+           std::tolower(static_cast<unsigned char>(*right));
+}
+struct String {
+    const char* m_chars;
+};
+class AssetStream {
+public:
+    inline static std::unordered_map<std::string, std::string> files;
+    std::string data;
+    size_t position = 0;
+    int Open(const char* path, int, int, int) {
+        auto found = files.find(path);
+        if (found == files.end()) return -1;
+        data = found->second;
+        position = 0;
+        return 0;
+    }
+    DWORD GetLength() const { return static_cast<DWORD>(data.size()); }
+    DWORD Read(void* output, DWORD length) {
+        size_t count = std::min<size_t>(length, data.size() - position);
+        if (count) std::memcpy(output, data.data() + position, count);
+        position += count;
+        return static_cast<DWORD>(count);
+    }
+    void Close() {}
+};
+""" + source[begin:end] + "\n" + dynamic + r"""
+static int HexDigit(int c) {
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+    return -1;
+}
+static bool HexDecode(const std::string& line, std::string* out) {
+    if (line == "-") { out->clear(); return true; }
+    if (line.size() % 2) return false;
+    out->clear();
+    for (size_t i = 0; i < line.size(); i += 2) {
+        int hi = HexDigit((unsigned char)line[i]);
+        int lo = HexDigit((unsigned char)line[i + 1]);
+        if (hi < 0 || lo < 0) return false;
+        out->push_back((char)(hi * 16 + lo));
+    }
+    return true;
+}
+static std::vector<std::string> ReadLines() {
+    std::vector<std::string> lines;
+    std::string line;
+    int c;
+    while ((c = std::getchar()) != EOF) {
+        if (c == '\n') { lines.push_back(line); line.clear(); }
+        else if (c != '\r') line.push_back((char)c);
+    }
+    if (!line.empty()) lines.push_back(line);
+    return lines;
+}
+int main(int argc, char** argv) {
+    if (argc != 2) return 2;
+    std::vector<std::string> lines = ReadLines();
+    if (lines.size() != 2) return 3;
+    std::string staticData, dynamicData;
+    if (!HexDecode(lines[0], &staticData) || !HexDecode(lines[1], &dynamicData)) return 4;
+    std::unordered_map<unsigned int, std::string> translations;
+    int staticResult = LoadCatalogue(staticData, &translations);
+    String path = {argv[1]};
+    if (lines[1] != "-") {
+        std::string dynamicPath(path.m_chars);
+        size_t separator = dynamicPath.find_last_of("/\\");
+        size_t filename = separator == std::string::npos ? 0 : separator + 1;
+        dynamicPath.replace(filename, std::string::npos, "strings-dynamic.tsv");
+        AssetStream::files[dynamicPath] = dynamicData;
+    }
+    int dynamicResult = staticResult == STE_OK
+        ? LoadDynamicCatalogue(&path, &translations) : staticResult;
+    std::printf("%d\t%d\n", staticResult, dynamicResult);
+    for (const auto& entry : translations) {
+        std::printf("%08x\t", entry.first);
+        for (unsigned char ch : entry.second) std::printf("%02x", ch);
+        std::printf("\n");
+    }
+    return 0;
+}
+"""
+        harness = prefix
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        cpp = Path(cls.temp.name) / "dynamic_catalogue_harness.cpp"
+        cls.exe = Path(cls.temp.name) / "dynamic_catalogue_harness"
+        cpp.write_text(harness, encoding="utf-8")
+        result = subprocess.run(
+            [compiler, "-std=c++17", "-O1", "-w", str(cpp), "-o", str(cls.exe)],
+            capture_output=True, text=True, timeout=180
+        )
+        if result.returncode:
+            raise AssertionError("dynamic catalogue harness compilation failed:\n" + result.stderr)
+
+    def run_dynamic(self, dynamic, path="localization/ru/strings.tsv"):
+        static = "hash\ttranslation\n00000001\tStatic\n"
+        payload = (static.encode("utf-8").hex() + "\n" +
+                   (dynamic.encode("utf-8").hex() if dynamic is not None else "-") + "\n").encode("ascii")
+        result = subprocess.run(
+            [str(self.exe), path], input=payload, capture_output=True, timeout=30
+        )
+        self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", "replace"))
+        lines = result.stdout.decode("ascii").splitlines()
+        status = tuple(map(int, lines[0].split("\t")))
+        entries = {
+            int(key, 16): bytes.fromhex(value)
+            for key, value in (line.split("\t") for line in lines[1:])
+        }
+        return status, entries
+
+    def test_dynamic_catalogue_missing_file_is_ignored(self):
+        self.assertEqual(
+            self.run_dynamic(None),
+            ((0, 0), {1: b"Static"}),
+        )
+
+    def test_dynamic_catalogue_empty_file_is_bad_format(self):
+        self.assertEqual(
+            self.run_dynamic(""),
+            ((0, 13), {1: b"Static"}),
+        )
+
+    def test_dynamic_catalogue_merges_entries_and_rejects_duplicate_hash(self):
+        status, entries = self.run_dynamic("hash\ttranslation\n00000002\tDynamic\n")
+        self.assertEqual(status, (0, 0))
+        self.assertEqual(entries, {1: b"Static", 2: b"Dynamic"})
+
+        status, entries = self.run_dynamic("hash\ttranslation\n00000001\tCollision\n")
+        self.assertEqual(status, (0, 16))
+        self.assertEqual(entries, {1: b"Static"})
+
+    def test_dynamic_catalogue_only_applies_to_strings_tsv_basename(self):
+        status, entries = self.run_dynamic(
+            "hash\ttranslation\n00000002\tDynamic\n",
+            path="localization/ru/other.tsv",
+        )
+        self.assertEqual(status, (0, 0))
+        self.assertEqual(entries, {1: b"Static"})
+
+
 if __name__ == "__main__":
     unittest.main()
