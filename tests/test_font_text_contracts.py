@@ -674,7 +674,7 @@ class FFontRuntimeContractTests(unittest.TestCase):
             with self.subTest(sample=sample):
                 count, _width, _first, _height, visible = self.run_harness("metrics", raw)[0].split("\t")
                 self.assertEqual(int(count), expected)
-                self.assertEqual(bytes.fromhex(visible), expected_visible))
+                self.assertEqual(bytes.fromhex(visible), expected_visible)
 
     def test_invalid_utf8_is_counted_as_opaque_bytes_without_decoding(self):
         raw = bytes.fromhex("c0af80e282")
