@@ -170,7 +170,7 @@ int main() {
     char overLimit[64];
     memset(overLimit, 'X', sizeof(overLimit));
     int overLimitResult = snprintf(overLimit, sizeof(overLimit), "%.*s", 1048577, "x");
-    Check(overLimitResult == -1 && overLimit[0] == '\\0',
+    Check(overLimitResult == -1 && overLimit[0] == '\0',
           "formatting rejects precision above the documented one-MiB limit");
 
     memset(overLimit, 'X', sizeof(overLimit));
