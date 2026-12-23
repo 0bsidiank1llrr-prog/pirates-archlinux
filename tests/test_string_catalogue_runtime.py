@@ -373,7 +373,8 @@ class StringTableStblBinaryTests(unittest.TestCase):
         header = (ROOT / "src/core/StringTable.h").read_text(encoding="utf-8")
         enum = re.search(r"enum eStringTableError\s*\{[^}]*\};", header)
         magic = re.search(r"static const DWORD STRING_TABLE_MAGIC\s*=\s*[^;]+;", source)
-        if not enum or not magic:
+        key_size = re.search(r"static const unsigned int STRING_TABLE_KEY_HASH_SIZE\s*=\s*[^;]+;", source)
+        if not enum or not magic or not key_size:
             raise AssertionError("STBL constants or error enum not found")
         read_header = extract_cpp_function(source, "int StringTable::ReadHeader()")
         read_index = extract_cpp_function(source, "int StringTable::ReadIndex()")
@@ -385,7 +386,7 @@ class StringTableStblBinaryTests(unittest.TestCase):
 #include <map>
 #include <vector>
 using DWORD = unsigned int;
-""" + enum.group(0) + "\n" + magic.group(0) + r"""
+""" + enum.group(0) + "\n" + magic.group(0) + "\n" + key_size.group(0) + r"""
 class FileStream {
 public:
     bool open = false;
@@ -415,6 +416,8 @@ struct StringTable {
     unsigned int m_indexSize = 0;
     FileStream m_file;
     NiTMap<unsigned int, unsigned int>* m_keys = nullptr;
+    int ReadHeader();
+    int ReadIndex();
 };
 static std::vector<unsigned char> ReadAll() {
     std::vector<unsigned char> bytes;
