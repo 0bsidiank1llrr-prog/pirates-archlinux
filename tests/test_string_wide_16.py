@@ -19,6 +19,7 @@ typedef long long __int64;
 #include <cstdlib>
 #include <cstring>
 #include <cstdio>
+#include <string>
 #include <cstdarg>
 #include <cctype>
 #include <cwctype>
