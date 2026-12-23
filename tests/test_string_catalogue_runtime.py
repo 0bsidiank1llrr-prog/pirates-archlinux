@@ -83,6 +83,22 @@ int main(int argc, char** argv) {
         }
         return 0;
     }
+    if (mode == "merge") {
+        std::vector<std::string> lines = ReadLines();
+        if (lines.size() != 2) return 3;
+        std::string first, second;
+        if (!HexDecode(lines[0], &first) || !HexDecode(lines[1], &second)) return 4;
+        std::unordered_map<unsigned int, std::string> translations;
+        int firstResult = LoadCatalogue(first, &translations);
+        int secondResult = firstResult == STE_OK ? LoadCatalogue(second, &translations) : firstResult;
+        std::printf("%d\t%d\n", firstResult, secondResult);
+        for (const auto& entry : translations) {
+            std::printf("%08x\t", entry.first);
+            PrintHex(entry.second);
+            std::printf("\n");
+        }
+        return 0;
+    }
     if (mode == "catalogue") {
         std::unordered_map<unsigned int, std::string> translations;
         int result = LoadCatalogue(ReadAll(), &translations);
@@ -204,6 +220,55 @@ class StringCatalogueRuntimeTests(unittest.TestCase):
                     for line in output.splitlines()
                 ]
                 self.assertEqual(actual, expected)
+
+    def test_tsv_parser_preserves_empty_trailing_fields_and_literal_quotes(self):
+        cases = [
+            (b"a\t\n", [[b"a", b""]]),
+            (b"a\t", [[b"a", b""]]),
+            (b'a"b\tc\n', [[b'a"b', b'c']]),
+            (b'"a"tail\tb\n', [[b'atail', b'b']]),
+            (b"\xef\xbb\xbf", []),
+            (b"\xef\xbb\xbf\xef\xbb\xbfhash\n", [[b"\xef\xbb\xbfhash"]]),
+        ]
+        for data, expected in cases:
+            with self.subTest(data=data):
+                output = self.run_driver("tsv", data)
+                actual = None if output == "ERR\n" else [
+                    [bytes.fromhex(field) for field in line.split("\t")]
+                    for line in output.splitlines()
+                ]
+                self.assertEqual(actual, expected)
+
+    def test_catalogue_accepts_empty_translation_and_reordered_columns(self):
+        code, entries = self.catalogue(
+            "translation\tsource_encoding\thash\tsource\n\tcp1252\t0000002a\tEmpty\n"
+        )
+        self.assertEqual(code, self.errors["STE_OK"])
+        self.assertEqual(entries, {0x2A: b""})
+
+    def test_catalogue_merge_keeps_static_and_dynamic_hashes_unique(self):
+        static = "hash\ttranslation\n00000001\tStatic\n"
+        dynamic = "hash\ttranslation\n00000002\tDynamic\n"
+        payload = (static.encode("utf-8").hex() + "\n" +
+                   dynamic.encode("utf-8").hex() + "\n").encode("ascii")
+        lines = self.run_driver("merge", payload).splitlines()
+        first, second = map(int, lines[0].split("\t"))
+        self.assertEqual((first, second), (self.errors["STE_OK"], self.errors["STE_OK"]))
+        entries = {
+            int(key, 16): bytes.fromhex(value)
+            for key, value in (line.split("\t") for line in lines[1:])
+        }
+        self.assertEqual(entries, {1: b"Static", 2: b"Dynamic"})
+
+    def test_catalogue_merge_rejects_hash_collision_between_static_and_dynamic(self):
+        static = "hash\ttranslation\n00000001\tStatic\n"
+        dynamic = "hash\ttranslation\n00000001\tDynamic\n"
+        payload = (static.encode("utf-8").hex() + "\n" +
+                   dynamic.encode("utf-8").hex() + "\n").encode("ascii")
+        lines = self.run_driver("merge", payload).splitlines()
+        first, second = map(int, lines[0].split("\t"))
+        self.assertEqual(first, self.errors["STE_OK"])
+        self.assertEqual(second, self.errors["STE_DUPLICATE_HASH"])
 
     def test_hash_parser(self):
         cases = {
