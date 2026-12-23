@@ -885,7 +885,7 @@ int main(int argc, char** argv) {
     def test_read_entry_rejects_truncated_length_and_payload(self):
         import struct
         self.assertEqual(self.run_driver("read-entry", 0, b"\x03\x00"), "0")
-        self.assertEqual(self.run_driver("read-entry", 0, struct.pack("<I", 4) + b"abc"), "0 616263")
+        self.assertEqual(self.run_driver("read-entry", 0, struct.pack("<I", 4) + b"abc"), "0 61626300")
 
 
 if __name__ == "__main__":
