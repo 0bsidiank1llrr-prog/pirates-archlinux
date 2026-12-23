@@ -215,6 +215,8 @@ public:
 
     bool IsLoaded() const { return m_loaded; }
 
+    bool UsesUtf8Text(const char* text) const;
+
 __GET_GLYPH__
 
     FontGlyph* GetGlyphCodePoint(unsigned int codePoint) {
@@ -536,7 +538,7 @@ class FFontRuntimeContractTests(unittest.TestCase):
             "static bool DecodeNextFontCodePoint(",
             "static unsigned int UnicodeToLegacyFontSlot(unsigned int codePoint) {",
             "static FontGlyph* GetUnicodeGlyph(",
-            "static bool UsesUtf8FontText(FFont* font, const char* text) {",
+            "bool FFont::UsesUtf8Text(const char* text) const {",
             "static unsigned int CountUnicodeGlyphs(",
             "static String VisibleUnicodeCharacters(",
             "static float MeasureUnicodeText(",

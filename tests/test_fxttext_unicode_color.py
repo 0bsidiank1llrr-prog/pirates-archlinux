@@ -12,6 +12,7 @@ DRIVER = r"""
 #define PIRATES_MODERN 1
 #include <cctype>
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
 #include <string>
 #include <vector>
