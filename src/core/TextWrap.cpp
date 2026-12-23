@@ -8,6 +8,14 @@
 
 static const char s_ellipsis = '\x85';
 
+static void CopyToGameTextBuffer(const char* text) {
+    if (text == NULL) text = "";
+    size_t length = strlen(text);
+    if (length >= sizeof(g_strBuffer)) length = sizeof(g_strBuffer) - 1;
+    memmove(g_strBuffer, text, length);
+    g_strBuffer[length] = '\0';
+}
+
 int WordWrap(int width, int indent) {
     String text;
     String tail;
@@ -46,7 +54,7 @@ int WordWrap(int width, int indent) {
             *p = ' ';
         }
     }
-    strcpy(g_strBuffer, text.m_chars);
+    CopyToGameTextBuffer(text.m_chars);
     int lines;
     if (text.Length() == 0) {
         lines = 0;
@@ -64,12 +72,12 @@ bool TruncateTextToLine(int width) {
         if (newline >= 0 && newline <= width) {
             text = text.Left(newline);
             text.AppendChar(s_ellipsis);
-            strcpy(g_strBuffer, text.m_chars);
+            CopyToGameTextBuffer(text.m_chars);
             truncated = true;
         } else if (text.Length() > width) {
             text = text.Left(width - 1);
             text.AppendChar(s_ellipsis);
-            strcpy(g_strBuffer, text.m_chars);
+            CopyToGameTextBuffer(text.m_chars);
             truncated = true;
         }
     }
@@ -106,6 +114,6 @@ bool TruncateTextToWidth(int maxWidth, FFont* font) {
         text.Delete(text.Length() - 1, 1);
     }
     text.AppendChar(s_ellipsis);
-    strcpy(g_strBuffer, text.m_chars);
+    CopyToGameTextBuffer(text.m_chars);
     return true;
 }
