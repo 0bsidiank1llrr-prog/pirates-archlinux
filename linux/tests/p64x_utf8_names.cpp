@@ -1,12 +1,19 @@
 #include "core/P64xUtf8Names.h"
 
-#include <cassert>
+#include <cstdlib>
 #include <cstddef>
 #include <cstdint>
 #include <iostream>
 #include <span>
 #include <string>
 #include <vector>
+
+#define CHECK(condition) do { \
+    if (!(condition)) { \
+        std::cerr << "CHECK failed: " #condition << " at " << __FILE__ << ":" << __LINE__ << '\\n'; \
+        std::abort(); \
+    } \
+} while (false)
 
 namespace {
 using namespace P64xUtf8Names;
@@ -37,7 +44,7 @@ std::vector<std::size_t> EntryOffsets(const std::vector<std::uint8_t>& b) {
         result.push_back(p);
         p += 12 + Get32(b, p + 8);
     }
-    assert(p == b.size() - 4);
+    CHECK(p == b.size() - 4);
     return result;
 }
 NameSet Sample() {
@@ -56,10 +63,10 @@ void ExpectRejectUnchanged(const std::vector<std::uint8_t>& bytes) {
     out.player_name = "sentinel-player";
     out.city_names[17] = "sentinel-city";
     out.player_ship_names[4] = "sentinel-ship";
-    assert(!Decode(bytes, out));
-    assert(out.player_name == "sentinel-player");
-    assert(out.city_names[17] == "sentinel-city");
-    assert(out.player_ship_names[4] == "sentinel-ship");
+    CHECK(!Decode(bytes, out));
+    CHECK(out.player_name == "sentinel-player");
+    CHECK(out.city_names[17] == "sentinel-city");
+    CHECK(out.player_ship_names[4] == "sentinel-ship");
 }
 void ExpectRejectAfterMutation(const std::vector<std::uint8_t>& original,
                                const auto& mutation, bool repair_crc = true) {
@@ -73,93 +80,93 @@ void TestCrcAndRoundTrip() {
     constexpr char vector[] = "123456789";
     const auto crc = Crc32IsoHdlc(std::span<const std::uint8_t>(
         reinterpret_cast<const std::uint8_t*>(vector), 9));
-    assert(crc == 0xCBF43926u);
+    CHECK(crc == 0xCBF43926u);
 
     const NameSet source = Sample();
     std::vector<std::uint8_t> encoded;
-    assert(Encode(source, encoded));
-    assert(encoded.size() == 8 + RecordCount * 12 +
+    CHECK(Encode(source, encoded));
+    CHECK(encoded.size() == 8 + RecordCount * 12 +
            source.player_name.size() + source.city_names[0].size() +
            source.city_names[1].size() + source.city_names[2].size() +
            source.city_names[3].size() + source.city_names[4].size() +
            source.player_ship_names[0].size() + 4);
-    assert(Get16(encoded, 0) == SchemaVersion);
-    assert(Get16(encoded, 2) == EncodingUtf8);
-    assert(Get32(encoded, 4) == RecordCount);
+    CHECK(Get16(encoded, 0) == SchemaVersion);
+    CHECK(Get16(encoded, 2) == EncodingUtf8);
+    CHECK(Get32(encoded, 4) == RecordCount);
 
     const auto offsets = EntryOffsets(encoded);
-    assert(Get16(encoded, offsets[0]) == static_cast<std::uint16_t>(FieldId::PlayerName));
-    assert(Get32(encoded, offsets[0] + 4) == 0);
+    CHECK(Get16(encoded, offsets[0]) == static_cast<std::uint16_t>(FieldId::PlayerName));
+    CHECK(Get32(encoded, offsets[0] + 4) == 0);
     for (std::size_t i = 0; i < CityNameCount; ++i) {
-        assert(Get16(encoded, offsets[1 + i]) == static_cast<std::uint16_t>(FieldId::CityName));
-        assert(Get32(encoded, offsets[1 + i] + 4) == i);
+        CHECK(Get16(encoded, offsets[1 + i]) == static_cast<std::uint16_t>(FieldId::CityName));
+        CHECK(Get32(encoded, offsets[1 + i] + 4) == i);
     }
     for (std::size_t i = 0; i < PlayerShipNameCount; ++i) {
         const auto entry = offsets[1 + CityNameCount + i];
-        assert(Get16(encoded, entry) == static_cast<std::uint16_t>(FieldId::PlayerShipName));
-        assert(Get32(encoded, entry + 4) == i);
+        CHECK(Get16(encoded, entry) == static_cast<std::uint16_t>(FieldId::PlayerShipName));
+        CHECK(Get32(encoded, entry + 4) == i);
     }
 
     std::vector<std::uint8_t> encoded_again;
-    assert(Encode(source, encoded_again));
-    assert(encoded == encoded_again);
+    CHECK(Encode(source, encoded_again));
+    CHECK(encoded == encoded_again);
 
     NameSet decoded;
-    assert(Decode(encoded, decoded));
-    assert(decoded.player_name == source.player_name);
-    assert(decoded.city_names == source.city_names);
-    assert(decoded.player_ship_names == source.player_ship_names);
-    assert(decoded.city_names[2] == "e\xCC\x88");
+    CHECK(Decode(encoded, decoded));
+    CHECK(decoded.player_name == source.player_name);
+    CHECK(decoded.city_names == source.city_names);
+    CHECK(decoded.player_ship_names == source.player_ship_names);
+    CHECK(decoded.city_names[2] == "e\xCC\x88");
 }
 
 void TestEmptyAndMaximumBoundary() {
     NameSet empty;
     std::vector<std::uint8_t> bytes;
-    assert(Encode(empty, bytes));
+    CHECK(Encode(empty, bytes));
     NameSet decoded;
-    assert(Decode(bytes, decoded));
-    assert(decoded.player_name.empty());
+    CHECK(Decode(bytes, decoded));
+    CHECK(decoded.player_name.empty());
 
     NameSet maximum;
     maximum.player_name.assign(MaxNameBytes, 'a');
     for (auto& city : maximum.city_names) city.assign(MaxNameBytes, 'b');
     for (auto& ship : maximum.player_ship_names) ship.assign(MaxNameBytes, 'c');
-    assert(Encode(maximum, bytes));
-    assert(bytes.size() == 141944);
-    assert(bytes.size() <= MaxPayloadBytes);
-    assert(Decode(bytes, decoded));
+    CHECK(Encode(maximum, bytes));
+    CHECK(bytes.size() == 141944);
+    CHECK(bytes.size() <= MaxPayloadBytes);
+    CHECK(Decode(bytes, decoded));
 
     maximum.city_names[127].push_back('x');
     const auto previous = bytes;
-    assert(!Encode(maximum, bytes));
-    assert(bytes == previous);
+    CHECK(!Encode(maximum, bytes));
+    CHECK(bytes == previous);
 }
 
 void TestEncodeRejectsInvalidNames() {
     NameSet n;
     std::vector<std::uint8_t> out{1, 2, 3};
     n.player_name.assign(1025, 'x');
-    assert(!Encode(n, out) && out == std::vector<std::uint8_t>({1, 2, 3}));
+    CHECK(!Encode(n, out) && out == std::vector<std::uint8_t>({1, 2, 3}));
     n.player_name = std::string("a\0b", 3);
-    assert(!Encode(n, out));
+    CHECK(!Encode(n, out));
     n.player_name = "\xEF\xBB\xBFname"; // UTF-8 BOM is not part of schema text
-    assert(!Encode(n, out));
+    CHECK(!Encode(n, out));
     n.player_name = std::string("\xC0\xAF", 2); // overlong slash
-    assert(!Encode(n, out));
+    CHECK(!Encode(n, out));
     n.player_name = std::string("\x80", 1); // stray continuation
-    assert(!Encode(n, out));
+    CHECK(!Encode(n, out));
     n.player_name = std::string("\xE2\x28\xA1", 3); // invalid continuation
-    assert(!Encode(n, out));
+    CHECK(!Encode(n, out));
     n.player_name = std::string("\xED\xA0\x80", 3); // surrogate U+D800
-    assert(!Encode(n, out));
+    CHECK(!Encode(n, out));
     n.player_name = std::string("\xF4\x90\x80\x80", 4); // > U+10FFFF
-    assert(!Encode(n, out));
+    CHECK(!Encode(n, out));
 }
 
 void TestHeaderAndEntryValidation() {
     NameSet n = Sample();
     std::vector<std::uint8_t> good;
-    assert(Encode(n, good));
+    CHECK(Encode(n, good));
     const auto offsets = EntryOffsets(good);
 
     ExpectRejectAfterMutation(good, [](auto& b) { Put16(b, 0, 2); });
@@ -187,7 +194,7 @@ void TestTextValidationAndBounds() {
     NameSet n = Sample();
     n.player_name = "AB";
     std::vector<std::uint8_t> good;
-    assert(Encode(n, good));
+    CHECK(Encode(n, good));
     const auto offsets = EntryOffsets(good);
     const std::size_t text = offsets[0] + 12;
 
