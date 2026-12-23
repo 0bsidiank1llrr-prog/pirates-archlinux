@@ -1,0 +1,24 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??I@YA?AW4eShipFlags@@W40@0@Z		unclaimed						
+??S@YA?AW4eShipFlags@@W40@@Z		unclaimed						
+??U@YA?AW4eShipFlags@@W40@0@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?ChooseSailingDirection@@YAHHHHHHH@Z	750c0	match	0.457	432/447			~-g_ships+14 ~-g_ships+66 ~-g_ships+68 ~-g_ships+6a ~-g_ships+6c ~-g_ships+6e ~-g_ships+70 ~-g_ships+72 ~-g_ships+76 ~-g_ships+78 ~-g_ships+7a ~-g_ships+7c ~-g_ships+7e ~-g_ships+80 ~-g_ships+82 ~-g_ships+86 ~-g_ships+88 ~-g_ships+8a ~-g_ships+8c ~-g_ships+8e ~-g_ships+90 ~-g_ships+92 ~+g_ships	
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DirectionToHeading@@YAHH@Z		unclaimed						
+?GetCityNearShip@@YAHH@Z	5b5d0	match	0.677	126/128		~-0x3 ~+0x0 ~+0x4		
+?GetRoughDistanceFromComponents@@YAHHH@Z		unclaimed						
+?RecordShipPath@@YAXHHHHHH@Z	74f10	open	0.469	118/125		-0x22e ~+0x0 ~+0x6a	~-g_ships+68 ~-g_ships+6a ~-g_ships+78 ~+g_ships	
+?SendShipToNearestPort@@YAXH@Z	5b740	match	0.667	13/8				

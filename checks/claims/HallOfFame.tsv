@@ -1,0 +1,9 @@
+?ComputeChampionRecord@@YAXPAUChampionRecord@@@Z	544e0
+?AddChampion@@YAXPBUChampionRecord@@PBUNameRecord@@@Z	547d0
+?ClearChampions@@YAXXZ	54a30
+?GetRetirementPortraitPath@@YA?AV?$BasicString@D@@H@Z	56990
+?CreateRankModel@@YAPAVSceneModel@@H@Z	56b20
+?FormatRetirementText@@YAXUChampionRecord@@@Z	56dd0
+?GetDaughterIconPath@@YA?AV?$BasicString@D@@H@Z	57100
+?ShowHallOfChampions@@YAXXZ	54af0	
+?ShowCredits@@YAXXZ	55ca0	

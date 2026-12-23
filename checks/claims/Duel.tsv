@@ -1,0 +1,4 @@
+?GetDuelViewDeckPos@@YAHXZ	1a280
+?GetDuelOpponentModel@@YA?AV?$BasicString@D@@HHHHH_N@Z	1a300
+?LoadDuelStage@@YAXHPAV?$NiPointer@VSceneModel@@@@PAD1@Z	1a9f0
+?Duel@@YAPAUDuelOutcome@@HPAU1@HHHHHW4eVillain@@HPAVSceneModel@@PAUDuelOptions@@@Z	1b1d0	complete (session 4); open on what the compile cannot reproduce: WaitCursor / Reflection / NiPointer / String constructors and destructors and the vector iterators out of line in the original, PopScreenState, MeasureTextScaled, AudioManager::Resume and TurnOffWorldLights inline in ours

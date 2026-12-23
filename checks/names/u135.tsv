@@ -1,0 +1,12 @@
+133b70	func	_MSS_auto_cleanup	library (mss.lib): atexit(AIL_shutdown) and 0; mss.h's AIL_startup macro calls it (u132's 12d880)	FUN_00533b70
+133d10	func	?Update@NiAVObject@@QAEXM_N@Z	engine: UpdateDownwardPass (+0x48), then the parent's UpdateUpwardPass (+0x80, one slot later than the SDK's)	NiAVObject::Update
+133d50	func	?AttachParent@NiAVObject@@IAEXPAVNiNode@@@Z	engine: detaches from the old parent (DetachChild, +0x74 = SDK +0x70 shifted) and sets m_pkParent	FUN_00533d50
+133e70	func	?CullShow@NiAVObject@@IAEXPAVNiCamera@@@Z	engine: unless app-culled, Display (+0x60) when the camera has no planes or CullAgainstPlanes passes; restores the camera's plane state	FUN_00533e70
+1340b0	func	?UpdateDownwardPass@NiAVObject@@MAEXM_N@Z	engine: UpdateObjectControllers if asked, UpdateWorldData (+0x6c), UpdateWorldBound (+0x68); also slot 19, the added UpdateDownwardPassVisible (docs/engine_changes.md 1)	FUN_005340b0
+1340e0	func	?UpdateSelectedDownwardPass@NiAVObject@@MAEXM@Z	engine: UpdateObjectControllers(t, selective property flag bit 3), world data and bound when flag bit 2	FUN_005340e0
+134120	func	?UpdateRigidDownwardPass@NiAVObject@@MAEXM@Z	engine: UpdateObjectControllers(t, true)	FUN_00534120
+134130	func	?UpdateProperties@NiAVObject@@QAEXXZ	engine (named in u010's rows too)	FUN_00534130
+134350	func	?UpdateEffects@NiAVObject@@QAEXXZ	engine (named in u010's rows too)	FUN_00534350
+134a70	func	??_GNiAVObject@@UAEPAXI@Z	engine: ~NiAVObject (134040) and operator delete	FUN_00534a70
+135350	func	NiTListBase (pointer list base) scalar deleting destructor	engine template: the list base's deleting destructor (vtable 2c07c8), one copy for all pointer lists	FUN_00535350
+135370	func	NiTPointerList scalar deleting destructor	engine template: a pointer list's deleting destructor (vtable 2c07d4: RemoveAll 1edba0, base vtable 2c07c8), one copy for all pointer lists	FUN_00535370

@@ -1,0 +1,6 @@
+#rva	kind	name	evidence	old name
+b6de0	func	??4SaveSlotInfo@@QAEAAU0@ABU0@@Z	body: this EBX, source on the stack: copies the bool and two ints and assigns the five Strings (Assign inlined); the implicit assignment, callers b6070 / b6f60 (slots[i] = ReadSaveSlot(i))	FUN_004b6de0
+b6f60	func	RunSaveGamePage	body: 16 slots read with b5d90, "Save" title, "Empty Slot" lines (slot 15 shown by name even when empty), SaveGame(name, "pauseMenuBG.dds", true) on a slot	FUN_004b6f60
+b7c70	func	RunSailsAndFlagsPage	body: "Change Sails and Flags": pause menu buttons 15..20 (SailLeft .. SailAccept), three thumbnails per row from the custom sail / flag lists, a sloop clone showing the choice, accept stores g_customSailName / g_customFlagName; caller b4760 row 18	FUN_004b7c70
+bf530	func	FindBaseTextureProperty	body: depth first over the NiNode children, the texturing property (type 8) whose base map is a NiSourceTexture and whose node name matches (bf440); caller b7c70 with "flag_*"	FUN_004bf530
+bf5e0	func	FindDecalTextureProperty	body: as bf530 for the first decal map (maps[6]); caller b7c70 with "ship_sail_emblem_lrg*"	FUN_004bf5e0

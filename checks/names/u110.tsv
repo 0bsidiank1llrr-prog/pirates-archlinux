@@ -1,0 +1,57 @@
+f8110	func	?DetectEncoding@TextFileStream@@QAEXXZ	body; TextFileStream member since 2026-11-13 (was TextFile_DetectEncoding)	FUN_004f8110
+f8250	func	?LoadText@TextFileStream@@QAEXXZ	body; TextFileStream member since 2026-11-13 (was TextFile_LoadText)	FUN_004f8250
+f83a0	func	TextFileStream::Seek	body; vtable 2f5814 slot 7	FUN_004f83a0
+f8460	func	?ReadLineNarrow@TextFileStream@@QAEHPAV?$BasicString@D@@@Z	body; TextFileStream member since 2026-11-13 (was TextFile_ReadLineNarrow)	FUN_004f8460
+f84d0	func	?ReadLine@TextFileStream@@QAEHPAV?$BasicString@D@@@Z	body; TextFileStream member since 2026-11-13 (was TextFile_ReadLine)	FUN_004f84d0
+f85e0	func	?ReadLineWide@TextFileStream@@QAEHPAV?$BasicString@G@@@Z	body; TextFileStream member since 2026-11-13 (was TextFile_ReadLineWide)	FUN_004f85e0
+f8700	func	TextFileStream::Read	body; vtable 2f5814 slot 8	FUN_004f8700
+f87c0	func	?WriteLine@TextFileStream@@QAEHPAV?$BasicString@D@@@Z	body; TextFileStream member since 2026-11-13 (was TextFile_WriteLine)	FUN_004f87c0
+f8830	func	?WriteNarrowLine@TextFileStream@@QAEHPAV?$BasicString@D@@@Z	body; TextFileStream member since 2026-11-13 (was TextFile_WriteNarrowLine)	FUN_004f8830
+f8880	func	?WriteWideLine@TextFileStream@@QAEHPAV?$BasicString@G@@@Z	body; TextFileStream member since 2026-11-13 (was TextFile_WriteWideLine)	FUN_004f8880
+f88d0	func	TextFileStream::Write	body; vtable 2f5814 slot 9	FUN_004f88d0
+f8900	func	?ReadCharNarrow@TextFileStream@@QAE_NPAD@Z	body; TextFileStream member since 2026-11-13 (was TextFile_ReadCharNarrow)	FUN_004f8900
+f8980	func	?ReadChar@TextFileStream@@QAE_NPAD@Z	body; TextFileStream member since 2026-11-13 (was TextFile_ReadChar)	FUN_004f8980
+f8a00	func	?ReadWideChar@TextFileStream@@QAE_NPAG@Z	body; TextFileStream member since 2026-11-13 (was TextFile_ReadWideChar)	FUN_004f8a00
+f8a90	func	?UnreadChar@TextFileStream@@QAEXD@Z	body (guess); TextFileStream member since 2026-11-13 (was TextFile_UnreadChar)	FUN_004f8a90
+f8b80	func	OutputRemarkStringF	body	FUN_004f8b80
+f8bc0	func	OutputRemarkToDebugger	body; default of g_remarkWriter	OutputDebugString
+f8bd0	func	OutputMainRemarksF	group string "MAIN"	OutputRemarksF2
+f8c10	func	SetRemarkGroupLevel	body	FUN_004f8c10
+f8c70	func	RemarkGroupNameMatches	body	FUN_004f8c70
+f8cf0	func	ParseRemarkOptions	body (/R options)	FUN_004f8cf0
+f8dc0	func	RegisterRemarkGroup	string "Adding remark group"	FUN_004f8dc0
+f8e40	proto	OutputRemarksVF	bool (const char* group, int level, const char* format, va_list)	OutputRemarksVF
+f8f10	proto	OutputIniParserRemarksF	bool (int level, const char* format, ...); level in EAX	OutputIniParserRemarksF
+f8f50	func	IniFile_Destroy	body	FUN_004f8f50
+f8fa0	func	?Load@IniFile@@QAE_NPBD@Z	string ".pse"	FUN_004f8fa0
+f9230	func	?Parse@IniFile@@QAE_NPBD@Z	body	FUN_004f9230
+f96a0	func	?SetGroup@IniFile@@QAE_NPBD@Z	string "Group key set to"	FUN_004f96a0
+f9710	func	?AddGroup@IniFile@@QAE_NPBD@Z	body	FUN_004f9710
+f9790	func	?GetInt@IniFile@@QAE_NPBDPAH@Z	string	FUN_004f9790
+f9820	func	?GetFloat@IniFile@@QAE_NPBDPAM@Z	string	FUN_004f9820
+f98b0	func	?GetText@IniFile@@QAE_NPBDPAD@Z	string	FUN_004f98b0
+f9950	func	?GetString@IniFile@@QAE_NPBDPAV?$BasicString@D@@@Z	string	FUN_004f9950
+f9a30	func	?SetInt@IniFile@@QAE_NPBDPBH@Z	body	FUN_004f9a30
+f9ac0	func	?SetFloat@IniFile@@QAE_NPBDPBM@Z	body; pemf note	FUN_004f9ac0
+f9b60	func	?SetString@IniFile@@QAE_NPBD0@Z	body	FUN_004f9b60
+f9c00	func	?PutInt@IniFile@@QAE_NPBDPBH@Z	body	FUN_004f9c00
+f9cb0	func	?PutFloat@IniFile@@QAE_NPBDPBM@Z	body	FUN_004f9cb0
+f9d60	func	?PutString@IniFile@@QAE_NPBD0@Z	body	FUN_004f9d60
+f9e10	func	?Save@IniFile@@QAE_NPBD_N@Z	body	FUN_004f9e10
+fa4d0	func	TempFile::~TempFile	DeleteFileA, GetTempFileNameA	FUN_004fa4d0
+fa550	func	TempFile scalar deleting dtor	body	FUN_004fa550
+fa570	func	TempFile::TempFile	GetTempFileNameA "fxs"	FUN_004fa570
+fa610	func	IniGroup_Destroy	body	FUN_004fa610
+f8060	func	CompareVariableNamesDescending	body (qsort callback; not written)	PtFuncCompare
+3264d4	data	g_remarkWriter	called with (text, level)	OutputRemarkString
+3264d8	data	g_mainRemarkGroup	points at "MAIN"	PTR_DAT_007264d8
+3264dc	data	g_remarkGroupCount	body	INT_007264dc
+3264e0	data	g_remarkGroups	body; 32 entries	PTR_DAT_007264e0
+326564	data	g_iniParserRemarkGroup	points at "IniParser"	PTR_s_IniParser_00726564
+4cace8	data	g_remarkLevels	body; 2 bits per group	LONGLONG_008cace8
+4cacf0	data	g_bOutputRemarks	corpus name	g_bOutputRemarks
+4cad08	data	g_tempFileCount	body (guess)	DAT_008cad08
+310694	data	g_stringTableVtbl	f7ed0/f7f80	PTR_FUN_00710694
+3106a4	data	g_stringCacheSlotArrayVtbl	f7fe0	PTR_FUN_007106a4
+310678	data	g_intMapVtbl	f7fe0	PTR_FUN_00710678
+76050	proto	FUN_00476050	String (const String* source, int count): Left; registers ESI=dest EDI=src ECX=count; rva 76050	FUN_00476050

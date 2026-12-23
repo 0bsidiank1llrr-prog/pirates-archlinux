@@ -1,0 +1,25 @@
+#rva	kind	name	evidence	old name
+4cacbc	data	?g_pTerrainShaders@@3PAV?$NiTPointerList@PAVNiShader@@@@A	eee00 makes it (vtable 71037c) and adds NSBShaderLib's TTerrain_2B..10B; eeff0 deletes them	DAT_008cacbc
+4cad40	data	?g_pFixedFunctionRenderMode@@3PAVLandscapeRenderMode@@A	ee430 makes it (vtable 70fdd0); LoadLandscape's render mode 0	DAT_008cad40
+4cad48	data	?g_pShaderRenderMode@@3PAVLandscapeRenderMode@@A	ee3c0 makes it (vtable 70fd44); render mode 2	DAT_008cad48
+4cad50	data	?g_pTerrainShaderChoice@@3PAVTerrainShaderChoice@@A	eee00 makes the _UC variant; efcf0 / 11cf40 the base when NULL	PTR_008cad50
+4cad54	data	?g_pCurrentTerrainShaderChoice@@3PAVTerrainShaderChoice@@A	efcf0 stores g_pTerrainShaderChoice into it before making the geometry	DAT_008cad54
+1c8680	func	?RegisterPackingFunction@NiD3DShaderDeclaration@@SAP6AIAAVPackingParameters@1@@ZW4ShaderParameterType@1@IP6AI0@Z@Z	engine (change 8): the SDK header's declaration; eee00's four calls	FUN_005c8680
+3275e8	data	?m_RTTI@NiTexturingProperty@@2VNiRTTI@@B	engine: NiTexturingProperty's type record (efcf0's DynamicCast)	NiTexturingProperty_RTTI
+118960	func	??0FLandscapeCell@@QAE@PAVFLandscape@@IIII@Z	base cell ctor (vtable 711fbc): landscape in EAX, width ECX, height EDX, x / y pushed; copies the landscape's sizes and scales	FUN_00518960
+11ccf0	func	??0ShaderCell@@QAE@PAVFLandscape@@IIII@Z	the shader cell's ctor (vtable 712860), 0x90 bytes; ee3f0 / edac0	FUN_0051ccf0
+11cd90	func	??1ShaderCell@@UAE@XZ	the shader cell's dtor; edb20 calls it before delete	FUN_0051cd90
+11aef0	func	??1FixedFunctionCell@@UAE@XZ	the fixed-function cell's dtor (vtable 712790); edbe0 calls it before delete	FUN_0051aef0
+edfd0	func	?GetNode@FLandscapeCell@@QBEPAVNiNode@@XZ	cell in EAX: NiDynamicCast(NiNode, +8); inline in efcf0, out of line for 1129a0, 112a90, 112b00, 117320, 11ce10, 125410	FUN_004edfd0
+11bfc0	func	?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBVNiPoint3@@PAVFLandscape@@@@QBE_NPBVNiPoint3@@AAPAVFLandscape@@@Z	NiTMapBase::GetAt, one copy for all 4-byte maps; ef100's lookup	map_strint_lookup
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBVNiPoint3@@PAVFLandscape@@@@QAEXPBVNiPoint3@@PAVFLandscape@@@Z	NiTMapBase::SetAt, one copy for all 4-byte maps; efcc0	FUN_00524e90
+f5670	func	?SetSize@?$NiTArray@PAM@@QAEXI@Z	NiTArray<T*>::SetSize, one copy for pointer arrays; ee9c0's layers	struct2_resize
+f5670	func	?SetSize@?$NiTArray@PAX@@QAEXI@Z	the same; the fixed-function cell's array at +0x54 (ee460)	struct2_resize
+e6420	func	?RemoveAll@?$NiTMapBase@V?$DFALL@G@@EG@@QAEXXZ	NiTMapBase::RemoveAll, one copy for the byte-keyed maps; ee9c0's channel map	stringint_map_clear
+effc0	func	?SetAt@?$NiTMapBase@V?$DFALL@G@@EG@@QAEXEG@Z	NiTMapBase::SetAt, one copy for the byte-keyed maps (key in BL); ee9c0	FUN_004effc0
+f0040	func	?GetAt@?$NiTMapBase@V?$DFALL@G@@EG@@QBE_NEAAG@Z	NiTMapBase::GetAt for the byte-keyed map with a 2-byte value (+6 of the item); out-of-line copy for 11d6c0, inline in ee9c0	FUN_004f0040
+ee4d0	func	?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiAVObject@@@@@@QAEXXZ	engine template: NiTListBase::RemoveAll (list in EAX, at +8 of the canopy pool); ~LandscapeManager's inline ~CanopyPool	FUN_004ee4d0
+eff80	func	??_G?$NiTPointerMap@PBVNiPoint3@@PAVFLandscape@@@@UAEPAXI@Z	g_pLandscapeByVertices's deleting dtor (vtable 710388 slot 0)	FUN_004eff80
+fd880	func	?AddFirstEmpty@?$NiTArray@PAVFLandscape@@@@QAEIABQAVFLandscape@@@Z	NiTArray<T*>::AddFirstEmpty, one copy for pointer arrays; ee360	struct2_4C3730
+115c30	func	?GetStreamController@FLandscapeStreamController@@SAPAV1@XZ	u103's name; ee510	FUN_00515c30
+115cb0	func	?Update@FLandscapeStreamController@@QAE_NPBVNiPoint3@@@Z	u103's name (one streaming pass; position in EAX, NULL here); ee510	FUN_00515cb0

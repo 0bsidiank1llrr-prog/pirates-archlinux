@@ -1,0 +1,16 @@
+a96a0	func	??0LandGroundDecals@@QAE@XZ	body: this in EDX; zeroes m_textures, the cell layers, offsets and locks; per layer size 100, span 100, resolution 5, tiles 1 x 1; caller 3a240 after new 0x4c80	FUN_004a96a0
+a9770	func	??1LandGroundDecals@@QAE@XZ	body: this in EBX; detaches each layer from its parent (NiNode::DetachChild), then releases m_textures; caller 3a350 before operator delete	FUN_004a9770
+a97f0	func	?Build@LandGroundDecals@@QAEXXZ	body: this in EAX; per layer a QuadMeshBuilder (strips) of the cell grid, a NiTriStrips per unlocked cell joined into one (1017e0), texturing / material / alpha / zbuffer / vertex colour properties, "LBGridL%d", attached to 4e9ffc	FUN_004a97f0
+aa230	func	?ShowLayers@LandGroundDecals@@QAEX_N@Z	body: this in EDX, show in BL; each layer app-culled unless show and not m_layerHidden; caller u023's Esc (after the pause menu)	FUN_004aa230
+aa340	func	?SetCell@LandGroundDecals@@QAEXGGG_NM@Z	body: this in ESI, layer in EDI; flips the cell's layer bit unless locked, the layer's material alpha 1 / 0 and the cell's strip vertices' colour alpha, MarkAsChanged(COLOR_MASK)	FUN_004aa340
+aa460	func	?SetLayerTexture@LandGroundDecals@@QAEXGPBD@Z	body: this, layer, path on the stack; LoadTexture into m_textures, and onto the layer's texturing property when the mesh exists	FUN_004aa460
+aa560	func	?MakeCellPositions@LandGroundDecals@@QAEXGGGPAPAVNiPoint3@@0@Z	body: this in ESI, layer in BX; n x n positions over the cell (size percent, offset) on GetGroundHeight, normals from m_groundNormal; new[]	FUN_004aa560
+aa7b0	func	?MakeCellUVs@LandGroundDecals@@QAEXGGGPAPAVNiPoint2@@@Z	body: this in ESI, layer in EDI; the cell's tile of the texture less the border (1 - span) / 2, stored in reverse order; new[]	FUN_004aa7b0
+aa950	func	?SetUpLandGround@@YAXXZ	body: the six lb_*.dds textures, tree shadow size 150, cell locks from g_landTerrain and the ground height, Build, every move / attack square on then off, the target and grid layers hidden; caller SetUpLandBattle	FUN_004aa950
+10bf50	func	?AddQuad@QuadMeshBuilder@@QAEXPBG_N@Z	body (read for u075): builder in EAX, four corner indices in ECX, a bool on the stack; remaps the corners and appends a list's two triangles or continues the strip	FUN_0050bf50
+10c1d0	func	?Create@QuadMeshBuilder@@UAEPAVNiTriBasedGeom@@GPBVNiPoint3@@0PBVNiPoint2@@GH@Z	body (read for u075): vtable 31169c slot 0; copies the used vertices and makes a NiTriShape (type 0) or NiTriStrips (type 1)	FUN_0050c1d0
+10be00	func	??0QuadMeshBuilder@@QAE@GIH@Z	compiler: out-of-line copy of the inline constructor (render/FShadowManager.h); body (read for u075): this in ESI, vertex count in AX, triangles in ECX, type on the stack; inline in a97f0	FUN_0050be00
+10bef0	func	??1QuadMeshBuilder@@QAE@XZ	compiler: out-of-line copy of the inline destructor (render/FShadowManager.h); body (read for u075): this in ESI; delete[] of the four arrays; inline in a97f0	FUN_0050bef0
+aad20	func	?SetBaseFilterMode@NiTexturingProperty@@QAEXW4FilterMode@1@@Z	engine: NiTexturingProperty::SetBaseFilterMode compiled into the game band (this in EDI, mode in EBX); makes the base map if there is none	FUN_004aad20
+31169c	data	??_7QuadMeshBuilder@@6B@	a97f0 stores it inline at the builder's +0; one slot (10c1d0)	
+4ca984	data	g_pLandGround	body: 3a240 news it, 3a350 deletes it	PTR_008ca984

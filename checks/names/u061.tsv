@@ -1,0 +1,80 @@
+#rva	kind	name	evidence	old name
+89360	func	OrbitCamera	body: target minus distance split by two angles, then FUN_004ad0c0 (camera translate, Y/Z/X rotation, fov); callers pass the camera target and heading (SailingRender: g_sailingCameraHeading)	FUN_00489360
+893d0	func	OrbitCameraAlt	body: OrbitCamera through FUN_004ad3d0; only Duel calls it	FUN_004893d0
+89440	func	StepTurnRate	body: accelerate / decelerate toward the target difference, clamp, signed result; guards add it to their heading	FUN_00489440
+894d0	func	GenerateSneakMap	body: fills the 48x48 map with 4, carves the outside edges, 2x2 blocks on a 3-grid, streets, mansion and tavern rings; u063 calls it before placing guards	FUN_004894d0
+89940	func	FloodSneakMap	body: recursive 4-way fill over non-0/non-4 cells, marking 4c5a98, optional distance limit and distance store	FUN_00489940
+899f0	func	UpdateSneakTownspeople	body: 128 records of 0x38 with a model type, partner pairing, walk / chat / stand	FUN_004899f0
+89e70	func	UpdateSneakPlayerAndGuards	body: slot 0 reads the Sneak input map (move / turn axes, shift to run), slots 1-31 patrol, see, chase and arrest; alert and exit marker	FUN_00489e70
+bc160	func	GetAnimationKeyTimeMs	body: SceneModel (ECX), animation (EAX), key name (EDI, 0 at every call here); FUN_004ba7c0 * 1000, or m_duration * 1000 for animation -1	FUN_004bc160
+4c06bc	data	g_sneakNearestGuardDistance	body: reset to 0xffff after the player's update, minimum of the guards' rough distances, copied to 4c06c0 at the end	INT_008c06bc
+4c06c0	data	g_sneakLastNearestGuardDistance	body: last update's nearest guard; a far guard is only moved when this is over 2000	INT_008c06c0
+4c06c4	data	g_sneakPlayerCellY	body: (player y + 500) / 1000	INT_008c06c4
+4c06c8	data	g_sneakPlayerCellX	body: (player x + 500) / 1000	INT_008c06c8
+4c06cc	data	g_sneakAlert	body: +200 (to 700) when a guard sees the player, counts down; 99999 once caught; u063 sends the player to prison above 1000	INT_008c06cc
+4c06d0	data	g_sneakSpottedTime	body: 100 when a guard sees the player, counts down by one per update	INT_008c06d0
+4c06d8	data	g_sneakTownspeople	body: 128 x 0x38 records walked by 899f0 and drawn by u064 with the model 4c2c40[type]	INT_008c06d8
+4c22d8	data	g_sneakAnimPlayerCaughtLoop	body: follows 4c22dc once it has played (player model)	INT_008c22d8
+4c22dc	data	g_sneakAnimPlayerCaught	body: the player's animation while the caught counter runs	INT_008c22dc
+4c22e0	data	g_sneakAnimGuardArrest	body: a guard with flag 0x400 plays it, then it + 1	INT_008c22e0
+4c22e4	data	g_sneakAnimGuardKnockedOut	body: a guard with flag 0x20; value 401, not an animation of the guard model	INT_008c22e4
+4c22e8	data	g_sneakAnimGuardRun	body: the moving animation when the guard or the town is alerted, else 32609c	INT_008c22e8
+4c22ec	data	g_sneakAnimGuardSpot	body: followed by the run once played, while the guard is alerted; u064 sets it	INT_008c22ec
+4c22f0	data	g_sneakAnimGuardTurnLeftAlert	body (u064): in place of g_sneakAnimGuardTurnLeft for a guard on alert, suspicious or with the town alerted, as LookAlert for Look	INT_008c22f0
+4c22f4	data	g_sneakAnimGuardTurnRightAlert	body (u064): in place of g_sneakAnimGuardTurnRight, the same way	INT_008c22f4
+4c22f8	data	g_sneakAnimGuardTurnLeft	body: direction + 6 when it ends	INT_008c22f8
+4c22fc	data	g_sneakAnimGuardTurnRight	body: direction + 2 when it ends	INT_008c22fc
+4c2300	data	g_sneakAnimGuardLookAlert	body: played instead of 4c2304 by a suspicious guard	INT_008c2300
+4c2304	data	g_sneakAnimGuardLook	body: a guard stopping at a crossing, or hearing the player behind it	INT_008c2304
+4c2308	data	g_sneakAnimGuardComeTo	body: a knocked-out guard found by another; value 402, not an animation of the guard model	INT_008c2308
+4c230c	data	g_sneakAnimPlayerStalk	body (u064): played forward on the player while g_sneakStalking and g_sneakStalkSwing counts up, back as it counts down	INT_008c230c
+4c2310	data	g_sneakAnimPlayerKnockOut	body: the player's animation while knocking a guard out (flag 0x10)	INT_008c2310
+4c2314	data	g_sneakAnimPlayerBack	body: move axis below -0.5 (flags 0x202)	INT_008c2314
+4c2318	data	g_sneakAnimPlayerWalk	body: move axis above 0.5	INT_008c2318
+4c231c	data	g_sneakAnimPlayerTurnLeft	body: +6 to the heading when it ends	INT_008c231c
+4c2320	data	g_sneakAnimPlayerTurnRight	body: +2 to the heading when it ends	INT_008c2320
+4c2324	data	g_sneakAnimPlayerStand	body: no input; the idle animations take over from it	INT_008c2324
+4c2328	data	g_sneakAnimPlayerRun	body: shift or gamepad buttons 14 / 15 with the move axis	INT_008c2328
+4c23b0	data	g_sneakIdleEndLength	u063: length of the player's animation 4; body: idle end window	INT_008c23b0
+4c23b4	data	g_sneakIdleLoopLength	u063: length of animation 21; body: idle loop modulus	INT_008c23b4
+4c23b8	data	g_sneakIdleStartLength	u063: length of animation 3; body: idle start	INT_008c23b8
+4c23bc	data	g_sneakIdleTime	body: +30 per update, -1500 when moving	INT_008c23bc
+4c23c0	data	g_sneakActors	body: 32 x 0x44, slot 0 read as the player, slots 1-31 as guards	DAT_008c23c0
+4c2c40	data	g_sneakTownspersonModels	body: 899f0 and u064 index it by a townsperson's type	DAT_008c2c40
+4c2c70	data	g_sneakGuardModels	u063: the guard .kfm by nation in [0], FUN_004bb500 copies in [1..31]; body: durations from [0]	DAT_008c2c70
+4c2cf0	data	g_sneakPlayerModel	u063: pc_sneak_base.kfm / pc_sneak_rags.kfm	INT_008c2cf0
+4c2cf4	data	g_sneakFloodLimit	body: -1 for a plain fill (u063), 99 on alert	INT_008c2cf4
+4c2cf8	data	g_sneakExitMarkerFade	body: 0..100 in steps of 4	INT_008c2cf8
+4c2cfc	data	g_sneakExitMarkerY	body: takes the exit cell when faded out	INT_008c2cfc
+4c2d00	data	g_sneakExitMarkerX	body: as above	INT_008c2d00
+4c2d04	data	g_sneakCaughtTime	body: 1 when a guard arrests the player, counts up; alert 99999 past 100	INT_008c2d04
+4c2d08	data	g_sneakShownExitY	body: the exit last compared	INT_008c2d08
+4c2d0c	data	g_sneakShownExitX	body: as above	INT_008c2d0c
+4c2d10	data	g_sneakExitY	body: nearest outside cell on a street line; u063 ends the game there	INT_008c2d10
+4c2d14	data	g_sneakExitX	body: as above	INT_008c2d14
+4c2d18	data	g_sneakMansionCellY	body: 19; u063: the Governor's mansion check uses (22, 19), escape from prison starts there	INT_008c2d18
+4c2d1c	data	g_sneakMansionCellX	body: 22	INT_008c2d1c
+4c2d20	data	g_sneakTavernCellY	body: 30; u063: "arrive at the tavern" at (27, 30)	INT_008c2d20
+4c2d24	data	g_sneakTavernCellX	body: 27	INT_008c2d24
+4c2d28	data	g_sneakFrame	body: & 7, & 15, > 100, written into the patrol cost as a time stamp; u063 starts it at 10	INT_008c2d28
+4c2d30	data	g_sneakCameraDistance	u063 4000, u064 12000; body 14000 while hiding	INT_008c2d30
+4c2d98	data	g_sneakPatrolCost	body: int 48x48; guards take the neighbour of least value and stamp it with the frame; flood distances on alert; 99999 hiding places (u064)	DAT_008c2d98
+4c5198	data	g_sneakCrowd	body: bit 0 per townsperson's cell, blocks sight with g_sneakVariant; u064 uses it for torch flicker otherwise	DAT_008c5198
+4c5a98	data	g_sneakReached	body: FloodSneakMap's visited marks; u063 places guards only on marked cells	DAT_008c5a98
+4c63a0	data	g_sneakMap	body: 48x48 cells 0 outside, 1 street, 4 building	DAT_008c63a0
+4c6ca0	data	g_sneakHideHeading	body: direction << 29 toward the street from the hiding place	INT_008c6ca0
+4c6ca4	data	g_sneakHideCellY	body: hiding place cell	INT_008c6ca4
+4c6ca8	data	g_sneakHideCellX	body: hiding place cell	INT_008c6ca8
+4c78b0	data	g_sneakAlertMusic	body: 1 during an alert, 2 or 0 after (FUN_004a49c0); u063 clears it	INT_008c78b0
+4cab10	data	g_sneakCameraYaw	body: 0x80000000 hidden, swings back to 0 while coming out; u064 adds it to the camera heading	INT_008cab10
+4cab1c	data	g_sneakStalking	body: set when the player faces a guard's back within 3000, player then walks 21 / animates 60; u064 camera	INT_008cab1c
+4cab20	data	g_sneakUnused	body: only cleared, by GenerateSneakMap; no other use in u061-u064	DAT_008cab20
+4cab24	data	g_sneakExitMarkerFadeStep	body: +-4 or 0	INT_008cab24
+4cab28	data	g_sneakStalkSwing	u064: stepped by 50 toward 0 with g_sneakStalking; body: cleared by GenerateSneakMap	INT_008cab28
+326094	data	g_sneakAnimPlayerHide	body: entering a 99999 cell (initial value 40)	INT_00726094
+326098	data	g_sneakAnimPlayerUnhide	body: moving while hidden (initial 41)	INT_00726098
+32609c	data	g_sneakAnimGuardWalk	body: guard patrol animation (initial 4; u063 sets 4 or 21)	INT_0072609c
+	type	SneakActor	body: 0x44 records at 4c23c0
+	type	SneakTownsperson	body: 0x38 records at 4c06d8
+	field	SneakActor.guardHeading	body: +0x3c, the heading StepTurnRate turns
+	field	SneakActor.homeX	body: +0x14, set from x when a guard sets off or stops; meaning not settled

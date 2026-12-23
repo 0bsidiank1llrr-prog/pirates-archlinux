@@ -1,0 +1,50 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiPointer@VNiKFMTool@@@@QAE@PAVNiKFMTool@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VSceneModel@@@@QAE@PAVSceneModel@@@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiRefObject@@QAE@XZ		unclaimed						
+??0SceneModel@@QAE@PBDIPAVNiNode@@HHHHIHHHH@Z		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiKFMTool@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModel@@@@QAE@XZ		unclaimed						
+??1NiRefObject@@UAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??I@YA?AW4eCityFlags@@W40@0@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_GNiRefObject@@UAEPAXI@Z		unclaimed						
+??_GSceneModel@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?CreateBartenderModel@@YAPAVSceneModel@@HH@Z	82830	inlined	0.507	146/154	+FUN_004baa30	~+0x0		
+?CreateButlerModel@@YAPAVSceneModel@@H@Z	826a0	match	0.559	125/122				
+?CreateCrewModel@@YAPAVSceneModel@@HHH@Z	82a00	match	0.421	236/234		~-0x0		
+?CreateCrewmanModel@@YAPAVSceneModel@@HHIPAH00HPAVNiNode@@@Z	81560	match	0.251	947/962				
+?CreateGovernorModel@@YAPAVSceneModel@@HHPBD@Z	82200	match	0.563	172/162				
+?CreateGovernorPropsModel@@YAPAVSceneModel@@H@Z	820e0	open	0.438	88/90		+0xfffffff8		
+?CreateMayorModel@@YAPAVSceneModel@@HH@Z	823f0	match	0.617	130/126				
+?CreateShipwrightModel@@YAPAVSceneModel@@HH@Z	82560	open	0.667	113/112		+0xfffffff8		
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?GetElapsedTimeMs@@YAIXZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?LightTavernCharacter@@YAXPAVSceneModel@@H0@Z	813f0	match	0.747	114/111				
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						

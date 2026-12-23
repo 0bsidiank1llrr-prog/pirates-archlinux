@@ -1,0 +1,10 @@
+# tools/assets/font_hires.py, in its own venv (build/fontvenv, Python 3.14):
+#   python -m venv build/fontvenv
+#   build/fontvenv/Scripts/python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+#   build/fontvenv/Scripts/python -m pip install -r tools/assets/font_requirements.txt
+numpy==2.5.4
+pillow==13.0.0
+scipy==1.18.1
+spandrel==0.4.2
+potracer==0.0.4
+fonttools==4.68.0

@@ -1,0 +1,22 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0MoveUpFunctor@@QAE@PBVNiRTTI@@I_N1@Z	e6480	match	vtable	?$NiTMapBase@V?$DFALL@_N@@PAVNiObject@@_N	PTR_FUN_0070f924	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@@@UAE@XZ	e6320	inlined	vtable	?$NiTListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@	PTR_FUN_0070f90c PTR_FUN_0070f918	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@@@UAE@XZ	e6320	inlined	small			low	-0(storedx3): via FUN_00522010
+??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@@@MAEPAXI@Z	e6290	identical	vtable	?$NiTListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@	PTR_FUN_0070f90c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_G?$NiTMap@PAVNiObject@@_N@@UAEPAXI@Z	e6360	match	vtable	?$NiTMapBase@V?$DFALL@_N@@PAVNiObject@@_N	PTR_FUN_0070f924	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_G?$NiTMapBase@V?$DFALL@_N@@PAVNiObject@@_N@@UAEPAXI@Z	e63e0	identical	vtable	?$NiTMapBase@V?$DFALL@_N@@PAVNiObject@@_N	PTR_FUN_0070f924	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_G?$NiTPointerList@PAVSceneFunctor@@@@UAEPAXI@Z	e6300	open	vtable	?$NiTListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_GMoveUpFunctor@@UAEPAXI@Z	e64f0	match	vtable	?$NiTMapBase@V?$DFALL@_N@@PAVNiObject@@_N SceneFunctor	PTR_FUN_0070f924 PTR_FUN_0070f95c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_GSceneFunctor@@UAEPAXI@Z	e6540	identical	vtable	SceneFunctor	PTR_FUN_0070f95c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_GSceneFunctorList@@UAEPAXI@Z	e4d00	open	vtable	?$NiTListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@ SceneFunctor	PTR_FUN_0070f95c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreateGeometry@WaterSparkle@@QAEXXZ	e59f0	match	small			low	3 2/3 (storedx2 | regarg,storedx2)
+?CreateGeometry@WaterSparkle@@QAEXXZ	e59f0	match	args			low	constant on one side only: ind+70#0 ours(*, *) orig(*, 1)
+?LoadWaterSparkleSettings@@YAXV?$BasicString@D@@@Z	e4660	open	vtable		PTR_FUN_0070f924	low	also stored by FUN_004e6480
+?LoadWaterSparkleSettings@@YAXV?$BasicString@D@@@Z	e4660	open	vtable		PTR_FUN_007108ac	low	also stored by FUN_004f8f50
+?LoadWaterSparkleSettings@@YAXV?$BasicString@D@@@Z	e4660	open	vtable	?$NiTArray@PAUIniGroup@@ ?$NiTListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@ ?$NiTMapBase@V?$DFALL@_N@@PAVNiObject@@_N ?$NiTPointerList@PAVSceneFunctor@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneFunctor@@ ParticleSystemFunctor SceneFunctor	PTR_FUN_0070f918 PTR_FUN_0070f95c PTR_FUN_0070f968	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?LoadWaterSparkleSettings@@YAXV?$BasicString@D@@@Z	e4660	open	small			low	0 33/23 (comparedx22,pushedx8,storedx3 | comparedx12,pushedx4,regargx4,storedx3)
+?SetActive@WaterSparkle@@QAEX_N@Z	e4f70	match	float			low	width (4 float, 8 double): 4.294967e+09 ours 4/8, original 8
+?SetColor@WaterSparkle@@QAEXVNiColor@@@Z	e52c0	match	float			low	counts ours/original: 0 6/9
+?SetEmittance@@YAXPAVNiAVObject@@ABQBVNiColor@@@Z	e6150	inlined+	vtable	NiVertexColorProperty		low	also stored by NiVertexColorProperty
+?SetEmittance@@YAXPAVNiAVObject@@ABQBVNiColor@@@Z	e6150	inlined+	small			low	0 13/2 (comparedx9,storedx4 | storedx2); +1(stored): ours inlines NiVertexColorProperty
+?Update@WaterSparkle@@QAEXM@Z	e55f0	match	args			low	constant on one side only: ind+70#0 ours(*, *, *) orig(*, 1)

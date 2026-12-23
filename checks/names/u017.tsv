@@ -1,0 +1,76 @@
+2c130	func	OutputMenuRemarksF	IDA name; the "Menu" remarks group (325400)	OutputMenuRemarksF
+2c170	func	FilterInputMessage	IDA name; keyboard and mouse messages from the window procedure's relay d3e00	FilterInputMessage
+2c4b0	func	GetElapsedTimeMs	body: function-local static timeGetTime() at first call, returns timeGetTime() minus it	FUN_0042c4b0
+2c4e0	func	WaitForKey	body: GetRawInput until a key or the timeout (ms, unsigned), Sleep(10) between, then drains the input (pvp: wait-for-a-key)	FN_WAITKEY
+2c590	func	AddClickRegionSized	body: appends id, x, y, x + width, y + height to the click region table (pemf: click-region add)	FUN_0042c590
+2c5e0	func	HasClickRegion	body: whether the table holds the id (pemf: click-region find)	FUN_0042c5e0
+2c610	func	RemoveClickRegion	body: removes the region with the id, shifting the five arrays (pemf: click-region remove)	FUN_0042c610
+2c6f0	func	HitTestClickRegions	body: id of the first region holding (x in ESI, y in EDX), -1 (pemf: click-region hit-test)	FUN_0042c6f0
+2c750	func	IsInputType	body: both non-NULL and _stricmp equal; GetGamepadKey's last five tests	FUN_0042c750
+2c770	func	GetShellGamepadKey	body: GetGamepadKey's "Shell" map	FUN_0042c770
+2c880	func	GetMenuGamepadKey	body: GetGamepadKey's "Menu" map	FUN_0042c880
+2ca40	func	GetMapGamepadKey	body: GetGamepadKey's "Map" map	FUN_0042ca40
+2cb80	func	GetDanceGamepadKey	body: GetGamepadKey's "Dance" map	FUN_0042cb80
+2cc60	func	GetSailGamepadKey	body: GetGamepadKey's "Sail" map; also moves the cursor with the right stick and zooms with the triggers	FUN_0042cc60
+2ceb0	func	GetBattleGamepadKey	body: GetGamepadKey's "Battle" map	FUN_0042ceb0
+2cf90	func	GetFightGamepadKey	body: GetGamepadKey's "Fight" map	FUN_0042cf90
+2d120	func	GetDuelGamepadKey	body: GetGamepadKey's "Duel" map	FUN_0042d120
+2d270	func	GetSneakGamepadKey	body: GetGamepadKey's "Sneak" map	FUN_0042d270
+2d320	func	GetGamepadKey	body: polls the pads again on a second read in one timer tick, then the key map named by the input type	FUN_0042d320
+2d460	func	IsInputActive	body: GetInputAxis(key in ECX, type in EAX) != 0	FUN_0042d460
+2d490	func	GetBoundKey	body: g_gameKeyToBoundKey lookup of "<type>_<key>", VkKeyScanA below 0x100, & 0xff	FUN_0042d490
+2d500	func	GetInputAxis	body: 0x186 / 0x187 the arrow keys, keypad regions or left stick as axes; keys and channels as 0 / 1 (pvp: steering input)	UnkGetGamepadInput
+2d890	func	ShowKeyHistory	body: at Menu remarks detail level, a ring of the last 20 gamepad keys drawn as hex at (20, 20)	FUN_0042d890
+2d9a0	func	UpdateFreeCamera	body: arrow keys and mouse buttons move 4e8f7c and turn 4cabc8 along g_pCamera's rotation columns	FUN_0042d9a0
+2dc20	func	IsSpaceOrNul	IDA name (isSpaceOrNul)	isSpaceOrNul
+2dc50	func	ParseKeyName	body: KeyMap.ini key names: a printable character, "space", "numN", "keyN"	FUN_0042dc50
+2dd40	func	LoadKeyMaps	string "KeyMap.ini": writes it to the user directory from KeyMap<suffix>.ini when missing, then loads it	FUN_0042dd40
+2df80	func	LoadKeyMapFile	body: makes g_boundKeyToGameKey / g_gameKeyToBoundKey (NiTStringMap<int>(61)) and fills them from the ini file's groups	FUN_0042df80
+2e440	func	GetInput	body: GetRawInput then the g_boundKeyToGameKey lookup of "<type>_<key>"	GetInputWithMap1
+2e4a0	func	DrawDebugTextF	body: _vsnprintf to 250, DrawHudText at size 100, left	FUN_0042e4a0
+2e4f0	func	DrawDebugStats	strings "Fps %5.1f", "Tex used = ...", "2D = %d ...", "Mem %dMb"	FUN_0042e4f0
+2e730	func	PlayMenuSound	wave-3 name (u049); a switch over 15 interface sounds	FUN_0042e730
+314b0	func	GamepadButtonFired	body: channel pressed since the last read, or held with its repeat time passed (then moved on by 3260d0)	FUN_004314b0
+46bb60	data	g_clickRegionY1	body: compared with y in the hit test, y + height in the add	DAT_0086bb60
+46bcf0	data	g_clickRegionX1	corpus name	kRegionX1
+46be80	data	g_clickRegionY0	body: compared with y in the hit test	DAT_0086be80
+46c010	data	g_clickRegionX0	corpus name	kRegionX0
+46c1a0	data	g_clickRegionIds	corpus name	kRegionId
+46c330	data	g_clickRegionCount	corpus name	kRegionN
+4dc30c	data	g_cursorX	corpus name	kCursorX
+4dc310	data	g_cursorY	u003's name	PTR_008dc310
+46c33c	data	s_mouseDownX	body: x of the last mouse button change, in 640-wide units	INT_0086c33c
+46c340	data	s_mouseDownY	body: as s_mouseDownX for y	INT_0086c340
+46c344	data	s_mouseClick	body: the button (1, 2, 4) of the last button down, cleared by GetRawInput	INT_0086c344
+46c348	data	s_mouseButtons	body: g_mouseDown at the last button change	INT_0086c348
+46c34c	data	s_mouseShift	body: HIBYTE(GetAsyncKeyState(VK_SHIFT)) at the last button change	INT_0086c34c
+46c350	data	s_mouseCtrl	body: HIBYTE(GetAsyncKeyState(VK_CONTROL)) at the last button change	INT_0086c350
+46c354	data	g_clickX	body: GetRawInput's copy of s_mouseDownX	INT_0086c354
+46c358	data	g_clickY	body: GetRawInput's copy of s_mouseDownY	INT_0086c358
+46c35c	data	g_clickButton	corpus name; GetRawInput's copy of s_mouseClick	MOUSE_MODE
+46c360	data	g_mouseButtons	body: GetRawInput's copy of s_mouseButtons (u076 calls it g_mouseModeAux)	INT_0086c360
+46c364	data	g_clickShift	body: GetRawInput's copy of s_mouseShift	INT_0086c364
+46c368	data	g_clickCtrl	body: GetRawInput's copy of s_mouseCtrl	INT_0086c368
+4ed5b4	data	s_bForceEscape	body: when set every input message becomes Esc; nothing in the image writes it	CHAR_00h_008ed5b4
+4ed59c	data	s_gamepadReadTick	body: per pad, g_inputLogTimerCounter at its last read (5 ints up to g_mouseDown)	DAT_008ed59c
+4ee1d4	data	s_keyHistory	body: ring of the last 20 gamepad keys	DAT_008ee1d4
+4ed598	data	s_keyHistoryEnd	body: s_keyHistory's write position	INT_008ed598
+4ed594	data	s_freeCameraLastX	body: g_cursorX at the last UpdateFreeCamera	INT_008ed594
+4ed590	data	s_freeCameraLastY	body: g_cursorY at the last UpdateFreeCamera	INT_008ed590
+4cabc8	data	g_freeCameraAngles	body: += half the cursor move times 2^32/360; u077 reads [0..2] as y, z, x rotations	INT_008cabc8
+4e8f7c	data	g_freeCameraPosition	body: moved along g_pCamera's rotation columns; u077 stores it as the camera translation	FLOAT_008e8f7c
+327084	data	s_numpadKeys	body: indexed by the digit of a "numN" key name ('0' folded into the address: 326fc4)	DAT_00727080
+325400	data	g_menuRemarkGroup	points at "Menu"	PTR_DAT_00725400
+326b3e	data	g_bAppSuspended	body: GetRawInput waits for messages while set; FilterInputMessage refuses input	CHAR_00h_00726b3e
+4cab30	data	g_pAdvancedLighting	body: given Data\AdvancedLighting.ini, GLOBAL by Ctrl+A	PTR_008cab30
+4ca4e0	data	g_pBackgroundStream	other units: the NiStream of the background loads (BackgroundLoadPoll / Finish)	INT_008ca4e0
+4c9e00	data	g_buildVersion	body: drawn by Ctrl+V's debug line	s__008c9e00
+4c8274	data	g_menuRefusedSound	body: PlayMenuSound(14) plays sound 0x38 on it	DAT_008c8274
+4c9de4	data	g_pScreenShot	FUN_004d5860 ("ScreenShot", "PiratesScreenShot"); u093 calls its slot 1 after Print Screen	PTR_008c9de4
+4ecd78	data	g_audioSystem	u068's name; slot 6 IsInitialised, slot 7 the voice counts of Ctrl+S	INT_008ecd78
+3260d0	data	g_gamepadRepeatIntervalMs	body: added to a held channel's repeat time when it fires	INT_007260d0
+1459b0	func	?GetTexturePalette@NiStream@@QBEPAVNiTexturePalette@@XZ	identification: returns this+0x194; other callers pass it to NiStream::SetTexturePalette	FUN_005459b0
+11bfc0	func	?GetAt@?$NiTMapBase@V?$DFALL@H@@PBDH@@QBE_NPBDAAH@Z	identification: NiTMapBase::GetAt (one body for all instantiations)	map_strint_lookup
+124e90	func	?SetAt@?$NiTMapBase@V?$DFALL@H@@PBDH@@QAEXPBDH@Z	identification: NiTMapBase::SetAt (one body for all instantiations)	FUN_00524e90
+4ed618	data	?s_startTime@?1??GetElapsedTimeMs@@YAIXZ@4KA	body: GetElapsedTimeMs's local static	g_lastSystemTicksMs
+4ed61c	data	?$S3@?1??GetElapsedTimeMs@@YAIXZ@4IA	body: the guard of GetElapsedTimeMs's local static	g_bLastSystemTicksMsInitialized

@@ -1,0 +1,702 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The reconstructed game sources: one project, one tree (src/), two ways to build it. The shape is the as2 project's.
+
+  By default this builds with the installed toolset and modern flags (C++ latest, /permissive-, LTCG), Win32 or x64,
+  for the game people run. /p:PiratesMatching=true builds Release|Win32 with the extracted VS .NET 2003 compiler
+  (cl 13.10.3077 / link 7.10.3077), the February 2003 Platform SDK, the DirectX Summer 2004 SDK and the Gamebryo 1.1.2
+  libraries: the original's toolchain and inputs, and the oracle while functions are transcribed. Its flags
+  (/O2 /GL /MD /GR-) are a starting guess, not yet measured against the game's code (NOTES.md).
+
+  The artifacts\ paths below repeat config.toml's [toolchain] entries; MSBuild cannot read that file.
+
+  In matching mode cl warns D9002 and link warns LNK4044 about switches the current MSBuild targets add; both tools
+  ignore what they do not know.
+-->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{B7A4D1E2-3C5F-4A68-9D20-71E6C8F2A3B1}</ProjectGuid>
+    <RootNamespace>pirates</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>$(DefaultPlatformToolset)</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(PiratesMatching)'!='true'">
+    <EnableUnitySupport>true</EnableUnitySupport>
+  </PropertyGroup>
+
+  <Import Project="$(MSBuildThisFileDirectory)pirates.configurations.props" />
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+
+  <PropertyGroup>
+    <!-- Matching and modern objects never share a folder. -->
+    <PiratesFlavor Condition="'$(PiratesMatching)'=='true'">Matching</PiratesFlavor>
+    <OutDir>$(ProjectDir)build\msbuild\$(Platform)\$(Configuration)$(PiratesFlavor)\</OutDir>
+    <IntDir>$(ProjectDir)build\msbuild\$(Platform)\$(Configuration)$(PiratesFlavor)\obj\</IntDir>
+    <!-- The matching build is the original exe; the modern one gets its own name (a working name, not a decision). -->
+    <TargetName Condition="'$(PiratesMatching)'=='true'">Pirates!</TargetName>
+    <TargetName Condition="'$(PiratesMatching)'!='true' And '$(Platform)'=='x64'">pirates64</TargetName>
+    <TargetName Condition="'$(PiratesMatching)'!='true' And '$(Platform)'!='x64'">pirates32</TargetName>
+
+    <PiratesGamebryo>$(ProjectDir)artifacts\extracted\gamebryo_1.1.2_eval\SDK\Win32\</PiratesGamebryo>
+    <PiratesDxSdk>$(ProjectDir)artifacts\extracted\dxsdk_sum2004\x\</PiratesDxSdk>
+    <PiratesMiles>$(ProjectDir)milessrc\</PiratesMiles>
+  </PropertyGroup>
+
+  <!-- Running: the exe stays in OutDir and runs with the game directory as its working directory. PiratesGameDir comes
+       from the untracked pirates.user.props (copy pirates.user.props.example). -->
+  <Import Project="$(MSBuildThisFileDirectory)pirates.user.props" Condition="Exists('$(MSBuildThisFileDirectory)pirates.user.props')" />
+  <PropertyGroup Condition="'$(PiratesGameDir)'!=''">
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+    <LocalDebuggerWorkingDirectory>$(PiratesGameDir)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+
+  <!-- Matching: the extracted VS .NET 2003 in place of the installed toolset, with INCLUDE and LIB in
+       tools/toolchain/vc71.py's order. Common7\IDE holds mspdb71.dll and msobj71.dll (/GL needs the latter). -->
+  <PropertyGroup Condition="'$(PiratesMatching)'=='true'">
+    <PiratesVs2003>$(ProjectDir)artifacts\toolchain\vs2003\</PiratesVs2003>
+    <PiratesPsdk>$(ProjectDir)artifacts\extracted\psdk_feb2003_core\common\</PiratesPsdk>
+    <!-- First on PATH: cl.exe / link.exe stand-ins that turn MSBuild's UTF-16 response files into the ANSI ones these
+         tools read, then run the real tool (tools\toolchain\vc71shim.cs; the PiratesVc71Shim target builds it). -->
+    <PiratesShimDir>$(ProjectDir)build\vc71shim\</PiratesShimDir>
+    <ExecutablePath>$(PiratesShimDir);$(PiratesVs2003)Vc7\bin;$(PiratesVs2003)Common7\IDE;$(ExecutablePath)</ExecutablePath>
+    <IncludePath>$(PiratesGamebryo)Include;$(PiratesDxSdk)Include;$(PiratesVs2003)Vc7\include;$(PiratesPsdk)include;$(PiratesMiles)include</IncludePath>
+    <LibraryPath>$(PiratesGamebryo)Lib\VC71\ReleaseLib;$(PiratesDxSdk)Lib;$(PiratesVs2003)Vc7\lib;$(PiratesPsdk)Lib;$(PiratesMiles)lib</LibraryPath>
+    <GenerateManifest>false</GenerateManifest>
+  </PropertyGroup>
+  <!-- Modern: a different set of libraries, because the original's exist only for x86 and VC7.1.
+         engine  Gamebryo 1.2.2 built from source with the installed compiler (tools/gamebryo/port.py: prepare,
+                 build, props; build\gamebryo\gamebryo.props says where the headers and libraries are)
+         D3DX    Microsoft's redistributable d3dx9_43 (third_party\d3dx9), headers and import libraries
+         Miles   9.3 (third_party\miles-9.3)
+         Bink    the med2 project's binkw64 / binkw32 with their header (third_party\bink)
+       All checked in, with the engine's source (third_party\gamebryo-1.2.2\source): a clone builds on its own.
+       The installed SDK comes first, so its d3d9.h and windows.h win. -->
+  <Import Project="$(ProjectDir)build\gamebryo\gamebryo.props" Condition="'$(PiratesMatching)'!='true' And Exists('$(ProjectDir)build\gamebryo\gamebryo.props')" />
+  <PropertyGroup Condition="'$(PiratesMatching)'!='true'">
+    <PiratesArch Condition="'$(Platform)'=='x64'">x64</PiratesArch>
+    <PiratesArch Condition="'$(Platform)'!='x64'">x86</PiratesArch>
+    <PiratesMilesArch Condition="'$(Platform)'=='x64'">win64</PiratesMilesArch>
+    <PiratesMilesArch Condition="'$(Platform)'!='x64'">win32</PiratesMilesArch>
+    <PiratesMilesLib Condition="'$(Platform)'=='x64'">mss64.lib</PiratesMilesLib>
+    <PiratesMilesLib Condition="'$(Platform)'!='x64'">mss32.lib</PiratesMilesLib>
+    <PiratesD3dx>$(ProjectDir)third_party\d3dx9\build\native\</PiratesD3dx>
+    <PiratesMiles9>$(ProjectDir)third_party\miles-9.3\</PiratesMiles9>
+    <PiratesBink>$(ProjectDir)third_party\bink\</PiratesBink>
+    <PiratesBinkLib Condition="'$(Platform)'=='x64'">binkw64.lib</PiratesBinkLib>
+    <PiratesBinkLib Condition="'$(Platform)'!='x64'">binkw32.lib</PiratesBinkLib>
+    <!-- x64: Direct3D 9 is imported from d3d9x64.dll (DXVK's x64 d3d9.dll, renamed, so the 32-bit original in the same
+         folder keeps loading the system d3d9): an import library made from third_party\d3d9x64\d3d9x64.def by the
+         PiratesD3d9x64Lib target, in place of the SDK's d3d9.lib. Win32 keeps d3d9.lib. -->
+    <PiratesDxvk>$(ProjectDir)third_party\dxvk\</PiratesDxvk>
+    <PiratesD3d9Lib Condition="'$(Platform)'=='x64'">$(IntDir)d3d9x64.lib</PiratesD3d9Lib>
+    <PiratesD3d9Lib Condition="'$(Platform)'!='x64'">d3d9.lib</PiratesD3d9Lib>
+    <!-- SDL3 (checked in at third_party\SDL3, the release's VC development package without the PDBs, the test
+         library and arm64): the gamepads (platform/Gamepad.cpp). -->
+    <PiratesSdl3>$(ProjectDir)third_party\SDL3\</PiratesSdl3>
+    <PiratesBits Condition="'$(Platform)'=='x64'">64</PiratesBits>
+    <PiratesBits Condition="'$(Platform)'!='x64'">32</PiratesBits>
+    <!-- The game code's floating-point model (/p:PiratesFpModel=Precise for a measurement build): Fast contracts
+         a * b + c into FMA under AVX2, which the original's x87 never does (NOTES.md 2026-11-13). -->
+    <PiratesFpModel Condition="'$(PiratesFpModel)'==''">Fast</PiratesFpModel>
+    <!-- External: the game's warning level does not apply to the libraries' headers. -->
+    <ExternalIncludePath>$(ExternalIncludePath);$(PiratesGamebryo122Include);$(PiratesD3dx)include;$(PiratesMiles9)include;$(PiratesBink)include;$(PiratesSdl3)include</ExternalIncludePath>
+    <LibraryPath>$(LibraryPath);$(PiratesGamebryo122Lib)$(PiratesArch);$(PiratesD3dx)release\lib\$(PiratesArch);$(PiratesMiles9)lib\$(PiratesMilesArch);$(PiratesBink)lib\$(PiratesArch);$(PiratesSdl3)lib\$(PiratesArch)</LibraryPath>
+  </PropertyGroup>
+
+  <!-- Both modes. -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <Optimization>MaxSpeed</Optimization>
+      <RuntimeTypeInfo>false</RuntimeTypeInfo>
+      <PreprocessorDefinitions>$(PiratesConfigDefine);WIN32;_WINDOWS;_DX9;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <!-- Modern (default). PIRATES_BUGFIX (fixes) and PIRATES_MODERN (new behaviour) mark what is not the original's
+       (STYLE.md); the matching build and the gate never define them. -->
+  <ItemDefinitionGroup Condition="'$(PiratesMatching)'!='true'">
+    <!-- $(IntDir)generated\build_version.h: the build id ("<date>-<commit>", as the release archive is named) and the
+         version texts, for src/res/pirates.rc and the crash reports (tools/modern/stamp_version.ps1, the as2
+         project's git_version.h step). Rewritten only when it changes. -->
+    <PreBuildEvent>
+      <Command>powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\modern\stamp_version.ps1" -Out "$(IntDir)generated\build_version.h" -ExeName "$(TargetName)$(TargetExt)" -Bits $(PiratesBits)</Command>
+      <Message>Checking build_version.h</Message>
+    </PreBuildEvent>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>$(IntDir)generated;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <!-- DPI awareness, the segment heap, the supported OS, long paths (pirates.manifest); asInvoker from the linker. -->
+    <Manifest>
+      <AdditionalManifestFiles>$(MSBuildThisFileDirectory)pirates.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>
+    </Manifest>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(IntDir)generated;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <!-- Strict conformance: the engine's headers are patched for it (port.patch qualifies the dependent-base
+           names in the container templates). The engine's own .cpp files are still built /permissive by port.py. -->
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalOptions>/Zc:__cplusplus /utf-8 /Gw /Ob3 /d1trimfile:"$(ProjectDir)\" %(AdditionalOptions)</AdditionalOptions>
+      <WarningLevel>Level4</WarningLevel>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <!-- as2's modern flag set (user, 2026-11-12: keep all of it; that it changes floating-point results and needs a
+           2013+ CPU is accepted). The game band has 9 C++ exception frames in about 2,500 functions (NOTES.md), so
+           exceptions off follows as2 here too. -->
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <FloatingPointModel>$(PiratesFpModel)</FloatingPointModel>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <ExceptionHandling>false</ExceptionHandling>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <SDLCheck>false</SDLCheck>
+      <ControlFlowGuard>false</ControlFlowGuard>
+      <OmitFramePointers>true</OmitFramePointers>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <StringPooling>true</StringPooling>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>PIRATES_BUGFIX;PIRATES_MODERN;_HAS_EXCEPTIONS=0;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <!-- Unity files of at most 32 sources, one directory each, built in parallel. File-scope static names must be
+           unique across translation units. -->
+      <MaxFilesInUnityFile>32</MaxFilesInUnityFile>
+      <CombineFilesOnlyFromTheSameFolder>true</CombineFilesOnlyFromTheSameFolder>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <LargeAddressAware>true</LargeAddressAware>
+      <!-- No ASLR (as2's setting): the image loads at its preferred base, so addresses in crash dumps, logs and
+           profiles are the same from run to run. -->
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <!-- /HIGHENTROPYVA exists only for x64: the x86 linker refuses the switch in either form (LNK1246). -->
+      <AdditionalOptions Condition="'$(Platform)' == 'x64'">/HIGHENTROPYVA:NO /CETCOMPAT:NO %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalOptions Condition="'$(Platform)' != 'x64'">/CETCOMPAT:NO %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>$(PiratesGamebryo122Libs);d3dx9.lib;$(PiratesD3d9Lib);dxguid.lib;dinput8.lib;$(PiratesMilesLib);$(PiratesBinkLib);SDL3.lib;winmm.lib;version.lib;shcore.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <UACExecutionLevel>AsInvoker</UACExecutionLevel>
+      <!-- src/cpu_gate.cpp: checks the CPU for the AVX2 build's features before the CRT starts, then chains to
+           WinMainCRTStartup. -->
+      <EntryPointSymbol>CpuGate</EntryPointSymbol>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <!-- Matching (/p:PiratesMatching=true): the original's toolchain; flags as in tools/toolchain/smoke.py. The
+       libraries are the ones the game's image was linked from (LEDGER.md); the DLL CRT is msvcr71 / msvcp71. -->
+  <ItemDefinitionGroup Condition="'$(PiratesMatching)'=='true'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <WholeProgramOptimization>true</WholeProgramOptimization>
+      <ConformanceMode>false</ConformanceMode>
+      <SDLCheck>false</SDLCheck>
+      <DiagnosticsFormat>Classic</DiagnosticsFormat>
+      <SupportJustMyCode>false</SupportJustMyCode>
+      <DebugInformationFormat>None</DebugInformationFormat>
+      <MultiProcessorCompilation>false</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateMapFile>true</GenerateMapFile>
+      <!-- The targets default to /SAFESEH; the Summer 2004 d3dx9.lib has MASM objects without the tables (LNK2026). -->
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <AdditionalDependencies>NiMain.lib;NiAnimation.lib;NiCollision.lib;NiDX9Renderer.lib;NiSystem.lib;d3dx9.lib;d3d9.lib;dxguid.lib;dinput8.lib;mss.lib;kernel32.lib;user32.lib;gdi32.lib;advapi32.lib;winmm.lib;ole32.lib</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <!-- New items go as self-closing lines between items. -->
+  <ItemGroup>
+    <ClCompile Include="src\game\CityQueries.cpp" />
+    <ClCompile Include="src\game\CrewAllocation.cpp" />
+    <ClCompile Include="src\game\EventLog.cpp" />
+    <ClCompile Include="src\game\GameGlobals.cpp" />
+    <ClCompile Include="src\game\GameObjects.cpp" />
+    <ClCompile Include="src\game\GameState.cpp" />
+    <ClCompile Include="src\game\MonthlyUpdate.cpp" />
+    <ClCompile Include="src\game\SaveGame.cpp" />
+    <ClCompile Include="src\battle\BattleCannon.cpp" />
+    <ClCompile Include="src\battle\BattleSetup.cpp" />
+    <ClCompile Include="src\battle\BattleShipMotion.cpp" />
+    <ClCompile Include="src\battle\ShipBattleCore.cpp" />
+    <ClCompile Include="src\land\LandBattleCombat.cpp" />
+    <ClCompile Include="src\land\LandBattleSetup.cpp" />
+    <ClCompile Include="src\land\LandBattleScene.cpp" />
+    <ClCompile Include="src\land\LandBattleDraw.cpp" />
+    <ClCompile Include="src\land\LandBattleLoop.cpp" />
+    <ClCompile Include="src\land\LandBattleGrid.cpp" />
+    <ClCompile Include="src\sailing\FleetAndLandmarks.cpp" />
+    <ClCompile Include="src\sailing\MoveShip.cpp" />
+    <ClCompile Include="src\sailing\LandingParty.cpp" />
+    <ClCompile Include="src\sailing\MapCells.cpp" />
+    <ClCompile Include="src\sailing\OverworldHud.cpp" />
+    <ClCompile Include="src\sailing\ShipNavigation.cpp" />
+    <ClCompile Include="src\sailing\MapShips.cpp" />
+    <ClCompile Include="src\sailing\MapShots.cpp" />
+    <ClCompile Include="src\sailing\Dolphins.cpp" />
+    <ClCompile Include="src\sailing\SeaLife.cpp" />
+    <ClCompile Include="src\sailing\SailingRender.cpp" />
+    <ClCompile Include="src\sailing\WorldClock.cpp" />
+    <ClCompile Include="src\sailing\WorldLocations.cpp" />
+    <ClCompile Include="src\sailing\GameModels.cpp" />
+    <ClCompile Include="src\menu\NewGame.cpp" />
+    <ClCompile Include="src\menu\IntroScene.cpp" />
+    <ClCompile Include="src\menu\PauseMenu.cpp" />
+    <ClCompile Include="src\menu\OptionsMenu.cpp" />
+    <ClCompile Include="src\menu\LoadSaveMenu.cpp" />
+    <ClCompile Include="src\menu\MainMenu.cpp" />
+    <ClCompile Include="src\sailing\SailingLoop.cpp" />
+    <ClCompile Include="src\scene\PirateCaptainEncounter.cpp" />
+    <ClCompile Include="src\scene\MaroonAndPrison.cpp" />
+    <ClCompile Include="src\scene\TownInterior.cpp" />
+    <ClCompile Include="src\scene\PlunderScene.cpp" />
+    <ClCompile Include="src\scene\WeddingAndLostCity.cpp" />
+    <ClCompile Include="src\scene\CrewModels.cpp" />
+    <ClCompile Include="src\pedia\PediaIndex.cpp" />
+    <ClCompile Include="src\pedia\PediaPages.cpp" />
+    <ClCompile Include="src\pedia\PediaText.cpp" />
+    <ClCompile Include="src\pedia\PediaNavigation.cpp" />
+    <ClCompile Include="src\pedia\PediaScreen.cpp" />
+    <ClCompile Include="src\audio\AudioDefines.cpp" />
+    <ClCompile Include="src\audio\AudioControl.cpp" />
+    <ClCompile Include="src\audio\SceneSounds.cpp" />
+    <ClCompile Include="src\audio\LandBattleSounds.cpp" />
+    <ClCompile Include="src\audio\TownSounds.cpp" />
+    <ClCompile Include="src\audio\AudioManager.cpp" />
+    <ClCompile Include="src\audio\AudioQueue.cpp" />
+    <ClCompile Include="src\audio\SoundNames.cpp" />
+    <ClCompile Include="src\audio\AudioSystem.cpp" />
+    <ClCompile Include="src\audio\SharedSoundData.cpp" />
+    <ClCompile Include="src\audio\AudioDriver.cpp" />
+    <ClCompile Include="src\audio\Sound.cpp" />
+    <ClCompile Include="src\audio\Sound3D.cpp" />
+    <ClCompile Include="src\audio\GameAudio.cpp" />
+    <ClCompile Include="src\core\TextWrap.cpp" />
+    <ClCompile Include="src\render\HudPanel.cpp" />
+    <ClCompile Include="src\platform\MovieAndGamepad.cpp" />
+    <ClCompile Include="src\platform\WinMain.cpp" />
+    <ClCompile Include="src\render\InterfaceTexture.cpp" />
+    <ClCompile Include="src\platform\Benchmark.cpp" />
+    <ClCompile Include="src\dance\Dance.cpp" />
+    <ClCompile Include="src\dance\DanceSupport.cpp" />
+    <ClCompile Include="src\duel\Duel.cpp" />
+    <ClCompile Include="src\duel\DuelIntro.cpp" />
+    <ClCompile Include="src\duel\DuelSetup.cpp" />
+    <ClCompile Include="src\town\Tavern.cpp" />
+    <ClCompile Include="src\town\TownLeaders.cpp" />
+    <ClCompile Include="src\town\Governor.cpp" />
+    <ClCompile Include="src\town\TownMenu.cpp" />
+    <ClCompile Include="src\town\TownScene.cpp" />
+    <ClCompile Include="src\quest\VillainQuests.cpp" />
+    <ClCompile Include="src\quest\Missions.cpp" />
+    <ClCompile Include="src\quest\DeliveryMissions.cpp" />
+    <ClCompile Include="src\quest\MapFeatures.cpp" />
+    <ClCompile Include="src\quest\TreasureMaps.cpp" />
+    <ClCompile Include="src\ui\StatusScreen.cpp" />
+    <ClCompile Include="src\ui\MessageBox.cpp" />
+    <ClCompile Include="src\ui\CareerScreen.cpp" />
+    <ClCompile Include="src\ui\HallOfFame.cpp" />
+    <ClCompile Include="src\ui\RetirementScreen.cpp" />
+    <ClCompile Include="src\ui\FleetStatusScreen.cpp" />
+    <ClCompile Include="src\ui\LogScreen.cpp" />
+    <ClCompile Include="src\ui\MapScreen.cpp" />
+    <ClCompile Include="src\ui\RegionFocus.cpp" />
+    <ClCompile Include="src\ui\FxWidgetBase.cpp" />
+    <ClCompile Include="src\ui\FxCheckBox.cpp" />
+    <ClCompile Include="src\ui\FxWidgets.cpp" />
+    <ClCompile Include="src\ui\FxDragAndDrop.cpp" />
+    <ClCompile Include="src\ui\FxInputWidgets.cpp" />
+    <ClCompile Include="src\ui\FxPane.cpp" />
+    <ClCompile Include="src\ui\FxText.cpp" />
+    <ClCompile Include="src\ui\FFont.cpp" />
+    <ClCompile Include="src\ui\PadGlyphs.cpp" />
+    <ClCompile Include="src\ui\ControlsPage.cpp" />
+    <ClCompile Include="src\ui\NamePicker.cpp" />
+    <ClCompile Include="src\ui\PadLegend.cpp" />
+    <ClCompile Include="src\core\PathFinder.cpp" />
+    <ClCompile Include="src\core\String.cpp" />
+    <ClCompile Include="src\core\FileStream.cpp" />
+    <ClCompile Include="src\core\Crc32Table.cpp" />
+    <ClCompile Include="src\platform\AccessibilityKeys.cpp" />
+    <ClCompile Include="src\platform\SingleInstance.cpp" />
+    <ClCompile Include="src\platform\FileVersion.cpp" />
+    <ClCompile Include="src\core\Remarks.cpp" />
+    <ClCompile Include="src\core\TextFormat.cpp" />
+    <ClCompile Include="src\core\Thread.cpp" />
+    <ClCompile Include="src\core\CsvTable.cpp" />
+    <ClCompile Include="src\core\AssetIndex.cpp" />
+    <ClCompile Include="src\cheats\CheatCommands.cpp" />
+    <ClCompile Include="src\cheats\Console.cpp" />
+    <ClCompile Include="src\core\Angles.cpp" />
+    <ClCompile Include="src\core\TextFile.cpp" />
+    <ClCompile Include="src\core\IniFile.cpp" />
+    <ClCompile Include="src\core\MathUtil.cpp" />
+    <ClCompile Include="src\core\StringTable.cpp" />
+    <ClCompile Include="src\core\BackgroundLoader.cpp" />
+    <ClCompile Include="src\platform\Gamepad.cpp" />
+    <ClCompile Include="src\platform\SteamPresence.cpp" />
+    <ClCompile Include="src\platform\Application.cpp" />
+    <ClCompile Include="src\game\ShipSpawn.cpp" />
+    <ClCompile Include="src\game\NameTables.cpp" />
+    <ClCompile Include="src\game\CityEconomy.cpp" />
+    <ClCompile Include="src\game\Challenge.cpp" />
+    <ClCompile Include="src\game\NameKeyboard.cpp" />
+    <ClCompile Include="src\town\TownGossip.cpp" />
+    <ClCompile Include="src\town\Shipwright.cpp" />
+    <ClCompile Include="src\town\TradeScreen.cpp" />
+    <ClCompile Include="src\render\GameCamera.cpp" />
+    <ClCompile Include="src\render\HudDraw.cpp" />
+    <ClCompile Include="src\render\ModelParts.cpp" />
+    <ClCompile Include="src\render\Reflection.cpp" />
+    <ClCompile Include="src\render\SceneLighting.cpp" />
+    <ClCompile Include="src\render\Renderer.cpp" />
+    <ClCompile Include="src\render\SceneGraph.cpp" />
+    <ClCompile Include="src\render\SceneModel.cpp" />
+    <ClCompile Include="src\render\ScreenShot.cpp" />
+    <ClCompile Include="src\render\ShaderChoice.cpp" />
+    <ClCompile Include="src\render\ShadowProjector.cpp" />
+    <ClCompile Include="src\render\FPropertyOverrideAccumulator.cpp" />
+    <ClCompile Include="src\render\SceneModelSetup.cpp" />
+    <ClCompile Include="src\render\SceneModelParts.cpp" />
+    <ClCompile Include="src\render\ModelNodes.cpp" />
+    <ClCompile Include="src\render\ModelCollision.cpp" />
+    <ClCompile Include="src\render\SkyBox.cpp" />
+    <ClCompile Include="src\render\Sky.cpp" />
+    <ClCompile Include="src\render\FShadowManager.cpp" />
+    <ClCompile Include="src\render\SneakLighting.cpp" />
+    <ClCompile Include="src\render\FrameRender.cpp" />
+    <ClCompile Include="src\render\FramePacing.cpp" />
+    <ClCompile Include="src\render\AdvancedLighting.cpp" />
+    <ClCompile Include="src\render\TimedEffects.cpp" />
+    <ClCompile Include="src\render\Wake.cpp" />
+    <ClCompile Include="src\render\Water.cpp" />
+    <ClCompile Include="src\render\WaterSparkle.cpp" />
+    <ClCompile Include="src\render\Widescreen.cpp" />
+    <ClCompile Include="src\platform\HeadlessScript.cpp" />
+    <ClCompile Include="src\terrain\FLandscape.cpp" />
+    <ClCompile Include="src\terrain\FLandscapeCells.cpp" />
+    <ClCompile Include="src\terrain\LandscapeConfig.cpp" />
+    <ClCompile Include="src\terrain\LandscapeStreaming.cpp" />
+    <ClCompile Include="src\terrain\Terrain.cpp" />
+    <ClCompile Include="src\terrain\TerrainShader.cpp" />
+    <ClCompile Include="src\input\Input.cpp" />
+    <ClCompile Include="src\render\CameraOrbit.cpp" />
+    <ClCompile Include="src\render\FEntity.cpp" />
+    <ClCompile Include="src\render\FAnimation.cpp" />
+    <ClCompile Include="src\render\FTrail.cpp" />
+    <ClCompile Include="src\render\AnimTagHandler.cpp" />
+    <ClCompile Include="src\render\FInterfaceAccumulator.cpp" />
+    <ClCompile Include="src\core\Profiler.cpp" />
+    <ClCompile Include="src\sneak\SneakSupport.cpp" />
+    <ClCompile Include="src\sneak\SneakDemo.cpp" />
+    <ClCompile Include="src\sneak\SneakAroundTown.cpp" />
+    <ClCompile Include="src\sneak\SneakDraw.cpp" />
+  </ItemGroup>
+  <!-- Matching only: stands in for the evaluation libraries' time lock (src/platform/EvalTimelock.cpp). -->
+  <ItemGroup Condition="'$(PiratesMatching)'=='true'">
+    <ClCompile Include="src\platform\EvalTimelock.cpp" />
+  </ItemGroup>
+  <!-- Modern only: the entry point that checks the CPU. No /arch:AVX2, not in a unity file (src/cpu_gate.cpp). -->
+  <ItemGroup Condition="'$(PiratesMatching)'!='true'">
+    <ClCompile Include="src\cpu_gate.cpp">
+      <EnableEnhancedInstructionSet>NotSet</EnableEnhancedInstructionSet>
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
+    <!-- The D3DX interface GUIDs (initguid.h): kept out of the unity files. -->
+    <ClCompile Include="src\platform\D3DXGuids.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
+    <!-- The crash reports: installed by its own init_seg(lib) initialiser, so kept out of the unity files. -->
+    <ClCompile Include="src\platform\CrashHandler.cpp">
+      <IncludeInUnityFile>false</IncludeInUnityFile>
+    </ClCompile>
+    <!-- The icon and the version (src/res/pirates.rc). -->
+    <ResourceCompile Include="src\res\pirates.rc" />
+  </ItemGroup>
+
+  <Import Project="$(MSBuildThisFileDirectory)pirates.configurations.targets" />
+  <ItemGroup>
+    <ClInclude Include="src\audio\AudioControl.h" />
+    <ClInclude Include="src\audio\AudioDefines.h" />
+    <ClInclude Include="src\audio\AudioDriver.h" />
+    <ClInclude Include="src\audio\AudioManager.h" />
+    <ClInclude Include="src\audio\AudioQueue.h" />
+    <ClInclude Include="src\audio\AudioScripts.h" />
+    <ClInclude Include="src\audio\AudioSystem.h" />
+    <ClInclude Include="src\audio\GameAudio.h" />
+    <ClInclude Include="src\audio\LandBattleSounds.h" />
+    <ClInclude Include="src\audio\SceneSounds.h" />
+    <ClInclude Include="src\audio\SharedSoundData.h" />
+    <ClInclude Include="src\audio\Sound.h" />
+    <ClInclude Include="src\audio\TownSounds.h" />
+    <ClInclude Include="src\battle\BattleCannon.h" />
+    <ClInclude Include="src\battle\BattleSetup.h" />
+    <ClInclude Include="src\battle\BattleShipMotion.h" />
+    <ClInclude Include="src\battle\ShipBattleCore.h" />
+    <ClInclude Include="src\cheats\CheatCommands.h" />
+    <ClInclude Include="src\cheats\Console.h" />
+    <ClInclude Include="src\core\Angles.h" />
+    <ClInclude Include="src\core\AssetIndex.h" />
+    <ClInclude Include="src\core\BackgroundLoader.h" />
+    <ClInclude Include="src\core\Crc32Table.h" />
+    <ClInclude Include="src\core\CsvTable.h" />
+    <ClInclude Include="src\core\FileStream.h" />
+    <ClInclude Include="src\core\IniFile.h" />
+    <ClInclude Include="src\core\MathUtil.h" />
+    <ClInclude Include="src\core\PathFinder.h" />
+    <ClInclude Include="src\core\Profiler.h" />
+    <ClInclude Include="src\core\Remarks.h" />
+    <ClInclude Include="src\core\String.h" />
+    <ClInclude Include="src\core\StringTable.h" />
+    <ClInclude Include="src\core\TextFile.h" />
+    <ClInclude Include="src\core\TextFormat.h" />
+    <ClInclude Include="src\core\TextWrap.h" />
+    <ClInclude Include="src\core\Thread.h" />
+    <ClInclude Include="src\dance\Dance.h" />
+    <ClInclude Include="src\dance\DanceSupport.h" />
+    <ClInclude Include="src\duel\Duel.h" />
+    <ClInclude Include="src\duel\DuelIntro.h" />
+    <ClInclude Include="src\duel\DuelSetup.h" />
+    <ClInclude Include="src\game\CityEconomy.h" />
+    <ClInclude Include="src\game\Challenge.h" />
+    <ClInclude Include="src\game\CityQueries.h" />
+    <ClInclude Include="src\game\CrewAllocation.h" />
+    <ClInclude Include="src\game\EventLog.h" />
+    <ClInclude Include="src\game\GameGlobals.h" />
+    <ClInclude Include="src\game\GameState.h" />
+    <ClInclude Include="src\game\GameTypes.h" />
+    <ClInclude Include="src\game\MonthlyUpdate.h" />
+    <ClInclude Include="src\game\NameKeyboard.h" />
+    <ClInclude Include="src\game\NameTables.h" />
+    <ClInclude Include="src\game\SaveGame.h" />
+    <ClInclude Include="src\game\ShipSpawn.h" />
+    <ClInclude Include="src\input\Input.h" />
+    <ClInclude Include="src\land\LandBattle.h" />
+    <ClInclude Include="src\land\LandBattleCombat.h" />
+    <ClInclude Include="src\land\LandBattleDraw.h" />
+    <ClInclude Include="src\land\LandBattleGrid.h" />
+    <ClInclude Include="src\land\LandBattleLoop.h" />
+    <ClInclude Include="src\land\LandBattleScene.h" />
+    <ClInclude Include="src\land\LandBattleSetup.h" />
+    <ClInclude Include="src\menu\IntroScene.h" />
+    <ClInclude Include="src\menu\LoadSaveMenu.h" />
+    <ClInclude Include="src\menu\MainMenu.h" />
+    <ClInclude Include="src\menu\NewGame.h" />
+    <ClInclude Include="src\menu\OptionsMenu.h" />
+    <ClInclude Include="src\menu\PauseMenu.h" />
+    <ClInclude Include="src\pedia\Pedia.h" />
+    <ClInclude Include="src\pedia\PediaNavigation.h" />
+    <ClInclude Include="src\pedia\PediaPages.h" />
+    <ClInclude Include="src\pedia\PediaScreen.h" />
+    <ClInclude Include="src\pedia\PediaText.h" />
+    <ClInclude Include="src\platform\AccessibilityKeys.h" />
+    <ClInclude Include="src\platform\Application.h" />
+    <ClInclude Include="src\platform\Benchmark.h" />
+    <ClInclude Include="src\platform\CrashHandler.h" />
+    <ClInclude Include="src\platform\FileVersion.h" />
+    <ClInclude Include="src\platform\Gamepad.h" />
+    <ClInclude Include="src\platform\MovieAndGamepad.h" />
+    <ClInclude Include="src\platform\SingleInstance.h" />
+    <ClInclude Include="src\platform\WinMain.h" />
+    <ClInclude Include="src\quest\DeliveryMissions.h" />
+    <ClInclude Include="src\quest\MapFeatures.h" />
+    <ClInclude Include="src\quest\Missions.h" />
+    <ClInclude Include="src\quest\TreasureMaps.h" />
+    <ClInclude Include="src\quest\VillainQuests.h" />
+    <ClInclude Include="src\render\AdvancedLighting.h" />
+    <ClInclude Include="src\render\AnimTagHandler.h" />
+    <ClInclude Include="src\render\CameraOrbit.h" />
+    <ClInclude Include="src\render\EngineExtras.h" />
+    <ClInclude Include="src\render\FAnimation.h" />
+    <ClInclude Include="src\render\FEntity.h" />
+    <ClInclude Include="src\render\FPropertyOverrideAccumulator.h" />
+    <ClInclude Include="src\render\FrameRender.h" />
+    <ClInclude Include="src\render\FShadowManager.h" />
+    <ClInclude Include="src\render\FTrail.h" />
+    <ClInclude Include="src\render\GameCamera.h" />
+    <ClInclude Include="src\render\HudDraw.h" />
+    <ClInclude Include="src\render\HudPanel.h" />
+    <ClInclude Include="src\render\InterfaceTexture.h" />
+    <ClInclude Include="src\render\ModelCollision.h" />
+    <ClInclude Include="src\render\ModelNodes.h" />
+    <ClInclude Include="src\render\ModelParts.h" />
+    <ClInclude Include="src\render\Reflection.h" />
+    <ClInclude Include="src\render\Renderer.h" />
+    <ClInclude Include="src\render\SceneGraph.h" />
+    <ClInclude Include="src\render\SceneLighting.h" />
+    <ClInclude Include="src\render\SceneModel.h" />
+    <ClInclude Include="src\render\SceneModelSetup.h" />
+    <ClInclude Include="src\render\ScreenShot.h" />
+    <ClInclude Include="src\render\ShaderChoice.h" />
+    <ClInclude Include="src\render\ShadowProjector.h" />
+    <ClInclude Include="src\render\Sky.h" />
+    <ClInclude Include="src\render\SkyBox.h" />
+    <ClInclude Include="src\render\SneakLighting.h" />
+    <ClInclude Include="src\render\TimedEffects.h" />
+    <ClInclude Include="src\render\Wake.h" />
+    <ClInclude Include="src\render\Water.h" />
+    <ClInclude Include="src\render\WaterSparkle.h" />
+    <ClInclude Include="src\render\Widescreen.h" />
+    <ClInclude Include="src\sailing\Dolphins.h" />
+    <ClInclude Include="src\sailing\FleetAndLandmarks.h" />
+    <ClInclude Include="src\sailing\GameModels.h" />
+    <ClInclude Include="src\sailing\LandingParty.h" />
+    <ClInclude Include="src\sailing\MapCells.h" />
+    <ClInclude Include="src\sailing\MapShips.h" />
+    <ClInclude Include="src\sailing\MapShots.h" />
+    <ClInclude Include="src\sailing\MoveShip.h" />
+    <ClInclude Include="src\sailing\OverworldHud.h" />
+    <ClInclude Include="src\sailing\SailingLoop.h" />
+    <ClInclude Include="src\sailing\SailingRender.h" />
+    <ClInclude Include="src\sailing\SeaLife.h" />
+    <ClInclude Include="src\sailing\ShipNavigation.h" />
+    <ClInclude Include="src\sailing\WorldClock.h" />
+    <ClInclude Include="src\sailing\WorldLocations.h" />
+    <ClInclude Include="src\scene\CrewModels.h" />
+    <ClInclude Include="src\scene\MaroonAndPrison.h" />
+    <ClInclude Include="src\scene\PirateCaptainEncounter.h" />
+    <ClInclude Include="src\scene\PlunderScene.h" />
+    <ClInclude Include="src\scene\TownInterior.h" />
+    <ClInclude Include="src\scene\WeddingAndLostCity.h" />
+    <ClInclude Include="src\sneak\SneakAroundTown.h" />
+    <ClInclude Include="src\sneak\SneakDemo.h" />
+    <ClInclude Include="src\sneak\SneakDraw.h" />
+    <ClInclude Include="src\sneak\SneakState.h" />
+    <ClInclude Include="src\sneak\SneakSupport.h" />
+    <ClInclude Include="src\terrain\FLandscape.h" />
+    <ClInclude Include="src\terrain\FLandscapeCells.h" />
+    <ClInclude Include="src\terrain\LandscapeConfig.h" />
+    <ClInclude Include="src\terrain\LandscapeStreaming.h" />
+    <ClInclude Include="src\terrain\LandscapeTypes.h" />
+    <ClInclude Include="src\terrain\Terrain.h" />
+    <ClInclude Include="src\terrain\TerrainShader.h" />
+    <ClInclude Include="src\town\Governor.h" />
+    <ClInclude Include="src\town\Shipwright.h" />
+    <ClInclude Include="src\town\Tavern.h" />
+    <ClInclude Include="src\town\TownGossip.h" />
+    <ClInclude Include="src\town\TownLeaders.h" />
+    <ClInclude Include="src\town\TownMenu.h" />
+    <ClInclude Include="src\town\TownScene.h" />
+    <ClInclude Include="src\town\TradeScreen.h" />
+    <ClInclude Include="src\ui\CareerScreen.h" />
+    <ClInclude Include="src\ui\FFont.h" />
+    <ClInclude Include="src\ui\NamePicker.h" />
+    <ClInclude Include="src\ui\PadGlyphs.h" />
+    <ClInclude Include="src\ui\ControlsPage.h" />
+    <ClInclude Include="src\ui\FleetStatusScreen.h" />
+    <ClInclude Include="src\ui\FxCheckBox.h" />
+    <ClInclude Include="src\ui\FxDragAndDrop.h" />
+    <ClInclude Include="src\ui\FxInputWidgets.h" />
+    <ClInclude Include="src\ui\FxPane.h" />
+    <ClInclude Include="src\ui\FxText.h" />
+    <ClInclude Include="src\ui\FxWidgetBase.h" />
+    <ClInclude Include="src\ui\FxWidgets.h" />
+    <ClInclude Include="src\ui\HallOfFame.h" />
+    <ClInclude Include="src\ui\LogScreen.h" />
+    <ClInclude Include="src\ui\MapScreen.h" />
+    <ClInclude Include="src\ui\RegionFocus.h" />
+    <ClInclude Include="src\ui\MessageBox.h" />
+    <ClInclude Include="src\ui\RetirementScreen.h" />
+    <ClInclude Include="src\ui\StatusScreen.h" />
+  </ItemGroup>
+  <!-- Not built: shown in the solution so they can be opened from the IDE. -->
+  <ItemGroup>
+    <None Include="build.py" />
+    <None Include="changelog.txt" />
+    <None Include="config.toml" />
+    <None Include="CLAUDE.md" />
+    <None Include="LEDGER.md" />
+    <None Include="NOTES.md" />
+    <None Include="STYLE.md" />
+    <None Include="dist\README.txt" />
+    <None Include="dist\THIRD_PARTY.txt" />
+    <None Include="docs\features\DECISIONS.md" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+
+  <!-- Modern: the DLLs the exe imports, next to it. -->
+  <Target Name="PiratesCopyRuntime" AfterTargets="Build" Condition="'$(PiratesMatching)'!='true'">
+    <ItemGroup>
+      <PiratesRuntime Include="$(PiratesD3dx)release\bin\$(PiratesArch)\D3DX9_43.dll" />
+      <!-- Loaded by name by D3DX to compile the .fx effects (not an import); not part of Windows. -->
+      <PiratesRuntime Include="$(PiratesD3dx)release\bin\$(PiratesArch)\D3DCompiler_43.dll" />
+      <PiratesRuntime Include="$(PiratesMiles9)runtime\$(PiratesMilesArch)\*.dll" />
+      <PiratesRuntime Include="$(PiratesBink)runtime\$(PiratesArch)\*.dll" />
+      <PiratesRuntime Include="$(PiratesSdl3)lib\$(PiratesArch)\SDL3.dll" />
+      <!-- Loaded at run time by platform/SteamPresence.cpp (x64 only: no steam_api.dll is checked in). -->
+      <PiratesRuntime Condition="'$(Platform)'=='x64'" Include="$(ProjectDir)third_party\steamworks\steam_api64.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PiratesRuntime)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <!-- Miles 9.3's codecs and filters (the MP3 decoder): AudioDriver::Init points Miles at miles9\ (the game folder's
+         Miles\ holds the original's 6.6 plugins). -->
+    <ItemGroup>
+      <PiratesMilesPlugins Include="$(PiratesMiles9)runtime\$(PiratesMilesArch)\miles\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PiratesMilesPlugins)" DestinationFolder="$(OutDir)miles9" SkipUnchangedFiles="true" />
+    <!-- x64: DXVK's d3d9.dll as d3d9x64.dll, the exe's static Direct3D 9 import (python tools/package/fetch_dxvk.py
+         puts the pinned version at third_party\dxvk\d3d9x64.dll). Without it the exe does not start. -->
+    <Copy Condition="'$(Platform)'=='x64' And Exists('$(PiratesDxvk)d3d9x64.dll')" SourceFiles="$(PiratesDxvk)d3d9x64.dll"
+          DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <!-- The game's data beside the exe (WinMain wants Assets\Pak0.FPK there): junctions to a copy of the install's
+         Assets and custom folders, the repo's by default (pirates.user.props can point PiratesAssetsDir at an
+         install). The game writes Config.ini and saves beside them, so never at an install directly. -->
+    <PropertyGroup>
+      <PiratesAssetsDir Condition="'$(PiratesAssetsDir)'==''">$(ProjectDir)</PiratesAssetsDir>
+    </PropertyGroup>
+    <Exec Condition="!Exists('$(OutDir)Assets') And Exists('$(PiratesAssetsDir)Assets')"
+          Command="mklink /J &quot;$(OutDir)Assets&quot; &quot;$(PiratesAssetsDir)Assets&quot;" />
+    <Exec Condition="!Exists('$(OutDir)custom') And Exists('$(PiratesAssetsDir)custom')"
+          Command="mklink /J &quot;$(OutDir)custom&quot; &quot;$(PiratesAssetsDir)custom&quot;" />
+    <Warning Condition="'$(Platform)'=='x64' And !Exists('$(PiratesDxvk)d3d9x64.dll')"
+             Text="third_party\dxvk\d3d9x64.dll is missing (python tools/package/fetch_dxvk.py): pirates64.exe imports it and will not start without it." />
+  </Target>
+
+  <!-- x64 modern: the d3d9x64.dll import library (see PiratesD3d9Lib). lib.exe is on the PATH the C++ targets set. -->
+  <Target Name="PiratesD3d9x64Lib" BeforeTargets="Link" Condition="'$(PiratesMatching)'!='true' And '$(Platform)'=='x64'"
+          Inputs="$(ProjectDir)third_party\d3d9x64\d3d9x64.def" Outputs="$(IntDir)d3d9x64.lib">
+    <MakeDir Directories="$(IntDir)" />
+    <Exec Command="lib.exe /nologo /def:&quot;$(ProjectDir)third_party\d3d9x64\d3d9x64.def&quot; /machine:x64 /out:&quot;$(IntDir)d3d9x64.lib&quot;" />
+  </Target>
+
+  <Target Name="PiratesVc71Shim" BeforeTargets="ClCompile" Condition="'$(PiratesMatching)'=='true'"
+          Inputs="$(ProjectDir)tools\toolchain\vc71shim.cs" Outputs="$(PiratesShimDir)cl.exe;$(PiratesShimDir)link.exe">
+    <MakeDir Directories="$(PiratesShimDir)" />
+    <Exec Command="&quot;$(SystemRoot)\Microsoft.NET\Framework\v4.0.30319\csc.exe&quot; /nologo /optimize /out:&quot;$(PiratesShimDir)cl.exe&quot; &quot;$(ProjectDir)tools\toolchain\vc71shim.cs&quot;" />
+    <Copy SourceFiles="$(PiratesShimDir)cl.exe" DestinationFiles="$(PiratesShimDir)link.exe" />
+  </Target>
+</Project>

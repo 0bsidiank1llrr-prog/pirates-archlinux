@@ -1,0 +1,21 @@
+29610	func	LoadGameModels	body: once before the main menu (u016 main menu, 2b810): wake textures, bow froth / bow waves, the map's and the battle's ship models, effects, weather, HUD icons, buttons, keypads, quest icons, dialog frame, then LoadLocationModels	FUN_00429610
+4cc798	data	g_columnFireModel	string: ColumnFire.nif (LoadGameModels)	DAT_008cc798
+4cd758	data	g_keypadModel	string: keypad.dds	DAT_008cd758
+4ce298	data	g_mapTownIcon	string: mapTownIcon.nif	DAT_008ce298
+4d1658	data	g_foodIcons	string: food_01..04.nif	DAT_008d1658
+4d1f58	data	g_sailDamageIcons	string: sailDamage_level01..04.dds	DAT_008d1f58
+4d2258	data	g_hullDamageIcons	string: hullDamage_level1..4.dds	DAT_008d2258
+4d2d98	data	g_keypadDanceButton	string: button_dance_up.dds (after g_keypadButtons' three)	DAT_008d2d98
+4d3158	data	g_statusPageButtons	string: status_down.nif, status_up.nif	DAT_008d3158
+4d3458	data	g_treasureMapButtons	string: treasuremap_down.nif, treasuremap_up.nif	DAT_008d3458
+4d3758	data	g_worldMapButtons	string: worldmap_down.nif, worldmap_up.nif	DAT_008d3758
+4d38d8	data	g_famePointsFrame	string: famepointsframe.dds	DAT_008d38d8
+4d4118	data	g_logIcon	string: logIcon.dds	DAT_008d4118
+4d41d8	data	g_unusedMapIcon	string: mapIcon.dds, a second copy of g_mapIcon's file	DAT_008d41d8
+4d8258	data	g_dialogFrameModels	string: TBB_UL, UR, LL, LR, TopCenter, RightSide, BottomCenter, LeftSide, Center (.dds)	DAT_008d8258
+2b660	func	ReplayIntroMovie	body: black background, "Pirates!.bik", WaitWhileInactive, the sky colour (94,164,226) back; caller: the main menu when its box times out (g_msInMenu)	FUN_0042b660
+2b6f0	func	SetNavCursor	body: "navCursor.cur" (the asset's folder path when it is a loose file), LoadCursorFromFileA, SetCursor, SetClassLongA(GCL_HCURSOR)	FUN_0042b6f0
+2b7c0	func	DrawMainMenuTitle	body: "Main Menu" in g_fonts[1] centred at y 12; passed to ShowMessageBox as the scene callback by 2b810	FUN_0042b7c0
+2b810	func	RunMainMenu	body: LoadGameModels, the title wait, then the menu loop "Play Sid Meier's Pirates! / Load A Game / ... / Quit"; its only caller is PiratesApp::Idle	FUN_0042b810
+2c000	func	WaitWhileInactive	body: while !g_app.m_bActive && !g_bQuitting: GetInput("Menu"), Sleep(20); callers: WinMain after the logos, StartNewCareer after each movie, ReplayIntroMovie	FUN_0042c000
+3253c0	data	s_mainMenuActions	body: 2b810 indexes it by the menu choice (0..15) and switches on the byte; {0,7,13,11,12,14,8, then zeros}	MENU_CASE_TBL

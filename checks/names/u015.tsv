@@ -1,0 +1,61 @@
+#rva	kind	name	evidence	old name
+27ee0	func	UnloadLandscapeForDuel	guess: caller Duel; streams the landscape around (-200000, -200000), clears the controller's +0x78 flag, FUN_004af990(3)	FUN_00427ee0
+27f40	func	ReloadLandscapeAfterDuel	guess: caller Duel; the counterpart: unkMode = 10, landscape streamed at no position, +0x78 set, location audio FUN_004a68d0(g_duelLocation)	FUN_00427f40
+27f80	func	AttachStageLights	body: in shore locations (0, 1, 2, 6) switches two dynamic effects on and attaches them to a node and to the water's node; then FUN_004beee0 for three nodes; "standing_water" on slow machines	FUN_00427f80
+28140	func	DetachStageLights	body: the reverse of AttachStageLights (FUN_004bef50, DetachAffectedNode)	FUN_00428140
+28500	func	DrawHudTextCentred	body: DrawHudText with flags 4, the same argument order as DrawHudTextRight (flags 2) and DrawHudTextLeft	FUN_00428500
+28530	func	SwapLightDirection	body: stores the NiPoint3 at 326ae8 and returns the old one; SceneModel's Reset memcpys it as the default light direction, SetTimeOfDay writes the Scene light's world direction (u014 retype)	FUN_00428530
+289d0	func	GetCityProsperity	guess: wealth / 4 + 25 * population / average (0 for population when flag 0x20000 is set), clamped 1..100; ransom is 50 times it, shop gold (it + 4) * 50	UnkCalculateEconomySmth
+28fd0	func	CreateWorldScene	guess: caller WinMain once; builds the camera controller, water, sky dome (skydome006.nif), TimeOfDay.nif, sets up the camera, custom sail/flag textures from Config.ini, the pause menu	FUN_00428fd0
+294c0	func	DestroyWorldScene	guess: caller WinMain; deletes what CreateWorldScene built, in the same order, and the input maps	FUN_004294c0
+461b68	data	g_avgMajorCitySophistication	body: UpdateAllCity... sums City.sophistication (+0x10 of the city record), not playerFavor, and divides by the city count	g_avgMajorCityPlayerFavor
+461b6c	data	g_avgMajorCityGarrisonLevel	corpus name; not in GameGlobals.h	g_avgMajorCityGarrisonLevel
+461b70	data	g_avgMajorCityWealthLevel	corpus name; not in GameGlobals.h	g_avgMajorCityWealthLevel
+323b00	data	g_cityRanks	corpus name; body: char[2][2][2] indexed [population >= average][wealth >= average][fortified]	g_cityRanks
+4e9fe4	data	g_spTimeOfDay	body: NiPointer assigned the node FUN_00500600 loads from "TimeOfDay.nif"; cleared first in DestroyWorldScene	INT_008e9fe4
+4e9fe8	data	g_pSceneRoot	guess: a node passed (as a smart pointer) as the last argument of the water's FUN_004e2970	INT_008e9fe8
+4e9fec	data	g_pSetRoot	guess: a NiNode the camera controller's root is attached to (virtual call +0x70 with (child, true)); also given to FUN_004beee0 / FUN_004bef50	INT_008e9fec
+4e9ff4	data	g_pWaterRoot	body: the node both scene lights affect; also passed to the water's FUN_004e2970	INT_008e9ff4
+4e9ffc	data	g_pCutsceneRoot	guess: a node given to FUN_004beee0 / FUN_004bef50 with the scene id	INT_008e9ffc
+4ea000	data	g_pActorRoot	guess: a node given to FUN_004beee0 / FUN_004bef50 with the scene id	INT_008ea000
+4c97c0	data	g_pSceneLight	body: NiDynamicEffect: +0xb4 (m_bOn) set, AttachAffectedNode / DetachAffectedNode	INT_008c97c0
+4c97c4	data	g_pAmbientLight	body: as g_pSceneLight	INT_008c97c4
+4c9df4	data	g_bUpdateEffects	guess: set to 1 at the end of AttachStageLights; not cleared in DetachStageLights	CHAR_00h_008c9df4
+4c9de8	data	g_pUnkSkyObject	guess: 0x5c-byte object built by FUN_004d9bf0 (render/Sky) from the camera	PTR_008c9de8
+4c9dec	data	g_pUnkSkyDome	string: built by FUN_004d94f0 from "assets\terrain\skydome006.nif"	PTR_008c9dec
+3268dc	data	g_pUnkInputDevice	guess: its address goes to FUN_004ab230 (platform/MovieAndGamepad) at shutdown	PTR_PTR_007268dc
+4e8fe8	data	g_unkPediaIndex	guess: its address goes to FUN_004c3690 (pedia/PediaIndex) at start-up	CHAR_00h_008e8fe8
+326ae8	data	g_lightDirection	body: a NiPoint3: SetTimeOfDay stores the Scene light's direction, SceneModel::Reset copies it as m_lightDirection, the duel / plunder / town scenes swap float values in (u014 retype)	INT_00726ae8
+282e0	proto	FUN_004282e0	engine code: NiAVObject::DetachProperty (inline in NiAVObject.inl, m_kPropertyList at +0xa0 is NiTPointerList<NiPropertyPtr>) emitted out of line; not transcribed	FUN_004282e0
+a68d0	proto	FUN_004a68d0	push of g_duelLocation, add esp 4: takes (int location); header has no parameter	FUN_004a68d0
+afaa0	proto	FUN_004afaa0	no argument set before the call in DestroyWorldScene (ecx is left over); header has (int this_)	FUN_004afaa0
+ff810	proto	FUN_004ff810	camera in edi, a NiPoint3 (1550, 1550, 0) by address in esi; header has none	FUN_004ff810
+ff6b0	proto	FUN_004ff6b0	camera in ebx, then the pushed float; header has only the float	FUN_004ff6b0
+100600	proto	FUN_00500600	path in edi ("TimeOfDay.nif"), returns a node; header has none	FUN_00500600
+100850	proto	LoadTexture	path in esi, 0 in eax, returns a texture assigned to an NiPointer; header has none	LoadTexture
+101f40	proto	FUN_00501f40	a1 is a NiAVObject* (a child node)	FUN_00501f40
+102220	proto	FUN_00502220	NiTexturingProperty* in esi and a pushed 0; header has none	FUN_00502220
+134350	proto	FUN_00534350	this is a NiAVObject*; probably NiAVObject::UpdateProperties (called right after NiAVObject::Update)	FUN_00534350
+beee0	proto	FUN_004beee0	node in ebx, scene id in esi; header has none	FUN_004beee0
+bef50	proto	FUN_004bef50	node in ebx, scene id in edi; a1 is a pointer	FUN_004bef50
+ae0d0	proto	FUN_004ae0d0	two NiColor* (horizon colour first, sky colour second)	FUN_004ae0d0
+d94f0	proto	FUN_004d94f0	constructor: this in eax, camera in edx, then (path, 0.65f, 0, 0); header has a float as unsigned and no this	FUN_004d94f0
+d9630	proto	FUN_004d9630	destructor: this in esi	FUN_004d9630
+d9bf0	proto	FUN_004d9bf0	constructor: this in esi, a NiCameraPtr by value	FUN_004d9bf0
+d9c80	proto	FUN_004d9c80	destructor: this in esi	FUN_004d9c80
+e24b0	proto	FUN_004e24b0	constructor: this in esi	FUN_004e24b0
+e2730	proto	FUN_004e2730	destructor: this in esi	FUN_004e2730
+e2970	proto	FUN_004e2970	this in esi, then three smart pointers by value: camera, g_pWaterRoot, g_pSceneRoot	FUN_004e2970
+e43c0	proto	FUN_004e43c0	this in ebx, then g_waterDetail	FUN_004e43c0
+e65a0	proto	FUN_004e65a0	constructor: this in esi, seven floats (32000, 25, 1000, 1000, 10, 1, 1); header has ints	FUN_004e65a0
+e6770	proto	FUN_004e6770	destructor: this in esi	FUN_004e6770
+e4660	proto	FUN_004e4660	takes a game string by value ("WaterSparkle.ini", built in the argument slot by string_initC)	FUN_004e4660
+d0340	proto	FUN_004d0340	file name in eax ("Landscape.ini"); header has none	FUN_004d0340
+70a80	proto	FUN_00470a80	takes the address of a game string (a copy of the player's name, which it may change)	FUN_00470a80
+b1740	proto	FUN_004b1740	constructor of the 0x104-byte pause menu: this in ebx	FUN_004b1740
+b2040	proto	FUN_004b2040	destructor of the pause menu: this in esi	FUN_004b2040
+c3690	proto	FUN_004c3690	an address (g_unkPediaIndex) in edi	FUN_004c3690
+ab230	proto	FUN_004ab230	an address (g_pUnkInputDevice) in esi	FUN_004ab230
+115cb0	proto	FUN_00515cb0	a1 is a float[3] position (or null) in eax, a2 the landscape	FUN_00515cb0
+117010	proto	FUN_00517010	the landscape in esi; header has none	FUN_00517010
+117050	proto	FUN_00517050	the landscape, pushed; header has none	FUN_00517050

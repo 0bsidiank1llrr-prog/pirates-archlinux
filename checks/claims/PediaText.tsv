@@ -1,0 +1,16 @@
+#symbol	rva	note
+?RunArticle@Pedia@@QAEXV?$BasicString@D@@@Z	c5b10
+?HasArticle@Pedia@@QAE_NV?$BasicString@D@@@Z	c5c50
+?OpenArticle@Pedia@@QAEXV?$BasicString@D@@@Z	c5d60
+?CloseArticle@Pedia@@QAEXXZ	c5fa0
+?DrawArticle@Pedia@@QAEXXZ	c6070
+?PushStyle@Pedia@@QAEXABV?$BasicString@D@@PAIH@Z	c6950
+?DrawStyledText@Pedia@@QAEXHABUPediaStyle@@PAIABV?$BasicString@D@@PAH3@Z	c69f0
+?DrawTaggedText@Pedia@@QAE_NV?$BasicString@D@@PAH111@Z	c6e90
+?GetTagKind@@YAHV?$BasicString@D@@@Z	c73d0
+?IsClosingTag@@YA_NV?$BasicString@D@@@Z	c74b0
+?ParseColour@@YAXV?$BasicString@D@@PAI@Z	c7520
+?ParseLink@@YAXV?$BasicString@D@@PAV1@@Z	c78b0
+?HandleArticleInput@Pedia@@QAEXH@Z	c79c0
+??4PediaStyle@@QAEAAU0@ABU0@@Z	ccb10	PediaStyle's implicit copy assignment (Pedia.h), in u091's range
+?Set@PediaLink@@QAEXV?$BasicString@D@@H@Z	ccf00	Pedia.h's PediaLink::Set, in u091's range

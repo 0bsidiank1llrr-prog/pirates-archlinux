@@ -1,0 +1,2 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?UpdateCrewAndCargoAllocation@@YAXHH@Z	5bbf0	match	args			low	constant on one side only: struct1_setF#1 ours(*, "Insufficient Crew, fleet speed reduced.\n") orig(); struct1_setF#0 ours(*, "Insufficient Crew, fleet speed reduced.\n", *, *, *) orig(); WordWrap#1 ours(32, 0) orig(32, 0, "Insufficient Crew, fleet speed reduced.\n"); WordWrap#0 ours(32, 0) orig(32, 0, "Insufficient Crew, fleet speed reduced.\n")

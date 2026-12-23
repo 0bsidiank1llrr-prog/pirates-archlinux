@@ -1,0 +1,3 @@
+# The land quality pass's renames (format: checks/rename/shared.tsv's header).
+# kind	old	new	owner	evidence	confidence
+global	g_landCameraUnk	g_landHintHold		read once (DrawLandBattle: a unit type hint shows only while it is 0) and written nowhere in the listing; next to the camera's speed and zoom rate	thin

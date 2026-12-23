@@ -1,0 +1,15 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??_GAudioThread@@UAEPAXI@Z	a12b0	open	vtable		PTR_FUN_00710994 PTR_FUN_00710aac	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?LoadDanceCues@AudioManager@@QAE_NHH@Z	a0c00	open	args			low	constant on one side only: FUN_004f5480#1 ours(*, 0) orig(*, 0, *, 0); FUN_004f5480#0 ours(*, 0) orig()
+?PlayOrResume2D@AudioManager@@QAEX_NHHHHHPAPAVSound2D@@M@Z	9f290	match	order	FUN_004985e0 FUN_004a14b0 ind+7c ind+40	ind+7c FUN_004985e0 FUN_004a14b0 ind+40	low	same callees, another order from call 0
+?PlaySound2D@AudioManager@@QAEX_NHHHHHPAPAVSound2D@@M@Z	9eff0	match	small			low	0 4/5 (pushedx4 | compared,pushedx3,regarg)
+?PlaySound3D@AudioManager@@QAEX_NHV?$NiPointer@VNiAVObject@@@@VNiPoint3@@HHHHHPAPAVSound3D@@M@Z	9f930	match	small			low	0 2/3 (pushedx2 | compared,pushedx2)
+?PlaySound3D@AudioManager@@QAEX_NHV?$NiPointer@VNiAVObject@@@@VNiPoint3@@HHHHHPAPAVSound3D@@M@Z	9f930	match	order	FUN_004985e0 FUN_004a14b0 ind+0 ind+0	ind+0 FUN_004985e0 FUN_004a14b0 ind+0	low	same callees, another order from call 0
+?PlaySoundFile3D@AudioManager@@QAEX_NPBDVNiPoint3@@HHHHV?$NiPointer@VNiAVObject@@@@HPAPAVSound3D@@@Z	9fda0	match	order	string_set FUN_004985e0 FUN_004a14b0 operator_delete	ind+0 string_set FUN_004985e0 FUN_004a14b0	low	same callees, another order from call 0
+?PlayStreamed2D@AudioManager@@QAEX_NHHHHHPAPAVSound2D@@M@Z	9f130	match	small			low	0 2/3 (pushedx2 | compared,pushedx2)
+?PopScene@AudioManager@@QAEXH@Z	98a50	open	small			low	-15(compared): via FUN_004a0b70
+?PushScene@AudioManager@@QAEXH@Z	98850	open	small	9(compared)	11(pushed) 12(pushed) 13(pushed) 21(pushed) 24(pushed) 27(pushed)	medium	
+?PushScene@AudioManager@@QAEXH@Z	98850	open	small			low	0 1/10 (pushed | pushedx10); -1(pushed): via FUN_0049aed0; -2(pushed): via FUN_0049aed0; -15(compared): via FUN_004a0b70
+?Run@AudioThread@@UAEXXZ	97d30	inlined+	small			low	0 9/11 (comparedx6,pushed,storedx2 | comparedx7,pushedx2,storedx2); -2(pushed): via FUN_004fac10; 3 1/4 (compared | comparedx2,storedx2)
+?StopSound2D@AudioManager@@QAEX_NHPAPAVSound2D@@M@Z	9f3f0	match	order	ind+38 ind+5c	ind+5c ind+38	low	same callees, another order from call 4
+?StopSound3D@AudioManager@@QAEX_NHPAPAVSound3D@@M@Z	9ff70	match	order	ind+38 ind+5c	ind+5c ind+38	low	same callees, another order from call 4

@@ -1,0 +1,16 @@
+5b740	func	SendShipToNearestPort	body: flags |= SF_ReturningHome (0x80), startingCity = GetCityNearShip(ship in EAX); MoveShip calls it three times and inlines the same three instructions three times	FUN_0045b740
+2d460	func	IsInputActive	body: UnkGetGamepadInput(control in ECX, context in EAX) != 0; MoveShip asks it for 0x125 / 0x128 "Sail"	FUN_0042d460
+750c0	func	ChooseSailingDirection	MoveShip: heading in EAX, then ship, destination cell, current cell; the result indexes g_dirToXOffset / g_dirToYOffset or is -1 (no way: the ship is removed or put on the destination); body reads g_distFromLandMap	FUN_004750c0
+325604	data	g_baseWorldRate	MoveShip(0): the world rate eases towards this / (GF_HalfScale ? 2 : 1) + 50, clamped 200..599	INT_00725604
+32560c	data	g_nearestTownDistance	MoveShip(0): under 120 the flagship gains speed, under 100 it cannot back, under 50 it meets land; 471b40 sets it from a nearest-city distance / 40 (found42)	INT_0072560c
+325684	data	g_worldRate	MoveShip(0): rate / 100 game ticks per call, scales movement and turning; unbound's notes call it the world rate	INT_00725684
+45a15c	data	g_joystickEnabled	MoveShip(0): when nonzero the rudder is read from joyGetPosEx	INT_0085a15c
+4b98c8	data	g_fleetStragglerFlags	MoveShip: a fleet ship ORs 1 when more than 800000 behind its station, 2 (and "Wait for me!") past 1000000; each halves the flagship's speed; cleared every eighth tick	INT_008b98c8
+4b997c	data	g_bLandingPartyOnSite	MoveShip(0) clears it; 5d944 sets 1	INT_008b997c
+4b9984	data	g_nearestShipDistance	MoveShip: lowered to an AI ship's distance to the player when FUN_00467db0 accepts it, with g_nearestShip = that ship; the wind HUD compares it with 0x95	INT_008b9984
+4ca9cc	data	g_unkShipSighted	MoveShip: set to 1 when an AI ship first comes within 333 of the player (SF_AttackOffered)	INT_008ca9cc
+4b98d8	data	g_worldTextHeading	corpus name; DrawWorldText's camera argument	WorldTextCamera
+325618	data	g_noSailSurfaceTypes	MoveShip(0): the type list passed to LandscapeManager::IsSurfaceTypeAt for the flagship's next position	DAT_00725618
+e7510	func	GetGroundHeight	terrain/LandscapeConfig.h's LandscapeManager::GetGroundHeight (this in EDI, atLeastSeaLevel in AL, x, y, waitForLoad); row added from u047 so the gate resolves the call	FUN_004e7510
+e7760	func	IsSurfaceTypeAt	terrain/LandscapeConfig.h's LandscapeManager::IsSurfaceTypeAt (this in EAX, x, y, types, matchUntyped); row added from u047 so the gate resolves the call	FUN_004e7760
+2d500	func	GetInputAxis	input/Input.h's name (key, inputType); row added from u047 so the gate resolves the call	UnkGetGamepadInput

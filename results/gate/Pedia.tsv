@@ -1,0 +1,15 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed					
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed					
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed					
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed					
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed					
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed					
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed					
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed					
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed					
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed					
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed					
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed					
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed					
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed					

@@ -1,0 +1,39 @@
+??0FInterface@@QAE@XZ	102460	this in ESI
+?Render@FInterface@@QAEXI@Z	102510	this on the stack, the clear mode in EAX to the manager
+?OnMouse@FInterface@@QAE_NIIJ@Z	1025d0	msg in ECX, wParam in EDX, lParam in EAX, this on the stack
+?Update@FInterface@@QAEXM@Z	102660
+?CreateObject@FxDropDownBox@@SAPAVNiObject@@XZ	102720
+?CreateObject@FxScrollbar@@SAPAVNiObject@@XZ	1027a0
+?CreateObject@FxCheckBox@@SAPAVNiObject@@XZ	102ad0
+?CreateObject@FxButton@@SAPAVNiObject@@XZ	102b10
+?CreateObject@FxDragWidget@@SAPAVNiObject@@XZ	102b50
+?CreateObject@FxWidget@@SAPAVNiObject@@XZ	102bd0
+?AddWidget@FxWidgetManager@@QAEXPAVFxWidget@@@Z	103fb0
+?RemoveWidget@FxWidgetManager@@QAEXPAVFxWidget@@@Z	104070
+?DetachWidget@FxWidgetManager@@QAEXPAVFxWidget@@@Z	104160	widget in EAX
+?HitTest@FxWidgetManager@@QAEPAVFxWidget@@II@Z	104310	manager in EAX
+?SetFocus@FxWidgetManager@@QAEXPAVFxWidget@@@Z	1044d0	widget in ESI, manager on the stack
+?UpdateFocus@FxWidgetManager@@QAEXPAVFxWidget@@I@Z	104530	manager in ESI, widget in EDI
+?OnMouse@FxWidgetManager@@QAE_NIII@Z	1045a0	flags in EBX, manager on the stack
+?CreateObject@FxListBox@@SAPAVNiObject@@XZ	102820	the default constructor (102840) out of line
+?CreateObject@FxEditBox@@SAPAVNiObject@@XZ	102970	the default constructor (1212a0) out of line
+?CreateObject@FxRadioButton@@SAPAVNiObject@@XZ	102990	the default constructor (1029b0) out of line
+?CreateObject@FxText@@SAPAVNiObject@@XZ	102c00	
+??0FxScrollbar@@QAE@PBD0000MMMMMMPAVFxWidget@@_N@Z	103270	this in EBX
+?OnEvent@FxScrollbar@@UAE_NPAVFxWidget@@HHH@Z	103560	vtable slot 45
+?OnKey@FxScrollbar@@UAE_NH_N@Z	1036e0	vtable slot 46
+?SetStepCount@FxScrollbar@@QAEXH@Z	103730	this in ECX, count in EAX
+?StepForward@FxScrollbar@@QAEXXZ	103780	this in EAX
+?StepBack@FxScrollbar@@QAEXXZ	1037e0	this in EAX
+?GetStep@FxScrollbar@@QBEHXZ	103840	this in EAX
+?OnTrackClick@FxScrollbar@@AAEXHH@Z	103890	this in EDI
+?AddTrack@FxScrollbar@@AAEXPBDABV?$NiRect@M@@M@Z	1039e0	this on the stack, the rectangle in EDI
+?LoadBinary@FxScrollbar@@UAEXAAVNiStream@@@Z	103bc0	FxDropDownBox::LoadBinary is the same code (folded)
+?SaveBinary@FxScrollbar@@UAEXAAVNiStream@@@Z	103c00	
+?LinkObject@FxScrollbar@@UAEXAAVNiStream@@@Z	103c60	
+??0FxWidgetManager@@QAE@XZ	103ca0	this in ESI
+??1FxWidgetManager@@QAE@XZ	103ef0	this in ESI
+?Render@FxWidgetManager@@QAEXI@Z	1041a0	this in EDI, the clear mode in EAX
+?Update@FxWidgetManager@@QAEXM@Z	1042a0	this in EAX
+?LoadBinary@FxButton@@UAEXAAVNiStream@@@Z	10c4a0	FxPane::LoadBinary is the same code (folded)
+?SaveBinary@FxButton@@UAEXAAVNiStream@@@Z	124500	FxPane::SaveBinary is the same code (folded; FxPane's vtable has it)

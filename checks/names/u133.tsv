@@ -1,0 +1,88 @@
+130090	func	?clear@?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXXZ	library: list<string>::clear (g_audioLog; AudioSystem::Shutdown and the static destructor 2bf8f0)	FUN_00530090
+1300d0	func	list<string>::_Buyheadnode	library: g_audioLog's constructor (static initialiser 2bbe90); catch funclet 13013f	FUN_005300d0
+130160	func	?_Buynode@?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEPAU_Node@?$_List_nod@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@PAU342@0ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	library: list<string>::_Buynode (catch funclet 1301d2)	FUN_00530160
+1301f0	func	?_Incsize@?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z	library: list<string>::_Incsize ("list<T> too long")	FUN_005301f0
+13013f	func	catch funclet of list<string>::_Buyheadnode	library: compiler-generated	Catch@0053013f
+1301d2	func	catch funclet of list<string>::_Buynode	library: compiler-generated	Catch@005301d2
+130670	func	?Update@SoundFade@@QAEMM@Z	ESI = fade: called by Sound2D slot 13 (fade at +0x38) and Sound3D slot 13 (+0x88); slots 7 / 8 / 9 / 17 of the fade's sound	FUN_00530670
+12ff60	func	?AudioError@@YA_NPBDZZ	vsnprintf into 512 bytes, AudioReport, false	FUN_0052ff60
+12ffc0	func	?AudioReport@@YAXPBDZZ	vsnprintf, push_back onto 4ed53c, pop_front past 1000	FUN_0052ffc0
+4ed53c	data	?g_audioLog@@3V?$list@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@A	AudioReport appends, keeps 1000 lines	g_unkSoundNames
+131730	func	?FadeIn@Sound2D@@UAE_NMMMM@Z	Sound2D vtable slot 15; a function of its own that Ghidra merged into 1316b0 (its tail in the corpus)	(inside FUN_005316b0)
+12f700	func	?Play@MusicPlayer@@QAE_NHMMH_NM0PAPAVSound2D@@H00@Z	this in EAX; PlayScript2D with reportStart (arg 11) in BL; cross-fade, AIL_stream_ms_position for the cue position	FUN_0052f700
+12cdc0	func	CountSoundVariants	u132 body: sprintf "-%03d.wav" while AssetExists, then .mp3; Sound2D::Open draws the variant below it	FUN_0052cdc0
+130730	func	??_GSound2D@@UAEPAXI@Z	Sound2D slot 5	FUN_00530730
+130790	func	?OpenSample@Sound2D@@AAE_N_N@Z	driver Open(0, GetData, GetDataSize, isMp3) into +0xc	FUN_00530790
+130810	func	?Update@Sound2D@@UAEXM@Z	slot 6: AIL_sample_ms_position / AIL_stream_ms_position into params +0x5c, then slots 53 and 1310c0	FUN_00530810
+130890	func	?SetParams@Sound2D@@UAE_NPBX@Z	slot 43: "Sound object is already initialized"; copies 0x64 bytes to +0x14, sets +0x78	FUN_00530890
+1308d0	func	?Clear@Sound2D@@UAEXXZ	slot 40: Shutdown, then the fields reset	FUN_005308d0
+130910	func	?Destroy@Sound2D@@UAEXXZ	slot 0: Clear and SoundPool<Sound2D>::Release when initialised	FUN_00530910
+130940	func	?Init@Sound2D@@UAE_NPBD@Z	slot 2: slot 41 unless initialised	FUN_00530940
+130980	func	?Open@Sound2D@@UAE_NPBD@Z	slot 41: StealVoice2D, AcquireSoundData, OpenSample, AddSound2D, sets +0x79	FUN_00530980
+130b90	func	?Shutdown@Sound2D@@UAE_NXZ	slot 3: driver Close, ReleaseSoundData, RemoveSound2D	FUN_00530b90
+130c10	func	?Play@Sound2D@@UAE_NXZ	slot 7: driver SetPaused(0) when paused, else Play (slot 14)	FUN_00530c10
+130cf0	func	?Halt@Sound2D@@UAE_NXZ	slot 11: driver slot 15 (AIL_stop_sample / AIL_pause_stream) while playing or paused	FUN_00530cf0
+130d50	func	?Pause@Sound2D@@UAE_NXZ	slot 8: driver SetPaused(1)	FUN_00530d50
+130dc0	func	?ServiceStream@Sound2D@@UAE_NXZ	slot 9: driver slot 18 (AIL_service_stream), streams only	FUN_00530dc0
+130de0	func	?Restart@Sound2D@@UAE_NXZ	slot 10: driver slot 17 (AIL_start_sample / stream)	FUN_00530de0
+130e30	func	?Stop@Sound2D@@UAEX_N@Z	slot 23: stores the finished flag (+0x58); releases a streamed sound data	FUN_00530e30
+130e60	func	?OnEnd@Sound2D@@UAEXXZ	slot 21: end time; Stop(true) unless finished or a looping script	FUN_00530e60
+130ea0	func	?IsPlaying@Sound2D@@UAE_NXZ	slot 16	FUN_00530ea0
+130ee0	func	?IsPaused@Sound2D@@UAE_NXZ	slot 17: +0x7b, set by Pause, cleared by Play; Resume plays the sounds with it set	FUN_00530ee0
+130ef0	func	?SetLoop@Sound2D@@UAE_N_NH@Z	slot 19: driver slot 22 (AIL_set_sample_loop_count), -1 -> 0 (forever)	FUN_00530ef0
+130f50	func	?GetParams@Sound2D@@UAE_NPAX@Z	slot 44: copies 0x64 bytes out	FUN_00530f50
+130f70	func	?SetSettings@Sound2D@@UAE_NPBX@Z	slot 45: SetVolume, SetPan, SetPitch from a 13-dword record (Sound3D: Sound3DSettings)	FUN_00530f70
+130fb0	func	?GetSettings@Sound2D@@UAE_NPAX@Z	slot 46: copies the 13 dwords at +0x24	FUN_00530fb0
+130fd0	func	?GetDataSize@Sound2D@@UAEKXZ	slot 20	FUN_00530fd0
+130ff0	func	?SetVolume@Sound2D@@UAE_NM_N@Z	slot 24: clamps to 0..1; the flag sets SPF_Volume	FUN_00530ff0
+131060	func	?GetVolume@Sound2D@@UAE_NPAM@Z	slot 25	FUN_00531060
+131070	func	?GetMixVolume@Sound2D@@AAEMXZ	this in EAX: scale * volume * the script sound type volume channel	FUN_00531070
+1310c0	func	?UpdateVolume@Sound2D@@AAEXXZ	this in EDX: driver slot 24 with 131070	FUN_005310c0
+131110	func	?SetPan@Sound2D@@UAE_NM@Z	slot 47: clamps; driver slot 26 (AIL_set_sample_volume_pan)	FUN_00531110
+1311a0	func	?GetPan@Sound2D@@UAE_NPAM@Z	slot 48	FUN_005311a0
+1311b0	func	?SetLocation@Sound2D@@UAE_NVNiPoint3@@@Z	slot 49: driver slot 30 (SetPosition3D) with the point by value	FUN_005311b0
+131200	func	?SetScript2D@Sound2D@@UAEXPAUScript2D@@@Z	slot 50	FUN_00531200
+131210	func	?GetScript2D@Sound2D@@UAEPAUScript2D@@XZ	slot 51	FUN_00531210
+131220	func	?ApplyScript@Sound2D@@UAEXXZ	slot 52: slots 54, 55, 56 when there is a script	FUN_00531220
+131250	func	?UpdateDelay@Sound2D@@UAEXXZ	slot 53: reopens a random variant after OnEnd, waits the script delay (0.001 * ms), plays	FUN_00531250
+1313d0	func	?RandomizeVolume@Sound2D@@UAEXXZ	slot 54: unless SPF_Volume, min..max * 0.01	FUN_005313d0
+131460	func	?RandomizePitch@Sound2D@@UAEXXZ	slot 55: unless flag 2, pitchChangeDown..Up through SetPitch	FUN_00531460
+1314e0	func	?RandomizePan@Sound2D@@UAEXXZ	slot 56: unless SPF_Position, left / right pan ranges	FUN_005314e0
+131690	func	?UpdateFade@Sound2D@@UAEMM@Z	slot 13	FUN_00531690
+1316b0	func	?FadeOut@Sound2D@@UAE_NMMMM@Z	slot 14: fade state 4	FUN_005316b0
+1317b0	func	?SetPitch@Sound2D@@UAE_NH@Z	slot 26: driver slot 20 (playback rate) = base rate + pitch, at least 0	FUN_005317b0
+131800	func	?GetPitch@Sound2D@@UAE_NPAH@Z	slot 27	FUN_00531800
+131810	func	?GetBaseRate@Sound2D@@UAE_NPAH@Z	slot 28: +0x30, filled by driver slot 19 (playback rate) in Open	FUN_00531810
+131820	func	?GetVolumeScale@Sound2D@@UAEMXZ	slot 29	FUN_00531820
+131830	func	?SetVolumeScale@Sound2D@@UAEXM@Z	slot 30	FUN_00531830
+131840	func	?GetPosition@Sound2D@@UAEHXZ	slot 33: driver slot 27	FUN_00531840
+131880	func	?SetPosition@Sound2D@@UAE_NH@Z	slot 34: driver slot 28; MusicPlayer::Play gives it the old track ms position	FUN_00531880
+1318c0	func	?GetVolumeFlag@Sound2D@@UAE_NXZ	slot 35	FUN_005318c0
+1318d0	func	?SetVolumeFlag@Sound2D@@UAEX_N@Z	slot 36	FUN_005318d0
+1318e0	func	?HasFlags@Sound2D@@UAE_NH@Z	slot 37	FUN_005318e0
+1318f0	func	?AddFlags@Sound2D@@UAEXH@Z	slot 38	FUN_005318f0
+131900	func	?RemoveFlags@Sound2D@@UAEXH@Z	slot 39	FUN_00531900
+131920	func	?GetPriority@Sound2D@@UAEMXZ	slot 42: 0 while playing, else the time Play last ran (+0x7c)	FUN_00531920
+131940	func	??RSound2DLess@@QBE_NPAVSound2D@@0@Z	a in EDI, b in ESI (std::sort in StealVoice2D)	FUN_00531940
+1319d0	func	?IsStreamed@Sound2D@@UAE_NXZ	slot 32 of both classes	FUN_005319d0
+1319e0	func	?IsFinished@Sound2D@@UAE_NXZ	slot 22	FUN_005319e0
+1319f0	func	?IsInitialised@Sound2D@@UAE_NXZ	slot 4	FUN_005319f0
+131a00	func	?HasParams@Sound2D@@UAE_NXZ	slot 1: +0x78, set by SetParams	FUN_00531a00
+	field	Sound2D.m_hasParams	+0x78: SetParams sets it, refuses when set	m_unk78
+	field	Sound2D.m_paused	+0x7b: Pause sets, Play / Restart clear	m_unk7B
+	field	Sound2D.m_playTime	+0x7c: GetTime() in Play; slot 42 returns it when not playing	m_priority
+	field	Sound2DParams.loopCount	+8: SetLoop stores the count; Play passes it back to SetLoop	delay
+	field	Sound2DParams.priority	+0xc: unsigned compare first in Sound2DLess	unkC
+	type	Sound2DSettings	Sound2DParams +0x10..+0x44: slot 46 copies 13 dwords, slot 45 applies volume / pan / pitch	
+	field	Sound2DSettings.pitch	+0x18 of the params: SetPitch adds it to the base rate	Sound2DParams.unk18
+	field	Sound2DSettings.baseRate	+0x1c of the params: driver GetPlaybackRate in Open	Sound2DParams.unk1C
+	field	Sound2DParams.finished	+0x44: Stop stores its argument, IsFinished returns it	unk44
+	field	Sound2DParams.endTime	+0x50: OnEnd stores GetTime(); UpdateDelay restarts from it	startTime
+	field	Sound2DParams.nextPlayTime	+0x54: endTime + the script delay; Play when GetTime() passes it	unk54
+	field	Sound2DParams.variant	+0x58: -2 random below CountSoundVariants, -1 -> 0; AcquireSoundData / GetData take it	offset
+	field	Sound2DParams.position	+0x5c: AIL_*_ms_position current ms with reportStart, copied to AudioSystem::m_startPosition	unk5C
+	field	MusicTrack.variant	+8: compared with Play variant argument	unk8
+	field	MusicCue.keepPosition	+8, read as a byte in MusicPlayer::Play: the new track starts at the old one ms position	unk8
+	enum	SPF_Pitch	flag 2: RandomizePitch skips it; the queue sets it before SetPitch	SPF_Unk2, SOUND_FLAG_SEEK
+	func	Sound slots: ServiceStream 9, Restart 10, Halt 11, IsPaused 17, IsLooping 18, SetLoop 19, GetDataSize 20, SetPitch 26, GetPitch 27, GetBaseRate 28, GetVolumeScale 29, GetPosition 33, SetPosition 34, Get/SetVolumeFlag 35/36, HasFlags 37, RemoveFlags 39, Open 41, GetParams 44, SetSettings 45, GetSettings 46; SoundObject::HasParams 1	from the Sound2D bodies (u133)	Unk9, Unk10, Unk11, IsReady, Unk18, Unk19, Unk20, SetOffset, Unk27..Unk29, Unk33..Unk37, Unk39, Unk41, Unk44..Unk46, IsUnk1
+	field	AudioDriver.m_samples / m_streams (+0x58 / +0x60)	Voice tables indexed by m_sample / m_stream in Sound2D::Update	

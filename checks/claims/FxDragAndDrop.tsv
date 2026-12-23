@@ -1,0 +1,19 @@
+?SetDragRange@FxDragWidget@@QAEXABV?$NiRect@M@@@Z	10c4d0	this in ESI, the rectangle in EDI
+?SetStepX@FxDragWidget@@QAEXH@Z	10c550	this in ESI
+?SetStepY@FxDragWidget@@QAEXH@Z	10c5d0	this in ESI
+?StepForwardX@FxDragWidget@@QAEXXZ	10c650	this in EAX
+?StepBackX@FxDragWidget@@QAEXXZ	10c680	this in EAX
+?MoveToX@FxDragWidget@@QAEXM@Z	10c6d0	this in EAX
+?MoveToY@FxDragWidget@@QAEXM@Z	10c740	this in EAX
+?Drag@FxDragWidget@@AAEXII@Z	10c7b0	this in ESI, x in EAX
+?OnMouse@FxDragWidget@@UAE_NIII@Z	10ca90	vtable slot 43
+?LoadBinary@FxDragWidget@@UAEXAAVNiStream@@@Z	10cbf0	
+?SaveBinary@FxDragWidget@@UAEXAAVNiStream@@@Z	10ccb0	
+?Select@FxDropDownBox@@AAEXH@Z	10cd70	this in ESI, index in EBX
+?GetSelectedIndex@FxDropDownBox@@ABEHXZ	10cde0	this in EAX
+?OnEvent@FxDropDownBox@@UAE_NPAVFxWidget@@HHH@Z	10ce20	vtable slot 45
+?OnKey@FxDropDownBox@@UAE_NH_N@Z	10cf60	vtable slot 46
+?SaveBinary@FxDropDownBox@@UAEXAAVNiStream@@@Z	10cf80	
+?LinkObject@FxDropDownBox@@UAEXAAVNiStream@@@Z	10cfe0	
+?SetEnabled@FxDropDownBox@@UAEX_N@Z	10d020	vtable slot 34
+?GetStepX@FxDragWidget@@QBEHXZ	10c6b0	inline in ui/FxDragAndDrop.h; the out-of-line copy b40b0 calls (gap sweep)

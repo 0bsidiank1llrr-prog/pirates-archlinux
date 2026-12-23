@@ -1,0 +1,1 @@
+4bfe0	func	CreateMendozaQuest	body: finds or starts the MT_DefeatMendoza mission for the city in its argument (AddMission startTown), villain V_Mendoza, text "My daughter has been kidnapped by the evil spaniard: Colonel Mendoza"; the same shape as CreateRaymondoQuest	FUN_0044bfe0

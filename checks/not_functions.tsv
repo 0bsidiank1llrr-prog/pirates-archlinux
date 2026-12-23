@@ -1,0 +1,8 @@
+# gog rvas that the Ghidra project has as function starts but that are the inside of another function, and that the
+# alignment rule in tools/map/fnmap.py does not catch (they are 16-aligned by chance). Unaligned starts in the game
+# band are dropped by that rule and need no row here.
+# rva	inside	evidence
+d400	c730 SpeakToLeader	entered only by jumps; 8 bytes: the head of the letter-of-marque branch (town lane, 2026-11-13)
+1293e0	1293c0 AudioSystem::CreateSound2D	the second half of vtable slot 9, which jumps into it (audio lane, 2026-11-13)
+129420	129400 AudioSystem::CreateSound3D	the second half of vtable slot 10 (audio lane, 2026-11-13)
+129680	129660 AudioSystem::CreateSoundData	the second half of vtable slot 13 (audio lane, 2026-11-13)

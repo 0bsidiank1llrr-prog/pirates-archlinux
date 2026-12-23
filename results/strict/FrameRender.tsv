@@ -1,0 +1,8 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??_G?$NiTPointerList@PAULightDistance@@@@UAEPAXI@Z	d0880	open	vtable	?$NiTListBase@V?$NiTPointerAllocator@I@@PAULightDistance@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAULightDistance@@		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?DrawScene@@YAXXZ	d1240	match	small			low	0 6/9 (compared,pushedx4,stored | compared,pushedx4,storedx4)
+?DrawSceneModelLayer@@YAXH_N@Z	d0ab0	open	small			low	-0(stored): via FUN_004baaa0; 1 1/4 (pushed | compared,pushed,regarg,stored)
+?RenderFrame@@YAX_NMPBVNiPoint3@@@Z	d0cd0	open	small			low	0 44/20 (comparedx28,pushedx8,storedx8 | comparedx3,pushedx8,regarg,storedx8); 1 10/6 (comparedx4,pushedx6 | pushedx6)
+?SwitchNearestLights@@YAXPBVNiPoint3@@@Z	d0650	open	vtable	?$NiTPointerList@PAULightDistance@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAULightDistance@@	PTR_FUN_0070e058	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?SwitchNearestLights@@YAXPBVNiPoint3@@@Z	d0650	open	small			low	0 1/17 (stored | comparedx13,storedx4); 1 2/1 (regarg,stored | stored)
+?UpdateWaterReflections@@YAXXZ	d08a0	match	args			low	constant on one side only: ind+70#0 ours(*, *, *, *, *, *) orig(*, 1)

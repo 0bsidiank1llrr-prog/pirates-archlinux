@@ -1,0 +1,15 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?FindAmbientLight@@YAPAVNiAmbientLight@@V?$NiPointer@VNiNode@@@@@Z	adb60	match	small			low	0 2/4 (compared,regarg | comparedx4)
+?InheritClipPlanes@@YAXPAVNiCamera@@0@Z	ae320	match	small			low	1 2/1 (pushed,storedx2 | pushed,stored)
+?LoadNavLights@@YAXPBD@Z	d0340	match	vtable		PTR_FUN_007108ac	low	also stored by FUN_004f8f50
+?LoadNavLights@@YAXPBD@Z	d0340	match	vtable	?$NiTArray@PAUIniGroup@@		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?PlaceCamera@@YAXHHHHHHH@Z	ad0c0	match	args			low	constant on one side only: FUN_004ff510#0 ours(*, *, *) orig(*, 0x3faaaaab|0x3fe38e39)
+?PlaceCamera@@YAXHHHHHHH@Z	ad0c0	match	order	MakeYRotation MakeZRotation MakeXRotation operator*	FUN_004ff510 MakeYRotation MakeZRotation MakeXRotation	low	same callees, another order from call 8
+?PlaceCameraTenths@@YAXHHHHHHH@Z	ad3d0	match	args			low	constant on one side only: FUN_004ff510#0 ours(*, *, *) orig(*, 0x3faaaaab|0x3fe38e39)
+?PlaceCameraTenths@@YAXHHHHHHH@Z	ad3d0	match	order	MakeYRotation MakeZRotation MakeXRotation operator*	FUN_004ff510 MakeYRotation MakeZRotation MakeXRotation	low	same callees, another order from call 8
+?SetFogDepthPercent@@YAXH@Z	ad790	match	float			low	counts ours/original: 0 3/2
+?SetLightShaderConstants@@YAXPAVNiDirectionalLight@@PAVNiAmbientLight@@0@Z	adc20	match	args			low	constant on one side only: UpdateGlobalShaderConstant#1 ours("f3LightColor", 12, *) orig("f3LightColor", 12, *, "f3LightDir", 12, *); UpdateGlobalShaderConstant#0 ours("f3LightDir", 12, *) orig()
+?ShowSnapPicture@@YAXXZ	ae210	match	float			low	width (4 float, 8 double): 1 ours 8, original 4; 255 ours 8, original 4
+?ShowSnapPicture@@YAXXZ	ae210	match	small			low	0 18/19 (pushedx18 | compared,pushedx18)
+?ShowSnapPicture@@YAXXZ	ae210	match	args			low	constant on one side only: kHudQuad#1 ours(0, 0, 0, 0, 0, 0, 0, *, *, *) orig(0, 0, 0, 0, 0, 0, 0, *, *, *, 0); ftol2#0 ours(0) orig()
+?UpdateFogShaderConstants@@YAXXZ	ad820	match	args			low	constant on one side only: UpdateGlobalShaderConstant#1 ours("f3FogValues", 12, *) orig("f3FogValues", 12, *, "f4FogColor", 16, *, *, *, *, *, *, *, *, *, *, *, *); UpdateGlobalShaderConstant#0 ours("f4FogColor", 16, *) orig()

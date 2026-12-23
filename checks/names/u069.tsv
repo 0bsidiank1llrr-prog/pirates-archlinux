@@ -1,0 +1,9 @@
+9a010	func	?LoadAudio3DScripts@@YA_NXZ	body: CsvTable(245, 22) over "Audio3DScripts.csv", 0x58-byte rows into +0x730 / +0x734 (244), names into +0x75c	FUN_0049a010
+9aa50	func	?LoadSoundScapes@@YA_NXZ	body: CsvTable(16, 23) over "AudioSoundScapeScripts.csv", 0x5c-byte rows into +0x738 / +0x73c (15), names into +0x760	FUN_0049aa50
+127f40	func	?LoadContext@AudioSystem@@QAE_NHH@Z	called by AudioManager::LoadSoundContext with (context, unk) on g_audioSystem; bool	FUN_00527f40
+1280d0	func	?UnloadContexts@AudioSystem@@QAE_NH@Z	called by AudioManager::UnloadSoundContexts with the keep mask (the generic context's bit, or 0 at shutdown); bool	FUN_005280d0
+129d60	func	?FindName@AudioSystem@@QAEHHPBD@Z	body (u131): switch on the list index 0..8 (EAX) to the per-list lookups; list 3 inline over +0x758	FUN_00529d60
+129ec0	func	?FindContext@AudioSystem@@QAEHPBD@Z	body (u131): _stricmp through the list at +0x750 (context names), 0 when absent	FUN_00529ec0
+129fb0	func	?FindPositionType@AudioSystem@@QAEHPBD@Z	body (u131): _stricmp through the list at +0x764 (position types), 0 when absent	FUN_00529fb0
+12a000	func	?FindScriptType@AudioSystem@@QAEHPBD@Z	body (u131): "" -> 0, else _stricmp through +0x768 (script types), 0 when absent	FUN_0052a000
+4c8240	data	g_windSound	5fbab: the handle (objects[0]) of the SetSound2DPitchShiftAndScale command CalculateWindSpeed posts for script 97 (Sailing_SmoothWind)	DAT_008c8240

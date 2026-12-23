@@ -1,0 +1,22 @@
+#symbol	rva	note
+?DrawHudTextLeft@@YAXPBDHHHPAX@Z	127e0	was FUN_004127e0
+?GetRoughDistanceFromComponents@@YAHHH@Z	12810
+?SetCameraNearFar@@YAXPAVNiCamera@@MM@Z	12840	was FUN_00412840
+?DrawHudModelSized@@YAPAVSceneModel@@PAV1@HHHH@Z	128a0	was FUN_004128a0
+?DrawHudModelAt@@YAPAVSceneModel@@PAV1@HHH@Z	12900	was kKeypadIcon
+?rand1@@YAHH@Z	12950
+?Sign@@YAHH@Z	12f70	was FUN_00412f70
+?GetShipName@@YAXH@Z	13080
+?GetShipLaunchDirection@@YAHH@Z	131d0	was UnkGetDirection1
+?ZeroTradeGoods@@YAXH@Z	13400
+?InitShipGoodsFromCities@@YAXH@Z	13430
+?CreateEmptyShip@@YAHH@Z	135d0
+?SpawnCareerShip@@YAHHW4eCareer@@H@Z	13710
+?EndShipGroupMission@@YAXHH@Z	14c00
+?SpawnTradeShip@@YAHH@Z	14d00	was FUN_00414d00
+?SpawnShip@@YAHHW4eShipType@@@Z	14fc0
+?CreateVillainShip@@YAHHH@Z	15290
+?CreateTreasureFleetShip@@YAHHHH@Z	154f0
+?SpawnTreasureFleet@@YAXXZ	15730
+?SelectNewTreasureShipCity@@YAXXZ	157c0
+?GetCameraNearFar@@YAXPAVNiCamera@@PAM1@Z	53890	was FUN_00453890

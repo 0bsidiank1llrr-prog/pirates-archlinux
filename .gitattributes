@@ -1,0 +1,9 @@
+# The Gamebryo source and its Linux port patch must retain their original bytes.
+third_party/** -text
+linux/gamebryo-linux.patch -text
+
+# The game's sources are stored with LF, whatever an editor or script wrote. Nothing else is normalised: the
+# unpacked assets and the key maps must keep their bytes.
+src/**/*.cpp text eol=lf
+src/**/*.h text eol=lf
+src/**/*.inl text eol=lf

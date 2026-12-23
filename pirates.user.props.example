@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy to pirates.user.props (untracked) and point PiratesGameDir at your Pirates! install. pirates.vcxproj then
+     debugs the built exe with that directory as its working directory. PiratesAssetsDir is the folder whose Assets and
+     custom the build links in beside the exe: a copy of the install's, not the install itself (the game writes its
+     Config.ini beside them). -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PiratesGameDir>D:\games\Sid Meier's Pirates\</PiratesGameDir>
+    <PiratesAssetsDir>D:\games\Pirates-copy\</PiratesAssetsDir>
+  </PropertyGroup>
+</Project>

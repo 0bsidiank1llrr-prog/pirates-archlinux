@@ -1,0 +1,50 @@
+ae700	func	PushScreenState	body: g_screenStack[g_screenDepth++] = g_screenId; g_screenId = EDX (game/GameState.h's inline)	FUN_004ae700
+ae720	func	PopScreenState	body: the reverse (game/GameState.h's inline)	FUN_004ae720
+ae740	func	PickWorldPoint	body: NiPick on ESI's tree with the ray, the first record's intersection into EBX	FUN_004ae740
+ae7d0	func	WorldToScreen	body: NiCamera::WorldPtToScreenPt on the world camera, scaled to g_interfaceWidth x g_interfaceHeight (y flipped)	FUN_004ae7d0
+ae850	func	WorldToScreenAround	body: ae7d0 of the point and of its four diagonal neighbours at the distance	FUN_004ae850
+ae900	func	ScreenToWorld	body: NiCamera::WindowPointToRay at the interface point scaled to the window, then ae740 or the plane z = 0	FUN_004ae900
+aea30	func	ToggleWireframe	body: the scene root's NiWireframeProperty made or flipped; caller the options page	FUN_004aea30
+aeb20	func	FindCachedText	body: looks the text, then "%s,%08x,%d,%d,%d" keys, up in 326bb4 for an unused entry with the same font, align and angle	FUN_004aeb20
+af030	func	DrawHudImage	body: cddf0 (texture by name) then DrawHudQuad with the same arguments	FUN_004af030
+af5f0	func	SetNoSorter	body: the geometry's NiAlphaProperty's no-sorter bit (0x2000), a new property when there is none and the bit is wanted	FUN_004af5f0
+af680	func	LoadCharacterModel	body: new SceneModel, b0a90(root, true) or SMF_UNK40000, bd520 when no "PC_rank:0" node, afd20	FUN_004af680
+af8c0	func	ReleasePlayerSkin	body: unmounts 4cabd8 and releases the five player textures 4e8fb0..4e8fc0	FUN_004af8c0
+af990	func	LoadKeypadModels	body: "keypad_%s_dimmed/normal/highlight.dds" for the nine keys of the layout (names 3260e0 + layout * 36)	FUN_004af990
+afaa0	func	UnloadKeypadModels	body: Unload of the 27 keypad models	FUN_004afaa0
+afae0	func	ApplyEnvironmentMapShader	body: geometry with the "EnvironmentMapNSF" shader re-attached through g_shaderChoices[3]	FUN_004afae0
+afb90	func	StripEnvironmentMaps	body: "EnvironmentMapNSF" / "EnvMapMultiPassNSF" geometry: DetachShader, shader map 2 becomes the base map	FUN_004afb90
+afd20	func	SimplifyForSlowMachine	body: under g_bIsSlowMachine: afb90, the children's gloss maps removed (501f40, 3), the root's gloss map cleared	FUN_004afd20
+afdb0	func	DrawPausedText	body: "Paused" centred at (g_hudWidth / 2, g_hudHeight / 2 - 12)	FUN_004afdb0
+afe00	func	IsRichPrize	body: g_ships[EAX].stock.normal.gold / 500 >= 2; -1 gives false	FUN_004afe00
+afe30	func	CreateLetterbox	body: a quad model (Load inlined) under the interface root, (g_hudWidth + 2) x (g_hudHeight / 8 + 1), black	FUN_004afe30
+afee0	func	DrawLetterbox	body: DrawHudModel of the bars at the top and at g_hudHeight - g_hudHeight / 8	FUN_004afee0
+aff70	func	DrawLetterboxCaption	body: five shadow quads and the centred text near the bottom	FUN_004aff70
+b04e0	func	AnySaveGameExists	body: LoadSavedGame (header only) of each "@SAVEGAME_SLOT" value until one loads; caller the new game screen	FUN_004b04e0
+b0560	func	SetNumLock	body: GetVersionExA; Windows 9x: SetKeyboardState of VK_NUMLOCK's toggle bit, else SendInput of VK_NUMLOCK	FUN_004b0560
+b0a90	func	SetNoSorterAll	body: af5f0 on every NiGeometry under the object	FUN_004b0a90
+b0ea0	func	FindString	body: strcmp of each allocated slot of a NiTArray<String> from the start index; -1 when none	FUN_004b0ea0
+b1260	func	ArgbToColor	body: the four bytes of the ARGB value / 255 into the NiColorA in EAX	FUN_004b1260
+b1130	func	??H@YA?AV?$BasicString@D@@ABV0@0@Z	body: String operator+(const String&, const String&) (core/String.cpp)	FUN_004b1130
+b0650	func	?Deallocate@?$NiTPointerAllocator@I@@QAEXPAX@Z	engine: NiTPointerAllocator's free list under its critical section (727870); EDI the item	FUN_004b0650
+b0b20	func	?CreateFreeMem@?$NiTPointerAllocator@I@@IAEXXZ	engine: a block of 7179e8 items of 0xc bytes chained onto the free list	FUN_004b0b20
+b1200	func	?SetBaseMap@NiTexturingProperty@@QAEXPAVMap@1@@Z	engine: the inline SetBaseMap out of line (this in ESI)	FUN_004b1200
+b12c0	func	?GetRTTI@NiWireframeProperty@@UBEPBVNiRTTI@@XZ	engine: returns NiWireframeProperty's RTTI (vtable 30c0a8 slot 1)	FUN_004b12c0
+b12d0	func	?Type@NiWireframeProperty@@UAEHXZ	engine: returns 10 (WIREFRAME; vtable 30c0a8 slot 13)	FUN_004b12d0
+b1030	func	??_G?$NiTStringPointerMap@PAVFpkArchive@@@@UAEPAXI@Z	engine: deleting destructor of b1050's class (vtable 30c100)	FUN_004b1030
+aae60	func	??0NiZBufferProperty@@QAE@XZ	engine: the inline default constructor out of line	NiZBufferProperty
+aade0	func	?SetTexture@Map@NiTexturingProperty@@QAEXPAVNiTexture@@@Z	engine: folded with NSBPass::SetUserDefinedDataSet (a smart pointer store at +4)	NSBPass::SetUserDefinedDataSet
+102220	func	?SetGlossMap@NiTexturingProperty@@QAEXPAVMap@1@@Z	engine: the inline SetGlossMap out of line (this in ESI)	FUN_00502220
+108e20	func	?CreateFontText@@YAPAVFFontText@@PAVFFont@@VNiPoint3@@PBDHVNiColorA@@@Z	callers aec30, b06c0: font, position by value, text, align, colour by value; returns the FFontText	FUN_00508e20
+109720	func	?WrapText@@YANPAVFFont@@MPBDPAD@Z	caller b06c0: font, width, text, output buffer; result discarded	FUN_00509720
+10a3b0	func	?SetColor@FFontText@@QAEXVNiColorA@@@Z	callers aec30, b06c0: this in EDI, the colour by value	FUN_0050a3b0
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAUTextCacheEntry@@@@QAEXPBDPAUTextCacheEntry@@@Z	engine template: g_textCache's SetAt (map in ESI, key in EBX)	FUN_00524e90
+bd520	proto	void FUN_004bd520(SceneModel* model, int aging)	caller af680: model in ESI, g_player.aging in EDI; plain ret	int FUN_004bd520()
+4cf558	data	g_keypadModels	body (af990): 9 keys x {dimmed, normal, highlight} SceneModels (0xc0 each), loop to 4d0a58	DAT_008cf558
+3260e0	data	g_keypadKeyNames	body (af990): nine key-name pointers per layout ("blank_07", ...)	PTR_s_blank_07_007260e0
+4cabd8	data	g_pUnusedPlayerAssetIndex	body (af8c0): unmounted with UnmountAssetIndex; no other reference in the code	INT_008cabd8
+4e8fc0	data	g_spUnusedPlayerTexture	body (af8c0): released after the four player textures; no other reference	INT_008e8fc0
+4e8fb0	data	g_spPlayerColorTexture	body (af760): compared with the "ship_playercolor_*" base texture; no code stores it	PlayerColorTex
+4e8fbc	data	g_spPlayerSailSmallTexture	body (af760): the "ship_sail_emblem_sml*" decal texture	PlayerSailSmlTex
+4ee1ac	data	?s_upright@?N@??DrawWorldText@@YAXPBDIHHHHHHHHPAVFFont@@@Z@4VNiMatrix3@@A	body (aec30): the local static NiMatrix3(UNIT_X, -UNIT_Z, UNIT_Y)	DAT_008ee1ac
+4ee1d0	data	?$S1@?N@??DrawWorldText@@YAXPBDIHHHHHHHHPAVFFont@@@Z@4IA	body (aec30): its guard	DAT_008ee1d0

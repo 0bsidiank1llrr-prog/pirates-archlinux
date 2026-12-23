@@ -1,0 +1,66 @@
+#rva	kind	name	evidence	old name
+1a280	func	GetDuelViewDeckPos	body: fighter 0's deckPos, +2 / +1 for its anims 0x19, 0x1a / 2, 6, 8, -2 / -1 for fighter 1's against 0x12, 0x15, 0x14; clamped -7..7; Duel calls it after setting "Camera All"	FUN_0041a280
+1a300	func	GetDuelOpponentModel	body: builds "<character>_<stage>.kfm" ("cpt_grd_s_", "merch_cap_e%1d_", "blackbeard_", ... + "deck01" / "fountain" / "tavern" / "ramparts" + ".kfm"), returned by value; sets g_duelSwordModel, g_duelWeapons[1], g_duelIntro	FUN_0041a300
+1a9f0	func	LoadDuelStage	body: "pc_duel_" / "pc_leather_duel_" / "pc_armor_duel_" / "pc_puffyshirt_duel_" by the player's armour into g_strBuffer, then strcat of the stage .kfm; win / lose camera .kfm names into the buffers in EDX / EAX; new SceneModel props ("fountain_sword.kfm", "ramparts_ladder.kfm", ...) into the array on the stack	FUN_0041a9f0
+c24e0	func	??4?$NiPointer@VSceneModel@@@@QAEAAV0@PAVSceneModel@@@Z	body: slot in EDI, new pointer in ESI: compare, DecRefCount of the old (delete through vtable slot 0 at zero), store, IncRefCount; the same sequence is inlined in LoadDuelStage's top10 branch	FUN_004c24e0
+32ccc4	data	g_duelIntro	body: the opponent's introduction animation: Duel sets 0 / 0x130 (player owns pistols), GetDuelOpponentModel 0x82 (quest criminals), 0x87 (evil foreigners), 300 (pirates), 0x259 (ramparts villain); 0 appends "_no_intro" to the deck model; Duel branches on 0x12c / 0x130 / 0x82 / 0x87 / 0x259 to play intros	g_duelEnemyCharacter
+32cb44	data	g_duelOpponentLevel	body: Duel stores its 5th stack argument (the opponent level, before g_difficulty is added); GetDuelOpponentModel's level, LoadDuelStage tests > 4	INT_0072cb44
+32cb48	data	g_duelOpponentNation	body: Duel stores its 6th stack argument; the nation argument of GetDuelOpponentModel (0..3 guard / captain letters s e f d, 4 pirate)	INT_0072cb48
+32cb40	data	g_bDuelUberVillain	body: set with "uber_villain_" for V_Montalban; forces g_duelWeapons[1] = 1; passed to a6710	CHAR_00h_0072cb40
+32cb41	data	g_bDuelBlackbeard	body: set with "blackbeard_" for V_Blackbeard only	CHAR_00h_0072cb41
+3238fc	data	g_duelOpponentCaptain	body: the top pirate index % 8 clamped 0..7 picking "henry_morgan_" .. "uber_villain_"; -1 otherwise	INT_007238fc
+4ca91d	data	g_bDuelOpponentSurrenders	body: set for the fencing instructor and for villains at level >= 5 (not Montalban with options->unk1C); read twice in the duel's switch	CHAR_00h_008ca91d
+3238bc	data	g_swordWeapons	body: short table read as [g_duelSwordModel * 2 + 3238bc] into g_duelWeapons[1]; 11 entries (1,2,2,2,0,0,1,0,0,0,0) between g_swordModels and g_crewSwordModels	DAT_007238bc
+4cac15	data	g_bTalkLikeAPirateDay	body: when set, the fencing instructor's g_duelSwordModel is 10	CHAR_00h_008cac15
+1b1d0	func	Duel	IDA name	Duel
+100920	func	?SetBackgroundColor@@YAXVNiColor@@@Z	body: stores the 12-byte argument into 4cade0 and calls the renderer's vtable +0x74 with it	FUN_00500920
+4cade0	data	g_backgroundColor	body: SetBackgroundColor's store; Duel saves it at the start	LONGLONG_008cade0
+327424	data	g_tavernBackgroundColor	body: Duel passes it to SetBackgroundColor on the tavern stage only	LONGLONG_00727424
+4cabd4	data	g_timeOfDay	body: Duel hands it to SetDuelTimeOfDay, which reads hhmm (1000, 1500, 2030)	INT_008cabd4
+323900	data	g_duelWaterLevel	body: Duel sets the water height to it - 150 and the sky dome's height from -it	INT_00723900
+32ccc0	data	g_duelStageEvents	body: zeroed at the start of Duel	INT_0072ccc0
+323870	data	g_duelCameraSpinDegrees	body: -1 at the start of Duel	INT_00723870
+32cd74	data	g_pWater	body: +0xf0 the shown flag that e2df0 sets, +0x2c the height e4580 sets; u042 / u015 call it g_pOverworldCamera	PTR_0072cd74
+e2df0	func	?Show@Water@@QAEXXZ	body: this in ESI; when +0xf0 is clear sets it and attaches the surface (vtable +0x70 of +0xc with +8)	FUN_004e2df0
+e4370	func	?SetShipBattle@Water@@QAEX_N@Z	body: this in ECX, flag in DL stored at +0x68; picks one of two float constants; sets / clears bit 0 at +0x20 of two sub-objects	FUN_004e4370
+e43c0	func	?SetDetail@Water@@QAEXH@Z	body: this in EBX, detail on the stack (above 3: 0; 0 with pixel shaders below 1.1), compared with +0xf4	FUN_004e43c0
+e4550	func	?GetWaterTexScale@@YAMXZ	body: looks up the "fWaterTexScale" shader constant (5be240), returns it or a default float	FUN_004e4550
+e4580	func	?SetHeight@Water@@QAEXH@Z	body: this in ECX; fild of the argument, compared with and stored to +0x2c, then moves the node's translation	FUN_004e4580
+d4da0	func	??0Reflection@@QAE@XZ	compiler: out-of-line copy of the inline constructor (render/Reflection.h); body: this in ESI; zeroes +0, +8, +0x10, +0x14 then the Release sequence (d4e60) inlined	FUN_004d4da0
+d4e00	func	??1Reflection@@QAE@XZ	compiler: out-of-line copy of the inline destructor (render/Reflection.h); body: this in EAX; Release (d4e60), then releases the smart pointers at +0x14, +0x10, ...	FUN_004d4e00
+baa30	func	??0SceneModel@@QAE@PAXPBDHHHHHHHHHI@Z	body: the 11 stack arguments and EBX (0 for Duel's intro cameras, rope, lockets and Blackbeard's fire, 1 elsewhere): the inline constructor's flags	??0SceneModel@@QAE@PAXPBDHHHHHHHHH@Z
+c0940	func	?SetLocalParticles@SceneModel@@QAEXXZ	body: this in ECX; m_flags |= 0x4000, recurses into +0xbc, c08b0 with the root; Duel calls it on Blackbeard's fire	FUN_004c0940
+24f10	func	PlayDuelIntro	caller Duel: (anim 0x12c / 0x82 / 0x87 / 0x259, part mask, camera model, scene model, prop, &fighters[0], g_duelIntro or -1, the options' text); body: returns false at once when g_bQuitting	FUN_00424f10
+27db0	func	WaitForBackgroundLoads	body: while 4ca4c8 is set and 5007e0 returns nonzero, Sleep(10)	FUN_00427db0
+27de0	func	PreloadDuelIntro	body: for anim .. anim + 15 with the mask bit set (0x131 / 0x12f swapped by the player's armour byte), works on the camera and both fighters; Duel calls it before PlayDuelIntro with the same masks	FUN_00427de0
+82a00	func	CreateCrewModel	body: kind on the stack (switch 0..7), city second (-1: none; else the city's nation), nation in EAX; Duel's tavern stores kind 2's model in 4cadf4	FUN_00482a00
+a74d0	func	PlayDuelFountainSound	body: model in ESI; heading (fild * constant) then x, y, z; rotation through dadc0, Update(0, 1) of the root; Duel places the garden stages with g_duelStagePlacements	FUN_004a74d0
+323874	data	g_duelStepLength	body: Duel's frame puts a fighter at deckPos * it + 30 / -70 (+ it) and moves him by it per step of an animation; 26 in the image	INT_00723874
+32ccc8	data	g_duelRaisedHeight	body: Duel sets 0x55 at the start	INT_0072ccc8
+32cccc	data	g_duelStairsAdvancePos	body: Duel copies g_duelStairsRetreatPos into it, -2 in the tavern	INT_0072cccc
+32ccd0	data	g_duelStairsRetreatPos	body: Duel sets -3, then -16 / -2 / 2 / -16 by stage	INT_0072ccd0
+32ccd4	data	g_duelRaisedShiftX	body: Duel sets 250, negated on the third deck, 0 in the tavern	INT_0072ccd4
+32cb3c	data	g_duelStagePlacement	body: Duel sets 0, 1 in the tavern; index of the 16-byte records at 3237d0	INT_0072cb3c
+3237d0	data	g_duelStagePlacements	body: two 16-byte records {0, 0, 0, -90}, {10, -400, 0, 90} read as x, y, z, heading for PlaceSceneModel and a6fc0	DAT_007237d0
+323908	data	g_duelStageEffects	body: [stage * 5 + i] records of 12 bytes {path, dummy name, anim or -1} (fx_fire01.nif ...); Duel loads the paths and hangs them with c1080	PTR_s_fx_fire01.nif_00723908
+4cadf0	data	g_spDuelTavernWindow	body: Duel's tavern stage assigns tavern_window.kfm through c24e0	INT_008cadf0
+4cadf4	data	g_spDuelTavernCrew	body: Duel's tavern stage assigns CreateCrewModel(nation, 2, options->unk18)	INT_008cadf4
+4cadf8	data	g_spDuelBrokenGlass	body: Duel's tavern stage assigns broken_glass_pieces.kfm	INT_008cadf8
+4e66f0	data	g_dialogFrameTexture	body: a string set to TBB_HigherAlpha.dds around Duel's weapon question and back to TBB.dds	PTR_008e66f0
+45a120	data	g_cameraDistance	body: Duel sets 100 with g_cameraOrbitDistance; the loop copies that into it	INT_0085a120
+322aa8	data	g_duelAnims	body: Duel's debug display copies [anim * 0x21] as the animation's name; byte +0x20 tested for flags 1 / 2 when a queued move starts	DAT_00722aa8
+323730	data	g_duelMoveAnims	body: [move * 16] is the animation a move starts (AI and input); Duel zeroes g_duelAnimResults at its entries of moves 0, 2..6	DAT_00723730
+32cd70	data	g_duelCrewFront	body: crewFront * 5 / 80 clamped 0..4 every frame, 0 / 4 when the player's / opponent's crew is down to one	INT_0072cd70
+3268ec	data	g_duelTimeStep	body: 2 * dt each frame (dt = ms * 2 / 5 clamped 5..20, 0 on a frame with no time); pvp patched the store	DUEL_DT_TGT
+4c737c	data	g_duelCrewSounds	body: FUN_004889c0's handle for the player's crewman falling (sound 0x7b), +4 the opponent's (0x7a)	DAT_008c737c
+32cb30	data	g_duelNumberText	body: _itoa's buffer for Duel's debug display (20 bytes, up to g_duelOpponentLevel)	s__0072cb30
+323878	data	g_duelFountainRadius	body: the radius (170) SafeGetAxisAlignedDistance places the fighters round the garden fountain with	INT_00723878
+c0b10	func	PlayEffectAtNode	body: effect in EBX, model in EAX, node name in ECX; the node's world position and rotation handed to the timed effects (ab290) with the three stack arguments; Duel's sword hit at fx_dummy_sword_hit_thrust	FUN_004c0b10
+ad6f0	func	PoseSceneCameraAt	body: model in ESI, angles in EDX / ECX / EAX, (animation, time, x, y, z) on the stack (cdecl); bbc10 with animation -1 then SetAnimationTime, Animate, m_bDrawn = 0	FUN_004ad6f0
+4c7360	data	g_pDuelSwingingCrewman	body: Duel stores the overboard crewman's Bip01 Pelvis node and plays sound 0x5b at it	INT_008c7360
+4c738c	data	g_duelSwingSound	body: the Sound3D handle of that sound (QueuePlaySound3DAtNode's)	DAT_008c738c
+4c7364	data	g_duelEnemyFallStartMs	body: GetElapsedTimeMs when the opponent's crewman went overboard, -1 none; sound 0x5a 1500 ms later	INT_008c7364
+4c7394	data	g_duelEnemyFallSound	body: the Sound3D handle of sound 0x5a, moved with the falling model each frame	INT_008c7394
+4c7390	data	g_duelFountainSound	body: Duel's end stops this handle (script 100) on the garden stages	DAT_008c7390
+	field	DuelFighter.blendAnim	body: +0x30, the animation broken off (otherAnim at contact, the player's own when he breaks off); blended out under the new one while animTime / 3 < 100, then 0	unk30
+	field	DuelFighter.blendAnimTime	body: +0x2C, its time when broken off; SetAnimationTime(blendAnim, it + animTime)	unk2C

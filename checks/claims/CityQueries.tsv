@@ -1,0 +1,9 @@
+?GetOverallCityAnger@@YAHH@Z	5e6b0
+?DoShipBattle@@YAXH@Z	5e700	camera node update not transcribed (TODO)
+?CalculateWindSpeed@@YAHHHH@Z	5fa70	wind sound post not transcribed (TODO)
+?ResetStormPositions@@YAXXZ	5fbf0
+?GetCityAtPosition@@YAHHH@Z	5fc70
+?GetClosestCity@@YAHHHHHH@Z	5fcb0
+?GetClosestCityMed@@YAHHHHHH@Z	5fd40
+?GetClosestCityEx@@YAHHHHHHH@Z	5fee0
+?ShowTransientPopupMessage@@YAXXZ	600a0

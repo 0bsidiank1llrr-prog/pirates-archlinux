@@ -1,0 +1,12 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0SpyGlass@@QAE@V?$NiPointer@VNiCamera@@@@@Z	d9bf0	match	small			low	0 21/20 (comparedx3,storedx18 | comparedx2,storedx18)
+?CreateClouds@SkyDome@@AAEXXZ	d9850	match	small			low	0 6/10 (comparedx5,pushed | comparedx7,pushedx2,regarg)
+?CreateClouds@SkyDome@@AAEXXZ	d9850	match	args			low	constant on one side only: NiNode#0 ours(*) orig(0)
+?CreateModel@SpyGlass@@AAEXXZ	da1e0	match	vtable	NiRefObject SceneModel	PTR_FUN_006fd14c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreateModel@SpyGlass@@AAEXXZ	da1e0	match	small			low	0 44/58 (comparedx14,pushedx10,storedx20 | comparedx27,pushedx10,regarg,storedx20)
+?CreateModel@SpyGlass@@AAEXXZ	da1e0	match	args			low	constant on one side only: GetProperty#1 ours(*) orig(0)
+?MoveClouds@SkyDome@@QAEXM@Z	d9af0	match	float	1.745329e-05	0.001 0.01745329	low	related: folded
+?PlaceCamera@SpyGlass@@QAEXHHHHHHH@Z	d9d40	match	args			low	constant on one side only: FUN_004ff510#0 ours(*, *, *) orig(*, 0x3faaaaab|0x3fe38e39)
+?Render@SpyGlass@@QAEXXZ	d9f90	match	order	FUN_004da810 FUN_004da6a0 ind+40 FUN_004daa70	FUN_004da6a0 ind+40 FUN_004daa70 ind+0	low	same callees, another order from call 1
+?SetCamera@SpyGlass@@AAEXV?$NiPointer@VNiCamera@@@@@Z	da940	match	vtable		NiCamera	low	also stored by FUN_004ff360
+?SetModel@SkyDome@@QAEXPBDM@Z	d96a0	match	args			low	constant on one side only: ind+70#0 ours(*, *) orig(*, 1)

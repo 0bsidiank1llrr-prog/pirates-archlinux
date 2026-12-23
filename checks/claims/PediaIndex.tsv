@@ -1,0 +1,21 @@
+#symbol	rva	note
+??0Pedia@@QAE@XZ	c3280	
+??1Pedia@@QAE@XZ	c3410	
+?Init@Pedia@@QAEXXZ	c3690	
+?Open@Pedia@@QAEXXZ	c3790	
+?Close@Pedia@@QAEXXZ	c3890	
+?GetPediaFileName@@YAXPAV?$BasicString@D@@@Z	c3940	
+?HasCursorMoved@Pedia@@QAE_NXZ	c3a20	
+?LoadTitles@Pedia@@QAEXXZ	c3a50	
+?ReadArticle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	c3eb0	
+?FindArticleTitle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	c42e0	
+?FindTitle@Pedia@@QAE?AV?$BasicString@D@@V2@@Z	c4560	
+??_G?$StringKeyMap@H@@UAEPAXI@Z	ccc30	u091's range; defined by the template in pedia/Pedia.h
+?KeyToHashIndex@?$StringKeyMap@H@@UBEIPAV?$BasicString@D@@@Z	ccc50	u091's range
+?IsKeysEqual@?$StringKeyMap@H@@UBE_NPAV?$BasicString@D@@0@Z	ccc80	u091's range
+?SetValue@?$StringKeyMap@H@@UAEXPAV?$NiTMapItem@PAV?$BasicString@D@@H@@PAV?$BasicString@D@@H@Z	ccd00	u091's range
+?ClearValue@?$StringKeyMap@H@@UAEXPAV?$NiTMapItem@PAV?$BasicString@D@@H@@@Z	ccd60	u091's range
+??1?$StringKeyMap@H@@UAE@XZ	cd2a0	u091's range
+??_GPediaTopic@@QAEPAXI@Z	cd100	u091's range
+??_GPediaStyleStack@@UAEPAXI@Z	ccc10	u091's range
+??1PediaStyleStack@@UAE@XZ	cd250	u091's range

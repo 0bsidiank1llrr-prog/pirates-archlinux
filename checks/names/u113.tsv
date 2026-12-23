@@ -1,0 +1,103 @@
+ff360	func	??0GameCamera@@QAE@M@Z	body (u113, render/GameCamera)	FUN_004ff360
+ff450	func	?AttachScene@GameCamera@@QAEXPAVNiNode@@@Z	body (u113, render/GameCamera)	FUN_004ff450
+ff4c0	func	?GetCameraFov@@YAMPAVNiCamera@@@Z	body (u113, render/GameCamera)	FUN_004ff4c0
+ff510	func	?SetCameraFov@@YAXPAVNiCamera@@MM@Z	body (u113, render/GameCamera)	FUN_004ff510
+ff590	func	?SetCameraClipPlanes@@YAXPAVNiCamera@@MM@Z	body (u113, render/GameCamera)	FUN_004ff590
+ff5f0	func	?Dolly@GameCamera@@QAEXM@Z	body (u113, render/GameCamera)	FUN_004ff5f0
+ff650	func	?TakeStep@GameCamera@@SAMPAMMM@Z	body (u113, render/GameCamera)	FUN_004ff650
+ff6b0	func	?Animate@GameCamera@@QAEXM@Z	body (u113, render/GameCamera)	FUN_004ff6b0
+ff810	func	?CenterCameraOn@@YAXPAVNiCamera@@ABVNiPoint3@@@Z	body (u113, render/GameCamera)	FUN_004ff810
+ff890	func	?GetCameraSeaPoint@@YA?AVNiPoint3@@PAVNiCamera@@@Z	body (u113, render/GameCamera)	FUN_004ff890
+ff930	func	?GetCameraViewMatrix@@YAXPAVNiCamera@@PAUD3DXMATRIX@@@Z	body (u113, render/GameCamera)	FUN_004ff930
+ff9a0	func	?GetCameraProjectionMatrix@@YAXPAVNiCamera@@PAUD3DXMATRIX@@@Z	body (u113, render/GameCamera)	FUN_004ff9a0
+ffa00	func	?IsBoundVisible@@YA_NPAVNiCamera@@ABVNiBound@@@Z	body (u113, render/GameCamera)	FUN_004ffa00
+ffa80	func	?OutputFAxisRemarksF@@YA_NHPBDZZ	body (u113, render/Renderer)	
+ffac0	func	?GetTexture@GameTexturePalette@@UAEPAVNiTexture@@PBDPAV2@@Z	body (u113, render/Renderer)	FUN_004ffac0
+ffbc0	func	?ListSourceTextures@@YAX_NPAI1@Z	body (u113, render/Renderer)	FUN_004ffbc0
+ffd80	func	?GetNextSearchPath@GameSearchPath@@UAE_NPAD@Z	body (u113, render/Renderer)	FUN_004ffd80
+ffe50	func	?Get@Renderer@@SAPAV1@XZ	body (u113, render/Renderer)	FUN_004ffe50
+ffe70	func	?DestroyRenderer@@YAHXZ	body (u113, render/Renderer)	FUN_004ffe70
+fffb0	func	?CreateBackgroundStream@@YAXXZ	body (u113, render/Renderer)	FUN_004fffb0
+100060	func	??_GGameSearchPath@@UAEPAXI@Z	body (u113, render/Renderer)	FUN_00500060
+100080	func	?CreateRenderer@@YAHPAVNiDX9Renderer@@HPAUHWND__@@HH_N@Z	body (u113, render/Renderer)	FUN_00500080
+1002d0	func	?GetD3DDevice@@YAPAUIDirect3DDevice9@@XZ	body (u113, render/Renderer)	FUN_005002d0
+1002f0	func	?GetSupportedShaderVersions@@YAXPAI0@Z	body (u113, render/Renderer)	
+100410	func	?AreShadersSupported@@YA_NXZ	body (u113, render/Renderer)	
+100460	func	?CreateShaderLibrary@@YA_NPBDPAVNiRenderer@@HQAPAD_NPAPAVNiShaderLibrary@@@Z	body (u113, render/Renderer)	FUN_00500460
+1004e0	func	?LoadShaderLibrary@@YAHPBD00@Z	body (u113, render/Renderer)	FUN_005004e0
+100600	func	?LoadNif@@YAPAVNiNode@@PBD@Z	body (u113, render/Renderer)	FUN_00500600
+1006e0	func	?QueueBackgroundLoad@@YAIPAVSceneModelLoad@@@Z	body (u113, render/Renderer)	FUN_005006e0
+100730	func	?BackgroundLoadOnExit@GameStream@@UAEXXZ	body (u113, render/Renderer)	FUN_00500730
+1007e0	func	?PollBackgroundLoads@@YAIXZ	body (u113, render/Renderer)	FUN_005007e0
+100850	func	?LoadTexture@@YAPAVNiTexture@@PBDPAVFormatPrefs@1@@Z	body (u113, render/Renderer)	
+100920	func	?SetBackgroundColor@@YAXVNiColor@@@Z	body (u113, render/Renderer)	FUN_00500920
+100950	func	?SetGamma@@YAXM@Z	body (u113, render/Renderer)	FUN_00500950
+1009f0	func	?ChooseDeviceDesc@@YA?AW4DeviceDesc@NiDX9Renderer@@XZ	body (u113, render/Renderer)	FUN_005009f0
+100c60	func	?FreeLandscapeObjects@@YAXXZ	body (u113, render/Renderer)	FUN_00500c60
+100ce0	func	??0SkyBox@@QAE@PBDPAVNiCamera@@MM_N@Z	body (u113, render/SkyBox)	FUN_00500ce0
+100ea0	func	??1SkyBox@@QAE@XZ	body (u113, render/SkyBox)	FUN_00500ea0
+100f70	func	?SetModel@SkyBox@@QAEXPBDM@Z	body (u113, render/SkyBox)	FUN_00500f70
+101040	func	?Render@SkyBox@@QAEXXZ	body (u113, render/SkyBox)	FUN_00501040
+101140	func	?FindObjectOfType@@YAPAVNiObject@@PAV1@PBVNiRTTI@@@Z	body (u113, render/SceneGraph)	FUN_00501140
+1012b0	func	?AttachShaderTree@@YA_NPBDIPAVNiAVObject@@@Z	body (u113, render/SceneGraph)	FUN_005012b0
+101370	func	?DetachShaderTree@@YA_NPBDIPAVNiAVObject@@@Z	body (u113, render/SceneGraph)	FUN_00501370
+101490	func	?SetPropertyTree@@YAXPAVNiAVObject@@PAVNiProperty@@PBVNiRTTI@@_N3@Z	body (u113, render/SceneGraph)	FUN_00501490
+1015e0	func	?GetLatestKeyTime@@YAMPAVNiAVObject@@@Z	body (u113, render/SceneGraph)	FUN_005015e0
+1016d0	func	?PrecacheGeometryTree@@YAXPAVNiAVObject@@W4Consistency@NiGeometryData@@HHPAXII@Z	body (u113, render/SceneGraph)	FUN_005016d0
+1017e0	func	?MergeTriStrips@@YAPAVNiTriStrips@@PAV1@0@Z	body (u113, render/SceneGraph)	FUN_005017e0
+101b40	func	?BakeWorldTransform@@YAPAVNiTriBasedGeom@@PAV1@_N@Z	body (u113, render/SceneGraph)	FUN_00501b40
+101cc0	func	?DetachObjectsNamed@@YAXPAVNiAVObject@@PBDI@Z	body (u113, render/SceneGraph)	FUN_00501cc0
+101d90	func	?SetVisibleByName@@YAXPAVNiAVObject@@PBDI_N@Z	body (u113, render/SceneGraph)	FUN_00501d90
+101e50	func	?DetachEnvironmentMaps@@YAXPAVNiAVObject@@@Z	body (u113, render/SceneGraph)	FUN_00501e50
+101f40	func	?RemoveTextureMap@@YAXPAVNiAVObject@@H@Z	body (u113, render/SceneGraph)	FUN_00501f40
+102080	func	?StripTangentSpace@@YAXPAVNiAVObject@@@Z	body (u113, render/SceneGraph)	FUN_00502080
+4ea090	data	?g_spAlphaSorter@@3V?$NiPointer@VNiAlphaAccumulator@@@@A	body: CreateRenderer makes the NiAlphaAccumulator and gives it to the renderer (SetSorter, renderer +0xc); DestroyRenderer releases it	INT_008ea090
+4cad24	data	?g_hRenderWindow@@3PAUHWND__@@A	body: CreateRenderer stores its window argument; ui/FxWidgets (u114) passes it to ScreenToClient	DAT_008cad24
+4ca4cc	data	?g_pCurrentBackgroundLoad@@3PAVSceneModelLoad@@A	body: PollBackgroundLoads takes the next load off g_pSceneModelLoads into it; GameStream::BackgroundLoadOnExit finishes it and clears it	INT_008ca4cc
+4ee064	data	?g_loadNifThreadId@@3KA	body: LoadNif function-local static: GetCurrentThreadId on the first call, never read	DAT_008ee064
+4ee068	data	?g_loadNifThreadIdGuard@@3IA	body: the guard bit of 4ee064	DAT_008ee068
+4cad44	data	?g_pVertexChannelRenderMode@@3PAVLandscapeRenderMode@@A	render mode 1's shared instance (113ed0, vtable 31185c); freed by FreeLandscapeObjects (100c60); the game never asks for mode 1	DAT_008cad44
+4cad70	data	?g_pUnusedLandscapeObject@@3PAXA	only FreeLandscapeObjects (100c60) refers to it (reads, deletes, clears); nothing in the image sets it	PTR_008cad70
+4ca4e0	data	?g_pBackgroundStream@@3PAVNiStream@@A	body: CreateBackgroundStream makes it (a GameStream, vtable 710ae0)	INT_008ca4e0
+326598	data	?g_fAxisRemarkGroup@@3PBDB	value "FAxis"; OutputFAxisRemarksF passes it to OutputRemarksVF	PTR_s_FAxis_00726598
+4ca53c	data	?ms_pInstance@UnkEntitySingleton@@2PAV1@A	body: made on first use (0x70 bytes, constructor 11ffd0) at ten sites; DestroyRenderer frees it through 120050	PTR_008ca53c
+4ea52c	data	?g_spSelectionCursor@@3V?$NiPointer@VNiNode@@@@A	body: 11dd80 loads it once from the path at 4ea528; DestroyRenderer releases it	DAT_008ea52c
+3275d4	data	?ms_eCopyType@NiObjectNET@@1W4CopyType@1@A	engine: CreateRenderer stores 1 (COPY_EXACT); read by NiObjectNET::CopyMembers and NiSequence::CopyMembers	INT_007275d4
+327994	data	?ms_pkHead@NiTexture@@1PAV1@A	engine: the texture list head (ListSourceTextures walks it by m_pkNext)	INT_00727994
+327998	data	?ms_pkTail@NiTexture@@1PAV1@A	engine: the texture list tail (GameTexturePalette::GetTexture walks it by m_pkPrev)	DAT_00727998
+3279a8	data	?ms_kTextureListCriticalSection@NiTexture@@1VNiCriticalSection@@A	engine: the CRITICAL_SECTION, then the owning thread (+0x18) and the lock count (+0x1c); NiCriticalSection Lock / Unlock inline	RTL_CRITICAL_SECTION_007279a8
+328de8	data	?ms_pcProgramDirectory@NiD3DShaderProgramFactory@@1PADA	engine: SetProgramDirectory (100bf0) keeps its copy here	PTR_00728de8
+14ae40	func	?SetImageConverter@NiImageConverter@@SAXPAV1@@Z	engine: CreateRenderer passes the new NiDevImageConverter	FUN_0054ae40
+1c5ec0	func	?Create@NiDX9Renderer@@SAPAV1@IIW4FlagType@1@PAUHWND__@@1IW4DeviceDesc@1@W4FrameBufferFormat@1@W4DepthStencilFormat@1@W4PresentationInterval@1@W4SwapEffect@1@W4FramebufferMode@1@II@Z	engine: 14 arguments; allocates 0x8a0 (docs/engine_changes.md)	FUN_005c5ec0
+139c10	func	?Create@NiSourceTexture@@SAPAV1@PBDAAVFormatPrefs@NiTexture@@@Z	engine	NiSourceTexture::Create
+167710	func	?Init@NiStaticDataManager@@SAXXZ	engine	NiStaticDataManager::Init
+167750	func	?Shutdown@NiStaticDataManager@@SAXXZ	engine	NiStaticDataManager::Shutdown
+14b970	func	??0NiAlphaAccumulator@@QAE@XZ	engine	NiAlphaAccumulator::NiAlphaAccumulator
+150ef0	func	??0NiDevImageConverter@@QAE@XZ	engine	NiDevImageConverter::NiDevImageConverter
+1677e0	func	??0NiSearchPath@@QAE@XZ	engine	NiSearchPath::NiSearchPath
+167800	func	??1NiSearchPath@@UAE@XZ	engine: called by the GameSearchPath scalar deleting destructor 100060	FUN_00567800
+167700	func	?GetFullPath@NiFilename@@QBEXPAD@Z	engine: the facts name it Makepath; GetFullPath only calls Makepath, the image has one body for both	?Makepath@NiFilename@@ABEXPAD@Z
+100bf0	func	?SetProgramDirectory@NiD3DShaderProgramFactory@@SAXPBD@Z	engine in the game band: delete[] and copy of ms_pcProgramDirectory (328de8); also called by NiD3DShaderFactory::SetProgramDirectory 1bdd70	FUN_00500bf0
+c2770	func	?RemoveHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneModelLoad@@@@QAEPAVSceneModelLoad@@XZ	template: NiTPointerList<SceneModelLoad*>::RemoveHead out of line (list in ESI)	FUN_004c2770
+c2fc0	func	?SetDetailMap@NiTexturingProperty@@QAEXPAVMap@1@@Z	engine inline, out of line in the game band (RemoveTextureMap, TM_DETAIL)	FUN_004c2fc0
+102220	func	?SetGlossMap@NiTexturingProperty@@QAEXPAVMap@1@@Z	engine inline, out of line in the game band: index 3, then SetMultiTexture; the property in ESI	FUN_00502220
+1021e0	func	?SetGlowMap@NiTexturingProperty@@QAEXPAVMap@1@@Z	engine inline, out of line in the game band: index 4, then SetMultiTexture; the property in ESI	FUN_005021e0
+1416e0	func	?Replace@NiGeometryData@@QAEXGPAVNiPoint3@@0PAVNiColorA@@PAVNiPoint2@@GW4DataFlags@1@@Z	engine (differs from its SDK section, docs/engine_changes.md question 4); StripTangentSpace calls it with Replace's arguments	FUN_005416e0
+ee070	func	?WhichSide@NiBound@@QBEHABVNiPlane@@@Z	engine inline, out of line in the game band (IsBoundVisible)	NiBound::WhichSide
+13c8d0	func	??DNiMatrix3@@QBE?AV0@ABV0@@Z	engine	NiMatrix3::operator*
+13ca60	func	??DNiMatrix3@@QBE?AVNiPoint3@@ABV1@@Z	engine	NiMatrix3::operator*
+14a9f0	func	??0NiFrustum@@QAE@_N@Z	engine: NiFrustum(bool ortho = false) out of line (GetCameraProjectionMatrix)	FUN_0054a9f0
+11ffd0	func	??0UnkEntitySingleton@@QAE@XZ	body (u126 range): sets up the 0x70-byte singleton, this in ESI	FUN_0051ffd0
+120050	func	?DestroyUnkEntitySingleton@@YAXXZ	body (u126 range): frees 4ca53c (a std::string at +0x54, two buffers)	FUN_00520050
+104c40	func	?ReleaseCaches@FAnimation@@SAXXZ	render/FAnimation.h name; only caller DestroyRenderer (the KFM and sequence caches, reported by OutputDebugString)	FUN_00504c40
+11e6a0	func	?ReleaseAll@FMesh@@SAXXZ	render/FEntity.h name; DestroyRenderer calls it	FUN_0051e6a0
+118d30	func	?ShutdownUnkStringMap@@YAXXZ	body (u124 range): frees the string map at 4cad3c	FUN_00518d30
+1dbd70	func	?GetImplementation@NiShader@@QBEIXZ	engine: returns +0xc (DetachShaderTree)	FUN_005dbd70
+137950	func	??0NiCamera@@QAE@XZ	engine	NiCamera::NiCamera
+327c3c	data	?m_RTTI@NiTriBasedGeom@@2VNiRTTI@@B	engine	NiTriBasedGeom_RTTI
+327c54	data	?m_RTTI@NiTextureEffect@@2VNiRTTI@@B	engine	NiTextureEffect_RTTI
+3275d8	data	?m_RTTI@NiObjectNET@@2VNiRTTI@@B	engine	NiObjectNET_RTTI
+3273fc	data	?m_RTTI@NiAVObject@@2VNiRTTI@@B	engine	NiAVObject_RTTI
+327598	data	?m_RTTI@NiGeometry@@2VNiRTTI@@B	engine	NiGeometry_RTTI
+327560	data	?m_RTTI@NiNode@@2VNiRTTI@@B	engine	NiNode_RTTI
+327520	data	?m_RTTI@NiSourceTexture@@2VNiRTTI@@B	engine	NiSourceTexture_RTTI

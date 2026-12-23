@@ -1,0 +1,17 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?CountVoices@AudioDriver@@UAE_NXZ	12ec90	match	small			low	0 2/1 (pushed,regarg | pushed)
+?Create3DSamples@AudioDriver@@UAE_NXZ	12ef50	match	small			low	1 1/2 (stored | storedx2)
+?GetLoopCount@AudioDriver@@UAE_NHHPAH@Z	12e270	inlined	small		0(pushedx2)	medium	
+?GetPan@AudioDriver@@UAE_NHHPAM@Z	12e600	inlined	small		0(pushed)	medium	
+?GetPlaybackRate@AudioDriver@@UAE_NHHPAH@Z	12e0d0	inlined	small		0(pushedx2)	medium	
+?GetPosition@AudioDriver@@UAE_NHHPAI@Z	12e730	inlined	small			low	0 1/3 (pushed | pushedx3)
+?GetVolume@AudioDriver@@UAE_NHHPAM@Z	12e410	inlined	small		0(pushedx2)	medium	
+?Pause@AudioDriver@@UAE_NHH@Z	12de50	inlined	small		0(pushedx2)	medium	
+?Play@AudioDriver@@UAE_NHH@Z	12dd30	inlined	small		0(pushedx2)	medium	
+?Restart@AudioDriver@@UAE_NHH@Z	12dfd0	inlined	small		0(pushedx2)	medium	
+?SetDistances@AudioDriver@@UAE_NHHMM@Z	12ea80	inlined	small		0(pushed)	medium	
+?SetLoopCount@AudioDriver@@UAE_NHHH@Z	12e340	inlined	small		0(pushedx2)	medium	
+?SetPlaybackRate@AudioDriver@@UAE_NHHH@Z	12e1a0	inlined	small		0(pushedx2)	medium	
+?SetPosition3D@AudioDriver@@UAE_NHHVNiPoint3@@@Z	12e8d0	open	small			low	0 2/1 (pushedx2 | pushed)
+?SetPosition@AudioDriver@@UAE_NHHI@Z	12e800	inlined	small		0(pushedx2)	medium	
+?SetVolume@AudioDriver@@UAE_NHHM_N@Z	12e4f0	inlined	small			low	0 1/3 (pushed | pushedx3)

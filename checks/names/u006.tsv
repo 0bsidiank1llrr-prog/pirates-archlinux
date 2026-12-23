@@ -1,0 +1,6 @@
+c730	func	SpeakToLeader	IDA name; body: the leader dispatch (city type 4 / 7, nation 6 / 5) then the governor's visit, which runs on to fde5 (Ghidra's u006 pieces d400..fdda are its continuation: jumps into them, unaligned starts, the epilogue at fdda); void, callers ignore EAX	SpeakToLeader
+d400	func	SpeakToLeader	not a function: SpeakToLeader's code (the letter of marque's branch); likewise d408 d5f1 d7b5 d876 dd82 f4ff f75a f78d fc32 fc36 fc3a fdda; fde8 is the jump table of the war list's switch	FUN_0040d400
+4c7328	data	g_bWeddingMusicPlaying	body: tested and set at the wedding; FUN_00488d90's a3 is 1.0 the first time, 8.0 after	CHAR_008c7328
+0	enum	CF_DeclinedMarriage	body: 0x4000, set when the proposal is refused; with CF_DaughterCameThisVisit (0x4020) the daughter does not come in	
+0	enum	CF_MarriedDaughter	body: 8, set with GF_Married at the wedding; her 'Darling!' lines test it; GameState's sack offers no new governor while it is set	CF_UnkDaughterDanceSomething
+0	enum	PIC_MENDOZA	body: 655 shown with Mendoza's kidnapping plea (CreateMendozaQuest); 657 is Montalban	

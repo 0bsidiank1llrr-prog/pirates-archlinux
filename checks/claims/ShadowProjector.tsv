@@ -1,0 +1,7 @@
+#symbol	rva	note
+??0ShadowProjector@@QAE@XZ	110e60	was FUN_00510e60 (this in ESI)
+?Init@ShadowProjector@@QAEXXZ	110ed0	was FUN_00510ed0 (this in EAX)
+?UpdateProjection@ShadowProjector@@QAEXXZ	111330	was FUN_00511330 (this in EDX)
+?AimCamera@ShadowProjector@@QAEXXZ	111480	was FUN_00511480 (this in EAX)
+?Update@ShadowProjector@@QAEXXZ	111610	was FUN_00511610 (this in ESI)
+?DetachDynamicEffects@@YAXPAVNiAVObject@@@Z	111810	was FUN_00511810 (object in EDI)

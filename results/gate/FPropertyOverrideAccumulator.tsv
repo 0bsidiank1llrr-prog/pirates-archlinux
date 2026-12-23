@@ -1,0 +1,81 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$NiPointer@VNiDynamicEffectState@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VNiProperty@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VNiPropertyState@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@IAE@XZ		unclaimed						
+??0?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@IAE@XZ		unclaimed						
+??0?$NiTPointerList@PAVNiGeometry@@@@QAE@XZ		unclaimed						
+??0?$NiTPointerList@V?$NiPointer@VNiProperty@@@@@@QAE@XZ		unclaimed						
+??0?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@QAE@XZ		unclaimed						
+??0?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QAE@XZ		unclaimed						
+??0FPropertyOverrideAccumulator@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiDynamicEffectState@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiPropertyState@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@MAE@XZ		unclaimed						
+??1?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@MAE@XZ		unclaimed						
+??1?$NiTPointerList@PAVNiGeometry@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerList@V?$NiPointer@VNiProperty@@@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@UAE@XZ		unclaimed						
+??1FPropertyOverrideAccumulator@@UAE@XZ	124f10	identical	1.000	68/68	-RemoveAll +FUN_00506520 +FUN_004f1dc0			
+??1NiAccumulator@@UAE@XZ		unclaimed						
+??4?$NiPointer@VNiDynamicEffectState@@@@QAEAAV0@PAVNiDynamicEffectState@@@Z		unclaimed						
+??4?$NiPointer@VNiProperty@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiProperty@@@@QAEAAV0@PAVNiProperty@@@Z		unclaimed						
+??ANiPropertyState@@QAEAAV?$NiPointer@VNiProperty@@@@H@Z		unclaimed						
+??B?$NiPointer@VNiDynamicEffectState@@@@QBEPAVNiDynamicEffectState@@XZ		unclaimed						
+??B?$NiPointer@VNiPropertyState@@@@QBEPAVNiPropertyState@@XZ		unclaimed						
+??B?$NiPointer@VNiRenderer@@@@QBEPAVNiRenderer@@XZ		unclaimed						
+??C?$NiPointer@VNiProperty@@@@QBEPAVNiProperty@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@MAEPAXI@Z		unclaimed						
+??_G?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@MAEPAXI@Z		unclaimed						
+??_G?$NiTPointerList@PAVNiGeometry@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerList@V?$NiPointer@VNiProperty@@@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@UAEPAXI@Z		unclaimed						
+??_GFPropertyOverrideAccumulator@@UAEPAXI@Z	111740	identical	1.000	11/11				
+??_GNiAccumulator@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddNodeBefore@?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@IAEPAXPAXPAV?$NiTListItem@V?$NiPointer@VNiProperty@@@@@@@Z		unclaimed						
+?AddNodeTail@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@IAEXPAV?$NiTListItem@PAVNiGeometry@@@@@Z		unclaimed						
+?AddTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@QAEXABQAVNiGeometry@@@Z		unclaimed						
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?Allocate@?$NiTPointerAllocator@I@@QAEPAXXZ		unclaimed						
+?CreateClone@FPropertyOverrideAccumulator@@UAEPAVNiObject@@AAVNiCloningProcess@@@Z	125140	identical	1.000	43/43	-CopyMembers +CopyMembers			
+?CreateFreeMem@?$NiTAbstractPoolAllocator@I@@SAXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DeleteItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@MAEXPAV?$NiTListItem@PAVNiGeometry@@@@@Z		unclaimed						
+?DeleteItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@MAEXPAV?$NiTListItem@V?$NiPointer@VNiProperty@@@@@@@Z		unclaimed						
+?FinishAccumulating@FPropertyOverrideAccumulator@@UAEXXZ	125010	match	0.965	114/112				
+?GetEffectState@NiGeometry@@QAE?AV?$NiPointer@VNiDynamicEffectState@@@@XZ		unclaimed						
+?GetHeadPos@?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QBEPAXXZ		unclaimed						
+?GetNext@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QBEABV?$NiPointer@VNiProperty@@@@AAPAX@Z		unclaimed						
+?GetPropertyState@NiGeometry@@QAE?AV?$NiPointer@VNiPropertyState@@@@XZ		unclaimed						
+?GetRTTI@FPropertyOverrideAccumulator@@UBEPBVNiRTTI@@XZ	111760	identical	1.000	2/2				
+?GetRTTI@NiAccumulator@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRenderer@NiCamera@@QBEPAVNiRenderer@@XZ		unclaimed						
+?GetSize@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QBEIXZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?InsertBefore@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QAEPAXPAXABV?$NiPointer@VNiProperty@@@@@Z		unclaimed						
+?Lock@NiCriticalSection@@QAEXXZ		unclaimed						
+?NewItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@MAEPAV?$NiTListItem@PAVNiGeometry@@@@XZ		unclaimed						
+?NewItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@MAEPAV?$NiTListItem@V?$NiPointer@VNiProperty@@@@@@XZ		unclaimed						
+?RegisterObject@FPropertyOverrideAccumulator@@UAE_NPAVNiGeometry@@@Z	124fc0	identical	1.000	25/25				
+?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QAEXXZ		unclaimed						
+?RemoveHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@QAEPAVNiGeometry@@XZ		unclaimed						
+?RemoveHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QAE?AV?$NiPointer@VNiProperty@@@@XZ		unclaimed						
+?RemovePos@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QAE?AV?$NiPointer@VNiProperty@@@@AAPAX@Z		unclaimed						
+?RemoveTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QAE?AV?$NiPointer@VNiProperty@@@@XZ		unclaimed						
+?SetEffectState@NiGeometry@@QAEXPAVNiDynamicEffectState@@@Z		unclaimed						
+?SwapProperties@FPropertyOverrideAccumulator@@SAXPAVNiPropertyState@@AAV?$NiTPointerList@V?$NiPointer@VNiProperty@@@@@@@Z	1251b0	match	0.990	103/103		~-0x8		
+?Unlock@NiCriticalSection@@QAEXXZ		unclaimed						

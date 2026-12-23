@@ -1,0 +1,37 @@
+# The render quality pass's rename map (src/render, 2026-11-13). Same columns as shared.tsv:
+# kind	old	new	owner	evidence	confidence
+global	g_pUnkFont	g_pWorldTextFont		DrawWorldText stores its font here and draws with it; InitEngine starts it at the default font; SceneModelSetup's labels use it	likely
+global	g_spLitHudRoot	g_spBackdropRoot		DrawHudQuad's flag 0x200 puts the screen's full-screen backdrop picture (pause menu, options, intro tavern, duel defeat) here; DrawScene draws it with the interface camera before the world when the screen sets bit 0x1000, then clears the bit; emptied every frame	likely
+enumerator	HQF_UNK_ROOT	HQF_BACKDROP	eHudQuadFlags	the quad goes under g_spBackdropRoot (drawn before the world)	likely
+enumerator	SCREEN_DRAW_CAPTURE	SCREEN_DRAW_BACKDROP	eScreenDrawFlags	DrawScene: the interface camera draws g_spBackdropRoot first, then the bit is cleared; set by the screens that draw a backdrop quad	likely
+enumerator	SCREEN_DRAW_NODE2	SCREEN_DRAW_CUTSCENE	eScreenDrawFlags	DrawScene: g_spCutsceneRoot's pass	sure
+enumerator	SCREEN_DRAW_NODE3	SCREEN_DRAW_ACTORS	eScreenDrawFlags	DrawScene: g_spActorRoot's pass	sure
+enumerator	SCREEN_DRAW_NODE4	SCREEN_DRAW_WORLD_TEXT	eScreenDrawFlags	DrawScene: g_spWorldTextRoot's pass (DrawWorldText)	sure
+enumerator	SCREEN_DRAW_NODE_LIST	SCREEN_DRAW_TRAILS	eScreenDrawFlags	DrawScene: g_pTrailList's node	sure
+type	UnkEntityBase	UnusedEntityInterface		FEntity's second base: its two functions are never called and its ints never read in the image (the only FEntity is the sky box's)	sure
+function	SetUnk30	SetUnused30		writes FEntity +0x30, which nothing in the image reads; nothing calls the slot	sure
+function	FUN_004bbb80	DrawInterfaceModelAt		SceneModel::Draw at (x - interface width / 2, -z, -(y - interface height / 2)): an interface point at depth z, angles in binary angles	likely
+function	FUN_004bbc10	DrawModelAt		SceneModel::Draw at the world point with three binary angles; the game's placement call for every scene model	sure
+field	m_unk88	m_freeRunning	FAnimation	Load's second argument: Update does not retire sequences, Activate keeps the sequence's phase; both callers pass 0	thin
+field	m_unk6C	m_unused6C	FAnimation	constructed and destroyed only	sure
+field	m_unk28	m_unused28	FEntity	-1 from the constructor; nothing in the image reads it	sure
+field	m_unk30	m_unused30	FEntity	written by the constructor and SetUnused30 only	sure
+field	m_unk34	m_unused34	FEntity	NiColorA::BLACK from the constructor; nothing reads it	sure
+field	m_spUnk04	m_spUnused04	SelectionCursor	never set; released by the destructor	sure
+field	m_unk04	m_unused04	UnkEntityBase	constructor only	sure
+field	m_unk08	m_unused08	UnkEntityBase	16 from the constructor only	sure
+field	m_unk0C	m_unused0C	UnkEntityBase	constructor only	sure
+field	m_unk10	m_unused10	UnkEntityBase	constructor only	sure
+field	m_unk14	m_unused14	UnkEntityBase	constructor only	sure
+field	m_unk18	m_unused18	UnkEntityBase	constructor only	sure
+field	m_unk1C	m_unused1C	UnkEntityBase	constructor only	sure
+field	m_spUnk04	m_spUnused04	Water	only ever cleared	sure
+field	m_spUnk18	m_spUnused18	Water	only ever cleared	sure
+field	m_spUnk24	m_spUnused24	Water	never written in src	likely
+field	m_spUnk14	m_spUnused14	Reflection	never written in src	likely
+field	m_bUnkC	m_bRedrawWithoutInterface	PiratesScreenShot	set by Alt+Print Screen; PrepareFrame then draws the frame again without SCREEN_DRAW_INTERFACE	likely
+field	m_spUnk	m_spUnused358	ShipWake	only ever cleared (the image too)	sure
+field	m_unkFlag	m_unused364	ShipWake	Update stores its keep argument; nothing in the image reads it	sure
+field	unk08	paused	ScreenFlash	UpdateScreenFlash returns while it is set; only the constructor writes it (false)	thin
+field	startMs	duration	ScreenFlash	the flash's length (UpdateScreenFlash fades by elapsed / duration)	sure
+field	nowMs	elapsed	ScreenFlash	the time the flash has run	sure

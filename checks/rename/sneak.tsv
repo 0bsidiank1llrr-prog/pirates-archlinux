@@ -1,0 +1,5 @@
+# The sneak quality pass's renames (format: checks/rename/shared.tsv's header).
+# kind	old	new	owner	evidence	confidence
+global	g_sneakUnkReset	g_sneakUnused		cleared by GenerateSneakMap; the only reference in the whole listing (build/prep) is that write	sure
+global	g_sneakTownSound	g_sneakMansionSound		the handle of S3D_Town_MansionSneakAmb (198), placed at (21500, 21500): the middle of the mansion's cells 20-24	sure
+global	g_sneakEscapeSound	g_sneakJailSound		the handle of S3D_Town_JailSneakAmb (200), played in place of the mansion's when escaping from prison (the mansion model is the jail then)	sure

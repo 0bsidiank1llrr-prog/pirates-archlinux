@@ -1,0 +1,34 @@
+82ca0	func	CreateDaughterModel	body: daug_<looks>_<nation letter><variant>.dds over the whole model ("*") of daug_<looks>_<face>.kfm or lost_daughter_<looks>_<n>.kfm; city EAX, variant ECX, beauty EDX, pose on the stack	FUN_00482ca0
+82e60	func	BeginTownScene	body: the tavern (tav_<n>_iface.nif, its lantern, candle and fireplace effects, fog by nation) or the governor's study (<n>_gov_study.nif) and the characters of g_townSceneCharacters that are in the place; wait cursor, screen id, world lights off	FUN_00482e60
+83b70	func	RedressTownScenePlayer	body: deletes g_townSceneModels[2], loads tav_player_character.kfm / pc_govm.kfm again and dresses it by rank (city EAX, nation EDI, -1 the city's); callers after promotions	UnkShowPromotion
+83ca0	func	EndTownScene	body: the reverse of BeginTownScene: screen id, background, camera, fog, models, effects, study reflection, world lights	FUN_00483ca0
+53890	func	GetCameraNearFar	body: copies the camera's view frustum (+0x128) and stores far then near through the two pointers; camera in EAX	FUN_00453890
+813f0	func	LightTavernCharacter	body: by character (EAX) attaches the room's (ECX) "cl_interface01".."05" / "cl_crewmen01" lights to the model	FUN_004813f0
+820e0	func	CreateGovernorPropsModel	body: gov_<tall|short>_<looks>_props.kfm; city in ECX	FUN_004820e0
+82830	func	CreateBartenderModel	body: bartender.kfm / bart_p.kfm, bartender_<nation letter>.dds; city seeds the variant	FUN_00482830
+811d0	func	SetUpStudyFloorReflection	body: g_townSceneModel1's floor; GetSupportedShaderVersions, Reflection::Init of 4e66d0 with the camera	FUN_004811d0
+ad760	func	GetFogColor	body: the fog property (type 2) of 4e9fe8: colour at +0x28 returned through ESI	FUN_004ad760
+ad790	func	SetFogDepthPercent	body: fog depth = (100 - percent) * 0.01, not below 0; then ad820; percent in ECX	FUN_004ad790
+ad7f0	func	GetFogDepthPercent	body: 100 - ftol(fog depth * 100)	FUN_004ad7f0
+baf50	func	?Unload@SceneModel@@QAEXXZ	body: this in EAX; magic 'SIXA' / 'FIRE' check, waits for the background load, frees the loaded data and the timed effects playing the model	FUN_004baf50
+325858	data	g_townSceneCharacters	21 x 0x40: name at +0, six ids at +0x20 (read at 325878 + i*0x40 by u059), flag +0x38, place mask +0x3c (read at 325894 + i*0x40)	DAT_00725894
+4bf0c8	data	g_townSceneCues	21 x 0x1c, cleared by BeginTownScene; u059 copies 7 dwords into it	DAT_008bf0c8
+4bebc8	data	g_townSceneModels	by character 1..20; 4bebcc is town/Tavern.h's g_unkTownCameraModel	DAT_008bebc8
+4be9fc	data	g_townSceneRomance	body: g_cities[city].romanceProgress at BeginTownScene; u059 hides the daughter at 5	INT_008be9fc
+4bea00	data	g_townSceneAssetDir	body: "assets/scenes/mansion_scenes/" copied in for the study	USHORT_ARRAY_008bea00
+4beb00	data	g_unusedStudyState	body: set to 0 when the study is loaded	INT_008beb00
+4bebbc	data	g_tavernFarPlane	body: the far plane of the tavern by nation (325ffc), read by u059	FLOAT_008bebbc
+4e66cc	data	g_spTownSceneLetterbox	body: u059 makes a black quad (0xff000000) along the bottom; EndTownScene unloads and releases it	INT_008e66cc
+4e66d0	data	g_studyFloorReflection	body: a Reflection (m_spUnk00 4e66d0, m_spScene 4e66d8, m_spCamera 4e66e0) released when pixel shaders > 10	INT_008e66d0
+4caac0	data	g_fxFireplaceTemplate	body: fx_fireplace_flames.kfm, attached at the tavern's "fx_fireplace" dummies	INT_008caac0
+4cabe0	data	g_cameraDepth	body: the camera stack's count (PushCamera / PopCamera)	INT_008cabe0
+4bebb8	data	s_townSceneSavedFogDepth	body: GetFogDepthPercent saved by BeginTownScene	INT_008bebb8
+4bebc0	data	s_townSceneSavedNearPlane	body: GetCameraNearFar's near	FLOAT_008bebc0
+4bebc4	data	s_townSceneSavedFarPlane	body: GetCameraNearFar's far	FLOAT_008bebc4
+4cad98	data	s_townSceneSavedFogColor	body: GetFogColor saved	INT_008cad98
+4cada4	data	s_townSceneSavedBackground	body: g_backgroundColor saved	LONGLONG_008cada4
+4e66c0	data	s_townSceneSavedShadow	body: g_unkSceneTriple saved	INT_008e66c0
+325ffc	data	s_tavernFarPlanes	5 floats 2300, 2000, 1800, 2100, 1700 by nation	FLOAT_00725ffc
+326010	data	s_tavernFogDepths	5 ints 15, 20, 18, 17, 17	DAT_00726010
+326828	data	s_tavernFogColors	5 NiColor: 120/255 then 100/255 red	UINT_ARRAY_00726828
+325fe4	data	s_daughterFaces	4 x 3 x 2 bytes, 0 thin / 1 wide, read at 325fe3 + (beauty + nation * 3) * 2 + variant	DAT_00725fe3

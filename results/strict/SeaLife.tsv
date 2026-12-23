@@ -1,0 +1,12 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0SeaDolphin@@QAE@XZ	96650	match	vtable	NiRefObject SceneModel	PTR_FUN_006fd14c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0SeaDolphin@@QAE@XZ	96650	match	small			low	0 18/17 (comparedx2,pushedx9,storedx7 | comparedx2,pushedx8,storedx7)
+??0SeaDolphin@@QAE@XZ	96650	match	args			low	constant on one side only: FUN_004bdca0#0 ours("dolphin.kfm", 0, *, 0, 0, 0, 0, 0xffffffff, 0, 0, 0, 0) orig(*, 0, 0, 0, 0, 0xffffffff, 0, 0, 0, 0, r:"dolphin.kfm")
+??0SeaGull@@QAE@XZ	97430	match	vtable	NiRefObject SceneModel	PTR_FUN_006fd14c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0SeaGull@@QAE@XZ	97430	match	small			low	0 17/16 (comparedx2,pushedx9,storedx6 | comparedx2,pushedx8,storedx6)
+??0SeaGull@@QAE@XZ	97430	match	args			low	constant on one side only: FUN_004bdca0#0 ours("parrot.kfm", 0, *, 0, 0, 0, 0, 0xffffffff, 0, 0, 0, 0) orig(*, 0, 0, 0, 0, 0xffffffff, 0, 0, 0, 0, r:"parrot.kfm")
+?Update@SeaDolphin@@UAEXXZ	96820	open	float			low	width (4 float, 8 double): 0.1 ours 8, original 4; 180 ours 8, original 4; 360 ours 8, original 4
+?Update@SeaDolphin@@UAEXXZ	96820	open	args			low	constant on one side only: ftol2#7 ours(0, 0, 0, 0xffffffff, *, 150) orig(); ftol2#6 ours(0) orig(); ftol2#3 ours(*, 0, 0, *, *, 150) orig(); FUN_004bbc10#1 ours(*, *) orig(*, *, *, *, 0, 0, 0, 0xffffffff, *, r:150); FUN_004bbc10#0 ours(*, *) orig(*, *, *, *, *, 0, 0, *, *, r:150); FUN_004c2200#0 ours(*) orig(*, 0)
+?Update@SeaGull@@UAEXXZ	975a0	match	float	-57.29578	57.29578	low	related: negated
+?Update@SeaGull@@UAEXXZ	975a0	match	float	1.193046e+07	-1.193046e+07	low	related: negated
+?Update@SeaGull@@UAEXXZ	975a0	match	args			low	constant on one side only: ftol2#0 ours(0, 0, *, *, 150) orig(); FUN_004bbc10#0 ours(*, *) orig(*, *, *, *, *, 0, 0, *, *, r:150)

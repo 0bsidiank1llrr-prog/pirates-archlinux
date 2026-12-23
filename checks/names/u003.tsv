@@ -1,0 +1,28 @@
+68f0	func	HandleTavernMenuInput	body: hit-tests the cursor, Left / Right step through the four tavern slots skipping people already talked to, Enter / Esc; returns 0x200 + slot, 0x209 or -1; caller ChooseTavernPerson	FUN_004068f0
+6ab0	func	HighlightTavernPerson	body: fades the fx_lantern / fx_candle effects at the slot's dummies and sets the dimmer of light cl_interface0N to 1 (old slot) or 4 (new slot)	FUN_00406ab0
+6ce0	func	ChooseTavernPerson	body: loop drawing the g_strBuffer prompt, reading HandleTavernMenuInput and highlighting the hovered person until a command; caller is the tavern (6f60)	FUN_00406ce0
+6e80	func	GetRoomForMoreCrew	body: fleet crew capacity (maxCrew, +50% with triple hammocks) minus g_player.crew	FUN_00406e80
+4dc310	data	g_cursorY	body: compared and cached beside g_cursorX, passed with it to the region hit test FUN_0042c6f0	PTR_008dc310
+32c644	data	g_tavernMenuCursorX	body: HandleTavernMenuInput's cached cursor x, hit test redone only when it changes	INT_0072c644
+32c640	data	g_tavernMenuCursorY	body: as g_tavernMenuCursorX, for y	INT_0072c640
+32c648	data	g_tavernHighlightMask	body: 1 << hovered tavern slot, 0 for none; written by ChooseTavernPerson, reader not seen	INT_0072c648
+4c8278	data	g_menuHighlightSound	guess: passed to the sound player (FUN_004889c0, id 0x36) when the hovered menu item changes; also used by other menus (0e0260, 0e0313, 0d84dc)	DAT_008c8278
+4beb04	data	g_townSceneModelChoice	guess: selects which of g_townSceneModel0 / 1 is the current scene model (0, 1, else none); stored by 482f27	INT_008beb04
+4bec20	data	g_townSceneModel0	guess: scene model used when g_townSceneModelChoice is 0	INT_008bec20
+4bec1c	data	g_townSceneModel1	guess: scene model used when g_townSceneModelChoice is 1	INT_008bec1c
+4caab8	data	g_fxLanternTemplate	body: passed with "fx_lantern" to the dummy-effect lookup FUN_004c1210, which matches it against the attached effects' first field	INT_008caab8
+4caabc	data	g_fxCandleTemplate	body: as g_fxLanternTemplate, with "fx_candle"	INT_008caabc
+4c9de0	data	g_pCurrentFont	u024's name (body: DrawHudText stores its font argument there)	INT_008c9de0
+4c9dd8	data	g_pDefaultFont	corpus name	WorldLabelManager
+46c35c	data	g_clickButton	corpus name	MOUSE_MODE
+4dc30c	data	g_cursorX	corpus name	kCursorX
+3226f4	data	s_tavernLanternIndex	body: per tavern slot the fx_lantern dummy index {1,-1,4,5}	DAT_007226f4
+322704	data	s_tavernCandleIndex	body: per tavern slot the fx_candle dummy index {-1,1,-1,-1}	DAT_00722704
+322724	data	s_tavernLightNames	body: per tavern slot the light node name cl_interface05/03/02/01	PTR_s_cl_interface05_00722724
+c1210	proto	void* FUN_004c1210(const char* name, int index, void* effect, void* model)	body: sprintf "dummy_%s_%02d" (name EAX, index ECX), effect EDX (null -> 0), model on the stack (ret 4); returns the effect instance or 0. Header has char FUN_004c1210()
+ab0d0	proto	void FUN_004ab0d0(void* effect, int state, int durationMs)	body: effect in ESI, two stack arguments, the second converted to float; header has char FUN_004ab0d0()
+baaa0	proto	NiAVObject* FUN_004baaa0(void* model)	body: model in EAX, returns its root [model+0x1c] (waits for a background load; level-of-detail swap at +0xbc); header has int FUN_004baaa0(int)
+889c0	proto	unsigned int FUN_004889c0(int* sound, int a2, int a3, int a4, int a5, float a6, int a7)	caller: first argument is the address of a global, the sixth is pushed as 0xbf800000 (-1.0f); header has seven unsigned ints
+2c6f0	proto	int FUN_0042c6f0(int x, int y)	body: x in ESI, y in EDX (compared with g_clickRegionX0/X1, then the y bounds); header's (a1, a2) order is the decompiler's and unchecked: called here as (x, y)
+	type	eTavernSlot	body: CanTalkToPersonInBar: 0 recruits (g_curRecruitableMen >= 3), 1 TP_MysteriousTraveler, 2 TP_Barmaid, 3 TP_Bartender
+	type	eTavernCommand	body: HandleTavernMenuInput returns 0x200 + slot, 0x209 (Esc / quitting), -1

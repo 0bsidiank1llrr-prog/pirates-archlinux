@@ -1,0 +1,5 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?UpdateMapShots@@YAXXZ	5ae30	match	float			low	width (4 float, 8 double): 1000 ours 4/8, original 4
+?UpdateMapShots@@YAXXZ	5ae30	match	small			low	100 5/4 (comparedx2,pushedx3 | comparedx2,regargx2)
+?UpdateMapShots@@YAXXZ	5ae30	match	args			low	constant on one side only: FUN_004dadc0#1 ours(*, 0, 0) orig(0, 0, 0); FUN_004dadc0#0 ours(*, 0, 0) orig(0, 0, 0); draw_call#0 ours(*, *, *, *, 0, 0xbb8, 0xffffffff) rotated orig(*, *, *, *, 0xbb8, 0xffffffff, 0); draw_call#1 ours(*, *, 0, *, 0, 75, 0xffffffff) rotated orig(*, *, 0, *, 75, 0xffffffff, 0); ftol2#1 ours(0) orig(); ftol2#0 ours(0x2ee, 0) orig(); FUN_004bbc10#2 ours(*, *, *, *|20|30, *, 0|2, 0, 0xffffffff, *, 0x3e8|100) orig(*, *, *, *|20|30, *, 0|2, 0, 0xffffffff, *)
+?UpdateMapShots@@YAXXZ	5ae30	match	order	GetClosestCity FUN_004e7510 ftol2 FUN_004e7510	FUN_004e7510 ftol2 FUN_004bbc10 FUN_004bbc10	low	same callees, another order from call 17

@@ -1,0 +1,100 @@
+12c980	func	?MakeSoundFileName@@YAPBDPBD0H@Z	sprintf "-%03d%s" (variant in ECX, extension), FindSoundFile on name+suffix, else on name+extension; result FindSoundFile's	FUN_0052c980
+12ca50	func	?Init@SharedSoundData@@UAE_NHHHPBD@Z	vtable 312f28 slot 2: SetMemory of a local SoundMemory (name NULL), switch on +0x118: variants 0/1, stream 2 (OpenStream), AddSoundData	FUN_0052ca50
+12ccf0	func	?Unload@SharedSoundData@@UAE_NXZ	slot 3: frees each variant (aligned block, _msize, delete[]) unless streamed, RemoveSoundData; returns 1	FUN_0052ccf0
+12cd80	func	?AddRef@SharedSoundData@@UAE_NXZ	slot 11: ++[+0x110], returns 1	FUN_0052cd80
+12cd90	func	?Release@SharedSoundData@@UAE_NXZ	slot 12: "Could not decrement instances, too many decrements." when [+0x110] <= 0; --[+0x110]	FUN_0052cd90
+12cdc0	func	?CountSoundVariants@@YAHPBD@Z	counts "-%03d.wav" files through AssetExists, then name.wav (1), then the same for .mp3	FUN_0052cdc0
+12cf60	func	?GetSize@SharedSoundData@@UAEIXZ	slot 6: sum of the 32 sizes at +0x88	FUN_0052cf60
+12cf90	func	?LoadSoundVariants@SharedSoundData@@CAXPBD0PAUSoundMemory@@H@Z	variant in EAX: one "-%03d%s" file, or all of them (variant < 0); then name+ext when none; reads each into AllocSoundMemory blocks	FUN_0052cf90
+12d450	func	?GetRefCount@SharedSoundData@@UAEHXZ	slot 10: [+0x110]	FUN_0052d450
+12d460	func	?GetLoadType@SharedSoundData@@UAEHXZ	slot 9: [+0x118]	FUN_0052d460
+12d470	func	?IsStreamed@SharedSoundData@@UAE_NXZ	slot 8: [+0x118] == 2	FUN_0052d470
+12d480	func	?GetSoundId@SharedSoundData@@UAEHXZ	slot 7: [+0x10c]	FUN_0052d480
+12d490	func	?GetDataSize@SharedSoundData@@UAEKH@Z	slot 5: [+0x88 + 4 variant]	FUN_0052d490
+12d4a0	func	?GetData@SharedSoundData@@UAEPAXH@Z	slot 4: [+8 + 4 variant]	FUN_0052d4a0
+4ca640	data	s_soundFileName	the 128-byte buffer (to 4ca6c0) MakeSoundFileName, Init and LoadSoundVariants build file names in	s__008ca640
+3265e8	data	s_preferred3DProviders	NULL-terminated list of eight provider names Open3DProvider tries after the configured one	PTR_s_Miles_Fast_2D_Positional_Audio_007265e8
+12d4b0	func	?Open3DProvider@AudioDriver@@CAIXZ	Enumerate3DProviders, then strcmp of the settings' 3D driver name (+0x258 of the audio system), then the list at 3265e8; AIL_open_3D_provider; -1	FUN_0052d4b0
+12d5e0	func	?Enumerate3DProviders@AudioDriver@@CAXXZ	AIL_enumerate_3D_providers into 4ca700 / 4ca800, open + close each, flag into 4ca6c0, at most 64	FUN_0052d5e0
+12d6d0	func	?SetSampleFile@AudioDriver@@CAHPAU_SAMPLE@@PBXI_N@Z	AIL_set_named_sample_file with ".mp3" / ".wav" by the flag	FUN_0052d6d0
+12d700	func	?SetStreamVolume@AudioDriver@@CAXPAU_STREAM@@M@Z	AIL_stream_volume_pan then AIL_set_stream_volume_pan with the pan kept	FUN_0052d700
+12d730	func	?SetSamplePosition3D@AudioDriver@@CAXPAU_SAMPLE@@VNiPoint3@@@Z	AIL_set_3D_position(sample, x, y, 0)	FUN_0052d730
+12d750	func	?SetStreamPosition3D@AudioDriver@@CAXPAU_STREAM@@VNiPoint3@@@Z	AIL_set_3D_position(stream->samp, x, y, 0)	FUN_0052d750
+12d780	func	?SetSampleVelocity@AudioDriver@@CAXPAUh3DPOBJECT@@VNiPoint3@@@Z	AIL_set_3D_velocity_vector	FUN_0052d780
+12d7a0	func	?SetStreamVelocity@AudioDriver@@CAXPAU_STREAM@@VNiPoint3@@@Z	AIL_set_3D_velocity_vector on stream->samp	FUN_0052d7a0
+12d7c0	func	?SetSampleCone@AudioDriver@@CAXPAUh3DPOBJECT@@HHM@Z	AIL_set_3D_sample_cone, the angles converted from int	FUN_0052d7c0
+12d7e0	func	?SetStreamCone@AudioDriver@@CAXPAU_STREAM@@HHM@Z	the same on stream->samp	FUN_0052d7e0
+12d810	func	?SetSampleOrientation@AudioDriver@@CAXPAUh3DPOBJECT@@VNiPoint3@@1@Z	AIL_set_3D_orientation	FUN_0052d810
+12d840	func	?SetStreamOrientation@AudioDriver@@CAXPAU_STREAM@@VNiPoint3@@1@Z	the same on stream->samp	FUN_0052d840
+12d880	func	?Init@AudioDriver@@UAE_NHHH_N@Z	vtable 313068 slot 0: AIL_set_redist_directory, the six Miles callbacks at +0x40..+0x54, AIL_mem_use_*, MSS_auto_cleanup, AIL_startup, AIL_open_digital_driver, Open3DProvider, base Init	FUN_0052d880
+12d950	func	?Shutdown@AudioDriver@@UAE_N_N@Z	slot 1: base Shutdown, AIL_close_3D_provider, AIL_close_digital_driver, AIL_shutdown	FUN_0052d950
+12d9a0	func	?GetDirectSound@AudioDriver@@UAEPAXPAPAX@Z	slot 3: AIL_get_DirectSound_info(NULL, out, NULL), returns 0	FUN_0052d9a0
+12d9c0	func	?Open@AudioDriver@@UAEHHPBXI_N@Z	slot 4: slot 43 for a voice, then set_named_sample_file / set_3D_sample_file / open_stream by type	FUN_0052d9c0
+12db30	func	?Close@AudioDriver@@UAEXHH@Z	slot 5: end_sample / end_3D_sample / pause_stream, then slot 44	FUN_0052db30
+12dc10	func	?SetDistanceFactor@AudioDriver@@UAE_NM@Z	slot 6: AIL_set_3D_distance_factor on +0x38	FUN_0052dc10
+12dc30	func	?SetRolloffFactor@AudioDriver@@UAE_NM@Z	slot 7: AIL_set_3D_rolloff_factor on +0x38	FUN_0052dc30
+12dc50	func	?SetDopplerFactor@AudioDriver@@UAE_NM@Z	slot 8: AIL_set_3D_doppler_factor on +0x38	FUN_0052dc50
+12dc70	func	?InitListener@AudioDriver@@UAE_NXZ	slot 9: AIL_open_3D_listener into +0x3c	FUN_0052dc70
+12dc90	func	?ShutdownListener@AudioDriver@@UAE_NXZ	slot 10: AIL_close_3D_listener	FUN_0052dc90
+12dcb0	func	?SetListenerPosition@AudioDriver@@UAE_NMMM@Z	slot 11: AIL_set_3D_position on the listener	FUN_0052dcb0
+12dce0	func	?SetListenerVelocity@AudioDriver@@UAE_NMMM@Z	slot 12: three floats, calls nothing, returns listener != 0; between position and orientation	FUN_0052dce0
+12dcf0	func	?SetListenerOrientation@AudioDriver@@UAE_NMMMMMM@Z	slot 13: AIL_set_3D_orientation on the listener	FUN_0052dcf0
+12dd30	func	?Play@AudioDriver@@UAE_NHH@Z	slot 14: start_* then register the end callback	FUN_0052dd30
+12de50	func	?Pause@AudioDriver@@UAE_NHH@Z	slot 15: stop_sample / stop_3D_sample / pause_stream(1)	FUN_0052de50
+12df00	func	?SetPaused@AudioDriver@@UAE_NHH_N@Z	slot 16: stop or resume; pause_stream(flag)	FUN_0052df00
+12dfd0	func	?Restart@AudioDriver@@UAE_NHH@Z	slot 17: start_* without a callback	FUN_0052dfd0
+12e080	func	?ServiceStream@AudioDriver@@UAE_NHH@Z	slot 18: AIL_service_stream(s, 1), streams only	FUN_0052e080
+12e0d0	func	?GetPlaybackRate@AudioDriver@@UAE_NHHPAH@Z	slot 19	FUN_0052e0d0
+12e1a0	func	?SetPlaybackRate@AudioDriver@@UAE_NHHH@Z	slot 20	FUN_0052e1a0
+12e270	func	?GetLoopCount@AudioDriver@@UAE_NHHPAH@Z	slot 21	FUN_0052e270
+12e340	func	?SetLoopCount@AudioDriver@@UAE_NHHH@Z	slot 22	FUN_0052e340
+12e410	func	?GetVolume@AudioDriver@@UAE_NHHPAM@Z	slot 23	FUN_0052e410
+12e4f0	func	?SetVolume@AudioDriver@@UAE_NHHM_N@Z	slot 24: keeps the pan (slot 25); fourth argument unused	FUN_0052e4f0
+12e600	func	?GetPan@AudioDriver@@UAE_NHHPAM@Z	slot 25: the pan out of AIL_sample_volume_pan / AIL_stream_volume_pan; false for 3D	FUN_0052e600
+12e690	func	?SetPan@AudioDriver@@UAE_NHHM_N@Z	slot 26: keeps the volume (slot 23); false for 3D	FUN_0052e690
+12e730	func	?GetPosition@AudioDriver@@UAE_NHHPAI@Z	slot 27: sample_position / 3D_sample_offset / stream_ms_position current	FUN_0052e730
+12e800	func	?SetPosition@AudioDriver@@UAE_NHHI@Z	slot 28	FUN_0052e800
+12e8d0	func	?SetPosition3D@AudioDriver@@UAE_NHHVNiPoint3@@@Z	slot 30: AIL_set_3D_position with z 0	FUN_0052e8d0
+12e9d0	func	?GetPosition3D@AudioDriver@@UAE_NHHPAVNiPoint3@@@Z	slots 29 and 31: `mov al,1; ret 0xc`
+12e9e0	func	?SetVelocity@AudioDriver@@UAE_NHHVNiPoint3@@@Z	slot 32	FUN_0052e9e0
+12ea80	func	?SetDistances@AudioDriver@@UAE_NHHMM@Z	slot 34: AIL_set_3D_sample_distances(s, arg4, arg3) = (max, min)	FUN_0052ea80
+12eb10	func	?GetCone@AudioDriver@@UAE_NHHPAH0PAM@Z	slot 35: `mov al,1; ret 0x14`	FUN_0052eb10
+12eb20	func	?SetCone@AudioDriver@@UAE_NHHHHM@Z	slot 36	FUN_0052eb20
+12ebb0	func	?GetDistances@AudioDriver@@UAE_NHHPAM0@Z	slots 33 and 37: `mov al,1; ret 0x10`	FUN_0052ebb0
+12ebc0	func	?SetOrientation@AudioDriver@@UAE_NHHVNiPoint3@@0@Z	slot 38	FUN_0052ebc0
+12ec90	func	?CountVoices@AudioDriver@@UAE_NXZ	slot 40: allocates up to 64 3D and 64 2D samples, opens one file as up to 10 streams, sets +8 / +0xc / +0x10
+12ee80	func	?CreateSamples@AudioDriver@@UAE_NXZ	slot 45	FUN_0052ee80
+12ef10	func	?FreeSamples@AudioDriver@@UAE_NXZ	slot 46	FUN_0052ef10
+12ef50	func	?Create3DSamples@AudioDriver@@UAE_NXZ	slot 47	FUN_0052ef50
+12efe0	func	?Free3DSamples@AudioDriver@@UAE_NXZ	slot 48	FUN_0052efe0
+12f020	func	?CreateStreams@AudioDriver@@UAE_NXZ	slot 49	FUN_0052f020
+12f060	func	?FreeStreams@AudioDriver@@UAE_NXZ	slot 50: scalar delete of +0x60	FUN_0052f060
+12f070	func	?Create3DStreams@AudioDriver@@UAE_NXZ	slot 51	FUN_0052f070
+12f0b0	func	?Free3DStreams@AudioDriver@@UAE_NXZ	slot 52	FUN_0052f0b0
+12f0c0	func	?CreateVoices@AudioDriver@@UAE_NH@Z	slot 41: switch to slots 45 / 47 / 49 / 51	FUN_0052f0c0
+12f120	func	?FreeVoices@AudioDriver@@UAE_NH@Z	slot 42: switch to slots 46 / 48 / 50 / 52	FUN_0052f120
+12f180	func	?FindFreeSample@AudioDriver@@AAEHXZ	this in EDI: free and AIL_sample_status == SMP_DONE, AIL_init_sample	FUN_0052f180
+12f1e0	func	?FindFreeSample3D@AudioDriver@@AAEHXZ	this in EDI: free and AIL_3D_sample_status == SMP_DONE	FUN_0052f1e0
+12f230	func	?FindFreeStream@AudioDriver@@AAEHXZ	first free stream slot	FUN_0052f230
+12f260	func	?CloseStream@AudioDriver@@AAEXH@Z	AIL_close_stream, slot cleared	FUN_0052f260
+12f290	func	?FindFreeStream3D@AudioDriver@@AAEHXZ	first free 3D stream slot	FUN_0052f290
+12f2c0	func	?CloseStream3D@AudioDriver@@AAEXH@Z	AIL_close_stream of a 3D stream slot	FUN_0052f2c0
+12f2f0	func	?AllocVoice@AudioDriver@@UAEHH@Z	slot 43: switch to the four finders	FUN_0052f2f0
+12f340	func	?FreeVoice@AudioDriver@@UAEXHH@Z	slot 44: free flag for samples, CloseStream for streams
+12f3a0	func	?MilesSampleEnd@AudioDriver@@CGXPAU_SAMPLE@@@Z	stdcall: finds the HSAMPLE in +0x58, calls +0x18 with the index	FUN_0052f3a0
+12f3e0	func	?Miles3DSampleEnd@AudioDriver@@CGXPAUh3DPOBJECT@@@Z	stdcall: +0x5c, calls +0x20	FUN_0052f3e0
+12f420	func	?MilesStreamEnd@AudioDriver@@CGXPAU_STREAM@@@Z	stdcall: +0x60, calls +0x1c	FUN_0052f420
+12f460	func	?Miles3DStreamEnd@AudioDriver@@CGXPAU_STREAM@@@Z	stdcall: +0x64, calls +0x24	FUN_0052f460
+12f4a0	func	?MilesAlloc@AudioDriver@@CGPAXI@Z	stdcall: calls +0x28	FUN_0052f4a0
+12f4c0	func	?MilesFree@AudioDriver@@CGXPAX@Z	stdcall: calls +0x2c unless NULL	FUN_0052f4c0
+12f4e0	func	?Reset@AudioDriver@@UAEXXZ	slot 39: [+0x30] = 0 (the base's slot 39 is an empty function)	FUN_0052f4e0
+12f4f0	func	?Update@AudioDriverBase@@UAE_NM@Z	slot 2 of both vtables: `mov al,1; ret 4`	FUN_0052f4f0
+12f500	func	?Init@AudioDriverBase@@UAE_NHHH_N@Z	vtable 313150 slot 0: zeroes the counts, slots 40, 45, 49 (47, 51 with use3D)	FUN_0052f500
+12f570	func	?Shutdown@AudioDriverBase@@UAE_N_N@Z	vtable 313150 slot 1: slots 46, 50 (48, 52 with use3D)	FUN_0052f570
+	field	AudioDriver.m_listener	+0x3c: AIL_open_3D_listener's result
+	field	AudioDriverBase.m_sampleCount	+8: the HSAMPLE array's length (+0x58), set by CountVoices	m_unk8
+	field	AudioDriverBase.m_streamCount	+0xc: +0x60's length	m_unkC
+	field	AudioDriverBase.m_sample3DCount	+0x10: +0x5c's length	m_unk10
+	field	AudioDriverBase.m_stream3DCount	+0x14: +0x64's length, never set (0)	m_unk14
+	field	AudioSettings.m_distanceFactor	+0x40: AudioSystem::SetDistanceFactor hands it to driver slot 6	m_unk40
+	type	eAudioVoiceType	the switch index of every voice slot (0 sample, 1 3D sample, 2 stream, 3 3D stream)

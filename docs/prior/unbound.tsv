@@ -1,0 +1,120 @@
+#va	image	kind	name	type	note	source
+4cce74	steam	code	frustum copy site (frustumHook / frustumTrampoline)	orig bytes 8b02898128010000 (mov eax,[edx]; mov [ecx+0x128],eax); EDX = source Frustum*, ECX = camera	MinHook detour: EDX replaced by fixFrustum(EDX) result before the frustum is copied into camera+0x128; widens world frustum and corrects NiScreenElements UI frustum (engine culling, not just D3D projection) [bytes verified at same VA in gog exe]	src/widescreen.cpp:366
+42c170	steam	func	UI input handler (uiInputHook / inputTrampoline)	EAX = window message, [esp+4] = packed mouse lParam (x lo16, y hi16); sig 55568bf0a03c6b7200 (push ebp; push esi; mov esi,eax; mov al,[0x726b3c])	MinHook detour rewrites lParam for messages 0x200..0x209: borderless client->backbuffer scaling then remapUiX; stock UI picker divides x by the full render width [bytes verified at same VA in gog exe]; = retail 0x42C140 (pvp FUN_0042c140 WM_CHAR handler) with data +0x2000	src/widescreen.cpp:283
+726b3c	steam	data	byte read at UI input handler entry	uint8	absolute operand in the 0x42C170 signature (mov al,[0x726b3c]); not named by the project	src/widescreen.cpp:367
+8ea08c	steam	data	NiDX9Renderer pointer (base+0x4ea08c)	NiDX9Renderer*	renderer global; renderer+0x60 = IDirect3DDevice9*; confirmed by the game's SetViewport call at 0x5C6B92; polled up to 600x100 ms until readable	src/widescreen.cpp:371
+5c6b92	steam	code	SetViewport call		game's IDirect3DDevice9::SetViewport call that confirms NiDX9Renderer::device at renderer+0x60	src/widescreen.cpp:371
+8e9fd8	steam	data	camera pointer	NiCamera* (vtable 0x70d8c0)	current camera; frustum at +0x128 (Frustum, 0x168 readable); also loaded as ecx by native draw 0x4D1240 and used as this for engine present 0x535E10	src/widescreen.cpp:336
+536f80	steam	func	camera update	void __thiscall(NiCamera*)	called after writing a corrected frustum into an existing camera (fixExistingWorldCamera, every Present)	src/widescreen.cpp:339
+503ca0	steam	func	NiScreenElements camera constructor		NiScreenElements camera is constructed at 503CA0, then resized at 501040; its original widescreen vertical frustum culls small top/bottom UI pieces before D3D	src/widescreen.cpp:213
+501040	steam	func	NiScreenElements camera resize		see 503CA0	src/widescreen.cpp:213
+4458d0	steam	func	MapGenerate (observeMapGenerate / originalMapGenerate)	void __cdecl(int zoom,int x,int y,int dx,int dy,int w,int h,int depth); sig a14c55720083ec5855	native chart generator; source crop = (zoom*x, zoom*y); hooked only with MapExpansionTrial [bytes verified at same VA in gog exe]	src/map-expansion.h:3
+72554c	steam	data	map crop cache: zoom	int32	generator cache, compared with recorded crop zoom	src/map-expansion.h:81
+725550	steam	data	map crop cache: x	int32	= zoom*x of last MapGenerate	src/map-expansion.h:81
+725554	steam	data	map crop cache: y	int32	= zoom*y of last MapGenerate	src/map-expansion.h:81
+4b1ad1	steam	code	pauseMenuBG.dds load		common menu construction loads pauseMenuBG.dds at 0x4B1AD1 through loader 0x4CDDF0; nearby calls construct status/navigation controls	docs/map-menu-discovery.md:77
+4cddf0	steam	func	texture loader		loader used for pauseMenuBG.dds	docs/map-menu-discovery.md:78
+4461c0	steam	func	native map construction		loads mapEdgeMaskLarge at 0x44636C and mapEdgeMask at 0x4463CD via texture/scene object constructor 0x4BDCA0	docs/map-menu-discovery.md:79
+44636c	steam	code	large map mask load		mapEdgeMaskLarge.dds (Pak2, 1024x512 DXT3)	docs/map-menu-discovery.md:79
+4463cd	steam	code	alternate map mask load		mapEdgeMask.dds (Pak6, 1024x256 DXT5)	docs/map-menu-discovery.md:80
+4bdca0	steam	func	texture/scene object constructor			docs/map-menu-discovery.md:80
+445d2b	steam	code	chart crop quad submit		native chart generator submits its independent crop quad at 0x445D2B through screen-quad constructor 0x4AF080	docs/map-menu-discovery.md:81
+4af080	steam	func	screen-quad constructor		derives UVs from source offsets, source dimensions and texture dimensions	docs/map-menu-discovery.md:82
+4d1063	steam	code	native draw call site	orig=e8d8010000 new=e8<sailingVisualNativeDraw>	call 0x4D1240 (after native scene/controller updates, before culling/drawing) [bytes verified at same VA in gog exe]	src/sailing.h:190
+4d1240	steam	func	native world draw	void __cdecl(void); starts 8b0dd89f8e00 (mov ecx,[0x8e9fd8])	draws the frame; re-called for extra sailing frames [bytes verified at same VA in gog exe]	src/sailing.h:96
+472502	steam	code	sailing tick call site	orig=e8a91c0000 new=e8<sailingTickEntry>	call 0x4741B0 (tick); city labels are emitted during the tick before the main frame function [bytes verified at same VA in gog exe]	src/sailing.h:191
+4741b0	steam	func	sailing tick		target of 0x472502	src/sailing.h:79
+472675	steam	code	sailing frame call site	orig=e856e60500 new=e8<sailingFrame>	call 0x4D0CD0 [bytes verified at same VA in gog exe]	src/sailing.h:192
+4d0cd0	steam	func	sailing frame function	void __cdecl(int,int,int)		src/sailing.h:84
+472890	steam	code	sailing loop 31 ms wait	bytes 83f81f7d0a (cmp eax,0x1f; jge); diag patch imm 1f->00	sailing loop: elapsed milliseconds, cmp 31 followed by Sleep(2) retry [bytes verified at same VA in gog exe]	src/timing-diagnostic.h:128
+472897	steam	code	sailing Sleep call	orig=ff157c016c00 new=e8<sailingWait>90	call [Sleep] in the sailing loop wait [bytes verified at same VA in gog exe]	src/sailing.h:193
+4728a4	steam	code	sailing after-wait input call	orig=e827b9fbff new=e8<sailingAfterWait>	call 0x42E1D0; executes once even when drawing exceeded the native wait [bytes verified at same VA in gog exe]	src/sailing.h:194
+42e1d0	steam	func	input action	int __cdecl(const char* action)	called after the sailing wait	src/sailing.h:105
+472561	steam	code	player update return site		PLAYER update return at 472561 (strictPlayerUpdate caller, argument 0); not proof of completion of the whole world tick	src/strict-native-boundaries.h:27
+4d1776	steam	code	transient draw branch	bytes 668b45006685c0751f	native effect loop draws only age-zero entries [bytes verified at same VA in gog exe]	src/sailing.h:199
+4d1794	steam	code	labels site	orig=8b16508bceff5260eb1a new=e9<sailingLabels>+nops	mov edx,[esi]; push eax; mov ecx,esi; call [edx+0x60]; jmp; stub returns to 0x4D17B8 [bytes verified at same VA in gog exe]	src/sailing.h:195
+4d17b8	steam	code	transient age loop	bytes 66ff450083c30483c50281fbd89d8c00	inc word [ebp]; add ebx,4; add ebp,2; cmp ebx,0x8c9dd8 (increments 16-bit ages after drawing) [bytes verified at same VA in gog exe]	src/sailing.h:200
+4d17ca	steam	code	effects finish site	orig=8b178bcfff5238 new=e9<sailingEffectsFinish>	mov edx,[edi]; mov ecx,edi; call [edx+0x38]; stub returns to 0x4D17D1 [bytes verified at same VA in gog exe]	src/sailing.h:196
+4d1800	steam	code	text queue call site	orig=e85b9f0300 new=e9<sailingTextEntry>	call 0x50B760; stub returns to 0x4D1805 [bytes verified at same VA in gog exe]	src/sailing.h:197
+50b760	steam	func	text queue routine	object in EAX + one callee-popped stack argument		src/sailing.h:19
+4d1805	steam	code	labels finish site	orig=8b178bcfff5238 new=e9<sailingLabelsFinish>	mov edx,[edi]; mov ecx,edi; call [edx+0x38]; stub returns to 0x4D180C [bytes verified at same VA in gog exe]	src/sailing.h:198
+4d1130	steam	func	sailing cleanup	void __cdecl(int); starts 518b0d08a08e00 (push ecx; mov ecx,[0x8ea008])	native cleanup also prepares the next text generation [bytes verified at same VA in gog exe]	src/sailing.h:54
+8ea008	steam	data	object loaded by sailing cleanup	ptr	absolute operand in 0x4D1130 signature; not named	src/sailing.h:203
+4d19d1	steam	code	queue entry	bytes 8b0dd0978c008b4120 (mov ecx,[0x8c97d0]; mov eax,[ecx+0x20])	detoured; extra frames skip to 0x4D19F9 [bytes verified at same VA in gog exe]	src/sailing.h:204
+4d19f9	steam	code	queue skip target		jump target used by sailingQueueEntry when skipping	src/sailing.h:35
+8c97d0	steam	data	queue object pointer	ptr	operand in 0x4D19D1 signature; not named	src/sailing.h:204
+535e10	steam	func	engine present	void __thiscall(void* = *0x8e9fd8); starts 8b8988010000 (mov ecx,[ecx+0x188])	called to present an extra sailing frame [bytes verified at same VA in gog exe]	src/sailing.h:161
+5366d0	steam	func	camera cache rebuild	void __thiscall(NiCamera*); sig 83ec1cd9811c010000	only rebuilds the cached camera matrix from existing axes/frustum/position; never advances simulation/controllers [bytes verified at same VA in gog exe]	src/sailing-visual-probe.h:154
+8142f8	steam	data	sailing ship records	0x45C each, 16 guarded (256 diag)	+0 short type (-1 empty, also player ship type), +0xC x, +0x10 y, +0x14 heading, +0x18 speed candidate, +0x1C turn-rate candidate, +0x24 short turn input	src/timing-diagnostic.h:226
+8c8490	steam	data	game clock block	uint8[48]	compared before/after extra draws; contains 0x8C8498..0x8C84BC fields	src/sailing.h:142
+8c8498	steam	data	clock scaled_delta	double		src/timing-diagnostic.h:223
+8c84a0	steam	data	clock raw_delta	double		src/timing-diagnostic.h:223
+8c84b0	steam	data	clock game_seconds	double		src/timing-diagnostic.h:223
+8c84b8	steam	data	clock timer_counter	uint32		src/timing-diagnostic.h:223
+8c84bc	steam	data	clock clock_mode	uint32		src/timing-diagnostic.h:223
+85a164	steam	data	world/mode flags	uint32	bit 4 = game's existing world pause flag; ==4 in paused player sailing fixture; raw evidence, NOT a qualified mode detector (pvp retail 0x85C164 bit 2 pause)	src/timing-diagnostic.h:195
+725684	steam	data	world rate	int32	world_rate in timing CSV; checked unchanged after extra draws	src/sailing.h:144
+8b98c0	steam	data	previous dt ms	int32	previous_dt_ms in timing CSV	src/sailing.h:145
+7263bc	steam	data	render flags	uint32	bit 0x1 cleared during extra draws (replay UI without consuming labels / suppress simulation-controller path); bit 0x800 = transient redraw	src/sailing.h:146
+8c97d8	steam	data	transient ages	uint16[256]	native effect loop draws age-zero entries then increments ages	src/sailing.h:149
+8c99d8	steam	data	transient pointers	uint32[256]	entry pointers; array ends at 0x8C9DD8	src/sailing.h:150
+6c017c	steam	data	IAT KERNEL32!Sleep	void(WINAPI*)(DWORD)	imported Sleep pointer slot (measurement hook) [gog import table: KERNEL32!Sleep at same slot]	src/performance.h:22
+8b9870	steam	data	ship cache actor	uintptr[20]	actor per slot; actor+0x1C = root node	src/sailing-observation.h:6
+8b97a8	steam	data	ship cache owner	int32[20]	current owner per slot (0 = player)	src/sailing-observation.h:6
+8b9730	steam	data	ship cache previous owner	int32[20]	cache lookup accepts previous ownership when current is cleared	src/sailing-observation.h:6
+8b9820	steam	data	ship cache model	int32[20]	model type per slot (= ship type % 9)	src/sailing-observation.h:6
+45aa10	steam	func	ship cache allocator (obsCacheEntry)	ship type in EAX, owner/create flag on stack, RET 0; sig 99b909000000f7f9 (cdq; mov ecx,9; idiv ecx)	verified native ABI [bytes verified at same VA in gog exe]	src/sailing-observation.h:29
+45ac10	steam	func	ship cache (do not detour)		its loop branches into the entry patch span	src/sailing-observation.h:32
+45aa23	steam	code	cache lookup fallback		cache lookup 45aa23..45aa42 accepts previous ownership when current ownership has been cleared	src/sailing-visual-probe.h:36
+6c0bd8	steam	vtable	NiNode vtable		node with children (+0xB8 ptr, +0xC0 count); ship root node type	src/sailing-observation.h:40
+6c1a00	steam	vtable	hull geometry vtable		geometry type of node named hull:6; one of NiNode/NiTriShape/NiTriStrips variants sharing the base	src/strict-rigid-observation.h:37
+6c2478	steam	vtable	geometry vtable		observed NiNode, NiTriShape and NiTriStrips variants share this base	src/sailing-visual-probe.h:109
+6c1c88	steam	vtable	node vtable (with children)		walked like NiNode (children at +0xB8/+0xC0); excluded from ancestor chain (excludes billboard)	src/sailing-observation.h:44
+70d8c0	steam	vtable	NiCamera vtable		camera at *0x8E9FD8	src/sailing-visual-probe.h:87
+8e9fec	steam	data	scene roots	uintptr[5]	change -> scene epoch	src/sailing-observation.h:139
+471e00	steam	func	world modal (strictWorldModal)	cdecl(one argument), RET 0; sig 81ecc0020000	world-scope boundary [bytes verified at same VA in gog exe]	src/sailing-observation.h:227
+45c270	steam	func	shore enter (strictShoreEnter)	cdecl(one argument), RET 0; sig 83ec5833c0	mode boundary [bytes verified at same VA in gog exe]	src/sailing-observation.h:228
+45cab0	steam	func	shore leave (strictShoreLeave)	cdecl(one argument), RET 0; sig a1846a7200	mode boundary [bytes verified at same VA in gog exe]	src/sailing-observation.h:229
+467f90	steam	func	player update (strictPlayerUpdate)	cdecl(one argument), RET 0; sig 83ec685355	returns to 0x472561 for the player [bytes verified at same VA in gog exe]	src/sailing-observation.h:230
+4d0ab0	steam	func	ship pass	void __cdecl(int mode,int filter); sig 83ec208b0df89f8e00 (mov ecx,[0x8e9ff8])	ship render pass [bytes verified at same VA in gog exe]	src/strict-rigid-observation.h:137
+8e9ff8	steam	data	object loaded by ship pass	ptr	operand in 0x4D0AB0 signature; not named	src/sailing-observation.h:231
+4d0ba4	steam	code	ship visibility caller		selected caller of 0x4FFA00 (return address)	src/strict-rigid-observation.h:154
+4d14ce	steam	code	main ship pass caller		pass caller for main-pass hull sample (mode 0, filter 0)	src/owned-render-proof.h:33
+4d135c	steam	code	camera build caller		caller of 0x5C6C70 for the main camera	src/owned-render-proof.h:35
+4ffa00	steam	func	ship visibility test	custom ABI: EAX camera, ESI sphere, EDI actor; RET 0; result in AL; sig 578bf88d878c010000	all planes, no traversal mask, Z+Y+X, inclusive outside; distinct from generic NiAV culler [bytes verified at same VA in gog exe]	src/strict-rigid-observation.h:190
+5c6c70	steam	func	camera build	void __thiscall(renderer,const float* position,direction,up,right,const Frustum*,const float* viewport); sig 83ec185356	writes renderer+0x7C0 view, +0x800 projection; position == camera+0x90 [bytes verified at same VA in gog exe]	src/strict-rigid-observation.h:99
+547460	steam	func	rigid dispatch	void __thiscall(geometry,renderer); sig 56578b7c240c	rigid geometry dispatch [bytes verified at same VA in gog exe]	src/strict-rigid-observation.h:205
+533e70	steam	func	cull entry	void __thiscall(node,camera); sig 568bf1f6462001	cull traversal entry [bytes verified at same VA in gog exe]	src/strict-rigid-observation.h:221
+533df0	steam	func	sphere/plane cull	bool __thiscall(node,camera); sig 538b5c2408	outside test of node+0x28 bound vs camera+0x18C planes under mask camera+0x1EC (writes mask); x87 z+x+y-constant [bytes verified at same VA in gog exe]	src/strict-rigid-observation.h:64
+5c10f0	steam	func	transform converter	void __cdecl(void* out4x4,const void* in52)	52-byte NiTransform -> 64-byte matrix; sig 8b442408d900 [bytes verified at same VA in gog exe]	src/sailing-observation.h:96
+5c4270	steam	func	lower draw (6 args)	void __thiscall(renderer,geometry,data,skin,transform,bound,stream); sig 53558b6c240c	lower render boundary [bytes verified at same VA in gog exe]	src/sailing-observation.h:107
+5c4450	steam	func	lower draw (5 args)	void __thiscall(renderer,geometry,data,skin,transform,bound); sig 8b44240c83ec1c	lower render boundary [bytes verified at same VA in gog exe]	src/sailing-observation.h:122
+534040	steam	func	object destroy	void __thiscall(object); sig 568bf1578dbea0000000	destruction -> epoch [bytes verified at same VA in gog exe]	src/sailing-observation.h:131
+5c5b80	steam	func	geometry render	void __thiscall(renderer,geometry); sig 83ec488b44244c	per-geometry render [bytes verified at same VA in gog exe]	src/sailing-observation.h:55
+5c5c89	steam	code	lower boundary caller		expected caller of lower6 for the owned proof	src/owned-render-proof.h:29
+5491e0	steam	func	alternate geometry render	void __thiscall(geometry,camera); sig 56578b7c240c	alternate route [bytes verified at same VA in gog exe]	src/sailing-observation.h:64
+5c11d0	steam	func	single transform submit	void __thiscall(renderer,const void* transform,int apply); sig 83ec30535657	route 1 [bytes verified at same VA in gog exe]	src/sailing-observation.h:65
+5c1290	steam	func	indexed (skinned) submit	void __thiscall(renderer,const void* skin,void* partition,void* transform); sig 5355568b742418	route 2; skin+0x20 palette (64-byte matrices), partition+4 u16 bone map [bytes verified at same VA in gog exe]	src/sailing-observation.h:67
+449390	steam	func	program lookup	uintptr __cdecl(uintptr table,uintptr token); sig 568b74240c85	caller 0x5C428F, table 0x728DFC; null -> renderer+0x898 default program [bytes verified at same VA in gog exe]	src/owned-callback-hooks.h:27
+728dfc	steam	data	program registry table		table argument of lookup 0x449390	src/owned-callback-hooks.h:27
+5c428f	steam	code	program lookup caller			src/owned-callback-hooks.h:27
+5d3220	steam	func	owned callback 0	uintptr __thiscall(this,7 args); sig 5356578b7c24	diagnostic census hook	src/owned-callback-hooks.h:30
+5d53a0	steam	func	owned callback 1	uintptr __thiscall(this,7 args); sig 568bf18b06ff	diagnostic census hook	src/owned-callback-hooks.h:31
+5da370	steam	func	owned callback 2	uintptr __thiscall(this,7 args); sig 8b54241c8b49	diagnostic census hook	src/owned-callback-hooks.h:32
+5da2b0	steam	func	owned callback 3	uintptr __thiscall(this,8 args); sig 558b6c241085	diagnostic census hook	src/owned-callback-hooks.h:33
+5da4b0	steam	func	owned callback 4	uintptr __thiscall(this,8 args); sig 538b5c242055	diagnostic census hook	src/owned-callback-hooks.h:34
+5da5a0	steam	func	owned callback 5	uintptr __thiscall(this,4 args); sig 535556578b7c	diagnostic census hook	src/owned-callback-hooks.h:35
+5d26e0	steam	func	owned callback 6	uintptr __thiscall(this,7 args); sig 568bf18b960c	diagnostic census hook	src/owned-callback-hooks.h:36
+5da3a0	steam	func	owned callback 7	uintptr __thiscall(this); sig 568bf1578b7e	diagnostic census hook	src/owned-callback-hooks.h:37
+5da3e0	steam	func	owned callback 8	uintptr __thiscall(this); sig 568bf18b4e3c	diagnostic census hook	src/owned-callback-hooks.h:38
+5bed60	steam	func	owned callback 9	uintptr __thiscall(this,9 args); sig 538b5c241055	diagnostic census hook	src/owned-callback-hooks.h:39
+5bef00	steam	func	owned callback 10	uintptr __thiscall(this,8 args); sig 5556578bf98b	diagnostic census hook	src/owned-callback-hooks.h:40
+5be8a0	steam	func	owned callback 11	uintptr __thiscall(this,1 arg); sig 8b493885c974	diagnostic census hook	src/owned-callback-hooks.h:41
+47f289	steam	code	naval combat selectable wait	orig=3bca0f8df1040000 new=3bc9 (byte +1 ca->c9)	naval combat's selectable 31/100 ms wait; diagnostic bypass compares elapsed with itself [bytes verified at same VA in gog exe]	src/timing-diagnostic.h:112
+484b58	steam	code	scene pacing cap A	orig=83f81e72d3 new=83f80072d3	cmp eax,30; jb (tavern/scene update family) [bytes verified at same VA in gog exe]	src/timing-diagnostic.h:122
+485338	steam	code	scene pacing cap B	orig=83f81e72d3 new=83f80072d3	same scene update family as 0x484B58 [bytes verified at same VA in gog exe]	src/timing-diagnostic.h:122
+43108f	steam	code	governor loop Sleep(10)	orig=6a0aff157c016c00 new=6a00ff157c016c00	governor loop fixed Sleep(10) [bytes verified at same VA in gog exe]	src/timing-diagnostic.h:129
+4aafd0	steam	func	timer update	void __cdecl(int paused); starts e8eb1c0000	game timer update; diag counts calls and caller [bytes verified at same VA in gog exe]	src/timing-diagnostic.h:141
+580770	steam	func	NiKeyframeController update	void __thiscall(controller,float time); sig 83ec105657	+0xC u16 flags (&8), +0x10 frequency, +0x18 start, +0x1C end, +0x2C phase [bytes verified at same VA in gog exe]	src/timing-diagnostic.h:68
+8bc468	steam	data	naval battle ship table	0x4A8 each, 8 ships	+4 x, +8 y, +0xC heading, +0x10, +0x1C, +0x3C, +0x4C, +0x5C logged (= pvp SHIP_BASE Steam)	src/timing-diagnostic.h:229
+44e1234b	steam	const	PE TimeDateStamp	uint32	in-memory image header TimeDateStamp required by obsInstall (= Steam wrapper exe header)	src/sailing-observation.h:220

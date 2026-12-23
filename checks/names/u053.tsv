@@ -1,0 +1,32 @@
+76130	func	IsLandAt	body: true when the terrain height at (x, y) (FUN_004e7510) is nonzero or FUN_004e7760 matches the list at 325814; pvp: land test	FUN_00476130
+76190	func	DrawBattleButtons	body: lights the keypad for shot type and sails, draws the g_battleButtons (compass with "@NUM knots", "Full Sails" / "Battle Sails", "Status") and the hovered button's label; pemf: battle buttons and compass	FUN_00476190
+76630	func	DrawBowFroth	body: at the model's "Dummy_bowfroth" node places g_bowFrothModel and the hull kind's g_sideFrothModels, sized by the root's scale	FUN_00476630
+76790	func	DrawShipWake	body: shifts the ship's 90-sample position / heading history (field_70 / field_1D8 / field_340) and draws it as quads fading with age; calls DrawBowFroth	FUN_00476790
+76ea0	func	SpawnBattleEffect	guess: fills the first free entry of the 20-entry pool at 4ba3d8 (x, y, z, three angles, age 1, kind); u055 places a model for each for 40 ticks; spawned on a ram (78410)	FUN_00476ea0
+77450	func	GetPointOfSailSpeed	body: interpolates g_pointsOfSail by hull kind and the angle between heading and wind, times 100	UnkSpeedVsWind
+baa30	func	??0SceneModel@@QAE@PAXPBDHHHHHHHHH@Z	body: called on operator new(0xc0) with a .nif / .kfm name; its objects are deleted through vtable slot 0	FUN_004baa30
+4b99d8	data	g_debris	pemf: flying debris pool, 40 x 0x40; body: BlastOverboard	INT_008b99d8
+4caa00	data	g_debrisModels	body: BlastOverboard deletes and replaces the model of the debris slot	DAT_008caa00
+4c73c8	data	g_debrisThrownCount	body: BlastOverboard increments it; no reader seen	INT_008c73c8
+4ba3d8	data	g_battleEffects	body: SpawnBattleEffect; 20 x 0x20 up to 4ba658	INT_008ba3d8
+32581c	data	g_battleButtons	pemf: battle buttons positioned from a table of offsets from the centre; body: {id, x, y} shorts up to id -1	SHORT_0072581c
+325828	data	g_hoveredBattleButton	pemf: hovered id acted on by battle buttons	INT_00725828
+4caab4	data	g_battleButtonHoverFrames	body: counts frames with a button hovered, reset when none; the label shows after 15	INT_008caab4
+4d1058	data	g_battleButtonModels	body: indexed by button id, 0xc0 apart, drawn at scale 25	DAT_008d1058
+4d2558	data	g_compassRose	body: drawn at the compass, turned by -heading when GF_CloseView	DAT_008d2558
+4d2618	data	g_windArrow	body: drawn at the compass, scaled by wind speed, turned by the wind direction	DAT_008d2618
+4d2798	data	g_battleCompassFrame	guess: drawn at the compass at scale 62.5, behind rose and arrow	DAT_008d2798
+4d2e58	data	g_sailButtonModels	body: [full sails][not hovered], with the "Full Sails" / "Battle Sails" label	DAT_008d2e58
+4d3d58	data	g_systemButtonModels	body: [hovered], with the "Status" label	DAT_008d3d58
+326648	data	g_bowFrothModel	body: placed at "Dummy_bowfroth"	PTR_PTR_00726648
+4d0998	data	g_sideFrothModels	guess: placed at "Dummy_bowfroth" by hull kind, after g_bowFrothModel	DAT_008d0998
+3256fc	data	g_bowFrothScales	body: g_bowFrothModel's size by hull kind	DAT_007256fc
+3256b4	data	g_sideFrothScales	body: g_sideFrothModels' size by hull kind	DAT_007256b4
+460970	data	g_wakeMaterial	guess: the material of the first wake quad (alpha 160)	INT_00860970
+460974	data	g_wakeFoamMaterial	guess: the material of the second and third wake quads (alpha 255)	INT_00860974
+4e9ff0	data	g_pBattleModelParent	guess: first argument of the SceneModel constructor for the debris models	INT_008e9ff0
+325814	data	g_battleLandSurfaces	body: 0-terminated bytes {30 40 20 21 10 11} passed as the surface types to LandscapeManager::IsSurfaceTypeAt (e7760)	DAT_00725814
+324238	data	g_pointsOfSail	corpus name	g_pointsOfSail
+325694	data	g_nationCodes	body: pointers to "spa" "eng" "fre" "dut" "pir" "ind" "mis" "set"	PTR_DAT_00725694
+327430	data	?ZERO@NiPoint3@@2V1@B	body: three floats compared with the dummy position in DrawBowFroth (operator== inlined); the engine's NiPoint3::ZERO	FLOAT_00727430
+baaa0	func	?GetRoot@SceneModel@@QAEPAVNiNode@@XZ	u003: model in EAX, returns its root node	FUN_004baaa0

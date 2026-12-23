@@ -1,0 +1,22 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0FxCheckBox@@QAE@PBD0MMMMPAVFxWidget@@@Z	106c60	match	0.688	34/30		~-0x18 ~+0x1c		
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_GFxCheckBox@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?AttachWidget@FxWidget@@UAEXPAV1@@Z		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?GetRTTI@FxCheckBox@@UBEPBVNiRTTI@@XZ		unclaimed						
+?Istr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed						
+?LoadBinary@FxCheckBox@@UAEXAAVNiStream@@@Z	106d00	identical	1.000	27/27				
+?OnAdded@FxWidget@@UAEXXZ		unclaimed						
+?OnEvent@FxCheckBox@@UAE_NPAVFxWidget@@HHH@Z	106db0	match	0.893	60/61				
+?OnRemoved@FxWidget@@UAEXXZ		unclaimed						
+?Ostr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed						
+?SaveBinary@FxCheckBox@@UAEXAAVNiStream@@@Z	106d50	identical	1.000	28/28				
+?SetChecked@FxCheckBox@@QAEXH@Z	106cd0	match	0.480	13/12		~+0x4		
+?Unused35@FxWidget@@UAEXH@Z		unclaimed						
+?Unused36@FxWidget@@UAEXXZ		unclaimed						
+?Unused37@FxWidget@@UAEXXZ		unclaimed						

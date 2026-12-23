@@ -1,0 +1,44 @@
+?OutputObject3DRemarksF@@YA_NHPBDZZ	b97c0	was OutputObject3DRemarksF(char*, ...); level in EAX
+?FindEffectModel@@YAPAVSceneModel@@PBD@Z	b9800	was FUN_004b9800
+?LoadTextKeyEffects@@YAXPAVNiTextKeyExtraData@@@Z	b9840	was FUN_004b9840
+?RemoveTextKeyEffects@@YAXPAVNiTextKeyExtraData@@@Z	b9a90	was FUN_004b9a90
+?PlayTextKeyEffect@@YAXPADPAVNiAVObject@@@Z	b9c20	was FUN_004b9c20
+??0SceneModelAnimation@@QAE@PAVNiControllerSequence@@PAVNiAVObject@@@Z	b9f20	was FUN_004b9f20
+??0SceneModelAnimation@@QAE@ABV0@PAVNiAVObject@@@Z	ba190	was FUN_004ba190
+??1SceneModelAnimation@@UAE@XZ	ba2c0	was FUN_004ba2c0
+?FindTargets@SceneModelAnimation@@QAEXXZ	ba350	was FUN_004ba350
+?SetTime@SceneModelAnimation@@QAEXM@Z	ba450	was FUN_004ba450
+?Blend@SceneModelAnimation@@QAEXMM@Z	ba4f0	was FUN_004ba4f0
+?ProcessTextKeys@SceneModelAnimation@@QAEXM@Z	ba580	was FUN_004ba580
+?PrintTextKeys@SceneModelAnimation@@QAEXXZ	ba750	was FUN_004ba750
+?GetKeyTime@SceneModelAnimation@@QAEMPBD@Z	ba7c0	was FUN_004ba7c0
+??_GSceneModelAnimation@@UAEPAXI@Z	ba8c0	was FUN_004ba8c0 (compiler-generated deleting destructor)
+?FindAnimationTarget@@YAPAVNiObjectNET@@PBDPAVNiAVObject@@@Z	ba8e0	was FUN_004ba8e0
+??0SceneModel@@QAE@PAVNiNode@@PBDHHHHIHHHHI@Z	baa30	was FUN_004baa30; flags in EBX
+?GetRoot@SceneModel@@QAEPAVNiNode@@XZ	baaa0	was FUN_004baaa0
+?Reset@SceneModel@@QAEXPAVNiNode@@@Z	baae0	was FUN_004baae0
+?Register@SceneModel@@QAEXXZ	baca0	was FUN_004baca0
+?ApplyLoadFlags@SceneModel@@QAEXXZ	badc0	was FUN_004badc0
+??1SceneModel@@UAE@XZ	baef0	was FUN_004baef0
+?Unload@SceneModel@@QAEXXZ	baf50	was FUN_004baf50
+?ReleaseSceneModels@@YAXXZ	bb2d0	was FUN_004bb2d0
+?UpdateSceneModels@@YAXXZ	bb3e0	was FUN_004bb3e0
+?GetFreeInstance@SceneModel@@QAEPAV1@_N@Z	bb4b0	was instance_pool
+?Clone@SceneModel@@QAEPAV1@_N@Z	bb500	was FUN_004bb500
+?Attach@SceneModel@@QAE_NH@Z	bb840	was FUN_004bb840
+?Detach@SceneModel@@QAE_NXZ	bb980	was FUN_004bb980
+?NextHudModelDepth@@YAMXZ	bba20	was FUN_004bba20
+?DrawHudModel@@YAPAVSceneModel@@PAV1@HHMM@Z	bba60	was DrawHudModel
+?DrawInterfaceModelAt@@YAPAVSceneModel@@HHHPAV1@HHHHHH@Z	bbb80	z in EAX, x in EDX, y in ECX
+?DrawModelAt@@YAPAVSceneModel@@PAV1@HHHHHHHHH@Z	bbc10	size in EDX
+?Draw@SceneModel@@QAEPAV1@HHHABVNiMatrix3@@HHH@Z	bbc80	was draw_call
+?SetAnimationTime@SceneModel@@QAEPAV1@HH@Z	bbe10	was FUN_004bbe10
+?BlendAnimation@SceneModel@@QAEPAV1@HHH@Z	bbea0	was FUN_004bbea0
+?UpdateShadowNodes@@YAXPAV?$NiTArray@PAUSceneModelShadow@@@@M@Z	bbf10	was FUN_004bbf10
+?Animate@SceneModel@@QAEXXZ	bbf50	was FUN_004bbf50
+?GetAnimation@SceneModel@@QAEPAVSceneModelAnimation@@H@Z	bc0d0	was FUN_004bc0d0
+?GetAnimationKeyTimeMs@SceneModel@@QAEHHPBD@Z	bc160	was FUN_004bc160
+?ShowNode@SceneModel@@QAE_NPBD_N@Z	bc1b0	was FUN_004bc1b0
+?SetPennant@SceneModel@@QAEXH@Z	bc250	was FUN_004bc250
+??0SceneModelName@@QAE@PBD@Z	c3150	was FUN_004c3150 (in u087's range); name in EAX, this in EDI
+??_GSceneModelName@@UAEPAXI@Z	c31a0	was FUN_004c31a0 (in u087's range)

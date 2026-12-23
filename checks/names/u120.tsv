@@ -1,0 +1,15 @@
+10ee00	func	??0FTrail@@QAE@PAVNiAVObject@@0PBD@Z	body: makes the stencil, alpha, z-buffer, vertex colour and texturing properties the "FTrail" geometry gets; top in EAX, bottom in ECX, texture on the stack	FUN_0050ee00
+10f1e0	func	??1FTrail@@QAE@XZ	body: releases the geometry (and frees the ages), the texture and the five properties; SceneModel's delete m_pTrail	FUN_0050f1e0
+10f330	func	?CatmullRom@FTrail@@SA?AVNiPoint3@@ABV2@000M@Z	body: 0.5 (2 p1 + (p2 - p0) t + (2 p0 - 5 p1 + 4 p2 - p3) t^2 + (3 p1 - p0 - 3 p2 + p3) t^3), the Catmull-Rom basis	FUN_0050f330
+10f5b0	func	?AddSegment@FTrail@@QAEXHABVNiPoint3@@0PAV2@PAVNiColorA@@PAVNiPoint2@@@Z	body: writes six (bottom, top) pairs at segment * 6 with the start colour and age 0, fills the previous segment's pairs in between, splines the two before	FUN_0050f5b0
+110240	func	?Fade@FTrail@@QAEXMHPAVNiColorA@@PAVNiPoint2@@@Z	body: adds the elapsed time to each pair's age (clamped to the lifetime) and lerps colour and texture u by age / lifetime	FUN_00510240
+1107e0	func	?Trim@FTrail@@QAEHHPAVNiPoint3@@PAVNiColorA@@PAVNiPoint2@@@Z	body: memmoves the four arrays down past the leading fully aged segments; returns 2 * count - 2	FUN_005107e0
+1108a0	func	?Update@FTrail@@QAE_NM@Z	body: elapsed time, AddSegment while on, Fade, Trim, SetData on the NiTriStripsData, returns whether the last segment's age is the lifetime	FUN_005108a0
+110a60	func	?CreateGeometry@FTrail@@QAEXXZ	body: new NiTriStrips named "FTrail" over arrays of m_maxVertices segments, attaches the five properties	FUN_00510a60
+110cd0	func	??0?$TrailSegment@VNiColorA@@@@QAE@XZ	compiler-generated: twelve NiColorA() for one element of the colour array (vector constructor iterator in CreateGeometry)	FUN_00510cd0
+110d00	func	?SetLifetime@FTrail@@QAEXM@Z	body: stores +0x54, sizes +0x58 / +0x5c from (int)(t + 1) and remakes the geometry; the constructor passes 0.1	FUN_00510d00
+1cea70	func	??0?$TrailSegment@VNiPoint3@@@@QAE@XZ	the empty constructor CreateGeometry passes to the vector constructor iterator for the 0x90-byte vertex elements (identical code folded)	FUN_005cea70
+1cea70	func	??0?$TrailSegment@VNiPoint2@@@@QAE@XZ	the same, for the 0x60-byte texture coordinate elements	FUN_005cea70
+3278d4	data	?m_RTTI@NiTriStripsData@@2VNiRTTI@@B	engine: the RTTI DynamicCast is given for the trail's model data	NiTriStripsData_RTTI
+-	type	FTrail	the geometry's name "FTrail" (CreateGeometry), the F family (FEntity, FAnimation); 0x60 bytes	SwordTrail
+140460	func	?SetName@NiObjectNET@@QAEXPBD@Z	engine: NiObjectNET::SetName (the facts' name; keeps the short name SetName from resolving to ScreenShot::SetName)	NiObjectNET::SetName

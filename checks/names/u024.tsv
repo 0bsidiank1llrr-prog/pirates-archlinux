@@ -1,0 +1,17 @@
+3a940	func	DrawHudTextRight	guess: forwards to DrawHudText with flags 2 (the logbook draws with 1, a centred HUD line with 4); what 2 means is not confirmed	FUN_0043a940
+3b8e0	func	FormatLogbookEntry	body: "@MONTH @NUM: " plus the dated logbook wording of every event type; caller ShowLogbookPage	FUN_0043b8e0
+3ca20	func	ShowLogbookPage	body: 23 wrapped log lines over a backdrop, waits for click / Esc / Space	FUN_0043ca20
+	type	eLogbookImportance	body: FormatLogbookEntry stores 0, 1 (player deeds) or 2 (Montalban) through its last argument
+	type	LogbookLine	body: ShowLogbookPage's 12-byte line record {text, importance, eventIndex}
+	field	LogEntry.ticks	body: AddLogEvent stores g_elapsedGameTicks; FormatLogbookEntry divides it by 6000 into month and year	time
+	field	NameRecord.gender	prior: pemf_notes.md:259, name record {int gender; int plural; string text}	field_0
+	field	NameRecord.plural	prior: pemf_notes.md:259	pressTimeMs
+4c9de0	data	g_pCurrentFont	body: DrawHudText stores its font argument there (0 -> g_pDefaultFont); the logbook sets it before MeasureText	INT_008c9de0
+4cabe8	data	g_pPauseMenu	guess: FUN_004b24a0 draws it with "@PAUSEMENU"; FUN_004b2760 polls it for menu input	PTR_008cabe8
+460b68	data	g_cityStats	body: indexed as CityStats[city] (xPosLo, yPosLo, type at +0x18); the facts have it as 4 bytes and CityLocTypes at +0x18	g_cityStats
+4dbd08	data	g_cityNames	body: indexed by city as stringp[]; GameGlobals.h declares one stringp	g_cityNames
+b06c0	proto	DrawHudText	body: a1 (eax) is a font pointer (0 = g_pDefaultFont), a2 is const char* text; header has both as int	DrawHudText
+109500	proto	MeasureText	body: a1 is a font pointer, a2 is const char* text; header has unsigned int	MeasureText
+b24a0	proto	FUN_004b24a0	body: a1 is the pause menu object pointer, header has int	FUN_004b24a0
+b2760	proto	FUN_004b2760	body: a1 is the pause menu object pointer (passed in edi), header has int; returns the menu input (1 click, 27, 32)	FUN_004b2760
+cddf0	proto	FUN_004cddf0	body: a4 and a5 are int* (width, height in/out), header has int; returns the texture DrawHudQuad draws	FUN_004cddf0

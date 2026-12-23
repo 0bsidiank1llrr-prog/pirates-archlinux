@@ -1,0 +1,133 @@
+# The tree-wide sweep that closes the source-quality pass's cross-directory leftovers (2026-11-13).
+# Same columns as shared.tsv: kind	old	new	owner	evidence	confidence
+# alias rows: a file-local copy of a shared id or constant; its declaration goes and its uses take the shared name.
+enumerator	QMB_ListOversized	QMB_LevelsOfDetail		the terrain cells' mesh type: room for every level of detail of FTerrainTriShape (checks/lanes/landscape.md)	likely
+enumerator	KPL_Unused5	KPL_Sneak		sneak/SneakAroundTown's SetUpSneakScene loads layout 5 (blank keys): the header's "nothing loads it" was wrong	sure
+enumerator	STORM_COUNT	MAX_STORMS		g_stormXMed / g_stormYMed's three storms; STORM_ is eStormLevel's prefix	sure
+alias	s_sneakKeypadLayout	KPL_Sneak		5	sure
+alias	s_merchantRole	SR_Merchant		ShipType::type 0	sure
+alias	MUSIC_DANCE_3_4	S2D_Dance34Normal		0x9f	sure
+alias	MUSIC_DANCE_4_4	S2D_Dance44Normal		0xa2	sure
+alias	SOUND_DANCE_INTRO	S2D_Dance_ConductBaton		0x8f	sure
+alias	SOUND_DAUGHTER_DELIGHTED	S2D_Dance_FemalePos1		0x96	sure
+alias	DANCE_MUSIC_TUNING	S2D_Dance_Tuning		142	sure
+alias	DANCE_MUSIC_OUTRO_GOOD	S2D_Dance_DanceOutroGood		144	sure
+alias	DANCE_MUSIC_OUTRO_FAIR	S2D_Dance_DanceOutroFair		145	sure
+alias	DANCE_MUSIC_OUTRO_POOR	S2D_Dance_DanceOutroPoor		146	sure
+alias	DUEL_SOUND_EXPLOSION	S3D_Duel_Explo		0x47	sure
+alias	DUEL_SOUND_PLAYER_SURRENDER	S3D_Duel_PSurrender		0x48	sure
+alias	DUEL_SOUND_PLAYER_TAUNT	S3D_Duel_PTaunt		0x49	sure
+alias	DUEL_SOUND_CLASH	S3D_Duel_Klink		0x4d	sure
+alias	DUEL_SOUND_THRUST_HIT	S3D_Duel_ThrustHit		0x4e	sure
+alias	DUEL_SOUND_PLAYER_VICTORY	S3D_Duel_PVictory		0x57	sure
+alias	DUEL_SOUND_SCREAM	S3D_Duel_Scream		0x5a	sure
+alias	DUEL_SOUND_ROPE_SWING	S3D_Duel_RopeSwing		0x5b	sure
+alias	DUEL_SOUND_PLAYER_HIT	S3D_Duel_PHitVoice		0x6a	sure
+alias	DUEL_SOUND_ARMOUR	S3D_Duel_Armour		0xaa	sure
+alias	DUEL_SOUND_VEST	S3D_Duel_Vest		0xab	sure
+alias	DUEL_SOUND2D_MUSIC	S2D_Duel_Music		0x73	sure
+alias	DUEL_SOUND2D_TAVERN_UPSTAIRS	S2D_Duel_TavDuelUpstairs		0x74	sure
+alias	DUEL_SOUND2D_TAVERN_ENEMY_FALLS	S2D_Duel_TavDuelEnemyFalls		0x75	sure
+alias	DUEL_SOUND2D_TAVERN_ENEMY_FALLS_ALT	S2D_Duel_TavDuelEnemyFallsAlt		0x76	sure
+alias	DUEL_SOUND2D_CHEER_PIRATES	S2D_Duel_CheerPirates		0x7a	sure
+alias	DUEL_SOUND2D_CHEER_SOLDIERS	S2D_Duel_CheerSoldiers		0x7b	sure
+alias	DUEL_SOUND2D_BOSS_MUSIC	S2D_Duel_BossDuelMusicNeutral		0x80	sure
+alias	DUEL_SOUND2D_SPLASH	S2D_Duel_DuelSplash		0x85	sure
+alias	SOUND_MAROONED_MUSIC	S2D_Generic_Marooned		0x3e	sure
+alias	SOUND_SHIP_BELL	S2D_Generic_ShipBell		0x39	sure
+alias	SOUND_JAIL_AMBIENCE	S2D_Generic_JailAmb		0x40	sure
+alias	SOUND_LOST_RELATIVE_FEMALE	S2D_Generic_LostRelativeFM		0x3b	sure
+alias	SOUND_FIND_TREASURE	S2D_Sailing_FindTreasure		0x62	sure
+alias	SOUND_HAVEN_MUSTACHE	S2D_Carib_HavenMustache		0x16	sure
+alias	SOUND_HAVEN_KNIFE	S2D_Carib_HavenKnife		0x17	sure
+alias	PLUNDER_MUSIC	S2D_Generic_Plunder		0x29	sure
+alias	DIVIDE_PLUNDER_MUSIC	S2D_Carib_DivPlunder		0x19	sure
+alias	MUSIC_WEDDING	S2D_Generic_Wedding		0x3d	sure
+alias	MUSIC_LOST_CITY	S2D_Generic_FindLostCity		0x3a	sure
+alias	TAVERN_MUSIC_TOWN	S2D_Carib_Town_Main_Music		7	sure
+alias	TAVERN_MUSIC_TAVERN	S2D_Carib_Town_Tavern_Music		8	sure
+alias	TAVERN_SOUND_CREW_ACCEPT	S2D_Tavern_Tav_CrewAccept		302	sure
+alias	TAVERN_SOUND_CREW_DECLINE	S2D_Tavern_Tav_CrewDecline		303	sure
+alias	TAVERN_SOUND_CREW_EXIT	S2D_Tavern_Tav_CrewExit		304	sure
+alias	TAVERN_SOUND_CREW_GREET	S2D_Tavern_Tav_CrewGreet		305	sure
+alias	TAVERN_MENU_SOUND_BACK	MNS_Back		3	sure
+alias	LEADER_SPEECH_CHIEF_TAKE_THIS	S2D_Carib_Chief_TakeThis		16	sure
+alias	LEADER_SPEECH_ABBOT_AMNESTY	S2D_Carib_Monk_Amnesty		19	sure
+alias	LEADER_SPEECH_CHIEF_SELLS	S2D_Carib_Chief_Sells		15	sure
+alias	LEADER_SPEECH_ABBOT_SELLS	S2D_Carib_Monk_Sells		20	sure
+alias	LEADER_SPEECH_CHIEF_BUY	S2D_Carib_Chief_Buy		17	sure
+alias	LEADER_SPEECH_ABBOT_BUY	S2D_Carib_Monk_Buy		21	sure
+alias	s_missionNewsSound	S2D_Generic_PriceUp		42	sure
+alias	s_villainSummaryHoverSound	S2D_Generic_IFMouseOver		0x36	sure
+alias	s_villainSummaryClickSound	S2D_Generic_IFButtonClick		0x35	sure
+alias	s_defeatedPirateSound	S2D_Sailing_BeatPirateSwish		0x6a	sure
+alias	s_treasureMapMusic	S2D_Generic_Plunder		0x29	sure
+alias	s_governorFameStingSound	S2D_Generic_FameSting		65	sure
+alias	s_governorMansionMusic	S2D_Carib_Town_GovMansion_Music		9	sure
+alias	s_governorTownMusic	S2D_Carib_Town_Main_Music		7	sure
+alias	s_tavernSoundMouseOver	S2D_Generic_IFMouseOver		54	sure
+alias	s_townHostileCannonSound	S2D_Sailing_ECannon		86	sure
+alias	s_townMusic	S2D_Carib_Town_Main_Music		7	sure
+alias	s_townShipBellSound	S2D_Generic_ShipBell		57	sure
+alias	s_tradeSoundClick	S2D_Generic_IFSelect		0x2d	sure
+alias	s_tradeSoundCoins	S2D_Generic_CoinLoop		0x42	sure
+alias	s_tradeSoundHighlight	S2D_Generic_IFMouseOver		0x36	sure
+alias	s_tradeSoundLastCoin	S2D_Generic_CoinsEnd		0x43	sure
+alias	s_tradeSoundRefused	S2D_Generic_IFError		0x38	sure
+alias	s_tradeMenuSoundBack	MNS_Back		3	sure
+alias	s_tradeMenuSoundClick	MNS_ButtonClick		4	sure
+alias	s_shipwrightSoundClick	MNS_ButtonClick		4	sure
+alias	s_shipwrightSoundHighlight	MNS_MouseOver		5	sure
+alias	s_shipwrightSoundRefused	MNS_Back		3: the refusal plays the Back sound, not MNS_Error	sure
+alias	s_signupUiSoundHighlight	UIS_MouseOver		4	sure
+alias	s_signupMenuSoundHighlight	MNS_MouseOver		5	sure
+alias	s_nameMenuSoundKey	MNS_Back		3: a typed key plays the Back sound	sure
+alias	s_nameMenuSoundErase	MNS_ButtonClick		4: an erased key plays the button click	sure
+alias	s_careerRejectSound	MNS_Back		3	sure
+alias	s_fleetButtonSound	MNS_Select		2	sure
+alias	s_fleetMoveSound	MNS_MouseOver		5	sure
+alias	s_hallClearSound	MNS_ButtonClick		4	sure
+alias	s_menuSoundSelect	MNS_Select		2	sure
+alias	s_retireRejectSound	MNS_Back		3	sure
+alias	s_poorTownMusicVariant	TOWN_MUSIC_POOR_COLONY		11 (audio/TownSounds.h)	sure
+alias	s_settlementMusicVariant	TOWN_MUSIC_SETTLEMENT		7 (audio/TownSounds.h)	sure
+alias	s_deliveryHiPerLo	HI_PER_LO		1000000	sure
+alias	s_missionHiPerLo	HI_PER_LO		1000000	sure
+alias	s_deliverySearchDistance	ANY_DISTANCE		9999, the city searches' no-limit	sure
+alias	s_missionSearchDistance	ANY_DISTANCE		9999	sure
+alias	s_treasureMapSearchDistance	ANY_DISTANCE		9999	sure
+alias	s_villainHideoutSearchDistance	ANY_DISTANCE		9999	sure
+alias	s_governorAnyDistance	ANY_DISTANCE		9999	sure
+alias	s_tavernAnyDistance	ANY_DISTANCE		9999	sure
+alias	s_gossipAnyDistance	ANY_DISTANCE		9999	sure
+alias	s_leaderAnyDistance	ANY_DISTANCE		9999	sure
+alias	s_sailingNearestCityRange	ANY_DISTANCE		9999	sure
+alias	s_homeCityRange	ANY_DISTANCE		9999	sure
+alias	s_cameraQuarterTurn	ANGLE_QUARTER_TURN		0x40000000	sure
+alias	s_dolphinQuarterTurn	ANGLE_QUARTER_TURN		0x40000000	sure
+alias	s_dolphinHalfTurn	ANGLE_HALF_TURN		0x80000000	sure
+alias	s_mapShipHalfTurn	ANGLE_HALF_TURN		0x80000000	sure
+alias	s_sailingFrameMs	FRAME_MS		31	sure
+alias	BACKDROP_WIDTH	DESIGN_WIDTH		1024: the full-screen backdrop	sure
+alias	BACKDROP_HEIGHT	DESIGN_HEIGHT		768	sure
+alias	PLUNDER_BACKDROP_WIDTH	DESIGN_WIDTH		1024	sure
+alias	PLUNDER_BACKDROP_HEIGHT	DESIGN_HEIGHT		768	sure
+alias	LEADER_BACKDROP_WIDTH	DESIGN_WIDTH		1024	sure
+alias	LEADER_BACKDROP_HEIGHT	DESIGN_HEIGHT		768	sure
+alias	s_villainSummaryBackgroundWidth	DESIGN_WIDTH		1024	sure
+alias	s_villainSummaryBackgroundHeight	DESIGN_HEIGHT		768	sure
+alias	s_titleScreenWidth	DESIGN_WIDTH		1024	sure
+alias	s_titleScreenHeight	DESIGN_HEIGHT		768	sure
+alias	s_tavernPromptDesignWidth	DESIGN_WIDTH		1024	sure
+alias	s_landscapeMapHeight	MAP_HEIGHT		293	sure
+alias	s_landscapeMapWidth	MAP_WIDTH		462	sure
+alias	s_chiefWeRaidSound	S2D_Carib_Chief_WeRaid		14	sure
+alias	s_monkFidgetSound	S2D_Carib_Monk_GenFidget		18	sure
+alias	s_monkAmnestySound	S2D_Carib_Monk_Amnesty		19	sure
+alias	s_havenTalkSound	S2D_Carib_HavenTalk		24	sure
+alias	s_townTavernMusic	S2D_Carib_Town_Tavern_Music		8	sure
+alias	s_townLeaderMusic	S2D_Carib_Town_GovMansion_Music		9	sure
+alias	s_townMerchantMusic	S2D_Carib_Town_Merchant_Music		10	sure
+alias	s_townShipwrightMusic	S2D_Carib_Town_Shipwright_Music		11	sure
+alias	s_careerPromotionSoundContext	SC_MansionGov		0x17 (audio/AudioDefines.h eSoundContext)	sure
+alias	s_retirePromotionSoundContext	SC_MansionGov		0x17	sure

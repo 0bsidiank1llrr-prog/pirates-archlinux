@@ -1,0 +1,4 @@
+?BeginLeaderScene@@YAXH_N@Z	86990	was FUN_00486990; returns SetCursor's (the wait cursor's end)
+?DrawLeaderSceneFrame@@YAX_NH@Z	87200	was FUN_00487200; bBackdropOnly in AL, timeMs in ECX
+?UpdateLeaderScene@@YAXH@Z	874e0	was FUN_004874e0
+?EndLeaderScene@@YAXXZ	87850	was FUN_00487850

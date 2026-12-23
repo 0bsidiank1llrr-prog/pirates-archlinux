@@ -1,0 +1,17 @@
+6b790	func	PassTime	body: ticks / 10 rounds of every non-fleet ship without a mission moving and g_worldRate / 50 (10) game ticks with OnNewMonth at month ends and two SpawnCareerShip calls a tick, under GF_PassingTime and g_bPassingTime; callers: dividing the plunder, prison, desert island, town visits	FUN_0046b790
+6b8d0	func	UpdateWorldShips	body: g_shipSightRange eases toward 600/800/1000 by the telescope, MoveShip for ships 1..255 (or g_onlyShipToMove), g_baseWorldRate and g_cameraZoomTarget from the nearest ship and land, "She's flying @NATIONALITY colors."	FUN_0046b8d0
+325740	data	g_onlyShipToMove	UpdateWorldShips moves only this ship unless it is -1	INT_00725740
+325680	data	g_departureCity	set to -1 while g_nearestTownDistance > 100; not read here	INT_00725680
+4ca9c4	data	g_colorsMessageDelay	the colours message waits for 0 and sets it to 40	INT_008ca9c4
+6baa0	func	LoadLocationModels	body: g_landmarkModels' place / landmark models, g_cityModels (nav_<n>_small/set/scat, nav_puerto_<n>), fort_corner1, flag_no_billboard, Flag_Sp..Flag_Pi; called by the effect model loader (u016)	FUN_0046baa0
+6c5d0	func	MarkRandomMission	body: shuffled cities; a CT_JesuitMission of nation rand() % 4, else a random one, else the first port; flags |= 0x10000000	FUN_0046c5d0
+6c720	func	MarkRandomSettlement	body: as MarkRandomMission for CT_Settlement; flags |= 0x20000000	FUN_0046c720
+6c870	func	TakeLocationName	body: list in EDI, index in ECX; the next name of g_locationNames[list * 20 ..] not marked in g_locationNamesUsed[list], marked	FUN_0046c870
+6c8d0	func	InitializeWorld	body: resets the map data (piratemap*.dta, or made from the landscape and written), cities, map quests, old event log, game flags; unless the argument is set places the cities of the era and generates the minor places and map features; then the flag clones and the ship models' numbered nodes	FUN_0046c8d0
+460b40	data	g_flagModels	body: Flag_Sp.nif .. Flag_Pi.nif by nation (LoadLocationModels); cloned by InitializeWorld	FlagMeshProto
+460b54	data	g_flagModelClones	body: g_flagModels[n]->Clone(true), parent the interface root (InitializeWorld)	FlagMeshLive
+38ffd8	data	g_landDirsMap	body: ProbeLand's bits per map cell (InitializeWorld), piratemap8.dta	g_landDirsMap
+325744	data	g_unusedGeneratorLimit0	body: -1 until InitializeWorld's place generator sets it to 36 (and the next two to 43, 10); never read there	INT_00725744
+476be8	data	g_unusedGeneratorLimit1	as g_unusedGeneratorLimit0	INT_00876be8
+476be4	data	g_unusedGeneratorLimit2	as g_unusedGeneratorLimit0	INT_00876be4
+4ee1f0	data	s_mapDataFile	body: the _open handle of each map data file InitializeWorld writes	INT_008ee1f0

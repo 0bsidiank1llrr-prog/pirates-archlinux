@@ -1,0 +1,24 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0SceneModel@@QAE@PAVNiNode@@PBDHHHHIHHHHI@Z	baa30	match	vtable	NiRefObject SceneModel	PTR_FUN_006fd14c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0SceneModelAnimation@@QAE@ABV0@PAVNiAVObject@@@Z	ba190	match	vtable	NiRefObject SceneModelAnimation	PTR_FUN_0070d0a8	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0SceneModelAnimation@@QAE@PAVNiControllerSequence@@PAVNiAVObject@@@Z	b9f20	open	vtable	NiRefObject SceneModelAnimation	PTR_FUN_0070d0a8 PTR_FUN_0070d138	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0SceneModelAnimation@@QAE@PAVNiControllerSequence@@PAVNiAVObject@@@Z	b9f20	open	small			low	0 13/18 (comparedx7,pushed,storedx5 | comparedx10,storedx8); -4(pushed): via ??0?$NiTArray
+??0SceneModelName@@QAE@PBD@Z	c3150	match	vtable	NiRefObject SceneModelName	PTR_FUN_0070d02c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1SceneModel@@UAE@XZ	baef0	match	vtable	NiRefObject SceneModel	PTR_FUN_006fd148 PTR_FUN_006fd14c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1SceneModelAnimation@@UAE@XZ	ba2c0	match	vtable	NiRefObject SceneModelAnimation	PTR_FUN_006fd148 PTR_FUN_0070d0a8	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_GSceneModelName@@UAEPAXI@Z	c31a0	match	vtable	NiRefObject SceneModelName	PTR_FUN_006fd148 PTR_FUN_0070d02c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?ApplyLoadFlags@SceneModel@@QAEXXZ	badc0	match	small			low	1 2/1 (pushedx2 | pushed)
+?ApplyLoadFlags@SceneModel@@QAEXXZ	badc0	match	args			low	constant on one side only: FUN_004b0a90#0 ours(*, 1) orig(*, *)
+?Clone@SceneModel@@QAEPAV1@_N@Z	bb500	open	vtable		PTR_FUN_006fd14c	low	also stored by FUN_004ba190
+?Clone@SceneModel@@QAEPAV1@_N@Z	bb500	open	vtable	NiRefObject SceneModel		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Clone@SceneModel@@QAEPAV1@_N@Z	bb500	open	small			low	0 12/21 (comparedx7,storedx5 | comparedx15,storedx6)
+?FindTargets@SceneModelAnimation@@QAEXXZ	ba350	match	vtable	?$NiTArray@PAVNiObjectNET@@	PTR_FUN_0070d024	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?GetAnimationKeyTimeMs@SceneModel@@QAEHHPBD@Z	bc160	match	float			low	counts ours/original: 1000 2/3
+?LoadTextKeyEffects@@YAXPAVNiTextKeyExtraData@@@Z	b9840	match	vtable	NiRefObject SceneModel	PTR_FUN_006fd14c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?PlayTextKeyEffect@@YAXPADPAVNiAVObject@@@Z	b9c20	match	args			low	constant on one side only: ftol2#1 ours(100, 0xffffffff) orig(); ftol2#0 ours(100, 0xffffffff) orig(); FUN_004ab290#0 ours(*, *, *, 0, 0, 0, 0, 0, 0, 100, *) orig(*, *, 0, 0, 0, 0, 0, 0, 100, *, 100, 0xffffffff); FUN_004ab380#0 ours(*, *, *) orig(*, *, *, *, *, *, *, *, 100, 0xffffffff)
+?Register@SceneModel@@QAEXXZ	baca0	inlined	small			low	-0(comparedx2): via SetAt
+?ReleaseSceneModels@@YAXXZ	bb2d0	match	small			low	0 10/15 (comparedx8,storedx2 | comparedx11,storedx4)
+?ReleaseSceneModels@@YAXXZ	bb2d0	match	order	FUN_004baf50 ind+0 ind+0 ind+8	ind+0 FUN_004baf50 ind+0 ind+8	low	same callees, another order from call 2
+?Reset@SceneModel@@QAEXPAVNiNode@@@Z	baae0	match	vtable	?$NiTArray@PAVNiAVObject@@ ?$NiTArray@PAVNiDynamicEffect@@	PTR_FUN_0070d028 PTR_FUN_0070d13c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Unload@SceneModel@@QAEXXZ	baf50	match	small			low	0 28/17 (comparedx19,pushed,storedx8 | comparedx8,pushed,storedx8)
+?UpdateSceneModels@@YAXXZ	bb3e0	match	small			low	0 14/5 (comparedx11,storedx3 | comparedx4,stored)

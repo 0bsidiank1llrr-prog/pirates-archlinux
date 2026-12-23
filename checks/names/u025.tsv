@@ -1,0 +1,4 @@
+#rva	kind	name	evidence	old name
+3cde0	func	ShowLogScreen	body: the pause menu's log page (page 4): the shown g_eventLog entries scrolled by "LogScroller", the pleased nations' flags beside them with "Gained Fame" / "@NATIONALITY Happy" tooltips, the "International Relations" column; backdrop 0 forwards to ShowLogbookPage (ShowMap's use)	FUN_0043cde0
+32553c	data	s_logScroll	body: the page's scroll offset in screen units; 0 at entry, -32 when everything fits, -1 on leaving; only this function uses it	DAT_0072553c
+4ca988	data	s_logScrolledByKey	body: set by the arrow keys, cleared each frame after the scrollbar is moved to the offset; only this function uses it	DAT_008ca988

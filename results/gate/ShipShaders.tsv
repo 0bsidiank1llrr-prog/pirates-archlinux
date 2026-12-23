@@ -1,0 +1,133 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiPointer@VNiAVObject@@@@QAE@PAVNiAVObject@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VNiProperty@@@@QAE@PAVNiProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiRenderedTexture@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VNiRenderedTexture@@@@QAE@PAVNiRenderedTexture@@@Z		unclaimed						
+??0D3DXMATRIX@@QAE@MMMMMMMMMMMMMMMM@Z		unclaimed						
+??0D3DXMATRIX@@QAE@XZ		unclaimed						
+??0EnvironmentMapShaderChoice@@QAE@XZ	d4720	match	0.737	41/35				
+??0FormatPrefs@NiTexture@@QAE@XZ		unclaimed						
+??0NiColor@@QAE@MMM@Z		unclaimed						
+??0NiProperty@@QAE@XZ		unclaimed						
+??0NiStencilProperty@@QAE@XZ		unclaimed						
+??0OceanWaterShaderChoice@@QAE@XZ	d48e0	match	0.472	38/34				
+??0PiratesScreenShot@@QAE@XZ	d5860	match	0.605	22/21				
+??0SailShaderChoice@@QAE@XZ	d4950	match	0.737	41/35				
+??0ScreenShot@@QAE@XZ		unclaimed						
+??0ShaderChoice@@QAE@XZ		unclaimed						
+??0ShaderMap@NiTexturingProperty@@QAE@PAVNiTexture@@IW4ClampMode@1@W4FilterMode@1@I@Z		unclaimed						
+??0ShipHullShaderChoice@@QAE@XZ	d4890	open	0.415	28/25		-0x70dfe4		
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiRenderedTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1NiProperty@@UAE@XZ		unclaimed						
+??1ScreenShot@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiCamera@@@@QAEAAV0@PAVNiCamera@@@Z		unclaimed						
+??4?$NiPointer@VNiNode@@@@QAEAAV0@PAVNiNode@@@Z		unclaimed						
+??4?$NiPointer@VNiProperty@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiRenderedTexture@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiRenderedTexture@@@@QAEAAV0@PAVNiRenderedTexture@@@Z		unclaimed						
+??4?$NiPointer@VNiRenderer@@@@QAEAAV0@PAVNiRenderer@@@Z		unclaimed						
+??8?$NiPointer@VNiRenderedTexture@@@@QBE_NPAVNiRenderedTexture@@@Z		unclaimed						
+??9?$NiPointer@VNiAVObject@@@@QBE_NPAVNiAVObject@@@Z		unclaimed						
+??9?$NiPointer@VNiDX9Renderer@@@@QBE_NPAVNiDX9Renderer@@@Z		unclaimed						
+??9?$NiPointer@VNiNode@@@@QBE_NPAVNiNode@@@Z		unclaimed						
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??B?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??B?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??B?$NiPointer@VNiRenderedTexture@@@@QBEPAVNiRenderedTexture@@XZ		unclaimed						
+??B?$NiPointer@VNiShader@@@@QBEPAVNiShader@@XZ		unclaimed						
+??C?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??C?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??C?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??C?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??DD3DXMATRIX@@QBE?AU0@ABU0@@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_GNiProperty@@UAEPAXI@Z		unclaimed						
+??_GNiStencilProperty@@UAEPAXI@Z		unclaimed						
+??_GShaderMap@NiTexturingProperty@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QAEXABV?$NiPointer@VNiProperty@@@@@Z		unclaimed						
+?AddNodeHead@?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@IAEXPAV?$NiTListItem@V?$NiPointer@VNiProperty@@@@@@@Z		unclaimed						
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?AnimateCamera@@YAXPAVNiCamera@@M@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Attach@ShaderChoice@@UAE_NPAVNiGeometry@@I@Z	d4790	match	0.769	13/13				
+?AttachAll@ShaderChoice@@UAE_NPAVNiAVObject@@I@Z	d47c0	match	0.769	13/13				
+?AttachProperty@NiAVObject@@QAEXPAVNiProperty@@@Z		unclaimed						
+?Capacity@?$BasicString@D@@QBEHXZ		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?CreateCamera@Reflection@@QAEXXZ	d4f10	match	0.865	75/73				
+?CreateReflectionTexture@@YA?AV?$NiPointer@VNiRenderedTexture@@@@XZ	d51c0	identical	1.000	60/60				
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?Detach@ShaderChoice@@UAE_NPAVNiGeometry@@I@Z	d47f0	identical	1.000	50/50				
+?DetachAll@ShaderChoice@@UAE_NPAVNiAVObject@@I@Z	d4870	identical	1.000	9/9				
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?FlipCulling@Reflection@@QAEXPAVNiAVObject@@@Z	d5480	open	0.552	76/98	-AddHead +DynamicCast +AttachProperty +FUN_004d5480			unexplained: +FUN_004d5480
+?Get@Renderer@@SAPAV1@XZ		unclaimed						
+?GetArrayCount@NiNode@@QBEIXZ		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEABV?$NiPointer@VNiAVObject@@@@I@Z		unclaimed						
+?GetAt@NiNode@@QBEPAVNiAVObject@@I@Z		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetD3DDevice@@YAPAUIDirect3DDevice9@@XZ		unclaimed						
+?GetD3DDevice@NiDX9Renderer@@QAEPAUIDirect3DDevice9@@XZ		unclaimed						
+?GetDrawMode@NiStencilProperty@@QBE?AW4DrawMode@1@XZ		unclaimed						
+?GetEntry@NiMatrix3@@QBEMII@Z		unclaimed						
+?GetPixels@NiPixelData@@QAEPAEI@Z		unclaimed						
+?GetRTTI@NiProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiStencilProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetReflectionMatrix@Reflection@@QAEXPAUD3DXMATRIX@@@Z	d5590	match	0.536	123/116				
+?GetRenderer@NiRenderer@@SAPAV1@XZ		unclaimed						
+?GetRotate@NiAVObject@@QBEABVNiMatrix3@@XZ		unclaimed						
+?GetShader@NiGeometry@@QBEPAVNiShader@@XZ		unclaimed						
+?GetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEIXZ		unclaimed						
+?GetTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetViewFrustum@NiCamera@@QBEABVNiFrustum@@XZ		unclaimed						
+?GetWorldRotate@NiAVObject@@QBEABVNiMatrix3@@XZ		unclaimed						
+?GetWorldTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?Init@Reflection@@QAEXPAVNiAVObject@@PAVNiCamera@@@Z	d4eb0	match	0.597	39/38		~-0x4 ~+0x8		
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?IsKindOf@NiObject@@SA_NPBVNiRTTI@@PBV1@@Z		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?MirrorScene@Reflection@@QAEXXZ	d5330	match	0.742	111/110		~-0x4		
+?PopScreenState@@YAXXZ		unclaimed						
+?PrepareFrame@PiratesScreenShot@@UAE_NXZ	d58b0	match	0.844	22/23				
+?PrepareFrame@ScreenShot@@UAE_NXZ		unclaimed						
+?PushScreenState@@YAXH@Z		unclaimed						
+?Release@Reflection@@QAEXXZ	d4e60	match	0.949	31/28				
+?Render@Reflection@@QAEXPAVNiAVObject@@@Z	d4fe0	inlined	0.513	124/145	+FUN_004ff4c0	~-0x7		
+?Save@ScreenShot@@UAE_NPBD@Z	1023e0	match	0.647	50/52				
+?SetDrawMode@NiStencilProperty@@QAEXW4DrawMode@1@@Z		unclaimed						
+?SetEntry@NiMatrix3@@QAEXIIM@Z		unclaimed						
+?SetName@ScreenShot@@QAEXV?$BasicString@D@@@Z	1022c0	match	0.568	37/37				
+?SetRenderer@NiCamera@@QAEXPAVNiRenderer@@@Z		unclaimed						
+?SetRotate@NiAVObject@@QAEXABVNiMatrix3@@@Z		unclaimed						
+?SetScene@NiCamera@@QAEXPAVNiNode@@@Z		unclaimed						
+?SetTranslate@NiAVObject@@QAEXABVNiPoint3@@@Z		unclaimed						
+?SetUpSurface@Reflection@@QAEXPAVNiAVObject@@@Z	d5270	match	0.913	76/73				
+?Take@ScreenShot@@UAE_NXZ	102320	open	0.544	76/71		+0xfffffff8		
+?Type@NiStencilProperty@@UAEHXZ		unclaimed						
+?Unlock@?$BasicString@D@@QAEXXZ		unclaimed						
+?WriteTgaFile@@YAHPBDGGEPBX@Z	120ef0	match	0.359	60/57		~-0xc ~+0x7		
+?WriteTgaHeader@@YAHPAU_iobuf@@PBUTgaHeader@@@Z	120fa0	match	0.659	85/85				

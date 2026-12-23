@@ -1,0 +1,23 @@
+cff30	func	?CreateFontFiles@@YAXXZ	body: one FFont, CreateFromImage of the six text fonts and the menu font with save; strings "capt kidd 30pt.tga" ... "PiratesXMenuFontGold3.tga"	FUN_004cff30
+d02e0	func	?ParseColorText@@YAXPADPAVNiColor@@@Z	body: atof of the three comma-separated parts, times 1/255; callers the lighting ini (d0340) and LandscapeConfig	FUN_004d02e0
+30e6e8	data	s_textFontCharacters	CreateFontFiles: the character list of the six text fonts (186 characters from !)	DAT_0070e6e8
+30e5e0	data	s_menuFontCharacters	CreateFontFiles: the menu font's list (98 characters from !)	DAT_0070e5e0
+d0080	func	?CreateSceneLights@@YAXXZ	body: new NiAmbientLight (0x110) and NiDirectionalLight (0x11c) into 4c97c4 / 4c97c0, each AttachAffectedNode of 4e9fe8 / 4ea008 / 4ea00c, the directional turned Z(0) * Y(-pi/4), both attached to 4e9fe8	FUN_004d0080
+d0340	func	?LoadNavLights@@YAXPBD@Z	strings "NavLights", "AmbientLightColor", "DirectionalLight*Color", "DirectionalLightTilt" / "Rotate", "*Dimmer"; its caller passes "Landscape.ini"	FUN_004d0340
+d05f0	func	?SetTrilinearFiltering@@YAX_N@Z	body: GetD3DFilterMode(FILTER_TRILERP), then the mapping set to {LINEAR, LINEAR, on ? LINEAR : NONE}; stores g_bTrilinearFiltering; caller LoadConfigFile	FUN_004d05f0
+d0650	func	?SwitchNearestLights@@YAXPBVNiPoint3@@@Z	body: the scene root's NiLight effects sorted by squared distance from the point (directional 0) into a list; the first eight non-ambient with dimmer > 0 switched on, ambient ones on when dimmer > 0, the rest off	FUN_004d0650
+d0880	func	??_G?$NiTPointerList@PAULightDistance@@@@UAEPAXI@Z	engine template: slot 0 of vtable 30e058 (the list of d0650), d4580 then delete	FUN_004d0880
+d4580	func	??1?$NiTPointerList@PAULightDistance@@@@UAE@XZ	engine template: the list destructor d0650 and d0880 call (vtable 30e058 -> 30e04c)	FUN_004d4580
+d08a0	func	?UpdateWaterReflections@@YAXXZ	body: Water::AddReflectedObject / Update / RemoveReflectedObject around g_pWater->m_detail > 1 / > 2, then the nodes re-attached to the scene root	FUN_004d08a0
+d0ab0	func	?DrawSceneModelLayer@@YAXH_N@Z	body: each child of 4e9ff8 looked up in g_sceneModelsByRoot, m_parts[layer] displayed when IsBoundVisible; layer 0 split by m_opacity < 0.35 and ShowRopes by distance 4000	FUN_004d0ab0
+d0cd0	func	?RenderFrame@@YAX_NMPBVNiPoint3@@@Z	body: the frame (input clock, gamepads, updates, d1240, NiCamera::SwapBuffers, screen flash); 45 callers	FUN_004d0cd0
+d1130	func	?ClearHudNodes@@YAX_N@Z	body: DetachChildAt(0) of 4ea008 and a new NiNode attached, every child of 4ea004 / 4ea00c detached, UpdateSceneModels when the argument is set	FUN_004d1130
+d1240	func	?DrawScene@@YAXXZ	body: the world camera's passes between BeginPaint / EndPaint by g_screenId bits, the interface camera, FInterface::Render	FUN_004d1240
+dae80	func	?RegisterObject@FDecalTextureAccumulator@@UAE_NPAVNiGeometry@@@Z	vtable 30dfa0 slot 15 (RegisterObject); NiTextureAccumulator::InsertObject keyed on base + decal texture	FUN_004dae80
+4ee1f4	data	?s_cursorHider@?1??RenderFrame@@YAX_NMPBVNiPoint3@@@Z@4VCursorHider@@A	RenderFrame's local static: the ShowCursor(FALSE) count	INT_008ee1f4
+4ee1f8	data	?$S1@?1??RenderFrame@@YAX_NMPBVNiPoint3@@@Z@4IA	its guard (cl numbers the guard per file: it was $S3 before an edit elsewhere in the file)	INT_008ee1f8
+4ed5bd	data	s_bLastFrameKeptHud	RenderFrame stores its first argument here at the end and reads it before UpdateSceneModels	CHAR_00h_008ed5bd
+14b8c0	func	??0NiTextureAccumulator@@QAE@XZ	engine: NiTextureAccumulator constructor (d1240 builds two)	NiTextureAccumulator::NiTextureAccumulator
+1bf9e0	func	?SetD3DFilterMode@@YAXW4FilterMode@NiTexturingProperty@@ABVFilterSettings@NiDX9Renderer@@@Z	engine (Firaxis addition, not in the SDK): stores 12 bytes into ms_akD3DFilterMapping[mode] (728d08); render/EngineExtras.h	FUN_005bf9e0
+144d00	func	??0NiAmbientLight@@QAE@XZ	engine: NiAmbientLight constructor (d0080: new 0x110)	FUN_00544d00
+144ba0	func	??0NiDirectionalLight@@QAE@XZ	engine: NiDirectionalLight constructor (d0080: new 0x11c)	NiDirectionalLight::NiDirectionalLight

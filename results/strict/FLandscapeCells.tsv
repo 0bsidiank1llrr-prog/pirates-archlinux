@@ -1,0 +1,55 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0BlendTextureCell@@QAE@PAVFLandscape@@IIII@Z	11f090	match	vtable	?$NiTArray@PAUBlendTextureLayer@@ ?$NiTArray@PAVBlendLayerBuilder@@	PTR_FUN_00712964 PTR_FUN_00712968	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0FLandscapeCell@@QAE@PAVFLandscape@@IIII@Z	118960	match	vtable	FLandscapeCell	PTR_FUN_00711fbc	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0LandscapeSurfaceTypeMap@@QAE@PBD@Z	11a830	match	vtable		PTR_FUN_00712730	low	also stored by FUN_0051a7e0
+??0LandscapeSurfaceTypeMap@@QAE@PBD@Z	11a830	match	vtable		PTR_FUN_0071274c	low	also stored by FUN_0051a7e0
+??0LandscapeSurfaceTypeMap@@QAE@PBD@Z	11a830	match	vtable	?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@ ?$NiTPointerMap@IPAULandscapeSurfaceTypes@@ LandscapeSurfaceTypeMap		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0LandscapeSurfaceTypeMap@@QAE@XZ	11a7e0	match	vtable	?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@ LandscapeSurfaceTypeMap	PTR_FUN_00712730 PTR_FUN_0071274c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0ShaderCell@@QAE@PAVFLandscape@@IIII@Z	11ccf0	match	vtable	?$NiTArray@PAM	PTR_FUN_00712844	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0ShaderCellBuilder@@QAE@IIPAV?$NiTArray@PAM@@PAV?$NiTMap@EG@@PBIH@Z	11c440	match	vtable	ShaderCellBuilder	PTR_FUN_0071289c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0VertexChannelCell@@QAE@PAVFLandscape@@IIII@Z	1252c0	match	vtable	?$NiTArray@PAUCellMeshCacheEntry@@	PTR_FUN_00712d5c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1BlendTextureCell@@UAE@XZ	11f160	inlined+	vtable	?$NiTArray@PAUBlendTextureLayer@@ ?$NiTArray@PAVBlendLayerBuilder@@ FLandscapeCell	PTR_FUN_00711fbc PTR_FUN_00712964 PTR_FUN_00712968	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1BlendTextureCell@@UAE@XZ	11f160	inlined+	small			low	0 18/2 (comparedx13,pushedx2,storedx3 | comparedx2); +28(pushed): ours inlines SetBaseTexture
+??1BlendTextureCell@@UAE@XZ	11f160	inlined+	args			low	constant on one side only: SetMultiTexture#0 ours(0) orig(*)
+??1FixedFunctionCell@@UAE@XZ	11aef0	match	vtable	?$NiTArray@PAVCellLayerBuilder@@ FLandscapeCell FixedFunctionCell	PTR_FUN_00711fbc PTR_FUN_00712788 PTR_FUN_00712790	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1ShaderCell@@UAE@XZ	11cd90	match	vtable	?$NiTArray@PAM FLandscapeCell	PTR_FUN_00711fbc PTR_FUN_00712844	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_GFLandscapeCell@@UAEPAXI@Z	1253c0	identical	vtable	FLandscapeCell	PTR_FUN_00711fbc	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?AddLayerToBatches@FLandscapeCell@@QAEXPBUCellLayerGeometry@@@Z	11bd20	match	vtable	?$NiTArray@V?$NiPointer@VNiGeometry@@@@	PTR_FUN_00712780	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?AddQuads@ShaderCellBuilder@@QAEXXZ	11cb70	match	small			low	4 2/1 (comparedx2 | compared)
+?AddToBatches@ShaderCell@@UAEXPBUCellLayerGeometry@@@Z	11d720	inlined	vtable	?$NiTArray@V?$NiPointer@VNiGeometry@@@@	PTR_FUN_00712780	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?AddToBatches@ShaderCell@@UAEXPBUCellLayerGeometry@@@Z	11d720	inlined	small			low	0 32/5 (comparedx27,storedx5 | comparedx4,stored)
+?AddToBatches@VertexChannelCell@@UAEXPBUCellLayerGeometry@@@Z	126940	inlined	vtable	?$NiTArray@V?$NiPointer@VNiGeometry@@@@	PTR_FUN_00712780	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?AddToBatches@VertexChannelCell@@UAEXPBUCellLayerGeometry@@@Z	126940	inlined	small			low	0 32/5 (comparedx27,storedx5 | comparedx4,stored)
+?Build@FixedFunctionCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11af70	inlined	vtable		PTR_FUN_0071169c	low	also stored by FUN_0050bef0
+?Build@FixedFunctionCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11af70	inlined	vtable	CellLayerBuilder	PTR_FUN_00712784	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Build@FixedFunctionCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11af70	inlined	small			low	0 13/21 (comparedx9,storedx4 | comparedx13,storedx8)
+?Build@ShaderCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11ce10	match	vtable		PTR_FUN_0071289c	low	also stored by FUN_0051c440
+?BuildLayers@ShaderCell@@UAEXAAV?$NiTArray@PAM@@AAV?$NiTMap@EG@@@Z	11d410	match	small			low	0 4/5 (comparedx3,pushed | comparedx4,pushed)
+?BuildLayers@VertexChannelCell@@UAEXPBIPAIAAV?$NiTArray@PAM@@AAV?$NiTMap@EG@@@Z	1265a0	match	small		3(compared)	medium	
+?BuildLayers@VertexChannelCell@@UAEXPBIPAIAAV?$NiTArray@PAM@@AAV?$NiTMap@EG@@@Z	1265a0	match	small			low	0 13/6 (comparedx7,storedx6 | comparedx6)
+?Create@BlendLayerBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11fd80	identical	vtable	ShaderMap@NiTexturingProperty	PTR_FUN_0070d038	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Create@CellLayerBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11ac80	match	small			low	0 16/18 (comparedx11,pushed,regarg,storedx3 | comparedx13,pushed,regarg,storedx3)
+?Create@ShaderCellBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11c490	match	vtable	ShaderMap@NiTexturingProperty	PTR_FUN_0070d038	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Create@ShaderCellBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11c490	match	params	arg1 arg2	arg1 arg0	medium	our parameters 1 and 2 are used as the original uses its 1 and 0: swapped (1.50 against 0.50)
+?CreateGeometry@BlendTextureCell@@UAEHPAV?$NiPointer@VNiTexturingProperty@@@@PBEPBI@Z	11f330	match	vtable	ShaderMap@NiTexturingProperty	PTR_FUN_0070d038	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreateGeometry@FixedFunctionCell@@UAEHPAV?$NiPointer@VNiTexturingProperty@@@@PBEPBI@Z	11b2b0	inlined	float			low	-0.995: via HasUnscaledTexCoords; -1.005: via HasUnscaledTexCoords
+?CreateGeometry@ShaderCell@@UAEPAVNiGeometry@@PAV?$NiPointer@VNiTexturingProperty@@@@@Z	11cf40	match	small			low	0 11/12 (comparedx6,pushed,storedx4 | comparedx7,pushed,storedx4)
+?CreateGeometry@VertexChannelCell@@UAEPAVNiGeometry@@PAV?$NiPointer@VNiTexturingProperty@@@@@Z	125590	match	vtable	?$NiTArray@PAM ShaderMap@NiTexturingProperty	PTR_FUN_0070d038 PTR_FUN_00712d60	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreateGeometry@VertexChannelCell@@UAEPAVNiGeometry@@PAV?$NiPointer@VNiTexturingProperty@@@@@Z	125590	match	vtable			low	counts ours/original: PTR_FUN_00712828 2/3
+?CreateGeometry@VertexChannelCell@@UAEPAVNiGeometry@@PAV?$NiPointer@VNiTexturingProperty@@@@@Z	125590	match	small			low	0 25/28 (comparedx15,pushedx7,storedx3 | comparedx17,pushedx6,regarg,storedx4)
+?CreateLayers@BlendTextureCell@@UAEHGG@Z	11f6e0	match	vtable	BlendLayerBuilder	PTR_FUN_007129b4	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreateLayers@FixedFunctionCell@@UAEHGG@Z	11b4b0	match	vtable	CellLayerBuilder	PTR_FUN_00712784	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?DestroyLandscapeCellGlobals@@YAXXZ	118d30	inlined	small			low	0 3/16 (comparedx3 | comparedx12,storedx4)
+?FillIndices@VertexChannelCell@@UAEXPAG_N@Z	125f50	open	small			low	0 10/11 (comparedx4,storedx6 | comparedx5,storedx6)
+?FillTexCoords@BlendTextureCell@@UAEXPAVNiPoint2@@M@Z	11f880	inlined	float			low	-0.995: via HasUnscaledTexCoords; -1.005: via HasUnscaledTexCoords
+?FillTexCoords@FixedFunctionCell@@UAEXPAVNiPoint2@@@Z	11b880	inlined	float			low	-0.995: via HasUnscaledTexCoords; -1.005: via HasUnscaledTexCoords
+?FillVertices@FixedFunctionCell@@UAEXPAVNiPoint3@@@Z	11b780	inlined	float		4294967296	medium	an unsigned to float conversion on one side only: check the signedness of the operand
+?FillVertices@ShaderCell@@UAEXPAVNiPoint3@@@Z	11d190	inlined	float		4294967296	medium	an unsigned to float conversion on one side only: check the signedness of the operand
+?GetBlendTextureRenderMode@@YAPAVLandscapeRenderMode@@XZ	113e60	identical	vtable	BlendTextureRenderMode	PTR_FUN_00711864	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?GetDominantType@BlendTextureCell@@QAEEI@Z	11f580	match	small		0(compared)	medium	
+?GetVertexChannelRenderMode@@YAPAVLandscapeRenderMode@@XZ	113ed0	identical	vtable	VertexChannelRenderMode	PTR_FUN_0071185c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Load@LandscapeSurfaceTypeMap@@QAEHPBD@Z	11a960	open	vtable		stream	low	also stored by FUN_00412d10
+?Load@LandscapeSurfaceTypeMap@@QAEHPBD@Z	11a960	open	vtable	FileStream		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Load@LandscapeSurfaceTypeMap@@QAEHPBD@Z	11a960	open	small			low	0 3/8 (compared,pushedx2 | comparedx5,pushedx3); 4 2/4 (pushedx2 | pushedx2,regargx2); 5 3/4 (compared,pushedx2 | compared,pushedx2,regarg)
+?RemoveLayersFromBatches@FLandscapeCell@@QAEXXZ	11be10	inlined	small			low	0 4/2 (comparedx4 | comparedx2)
+?SetLayerShadows@FLandscapeCell@@QAEXPAVLandscapeShadowMap@@@Z	11b0d0	inlined	small			low	1 2/3 (pushedx4 | pushedx6)

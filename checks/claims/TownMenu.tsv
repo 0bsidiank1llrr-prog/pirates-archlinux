@@ -1,0 +1,11 @@
+?WillCityTradeWithPlayer@@YA_NH@Z	fe00
+?CanCityBuyPlayerGoods@@YA_NH@Z	fe90
+?VisitMerchant@@YAXH@Z	ff40
+?VisitShipwright@@YAXH@Z	10180
+?DivideLoot@@YA_NXZ	102a0
+?BuildTownCardScene@@YAXH@Z	108a0
+?DrawTownCardScene@@YAXXZ	10a90
+?PrepareTownCard@@YAXHPAV?$BasicString@D@@@Z	10bf0
+?ShowTownCard@@YAHHHH@Z	10c50	was ShowMessage
+?VisitTown@@YA_NH@Z	10d30
+?PushTownScreenState@@YAXXZ	12710

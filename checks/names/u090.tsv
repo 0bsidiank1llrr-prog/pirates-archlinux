@@ -1,0 +1,71 @@
+#rva	kind	name	evidence	old name
+c7fd0	func	?GetScrollLine@Pedia@@QAEHXZ	body: the scrollbar's step (103840) as a fraction of the scroll range, times half the range; 0 without a scrollbar	FUN_004c7fd0
+c8070	func	?SetUpPictureCamera@Pedia@@QAEXXZ	body: saves the main camera's near / far (4c95dc / 4c95d8), new camera (ff360, fov 45) into +0x78, frustum from the window, pushed as the current camera (ae390)	FUN_004c8070
+c82b0	func	?AddScrollbar@Pedia@@QAEXXZ	body: new FxScrollbar "Scrollbar" into +0xd30 when the scroll range is positive, added to the pause menu's widgets and attached	FUN_004c82b0
+c8440	func	?RemoveScrollbar@Pedia@@QAEXXZ	body: removes +0xd30 from the widgets, detaches and releases it	FUN_004c8440
+c84b0	func	?PlacePicture@Pedia@@QAEXXZ	body: sets the picture's top (+0xd40) from the scrollbar for a model, else from GetScrollLine	FUN_004c84b0
+c8580	func	?AddNavigationButtons@Pedia@@QAEXXZ	strings "BackButton", "ForwardButton", "IndexButton", "LeftButton", "RightButton" (pause menu buttons 15..19), click regions 0..4	FUN_004c8580
+c8a10	func	?RemoveNavigationButtons@@YAXXZ	body: RemoveClickRegion 0..4, the pause menu's b1940 for buttons 15..19	FUN_004c8a10
+c8aa0	func	?LayOutText@Pedia@@QAEXV?$BasicString@D@@@Z	body: word wrap of the article text by measured width (542, less beside the picture) into the NiTArray at +0xdcc; the count to +0xde4	FUN_004c8aa0
+c8fc0	func	?ReadPicture@Pedia@@QAEXABV?$BasicString@D@@PAH1@Z	body: "#file, n, n, ..." from the article text into +0xd38 (kind) and the PediaPicture at +0xd3c; makes the SceneModel at +0xd34	FUN_004c8fc0
+c9560	func	?GetPediaPictureKind@@YAHABV?$BasicString@D@@@Z	body: 1 for a .nif / .kfm extension, 2 for .dds, else 0	FUN_004c9560
+c9670	func	?ReadPediaNumber@@YAHABV?$BasicString@D@@PAH1@Z	body: the text between *end + 1 and the next ',' or '\n', trimmed, string_parseInt radix 10	FUN_004c9670
+c9770	func	?RemoveTags@@YAXPAV?$BasicString@D@@@Z	body: string_between '<' '>' then string_removeAll of "<" + it + ">" until none is left	FUN_004c9770
+c9930	func	?Run@Pedia@@QAEXXZ	called from the pause menu (b21a0) with EBX = g_pedia: Open, loop on +0 running the index (c9a10) or the article (c5b10), Close	FUN_004c9930
+c9a10	func	?RunIndex@Pedia@@QAEXXZ	body: c9b00, then draw (cb470) / input (cad00) per frame while +0xda4, then c9bc0	FUN_004c9a10
+c9b00	func	?OpenIndex@Pedia@@QAEXXZ	body: line height, builds the page (ca670), pushes the history (c5770), lays out the links (c9c20) and buttons (c8580)	FUN_004c9b00
+c9bc0	func	?CloseIndex@Pedia@@QAEXXZ	body: removes the buttons (c8a10), deletes the page list at +0xdc0, clears the click regions	FUN_004c9bc0
+c9c20	func	?LayOutIndex@Pedia@@QAEXXZ	body: the letters (+0xda8) across the top at y 60 and the page's titles in four columns from y 100 as links (+0x6e8) and click regions from 5 on	FUN_004c9c20
+ca490	func	?SortTopics@Pedia@@QAEXXZ	called by Open: insertion sort (_stricmp) of the +0x74 titles not starting or ending with '%' into a new list at +0xdbc, count +0xdb4	FUN_004ca490
+ca670	func	?BuildIndexPage@Pedia@@QAEXXZ	body: the list at +0xdc0 from +0x80 on: the letter heading, the sorted titles under it, then the next letters, up to four columns of titles	FUN_004ca670
+c5770	func	?PushHistory@Pedia@@QAEXV?$BasicString@D@@H@Z	body (u088): stores the string and EBX in the 200-entry ring at +0x90, advancing +0x6d0 and +0x6d4 / +0x6d8	FUN_004c5770
+c58c0	func	?IsListedTitle@@YA_NV?$BasicString@D@@@Z	body (u088): true when the string's length >= 1 and its last character is not '%'	FUN_004c58c0
+c5b10	func	?RunArticle@Pedia@@QAEXV?$BasicString@D@@@Z	body (u089): the article's loop, the same shape as RunIndex (c5d60 opens, c6070 draws, input per frame while +0xdc4)	FUN_004c5b10
+ccda0	func	??H@YA?AV?$BasicString@D@@DABV0@@Z	body (u091): string_setFromChar of the char argument, then appends the string	FUN_004ccda0
+ff360	func	??0GameCamera@@QAE@M@Z	body (u113): NiCamera::NiCamera, zeroes +0x1f4..+0x210, stores vtable 30d868, frustum from the fov argument and 4:3, near 1 far 10000	FUN_004ff360
+ae390	func	?PushCamera@@YAXV?$NiPointer@VNiCamera@@@@@Z	body (u077): pushes g_pCamera on the stack at 4e8f88 (count 4cabe0) and makes the argument (a smart pointer by value) g_pCamera	FUN_004ae390
+104160	func	?DetachWidget@FxWidgetManager@@QAEXPAVFxWidget@@@Z	body (u114): RemoveWidget (104070), then the widget's parent's DetachChild (vtable +0x74)	FUN_00504160
+326384	data	g_uiCameraDistance	body: 640; c8070 and InitEngine (u094) put the interface cameras at -it on y, frustum near 0.1x, far 20x	INT_00726384
+4ea08c	data	g_pRenderer	body: given to the new camera's SetRenderer (NiCamera +0x188, m_spRenderer)	kRendererPtr
+4c95d8	data	g_pediaSavedCameraFar	body: c8070 stores g_pCamera's frustum far plane; c5fa0 (u089) reads it back	FLOAT_008c95d8
+4c95dc	data	g_pediaSavedCameraNear	body: c8070 stores g_pCamera's frustum near plane; c5fa0 (u089) reads it back	FLOAT_008c95dc
+	field	Pedia.m_spCamera	body: +0x78 holds the camera c8070 makes and pushes	m_unk78
+	field	Pedia.m_nextPage	body: c9930 opens the index for 0 and the article for 1, then sets -1	m_unk7C
+	field	Pedia.m_currentTopic	body: ca670 starts the index page at it (a letter or a title); c9930 passes it to the article loop	m_letter
+	field	Pedia.m_history	body: c5770's 200-entry ring of {String, int}	m_unk90
+	field	Pedia.m_historyPos	body: c5770 advances it; c8580 shows Back unless it is m_historyFirst or -1	m_unk6D0[0]
+	field	Pedia.m_historyFirst	body: c8580 compares it with m_historyPos for Back	m_unk6D0[4]
+	field	Pedia.m_historyLast	body: c8580 compares it with m_historyPos for Forward	m_unk6D0[8]
+	field	Pedia.m_linkCount	body: c9c20 counts the links from 5 (the region ids after the buttons)	m_unk6E4
+	field	Pedia.m_links	body: c9c20 stores each link's text and region id; cad00 maps region input 0x205 + i to them	m_unk6E8
+	field	Pedia.m_spScrollbar	body: c82b0 stores the FxScrollbar	m_unkD30
+	field	Pedia.m_spPictureModel	body: c8fc0 stores the picture's SceneModel	m_unkD34
+	field	Pedia.m_pictureKind	body: c8fc0 stores c9560's result	m_unkD38
+	field	Pedia.m_bIndexShown	body: c9a10 loops while it is set; c9930 sets it for page 0	m_unkDA4
+	field	Pedia.m_sortedTopicCount	body: ca490 counts the nodes it inserts	m_unkDB4
+	field	Pedia.m_pageTopicCount	body: ca670 counts the nodes it appends	m_unkDB8
+	field	Pedia.m_sortedTopics	body: ca490's sorted list	m_unkDBC
+	field	Pedia.m_pageTopics	body: ca670's page list, read by c9c20	m_unkDC0
+	field	Pedia.m_bArticleShown	body: c9930 sets it for page 1 and runs the article loop while it is set	m_unkDC4
+	field	Pedia.m_articleTitle	guess: c8580 enables Left / Right when the article shown is a listed title (c58c0 on it)	m_unkDC8
+	field	Pedia.m_lines	body: c8aa0 adds the article's wrapped lines	m_unkDCC
+	field	Pedia.m_lineCount	body: c8aa0 stores the line count	m_unkDE4
+	field	Pedia.m_lineHeight	body: c9b00 stores the text height (a float) at size 67	m_unkDE8
+	field	PediaPicture.angles	body: c8fc0 reads three numbers into +0x20..+0x28 and turns them into the rotation (radians)	unused14[3..5]
+	field	PediaPicture.animation	body: c8fc0 passes it to SceneModel::SetAnimationTime	unk2C
+	field	PediaPicture.startTime	body: c8fc0 stores the elapsed ms	unk30
+	field	PediaPicture.rootPosition	body: c8fc0 copies the "Bip01 NonAccum" / "Bip01 Pelvis" node's +0x90 (world translate)	hitEffect
+	field	PauseMenu.m_buttons	body: b17f0 stores the new FxButton at +0x18 + id * 4 (smart pointer)
+	field	PauseMenu.m_buttonShown	body: b1990 / b1940 set and clear +0xc4 + id
+	type	PediaLink	body: the {String, int} of the history (+0x90) and the links (+0x6e8); ccf00 sets both	PediaUnkSlot
+	type	GameCamera	body: ff360's class, vtable 30d868 (NiCamera's type record), 0x238 bytes
+	enum	ePediaPage	body: c9930's tests of +0x7c
+	enum	ePediaRegion	body: c8580's click region ids 0..4, c9c20's links from 5
+	enum	ePediaButton	body: c8580's pause menu button ids 15..19
+	enum	ePediaPictureKind	body: c9560's results
+103840	func	?GetStep@FxScrollbar@@QBEHXZ	body (u114): the thumb's GetStepY when +0x29c (vertical), else GetStepX; out of line in the original, inline in ui/FxWidgets.h	FUN_00503840
+13c6f0	func	??0NiMatrix3@@QAE@ABVNiPoint3@@00@Z	engine: NiMatrix3(col0, col1, col2), called by c8070 with three of the NiPoint3 unit vectors	NiMatrix3::NiMatrix3
+14aa00	func	??0NiFrustum@@QAE@MMMMMM_N@Z	engine: NiFrustum(left, right, top, bottom, near, far, ortho)	NiFrustum::NiFrustum
+3177ac	data	?UNIT_X@NiPoint3@@2V1@B	value (1, 0, 0); followed by (0, 1, 0) and (0, 0, 1)	INT_007177ac
+3177b8	data	?UNIT_Y@NiPoint3@@2V1@B	value (0, 1, 0)	INT_007177b8
+3177c4	data	?UNIT_Z@NiPoint3@@2V1@B	value (0, 0, 1)	FLOAT_007177c4

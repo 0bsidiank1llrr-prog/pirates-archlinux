@@ -1,0 +1,35 @@
+#symbol	rva	note
+?PushScreenState@@YAXH@Z	ae700	was FUN_004ae700; inline in game/GameState.h (screen id in EDX)
+?PopScreenState@@YAXXZ	ae720	was FUN_004ae720; inline in game/GameState.h
+?PickWorldPoint@@YA_NPAVNiAVObject@@ABVNiPoint3@@1AAV2@@Z	ae740	was FUN_004ae740; root in ESI, hit in EBX
+?WorldToScreen@@YA_NHHHPAH0@Z	ae7d0	was FUN_004ae7d0
+?WorldToScreenAround@@YA_NHPAH0HHH@Z	ae850	was FUN_004ae850; z in EBX, screenX in EDI, screenY in ESI
+?ScreenToWorld@@YA_NHHPAH00@Z	ae900	was FUN_004ae900; z in EDI
+?ToggleWireframe@@YAXXZ	aea30	was FUN_004aea30
+?FindCachedText@@YAPAVFFontText@@AAV?$BasicString@D@@PBDPAVFFont@@HHHH@Z	aeb20	was FUN_004aeb20; key in EAX, text in EBX
+?DrawWorldText@@YAXPBDIHHHHHHHHPAVFFont@@@Z	aec30	text in ECX, colour in EAX
+?MeasureTextScaled@@YANPAVFFont@@PBD@Z	aef70	was FUN_004aef70; inline in the header (font in EAX)
+?GetHudTextHeight@@YAMPAVFFont@@PBD@Z	aefd0	was FUN_004aefd0; inline in the header (font in EAX)
+?DrawHudImage@@YAXPBDHHHHHHHHIH@Z	af030	was FUN_004af030; name in EDX, u in EDI, v in ESI
+?DrawHudQuad@@YAPAVNiTriStrips@@PAVNiTexture@@HHHHHHHHIH@Z	af080	DrawHudQuad
+?SetNoSorter@@YAXPAVNiGeometry@@AB_N@Z	af5f0	was FUN_004af5f0; geometry in EBX, &noSorter in EDI
+?LoadCharacterModel@@YAPAVSceneModel@@V?$NiPointer@VNiNode@@@@PBDHHHHIIHHHH@Z	af680	was FUN_004af680
+?RefreshPlayerSkin@@YAXPAVSceneModel@@@Z	af760	model in EDI
+?ReleasePlayerSkin@@YAXXZ	af8c0	was FUN_004af8c0
+?LoadKeypadModels@@YAXH@Z	af990	was FUN_004af990; layout in EAX
+?UnloadKeypadModels@@YAXXZ	afaa0	was FUN_004afaa0
+?ApplyEnvironmentMapShader@@YAXPAVNiAVObject@@@Z	afae0	was FUN_004afae0
+?StripEnvironmentMaps@@YAXPAVNiAVObject@@@Z	afb90	was FUN_004afb90
+?SimplifyForSlowMachine@@YAXPAVNiAVObject@@@Z	afd20	was FUN_004afd20; root in EBX
+?DrawPausedText@@YAXI@Z	afdb0	was FUN_004afdb0
+?IsRichPrize@@YA_NH@Z	afe00	was FUN_004afe00; ship index in EAX
+?CreateLetterbox@@YAPAVSceneModel@@XZ	afe30	was FUN_004afe30
+?DrawLetterbox@@YAXPAVSceneModel@@@Z	afee0	was FUN_004afee0; bars in ESI
+?DrawLetterboxCaption@@YAXPBD@Z	aff70	was FUN_004aff70
+?EnumerateCustom@@YAHV?$BasicString@D@@PAV?$NiTArray@V?$BasicString@D@@@@@Z	b00e0	EnumerateCustom
+?AnySaveGameExists@@YA_NXZ	b04e0	was FUN_004b04e0
+?SetNumLock@@YAX_N@Z	b0560	was FUN_004b0560; on in BL
+?DrawHudText@@YAXPAVFFont@@PBDHHHIHHH@Z	b06c0	font in EAX
+?SetNoSorterAll@@YAXPAVNiAVObject@@_N@Z	b0a90	was FUN_004b0a90
+?FindString@@YAHABV?$NiTArray@V?$BasicString@D@@@@ABV?$BasicString@D@@I@Z	b0ea0	was FUN_004b0ea0; list in ECX, name in EDX, start in EAX
+?ArgbToColor@@YA?AVNiColorA@@I@Z	b1260	was FUN_004b1260; result in EAX

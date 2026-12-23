@@ -1,0 +1,9 @@
+?RemoveExcessLuxuriesFoodAndCannon@@YAXH@Z	4bf30
+?CreateMendozaQuest@@YAHH@Z	4bfe0
+?CreateRaymondoQuest@@YAHXZ	4c280
+?GiveMontalbanMission@@YAHH@Z	4c4a0
+?DescribeNearbyDeliveryMission@@YAHHHH@Z	4c700
+?AppendShipMissionDescription@@YAXH@Z	4ce60
+?AddMission@@YAHHW4eBasicMissionType@@HW4eMissionType@@@Z	4d140
+?GetClosestCityMission@@YAHHW4eBasicMissionType@@W4eMissionType@@@Z	4d1d0
+?HandleMissionOutcome@@YAXHW4eMissionStatus@@@Z	4d2e0

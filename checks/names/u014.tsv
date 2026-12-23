@@ -1,0 +1,12 @@
+24f10	func	PlayDuelIntro	body: parts bit mask over anims anim..anim+15, camera / scene / prop / fighters drawn at z 250, letterbox and caption, skip keys; returns false when skipped	FUN_00424f10
+25600	func	DrawDuelVictoryBackground	body: no callers; 25ad0 passes it as the message box scene callback (push 0x425600); draws the state 32cae0..32cb2c and five dark quads under the text	FUN_00425600
+259f0	func	RandomPirateEnding	body: counts g_topPirates[1..9] with goldPlundered 0, picks from two 9-entry tables + rand, nonzero +1: 0, 2 or 3; 25ad0 maps 0/2/3 to top-pirate flags 4/8/16	FUN_004259f0
+25ad0	func	PlayDuelVictory	callers: Duel with the win camera when the opponent is beaten; career / retirement replays; body: options->text1 message box	FUN_00425ad0
+26f50	func	PlayDuelDefeat	caller: Duel with the lose camera when the player is driven off; body: tavern window break, options->text2 "snapall" box	FUN_00426f50
+27e70	func	PreloadDuelAnimations	body: GetAnimation(anim) on fighters[0], [1], camera and props[0..2] for first..end-1; called with (first, last) by 25ad0	UnkAddNodesToEffects
+32cae0	data	s_duelVictory	body: 25ad0 stores camera, stage, prop, smoke, letterbox, fighters, crew, props, duelProps, options, then time / anims / headings / x / y up to 32cb2c; 25600 reads them	DAT_0072cae0
+323ab0	data	s_duelSplashes	body: {anim, ms} pairs to -1, read by both endings for the splash	DAT_00723ab0
+4c735d	data	g_bDuelPirateMusic	body: a6710 sets it for intro 0x12c / 0x259; selects script 0x80 over 0x73	CHAR_00h_008c735d
+4c735e	data	g_bDuelMusicPending	body: a6710 sets 1; cleared once 4c7384 is set (a6d50, 24f10)	CHAR_00h_008c735e
+4c7368	data	g_duelMusicVariant	body: passed as PlayMusicIfIdle unk9 and PrepareMusic variant	INT_008c7368
+4c7384	data	g_duelMusic	body: handle (unk8) of the PlayMusicIfIdle command for the duel music; a6710 forgets it	INT_008c7384

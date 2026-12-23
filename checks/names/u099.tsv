@@ -1,0 +1,34 @@
+dcdb0	func	?OnEvent@TradeScreenListener@@UAE_NPAVFxWidget@@HHH@Z	vtable 70f1bc slot 1 (the listener new'ed in dd0c0: {vtable, screen, -1}); event switch 0/2/3/4/5 on the screen's 23 buttons	FUN_004dcdb0
+dcf20	func	??0TradeScreen@@QAE@_NHHPAH1H@Z	returns this; callers operator new(0xe8), then dd090 + operator delete; copies stock / prices in and back out	FUN_004dcf20
+dd090	func	??1TradeScreen@@QAE@XZ	Close (dd5d0), then releases the 23 NiPointers at +0x64 in reverse: a destructor	FUN_004dd090
+dd0c0	func	?Open@TradeScreen@@QAEXXZ	body: scene by mode, FxWidgetManager, listener, FxWidgetLibrary, the 23 buttons	FUN_004dd0c0
+dd5d0	func	?Close@TradeScreen@@QAEXXZ	body: the reverse of Open; removes the sunk prize from the fleet	FUN_004dd5d0
+dd760	func	?CreateTradeButton@@YAPAVFxButton@@PBD0HHH@Z	body: new 0x290, FxWidget ctor, FxButton vtable; x (EAX) * 1024 / 640, y (EBX) * 768 / 480	FUN_004dd760
+dd800	func	?CreateTradeCheckBox@@YAPAVFxCheckBox@@PBD0HHH@Z	body: new 0x29c, FxCheckBox ctor, same scaling	FUN_004dd800
+dd890	func	?LoadFonts@TradeScreen@@QAEXXZ	body: three FFonts from the table at 3263c4 into +0xc0	FUN_004dd890
+dd8f0	func	?Run@TradeScreen@@QAEXXZ	body: the loop until +0xc (done); "MouseOver" FxText tooltip, keys, buy / sell repeat	FUN_004dd8f0
+de1e0	func	?Draw@TradeScreen@@QAEXXZ	body: the table, "Take All!", "Sell All!", "@PCNAME", "@TRADER", the plunder and prize panels	FUN_004de1e0
+dfec0	func	?GetTradeButtonGood@@YAHH@Z	body: switch button (EAX) 0/6 -> 1 .. 5/11 -> 6, else -1	FUN_004dfec0
+dff30	func	?CanBuy@TradeScreen@@QBE_NH@Z	body: price <= player's gold, trader stock > 0, cargo space > 0, good 1..6 (screen EAX, good ESI)	FUN_004dff30
+dff80	func	?Sell@TradeScreen@@QAEX_NH@Z	body: one unit player -> trader for the price; feedback in BL, good EDI	FUN_004dff80
+e0030	func	?Buy@TradeScreen@@QAEX_NH@Z	body: one unit trader -> player (CanBuy); feedback BL, screen EDI	FUN_004e0030
+e00d0	func	?SetKeepPrize@TradeScreen@@QAEX_N0@Z	body: +0x58 = BL; the two FxCheckBoxes at buttons 20 / 21; dumps cargo when sinking	FUN_004e00d0
+e01e0	func	?NextRow@TradeScreen@@QAEXXZ	body: m_row + 1 with wraps; key VK_DOWN	FUN_004e01e0
+e02a0	func	?PreviousRow@TradeScreen@@QAEXXZ	body: m_row - 1 with wraps; key VK_UP	FUN_004e02a0
+e0350	func	?GetSellAllValue@TradeScreen@@QBEHXZ	body: sum player stock[2..5] * prices, capped at the trader's gold; the "Sell all cargo for @NUM gold" value	FUN_004e0350
+e0390	func	?GetShipHudModelPose@@YAXPAH000W4eShipType@@@Z	u032's name; returns nothing now	GetShipHudModelPose
+e0460	func	?IsFleetSpeedReduced@TradeScreen@@QBE_NXZ	body; gates "Warning - Fleet speed reduced"	FUN_004e0460
+e0700	func	?DumpCargoToFit@TradeScreen@@QAEXXZ	body: Sell(false, ..) until GetAvailableCargoSpace >= 0; called when the prize is sunk	FUN_004e0700
+e0880	func	?CanTakeAll@TradeScreen@@QBE_NXZ	body: loot mode, stock left, space; gates "Take All!"	FUN_004e0880
+3263c4	data	s_tradeFontFiles	table of three .fnt names	(none)
+3263d0	data	s_tradeButtonNames	table of TRADE_BUTTON_* / TRADE_ICON_* names	(none)
+326430	data	s_tradeButtonModels	table of .kfm names	(none)
+3272f8	data	s_tradeDepths	f4Depths set by Open	DAT_007272f8
+3272e8	data	s_tradeWorldDepths	f4Depths set by Close (the default's values)	DAT_007272e8
+4be9c4	data	g_leaderSceneQueuedAnim	u060 87604..87685: moved to 4be9c8 when the current animation ends	INT_008be9c4
+4be9ce	data	g_bLeaderSceneIsMission	86a40: set when the city is CT_JesuitMission	CHAR_00h_008be9ce
+4be9cf	data	g_bLeaderSceneIsVillage	86a21: set when the city is CT_IndianVillage	CHAR_00h_008be9cf
+4c822c	data	g_tradeCoinSound	handle: sound 0x42 while the loot gold counts up	DAT_008c822c
+114090	func	??0FxText@@QAE@PBD00HMMMM_NPAVFxWidget@@@Z	body (capstone): FxWidget ctor, vtable 711048, text String at +0x298	FUN_00514090
+114260	func	?SetText@FxText@@UAEXPBD@Z	vtable 711048 slot 50; compares with +0x298	FUN_00514260
+114430	func	?SetColor@FxText@@QAEXVNiColorA@@@Z	body: this EBX, colour by value to the FFontText	FUN_00514430

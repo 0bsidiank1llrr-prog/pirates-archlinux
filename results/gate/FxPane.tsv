@@ -1,0 +1,129 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$NiPointer@VNiAlphaProperty@@@@QAE@PAVNiAlphaProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiMaterialProperty@@@@QAE@PAVNiMaterialProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiProperty@@@@QAE@PAVNiProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiTexture@@@@QAE@PAVNiTexture@@@Z		unclaimed						
+??0?$NiPointer@VNiTexturingProperty@@@@QAE@PAVNiTexturingProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiTriStrips@@@@QAE@PAVNiTriStrips@@@Z		unclaimed						
+??0?$NiRect@M@@QAE@MMMM@Z		unclaimed						
+??0FxBoundingBox@@QAE@XZ	122ee0	match	0.061	10/23				
+??0FxPane@@QAE@PBD0ABV?$NiRect@M@@PBV1@PAVFxWidget@@@Z	1235c0	match	0.613	112/110		~-0xc ~+0x14		
+??0FxPane@@QAE@PBD0MMMMPAVFxWidget@@@Z	1233d0	match	0.403	148/135		~-0x18 ~+0x1c		
+??0NiAlphaProperty@@QAE@XZ		unclaimed						
+??0NiColor@@QAE@MMM@Z		unclaimed						
+??0NiColorA@@QAE@MMMM@Z		unclaimed						
+??0NiPoint2@@QAE@MM@Z		unclaimed						
+??0NiPoint2@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiProperty@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAlphaProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiMaterialProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTexturingProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTriStrips@@@@QAE@XZ		unclaimed						
+??1FxPane@@UAE@XZ	123720	identical	1.000	87/87				
+??1NiProperty@@UAE@XZ		unclaimed						
+??4?$NiPointer@VNiMaterialProperty@@@@QAEAAV0@PAVNiMaterialProperty@@@Z		unclaimed						
+??4?$NiPointer@VNiProperty@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiTexture@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiTexture@@@@QAEAAV0@PAVNiTexture@@@Z		unclaimed						
+??4?$NiPointer@VNiTexturingProperty@@@@QAEAAV0@PAVNiTexturingProperty@@@Z		unclaimed						
+??4?$NiPointer@VNiTriStrips@@@@QAEAAV0@PAVNiTriStrips@@@Z		unclaimed						
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??B?$NiPointer@VNiAlphaProperty@@@@QBEPAVNiAlphaProperty@@XZ		unclaimed						
+??B?$NiPointer@VNiGeometryData@@@@QBEPAVNiGeometryData@@XZ		unclaimed						
+??B?$NiPointer@VNiMaterialProperty@@@@QBEPAVNiMaterialProperty@@XZ		unclaimed						
+??B?$NiPointer@VNiTexture@@@@QBEPAVNiTexture@@XZ		unclaimed						
+??B?$NiPointer@VNiTexturingProperty@@@@QBEPAVNiTexturingProperty@@XZ		unclaimed						
+??B?$NiPointer@VNiTriStrips@@@@QBEPAVNiTriStrips@@XZ		unclaimed						
+??C?$NiPointer@VNiAlphaProperty@@@@QBEPAVNiAlphaProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiGeometryData@@@@QBEPAVNiGeometryData@@XZ		unclaimed						
+??C?$NiPointer@VNiMaterialProperty@@@@QBEPAVNiMaterialProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiTexturingProperty@@@@QBEPAVNiTexturingProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiTriStrips@@@@QBEPAVNiTriStrips@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_GFxPane@@UAEPAXI@Z	1235a0	identical	1.000	11/11				
+??_GNiAlphaProperty@@UAEPAXI@Z		unclaimed						
+??_GNiProperty@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QAEXABV?$NiPointer@VNiProperty@@@@@Z		unclaimed						
+?AddNodeHead@?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@IAEXPAV?$NiTListItem@V?$NiPointer@VNiProperty@@@@@@@Z		unclaimed						
+?AddObject@FxBoundingBox@@QAEXPAVNiAVObject@@_N@Z	122f40	open	0.620	358/397	-TransformPointsBasic +FUN_00522f40 +PTR_TransformPointsBasic_00717a3c	~-0x18 ~+0x14		
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?AttachProperty@NiAVObject@@QAEXPAVNiProperty@@@Z		unclaimed						
+?AttachWidget@FxWidget@@UAEXPAV1@@Z		unclaimed						
+?Contains@FxPane@@UAE_NMM@Z	123f70	match	0.489	41/53				
+?CreatePaneQuad@@YAPAVNiTriStrips@@ABV?$NiRect@M@@PBV2@PAVNiTexture@@@Z	124250	match	0.460	202/181				
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?GetArrayCount@NiNode@@QBEIXZ		unclaimed						
+?GetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QBEABQAVMap@NiTexturingProperty@@I@Z		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEABV?$NiPointer@VNiAVObject@@@@I@Z		unclaimed						
+?GetAt@NiNode@@QBEPAVNiAVObject@@I@Z		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetModelData@NiGeometry@@QBEPAVNiGeometryData@@XZ		unclaimed						
+?GetParent@NiAVObject@@QAEPAVNiNode@@XZ		unclaimed						
+?GetRTTI@FxPane@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiAlphaProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetScreenPosition@FxWidget@@QBE?AVNiPoint3@@XZ		unclaimed						
+?GetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEIXZ		unclaimed						
+?GetVertexCount@NiGeometry@@QBEGXZ		unclaimed						
+?GetVertexCount@NiGeometryData@@QBEGXZ		unclaimed						
+?GetVertices@NiGeometry@@QBEPAVNiPoint3@@XZ		unclaimed						
+?GetVertices@NiGeometryData@@QAEPAVNiPoint3@@XZ		unclaimed						
+?GetWorldTransform@NiAVObject@@QBEABVNiTransform@@XZ		unclaimed						
+?GetWorldTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?IsKindOf@NiObject@@SA_NPBVNiRTTI@@PBV1@@Z		unclaimed						
+?Istr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed						
+?LoadBinary@FxPane@@UAEXAAVNiStream@@@Z		unclaimed						
+?MarkAsChanged@NiGeometryData@@QAEXG@Z		unclaimed						
+?NiAbs@@YAMM@Z		unclaimed						
+?OnAdded@FxWidget@@UAEXXZ		unclaimed						
+?OnMouse@FxPane@@UAE_NIII@Z	1244b0	match	0.423	41/30				
+?OnRemoved@FxWidget@@UAEXXZ		unclaimed						
+?Ostr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed						
+?SaveBinary@FxPane@@UAEXAAVNiStream@@@Z		unclaimed						
+?SetAlpha@NiMaterialProperty@@QAEXM@Z		unclaimed						
+?SetAlphaBlending@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetAlphaTesting@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetAmbientColor@NiMaterialProperty@@QAEXABVNiColor@@@Z		unclaimed						
+?SetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QAEXIABQAVMap@NiTexturingProperty@@@Z		unclaimed						
+?SetBaseTexture@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetBit@NiAlphaProperty@@AAEX_NG@Z		unclaimed						
+?SetChanged@NiMaterialProperty@@QAEX_N@Z		unclaimed						
+?SetColor@FxPane@@QAEXVNiColorA@@@Z	123ec0	match	0.538	52/52				
+?SetDestBlendMode@NiAlphaProperty@@QAEXW4AlphaFunction@1@@Z		unclaimed						
+?SetDiffuseColor@NiMaterialProperty@@QAEXABVNiColor@@@Z		unclaimed						
+?SetEmittance@NiMaterialProperty@@QAEXABVNiColor@@@Z		unclaimed						
+?SetField@NiAlphaProperty@@AAEXGGG@Z		unclaimed						
+?SetImage@FxPane@@QAEXPBDABV?$NiRect@M@@PBV2@VNiColorA@@@Z	123820	match	0.530	279/272		~-0x14 ~+0x1c		
+?SetImage@FxPane@@QAEXV?$NiPointer@VNiTexture@@@@ABV?$NiRect@M@@PBV3@VNiColorA@@@Z	123b80	match	0.804	270/265		~-0x18 ~+0x1c		
+?SetRect@FxPane@@QAE_NABV?$NiRect@M@@_N@Z	124030	match	0.462	159/153		~+0x8		
+?SetScale@NiAVObject@@QAEXM@Z		unclaimed						
+?SetSrcBlendMode@NiAlphaProperty@@QAEXW4AlphaFunction@1@@Z		unclaimed						
+?SetTestMode@NiAlphaProperty@@QAEXW4TestFunction@1@@Z		unclaimed						
+?SetTestRef@NiAlphaProperty@@QAEXE@Z		unclaimed						
+?SetTexture@Map@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetTranslate@NiAVObject@@QAEXABVNiPoint3@@@Z		unclaimed						
+?TransformPoints@NiProcessorSpecificCode@@SAXGPBMPAMPBVNiTransform@@@Z		unclaimed						
+?Type@NiAlphaProperty@@UAEHXZ		unclaimed						
+?Unused35@FxWidget@@UAEXH@Z		unclaimed						
+?Unused36@FxWidget@@UAEXXZ		unclaimed						
+?Unused37@FxWidget@@UAEXXZ		unclaimed						
+?fabs@@YAMM@Z		unclaimed						
+_fabsf		unclaimed						

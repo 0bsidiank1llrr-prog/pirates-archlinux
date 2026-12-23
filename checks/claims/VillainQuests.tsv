@@ -1,0 +1,10 @@
+?GetRoundedDistance@@YAHNN@Z	49400
+?AddVillainQuest@@YAHW4eVillainQuestType@@HHW4eVillain@@@Z	49490
+?UpdateVillainQuestInfo@@YAXH@Z	49530
+?GetClosestVillainQuestInfo@@YAHHH@Z	495a0
+?GetVillainQuestInfo@@YAHHH@Z	497d0
+?SummarizeVillainQuest@@YAXH@Z	4a3b0
+?CreateVillainModel@@YAPAVSceneModel@@H@Z	4a4e0
+?ScaleToRange@@YAHHHHHH@Z	4a670
+?ShowVillainQuestSummary@@YAXH@Z	4a710
+?ShowDefeatedTopPirateAnimation@@YAXH@Z	4b8a0

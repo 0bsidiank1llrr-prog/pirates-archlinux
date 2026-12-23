@@ -1,0 +1,10 @@
+#symbol	rva	note
+??0CsvTable@@QAE@HH_N@Z	fadc0	was FUN_004fadc0
+??_GCsvTable@@UAEPAXI@Z	fae40	was FUN_004fae40
+??1CsvTable@@UAE@XZ	fae60	was FUN_004fae60
+?Load@CsvTable@@QAE_NPBD@Z	faef0	was FUN_004faef0
+?Set@CsvTable@@QAE_NHHPBD@Z	fb190	was FUN_004fb190
+?LoadCueFile@CueList@@QAEHPBD@Z	fb210	was FUN_004fb210
+?LoadWaveCues@CueList@@QAEHPAD@Z	fb400	was FUN_004fb400
+?CompareCuePositions@@YAHPBX0@Z	fb620	was FUN_004fb620
+?Get@CsvTable@@QBEPBDHH@Z	fb1f0	inline in core/CsvTable.h; the out-of-line copy (gap sweep)

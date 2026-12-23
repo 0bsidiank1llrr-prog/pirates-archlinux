@@ -1,0 +1,76 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiPointer@VNiKFMTool@@@@QAE@PAVNiKFMTool@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VSceneModel@@@@QAE@PAVSceneModel@@@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiRefObject@@QAE@XZ		unclaimed						
+??0PediaStyle@@QAE@ABU0@@Z		unclaimed						
+??0PediaStyle@@QAE@XZ		unclaimed						
+??0SceneModel@@QAE@PBDIPAVNiNode@@HHHHIHHHH@Z		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiKFMTool@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModel@@@@QAE@XZ		unclaimed						
+??1NiRefObject@@UAE@XZ		unclaimed						
+??1PediaStyle@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiCamera@@@@QAEAAV0@PAVNiCamera@@@Z		unclaimed						
+??4?$NiPointer@VSceneModel@@@@QAEAAV0@PAVSceneModel@@@Z		unclaimed						
+??4PediaStyle@@QAEAAU0@ABU0@@Z	ccb10	inlined+	0.148	14/40	-string_clear -string_setLength -memmove +string_setS	~-0x0 ~+0x4 ~+0x8		via string_setS: string_clear, string_setLength, memmove; ins 14/40, expected +36
+??9?$NiPointer@VFxScrollbar@@@@QBE_NPAVFxScrollbar@@@Z		unclaimed						
+??9?$NiPointer@VSceneModel@@@@QBE_NPAVSceneModel@@@Z		unclaimed						
+??B?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??B?$NiPointer@VSceneModel@@@@QBEPAVSceneModel@@XZ		unclaimed						
+??C?$NiPointer@VFxScrollbar@@@@QBEPAVFxScrollbar@@XZ		unclaimed						
+??C?$NiPointer@VSceneModel@@@@QBEPAVSceneModel@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_GNiRefObject@@UAEPAXI@Z		unclaimed						
+??_GSceneModel@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?CloseArticle@Pedia@@QAEXXZ	c5fa0	match	0.557	62/60		~-0x0		
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DrawArticle@Pedia@@QAEXXZ	c6070	inlined+	0.404	511/701	-string_resize +string_setS2 +string_clear +string_setLength	-0xffffffe0	~-g_emptysStr+4	via string_setS2: string_resize (in string_setLength), 0xffffffe0 (in string_setLength); also +string_clear, +string_setLength; ins 511/701, expected +164
+?DrawStyledText@Pedia@@QAEXHABUPediaStyle@@PAIABV?$BasicString@D@@PAH3@Z	c69f0	inlined+	0.404	328/351	-FUN_004889c0 +FUN_0042e730 +FUN_004aef70	-0xbf800000 ~-0x10 ~-0x36 ~+0x18	-DAT_008c8278	via FUN_0042e730: FUN_004889c0, DAT_008c8278, 0xbf800000; also +FUN_004aef70; ins 328/351, expected +216
+?DrawTaggedText@Pedia@@QAE_NV?$BasicString@D@@PAH111@Z	c6e90	open	0.168	413/422	+string_trimEnd +FUN_004f1c20 +strnicmp	+0x129 ~-0x18 ~+0x14 ~+0x8	~-g_emptysStr+4	
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?Find@?$BasicString@D@@QBEHDH@Z		unclaimed						
+?GetAt@?$NiTArray@V?$BasicString@D@@@@QBEABV?$BasicString@D@@I@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$DFALL@H@@PBDH@@QBE_NPBDAAH@Z		unclaimed						
+?GetElapsedTimeMs@@YAIXZ		unclaimed						
+?GetHudTextHeight@@YAMPAVFFont@@PBD@Z		unclaimed						
+?GetInput@@YAHPBD@Z		unclaimed						
+?GetLinesPerPage@Pedia@@QBEHXZ		unclaimed						
+?GetTagKind@@YAHV?$BasicString@D@@@Z	c73d0	open	0.555	73/82		+0xfffffff8 ~-0x4		
+?HandleArticleInput@Pedia@@QAEXH@Z	c79c0	open	0.280	384/429	-UnkPlaySound1 -FUN_004889c0 +FUN_004c3a20	-0xbf800000 -0xfffffed9 ~-0x2d ~-0x2e ~-0x36 ~+0x2 ~+0x4	-DAT_008c8278 -g_emptysStr -g_emptyStr	unexplained: -DAT_008c8278 -g_emptysStr -g_emptyStr -0xbf800000 -0xfffffed9 -UnkPlaySound1 -FUN_004889c0
+?HasArticle@Pedia@@QAE_NV?$BasicString@D@@@Z	c5c50	match	0.446	92/92		~-0x8 ~+0x4		
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsClosingTag@@YA_NV?$BasicString@D@@@Z	c74b0	open	0.438	26/38		+0xfffffff8 ~-0x4		
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?MeasureTextScaled@@YANPAVFFont@@PBD@Z		unclaimed						
+?OpenArticle@Pedia@@QAEXV?$BasicString@D@@@Z	c5d60	inlined+	0.524	156/172	-string_clear -string_setLength -memmove +FUN_005096b0 +string_setS	~-0x0 ~-0x8 ~+0x4		via string_setS: string_clear, string_setLength, memmove; also +FUN_005096b0; ins 156/172, expected +84
+?ParseColour@@YAXV?$BasicString@D@@PAI@Z	c7520	inlined+	0.066	295/283	-string_clear -string_setLength -memmove +string_setS	~-0x0 ~-0x8		via string_setS: string_clear, string_setLength, memmove; ins 295/283, expected +36
+?ParseLink@@YAXV?$BasicString@D@@PAV1@@Z	c78b0	open	0.286	77/84	-string_clear -string_setLength -memmove	~-0x0 ~-0x8		unexplained: -memmove -string_setLength
+?PopScreenState@@YAXXZ		unclaimed						
+?PushScreenState@@YAXH@Z		unclaimed						
+?PushStyle@Pedia@@QAEXABV?$BasicString@D@@PAIH@Z	c6950	match	0.377	57/49		~-0x4 ~+0xc		
+?RemoveAll@?$NiTArray@V?$BasicString@D@@@@QAEXXZ		unclaimed						
+?RunArticle@Pedia@@QAEXV?$BasicString@D@@@Z	c5b10	match	0.552	93/88				
+?Set@PediaLink@@QAEXV?$BasicString@D@@H@Z	ccf00	match	0.632	38/38				

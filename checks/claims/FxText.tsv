@@ -1,0 +1,14 @@
+#symbol	rva	note
+??0FxText@@QAE@PBD00HMMMM_NPAVFxWidget@@@Z	114090	text ECX, parent EAX, this ESI
+??1FxText@@UAE@XZ	1141c0	this ECX; ends in a jump to ~FxWidget
+?SetText@FxText@@UAEXPBD@Z	114260	vtable slot 50
+?SetColor@FxText@@QAEXVNiColorA@@@Z	114430	this EBX
+?OnMouse@FxText@@UAE_NIII@Z	114220	vtable 311048 slot 43
+?SetMouseOver@FxText@@UAEX_N@Z	114240	slot 44
+?AppendChar@FxText@@QAEXDVNiColorA@@@Z	1142c0	this ESI, c BL
+?GetTextWidth@FxText@@QAEMH@Z	114310	this EBX
+?SetBackground@FxText@@UAEXVNiColorA@@@Z	114520	slot 52
+?SetTextScale@FxText@@UAEXM@Z	114780	slot 51
+?LoadBinary@FxText@@UAEXAAVNiStream@@@Z	1147a0	slot 3
+?SaveBinary@FxText@@UAEXAAVNiStream@@@Z	114960	slot 6
+?PostLinkObject@FxText@@UAEXAAVNiStream@@@Z	114a80	slot 11

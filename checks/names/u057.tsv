@@ -1,0 +1,24 @@
+813f0	func	LightTavernCharacter	body: by tavern character (EAX), the room's (ECX) cl_interface01..05 / cl_crewmen01 lights attached to the model's root and detached from 4ea000; the room's shadow_01 point into the model; sets 4c9df4	FUN_004813f0
+81560	func	CreateCrewmanModel	body: a switch over 11 scenes (duel_crew_, tavern_crew_, plndr_screen_crew_, plndr_treasure_screen_crew_, dv_plndr_crew_, rec_spec_crew_, hidden_treasure_crew_, lost_city_crew_, town_sneak_crew_, land_party_crew_ .kfm tables), crew_2a/3a/6a/6b texture variants, cutlass / shovel at bolt_on_right_hand	FUN_00481560
+820e0	func	CreateGovernorPropsModel	body: "gov_%s_%s_props.kfm" (short / tall by nation, pln / attr / beau by the daughter's looks); city in ECX	FUN_004820e0
+82200	func	CreateGovernorModel	body: gov_<s|e|f|d><n>_govm.kfm by nation (EAX), variant city (ECX) % 3 + 1; the stack argument replaces its texture	FUN_00482200
+823f0	func	CreateMayorModel	body: mayor_s%1d.kfm / mayor_e.kfm, the others CreateGovernorModel with "mayo_%c%1d.dds"; nation in EAX, city in ECX	FUN_004823f0
+82560	func	CreateShipwrightModel	body: shipw_p.kfm (var1 texture for odd cities) / shipw_e.kfm with "shipw_%c.dds"; CreateCrewModel's kind 4	FUN_00482560
+826a0	func	CreateButlerModel	body: butler_s_d_govm.kfm / butler_govm.kfm with butl_<n>_base.dds by nation (EAX)	FUN_004826a0
+82830	func	CreateBartenderModel	body: bartender.kfm with "bartender_%c.dds", or bart_p.kfm with a variant seeded by the city	FUN_00482830
+82a00	func	CreateCrewModel	body: nation (EAX) or the city's, clamped by 325fd8; kinds 0, 3, 4, 5, 7 to the functions above, the rest from 325fb0 with the barmaid / mayor / merchant textures	FUN_00482a00
+325d9c	data	s_tavernCrewmen	data: "tavern_crew_2b.kfm" ... [4][2], indexed (model + index * 2) by 81560's tavern case	PTR_s_tavern_crew_2b.kfm_00725d9c
+325dc0	data	s_tavernTextures	data: {"crew_2b.dds", "crew_2b_tav.dds"} ... [4][2]	PTR_s_crew_2b.dds_00725dc0
+325e00	data	s_plunderShipCrewmen	data: "plndr_screen_crew_2b.kfm" ... [2][4]	PTR_s_plndr_screen_crew_2b.kfm_00725e00
+325e20	data	s_plunderTreasureCrewmen	data: "plndr_treasure_screen_crew_2b.kfm" ... [2][4]	PTR_s_plndr_treasure_screen_crew_2b.kf_00725e20
+325e40	data	s_dividePlunderCrewmen	data: "dv_plndr_crew_3b.kfm" ... [4][2]	PTR_s_dv_plndr_crew_3b.kfm_00725e40
+325e60	data	s_dividePlunderTextures	data: {"crew_3b.dds", "crew_3b_tav.dds"} ... [4][2]	PTR_s_crew_3b.dds_00725e60
+325ea0	data	s_joiningCrewmen	data: "rec_spec_crew_2b.kfm" ... [3][2]	PTR_s_rec_spec_crew_2b.kfm_00725ea0
+325eb8	data	s_recruitCrewmen	data: "rec_spec_crew_6b.kfm", "rec_spec_crew_Ea.kfm", "rec_spec_crew_Sa.kfm"	PTR_s_rec_spec_crew_6b.kfm_00725eb8
+325ec4	data	s_treasureDigCrewmen	data: "hidden_treasure_crew_2a.kfm" ... [5]	PTR_s_hidden_treasure_crew_2a.kfm_00725ec4
+325ed8	data	s_lostCityCrewmen	data: "lost_city_crew_2a.kfm" ... [2][4]	PTR_s_lost_city_crew_2a.kfm_00725ed8
+325ef8	data	s_townSneakCrewmen	data: "town_sneak_crew_2a.kfm" ... [3][2]	PTR_s_town_sneak_crew_2a.kfm_00725ef8
+325f10	data	s_landingPartyCrewmen	data: "land_party_crew_2a.kfm" ... [8]	PTR_s_land_party_crew_2a.kfm_00725f10
+325f30	data	s_landingPartyTextures	data: {"crew_2a.dds", "crew_2a_lp.dds"} ... [8]	PTR_s_crew_2a.dds_00725f30
+325f70	data	s_duelCrewmen	data: "duel_crew_2a.kfm" ... [4][4] (the Sa / Ea rows two entries each)	PTR_s_duel_crew_2a.kfm_00725f70
+325fb0	data	s_crewModelPaths	data: NULL, "barmaid.kfm", "barmaid_duel.kfm", "bartender.kfm", "shipw_e.kfm", NULL, "merchant_%c.kfm", NULL, "myster_stran_%1d.kfm", "cpt_grd_%c_tavern.kfm"; 82a00 indexes it by kind	PTR_00725fb0

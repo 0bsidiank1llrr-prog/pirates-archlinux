@@ -1,0 +1,138 @@
+# The gap sweep (tools/plan/gaps.py, 2026-11-13): functions of the game band that are not the game's own source and
+# are identified here instead of written. Evidence starts with what the code is: "engine:" (Gamebryo, compiled into
+# the game band from the SDK headers: template instantiations, inline members out of line), "library:" (MSVC 7.1
+# STL / ATL / CRT), "compiler:" (what a class definition makes the compiler emit: scalar deleting destructors,
+# NiDeclareRTTI's inline GetRTTI, default-constructor closures, implicit operator=, inline functions' out-of-line
+# copies). Decorated where the gate may need the symbol; template members the gate never sees by name are written
+# as C++. None of these is transcribed.
+#rva	kind	name	evidence	old name
+12da0	func	??1WaitCursor@@QAE@XZ	compiler: out-of-line copy of the inline destructor in game/ShipSpawn.h (cursor in EAX); Duel calls it	FUN_00412da0
+12db0	func	??0WaitCursor@@QAE@XZ	compiler: out-of-line copy of the inline constructor in game/ShipSpawn.h (this in ESI); Duel calls it	FUN_00412db0
+2c0e0	func	??_GNiRefObject@@UAEPAXI@Z	engine: NiRefObject's scalar deleting destructor (vtable 2fd148 slot 0: --ms_uiObjects, delete); folded by the linker with GameTexturePalette's (vtable 310b30 slot 0), whose destructor is empty	FUN_0042c0e0
+2c110	func	??_GSceneModel@@UAEPAXI@Z	compiler: SceneModel's scalar deleting destructor (vtable 2fd14c slot 0: ~SceneModel, delete)	FUN_0042c110
+31210	func	NiTStringMap<int>::~NiTStringMap	engine: the key maps' destructor (g_gameKeyToBoundKey / g_boundKeyToGameKey, LoadKeyMapFile): frees copied keys, then NiTMap / NiTMapBase (vtables 2fe408, 2fe3ec, 2fe3d0)	stringint_map1_dispose
+31360	func	NiTMap<const char*, int>::scalar deleting destructor	engine: vtable 2fe3ec slot 0	FUN_00431360
+313a0	func	NiTStringMap<int>::scalar deleting destructor	engine: vtable 2fe408 slot 0, calls 31210	stringint_map_dtor
+313c0	func	??_GNiFloatData@@UAEPAXI@Z	engine: NiFloatData vtable 2fe39c slot 0 (~NiFloatData 168200, delete)	FUN_004313c0
+313e0	func	?GetRTTI@NiFloatData@@UBEPBVNiRTTI@@XZ	engine: NiFloatData vtable slot 1	FUN_004313e0
+313f0	func	NiLinFloatKey::NiLinFloatKey	engine: the element constructor NiLinFloatKey::Insert (16e4f0) hands the vector constructor iterator (12-byte keys)	FUN_004313f0
+44600	func	NiPointer<NiObject>::~NiPointer	engine: NiPointer<T>'s destructor out of line, pointer in EAX (one body for every T)	FUN_00444600
+5a100	func	??_G?$NiTArray@V?$BasicString@D@@@@UAEPAXI@Z	engine: NiTArray<String> scalar deleting destructor (vtable 304c70; ~NiTArray 5a050)	FUN_0045a100
+a0df0	func	?_Insert_n@?$vector@HV?$allocator@H@std@@@std@@IAEXPAHIABH@Z	library: std::vector<int>::_Insert_n (push_back a0d90 calls it when full); the audio queue's vectors	FUN_004a0df0
+a1050	func	std::_Uninitialized_copy<int*, int*, std::allocator<int> >	library: forwards to a1100 (vector<int>::_Insert_n)	FUN_004a1050
+a1070	func	std::copy_backward<int*, int*>	library: vector<int>::_Insert_n's backward copy	FUN_004a1070
+a1090	func	std::_Uninit_fill_n<int*, unsigned int, int, std::allocator<int> >	library: fill n ints under a try block (rethrows)	FUN_004a1090
+a1100	func	std::_Uninit_copy<int*, int*, std::allocator<int> >	library: copy ints under a try block (rethrows)	FUN_004a1100
+a1170	func	??1length_error@std@@UAE@XZ	library: std::length_error destructor (the string at +0xc, then exception); referenced by the throw's unwind data	FUN_004a1170
+a1190	func	?what@logic_error@std@@UBEPBDXZ	library: vtable 30ab54 slot 1 (the string's buffer, inline or heap)	FUN_004a1190
+a11a0	func	??_Glength_error@std@@UAEPAXI@Z	library: vtable 30ab54 slot 0 (std::length_error, thrown by vector::_Xlen 12a820)	FUN_004a11a0
+a11d0	func	??0logic_error@std@@QAE@ABV01@@Z	library: copy constructor (exception's, then the string); throw info 3149a8; Ghidra ran a11a0 into it (checks/extra_functions.tsv)	-
+a1200	func	??0length_error@std@@QAE@ABV01@@Z	library: copy constructor; throw info 31498c	FUN_004a1200
+a9630	func	?VectorLength@NiPoint3@@SAMAAV1@@Z	engine: NiPoint3::VectorLength out of line (the square-root table NiPoint3::ms_pSqrtTable, 3275a0)	FUN_004a9630
+aae40	func	?GetRTTI@NiVertexColorProperty@@UBEPBVNiRTTI@@XZ	engine: vtable 30bf10 slot 1	FUN_004aae40
+aae50	func	?Type@NiVertexColorProperty@@UAEHXZ	engine: vtable 30bf10 slot 13 (returns NiProperty::VERTEX_COLOR, 9)	FUN_004aae50
+aae80	func	?GetRTTI@NiZBufferProperty@@UBEPBVNiRTTI@@XZ	engine: vtable 30bed4 slot 1	FUN_004aae80
+aae90	func	?Type@NiZBufferProperty@@UAEHXZ	engine: vtable 30bed4 slot 13 (returns NiProperty::ZBUFFER, 11)	FUN_004aae90
+aaec0	func	??_GNiProperty@@UAEPAXI@Z	engine: ~NiObjectNET then delete: every property class with an empty destructor, folded by the linker (slot 0 of 30bed4, 30bf10, 30bf4c, ...)	FUN_004aaec0
+aaee0	func	?GetRTTI@NiAlphaProperty@@UBEPBVNiRTTI@@XZ	engine: vtable 30bf4c slot 1	FUN_004aaee0
+aaef0	func	?GetBlockAllocationSize@NiObject@@UBEIXZ	engine: `return 0`, NiObject vtable slot 12 in every scene object class; the linker folded every return-0 virtual into it (240 references)	FUN_004aaef0
+aba90	func	??0CComCriticalSection@ATL@@QAE@XZ	library: ATL, zeroes the CRITICAL_SECTION (24 bytes); used by the movie player's DirectShow code (133b9d)	FUN_004aba90
+b0620	func	??_G?$StateStack@H$0GE@@@UAEPAXI@Z	compiler: deleting destructor of the screen-state stack object at 3268f0 (vtable 30c160, made by the static initializer 2beda0; g_screenStack is its +4, g_screenDepth its +0x194): the game's stack class template (int, 100), whose destructor zeroes the depth (87990 is the world-lights one). The source models the object as the two globals (see checks/lanes/gaps.md)	FUN_004b0620
+b0f60	func	??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFpkArchive@@@@UAEPAXI@Z	engine: vtable 30c0e4 slot 0, the base of AssetIndex::m_archives	FUN_004b0f60
+b0ff0	func	??_G?$NiTPointerMap@PBDPAVFpkArchive@@@@UAEPAXI@Z	engine: vtable 30c11c slot 0 (AssetIndex::m_archives' middle class)	FUN_004b0ff0
+b9710	func	?GetRTTI@FxButton@@UBEPBVNiRTTI@@XZ	compiler: NiDeclareRTTI's inline GetRTTI, vtable 3116a0 slot 1	FUN_004b9710
+b9780	func	??_GFxWidgetListener@@UAEPAXI@Z	compiler: vtable 30c4d0 slot 0; folded with the derived listeners' (PauseMenuListener 30c4d8, ShipwrightListener 30e9bc, TradeScreenListener 30f1bc), whose destructors are empty	FUN_004b9780
+c23d0	func	NiTPointerMap<unsigned int, NiPointer<SceneModelAnimation> >::scalar deleting destructor	engine: vtable 30d11c slot 0 (constructor c2380)	FUN_004c23d0
+c2600	func	NiTStringMap<NiPointer<SceneModel> >::~NiTStringMap	engine: g_effectModels' class (vtables 30d100, 30d0e4, 30d0c8): frees copied keys, RemoveAll, the bucket array	FUN_004c2600
+c28b0	func	NiTMapBase<NiTDefaultAllocator<NiPointer<SceneModel> >, const char*, NiPointer<SceneModel> >::scalar deleting destructor	engine: vtable 30d0c8 slot 0	FUN_004c28b0
+c28f0	func	NiTMap<const char*, NiPointer<SceneModel> >::scalar deleting destructor	engine: vtable 30d0e4 slot 0	FUN_004c28f0
+c2930	func	NiTStringMap<NiPointer<SceneModel> >::scalar deleting destructor	engine: vtable 30d100 slot 0, calls c2600	FUN_004c2930
+c2950	func	NiTArray<NiPointer<SceneModelName> >::scalar deleting destructor	engine: vtable 30d138 (SceneModelAnimation's m_pTargetNames), calls the destructor c26a0	FUN_004c2950
+c2980	func	NiTArray<NiDynamicEffect*>::scalar deleting destructor	engine: vtable 30d13c (SceneModel::Reset's m_pLights)	FUN_004c2980
+c29b0	func	NiTMapBase<NiTPointerAllocator<unsigned int>, unsigned int, NiPointer<SceneModelAnimation> >::scalar deleting destructor	engine: vtable 30d0ac slot 0 (constructor c2380)	FUN_004c29b0
+c29f0	func	NiTMapBase<NiTPointerAllocator<unsigned int>, SceneModel*, int>::scalar deleting destructor	engine: vtable 30d04c slot 0, the base of g_attachedSceneModels (static destructor 2bef40)	FUN_004c29f0
+c2a30	func	NiTArray<SceneModel*>::scalar deleting destructor	engine: vtable 30d048 (SneakShadows' arrays)	FUN_004c2a30
+c2a60	func	NiTArray<SceneModelShadow*>::scalar deleting destructor	engine: vtable 311680	FUN_004c2a60
+c2a90	func	NiTArray<NiAVObject*>::scalar deleting destructor	engine: vtable 30d028 (SceneModel::Reset's part lists, SortParts; NiSequence's identical one folded in)	FUN_004c2a90
+c2ac0	func	NiTArray<NiObjectNET*>::scalar deleting destructor	engine: vtable 30d024 (SceneModelAnimation::FindTargets' m_pTargets; NiControllerSequence's folded in)	FUN_004c2ac0
+c2af0	func	NiTArray<NiPointer<NiTimeController> >::scalar deleting destructor	engine: vtable 30d044, calls c2b10	FUN_004c2af0
+c2b10	func	NiTArray<NiPointer<NiTimeController> >::~NiTArray	engine: releases each element, delete[] (constructor c2410; SceneModelAnimation's m_pControllers, NiControllerSequence's)	FUN_004c2b10
+c2b60	func	NiTPointerMap<SceneModel*, int>::scalar deleting destructor	engine: vtable 30d000 slot 0 (g_attachedSceneModels)	FUN_004c2b60
+c2e10	func	??_GShaderMap@NiTexturingProperty@@UAEPAXI@Z	engine: vtable 30d038 slot 0 (~Map, delete)	FUN_004c2e10
+c2e40	func	??_GBackgroundLoadRequest@@UAEPAXI@Z	compiler: deleting destructor of SceneModelLoad's base (vtable 30d01c: slot 0 empty, slot 1 this; releases the NiPointer at +8, SceneModelLoad::m_spPath). The source folds the base into SceneModelLoad (see checks/lanes/gaps.md)	FUN_004c2e40
+ccb70	func	NiTMapBase<NiTDefaultAllocator<int>, String*, int>::scalar deleting destructor	engine: vtable 30d8e0 slot 0, the base of Pedia's StringKeyMap<int>	FUN_004ccb70
+ccbb0	func	NiTMap<String*, int>::scalar deleting destructor	engine: vtable 30d8fc slot 0 (StringKeyMap<int>'s base, pedia/Pedia.h)	FUN_004ccbb0
+ccec0	func	??_GNiCamera@@UAEPAXI@Z	engine: vtable 30d868 slot 0 (~NiCamera, delete)	FUN_004ccec0
+ccef0	func	?GetRTTI@NiCamera@@UBEPBVNiRTTI@@XZ	engine: vtable 30d868 slot 1	FUN_004ccef0
+d45e0	func	NiTListBase<NiTPointerAllocator<unsigned int>, LightDistance*>::scalar deleting destructor	engine: vtable 30e04c (the base of d4580's list)	FUN_004d45e0
+d4600	func	NiTPointerMap<unsigned int, unsigned int>::DeleteItem	engine: clears the item's value and gives the item back to NiTPointerAllocator; every pointer map's slot 6 (folded)	FUN_004d4600
+d4620	func	NiTMapBase<NiTPointerAllocator<unsigned int>, const char*, TextCacheEntry*>::scalar deleting destructor	engine: vtable 30dee0 slot 0, g_textCache's base	FUN_004d4620
+d4660	func	NiTPointerMap<const char*, TextCacheEntry*>::scalar deleting destructor	engine: vtable 30df18 slot 0, g_textCache's middle class	FUN_004d4660
+d46a0	func	NiTMapBase<NiTPointerAllocator<unsigned int>, NiAVObject*, SceneModel*>::scalar deleting destructor	engine: vtable 30df68 slot 0, the base of g_sceneModelsByRoot (static destructor 2bf380)	FUN_004d46a0
+d46e0	func	NiTPointerMap<NiAVObject*, SceneModel*>::scalar deleting destructor	engine: vtable 30df84 slot 0 (g_sceneModelsByRoot)	FUN_004d46e0
+d4a10	func	?GetRTTI@NiFogProperty@@UBEPBVNiRTTI@@XZ	engine: NiFogProperty vtable (30dea4) slot 1	FUN_004d4a10
+d4a20	func	?Type@NiFogProperty@@UAEHXZ	engine: NiFogProperty vtable slot 13 (NiProperty::FOG, 2); folded with other return-2 virtuals (2c51a4, 30f048)	FUN_004d4a20
+d4bb0	func	?GetRTTI@NiTextureAccumulator@@UBEPBVNiRTTI@@XZ	compiler: NiDeclareRTTI's inline GetRTTI, vtable 30dfa0 slot 1	FUN_004d4bb0
+d5810	func	??_GNiStencilProperty@@UAEPAXI@Z	engine: vtable 30e93c slot 0	FUN_004d5810
+d5840	func	?GetRTTI@NiStencilProperty@@UBEPBVNiRTTI@@XZ	engine: vtable 30e93c slot 1	FUN_004d5840
+d5850	func	?Type@NiStencilProperty@@UAEHXZ	engine: vtable 30e93c slot 13 (NiProperty::STENCIL, 7)	FUN_004d5850
+e6560	func	NiTPointerList<LandscapeFlatSpot*>::scalar deleting destructor	engine: vtable 30fd00 slot 0 (LandscapeManager +0xac), calls ee610	FUN_004e6560
+e6580	func	NiTPointerList<LandscapeFeature*>::scalar deleting destructor	engine: vtable 30fdc4 slot 0 (LandscapeManager +0xbc), calls ee5d0	FUN_004e6580
+edb40	func	?GetRTTI@NiExtraData@@UBEPBVNiRTTI@@XZ	engine: vtable 30fe5c slot 1	FUN_004edb40
+edc00	func	NiTListBase<NiTPointerAllocator<unsigned int>, LandscapeFeature*>::scalar deleting destructor	engine: vtable 30fe20	FUN_004edc00
+edc20	func	NiTListBase<NiTPointerAllocator<unsigned int>, LandscapeFlatSpot*>::scalar deleting destructor	engine: vtable 30fcf4	FUN_004edc20
+edc40	func	NiTMapBase<NiTDefaultAllocator<String*>, unsigned char, String*>::scalar deleting destructor	engine: vtable 30fd0c slot 0 (LandscapeManager's texture-name maps)	FUN_004edc40
+edc80	func	NiTMapBase<NiTDefaultAllocator<String*>, unsigned char, String*>::IsKeysEqual	engine: byte keys compared; slot 2 of every unsigned-char map (folded)	FUN_004edc80
+edca0	func	NiTMapBase<NiTDefaultAllocator<String*>, unsigned char, String*>::SetValue	engine: slot 3 (key byte, value)	FUN_004edca0
+edcc0	func	NiTMapBase<NiTDefaultAllocator<NiPointer<NiTexture> >, unsigned char, NiPointer<NiTexture> >::scalar deleting destructor	engine: vtable 30fd48 slot 0 (Terrain::m_textures' base)	FUN_004edcc0
+edd00	func	NiTMapBase<NiTDefaultAllocator<String*>, unsigned char, String*>::KeyToHashIndex	engine: key modulo the table size; slot 1 of every unsigned-char map (folded)	FUN_004edd00
+edd10	func	NiTMapBase<NiTDefaultAllocator<NiPointer<NiTexture> >, unsigned char, NiPointer<NiTexture> >::SetValue	engine: slot 3, assigns the smart pointer	FUN_004edd10
+edd60	func	NiTArray<float>::scalar deleting destructor	engine: vtable 30fe10 (Terrain::m_surfLines)	FUN_004edd60
+edd90	func	NiTMap<unsigned char, String*>::scalar deleting destructor	engine: vtable 30fd28 slot 0 (LandscapeManager's texture-name maps)	FUN_004edd90
+eddd0	func	NiTMap<unsigned char, NiPointer<NiTexture> >::scalar deleting destructor	engine: vtable 30fd64 slot 0 (Terrain::m_textures)	FUN_004eddd0
+ede10	func	NiTMap<unsigned char, NiPointer<NiTexture> >::DeleteItem	engine: releases the item's smart pointer, gives the item back; folded for every NiPointer-valued map (slot 6 of 30fd64, 30d11c, ..., slot 2 of 30fce8)	FUN_004ede10
+ee230	func	NiTListBase<NiTPointerAllocator<unsigned int>, NiPointer<NiAVObject> >::scalar deleting destructor	engine: vtable 30fe14 (CanopyPool's list base)	FUN_004ee230
+ee290	func	NiTPointerList<NiPointer<NiAVObject> >::scalar deleting destructor	engine: vtable 30fce8 slot 0 (CanopyPool::m_pool), calls ee250	FUN_004ee290
+ee5d0	func	NiTPointerList<LandscapeFeature*>::~NiTPointerList	engine: RemoveAll through DeleteItem, base vtable 30fe20	FUN_004ee5d0
+ee610	func	NiTPointerList<LandscapeFlatSpot*>::~NiTPointerList	engine: RemoveAll through DeleteItem, base vtable 30fcf4	FUN_004ee610
+eefd0	func	NiTPointerList<NiShader*>::scalar deleting destructor	engine: vtable 31037c slot 0 (g_pTerrainShaders), calls f0090	FUN_004eefd0
+f0090	func	NiTPointerList<NiShader*>::~NiTPointerList	engine: RemoveAll, base vtable 310370	FUN_004f0090
+f00d0	func	NiTMapBase<NiTPointerAllocator<unsigned int>, const NiPoint3*, FLandscape*>::scalar deleting destructor	engine: vtable 3103a4 slot 0 (g_pLandscapeByVertices' base)	FUN_004f00d0
+f0110	func	NiTListBase<NiTPointerAllocator<unsigned int>, NiShader*>::scalar deleting destructor	engine: vtable 310370	FUN_004f0110
+f1740	func	??_GVirtualStream@@UAEPAXI@Z	compiler: the abstract stream base's deleting destructor (vtable 3104f4 slot 0); Ghidra ran BufferedStream's constructor into it (checks/extra_functions.tsv)	-
+f7bc0	func	??_FStringCacheSlot@@QAEXXZ	compiler: default-constructor closure (StringCacheSlot(String(), 0), this in EAX) for NiTArray<StringCacheSlot>::SetSize's new[]	FUN_004f7bc0
+f7be0	func	??4StringCacheSlot@@QAEAAU0@ABU0@@Z	compiler: the implicit copy assignment (String::operator= inline, then lastUsed); this in EAX; NiTArray<StringCacheSlot>'s SetSize / RemoveAt / SetAt	FUN_004f7be0
+fbe90	func	??0AssetEntry@@QAE@PAV?$BasicString@D@@PBDPBU_FILETIME@@I1@Z	compiler: out-of-line copy of the inline constructor (core/AssetIndex.h; this in ESI): two empty Strings, +0x24 0, Set; AssetMap::ScanFolder calls it	FUN_004fbe90
+1002b0	func	NiTPointerList<SceneModelLoad*>::scalar deleting destructor	engine: vtable 310ac8 slot 0 (g_pSceneModelLoads), calls 100b10	FUN_005002b0
+100b10	func	NiTPointerList<SceneModelLoad*>::~NiTPointerList	engine: RemoveAll, base vtable 310b3c	FUN_00500b10
+100ba0	func	NiTListBase<NiTPointerAllocator<unsigned int>, SceneModelLoad*>::scalar deleting destructor	engine: vtable 310b3c	FUN_00500ba0
+1021b0	func	NiTArray<NiTexturingProperty::ShaderMap*>::scalar deleting destructor	engine: vtable 310bf8 (NiTexturingProperty::SetShaderMap / LoadBinary / CopyMembers)	FUN_005021b0
+102760	func	??_GFxDropDownBox@@UAEPAXI@Z	compiler: vtable 310f80 slot 0	FUN_00502760
+102790	func	?GetRTTI@FxDropDownBox@@UBEPBVNiRTTI@@XZ	compiler: NiDeclareRTTI's inline GetRTTI, vtable 310f80 slot 1	FUN_00502790
+1027e0	func	??_GFxScrollbar@@UAEPAXI@Z	compiler: vtable 310dd0 slot 0	FUN_005027e0
+102810	func	?GetRTTI@FxScrollbar@@UBEPBVNiRTTI@@XZ	compiler: NiDeclareRTTI's inline GetRTTI, vtable 310dd0 slot 1	FUN_00502810
+102930	func	?GetRTTI@FxListBox@@UBEPBVNiRTTI@@XZ	compiler: NiDeclareRTTI's inline GetRTTI, vtable 310e98 slot 1	FUN_00502930
+102940	func	??_G?$NiTArray@PAVFxText@@@@UAEPAXI@Z	engine: NiTArray<FxText*> scalar deleting destructor, vtable 310f60 (FxListBox::m_items)	FUN_00502940
+102a40	func	?GetRTTI@FxRadioButton@@UBEPBVNiRTTI@@XZ	compiler: NiDeclareRTTI's inline GetRTTI, vtable 310d08 slot 1	FUN_00502a40
+102a50	func	NiTListBase<NiTPointerAllocator<unsigned int>, FxRadioButton*>::scalar deleting destructor	engine: vtable 310f64	FUN_00502a50
+102a70	func	NiTPointerList<FxRadioButton*>::scalar deleting destructor	engine: vtable 310f70 slot 0 (FxRadioButton::m_group), calls 102a90	FUN_00502a70
+102a90	func	NiTPointerList<FxRadioButton*>::~NiTPointerList	engine: RemoveAll, base vtable 310f64	FUN_00502a90
+102b90	func	??_GFxDragWidget@@UAEPAXI@Z	compiler: vtable 310c40 slot 0	FUN_00502b90
+102bc0	func	?GetRTTI@FxDragWidget@@UBEPBVNiRTTI@@XZ	compiler: NiDeclareRTTI's inline GetRTTI, vtable 310c40 slot 1	FUN_00502bc0
+102c50	func	??_GFxText@@UAEPAXI@Z	compiler: vtable 311048 slot 0 (~FxText 1141c0, delete)	FUN_00502c50
+102c70	func	?GetRTTI@FxText@@UBEPBVNiRTTI@@XZ	compiler: NiDeclareRTTI's inline GetRTTI, vtable 311048 slot 1	FUN_00502c70
+104770	func	NiTStringPointerMap<FxWidget*>::~NiTStringPointerMap	engine: FxWidgetManager::m_widgetsByName's class (vtables 3111e8, 311220, 311204)	FUN_00504770
+1047f0	func	NiTMapBase<NiTPointerAllocator<unsigned int>, const char*, FxWidget*>::scalar deleting destructor	engine: vtable 311204 slot 0	FUN_005047f0
+104830	func	NiTPointerMap<const char*, FxWidget*>::scalar deleting destructor	engine: vtable 311220 slot 0	FUN_00504830
+104870	func	NiTStringPointerMap<FxWidget*>::scalar deleting destructor	engine: vtable 3111e8 slot 0, calls 104770	FUN_00504870
+104890	func	NiTListBase<NiTPointerAllocator<unsigned int>, void*>::scalar deleting destructor	engine: vtable 3111b8 (the base of 104910's list)	FUN_00504890
+1048b0	func	NiTListBase<NiTPointerAllocator<unsigned int>, FxWidgetListener*>::scalar deleting destructor	engine: vtable 3111c4 (the base of 104950's list)	FUN_005048b0
+1048d0	func	NiTPointerList<void*>::scalar deleting destructor	engine: vtable 3111d0 slot 0, calls 104910	FUN_005048d0
+1048f0	func	NiTPointerList<FxWidgetListener*>::scalar deleting destructor	engine: vtable 3111dc slot 0, calls 104950	FUN_005048f0
+106c30	func	??_GFxCheckBox@@UAEPAXI@Z	compiler: vtable 3113e8 slot 0	FUN_00506c30
+106e50	func	?GetRTTI@FxCheckBox@@UBEPBVNiRTTI@@XZ	compiler: NiDeclareRTTI's inline GetRTTI, vtable 3113e8 slot 1	FUN_00506e50
+1071d0	func	??_GFxWidget@@UAEPAXI@Z	compiler: vtable 3114b0 slot 0	FUN_005071d0
+108110	func	?GetRTTI@FxWidget@@UBEPBVNiRTTI@@XZ	compiler: NiDeclareRTTI's inline GetRTTI, vtable 3114b0 slot 1	FUN_00508110
+10af70	func	NiTArray<FFileLoader*>::scalar deleting destructor	engine: vtable 3115f4 (FFileBackgroundLoader's and BackgroundContext's arrays; the engine's NiSequence / NiControllerSequence / NiKeyframeManager pointer arrays use the same, folded)	FUN_0050af70
+124530	func	?GetRTTI@FxPane@@UBEPBVNiRTTI@@XZ	compiler: NiDeclareRTTI's inline GetRTTI, vtable 312b20 slot 1	FUN_00524530
+abab0	func	?Init@CComCriticalSection@ATL@@QAEJXZ	library: ATL, InitializeCriticalSection under SEH, E_OUTOFMEMORY on STATUS_NO_MEMORY; the movie player's DirectShow code (133bcd)	ATL::CComCriticalSection::Init

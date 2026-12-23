@@ -1,0 +1,47 @@
+?Set3DAudioDriver@AudioManager@@QAEXV?$BasicString@D@@@Z	983f0	was FUN_004983f0
+?GetMovieVolume@@YAMXZ	98450	was FUN_00498450
+?InitAudioSystem@AudioManager@@QAE_N_N@Z	984a0	was FUN_004984a0
+?Pause@AudioManager@@QAEX_N0@Z	98570	was FUN_00498570
+??0AudioCommand@@QAE@ABU0@@Z	985e0	was FUN_004985e0; the compiler's copy constructor
+?Resume@AudioManager@@QAEX_N@Z	98670	was FUN_00498670
+?AttachListener@AudioManager@@QAEX_NV?$NiPointer@VNiAVObject@@@@@Z	986e0	was FUN_004986e0
+?SetListenerTransform@AudioManager@@QAEX_NVNiPoint3@@1@Z	987a0	was FUN_004987a0
+?PushScene@AudioManager@@QAEXH@Z	98850	was FUN_00498850
+?PopScene@AudioManager@@QAEXH@Z	98a50	was FUN_00498a50
+?Run@AudioThread@@UAEXXZ	97d30	was FUN_00497d30 (u067's range)
+??0AudioManager@@QAE@XZ	97e60	was FUN_00497e60 (u067's range)
+??1AudioManager@@QAE@XZ	97f10	was FUN_00497f10 (u067's range)
+?Init@AudioManager@@QAE_NXZ	97fd0	was FUN_00497fd0 (u067's range)
+?Shutdown@AudioManager@@QAEXXZ	98260	was FUN_00498260 (u067's range)
+?PlaySound2D@AudioManager@@QAEX_NHHHHHPAPAVSound2D@@M@Z	9eff0	was FUN_0049eff0
+?PlayStreamed2D@AudioManager@@QAEX_NHHHHHPAPAVSound2D@@M@Z	9f130	was FUN_0049f130
+?PlayOrResume2D@AudioManager@@QAEX_NHHHHHPAPAVSound2D@@M@Z	9f290	was FUN_0049f290
+?StopSound2D@AudioManager@@QAEX_NHPAPAVSound2D@@M@Z	9f3f0	was FUN_0049f3f0
+?FadeOutSound2D@AudioManager@@QAEX_NHPAPAVSound2D@@M@Z	9f4c0	was FUN_0049f4c0
+?SetSound3DVolumeScale@AudioManager@@QAEX_NHPAPAVSound3D@@M@Z	9f580	was FUN_0049f580
+?SetSound2DVolume@AudioManager@@QAEX_NHPAPAVSound2D@@M@Z	9f630	was FUN_0049f630
+?SetSound2DVolumeScale@AudioManager@@QAEX_NHPAPAVSound2D@@M@Z	9f6f0	was FUN_0049f6f0
+?SetSound2DPitchShift@AudioManager@@QAEX_NHPAPAVSound2D@@H@Z	9f7a0	was FUN_0049f7a0
+?SetSound2DPitchShiftAndScale@AudioManager@@QAEX_NHPAPAVSound2D@@HM@Z	9f860	was FUN_0049f860
+?PlaySound3D@AudioManager@@QAEX_NHV?$NiPointer@VNiAVObject@@@@VNiPoint3@@HHHHHPAPAVSound3D@@M@Z	9f930	was FUN_0049f930
+?PlayOrResume3D@AudioManager@@QAEX_NHV?$NiPointer@VNiAVObject@@@@VNiPoint3@@HHHHHPAPAVSound3D@@M@Z	9fb80	was FUN_0049fb80
+?PlaySoundFile3D@AudioManager@@QAEX_NPBDVNiPoint3@@HHHHV?$NiPointer@VNiAVObject@@@@HPAPAVSound3D@@@Z	9fda0	was FUN_0049fda0
+?StopSound3D@AudioManager@@QAEX_NHPAPAVSound3D@@M@Z	9ff70	was FUN_0049ff70
+?FadeOutSound3D@AudioManager@@QAEX_NHPAPAVSound3D@@M@Z	a0040	was FUN_004a0040
+?SetSound3DPosition@AudioManager@@QAEX_NHPAPAVSound3D@@VNiPoint3@@@Z	a0100	was FUN_004a0100
+?SetSound3DVolume@AudioManager@@QAEX_NHPAPAVSound3D@@M@Z	a01e0	was FUN_004a01e0
+?SetSound3DPitchShift@AudioManager@@QAEX_NHPAPAVSound3D@@H@Z	a02a0	was FUN_004a02a0
+?SetSound3DPitchShiftAndScale@AudioManager@@QAEX_NHPAPAVSound3D@@HM@Z	a0360	was FUN_004a0360
+?StopSoundGroup@AudioManager@@QAEX_NPAPAVSoundGroup@@M@Z	a0430	was FUN_004a0430
+?SetSoundGroupVolume@AudioManager@@QAEX_NPAPAVSoundGroup@@H@Z	a04d0	was FUN_004a04d0
+?PlayMusic@AudioManager@@QAEX_NHHHH0M0PAXH@Z	a0560	was FUN_004a0560
+?StartMusicTrack@AudioManager@@QAEX_NHHPAXH@Z	a06c0	was FUN_004a06c0
+?QueueMusicTrack@AudioManager@@QAEX_NHHPAXH@Z	a07c0	was FUN_004a07c0
+?PlayMusicIfIdle@AudioManager@@QAEX_NHHHH0M0PAXH@Z	a08b0	was FUN_004a08b0
+?StopMusic@AudioManager@@QAEX_NHM@Z	a0a10	was FUN_004a0a10
+?SetMusicVolume@AudioManager@@QAEX_NHPAPAVSound2D@@H@Z	a0ac0	was FUN_004a0ac0
+?GetSceneSoundContext@@YAHH@Z	a0b70	was FUN_004a0b70
+?LoadDanceCues@AudioManager@@QAE_NHH@Z	a0c00	was FUN_004a0c00
+??_GAudioThread@@UAEPAXI@Z	a12b0	was FUN_004a12b0; the deleting destructor (vtable 30ab5c)
+?LoadSoundContext@AudioManager@@QAE_NHH@Z	9aed0	was FUN_0049aed0
+?UnloadSoundContexts@AudioManager@@QAE_NHPBH@Z	9af70	was FUN_0049af70

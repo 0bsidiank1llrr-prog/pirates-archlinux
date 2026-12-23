@@ -1,0 +1,44 @@
+#file	function	what	verdict	fixed
+battle/BattleShipMotion.cpp	BlastOverboard	SceneModel flags: the original clears EBX (0, foreground) for crewman x2, cannon_barrel, cannon_truck, barrel_01; ours took the default SMF_BACKGROUND (1)	real	yes (explicit 0)
+battle/ShipBattleCore.cpp	DoShipBattleCore	SceneModel flags of the boarding fade quad: original 0, ours default 1 (both branches)	real	yes (explicit 0)
+dance/Dance.cpp	Dance	SceneModel flags of the four ballrooms and ballroom_lights: original 0, ours default 1	real	yes (explicit 0)
+dance/DanceSupport.cpp	PlayDanceCamera	SceneModel flags of dance_intro_camera / dance_outro_camera: original 0, ours default 1	real	yes (explicit 0)
+duel/DuelSetup.cpp	LoadTavernInterface	SceneModel flags of tav_s/e/f/d_iface: original 0, ours default 1	real	yes (explicit 0)
+pedia/PediaPages.cpp	Pedia::ReadPicture	SceneModel flags of both pictures: original 0, ours default 1	real	yes (explicit 0)
+sneak/SneakAroundTown.cpp	NewSneakModel (SneakAroundTown)	SceneModel flags of every town scenery piece: original 0, ours default 1	real	yes (explicit 0)
+render/Water.cpp	Water::Update	float: ours 1000, original 0.01 and 100000 (m_scale * 0.01f * scale * 100000.0f reassociated by cl in ours)	compiler freedom (rounding only)	no
+render/Water.cpp	Water::Water	small: the original stores the WaterSparkle seed 7 before overwriting it with this; ours drops the dead store	compiler freedom	no
+render/Water.cpp	CreateReflectionCamera	vtable 30d868 stored again after GameCamera's constructor (an empty subclass whose vtable ICF folded into GameCamera's)	compiler/linker freedom (filter taught)	no
+render/FTrail.cpp	FTrail::AddSegment	floats k/6 only in ours: the k loop unrolled and folded	compiler freedom (filter taught)	no
+render/GameCamera.cpp	GetCameraFov	float: ours 2 * 57.29578 folded, the original adds atan to itself	compiler freedom (filter taught)	no
+render/HudDraw.cpp	ArgbToColor	float 2^32 in ours: an unsigned to float conversion; the operand is 0..255 here	compiler freedom (medium rule)	no
+render/ShaderChoice.cpp	ShipHullShaderChoice ctor	"TShipHull_11" only in ours: the original's `and eax, offset` was dropped by the tool	tool (fixed)	n/a
+render/SceneModelSetup.cpp	SceneModel::SetShipNation	emblem strings only in ours: ours inlines SetSailEmblems, the original calls it	inlining (filter taught)	no
+render/SceneLighting.cpp	SetSkyColors	push 1 twice in the original: NiPointer temporaries released through vtable slot 0	compiler/source shape (filter taught)	no
+render/SceneLighting.cpp	SetLightShaderConstants	cmp esi, 0x78 in ours: the sparkle loop's end counted in bytes, the original counts down	compiler freedom (filter taught)	no
+terrain/FLandscapeCells.cpp	FillTexCoords / CreateGeometry / FillVertices	0.995 / 1.005 / 2^32 only in the original: our helpers HasUnscaledTexCoords / FillHeightVertices hold them	inlining (filter taught)	no
+terrain/LandscapeConfig.cpp	LandscapeManager ctor / PrepareTerrains	-1e6 and 5.0 moved through a register	tool (fixed)	n/a
+terrain/TerrainShader.cpp	PackFloat3ToUByte4	127.5 only in ours: 255 * 0.5 folded	compiler freedom	no
+core/TextFile.cpp	ReadLine / WriteNarrowLine / ...	"\r\n" and L"\r\n" only in ours: the tool rejected whitespace-only literals	tool (fixed)	n/a
+core/AssetIndex.cpp	ScanArchives	"FPK" read as a vtable	tool (fixed)	n/a
+land/LandBattleCombat.cpp	UpdateLandBattleSide	0.0 from a constant in ours, from a stored integer 0 in the original; -1000 against 1000 negated	compiler freedom (filter taught)	no
+game/MonthlyUpdate.cpp	SpawnDeliveryMissionsNearPlayer	small 5/9/10 pushed in the original's branches before a merged call; ours computes into a variable	compiler freedom (tail merging)	no
+town/Tavern.cpp, town/TownGossip.cpp, town/TownMenu.cpp	VisitTavern / CommentAboutDaughterOrUpgradeOrGoods / DivideLoot	strings only ours: the original's literals hold the coin glyph \x01 ("@NUM \x01"), which the reader rejected; ours are byte-identical	tool (fixed)	n/a
+game/EventLog.cpp, ui/HallOfFame.cpp, ui/MapScreen.cpp	DescribeLogEvent / FormatRetirementText / GetCityDescription	"\n" only ours: a whitespace-only literal read through a memory operand (inline strcat) was rejected on the original side	tool (fixed)	n/a
+platform/WinMain.cpp, audio/SceneSounds.cpp	WinMain / PlayDuelFountainSound	"/BREAK=" and "dummy_audio_01" read with a byte of the preceding data: an address taken as an immediate is no longer scanned back	tool (fixed)	n/a
+audio/Sound.cpp, audio/Sound3D.cpp	Sound2D/Sound3D::GetMixVolume	1.0 only in the original: `level = 1.0f; ... volume * level` against ours `volume * 1.0f` folded	compiler freedom (filter taught)	no
+audio/Sound3D.cpp	Sound3D::UpdateVolume	SetVolume(3, *, *) against ours (..., 0): the original's `push 0` (unused) before the branch was eaten by GetMixVolume's arguments; a plain `ret` callee now takes none	tool (fixed)	n/a
+menu/OptionsMenu.cpp	AddOptionSlider	2.5088 ours, 0.98 original: 1.6 * 1.6 * 0.98 folded	compiler freedom (filter taught)	no
+ui/MapScreen.cpp	ShowMap	-0.01 only in the original: `-(x * 0.01) / 2` folded into the constant	compiler freedom (filter taught)	no
+town/TownMenu.cpp	BuildTownCardScene	"sefd" only in the original: the original indexes "sefd" where ours indexes s_townNationLetters ("sefdp"); the pirate index never reaches that table	source shape, same behaviour	no
+core/BackgroundLoader.cpp	FFileLoader::Load	the exception message only in the original: our catch block is a separate funclet the tool does not read	tool limitation	no
+pedia/PediaScreen.cpp	ShortenToWidth	"" only ours (an inlined String helper)	inlining	no
+sneak/SneakAroundTown.cpp	SneakAroundTown	FloodSneakMap(25, 25, 5) against (25+dx, 25+dy, 6): the original inlined the first level of the recursion	inlining	no
+land/LandBattleDraw.cpp, duel/Duel.cpp, town/TradeScreen.cpp, menu/OptionsMenu.cpp, town/Tavern.cpp	(argument rows)	constants paired with another call of the same callee; each value checked present in the original's calls (DrawHudText 80/67, DrawModelAt -15/-100, sounds 45/51, AddLogEvent 37/66)	tool (pairing; filters taught: per-callee pools, string pairing, a moved 0, loop-head registers)	n/a
+sneak/SneakDraw.cpp	DrawSneakTown	SafeGetAxisAlignedDistance(33 deg) paired with the original's 123 deg call through a tail-merged register load; both calls exist on both sides	tool (pairing)	n/a
+render/SceneLighting.cpp	SetSkyColors (pre-fix, 359b923)	parameter flow: our parameter 0 used as the original uses its 1 (NiColor*): found by the new params check; already fixed by the render worker	real (fixed by render worker)	yes
+game/ShipSpawn.cpp	GetCameraNearFar	params row: near / far pointers only stored through; ours stores far, near as the original does	tool (alike parameters)	n/a
+scene/CrewModels.cpp	CreateCrewModel	params row: the original takes the nation in EAX, kind and city on the stack; ours is in the same order	tool (LTCG register parameter)	n/a
+ui/FxWidgetBase.cpp, terrain/FLandscapeCells.cpp, menu/PauseMenu.cpp, game/GameState.cpp, render/ModelNodes.cpp	FxWidget ctor / ShaderCellBuilder::Create / PauseMenu::Run / ShowCapturedLootScreen / AttachEffectToNode	params rows: parameters passed straight on to one callee whose original takes some in registers; checked against the decompiled original: same order	tool (pass-through, medium where only argument positions are the evidence)	n/a
+audio/SoundNames.cpp	AudioManager::PlaySoundByName	8 argument rows and the pushed ids 174..255 only in the original: the original keeps one PlaySound call per case (the ids pushed), ours assigns `script = ...` and calls once (the ids loaded into a register before the shared call); the ids are the same	compiler freedom (tail merging)	no
+audio/AudioControl.cpp, game/CityQueries.cpp, town/Governor.cpp, scene/MaroonAndPrison.cpp, battle/ShipBattleCore.cpp, scene/TownInterior.cpp, ui/MapScreen.cpp, town/Tavern.cpp, town/TradeScreen.cpp, menu/OptionsMenu.cpp, duel/Duel.cpp	StartLandSounds / StartSeaSounds / DoShipBattle / SpeakToLeader / MaroonOnDesertIsland / DoShipBattleCore / BeginTownScene / ShowMap / VisitTavern / TradeScreen::Draw / RunOptionsPage / Duel	remaining argument rows of open or inlined functions: the original's pushes for a merged call counted with the neighbouring call, or paths merged through registers; sampled ones checked present in the original	tool (attribution, open functions)	n/a

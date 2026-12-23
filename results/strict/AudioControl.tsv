@@ -1,0 +1,30 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?PlayLandmarkSound@@YAXPAUShip@@HH@Z	a3c40	inlined+	string			low	-"The audio manager has not been properly initialized yet": via UnkAudio1
+?PlayLandmarkSound@@YAXPAUShip@@HH@Z	a3c40	inlined+	small			low	-0(pushed,stored): via UnkAudio1; -1(pushed,regarg): via UnkAudio1
+?PlayUiSound@@YAXH@Z	a2380	match	order	FUN_004889c0 FUN_004889c0 FUN_004889c0 UnkPlaySound1	UnkPlaySound1 FUN_004889c0 FUN_004889c0 FUN_004889c0	low	same callees, another order from call 0
+?PrepareMusic@@YAXHHHH@Z	a2080	open	small	100(pushed)		medium	
+?PrepareMusic@@YAXHHHH@Z	a2080	open	small			low	1 4/2 (pushedx2,storedx2 | storedx2)
+?StartLandSounds@@YAX_N@Z	a3db0	inlined	small			low	+0(pushed): ours inlines UnkPlaySound1; +1(pushedx2): ours inlines UnkPlaySound1; 101 3/1 (pushedx3 | pushed)
+?StartLandSounds@@YAX_N@Z	a3db0	inlined	args	UnkPlaySound1#0(101, 0xffffffff, 0xffffffff, 0xffffffff, *, -1, 0xffffffff)	UnkPlaySound1#0(101, 0xffffffff, 0xffffffff, -1, *, 25, -1, *, 100, -1)	high	different constants
+?StartLandSounds@@YAX_N@Z	a3db0	inlined	args			low	constant on one side only: FUN_00488fc0#0 ours(*, 100, -1) orig(); FUN_00489040#0 ours(*, 25, -1) orig()
+?StartPirateHunterMusic@@YAXPAUShip@@@Z	a3b20	open	small	103(pushed)		medium	
+?StartPirateHunterMusic@@YAXPAUShip@@@Z	a3b20	open	small			low	0 5/3 (pushedx5 | pushedx3); 1 4/1 (pushedx3,stored | stored)
+?StartPirateHunterMusic@@YAXPAUShip@@@Z	a3b20	open	args			low	constant on one side only: OutputSoundRemarksF#0 ours(1, "The audio manager has not been properly initialized yet", 0) orig("The audio manager has not been properly initialized yet", 0)
+?StartSailingSounds@@YAXXZ	a24b0	inlined+	string			low	-"The audio manager has not been properly initialized yet": via UnkAudio1
+?StartSailingSounds@@YAXXZ	a24b0	inlined+	small			low	0 14/9 (comparedx2,pushedx4,storedx8 | comparedx2,pushedx3,storedx4); 1 4/5 (pushedx3,stored | pushedx2,regargx2,stored); +2(pushed): ours inlines FUN_0049aed0; -3(pushed): via FUN_00498850; 25 2/1 (pushedx2 | pushed); -40(pushed): via FUN_00498850; 97 2/1 (pushedx2 | pushed); 100 2/1 (pushedx2 | pushed)
+?StartSailingSounds@@YAXXZ	a24b0	inlined+	args			low	constant on one side only: UnkPlaySound1#2 ours(104, 0xffffffff, 0xffffffff, 0xffffffff, *, -1, 0xffffffff) orig(104, 0xffffffff, 0xffffffff, -1); UnkPlaySound1#1 ours(100, 0xffffffff, 0xffffffff, 0xffffffff, *, -1, 0xffffffff) orig(100, 0xffffffff, 0xffffffff, -1); UnkPlaySound1#0 ours(97, 0xffffffff, 0xffffffff, 0xffffffff, *, -1, 0xffffffff) orig(97, 0xffffffff, 0xffffffff, -1)
+?StartSeaSounds@@YAX_N@Z	a3f10	inlined	small			low	+0(pushed): ours inlines UnkPlaySound1; +1(pushed): ours inlines UnkPlaySound1; 100 2/1 (pushedx2 | pushed)
+?StartSeaSounds@@YAX_N@Z	a3f10	inlined	args	UnkPlaySound1#0(100, 0xffffffff, 0xffffffff, 0xffffffff, *, -1, 0xffffffff)	UnkPlaySound1#0(100, 0xffffffff, 0xffffffff, -1, *, 101, -1)	high	different constants
+?StartSeaSounds@@YAX_N@Z	a3f10	inlined	args			low	constant on one side only: FUN_00488fc0#0 ours(*, 101, -1) orig()
+?StartSneakSounds@@YAXXZ	a4140	inlined	small			low	0 8/6 (pushedx5,storedx3 | compared,pushedx2,storedx3); 1 4/2 (pushedx3,stored | regarg,stored)
+?StopPreparedMusic@@YAX_N0M@Z	a22f0	match	args			low	constant on one side only: FUN_00488ed0#2 ours(*) orig(1)
+?StopSailingSounds@@YAXXZ	a29c0	open	small			low	0 4/5 (pushed,storedx3 | pushed,regarg,storedx3); +2(pushed): ours inlines FUN_0049aed0; -40(pushed): via FUN_00498a50
+?StopSeaAmbience@@YAXXZ	a2c20	match	args			low	constant on one side only: FUN_00488fc0#2 ours(*, 100, -1) orig(); FUN_00488fc0#1 ours(*, 97, -1) orig(); FUN_00488fc0#0 ours(*, 94, 0.5) orig(); FUN_00489040#2 ours(*, 22, -1) orig(*, 22, -1, *, 24, -1, *, 25, -1, *, 100, -1, *, 97, -1, *, 94, 0.5); FUN_00489040#1 ours(*, 24, -1) orig(); FUN_00489040#0 ours(*, 25, -1) orig()
+?StopSneakSounds@@YAXXZ	a4340	open	small			low	-40(pushed): via FUN_00498a50
+?StopSneakSounds@@YAXXZ	a4340	open	args			low	constant on one side only: FUN_00489040#4 ours(*, 0xffffffff, -1) orig(); FUN_00489040#3 ours(*, 0xffffffff, -1) orig(); FUN_00489040#2 ours(*, 0xffffffff, -1) orig(); FUN_00489040#1 ours(*, 0xffffffff, -1) orig(); FUN_00489040#0 ours(*, 0xffffffff, -1) orig(); FUN_00489210#4 ours(*) orig(*, *, 0xffffffff, -1, *, 0xffffffff, -1, *, 0xffffffff, -1, *, 0xffffffff, -1, *, 0xffffffff, -1); FUN_00488ed0#0 ours(1) orig(); FUN_004a14b0#1 ours() orig(1, *, *, *, *)
+?UpdateSailingSounds@@YAXPAVSceneModel@@H@Z	a2d50	inlined	float			low	counts ours/original: -1 5/4, 1 4/5, 1000 8/10
+?UpdateSailingSounds@@YAXPAVSceneModel@@H@Z	a2d50	inlined	small			low	1 12/7 (comparedx3,pushedx7,storedx2 | comparedx3,pushed,regarg,storedx2); 22 3/2 (pushedx3 | pushedx2); 25 3/2 (compared,pushedx2 | compared,regarg)
+?UpdateSailingSounds@@YAXPAVSceneModel@@H@Z	a2d50	inlined	args			low	constant on one side only: ftol2#8 ours(*, 0, 0, 0, 0xffffffff, 0, 0x384) orig(); ftol2#5 ours(0, 0, 0, 0xffffffff, 0, 0x384) orig(); ftol2#3 ours(*, 0, 0, 0, 0xffffffff, 0, 0x384) orig(); ftol2#1 ours(*, 0, 0, 0, 0xffffffff, 0, 0x384) orig(); FUN_004bbc10#3 ours(*, *) orig(*, *, *, *, 0, 0, 0, 0xffffffff, 0, r:0x384); FUN_004bbc10#2 ours(*, *) orig(*, *, *, *, 0, 0, 0, 0xffffffff, 0, r:0x384); FUN_004bbc10#1 ours(*, *) orig(*, *, *, *, 0, 0, 0, 0xffffffff, 0, r:0x384); FUN_004bbc10#0 ours(*, *) orig(*, *, *, *, 0, 0, 0, 0xffffffff, 0, r:0x384)
+?UpdateSneakMusic@@YAXXZ	a46f0	match	args			low	constant on one side only: FUN_00488d90#0 ours(2, 1, 1, 1, 0xffffffff, 0xffffffff, 0xffffffff, 0, 0xffffffff) orig(); UnkPlaySound1#0 ours(3, 0xffffffff, 0xffffffff, 0xffffffff, 0, -1, 0xffffffff) orig(3, 0xffffffff, 0xffffffff, -1, 2, 1, 1, 1, 0xffffffff, 0xffffffff, 0xffffffff, 0, 0xffffffff, r:0, r:0xffffffff, r:0xffffffff)
+?UpdateSneakSounds@@YAXPAVSceneModel@@HH@Z	a44e0	open	float	-1	1	low	related: negated
+?UpdateStormSounds@@YAXXZ	a39e0	open	small			low	-1(regarg): via FUN_004889c0; 3 2/1 (comparedx2 | compared)

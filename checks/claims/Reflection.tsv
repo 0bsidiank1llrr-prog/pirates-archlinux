@@ -1,0 +1,10 @@
+#symbol	rva	note
+?Release@Reflection@@QAEXXZ	d4e60
+?Init@Reflection@@QAEXPAVNiAVObject@@PAVNiCamera@@@Z	d4eb0
+?CreateCamera@Reflection@@QAEXXZ	d4f10
+?Render@Reflection@@QAEXPAVNiAVObject@@@Z	d4fe0
+?CreateReflectionTexture@@YA?AV?$NiPointer@VNiRenderedTexture@@@@XZ	d51c0
+?SetUpSurface@Reflection@@QAEXPAVNiAVObject@@@Z	d5270
+?MirrorScene@Reflection@@QAEXXZ	d5330
+?FlipCulling@Reflection@@QAEXPAVNiAVObject@@@Z	d5480
+?GetReflectionMatrix@Reflection@@QAEXPAUD3DXMATRIX@@@Z	d5590

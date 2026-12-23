@@ -1,0 +1,26 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?ClearHistory@Pedia@@QAEXXZ	c56d0	match	small			low	0 3/16 (storedx3 | comparedx5,storedx11)
+?DrawNavigationLabel@Pedia@@QAEXXZ	c4640	open	float	1		low	1.0 folded away on one side
+?DrawNavigationLabel@Pedia@@QAEXXZ	c4640	open	float			low	counts ours/original: 0.5 1/2
+?DrawNavigationLabel@Pedia@@QAEXXZ	c4640	open	small		70(regarg)	medium	
+?DrawNavigationLabel@Pedia@@QAEXXZ	c4640	open	small			low	0 8/4 (pushedx8 | pushedx2,regargx2)
+?DrawNavigationLabel@Pedia@@QAEXXZ	c4640	open	args			low	constant on one side only: FUN_00506440#4 ours(0) orig(); FUN_00506440#3 ours(0) orig(); FUN_00506440#2 ours(0) orig(); FUN_00506440#1 ours(0) orig(); struct1_setF#0 ours(*, *) orig("Back"|"Forward"|"Home"|"Next"|"Previous")
+?GetNextTopic@Pedia@@QAE?AV?$BasicString@D@@H@Z	c4aa0	inlined+	small			low	0 5/10 (storedx5 | storedx10); 2 2/1 (comparedx2 | compared)
+?GetPreviousTopic@Pedia@@QAE?AV?$BasicString@D@@H@Z	c5030	open	small			low	0 6/17 (storedx6 | comparedx2,regarg,storedx14)
+?HistoryBack@Pedia@@QAEXXZ	c5960	inlined+	float			low	--1: via FUN_0042e730
+?HistoryBack@Pedia@@QAEXXZ	c5960	inlined+	small	2(pushed)		medium	
+?HistoryBack@Pedia@@QAEXXZ	c5960	inlined+	small			low	-45(pushed): via FUN_0042e730
+?HistoryForward@Pedia@@QAEXXZ	c5910	inlined+	float			low	--1: via FUN_0042e730
+?HistoryForward@Pedia@@QAEXXZ	c5910	inlined+	small	2(pushed)		medium	
+?HistoryForward@Pedia@@QAEXXZ	c5910	inlined+	small			low	0 1/2 (stored | regarg,stored); -45(pushed): via FUN_0042e730
+?ScrollDown@Pedia@@QAEXH@Z	c59b0	open	float			low	--1: via FUN_0042e730; -0.5: via FUN_00503780
+?ScrollDown@Pedia@@QAEXH@Z	c59b0	open	small	5(pushed)		medium	
+?ScrollDown@Pedia@@QAEXH@Z	c59b0	open	small			low	-54(pushed): via FUN_0042e730
+?ScrollUp@Pedia@@QAEXH@Z	c5a60	open	float			low	--1: via FUN_0042e730; -0.5: via FUN_005037e0
+?ScrollUp@Pedia@@QAEXH@Z	c5a60	open	small	5(pushed)		medium	
+?ScrollUp@Pedia@@QAEXH@Z	c5a60	open	small			low	-54(pushed): via FUN_0042e730
+?ShowNext@Pedia@@QAEXH@Z	c4860	inlined+	float			low	--1: via FUN_0042e730
+?ShowNext@Pedia@@QAEXH@Z	c4860	inlined+	small			low	0 3/4 (storedx3 | regarg,storedx3); +2(pushed): ours inlines FUN_004c4aa0; -45(pushed): via FUN_0042e730
+?ShowPrevious@Pedia@@QAEXH@Z	c4980	inlined+	float			low	--1: via FUN_0042e730
+?ShowPrevious@Pedia@@QAEXH@Z	c4980	inlined+	small	2(pushed)		medium	
+?ShowPrevious@Pedia@@QAEXH@Z	c4980	inlined+	small			low	0 3/5 (storedx3 | regargx2,storedx3); -45(pushed): via FUN_0042e730

@@ -1,0 +1,16 @@
+?OnEvent@PauseMenuListener@@UAE_NPAVFxWidget@@HHH@Z	b1350	u079
+??0PauseMenu@@QAE@XZ	b1740	u079
+?AddPauseMenuButton@@YAPAVPauseMenuButton@@PAVPauseMenu@@HPBD1HHH@Z	b17f0	u079
+?RemovePauseMenuButton@@YAXPAVPauseMenu@@H@Z	b1940	u079
+?ShowPauseMenuButton@@YAXPAVPauseMenu@@H@Z	b1990	u079
+?Open@PauseMenu@@QAEX_N00@Z	b19e0	u079
+?Close@PauseMenu@@QAEXXZ	b1ec0	u079
+??1PauseMenu@@QAE@XZ	b2040	u079
+?LoadMenuFont@@YAXH@Z	b20f0	u079
+?LoadMenuFonts@@YAXXZ	b2160	u079
+?FreeMenuFonts@@YAXXZ	b2170	u079
+?Run@PauseMenu@@QAEXH_N00@Z	b21a0	u079
+?DrawPauseMenuBackdrop@@YAXPAVPauseMenu@@_N@Z	b24a0	u079
+?GetPauseMenuInput@@YAHPAVPauseMenu@@_N@Z	b2760	u079
+?HandleKey@PauseMenu@@QAE_NH_N00@Z	b2810	u079
+?SetPage@PauseMenu@@QAEXH@Z	b97a0	u079 (in u082's range)

@@ -1,0 +1,21 @@
+?OutputSoundRemarksF@@YA_NHPBDZZ	88840	level in EAX
+?PlaySoundAtObject@@YAXPBDPAVNiAVObject@@@Z	88880	was FUN_00488880; name in EDI
+?QueuePlaySound2D@@YAXHHHHPAPAVSound2D@@MH@Z	888e0	was UnkPlaySound1; pitch in ECX, variant in ESI, handle in EAX
+?QueuePlayOrResume2D@@YAXPAPAVSound2D@@HHHHMH@Z	889c0	was FUN_004889c0
+?QueuePlaySound3D@@YAXHVNiPoint3@@HHHHPAPAVSound3D@@MH@Z	88a80	was UnkAudio1
+?QueuePlayOrResume3D@@YAXPAPAVSound3D@@HVNiPoint3@@HHHHMH@Z	88b00	was FUN_00488b00
+?QueuePlaySound3DAtModel@@YAXHPAVSceneModel@@HHHHPAPAVSound3D@@MH@Z	88b80	was FUN_00488b80; model in EDI
+?QueuePlayOrResume3DAtModel@@YAXPAPAVSound3D@@HPAVSceneModel@@HHHHMH@Z	88c30	was FUN_00488c30; model in EDI
+?QueuePlaySound3DAtNode@@YAXHPAVNiAVObject@@HHHHPAPAVSound3D@@MH@Z	88ce0	was FUN_00488ce0; node in ESI
+?QueuePlayMusic@@YAXH_NM0HHHPAXH@Z	88d90	was FUN_00488d90; inline in the header, out of line here
+?QueuePlayMusicIfIdle@@YAXH_NM0HHHPAXH@Z	88df0	was FUN_00488df0; inline in the header, out of line here
+?QueueStopMusic@@YAXHM@Z	88e50	was FUN_00488e50
+?QueueStopAllMusic@@YAXM@Z	88ed0	was FUN_00488ed0
+?QueueSetMusicVolume@@YAXPAPAVSound2D@@HH@Z	88f40	was FUN_00488f40
+?QueueStopSound2D@@YAXPAPAVSound2D@@HM@Z	88fc0	was FUN_00488fc0
+?QueueStopSound3D@@YAXPAPAVSound3D@@HM@Z	89040	was FUN_00489040
+?ForgetSound2D@@YAXPAPAVSound2D@@@Z	890c0	was FUN_004890c0
+?ReleaseSound2D@@YAXPAPAVSound2D@@@Z	89130	was FUN_00489130
+?ForgetSound3D@@YAXPAPAVSound3D@@@Z	891a0	was FUN_004891a0
+?ReleaseSound3D@@YAXPAPAVSound3D@@@Z	89210	was FUN_00489210
+?StopTownDialogSounds@@YAXXZ	a8020	u074's range (audio/TimeOfDayAudio); inline in the header, out of line there

@@ -1,0 +1,5 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?CheckBattleShipsOnReef@@YAXHH@Z	78410	match	small			low	0 5/4 (compared,pushedx4 | pushedx4)
+?MoveBattleShip@@YAXHH_N@Z	77500	open	small			low	0 2/8 (pushed,stored | comparedx4,pushed,regarg,storedx2)
+?RunBattleShipAI@@YAHHH@Z	78730	open	small			low	0 39/45 (pushedx31,regarg,storedx7 | comparedx3,pushedx32,regargx2,storedx8); 2 7/8 (comparedx4,storedx3 | comparedx4,storedx4); -7(compared): via Duel; 100 13/14 (comparedx13 | comparedx14)
+?RunBattleShipAI@@YAHHH@Z	78730	open	args			low	constant on one side only: struct1_appendF#1 ours(*, " Board"|" Strike") orig(); UnkPlaySound1#0 ours(74, 0xffffffff, 0xffffffff, 0xffffffff, 0, -1, 0xffffffff) orig(r:0, r:0xffffffff, r:0xffffffff); struct1_setF#0 ours(*, "As your ship approaches, the enemy strikes her colors. ") orig(); AddLogEvent#0 ours(48, *, *, *) orig(); ShowDefeatedTopPirateAnimation#0 ours(*) orig(*, 48, *, 0, 0); EndShipGroupMission#0 ours(*, *) orig(*, 0)

@@ -1,0 +1,7 @@
+?PrepareSailing@@YAXC_N@Z	71b40	u050
+?ReturnToSailingScreen@@YAX_N@Z	75760	u052
+?LeaveSailingScreen@@YAX_N@Z	757c0	u052
+?SplitKeyHelp@@YAXPBDPAV?$BasicString@D@@1@Z	73aa0	u051
+?DrawKeypad@@YAIIII@Z	73b70	u051
+?PlayCareer@@YAXH@Z	71e00	u051, was FUN_00471e00
+?OfferCourseToNearestPorts@@YAXXZ	5b890	u040, was kCardFn

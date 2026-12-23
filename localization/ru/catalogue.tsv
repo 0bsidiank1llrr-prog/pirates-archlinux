@@ -1,0 +1,663 @@
+resource	key	source	translation
+text.ini	CITYTYPE:0	Capital	Столица
+text.ini	CITYTYPE:1	Port	Порт
+text.ini	CITYTYPE:2	Town	Город
+text.ini	CITYTYPE:3	Colony	Колония
+text.ini	CITYTYPE:4	Trading Post	Торговый пост
+text.ini	CITYTYPE:5	Stronghold	Крепость
+text.ini	CITYTYPE:6	Village	Деревня
+text.ini	CITYTYPE:7	Outpost	Форпост
+text.ini	CITYTYPE:8	Haven	Гавань
+text.ini	CITYTYPE:9	Village	Деревня
+text.ini	CITYTYPE:10	Mission	Миссия
+text.ini	CITYTYPE:11	Settlement	Поселение
+text.ini	LOCTYPE:0	City	Город
+text.ini	LOCTYPE:1	Colony	Колония
+text.ini	LOCTYPE:2	Town	Город
+text.ini	LOCTYPE:3	Trading Post	Торговый пост
+text.ini	LOCTYPE:4	Haven	Гавань
+text.ini	LOCTYPE:5	Village	Деревня
+text.ini	LOCTYPE:6	Mission	Миссия
+text.ini	LOCTYPE:7	Settlement	Поселение
+text.ini	NATIONALITY:0	Spanish	испанский
+text.ini	NATIONALITY:1	English	английский
+text.ini	NATIONALITY:2	French	французский
+text.ini	NATIONALITY:3	Dutch	голландский
+text.ini	NATIONALITY:4	Pirate	пиратский
+text.ini	NATIONALITY:5	Indian	индейский
+text.ini	NATIONALITY:6	Jesuit	иезуитский
+text.ini	NATIONALITY:7	Settlement	поселенческий
+text.ini	ANATIONALITY:0	a Spanish	испанский
+text.ini	ANATIONALITY:1	an English	английский
+text.ini	ANATIONALITY:2	a French	французский
+text.ini	ANATIONALITY:3	a Dutch	голландский
+text.ini	ANATIONALITY:4	a Pirate	пиратский
+text.ini	ANATIONALITY:5	an Indian	индейский
+text.ini	ANATIONALITY:6	a Jesuit	иезуитский
+text.ini	ANATIONALITY:7	a Settlement	поселенческий
+text.ini	NATION:0	Spain	Испания
+text.ini	NATION:1	England	Англия
+text.ini	NATION:2	France	Франция
+text.ini	NATION:3	Holland	Голландия
+text.ini	NATION:4	Pirate	Пираты
+text.ini	RANK:0	Mr.	Г-н
+text.ini	RANK:1	Mr.	Г-н
+text.ini	RANK:2	Captain	Капитан
+text.ini	RANK:3	Major	Майор
+text.ini	RANK:4	Colonel	Полковник
+text.ini	RANK:5	Admiral	Адмирал
+text.ini	RANK:6	Baron	Барон
+text.ini	RANK:7	Count	Граф
+text.ini	RANK:8	Marquis	Маркиз
+text.ini	RANK:9	Duke	Герцог
+text.ini	RANKBONUS:0	nada	нет
+text.ini	RANKBONUS:1	nada	нет
+text.ini	RANKBONUS:2	As a result, crew recruiting will be easier	Теперь набирать команду станет легче
+text.ini	RANKBONUS:3	Henceforth, ship repairs will be cheaper	Отныне ремонт кораблей будет обходиться дешевле
+text.ini	RANKBONUS:4	As a result, merchants will trade more goods	Теперь купцы будут предлагать больше товаров
+text.ini	RANKBONUS:5	Henceforth, ship upgrades will be cheaper	Отныне улучшение кораблей будет обходиться дешевле
+text.ini	RANKBONUS:6	As a result, crew recruiting will be much easier	Теперь набирать команду станет намного легче
+text.ini	RANKBONUS:7	Henceforth, ship repairs will be done at cost	Отныне ремонт кораблей будет обходиться по себестоимости
+text.ini	RANKBONUS:8	As a result, merchants will trade many more goods	Теперь купцы будут предлагать гораздо больше товаров
+text.ini	RANKBONUS:9	Henceforth, ship upgrades will be done at cost	Отныне улучшение кораблей будет обходиться по себестоимости
+text.ini	DIRECTION:0	North	Север
+text.ini	DIRECTION:1	NorthEast	Северо-восток
+text.ini	DIRECTION:2	East	Восток
+text.ini	DIRECTION:3	SouthEast	Юго-восток
+text.ini	DIRECTION:4	South	Юг
+text.ini	DIRECTION:5	SouthWest	Юго-запад
+text.ini	DIRECTION:6	West	Запад
+text.ini	DIRECTION:7	NorthWest	Северо-запад
+text.ini	ITEM:0	Gold	Золото
+text.ini	ITEM:1	Food	Провизия
+text.ini	ITEM:2	Luxuries	Предметы роскоши
+text.ini	ITEM:3	Goods	Товары
+text.ini	ITEM:4	Spice	Пряности
+text.ini	ITEM:5	Sugar	Сахар
+text.ini	ITEM:6	Cannon	Пушки
+text.ini	SHIPTYPE:0	War Canoe	Боевое каноэ
+text.ini	SHIPTYPE:1	Sloop	Шлюп
+text.ini	SHIPTYPE:2	Brigantine	Бригантина
+text.ini	SHIPTYPE:3	Coastal Barque	Прибрежная барка
+text.ini	SHIPTYPE:4	Fluyt	Флейт
+text.ini	SHIPTYPE:5	Merchantman	Торговое судно
+text.ini	SHIPTYPE:6	Frigate	Фрегат
+text.ini	SHIPTYPE:7	Fast Galleon	Быстрый галеон
+text.ini	SHIPTYPE:8	Trade Galleon	Торговый галеон
+text.ini	SHIPTYPE:9	Pinnace	Пинас
+text.ini	SHIPTYPE:10	Sloop of War	Военный шлюп
+text.ini	SHIPTYPE:11	Brig	Бриг
+text.ini	SHIPTYPE:12	Barque	Барк
+text.ini	SHIPTYPE:13	Large Fluyt	Большой флейт
+text.ini	SHIPTYPE:14	Large Merchantman	Большое торговое судно
+text.ini	SHIPTYPE:15	Large Frigate	Большой фрегат
+text.ini	SHIPTYPE:16	War Galleon	Боевой галеон
+text.ini	SHIPTYPE:17	Royal Galleon	Королевский галеон
+text.ini	SHIPTYPE:18	Mail Runner	Почтовый корабль
+text.ini	SHIPTYPE:19	Royal Sloop	Королевский шлюп
+text.ini	SHIPTYPE:20	Brig of War	Военный бриг
+text.ini	SHIPTYPE:21	Ocean Barque	Океанская барка
+text.ini	SHIPTYPE:22	West Indiaman	Вест-индский торговец
+text.ini	SHIPTYPE:23	East Indiaman	Ост-индский торговец
+text.ini	SHIPTYPE:24	Ship of the Line	Линейный корабль
+text.ini	SHIPTYPE:25	Flag Galleon	Флагманский галеон
+text.ini	SHIPTYPE:26	Treasure Galleon	Галеон с сокровищами
+text.ini	ORDINAL:0	10th	10-й
+text.ini	ORDINAL:1	1st	1-й
+text.ini	ORDINAL:2	2nd	2-й
+text.ini	ORDINAL:3	3rd	3-й
+text.ini	ORDINAL:4	4th	4-й
+text.ini	ORDINAL:5	5th	5-й
+text.ini	ORDINAL:6	6th	6-й
+text.ini	ORDINAL:7	7th	7-й
+text.ini	ORDINAL:8	8th	8-й
+text.ini	ORDINAL:9	9th	9-й
+text.ini	ORDINAL:10	10th	10-й
+text.ini	ORDINAL:11	11th	11-й
+text.ini	UPGRADE:0	Copper plating	Медная обшивка
+text.ini	UPGRADE:1	Cotton Sails	Хлопковые паруса
+text.ini	UPGRADE:2	Triple Hammocks	Тройные гамаки
+text.ini	UPGRADE:3	Iron Scantlings	Железный набор корпуса
+text.ini	UPGRADE:4	Chain Shot	Цепные ядра
+text.ini	UPGRADE:5	Grape Shot	Картечь
+text.ini	UPGRADE:6	Fine-grain powder	Мелкозернистый порох
+text.ini	UPGRADE:7	Bronze Cannon	Бронзовые пушки
+text.ini	UPGRADED:0	turn more quickly	быстрее поворачивать
+text.ini	UPGRADED:1	sail faster	ходить под парусами быстрее
+text.ini	UPGRADED:2	carry more crew	брать на борт больше команды
+text.ini	UPGRADED:3	resist damage	лучше выдерживать повреждения
+text.ini	UPGRADED:4	damage enemy sails	повреждать паруса противника
+text.ini	UPGRADED:5	damage enemy crew	наносить урон команде противника
+text.ini	UPGRADED:6	fire farther	стрелять на большее расстояние
+text.ini	UPGRADED:7	fire more accurately	стрелять точнее
+text.ini	SPEC:0	Carpenter	Корабельный плотник
+text.ini	SPEC:1	Sailmaker	Парусный мастер
+text.ini	SPEC:2	Cooper	Бондарь
+text.ini	SPEC:3	Gunner	Канонир
+text.ini	SPEC:4	Surgeon	Корабельный хирург
+text.ini	SPEC:5	Navigator	Навигатор
+text.ini	SPEC:6	Quartermaster	Квартирмейстер
+text.ini	SPEC:7	Cook	Кок
+text.ini	SPECED:0	make hull repairs at sea	чинить корпус в море
+text.ini	SPECED:1	make sail repairs at sea	чинить паруса в море
+text.ini	SPECED:2	preserve food in sturdy barrels	сохранять провизию в крепких бочках
+text.ini	SPECED:3	train gunners in rapid firing	обучать канониров быстрой стрельбе
+text.ini	SPECED:4	heal wounded crewmen	лечить раненых моряков
+text.ini	SPECED:5	increase our fleet's speed	увеличивать скорость нашего флота
+text.ini	SPECED:6	enforce discipline at sea	поддерживать дисциплину на корабле
+text.ini	SPECED:7	prepare tasty meals at sea	готовить вкусную еду в море
+text.ini	NPCADJECTIVE:0	libertine	развратник
+text.ini	NPCADJECTIVE:1	embezzler	расхититель казны
+text.ini	NPCADJECTIVE:2	spy	шпион
+text.ini	NPCADJECTIVE:3	blackmailer	шантажист
+text.ini	NPCADJECTIVE:4	traitor	предатель
+text.ini	PROP1:0	Set of Balanced Swords	Набор сбалансированных шпаг
+text.ini	PROP1:1	One-shot Pistol	Однозарядный пистолет
+text.ini	PROP1:2	Leather Vest	Кожаный жилет
+text.ini	PROP1:3	Fencing Shirt (puffy)	Пышная рубашка для фехтования
+text.ini	PROP1:4	Quality Spyglass	Хорошая подзорная труба
+text.ini	PROP1:5	Dutch Rutter	Голландская лоция
+text.ini	PROP1:6	Weather Glass	Барометр
+text.ini	PROP1:7	3-stringed Fiddle	Трёхструнная скрипка
+text.ini	PROP1:8	False Mustache	Накладные усы
+text.ini	PROP1:9	Medicinal Herbs	Лекарственные травы
+text.ini	PROP1:10	Shrunken Head	Уменьшенная голова
+text.ini	PROP1:11	Golden Cross	Золотой крест
+text.ini	PROP1:12	Ruby Ring	Рубиновое кольцо
+text.ini	PROP1:13	Calfskin Boots	Сапоги из телячьей кожи
+text.ini	PROP1:14	French Chapeau	Французская шляпа
+text.ini	PROP1:15	Lockpicking Kit	Набор отмычек
+text.ini	PROP1:16	Signaling Mirror	Сигнальное зеркало
+text.ini	APROP1:0	a Set of Balanced Swords	Набор сбалансированных шпаг
+text.ini	APROP1:1	a One-shot Pistol	Однозарядный пистолет
+text.ini	APROP1:2	a Leather Vest	Кожаный жилет
+text.ini	APROP1:3	a Fencing Shirt (puffy)	Пышная рубашка для фехтования
+text.ini	APROP1:4	a Quality Spyglass	Хорошая подзорная труба
+text.ini	APROP1:5	a Dutch Rutter	Голландская лоция
+text.ini	APROP1:6	a Weather Glass	Барометр
+text.ini	APROP1:7	a 3-stringed Fiddle	Трёхструнная скрипка
+text.ini	APROP1:8	a False Mustache	Накладные усы
+text.ini	APROP1:9	Medicinal Herbs	Лекарственные травы
+text.ini	APROP1:10	a Shrunken Head	Уменьшенная голова
+text.ini	APROP1:11	a Golden Cross	Золотой крест
+text.ini	APROP1:12	a Ruby Ring	Рубиновое кольцо
+text.ini	APROP1:13	Calfskin Boots	Сапоги из телячьей кожи
+text.ini	APROP1:14	a French Chapeau	Французская шляпа
+text.ini	APROP1:15	a Lockpicking Kit	Набор отмычек
+text.ini	APROP1:16	a Signaling Mirror	Сигнальное зеркало
+text.ini	RAREPROP1:0	these rare Balanced Swords	эти редкие сбалансированные шпаги
+text.ini	RAREPROP1:1	this rare One-shot Pistol	этот редкий однозарядный пистолет
+text.ini	RAREPROP1:2	this rare Leather Vest	этот редкий кожаный жилет
+text.ini	RAREPROP1:3	this rare Fencing Shirt (puffy)	эта редкая рубашка для фехтования
+text.ini	RAREPROP1:4	this rare Quality Spyglass	эта редкая подзорная труба
+text.ini	RAREPROP1:5	this rare Dutch Rutter	эта редкая голландская лоция
+text.ini	RAREPROP1:6	this rare Weather Glass	этот редкий барометр
+text.ini	RAREPROP1:7	this rare 3-stringed Fiddle	эта редкая трёхструнная скрипка
+text.ini	RAREPROP1:8	this rare False Mustache	эти редкие накладные усы
+text.ini	RAREPROP1:9	these rare Medicinal Herbs	эти редкие лекарственные травы
+text.ini	RAREPROP1:10	this rare Shrunken Head	эта редкая уменьшенная голова
+text.ini	RAREPROP1:11	this rare Golden Cross	этот редкий золотой крест
+text.ini	RAREPROP1:12	this rare Ruby Ring	это редкое рубиновое кольцо
+text.ini	RAREPROP1:13	these rare Calfskin Boots	эти редкие сапоги из телячьей кожи
+text.ini	RAREPROP1:14	this rare French Chapeau	эта редкая французская шляпа
+text.ini	RAREPROP1:15	this rare Lockpicking Kit	этот редкий набор отмычек
+text.ini	RAREPROP1:16	this rare Signaling Mirror	это редкое сигнальное зеркало
+text.ini	PROP2:0	Set of Perfectly Balanced Swords	Набор идеально сбалансированных шпаг
+text.ini	PROP2:1	Brace of Pistols	Пара пистолетов
+text.ini	PROP2:2	Metal Cuiraiss	Металлический панцирь
+text.ini	PROP2:3	Silk Fencing Shirt	Шёлковая рубашка для фехтования
+text.ini	PROP2:4	Fine Telescope	Прекрасная подзорная труба
+text.ini	PROP2:5	Spanish Rutter	Испанская лоция
+text.ini	PROP2:6	Precision Barometer	Точный барометр
+text.ini	PROP2:7	Concertina	Концертина
+text.ini	PROP2:8	Theatrical Disguise	Театральный костюм
+text.ini	PROP2:9	Incan Mystic Salve	Мистическая мазь инков
+text.ini	PROP2:10	Carved Shaman Stick	Резной шаманский посох
+text.ini	PROP2:11	Sacred Relic	Священная реликвия
+text.ini	PROP2:12	Diamond Necklace	Бриллиантовое ожерелье
+text.ini	PROP2:13	Dancing Slippers	Туфли для танцев
+text.ini	PROP2:14	Ostrich Feather Hat	Шляпа с перьями страуса
+text.ini	PROP2:15	Skeleton Key	Скелетный ключ
+text.ini	PROP2:16	Signal Flare	Сигнальная ракета
+text.ini	APROP2:0	a Set of Perfectly Balanced Swords	Набор идеально сбалансированных шпаг
+text.ini	APROP2:1	a Brace of Pistols	Пара пистолетов
+text.ini	APROP2:2	a Metal Cuiraiss	Металлический панцирь
+text.ini	APROP2:3	a Silk Fencing Shirt	Шёлковая рубашка для фехтования
+text.ini	APROP2:4	a Fine Telescope	Прекрасная подзорная труба
+text.ini	APROP2:5	a Spanish Rutter	Испанская лоция
+text.ini	APROP2:6	a Precision Barometer	Точный барометр
+text.ini	APROP2:7	a Concertina	Концертина
+text.ini	APROP2:8	a Theatrical Disguise	Театральный костюм
+text.ini	APROP2:9	Incan Mystic Salve	Мистическая мазь инков
+text.ini	APROP2:10	a Carved Shaman Stick	Резной шаманский посох
+text.ini	APROP2:11	a Sacred Relic	Священная реликвия
+text.ini	APROP2:12	a Diamond Necklace	Бриллиантовое ожерелье
+text.ini	APROP2:13	Dancing Slippers	Туфли для танцев
+text.ini	APROP2:14	an Ostrich Feather Hat	Шляпа с перьями страуса
+text.ini	APROP2:15	a Skeleton Key	Скелетный ключ
+text.ini	APROP2:16	a Signal Flare	Сигнальная ракета
+text.ini	RAREPROP2:0	these rare Perfectly Balanced Swords	эти редкие идеально сбалансированные шпаги
+text.ini	RAREPROP2:1	this rare Brace of Pistols	эта редкая пара пистолетов
+text.ini	RAREPROP2:2	this rare Metal Cuiraiss	этот редкий металлический панцирь
+text.ini	RAREPROP2:3	this rare Silk Fencing Shirt	эта редкая шёлковая рубашка для фехтования
+text.ini	RAREPROP2:4	this rare Fine Telescope	эта редкая подзорная труба
+text.ini	RAREPROP2:5	this rare Spanish Rutter	эта редкая испанская лоция
+text.ini	RAREPROP2:6	this rare Precision Barometer	этот редкий точный барометр
+text.ini	RAREPROP2:7	this rare Concertina	эта редкая концертина
+text.ini	RAREPROP2:8	this rare Theatrical Disguise	этот редкий театральный костюм
+text.ini	RAREPROP2:9	this rare Incan Mystic Salve	эта редкая мистическая мазь инков
+text.ini	RAREPROP2:10	this rare Carved Shaman Stick	этот редкий резной шаманский посох
+text.ini	RAREPROP2:11	this rare Sacred Relic	эта редкая священная реликвия
+text.ini	RAREPROP2:12	this rare Diamond Necklace	это редкое бриллиантовое ожерелье
+text.ini	RAREPROP2:13	these rare Dancing Slippers	эти редкие туфли для танцев
+text.ini	RAREPROP2:14	this rare Ostrich Feather Hat	эта редкая шляпа с перьями страуса
+text.ini	RAREPROP2:15	this rare Skeleton Key	этот редкий скелетный ключ
+text.ini	RAREPROP2:16	this rare Signal Flare	эта редкая сигнальная ракета
+text.ini	PROP3:0	these master-crafted weapons attack with lightning speed	это искусно изготовленное оружие позволяет наносить молниеносные удары
+text.ini	PROP3:1	this new-fangled weapon is useful during close combat	это необычное оружие пригодится в ближнем бою
+text.ini	PROP3:2	this rugged garment provides some protection during sword fighting	эта прочная одежда защищает во время фехтовальных поединков
+text.ini	PROP3:3	this loose-fitting shirt allows you quicker dueling moves	эта свободная рубашка позволяет быстрее двигаться во время дуэли
+text.ini	PROP3:4	this fine instrument improves visibility on the high seas	этот точный прибор улучшает видимость в открытом море
+text.ini	PROP3:5	this reveals the location of many hidden settlements	с его помощью можно находить множество скрытых поселений
+text.ini	PROP3:6	this instrument aids sailing near storms and hurricanes	этот прибор помогает прокладывать курс рядом со штормами и ураганами
+text.ini	PROP3:7	this instrument improves crew morale on long voyages	этот инструмент поддерживает боевой дух команды в долгих плаваниях
+text.ini	PROP3:8	this will help you to trade with merchants in enemy cities	это поможет торговать с купцами во вражеских городах
+text.ini	PROP3:9	this will help to prolong your life	это поможет продлить тебе жизнь
+text.ini	PROP3:10	this will impress the native indian leaders	это произведёт впечатление на вождей местных племён
+text.ini	PROP3:11	this will improve relations with the Jesuit missionaries	это улучшит отношения с миссионерами-иезуитами
+text.ini	PROP3:12	this will help win the heart of the governor's daughter	это поможет завоевать сердце губернаторской дочери
+text.ini	PROP3:13	these will improve your dancing skills	это поможет тебе лучше танцевать
+text.ini	PROP3:14	this will help guarantee an invitation to the ball	это поможет получить приглашение на бал
+text.ini	PROP3:15	this will help you escape from captivity	это поможет выбраться из плена
+text.ini	PROP3:16	this will signal passing ships	это позволит подавать сигналы проходящим кораблям
+text.ini	BEAUTY:0	rather plain	довольно невзрачная
+text.ini	BEAUTY:1	attractive	привлекательная
+text.ini	BEAUTY:2	beautiful	красивая
+text.ini	QUAYLE:0	Pickpocket	Карманник
+text.ini	QUAYLE:1	Pauper	Нищий
+text.ini	QUAYLE:2	Clerk	Клерк
+text.ini	QUAYLE:3	Fisherman	Рыбак
+text.ini	QUAYLE:4	Mortician	Гробовщик
+text.ini	QUAYLE:5	Bartender	Бармен
+text.ini	QUAYLE:6	Constable	Констебль
+text.ini	QUAYLE:7	Butler	Дворецкий
+text.ini	QUAYLE:8	Farmer	Фермер
+text.ini	QUAYLE:9	Parson	Священник
+text.ini	QUAYLE:10	Merchant	Купец
+text.ini	QUAYLE:11	Innkeeper	Трактирщик
+text.ini	QUAYLE:12	Shipwright	Корабельный мастер
+text.ini	QUAYLE:13	Fencing Master	Мастер фехтования
+text.ini	QUAYLE:14	Magistrate	Судья
+text.ini	QUAYLE:15	Surgeon	Хирург
+text.ini	QUAYLE:16	Mayor	Мэр
+text.ini	QUAYLE:17	Bishop	Епископ
+text.ini	QUAYLE:18	Governor	Губернатор
+text.ini	DIFFICULTY:0	Apprentice	Ученик
+text.ini	DIFFICULTY:1	Journeyman	Подмастерье
+text.ini	DIFFICULTY:2	Adventurer	Искатель приключений
+text.ini	DIFFICULTY:3	Rogue	Разбойник
+text.ini	DIFFICULTY:4	Swashbuckler	Фехтовальщик
+text.ini	ADIFFICULTY:0	an Apprentice	Ученик
+text.ini	ADIFFICULTY:1	a Journeyman	Подмастерье
+text.ini	ADIFFICULTY:2	an Adventurer	Искатель приключений
+text.ini	ADIFFICULTY:3	a Rogue	Разбойник
+text.ini	ADIFFICULTY:4	a Swashbuckler	Фехтовальщик
+text.ini	MONTH:0	January	Январь
+text.ini	MONTH:1	February	Февраль
+text.ini	MONTH:2	March	Март
+text.ini	MONTH:3	April	Апрель
+text.ini	MONTH:4	May	Май
+text.ini	MONTH:5	June	Июнь
+text.ini	MONTH:6	July	Июль
+text.ini	MONTH:7	August	Август
+text.ini	MONTH:8	September	Сентябрь
+text.ini	MONTH:9	October	Октябрь
+text.ini	MONTH:10	November	Ноябрь
+text.ini	MONTH:11	December	Декабрь
+text.ini	HAPPY:0	MUTINOUS	БУНТУЮТ
+text.ini	HAPPY:1	UNHAPPY	НЕДОВОЛЬНЫ
+text.ini	HAPPY:2	CONTENT	ДОВОЛЬНЫ
+text.ini	HAPPY:3	HAPPY	СЧАСТЛИВЫ
+text.ini	HAPPY:4	VERY HAPPY	ОЧЕНЬ СЧАСТЛИВЫ
+text.ini	DUELINGSKILL:0	IDLE	БЕЗДЕЙСТВИЕ
+text.ini	DUELINGSKILL:1	High Chop	Удар сверху
+text.ini	DUELINGSKILL:2	Jump	Прыжок
+text.ini	DUELINGSKILL:3	Swing	Замах
+text.ini	DUELINGSKILL:4	Parry	Парирование
+text.ini	DUELINGSKILL:5	Dodge	Уклонение
+text.ini	DUELINGSKILL:6	Duck	Присесть
+text.ini	DUELINGSKILL:7	Low Slash	Нижний удар
+text.ini	DUELINGSKILL:8	Quick Thrust	Быстрый выпад
+text.ini	DUELINGSKILL:9	Taunt	Провокация
+text.ini	RELATIVE:0	sister	сестра
+text.ini	RELATIVE:1	uncle	дядя
+text.ini	RELATIVE:2	aunt	тётя
+text.ini	RELATIVE:3	grandfather	дедушка
+text.ini	ARELATIVE:0	a sister	сестра
+text.ini	ARELATIVE:1	an uncle	дядя
+text.ini	ARELATIVE:2	an aunt	тётя
+text.ini	ARELATIVE:3	a grandfather	дедушка
+text.ini	LOSTCITY:0	Incas	Инки
+text.ini	LOSTCITY:1	Aztecs	Ацтеки
+text.ini	LOSTCITY:2	Maya	Майя
+text.ini	LOSTCITY:3	Olmec	Ольмеки
+text.ini	TREASURE:0	Skull	Череп
+text.ini	TREASURE:1	Blood	Кровь
+text.ini	TREASURE:2	Devil's	Дьявола
+text.ini	TREASURE:3	Black	Чёрный
+text.ini	TREASURE:4	Knife	Нож
+text.ini	TREASURE:5	Cutlass	Абордажная сабля
+text.ini	TREASURE:6	Hangman's	Палача
+text.ini	TREASURE:7	Gallows	Виселица
+text.ini	TREASURE:8	Lookout	Дозор
+text.ini	TREASURE:9	Dagger	Кинжал
+text.ini	TREASURE:10	Blade	Клинок
+text.ini	TREASURE:11	Powder	Порох
+text.ini	TREASURE:12	Captain's	Капитана
+text.ini	TREASURE:13	Governor	Губернатора
+text.ini	TREASURE:14	Anchor	Якорь
+text.ini	TREASURE:15	Shark	Акула
+text.ini	TREASURE:16	Jellyfish	Медуза
+text.ini	TREASURE:17	Thunder	Гром
+text.ini	TREASURE:18	Rum	Ром
+text.ini	TREASURE:19	Cutthroat	Головорез
+text.ini	ROCK:0	Rock	Скала
+text.ini	ROCK:1	Point	Мыс
+text.ini	ROCK:2	Stone	Камень
+text.ini	ROCK:3	Head	Утёс
+text.ini	ROCK:4	Reef	Риф
+text.ini	ROCK:5	Shallows	Мели
+text.ini	ROCK:6	Cape	Мыс
+text.ini	TEMPLE:0	Coast	Побережье
+text.ini	TEMPLE:1	Bay	Залив
+text.ini	TEMPLE:2	Beach	Пляж
+text.ini	TEMPLE:3	Cove	Бухта
+text.ini	TEMPLE:4	Marsh	Болото
+text.ini	TEMPLE:5	Creek	Ручей
+text.ini	TEMPLE:6	Landing	Пристань
+text.ini	TOTEM:0	Hill	Холм
+text.ini	TOTEM:1	Springs	Источники
+text.ini	TOTEM:2	Valley	Долина
+text.ini	TOTEM:3	Hollow	Лощина
+text.ini	TOTEM:4	Clearing	Поляна
+text.ini	TOTEM:5	Glade	Роща
+text.ini	TOTEM:6	Knoll	Бугор
+text.ini	FALLS:0	Falls	Водопад
+text.ini	FALLS:1	Spray	Брызги
+text.ini	FALLS:2	Drop	Каскад
+text.ini	FALLS:3	Falls	Водопад
+text.ini	FALLS:4	Pool	Заводь
+text.ini	FALLS:5	Drop	Каскад
+text.ini	FALLS:6	Pool	Заводь
+text.ini	SHIPWRIGHTBUTTON:0	Ignore	Игнорировать
+text.ini	SHIPWRIGHTBUTTON:1	Repair	Починить
+text.ini	SHIPWRIGHTBUTTON:2	Sell	Продать
+text.ini	SHIPWRIGHTBUTTON:3	Upgrade	Улучшить
+text.ini	SHIPWRIGHTBUTTON:4	Go To Next Ship	Следующий корабль
+text.ini	SHIPWRIGHTBUTTON:5	Go To Previous Ship	Предыдущий корабль
+text.ini	SHIPWRIGHTBUTTON:6	Exit	Выход
+text.ini	SHIPWRIGHTBUTTON:7	Go To Ship #1	Корабль 1
+text.ini	SHIPWRIGHTBUTTON:8	Go To Ship #2	Корабль 2
+text.ini	SHIPWRIGHTBUTTON:9	Go To Ship #3	Корабль 3
+text.ini	SHIPWRIGHTBUTTON:10	Go To Ship #4	Корабль 4
+text.ini	SHIPWRIGHTBUTTON:11	Go To Ship #5	Корабль 5
+text.ini	SHIPWRIGHTBUTTON:12	Go To Ship #6	Корабль 6
+text.ini	SHIPWRIGHTBUTTON:13	Go To Ship #7	Корабль 7
+text.ini	SHIPWRIGHTBUTTON:14	Go To Ship #8	Корабль 8
+text.ini	REPUTATION:0	cowardly	Трусливый
+text.ini	REPUTATION:1	promising	Подающий надежды
+text.ini	REPUTATION:2	well-known	Известный
+text.ini	REPUTATION:3	famous	Знаменитый
+text.ini	REPUTATION:4	notorious	Печально известный
+text.ini	REPUTATION:5	infamous	Печально известный
+text.ini	HEALTH:0	excellent	ОТЛИЧНОЕ
+text.ini	HEALTH:1	fine	В НОРМЕ
+text.ini	HEALTH:2	good	ХОРОШЕЕ
+text.ini	HEALTH:3	fair	УДОВЛЕТВОРИТЕЛЬНОЕ
+text.ini	HEALTH:4	poor	ПЛОХОЕ
+text.ini	HEALTH:5	poor	ПЛОХОЕ
+text.ini	HEALTH:6	failing	КРИТИЧЕСКОЕ
+text.ini	HEALTH:7	failing	КРИТИЧЕСКОЕ
+text.ini	TRADER:0	Merchant	Торговец
+text.ini	TRADER:1	Plunder!	Добыча!
+text.ini	TRADER:2	Overboard	За борт
+text.ini	ECONOMY:0	Poor	Бедная
+text.ini	ECONOMY:1	Modest	Скромная
+text.ini	ECONOMY:2	Prosperous	Процветающая
+text.ini	ECONOMY:3	Wealthy	Богатая
+text.ini	URBAN:0	Farmers	Фермеры
+text.ini	URBAN:1	Landowners	Землевладельцы
+text.ini	URBAN:2	Colonists	Колонисты
+text.ini	URBAN:3	Citizens	Горожане
+text.ini	URBAN:4	Craftsmen	Ремесленники
+text.ini	URBAN:5	Merchants	Торговцы
+text.ini	DAMAGE:0	Minor Damage	Небольшие повреждения
+text.ini	DAMAGE:1	Some Damage	Есть повреждения
+text.ini	DAMAGE:2	Lost a Mast	Потеряна мачта
+text.ini	DAMAGE:3	Hull Leaking	Пробоина в корпусе
+text.ini	DAMAGE:4	Ship Sinking	Корабль тонет
+text.ini	DANCEKEYHELP:0	Turn\nLeft	Поворот\nвлево
+text.ini	DANCEKEYHELP:1	\nFwd	\nвперёд
+text.ini	DANCEKEYHELP:2	Turn\nRight	Поворот\nвправо
+text.ini	DANCEKEYHELP:3	\nLeft	\nвлево
+text.ini	DANCEKEYHELP:4	--	--
+text.ini	DANCEKEYHELP:5	\nRight	\nвправо
+text.ini	DANCEKEYHELP:6	Turn\nRight	Поворот\nвправо
+text.ini	DANCEKEYHELP:7	\nBack	\nназад
+text.ini	DANCEKEYHELP:8	Turn\nLeft	Поворот\nвлево
+text.ini	DUELKEYHELP:0	\nChop	\nУдар сверху
+text.ini	DUELKEYHELP:1	\nJump	\nПрыжок
+text.ini	DUELKEYHELP:2	\n	\n
+text.ini	DUELKEYHELP:3	\nThrust	\nВыпад
+text.ini	DUELKEYHELP:4	\nParry	\nПарировать
+text.ini	DUELKEYHELP:5	\nTaunt	\nДразнить
+text.ini	DUELKEYHELP:6	\nSlash	\nРассечь
+text.ini	DUELKEYHELP:7	\nDuck	\nПригнуться
+text.ini	DUELKEYHELP:8	\n	\n
+text.ini	NAVKEYHELP:0	\nPause	\nПауза
+text.ini	NAVKEYHELP:1	Full\nSails	Полный\nпарус
+text.ini	NAVKEYHELP:2	Change\nView	Сменить\nвид
+text.ini	NAVKEYHELP:3	Turn\nLeft	Поворот\nвлево
+text.ini	NAVKEYHELP:4	\nAttack!	\nАтаковать!
+text.ini	NAVKEYHELP:5	Turn\nRight	Поворот\nвправо
+text.ini	NAVKEYHELP:6	Fleet\nStatus	Статус\nфлота
+text.ini	NAVKEYHELP:7	Reefed\nSails	Убрать\nпаруса
+text.ini	NAVKEYHELP:8	\nMap	\nКарта
+text.ini	ONLANDKEYHELP:0	\nPause	\nПауза
+text.ini	ONLANDKEYHELP:1	Move\nForward	Движение\nвперёд
+text.ini	ONLANDKEYHELP:2	\nSpyglass	\nПодзорная\nтруба
+text.ini	ONLANDKEYHELP:3	Turn\nLeft	Поворот\nвлево
+text.ini	ONLANDKEYHELP:4	Return\nto Ship	Вернуться\nна корабль
+text.ini	ONLANDKEYHELP:5	Turn\nRight	Поворот\nвправо
+text.ini	ONLANDKEYHELP:6	Fleet\nStatus	Статус\nфлота
+text.ini	ONLANDKEYHELP:7	\n	\n
+text.ini	ONLANDKEYHELP:8	\nMap	\nКарта
+text.ini	BATTLEKEYHELP:0	Chain\nShot	Цепные\nядра
+text.ini	BATTLEKEYHELP:1	Full\nSails	Полный\nпарус
+text.ini	BATTLEKEYHELP:2	Change\nView	Сменить\nвид
+text.ini	BATTLEKEYHELP:3	Turn\nLeft	Поворот\nвлево
+text.ini	BATTLEKEYHELP:4	\nFIRE!	\nОГОНЬ!
+text.ini	BATTLEKEYHELP:5	Turn\nRight	Поворот\nвправо
+text.ini	BATTLEKEYHELP:6	Grape\nShot	Картечь
+text.ini	BATTLEKEYHELP:7	Reefed\nSails	Убрать\nпаруса
+text.ini	BATTLEKEYHELP:8	Round\nShot	Круглые\nядра
+text.ini	LBATTLEKEYHELP:0	\nMove	\nДвигаться
+text.ini	LBATTLEKEYHELP:1	\nMove	\nДвигаться
+text.ini	LBATTLEKEYHELP:2	\nMove	\nДвигаться
+text.ini	LBATTLEKEYHELP:3	\nMove	\nДвигаться
+text.ini	LBATTLEKEYHELP:4	\nFIRE!	\nОГОНЬ!
+text.ini	LBATTLEKEYHELP:5	\nMove	\nДвигаться
+text.ini	LBATTLEKEYHELP:6	\nMove	\nДвигаться
+text.ini	LBATTLEKEYHELP:7	\nMove	\nДвигаться
+text.ini	LBATTLEKEYHELP:8	\nMove	\nДвигаться
+text.ini	LBATTLETURNKEYHELP:0	\nTurn	\nПоворот
+text.ini	LBATTLETURNKEYHELP:1	\nTurn	\nПоворот
+text.ini	LBATTLETURNKEYHELP:2	\nTurn	\nПоворот
+text.ini	LBATTLETURNKEYHELP:3	\nTurn	\nПоворот
+text.ini	LBATTLETURNKEYHELP:4	\n	\n
+text.ini	LBATTLETURNKEYHELP:5	\nTurn	\nПоворот
+text.ini	LBATTLETURNKEYHELP:6	\nTurn	\nПоворот
+text.ini	LBATTLETURNKEYHELP:7	\nTurn	\nПоворот
+text.ini	LBATTLETURNKEYHELP:8	\nTurn	\nПоворот
+text.ini	LBATTLESKEYHELP:0	Next\nUnit	Следующий\nотряд
+text.ini	LBATTLESKEYHELP:1	Skip\nTurn	Пропустить\nход
+text.ini	LBATTLESKEYHELP:2	\nZoom	\nМасштаб
+text.ini	LBATTLESKEYHELP:3	Toggle\nGrid	Сетка\nвкл/выкл
+text.ini	LBATTLESKEYHELP:4	Center\nView	Центрировать\nвид
+text.ini	LBATTLESKEYHELP:5	Switch\nTarget	Сменить\nцель
+text.ini	LBATTLESKEYHELP:6	\n	\n
+text.ini	LBATTLESKEYHELP:7	\n	\n
+text.ini	LBATTLESKEYHELP:8	\nRetreat!	Отступить!
+text.ini	LAND_PARTY:0	Pirates	Пираты
+text.ini	LAND_PARTY:1	Buccaneers	Флибустьеры
+text.ini	LAND_PARTY:2	Infantry	Пехота
+text.ini	LAND_PARTY:3	Cavalry	Кавалерия
+text.ini	LAND_PARTY:4	Artillery	Артиллерия
+text.ini	LAND_PARTY:5	Archers	Лучники
+text.ini	LAND_PARTY:6	Grenadoes	Гренадёры
+text.ini	LAND_PARTY:7	Scouts	Разведчики
+text.ini	LAND_PARTY:8	Guards	Стражники
+text.ini	LAND_PARTY:9	Officers	Офицеры
+text.ini	MAPLEGEND:0	Mona Passage	Пролив Мона
+text.ini	MAPLEGEND:1	Jamaica Channel	Ямайский пролив
+text.ini	MAPLEGEND:2	Windward Passage	Наветренный пролив
+text.ini	MAPLEGEND:3	Guadeloupe Passage	Гваделупский проход
+text.ini	MAPLEGEND:4	Dominica Passage	Доминикский проход
+text.ini	MAPLEGEND:5	St.Lucia Channel	Пролив Сент-Люсия
+text.ini	MAPLEGEND:6	St.Vincent Passage	Пролив Сент-Винсент
+text.ini	MAPLEGEND:7	Windward Islands	Наветренные острова
+text.ini	MAPLEGEND:8	Anguila Passage	Пролив Ангилья
+text.ini	MAPLEGEND:9	Straits of Florida	Флоридский пролив
+text.ini	MAPLEGEND:10	Yucatan Channel	Юкатанский пролив
+text.ini	SHOT:0	Round Shot	Круглое ядро
+text.ini	SHOT:1	Chain Shot	Цепное ядро
+text.ini	SHOT:2	Grape Shot	Картечь
+text.ini	SHOT:3	FIXING	РЕМОНТ
+text.ini	PAUSEMENU:0	Ignore	Игнорировать
+text.ini	PAUSEMENU:1	Status	Состояние
+text.ini	PAUSEMENU:2	Fleet Status	Статус флота
+text.ini	PAUSEMENU:3	Personal Status	Личный статус
+text.ini	PAUSEMENU:4	Captain's Log	Журнал капитана
+text.ini	PAUSEMENU:5	Treasure Map	Карта сокровищ
+text.ini	PAUSEMENU:6	World Map	Карта мира
+text.ini	PAUSEMENU:7	Top 10 Pirates	Десять лучших пиратов
+text.ini	PAUSEMENU:8	Pirate-O-Pedia	Пиратская энциклопедия
+text.ini	PAUSEMENU:9	System Options	Настройки системы
+text.ini	PAUSEMENU:10	Load/Save	Загрузка/сохранение
+text.ini	PAUSEMENU:11	Ignore	Игнорировать
+text.ini	PAUSEMENU:12	Return To Game	Вернуться в игру
+text.ini	PAUSEMENU:13	Ignore	Игнорировать
+text.ini	PAUSEMENU:14	Ignore	Игнорировать
+text.ini	UNIQUES:0	Antigua often has decently-priced goods for sale.	В Антигуа нередко можно купить товары по умеренным ценам.
+text.ini	UNIQUES:1	Caribbean traders will often find an excellent market for spice here.	Карибские торговцы часто находят здесь отличный рынок сбыта для пряностей.
+text.ini	UNIQUES:2	Sugar often fetches a good price here.	За сахар здесь часто дают хорошую цену.
+text.ini	UNIQUES:3	Sugar is often quite plentiful here.	Сахара здесь обычно в избытке.
+text.ini	UNIQUES:4	The merchants usually will deal only with reputable Spanish traders.	Местные купцы обычно ведут дела лишь с благонадежными испанскими торговцами.
+text.ini	UNIQUES:5	Coro often has goods for sale.	В Коро часто можно найти товары на продажу.
+text.ini	UNIQUES:6	As the main port city for the province of New Andalusia, Cumana is often in need of goods.	Будучи главным портом провинции Новая Андалусия, Кумана постоянно нуждается в товарах.
+text.ini	UNIQUES:7	The wealthy merchants of Curacao are usually looking for spices and sugar to transport back to Europe.	Богатые купцы Кюрасао обычно скупают пряности и сахар для отправки в Европу.
+text.ini	UNIQUES:8	Eleutheran merchants are often in the market for luxuries.	Купцы Элеутеры нередко ищут предметы роскоши.
+text.ini	UNIQUES:9	The local merchants are usually broke and have little to sell.	Местные купцы обычно сидят без денег, а товаров у них почти нет.
+text.ini	UNIQUES:10	Gibraltar merchants usually offer moderate prices for luxuries.	Купцы Гибралтара обычно предлагают за предметы роскоши умеренную цену.
+text.ini	UNIQUES:11	The merchants usually will deal only with reputable Spanish traders.	Местные купцы обычно ведут дела лишь с благонадежными испанскими торговцами.
+text.ini	UNIQUES:12	Food sometimes is available here.	Время от времени здесь можно раздобыть провизию.
+text.ini	UNIQUES:13	Merchants in this modest port are often looking to purchase goods.	Купцы этого скромного порта нередко закупают товары.
+text.ini	UNIQUES:14	This port is often highly-regulated, and merchants will usually deal only with reputable Spanish traders.	В этом порту строго следят за торговлей: купцы обычно имеют дело лишь с благонадежными испанскими торговцами.
+text.ini	UNIQUES:15	Local merchants usually don't have much to sell.	У местных купцов обычно небогатый выбор товаров.
+text.ini	UNIQUES:16	There's usually a good market for luxuries and goods here.	Здесь предметы роскоши и прочие товары обычно находят хороший сбыт.
+text.ini	UNIQUES:17	This town is too small and too poor to hold much interest for a trader.	Этот городок слишком мал и беден, чтобы заинтересовать торговца.
+text.ini	UNIQUES:18	Merchants from this town often have a lot of sugar for sale.	Купцы этого города нередко продают сахар большими партиями.
+text.ini	UNIQUES:19	When available, food is usually pretty inexpensive here.	Если провизия здесь появляется, цены на нее обычно невысоки.
+text.ini	UNIQUES:20	Food is often plentiful here.	Провизии здесь обычно в избытке.
+text.ini	UNIQUES:21	Nassau is too poor and too small to be of much interest.	Нассау - городок маленький и бедный; торговцу здесь почти нечего искать.
+text.ini	UNIQUES:22	Merchants here will usually trade only with reputable Spanish sailors.	Местные купцы обычно торгуют лишь с благонадежными испанскими моряками.
+text.ini	UNIQUES:23	Panama is often very highly regulated. Its merchants will trade usually only with reputable Spanish sailors.	В Панаме торговля подчинена строгим правилам. Ее купцы обычно имеют дело лишь с благонадежными испанскими моряками.
+text.ini	UNIQUES:24	Merchants in this town often offer competitive prices for goods.	Купцы этого города нередко предлагают выгодные цены на товары.
+text.ini	UNIQUES:25	Merchants in this town are often in the market for goods.	Купцы этого города часто готовы закупать товары.
+text.ini	UNIQUES:26	Port Royale is a haven for English merchants smuggling to and from the Spanish Main.	Порт-Ройял - пристанище английских купцов, ведущих контрабандную торговлю между своими колониями и Испанским Мейном.
+text.ini	UNIQUES:27	Merchants in this important city are often reluctant to trade with foreigners.	Купцы этого крупного города неохотно торгуют с чужеземцами.
+text.ini	UNIQUES:28	There is little of interest to a trader in this primitive city.	В этом неказистом городе торговцу почти нечего искать.
+text.ini	UNIQUES:29	Luxuries and goods often find a ready market in this inland town.	В этом городе, расположенном вдали от побережья, хорошо расходятся предметы роскоши и прочие товары.
+text.ini	UNIQUES:30	Rio de la Hacha often has spice and sugar available in quantity.	В Рио-де-ла-Аче часто можно купить пряности и сахар в больших количествах.
+text.ini	UNIQUES:31	Prices for all goods except food are high, and most times the law is vigorously enforced.	Все товары, кроме провизии, здесь дороги, а торговые законы соблюдаются неукоснительно.
+text.ini	UNIQUES:32	There's usually little to buy or sell at this garrison town.	В этом городе-гарнизоне обычно почти нечего ни купить, ни продать.
+text.ini	UNIQUES:33	This town often will pay good prices for luxuries.	За предметы роскоши здесь нередко предлагают щедрую цену.
+text.ini	UNIQUES:34	Like all the great cities, prices are high and trade law is vigorously enforced.	Как и в прочих крупных городах, цены здесь высоки, а торговые законы соблюдаются неукоснительно.
+text.ini	UNIQUES:35	Large farmsteads nearby mean this city often has low food prices.	Благодаря большим фермам в окрестностях провизия здесь обычно стоит недорого.
+text.ini	UNIQUES:36	There's usually little for sale here, and the locals are too poor to buy much, either.	Товаров здесь немного, а местным жителям не по карману многое покупать.
+text.ini	UNIQUES:37	Merchants of St. Eustatius usually offer high prices for goods and luxuries.	Купцы Синт-Эстатиуса обычно щедро платят за товары и предметы роскоши.
+text.ini	UNIQUES:38	Spice often fetches a good price in St. Kitts.	В Сент-Китсе за пряности нередко дают хорошую цену.
+text.ini	UNIQUES:39	Sugar is often plentiful at this port.	В этом порту сахар обычно продают в изобилии.
+text.ini	UNIQUES:40	Prices and quantities for trade items fluctuate wildly here.	Цены и запасы товаров здесь то и дело резко меняются.
+text.ini	UNIQUES:41	Prices and quantities of most trade goods are quite low in this backwater town.	В этом захолустном городке и цены, и запасы большинства товаров невелики.
+text.ini	UNIQUES:42	This isolated town often offers good prices for luxuries and goods.	Этот уединенный городок нередко предлагает выгодные цены на предметы роскоши и прочие товары.
+text.ini	UNIQUES:43	Food is often plentiful and reasonably-priced here.	Провизии здесь обычно в избытке, и стоит она недорого.
+text.ini	SPECIALSKILL:0	Skill at Fencing	Мастерство фехтования
+text.ini	SPECIALSKILL:1	Skill at Gunnery	Мастерство артиллерии
+text.ini	SPECIALSKILL:2	Skill at Navigation	Навигация
+text.ini	SPECIALSKILL:3	Skill at Medicine	Медицина
+text.ini	SPECIALSKILL:4	Wit and Charm	Остроумие и обаяние
+text.ini	ERAS:0	1600 - Merchants and Smugglers	1600 - Купцы и контрабандисты
+text.ini	ERAS:1	1620 - The New Colonists	1620 - Новые колонисты
+text.ini	ERAS:2	1640 - War for Profit	1640 - Война ради наживы
+text.ini	ERAS:3	1660 - The Buccaneer Heroes	1660 - Герои-буканьеры
+text.ini	ERAS:4	1680 - Pirates' Sunset	1680 - Закат пиратства
+text.ini	SHARE:0	5	5
+text.ini	SHARE:1	10	10
+text.ini	SHARE:2	20	20
+text.ini	SHARE:3	30	30
+text.ini	SHARE:4	50	50
+text.ini	SAVEGAME_SLOT:0	slot1	Сохранение 1
+text.ini	SAVEGAME_SLOT:1	slot2	Сохранение 2
+text.ini	SAVEGAME_SLOT:2	slot3	Сохранение 3
+text.ini	SAVEGAME_SLOT:3	slot4	Сохранение 4
+text.ini	SAVEGAME_SLOT:4	slot5	Сохранение 5
+text.ini	SAVEGAME_SLOT:5	slot6	Сохранение 6
+text.ini	SAVEGAME_SLOT:6	slot7	Сохранение 7
+text.ini	SAVEGAME_SLOT:7	slot8	Сохранение 8
+text.ini	SAVEGAME_SLOT:8	slot9	Сохранение 9
+text.ini	SAVEGAME_SLOT:9	slot10	Сохранение 10
+text.ini	SAVEGAME_SLOT:10	slot11	Сохранение 11
+text.ini	SAVEGAME_SLOT:11	slot12	Сохранение 12
+text.ini	SAVEGAME_SLOT:12	slot13	Сохранение 13
+text.ini	SAVEGAME_SLOT:13	slot14	Сохранение 14
+text.ini	SAVEGAME_SLOT:14	slot15	Сохранение 15
+text.ini	SAVEGAME_SLOT:15	quick	Быстрое сохранение
+text.ini	SAVEGAME_SLOT:16	arrival	Прибытие
+text.ini	SAVEGAME_SLOT:17	battle	Бой
+text.ini	SAVEGAME_SLOT:18	quit	Выход
+text.ini	KEYBOARD:0	7	7
+text.ini	KEYBOARD:1	8	8
+text.ini	KEYBOARD:2	9	9
+text.ini	KEYBOARD:3	4	4
+text.ini	KEYBOARD:4	5	5
+text.ini	KEYBOARD:5	6	6
+text.ini	KEYBOARD:6	1	1
+text.ini	KEYBOARD:7	2	2
+text.ini	KEYBOARD:8	3	3
+lang0/piratesopening1_enu.txt	3	It began with a celebration.	Все началось с праздника.
+lang0/piratesopening1_enu.txt	4	Indebted for years to the Marquis de la Montalban,	Много лет семья оставалась в долгу перед маркизом де ла Монтальбаном,
+lang0/piratesopening1_enu.txt	5	a family’s prosperity was soon to be restored.	и вот-вот, казалось, в их доме вновь должно было воцариться благополучие.
+lang0/piratesopening1_enu.txt	6	Their fleet was due to arrive on the morrow -	На следующий день ожидали прибытия их флота -
+lang0/piratesopening1_enu.txt	7	- carrying both their hopes and their salvation.	- с надеждой и спасением на борту.
+lang0/piratesopening1_enu.txt	8	But the celebration was\n befouled by an unwelcome guest.	Но праздник был\nомрачен появлением незваного гостя.
+lang0/piratesopening1_enu.txt	9	The Marquis himself arrived bearing ill tidings.	Сам маркиз явился с дурными вестями.
+lang0/piratesopening1_enu.txt	10	The fleet had been lost!	Флот пропал!
+lang0/piratesopening1_enu.txt	11	And the debt had come due!	А срок расплаты по долгу настал!
+lang0/piratesopening1_enu.txt	12	The family’s property was seized -	Имущество семьи конфисковали -
+lang0/piratesopening1_enu.txt	13	- and they were pressed into bondage.	- а всех ее членов обратили в рабство.
+lang0/piratesopening1_enu.txt	14	But one of them would not be a slave!	Но один из них не пожелал покориться рабской участи!
+lang0/piratesopening1_enu.txt	15	And so it was that the brave\n young scion escaped his family’s fate -	Так отважный\nюный наследник избежал участи родных -
+lang0/piratesopening1_enu.txt	16	- swearing to save them and one\n day avenge the Marquis’ foul deed.	- поклявшись спасти семью и однажды\nотомстить маркизу за его гнусный поступок.
+lang0/piratesopening1_enu.txt	17	10 years later	Десять лет спустя
+lang0/piratesopening1_enu.txt	18	Now grown to his full measure,	Окрепнув и возмужав,
+lang0/piratesopening1_enu.txt	19	the young adventurer began his quest\n to find his family and restore their fortune.	юный искатель приключений отправился на поиски семьи,\nчтобы вызволить родных и вернуть им былое благосостояние.
+lang0/piratesopening2_enu.txt	3	The crossing was fraught with terror and cruelty.	Плавание через океан обернулось чередой ужасов и жестокостей.
+lang0/piratesopening2_enu.txt	4	The captain drove the ship and her crew to breaking.	Капитан довел корабль и команду до полного изнеможения.
+lang0/piratesopening2_enu.txt	5	Pushed beyond all decency, the crew mutinies!	Не вынеся жестокого обращения, команда подняла мятеж!
+lang0/piratesopening2_enu.txt	6	Free and under full sail, the\n ship and its crew at your command -	Корабль и команда свободны, и теперь они под твоим началом;\nветер наполняет паруса -
+lang0/piratesopening2_enu.txt	7	- you make your way into the Caribbean.	- курс лежит к берегам Карибского моря.
+lang0/piratesopening2_enu.txt	8	A fortune to be had.	Впереди ждет богатство.
+lang0/piratesopening2_enu.txt	9	A family to rescue.	Семью еще предстоит спасти.
+lang0/piratesopening2_enu.txt	10	Revenge to be served.	Возмездие еще впереди.
+lang0/piratesopening2_enu.txt	11	Your destiny awaits you.	Твоя судьба зовет тебя.

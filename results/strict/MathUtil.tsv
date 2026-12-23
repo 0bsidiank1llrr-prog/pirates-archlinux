@@ -1,0 +1,2 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?IntersectSegments2D@@YA_NVNiPoint2@@000PAV1@@Z	114ae0	inlined	float			low	counts ours/original: 0 10/12, 0.005 9/11

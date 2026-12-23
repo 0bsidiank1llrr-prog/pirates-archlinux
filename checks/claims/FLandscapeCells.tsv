@@ -1,0 +1,76 @@
+#symbol	rva	note
+??0FLandscapeCell@@QAE@PAVFLandscape@@IIII@Z	118960	this ESI, landscape EAX, width ECX, height EDX in the original
+?GetSampleBlend@FLandscapeCell@@UAEIHHPADPAMPBI_N@Z	118a40	slot 3
+?GetSampleTypes@FLandscapeCell@@UAEIHHPADPBI@Z	118b90	slot 4
+?GetShaderMapCount@FLandscapeCell@@UAEIXZ	118c20	slot 5
+?GetSampleType@FLandscapeCell@@QAEEHH@Z	118c90	x in EDX
+?Build@FLandscapeCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	118d00	slot 1
+?DestroyLandscapeCellGlobals@@YAXXZ	118d30	was FUN_00518d30 (ShutdownUnkStringMap; u124 range)
+??0LandscapeSurfaceTypeMap@@QAE@XZ	11a7e0	this EAX
+??0LandscapeSurfaceTypeMap@@QAE@PBD@Z	11a830	this EBX
+?Load@LandscapeSurfaceTypeMap@@QAEHPBD@Z	11a960	path EAX, this pushed
+?DeleteTypes@LandscapeSurfaceTypeMap@@QAEXXZ	11ab30	this EAX
+??_GFLandscapeCell@@UAEPAXI@Z	1253c0	u129 range; the base's deleting destructor
+?Create@CellLayerBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11ac80	vtable 312784 slot 0
+??1FixedFunctionCell@@UAE@XZ	11aef0	this EDI; edbe0 is the deleting destructor (u106)
+?Build@FixedFunctionCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11af70	slot 1
+?SetLayerShadows@FLandscapeCell@@QAEXPAVLandscapeShadowMap@@@Z	11b0d0	slot 2 of FixedFunctionCell and BlendTextureCell (one body)
+?CreateGeometry@FixedFunctionCell@@UAEHPAV?$NiPointer@VNiTexturingProperty@@@@PBEPBI@Z	11b2b0	slot 9
+?CreateLayers@FixedFunctionCell@@UAEHGG@Z	11b4b0	slot 16
+?FillVertices@FixedFunctionCell@@UAEXPAVNiPoint3@@@Z	11b780	slot 10
+?FillTexCoords@FixedFunctionCell@@UAEXPAVNiPoint2@@@Z	11b880	slot 11
+?AddQuad@FixedFunctionCell@@UAEXHHGGGGPBI@Z	11ba60	slot 14
+?AddQuads@FixedFunctionCell@@UAEXPBI@Z	11bc60	slot 12
+?AddTypeQuad@FixedFunctionCell@@UAEXPBGPBMEE@Z	11bcc0	slot 15
+?AddLayerToBatches@FLandscapeCell@@QAEXPBUCellLayerGeometry@@@Z	11bd20	slot 7 of FixedFunctionCell and BlendTextureCell (one body)
+?RemoveLayersFromBatches@FLandscapeCell@@QAEXXZ	11be10	slot 8 of FixedFunctionCell and BlendTextureCell (one body)
+?AddWeights@CellLayerBuilder@@QAEXPBGPBM@Z	11c250	this ECX, corners EAX, weights ESI
+??_GCellRendererData@@UAEPAXI@Z	11c390	vtable 312848 slot 0
+?CreateClone@CellRendererData@@UBEPAVRendererData@NiRendererSpecificProperty@@AAVNiCloningProcess@@@Z	11c3f0	slot 2
+??0ShaderCellBuilder@@QAE@IIPAV?$NiTArray@PAM@@PAV?$NiTMap@EG@@PBIH@Z	11c440	this EAX, width EBX, height EDI
+?Create@ShaderCellBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11c490	vtable 31289c slot 0
+?AddQuads@ShaderCellBuilder@@QAEXXZ	11cb70	this pushed
+??0ShaderCell@@QAE@PAVFLandscape@@IIII@Z	11ccf0	this pushed, landscape EAX, width ECX
+??1ShaderCell@@UAE@XZ	11cd90	this EDI; edb20 is the deleting destructor (u106)
+?Build@ShaderCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11ce10	slot 1
+?CreateGeometry@ShaderCell@@UAEPAVNiGeometry@@PAV?$NiPointer@VNiTexturingProperty@@@@@Z	11cf40	slot 9
+?FillVertices@ShaderCell@@UAEXPAVNiPoint3@@@Z	11d190	slot 10
+?FillNormals@ShaderCell@@UAEXPAVNiPoint3@@@Z	11d290	slot 11
+?FillTexCoords@ShaderCell@@UAEXPAVNiPoint2@@@Z	11d350	slot 12
+?BuildLayers@ShaderCell@@UAEXAAV?$NiTArray@PAM@@AAV?$NiTMap@EG@@@Z	11d410	slot 13
+?SetTexture@ShaderCell@@UAEXHPAVNiTexture@@@Z	11d6c0	slot 6
+?AddToBatches@ShaderCell@@UAEXPBUCellLayerGeometry@@@Z	11d720	slot 7
+?RemoveFromBatches@ShaderCell@@UAEXXZ	11da20	slot 8
+?FillNormalsFromMap@FLandscapeCell@@QAEXPAVNiPoint3@@@Z	11fba0	slot 13 of FixedFunctionCell and BlendTextureCell (one body; u126 range); only normals is used
+?GetBlendTextureRenderMode@@YAPAVLandscapeRenderMode@@XZ	113e60	was GetUnk3RenderMode (u122)
+?CreateCell@BlendTextureRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	113e90	vtable 311864 slot 0 (u122)
+??0BlendTextureCell@@QAE@PAVFLandscape@@IIII@Z	11f090	this EDI, landscape EAX, width ECX
+??_GBlendTextureCell@@UAEPAXI@Z	11f140	vtable 312970 slot 0
+??1BlendTextureCell@@UAE@XZ	11f160	this ESI
+?Build@BlendTextureCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11f2f0	slot 1
+?CreateGeometry@BlendTextureCell@@UAEHPAV?$NiPointer@VNiTexturingProperty@@@@PBEPBI@Z	11f330	slot 9
+?GetDominantType@BlendTextureCell@@QAEEI@Z	11f580	quadrant EAX, this ESI
+?CreateLayers@BlendTextureCell@@UAEHGG@Z	11f6e0	slot 16
+?FillTexCoords@BlendTextureCell@@UAEXPAVNiPoint2@@M@Z	11f880	slot 11
+?AddQuad@BlendTextureCell@@UAEXHHGGGG@Z	11fc70	slot 14
+?AddQuads@BlendTextureCell@@UAEXPBI@Z	11fcf0	slot 12
+?AddTypeQuad@BlendTextureCell@@UAEXPBGPBM_N@Z	11fd40	slot 15
+?Create@BlendLayerBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	11fd80	vtable 3129b4 slot 0
+?GetSurfaceBlendWeight@@YAMEPBI@Z	11a8d0	file static (gap sweep: written, claim added)
+?SetShaderMapTexture@@YAXPAVNiGeometry@@ABUShaderMapTexture@@@Z	11d660	file static (gap sweep: written, claim added)
+?SetShaderMapTextures@@YAXPAVNiAVObject@@UShaderMapTexture@@@Z	11dbd0	file static (gap sweep: written, claim added)
+?GetVertexChannelRenderMode@@YAPAVLandscapeRenderMode@@XZ	113ed0	was GetUnk1RenderMode (u122)
+?CreateCell@VertexChannelRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	113f00	vtable 31185c slot 0 (u122)
+??0VertexChannelCell@@QAE@PAVFLandscape@@IIII@Z	1252c0	this pushed, landscape pushed, width EDX, x ECX, y EAX, height pushed
+?Build@VertexChannelCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	125410	vtable 312d20 slot 1
+?DestroyVertexChannelCellGlobals@@YAXXZ	1254f0	was FUN_005254f0
+?CreateGeometry@VertexChannelCell@@UAEPAVNiGeometry@@PAV?$NiPointer@VNiTexturingProperty@@@@@Z	125590	slot 9
+?FillVertices@VertexChannelCell@@UAEXPAVNiPoint3@@@Z	125bf0	slot 10
+?FillTexCoords@VertexChannelCell@@UAEXPAVNiPoint2@@_N@Z	125ce0	slot 12
+?FillIndices@VertexChannelCell@@UAEXPAG_N@Z	125f50	slot 13
+?BuildLayers@VertexChannelCell@@UAEXPBIPAIAAV?$NiTArray@PAM@@AAV?$NiTMap@EG@@@Z	1265a0	slot 14
+?AddToBatches@VertexChannelCell@@UAEXPBUCellLayerGeometry@@@Z	126940	slot 7
+?RemoveFromBatches@VertexChannelCell@@UAEXXZ	126c40	slot 8
+??0FTerrainTriShape@@QAE@GPAVNiPoint3@@0PAVNiColorA@@PAVNiPoint2@@GW4DataFlags@NiGeometryData@@GPAGIE@Z	126e60	this ESI, side EAX, levelCount CL, nbtMethod EDX
+?RenderImmediate@FTerrainTriShape@@UAEXPAVNiRenderer@@@Z	126f70	vtable 312d70 slot 28
+?GetRTTI@FTerrainTriShape@@UBEPBVNiRTTI@@XZ	126ff0	vtable 312d70 slot 1

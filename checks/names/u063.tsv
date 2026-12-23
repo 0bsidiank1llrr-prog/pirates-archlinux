@@ -1,0 +1,31 @@
+#rva	kind	name	evidence	old name
+8f160	func	DrawSneakTown	body (u064): the camera follows SneakAroundTown's look-ahead point, then everything of the town is drawn; SneakAroundTown calls it once a frame and before each ending message	FUN_0048f160
+db9a0	func	?SetLightLevels@SneakShadows@@QAEXMMM@Z	body: this in EAX, three floats into +0x1a4, +0x1b0 / +0x1b4, +0x1c4; u063 passes sneak.ini's IntesityMod, RedGreenMod, Ambient	FUN_004db9a0
+dc190	func	?AddStaticModel@SneakShadows@@QAEXPAVSceneModel@@@Z	body: this in ECX, model in EAX; u063 calls it once for the ground, dock, church, courtyard and the town models except the ground texture	FUN_004dc190
+dcbf0	func	?ClearFrameLists@SneakShadows@@QAEXXZ	body: this in EAX; when enabled empties the four arrays at +0x1d0 / +0x1e8 / +0x200 / +0x218 and clears +0x230 / +0x234; u064 refills them as it draws	FUN_004dcbf0
+dccd0	func	?Enable@SneakShadows@@QAEX_N@Z	body: GetSupportedShaderVersions; +0x24c is cleared without pixel shaders or with 8cac29 set	FUN_004dccd0
+4cac58	data	?g_pSneakShadows@@3PAVSneakShadows@@A	body: new 0x2f4 in SetUpSneakScene, which only SneakAroundTown calls; +0x24c tested before every shadow call	PTR_008cac58
+	type	SneakShadows	body: see g_pSneakShadows	(none)
+10b690	func	?SetShadowColor@FShadowManager@@QAEXVNiColorA@@@Z	body: ECX the manager, a NiColorA by value stored at +0x10 and into the shadow materials; u063 saves +0x10 at the start and restores it with this	FUN_0050b690
+bd700	func	?SetModelLightDirection@@YAXPAVSceneModel@@VNiPoint3@@@Z	body: model + NiPoint3 by value; stores it at +0x6c, Unitize, copies it to +0x14 of each entry of the array at +0x84	FUN_004bd700
+327c30	data	?ms_pkRenderer@NiRenderer@@1PAV1@A	engine: NiRenderer::ms_pkRenderer (GetRenderer); u063 calls its SetBackgroundColor (slot 0x74). u113: was 4ea08c, which is the game's g_spRenderer; 327c30 is the engine's static (GetD3DDevice reads it)	RendererPtr
+4c2d60	data	?g_sneakTownModels@@3PAPAVSceneModel@@A	body: 14 pointers cleared by one REP STOSD; u064 indexes [2] / [3] with + 10 for the B houses; the shadow loop skips [5] (the .dds)	DAT_008c2d60
+4c2d54	data	?g_sneakCourtyardModel@@3PAVSceneModel@@A	body: ts_<n>_courtyard.nif	INT_008c2d54
+4c2d58	data	?g_sneakChurchModel@@3PAVSceneModel@@A	body: ts_church.nif / ts_s_church.nif	INT_008c2d58
+4c2d5c	data	?g_sneakDockModel@@3PAVSceneModel@@A	body: ts_dock.nif	INT_008c2d5c
+4c2d44	data	?g_sneakSignModel@@3PAVSceneModel@@A	body: ts_sign.nif	INT_008c2d44
+4c2d48	data	?g_sneakExitCrewModels@@3PAPAVSceneModel@@A	body: three crewmen of kind 9 (FUN_00481560); u064 draws them at the exit marker	INT_008c2d48
+4c2c60	data	?g_sneakLightRig@@3PAVSceneModel@@A	body: SneakDEMO_light_rig.nif	INT_008c2c60
+4c2c64	data	?g_sneakGroundModel@@3PAVSceneModel@@A	body: Ground.nif; u064 draws it at (24000, 24000)	INT_008c2c64
+4c2c68	data	?g_sneakColumnFireModel@@3PAVSceneModel@@A	body: columnfire.nif	INT_008c2c68
+4c2d2c	data	?g_sneakCameraDistanceRate@@3HA	body: 0 at the start; u064 steps it with StepTurnRate toward the distance wanted	INT_008c2d2c
+4c2d38	data	?g_sneakCameraHeading@@3HA	body: 20 degrees at the start; u064 turns it toward the player's heading	INT_008c2d38
+4c78ac	data	?g_sneakMusicPlaying@@3HA	body: cleared with g_sneakAlertMusic; the town sounds (u072) compare it with 1	INT_008c78ac
+4c7890	data	?g_sneakMansionSound@@3PAVSound3D@@A	body: the handle of PlaySound3D's sound 0xc6 at (21500, 21500); u072 stops it	DAT_008c7890
+4c7894	data	?g_sneakJailSound@@3PAVSound3D@@A	body: the handle of sound 0xc8, played instead of 0xc6 when escaping from prison	DAT_008c7894
+4c789c	data	?g_sneakTavernSound@@3PAVSound3D@@A	body: the handle of sound 0xc0 at the tavern's cell	DAT_008c789c
+45a138	data	?g_cameraTargetX@@3HA	body: the player's x at the start; u064 steps it toward the look-ahead point; the duel (u011) sets it too	INT_0085a138
+45a134	data	?g_cameraTargetY@@3HA	body: as g_cameraTargetX	INT_0085a134
+4cadbc	data	s_sneakSavedSunColor	body: g_pSceneLight's diffuse colour before the town, put back after	INT_008cadbc
+4cadb0	data	s_sneakSavedAmbientColor	body: g_pAmbientLight's ambient colour before the town, put back after	INT_008cadb0
+4e66f8	data	s_sneakSavedSunRotation	body: g_pSceneLight's rotation before the town, put back after	DAT_008e66f8

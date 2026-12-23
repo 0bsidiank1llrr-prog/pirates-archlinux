@@ -1,0 +1,54 @@
+aafd0	func	UpdateInputLogTime	body: GetInputLogTime once a frame; scaled elapsed time (0 when paused, at most 0.2 s) added to g_currentScaledInputLogTimeSecs; time stamp ring of 64	FUN_004aafd0
+abb50	func	PlayBikMovie	corpus name; body: plays a Bink movie until its end, the "Menu" key or the app losing focus	PlayBikMovie
+abc50	func	??0BinkMovie@@QAE@XZ	body: constructor of PlayBikMovie's local movie object (subtitles, surfaces, Bink handle)	FUN_004abc50
+abca0	func	?UseDirectSound@BinkMovie@@SAXXZ	body: BinkSetSoundSystem(BinkOpenDirectSound, Miles' DirectSound object)	FUN_004abca0
+abce0	func	?Open@BinkMovie@@QAE_NPBDM@Z	body: FindAsset, BinkOpen, "Bink error: %s", BinkSetVolume, D3D surface for the frames, subtitles	FUN_004abce0
+abf10	func	?ShowFrame@BinkMovie@@QAE_NXZ	body: BinkWait / DoFrame / CopyToBuffer / NextFrame, StretchRect or copy into the back buffer, Present	FUN_004abf10
+ac130	func	?Close@BinkMovie@@QAEXXZ	body: releases the surfaces, BinkClose, clears the subtitles	FUN_004ac130
+ac1a0	func	??_G?$NiTArray@PAVSubtitle@@@@UAEPAXI@Z	engine: NiTArray<T*> scalar deleting destructor (vtable 70c03c), not transcribed	FUN_004ac1a0
+ac1d0	func	??1CursorHider@@QAE@XZ	body: ShowCursor(TRUE) as many times as PlayBikMovie hid it	FUN_004ac1d0
+ac200	func	?Clear@MovieSubtitles@@QAEXXZ	body: deletes the subtitle lines, resets index -1, scale 100	FUN_004ac200
+ac2b0	func	?Draw@MovieSubtitles@@QAEXH@Z	body: DrawHudText of the current line centred at y 408 - line height, alpha in the colour's top byte, then draws the interface	FUN_004ac2b0
+ac340	func	?Update@MovieSubtitles@@QAEXXZ	body: fade in / fade out state machine on timeGetTime against each line's start, end and fade times	FUN_004ac340
+ac4b0	func	?Load@MovieSubtitles@@QAEXV?$BasicString@D@@@Z	body: <movie without extension> + language suffix + ".txt", one line per subtitle, ';' comments	FUN_004ac4b0
+ac660	func	??0Subtitle@@QAE@ABV?$BasicString@D@@@Z	body: parses "start, end, fade in, fade out, text" (fades default 750), wraps the text at 64	FUN_004ac660
+ac860	func	?Next@MovieSubtitles@@QAEXXZ	body: index + 1, -1 after the last	FUN_004ac860
+ac880	func	?Start@MovieSubtitles@@QAEXXZ	body: sets started, records the start time, Next	FUN_004ac880
+ac8d0	func	OutputGamepadChannelRemarksF	body: remark group "GamePad" (its own pointer, 3260c8; core's device layer has another); level in EAX	OutputGamepadRemarksF
+aca20	func	UpdateGamepads	body: gamepad clock, OpenGamepads once, PollGamepads / UpdateGamepadChannels, input log, sums pads 1-4 into pad 0, copies to g_previousGamepads	FUN_004aca20
+acb00	func	OpenInputLog	corpus name; body: fopen of the command-line option's argument on D:	OpenInputLog
+acb90	func	LogGamepadInput	body: /So writes the frame clock and pad 1's changed channels, /Si reads them back into pad 1	FUN_004acb90
+acd50	func	RumbleGamepads	body: SetGamepadRumble on port - 1, or the active port, or all four	FUN_004acd50
+acda0	func	UpdateGamepadRumble	body: per player, rumble interpolated from/to over a duration on g_currentScaledInputLogTimeMs, off at the end	FUN_004acda0
+5a050	func	??1?$NiTArray@V?$BasicString@D@@@@UAE@XZ	engine: NiTArray<String> destructor (vtable 704c70)	FUN_0045a050
+59f80	func	ReadTextAssetLines	body: opens a TextFileStream on the path and calls ReadTextLines (fa6c0) with the flag	FUN_00459f80
+f5670	func	?SetSize@?$NiTArray@PAVSubtitle@@@@QAEXI@Z	engine NiTArray::SetSize (one body for every NiTArray<T*>)	struct2_resize
+f5720	func	?SetAt@?$NiTArray@PAVSubtitle@@@@QAEXIABQAVSubtitle@@@Z	engine NiTArray::SetAt (one body for every NiTArray<T*>)	struct2_4FBA30
+135de0	func	?Clear@NiCamera@@QAEXI@Z	engine NiCamera::Clear	NiCamera::Clear
+aefd0	func	GetHudTextHeight	body: font (EAX, default g_pDefaultFont) line height scaled by g_hudTextSize and the window size	FUN_004aefd0
+1002d0	func	GetD3DDevice	body: kRendererPtr ? renderer->m_pD3DDevice (+0x60) : NULL	FUN_005002d0
+98450	func	GetMovieVolume	body: 0 when the audio system's slot 6 says off, else from the volume settings; only caller PlayBikMovie	FUN_00498450
+313648	data	s_maxFrameSeconds	data: double 0.2 (the shared constant the frame clamp reads)	DAT_00713648
+313758	data	s_movieVolumeScale	data: float 32768 (Bink volume scale)	DAT_00713758
+3260c8	data	s_gamepadChannelRemarksGroup	data: pointer to "GamePad"; file static	PTR_s_GamePad_007260c8
+3260cc	data	s_gamepadRepeatDelayMs	data: 500; added to the press time for the first repeat	INT_007260cc
+3271c8	data	s_inputLogValue	data: points at g_elapsedSeconds + 4; the input log record's value	PTR_g_elapsedSeconds+4_007271c8
+3271cc	data	s_inputLogChannel	data: points at g_elapsedSeconds; the input log record's channel	PTR_g_elapsedSeconds_007271cc
+326b3c	data	g_bAppActive	body: PlayBikMovie stops when it is clear; 2c000 sleeps until it is set	CHAR_00h_00726b3c
+4c8290	data	g_inputLogTimeStamps	corpus name; double[64] ring written by UpdateInputLogTime	g_inputLogTimeStamps
+4cab68	data	g_gameFrameCount	body: incremented once a frame by UpdateInputLogTime	INT_008cab68
+4c84d4	data	g_gamepadTimeMs	body: g_elapsedSeconds in ms, strictly increasing; press / release / repeat times of the channels	LONGLONG_008c84d4
+4c84d8	data	g_gamepadPrevTimeMs	body: the previous frame's g_gamepadTimeMs	LONGLONG_008c84d4+4
+4c84dc	data	g_activeGamepadPort	body: g_playerGamepadPorts[0] copied each frame; port 0 of RumbleGamepads	DUEL_DEV_8CA4DC
+4c84e0	data	g_previousGamepads	body: copy of g_gamepads at the end of UpdateGamepads	g_gamepads2
+4cab70	data	g_rumbleRamps	body: two 0x1c-byte rumble ramps, one per player; pemf read them as a camera shake	DAT_008cab70
+4cab6d	data	g_bMovieHasMoreFrames	body: FrameNum < Frames after the last shown frame; RenderFrame (d0cd0) sleeps while it is set	CHAR_00h_008cab6d
+4ed620	data	s_movieDirectSound	body: Miles' DirectSound object handed to Bink; file static	DAT_008ed620
+4ecd7c	data	g_pAudioDriver	body: object with vtable 313068 whose slot 3 calls AIL_get_DirectSound_info	DAT_008ecd7c
+4ea008	data	g_pInterfaceRoot	guess: node updated before the interface camera draws (ac2b0, d1130); parent of the HUD sprites	INT_008ea008
+4ee1a4	data	?s_bGamepadsOpened@?7??UpdateGamepads@@YAX_N@Z@4_NA	body: function static, OpenGamepads' result on the first UpdateGamepads	CHAR_00h_008ee1a4
+4ee1a8	data	?$S1@?7??UpdateGamepads@@YAX_N@Z@4IA	body: the guard of s_bGamepadsOpened	INT_008ee1a8
+ce080	func	GetLanguageFileSuffix	scene/TownScenery.h's name (another worker's); body: "_" + language code upper-cased	FUN_004ce080
+2e440	func	GetInput	input/Input.h's name (u017); body: GetRawInput through the key bindings	GetInputWithMap1
+46c360	data	g_mouseButtons	input/Input.h's name (u017); cleared with g_clickButton by FlushInput	INT_0086c360
+129c0	func	??H@YA?AV?$BasicString@D@@PBDABV0@@Z	u008's string_concatCS: String operator+(const char*, const String&) (core.md)	FUN_004129c0

@@ -1,0 +1,10 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0NiPoint2@@QAE@XZ		unclaimed						
+??D@YA?AVNiPoint2@@MABV0@@Z		unclaimed						
+??DNiPoint2@@QBE?AV0@M@Z		unclaimed						
+??GNiPoint2@@QBE?AV0@ABV0@@Z		unclaimed						
+??HNiPoint2@@QBE?AV0@ABV0@@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?DistanceToSegment2D@@YAMVNiPoint2@@00@Z	114da0	open	0.642	98/120	-operator* -operator+ +D +HNiPoint2			unexplained: +D +HNiPoint2
+?IntersectSegments2D@@YA_NVNiPoint2@@000PAV1@@Z	114ae0	inlined	0.706	195/196	+IsNearZero			
+_sqrtf		unclaimed						

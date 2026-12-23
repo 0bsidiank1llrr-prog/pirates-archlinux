@@ -1,0 +1,22 @@
+108a0	func	BuildTownCardScene	body: tm_<nation>_menu.nif under the world root, its backdrop texture (Tm_%c_settlement / Tm_%c_townback_rich|poor) for transparent.tga, its Camera01, near/far 1 / 100000; once per card	FUN_004108a0
+10a90	func	DrawTownCardScene	body: ShowTownCard's draw callback: the card scene, then the flag model placed from three tables by nation and wealth and dressed by g_nationCodes	FUN_00410a90
+10bf0	func	PrepareTownCard	body: ECX city, EDX the String: the card scene for nations 0..4, else native_back / mission_back / Tm_f_townback_rich.dds	FUN_00410bf0
+10c50	func	ShowTownCard	body: EAX timeout, EDX disabled-option bits, ECX city; the box at w/12, h/24 over the card; pops the card's camera and drops the scene	ShowMessage
+10d30	func	VisitTown	body: the town menu: the stock, the description and options, the six options and the leaving offers; false when ApproachTown turns the player away	FUN_00410d30
+12710	func	PushTownScreenState	body: pushes the screen id with bits 5 cleared (and 0x20 set in a landing party); called before every town screen	FUN_00412710
+4cadec	data	g_spTownCardScene	body: NiPointer of the card scene (refcount at +4, released by ShowTownCard)	kCardScene
+322738	data	g_townCardCity	body: the city BuildTownCardScene built the card for; DrawTownCardScene reads it	INT_00722738
+4ca904	data	g_bTownCardSceneBuilt	body: set by BuildTownCardScene, cleared by ShowTownCard; selects the draw callback over the picture	CHAR_00h_008ca904
+322740	data	s_townCardFlagPositions	body: 20 x {x, y, z}, indexed by 2 * nation (+5 for a settlement) + rich	DAT_00722740
+322830	data	s_townCardFlagAngles	body: 20 x three angles in degrees, times 2^32 / 360	DAT_00722830
+322920	data	s_townCardFlagSizes	body: 20 sizes in percent (EDX of DrawModelAt)	DAT_00722920
+2f5ffc	data	s_townNationLetters	body: "sefdp", the nation letter of tm_%c_menu.nif (6f5fe4 "sefd" is a second copy for the textures)	DAT_006f5ffc
+4c732c	data	g_townAmbience	body: the handle (SoundGroup*) of audio commands 0x22 / 0x23 around the tavern (group 9), merchant (10), shipwright (11), a settlement's mayor (12)	g_unkAmbientSound
+4c7330	data	g_merchantSpeech	body: stopped (FUN_00489130) after a colony's merchant; 71 uses in audio/SoundIds	DAT_008c7330
+4be9c8	data	g_leaderScenePlayingAnim	body: set 0 before the merchant's refusal; read and written by the leader scene's draw (FUN_004874e0)	INT_008be9c8
+4be9c0	data	g_leaderScenePrevAnim	body: set 10 before the merchant's refusal; compared and copied from 4be9c8 in FUN_004874e0	INT_008be9c0
+4cab0c	data	g_leaderSceneFlash	body: set to 1.0 before a village's or mission's trade; read by the leader scene and the trade screen	INT_008cab0c
+46097c	data	g_pFlagModel	body: sailing/WorldLocations creates it from flag_no_billboard.nif; the town card draws it	INT_0086097c
+88fc0	proto	void FUN_00488fc0(int* sound, int a2, float a3)	call site pushes &4c7340, -1, -1.0f	FUN_00488fc0
+d5a50	proto	shipwright* VisitShipwrightCore(int upgrade, shipwright* pShipwright, int cityIndex)	returns the object it was given (VisitShipwright deletes it)	VisitShipwrightCore
+313600	data	s_townDegreesToAngle	body: the double 2^32 / 360 the flag's angles are multiplied by (one constant in the image; six other files have their own copy)	WorldTextTilt

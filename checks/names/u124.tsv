@@ -1,0 +1,60 @@
+# u124 core/BackgroundLoader: names and engine template identifications.
+# rva	kind	name	evidence	old name
+118ed0	func	?OutputBackgroundLoaderRemarksF@@YA_NHPBDZZ	remark wrapper of the "BackgroundLoader" group (3265a4); level in EAX	OutputBackgroundLoaderRemarksF2
+3265a4	data	g_backgroundLoaderRemarkGroup	points at "BackgroundLoader"; passed to OutputRemarksVF	PTR_s_BackgroundLoader_007265a4
+327060	data	?s_fileLoadMutex@@3VMutex@@A	a Mutex object (vtable, handle at 327064); FFileLoader::Load holds it while it reads	HANDLE_00727064
+4cad2c	data	g_pBackgroundLoader	the terrain lane's name; the FFileBackgroundLoader
+311860	data	??_7FFileLoaderFactory@@6B@	one slot (1192d0); made by the stream controller's constructor (118104) and 111ef5
+118450	func	??0FFileBackgroundLoader@@QAE@PAVFFileLoaderFactory@@@Z	this in EAX, factory pushed; the image's name from its messages ("FFileBackgroundLoader")	FUN_00518450
+119580	func	?GetLoader@FFileBackgroundLoader@@QAEPAVFFileLoader@@PAXI@Z	returns m_loaders[index]; terrain read it as GetFile	FUN_00519580
+119ca0	func	?GetContext@FFileBackgroundLoader@@QAEPAUBackgroundContext@@PAX_N1@Z	map lookup, "Creating context" when create, lock when lock	FUN_00519ca0
+119ae0	func	?DestroyLoaders@FFileBackgroundLoader@@QAEXPAX@Z	"Destroying loaders (context=0x%x)."	FUN_00519ae0
+119c20	func	?DestroyAllLoaders@FFileBackgroundLoader@@QAEXXZ	DestroyLoaders for every context	FUN_00519c20
+119da0	func	??0BackgroundContext@@QAE@XZ	this in ESI; two NiTArrays (0, 1) and a Mutex	FUN_00519da0
+118f10	func	??0FFileLoader@@QAE@PBD_N@Z	this in EDI; vtable 31202c; "FFileLoader" in its messages	FUN_00518f10
+119280	func	?SetState@FFileLoader@@QAEXH@Z	this in EAX, state in ECX; inline at Load's read error and in the constructor	FUN_00519280
+1192d0	func	?Create@FFileLoaderFactory@@UAEPAVFFileLoader@@PBD@Z	vtable 311860 slot 0; by extension .bmp / .tga / .nif	FUN_005192d0
+11a280	func	?OnLoaded@FTGALoader@@UAEXXZ	vtable 311ffc slot 5 (312010); not a function on record (the corpus shows it as unreached code of 11a210)
+11a650	func	??_GFBMPLoader@@UAEPAXI@Z	vtable 312014 slot 0; not a function on record	FUN_0051a650
+1dbd60	func	?GetAllocation@FFileLoader@@UAEPAXXZ	vtable 31202c / 311ffc / 312014 slot 4: mov eax, [ecx+8] (a body the linker folded)
+1cce30	func	?GetAllocation@FNIFLoader@@UAEPAXXZ	vtable 311fe4 slot 4: mov eax, [ecx+0x48] (folded)
+11a700	func	?MakeIndexedFilePath@@YAPADPBDPADH@Z	path in EAX, result in EBX; suffix H / C / S before the extension	FUN_0051a700
+# Engine templates in the range (no transcription)
+118560	func	??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@MAEPAXI@Z	vtable 311a58 (the queue's base)	FUN_00518560
+118580	func	??1?$NiTPointerList@PAUBackgroundContext@@@@UAE@XZ	vtable 311a70: RemoveAll through DeleteItem, then the base vtable	FUN_00518580
+1185c0	func	??_G?$NiTPointerList@PAUBackgroundContext@@@@UAEPAXI@Z	vtable 311a70 slot 0	FUN_005185c0
+1185e0	func	??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@UAEPAXI@Z	vtable 311ac8 slot 0	FUN_005185e0
+118620	func	??_G?$NiTPointerMap@PAXPAUBackgroundContext@@@@UAEPAXI@Z	vtable 311b00 slot 0 (m_contexts)	FUN_00518620
+118660	func	??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@UAEPAXI@Z	vtable 311a10 slot 0	FUN_00518660
+1186a0	func	??_G?$NiTPointerMap@PAXPAX@@UAEPAXI@Z	vtable 311a30 slot 0 (m_allocations)	FUN_005186a0
+1186e0	func	??_G?$NiTArray@PAVFLandscape@@@@UAEPAXI@Z	vtable 311a2c: the stream controller's m_landscapes (+0x74, stored by 1180f0)	FUN_005186e0
+11a480	func	?AddTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QAEXABQAUBackgroundContext@@@Z	list in ESI, element pointer pushed; also called by 106040 (one body for every pointer list)	FUN_0051a480
+11a4c0	func	??_G?$NiTArray@PAVFFileLoader@@@@UAEPAXI@Z	vtable 311fe0 (BackgroundContext::m_loaders)	FUN_0051a4c0
+# Engine templates elsewhere that this file calls (one body for every 4-byte instantiation)
+11bfc0	func	?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@QBE_NPAXAAPAUBackgroundContext@@@Z	NiTMapBase::GetAt	map_strint_lookup
+11bfc0	func	?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@QBE_NPAXAAPAX@Z	NiTMapBase::GetAt	map_strint_lookup
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@QAEXPAXPAUBackgroundContext@@@Z	NiTMapBase::SetAt	FUN_00524e90
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@QAEXPAX0@Z	NiTMapBase::SetAt	FUN_00524e90
+ed8f0	func	?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@QAE_NPAX@Z	NiTMapBase::RemoveAt (key in EBX? pushed; map in ESI)	FUN_004ed8f0
+e6420	func	?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAUBackgroundContext@@@@QAEXXZ	NiTMapBase::RemoveAll	stringint_map_clear
+e6420	func	?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@PAXPAX@@QAEXXZ	NiTMapBase::RemoveAll	stringint_map_clear
+117f90	func	?RemovePos@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUBackgroundContext@@@@QAEPAUBackgroundContext@@AAPAX@Z	NiTPointerListBase::RemovePos	FUN_00517f90
+f5670	func	?SetSize@?$NiTArray@PAVFFileLoader@@@@QAEXI@Z	NiTArray<T*>::SetSize, one copy for pointer arrays	struct2_resize
+f5720	func	?SetAt@?$NiTArray@PAVFFileLoader@@@@QAEXIABQAVFFileLoader@@@Z	NiTArray<T*>::SetAt, one copy for pointer arrays	struct2_4FBA30
+2b34a0	func	?SetSize@?$NiTArray@PAD@@QAEXI@Z	the facts' NiTArray<char*>::SetSize	NiTArray<char*>::SetSize
+1606f0	func	?SetAt@?$NiTArray@PAD@@QAEXIABQAD@Z	the facts' NiTArray<char*>::SetAt	NiTArray<char*>::SetAt
+13a540	func	??0NiPalette@@QAE@_NI@Z	the facts' NiPalette::NiPalette (bool, count)	NiPalette::NiPalette
+# The consolidation's eight unidentified engine template functions (core lane handoff)
+f7730	func	??_G?$NiTArray@UStringCacheSlot@@@@UAEPAXI@Z	calls f7d60 (~NiTArray<StringCacheSlot>), then delete	FUN_004f7730
+f7750	func	??_G?$NiTArray@PAV?$BasicString@D@@@@UAEPAXI@Z	vtable 3106ac: TextFormatter's m_names / m_strings (f5780 stores it at +8, +0x20)	FUN_004f7750
+f7780	func	??_G?$NiTArray@PAUTextVariable@@@@UAEPAXI@Z	vtable 3106a0: TextFormatter's m_variables (+0x38)	FUN_004f7780
+f7b60	func	?RemoveAt@?$NiTArray@PAV?$BasicString@D@@@@QAEPAV?$BasicString@D@@I@Z	not a destructor: RemoveAt, array in EDX, index in ESI; f73f6 calls it on TextFormatter+8 (m_names)	FUN_004f7b60
+f7b90	func	?SetAtGrow@?$NiTArray@PAV?$BasicString@D@@@@QAEIIABQAV?$BasicString@D@@@Z	not a destructor: SetAtGrow (f5670 / f5720), array in EAX, index in EDI; TextFormatter's name and string slots	struct2_4F90B0
+fa440	func	?Add@?$NiTArray@PAUIniKey@@@@QAEIABQAUIniKey@@@Z	not a destructor: Add (SetAtGrow at m_uiSize), array in EAX; f9628 adds to an IniGroup's keys	FUN_004fa440
+fa470	func	??_G?$NiTArray@PAUIniGroup@@@@UAEPAXI@Z	vtable 3108ac: IniFile::groups (f8f93); the vtable is folded with many other NiTArray<T*>	FUN_004fa470
+fa4a0	func	??_G?$NiTArray@PAUIniKey@@@@UAEPAXI@Z	vtable 3108b0: IniGroup::keys (f947e, fa68d)	FUN_004fa4a0
+118e80	func	??_GNiSortAdjustNode@@UAEPAXI@Z	engine: vtable 311f38 slot 0 (NiSortAdjustNode, the engine's type record)	FUN_00518e80
+118ec0	func	?GetRTTI@NiSortAdjustNode@@UBEPBVNiRTTI@@XZ	engine: vtable 311f38 slot 1, returns NiSortAdjustNode's RTTI	FUN_00518ec0
+11c040	func	?SetSize@?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@QAEXI@Z	engine template (u125's range): NiTArray<NiPointer<T>>::SetSize, also called by NiPSysMeshEmitter (m_kGeomEmitterArray)	FUN_0051c040
+11c200	func	??1?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@UAE@XZ	engine template (u125's range): vtable 312780, called by NiPSysMeshEmitter's deleting destructor	FUN_0051c200
+11c1e0	func	??_G?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@UAEPAXI@Z	engine template (u125's range): calls 11c200, then delete	FUN_0051c1e0

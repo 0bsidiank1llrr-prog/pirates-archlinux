@@ -1,0 +1,52 @@
+f48a0	func	CreateGameWindow	body: RegisterClassEx WinClass_FXS, CreateWindowEx; fullscreen flag in AL	FUN_004f48a0
+f4b20	func	?Open@AssetStream@@UAEHPBDW4eFileMode@@W4eFileFlags@@H@Z	vtable 2f583c slot 2	FUN_004f4b20
+f4c70	func	OpenArchivedAsset	body: entry from its FpkArchive (read only) or loose root+folder+name; only caller f4b20	FUN_004f4c70
+f4de0	func	?Close@AssetStream@@UAEHXZ	vtable slot 3	FUN_004f4de0
+f4e50	func	?GetLength@AssetStream@@UAEKXZ	vtable slot 4	FUN_004f4e50
+f4e60	func	IsAssetStreamOpen	vtable 2f583c/2f5814 slot 6: AssetStream::IsOpen override, not declared in ShipSpawn.h	FUN_004f4e60
+f4e80	func	SeekAssetStream	vtable slot 7: AssetStream::Seek override, not declared	FUN_004f4e80
+f4ea0	func	ReadAssetStream	vtable slot 8: AssetStream::Read override, not declared	FUN_004f4ea0
+f4f50	func	ReadAssetFile	body: ReadAllBytes through the asset indexes	FUN_004f4f50
+f50b0	func	CopyAssetFile	body; IDA CopyFile clashes with the Win32 macro	CopyFile
+f5290	func	MountAssetIndex	body: new AssetIndex (FUN_004d4b00) appended to g_pAssetIndexes; argument meaning guessed	FUN_004f5290
+f5330	func	UnmountAssetIndex	body	FUN_004f5330
+f53b0	func	UnmountAllAssetIndexes	body: inlined ~AssetIndex each, RemoveAll, optional delete of the list	FUN_004f53b0
+f5480	func	FindAsset	body: mounted indexes last first, then base; out archive	FUN_004f5480
+f5550	func	FindAssetArchive	body	FUN_004f5550
+f55a0	func	?Compact@?$NiTArray@PAUAssetIndex@@@@QAEXXZ	engine NiTArray::Compact, not transcribed	FUN_004f55a0
+f5640	func	??_G?$NiTArray@PAUAssetIndex@@@@UAEPAXI@Z	engine NiTArray deleting dtor (vtable 710658), not transcribed	FUN_004f5640
+f5670	func	?SetSize@?$NiTArray@PAUTextVariable@@@@QAEXI@Z	engine NiTArray::SetSize (ICF), not transcribed; tree keeps struct2_resize	struct2_resize
+f5720	func	?SetAt@?$NiTArray@PAUAssetIndex@@@@QAEXIABQAUAssetIndex@@@Z	engine NiTArray::SetAt, not transcribed; tree keeps struct2_4FBA30	struct2_4FBA30
+f5780	func	??0TextFormatter@@QAE@XZ	ctor: vtable 70db70, four NiTArrays, two 0xfff strings, prefix @, setlocale	FUN_004f5780
+f5870	func	?LoadTokens@TextFormatter@@QAE_NPBD@Z	pemf + body: text.ini Type strings to kinds	TextLoadTokens
+f5bd0	func	?SelectDefaultLanguage@TextFormatter@@UAEX_N@Z	vtable 70db70 slot 3; GetUserDefaultLangID	FUN_004f5bd0
+f5ce0	func	?SetLanguage@TextFormatter@@QAEXH_N@Z	body: StringTable_Open of str_XXX.STR	FUN_004f5ce0
+f5db0	func	?GetStringTableName@TextFormatter@@UAEXHPAV?$BasicString@D@@@Z	slot 2; str_XXX.STR strings	FUN_004f5db0
+f5ef0	func	?GetLanguageCode@TextFormatter@@UAE?AV?$BasicString@D@@XZ	slot 0; nld/enu/eng...	FUN_004f5ef0
+f5fe0	func	?HasStringTable@TextFormatter@@QAE_NH@Z	body	FUN_004f5fe0
+f6040	func	?FindVariable@TextFormatter@@QAEHPBD@Z	body	struct1_GetVariableIndex
+f6090	func	?SetText@TextFormatter@@QAAPADPBDZZ	pemf/pvp SetText / AddText0; object was in ESI	struct1_setF
+f60b0	func	?AppendText@TextFormatter@@QAAPADPBDZZ	pemf AddText1	struct1_appendF
+f60d0	func	?FormatV@TextFormatter@@QAEPADPBDPAD_N@Z	body	struct1_vsformat
+f61a0	func	?ExpandTokens@TextFormatter@@QAEXPAPAV?$BasicString@D@@0PAD@Z	body	struct1_formatCore
+f6f40	func	?Translate@TextFormatter@@QAEXPAPAV?$BasicString@D@@0@Z	body: hash*33, lookup in g_pStringTable	FUN_004f6f40
+f6fa0	func	?ResolvePlaceholders@TextFormatter@@QAEXPAPAV?$BasicString@D@@0@Z	body	FUN_004f6fa0
+	type	TextFormatter	vtable 70db70; replaces GameTypes struct1 (layout in core/TextFormat.h)	struct1
+	type	TextVariable	replaces GameTypes variable	variable
+4cacd4	data	g_pApp	WndProc: +4 active, +6 logged off, +0x50 wtsapi32, +0x54 hwnd; name guessed	INT_008cacd4
+4cacdc	data	g_pAssetIndexes	NiTArray<AssetIndex*>*	DAT_008cacdc
+4cace0	data	g_pBaseAssetIndex	AssetIndex searched after the mounted ones	INT_008cace0
+4cace4	data	g_openAssetStreams	++ on open, InterlockedDecrement on close	DAT_008cace4
+4cacf8	data	g_bAssetIndexesFirst	set: paths with a slash skip the disk-first try (guess)	DAT_008cacf8
+4cad04	data	g_pStringTable	current StringTable; translation on when non-null	INT_008cad04
+326c18	data	g_assetMutex	Mutex object; its handle at 326c1c	HANDLE_00726c1c
+326c14	data	g_emptyString	String used as the default container	PTR_g_emptyStr_00726c14
+326c20	data	g_numberText	String target of string_format %d	PTR_g_emptyStr_00726c20
+3108ac	data	g_iniGroupListVtbl	vtable of IniFile::groups	PTR_FUN_007108ac
+f40c0	proto	int FUN_004f40c0(GameApp* app, int exitCode)	app in EAX	FUN_004f40c0
+f4210	proto	void FUN_004f4210(GameApp*, SIZE*, int clientWidth, int clientHeight)	EAX app, ESI size, EDX, stack	FUN_004f4210
+76050	proto	String* FUN_00476050(String* left, const String* text, int count)	Left: ESI result, EDI src, ECX count	FUN_00476050
+b1130	proto	String* FUN_004b1130(const String* lhs, String* result, const String* rhs)	operator+ of two Strings	FUN_004b1130
+d4b00	proto	AssetIndex* FUN_004d4b00(void* memory, unsigned, unsigned, unsigned, unsigned, unsigned)	AssetIndex ctor, this in EAX	FUN_004d4b00
+fd020	proto	int StringTable_Open(String* path, StringTable*, bool, bool)	path is a String	StringTable_Open
+fd440	proto	bool StringTable_Lookup(StringTable*, unsigned, String* out)	out is a String	StringTable_Lookup

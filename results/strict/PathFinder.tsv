@@ -1,0 +1,2 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?AddToOpenList@PathFinder@@AAEXPAUPathNode@@@Z	1031e0	match	small			low	0 3/2 (pushedx2,stored | pushed,stored)

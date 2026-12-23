@@ -1,0 +1,24 @@
+#symbol	rva	note
+?LoadConfigFile@@YAXPBD@Z	d1a60	
+?WriteConfigString@@YAXPAUIniFile@@PBDV?$BasicString@D@@@Z	d2100	was FUN_004d2100
+?WriteConfigFile@@YAXPBD@Z	d2170	
+?WatchdogThreadFunc@@YGKPAX@Z	d27a0	
+?LoadWaitCursor@@YAXXZ	d2860	was FUN_004d2860
+?InitEngine@@YA_NPAUHWND__@@HH_N1@Z	d2950	
+?ShutdownEngine@@YAXXZ	d3720	was FUN_004d3720
+?SetResolution@@YAXHH@Z	d3ab0	
+?PurgeTextCache@@YAXXZ	d3c60	was FUN_004d3c60
+?FormatFileTime@@YAPADPBU_FILETIME@@PAD@Z	d3d70	was FUN_004d3d70
+?Idle@PiratesApp@@UAE_NXZ	d3df0	was FUN_004d3df0
+?HandleMessage@PiratesApp@@UAE_NPAJPAUHWND__@@IIJ@Z	d3e00	was FilterWindowMessage
+?OnActivate@PiratesApp@@UAEXXZ	d3e50	was FUN_004d3e50
+?OnDeactivate@PiratesApp@@UAEXXZ	d3ef0	was FUN_004d3ef0
+?OnSessionLogoff@PiratesApp@@UAEXXZ	d3f50	was FUN_004d3f50
+?OnSessionLogon@PiratesApp@@UAEXXZ	d3f90	was FUN_004d3f90
+_WinMain@16	d3fd0	
+?ApplyVolumeSettings@@YAXXZ	d4480	was ApplyFn
+?SetAudio3DDriver@@YAXV?$BasicString@D@@@Z	d4500	was FUN_004d4500
+??_GPiratesApp@@UAEPAXI@Z	d4c60	u095's range; the destructor of this unit's class (deleting form)
+??_GGameApp@@UAEPAXI@Z	d4d80	u095's range; emitted with GameApp's vtable where g_app is constructed
+_$E1	2bb400	the dynamic initialiser of g_app (cl 13.10 numbers them per file: g_app is the first)
+_$E2	2bf0d0	the atexit destructor of g_app

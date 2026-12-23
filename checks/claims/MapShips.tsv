@@ -1,0 +1,6 @@
+#symbol	rva	note
+?FliesCaptainsFlag@@YA_NH@Z	5a120	u039, was FUN_0045a120
+?DrawMapBowFroth@@YA_NPAVSceneModel@@H@Z	5a7c0	u039, was FUN_0045a7c0
+?UpdateShipWake@@YAXPAVSceneModel@@_NHH@Z	5a940	u039
+?GetShipModel@@YAPAVSceneModel@@HH_N@Z	5aa10	u039
+?ReleaseShipModels@@YAXXZ	5ac10	u039, was UnkResetDataBeforeShipBattle

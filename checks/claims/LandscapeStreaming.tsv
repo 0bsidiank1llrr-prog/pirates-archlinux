@@ -1,0 +1,26 @@
+#symbol	rva	note
+?GetControlMode@FLandscapeStreamController@@QAEHXZ	ee2b0	was FUN_004ee2b0
+?SetControlMode@FLandscapeStreamController@@QAEXH@Z	ee310	was FUN_004ee310
+?AddLandscape@FLandscapeStreamController@@QAEXPAVFLandscape@@@Z	ee360	was FUN_004ee360
+?StopLandscapeStreaming@@YAXXZ	ee510	was FUN_004ee510
+?OutputStreamRemarksF@@YA_NHPBDZZ	115640	file-static copy of the background loader's remark wrapper (own group pointer 3265a0)
+??1FLandscapeStreamController@@UAE@XZ	115680	was FUN_00515680
+?GetStreamController@FLandscapeStreamController@@SAPAV1@XZ	115c30	was FUN_00515c30
+?Update@FLandscapeStreamController@@QAE_NPBVNiPoint3@@@Z	115cb0	was FUN_00515cb0
+?Recalculate@FLandscapeStreamController@@QAEXXZ	1163c0	was FUN_005163c0
+?RequestCells@FLandscapeStreamController@@QAEXPAVFLandscape@@H@Z	116880	was FUN_00516880
+?Run@FLandscapeStreamController@@UAEXXZ	116c70	was FUN_00516c70 (vtable 311a88 slot 1)
+?RefreshLandscape@FLandscapeStreamController@@QAE_NPAVFLandscape@@@Z	116e10	was FUN_00516e10
+?RefreshAllLandscapes@FLandscapeStreamController@@QAEXXZ	117010	was FUN_00517010
+?UnloadAllCells@FLandscapeStreamController@@QAEXXZ	117050	was FUN_00517050
+?IsNearLastPosition@FLandscapeStreamController@@QAE_NHH@Z	117120	was FUN_00517120
+?IsLandscapeInRange@FLandscapeStreamController@@QAE_NPAVFLandscape@@HH@Z	1171a0	was FUN_005171a0
+?IsCellInRange@FLandscapeStreamController@@QAE_NPAVFLandscapeCell@@HH@Z	117320	was FUN_00517320
+?IsCellAreaInRange@FLandscapeStreamController@@QAE_NPAVFLandscape@@HIIH@Z	117530	was FUN_00517530
+?GetCellContext@FLandscapeStreamController@@QAEPAUCellLoadContext@@PAVFLandscape@@_N1@Z	117710	was FUN_00517710
+?QueueCell@FLandscapeStreamController@@QAEXPAVFLandscape@@GG@Z	117860	was FUN_00517860
+?LoadNextContext@FLandscapeStreamController@@QAE_NXZ	1179b0	was FUN_005179b0
+?LoadNextCells@FLandscapeStreamController@@QAE_NXZ	117b80	was FUN_00517b80
+?NewStreamedCell@FLandscapeStreamController@@QAEPAUStreamedCell@@XZ	117e90	was FUN_00517e90
+??0FLandscapeStreamController@@QAE@XZ	1180f0	was FUN_005180f0
+??_GFLandscapeStreamController@@UAEPAXI@Z	118940	was FUN_00518940 (u124's range; vtable 311a88 slot 0)

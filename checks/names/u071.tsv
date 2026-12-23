@@ -1,0 +1,86 @@
+#rva	kind	name	evidence	old name
+97d30	func	?Run@AudioThread@@UAEXXZ	vtable 30ab5c slot 1: while not told to stop, lock the context mutex, run the queue (a16b0), update the audio system, release, wait 30 ms	FUN_00497d30
+97e60	func	??0AudioManager@@QAE@XZ	queue constructor (a1330), Mutex, String, vectors, cues; m_thread NULL, +0x2750 -1	FUN_00497e60
+97f10	func	??1AudioManager@@QAE@XZ	frees the cues, vectors, String, Mutex, tail-jumps to a1380	FUN_00497f10
+97fd0	func	?Init@AudioManager@@QAE_NXZ	loaders (98b50, 99810, 9a010, 9aa50), InitAudioSystem, generic context, new AudioThread, six command 0x1e posts, ApplyVolumeSettings	FUN_00497fd0
+98260	func	?Shutdown@AudioManager@@QAEXXZ	six command 0x1f posts, waits for the queue, deletes the thread, a13c0, unload all, system slot 2	FUN_00498260
+129b50	func	?FreeNameLists@AudioSystem@@QAEX_N@Z	ESI = g_audioSystem: frees the lists at +0x74c, +0x750, ... (each entry, then the list)	FUN_00529b50
+4c8280	data	g_menuMusicSound	a sound handle: script 0x44 in 2b660; Init / Shutdown post it with the five other session handles	DAT_008c8280
+9eff0	func	?PlaySound2D@AudioManager@@QAEX_NHHHHHPAPAVSound2D@@M@Z	posts command 9 or calls 1281c0 (plays m_scripts2D[script]) and stores the sound in the handle; fades in when the last argument is positive	FUN_0049eff0
+9f130	func	?PlayStreamed2D@AudioManager@@QAEX_NHHHHHPAPAVSound2D@@M@Z	as 9eff0 with 1281c0's start report and last flag set; sets 8ed510 (-1, -2 on failure). 'Streamed' from the flag, not read	FUN_0049f130
+9f290	func	?PlayOrResume2D@AudioManager@@QAEX_NHHHHHPAPAVSound2D@@M@Z	bounds 0..309 (2D scripts); returns when the handle's sound has the script's sound id and slot 16; plays it (slot 7) when slot 17; else 9eff0	FUN_0049f290
+9f3f0	func	?StopSound2D@AudioManager@@QAEX_NHPAPAVSound2D@@M@Z	script check through slot 51 (Script2D*); fades out (slot 14) or stops (slot 23 with 1), then clears the handle	FUN_0049f3f0
+9f4c0	func	?FadeOutSound2D@AudioManager@@QAEX_NHPAPAVSound2D@@M@Z	slot 14 without clearing the handle	FUN_0049f4c0
+9f580	func	?SetSound3DVolumeScale@AudioManager@@QAEX_NHPAPAVSound3D@@M@Z	slot 60 (Script3D*) check, slot 30 with the float; 'pitch' from the 2D slot's field (+0x34, default 1.0)	FUN_0049f580
+9f630	func	?SetSound2DVolume@AudioManager@@QAEX_NHPAPAVSound2D@@M@Z	slot 24 (float, false): sets +0x24, the volume FadeIn starts from	FUN_0049f630
+9f6f0	func	?SetSound2DVolumeScale@AudioManager@@QAEX_NHPAPAVSound2D@@M@Z	slot 30	FUN_0049f6f0
+9f7a0	func	?SetSound2DPitchShift@AudioManager@@QAEX_NHPAPAVSound2D@@H@Z	slot 38 (2) then slot 26 (int, added to +0x30 and handed to Miles)	FUN_0049f7a0
+9f860	func	?SetSound2DPitchShiftAndScale@AudioManager@@QAEX_NHPAPAVSound2D@@HM@Z	slots 38, 30, 26	FUN_0049f860
+9f930	func	?PlaySound3D@AudioManager@@QAEX_NHV?$NiPointer@VNiAVObject@@@@VNiPoint3@@HHHHHPAPAVSound3D@@M@Z	posts 0xd or calls 1285f0 with the node and position; fades in	FUN_0049f930
+9fb80	func	?PlayOrResume3D@AudioManager@@QAEX_NHV?$NiPointer@VNiAVObject@@@@VNiPoint3@@HHHHHPAPAVSound3D@@M@Z	bounds 0..243, Script3D (0x58) sound id at +4; skips when playing; else 9f930	FUN_0049fb80
+9fda0	func	?PlaySoundFile3D@AudioManager@@QAEX_NPBDVNiPoint3@@HHHHV?$NiPointer@VNiAVObject@@@@HPAPAVSound3D@@@Z	posts 0xf with the name in the text, or calls 128a10 with the name	FUN_0049fda0
+9ff70	func	?StopSound3D@AudioManager@@QAEX_NHPAPAVSound3D@@M@Z	as 9f3f0 with slot 60	FUN_0049ff70
+a0040	func	?FadeOutSound3D@AudioManager@@QAEX_NHPAPAVSound3D@@M@Z	as 9f4c0 with slot 60	FUN_004a0040
+a0100	func	?SetSound3DPosition@AudioManager@@QAEX_NHPAPAVSound3D@@VNiPoint3@@@Z	slot 48 of the 3D vtable copies the point to +0x24; clears the handle on a script mismatch	FUN_004a0100
+a01e0	func	?SetSound3DVolume@AudioManager@@QAEX_NHPAPAVSound3D@@M@Z	slot 24	FUN_004a01e0
+a02a0	func	?SetSound3DPitchShift@AudioManager@@QAEX_NHPAPAVSound3D@@H@Z	slots 38, 26	FUN_004a02a0
+a0360	func	?SetSound3DPitchShiftAndScale@AudioManager@@QAEX_NHPAPAVSound3D@@HM@Z	slots 38, 30, 26	FUN_004a0360
+a0430	func	?StopSoundGroup@AudioManager@@QAEX_NPAPAVSoundGroup@@M@Z	when +0x32: 12c4a0 (fade) for a positive time, else 12c350 (slot 23 on every sound of the vector at +4)	FUN_004a0430
+a04d0	func	?SetSoundGroupVolume@AudioManager@@QAEX_NPAPAVSoundGroup@@H@Z	12c4d0 with the percent volume	FUN_004a04d0
+a0560	func	?PlayMusic@AudioManager@@QAEX_NHHHH0M0PAXH@Z	posts 0x10 or calls 128e70 (music player at system+0x518) and sets +0x274e	FUN_004a0560
+a06c0	func	?StartMusicTrack@AudioManager@@QAEX_NHHPAXH@Z	sets +0x2750 to -1; posts 0x11 or calls 12f700 with pan 0.5 and last argument 1	FUN_004a06c0
+a07c0	func	?QueueMusicTrack@AudioManager@@QAEX_NHHPAXH@Z	as a06c0 with last argument 0 and no +0x2750; 'queue' is a guess	FUN_004a07c0
+a08b0	func	?PlayMusicIfIdle@AudioManager@@QAEX_NHHHH0M0PAXH@Z	as a0560 through 128ee0 (returns at once when 12fc20)	FUN_004a08b0
+a0a10	func	?StopMusic@AudioManager@@QAEX_NHM@Z	12fbb0 with the script's sound id	FUN_004a0a10
+a0ac0	func	?SetMusicVolume@AudioManager@@QAEX_NHPAPAVSound2D@@H@Z	12fd80 with volume * 0.01 after the handle's script check	FUN_004a0ac0
+a0b70	func	?GetSceneSoundContext@@YAHH@Z	switch scene -> context	FUN_004a0b70
+a0c00	func	?LoadDanceCues@AudioManager@@QAE_NHH@Z	only caller Dance; .cue / .wav of a 2D script's sound into the CueList at +0x2754	FUN_004a0c00
+a1230	func	?Reset@AudioSettings@@QAEXXZ	the settings' defaults	FUN_004a1230
+a12b0	func	??_GAudioThread@@UAEPAXI@Z	vtable 30ab5c slot 0: StopAndWait, then Thread's destructor	FUN_004a12b0
+a12f0	func	?OutputAudioQueueRemarksF@@YA_NHPBDZZ	the remark wrapper of this file (group pointer 3260b4, "Sound"); level in EAX	OutputSoundRemarksF2
+a1330	func	??0AudioQueue@@QAE@XZ	constructs the 100 commands, zeroes the indices	FUN_004a1330
+a1380	func	??1AudioQueue@@QAE@XZ	a13c0, then the commands' strings	FUN_004a1380
+a13c0	func	?Close@AudioQueue@@QAEXXZ	zeroes the indices, prints "Audio Queue statistics"	FUN_004a13c0
+a14b0	func	?Post@AudioQueue@@QAE_NUAudioCommand@@@Z	the queue's only writer	FUN_004a14b0
+a15a0	func	??4AudioCommand@@QAEAAU0@ABU0@@Z	member-wise copy, String assign inlined	FUN_004a15a0
+a16b0	func	?Process@AudioQueue@@QAEXXZ	called by the thread's Run; a1780 per command	FUN_004a16b0
+a1780	func	?ExecuteAudioCommand@@YAXABUAudioCommand@@@Z	switch on the command type, 0..0x32	FUN_004a1780
+9b080	func	?PlaySoundByName@AudioManager@@QAEX_NPBDVNiPoint3@@@Z	this on the stack, name in EDI (_strnicmp against NAV_GEYSER ...), a point, a flag; command 8. Body (u070) not read	FUN_0049b080
+127000	func	?OutputSoundRemarksF3@@YA_NHPBDZZ	the remark wrapper of the audio system file (group pointer 3265e4, "Sound"); level in EAX	OutputSoundRemarksF3
+1281c0	func	?PlayScript2D@AudioSystem@@QAEPAVSound2D@@H_N0MMHH0@Z	script in EAX, start report flag in BL, indexes m_scripts2D; gets a sound from slot 9	FUN_005281c0
+1283d0	func	?PlaySoundFile2D@AudioSystem@@QAEPAVSound2D@@PBDMMH_N@Z	called with the command's text, volume, pan	FUN_005283d0
+1285f0	func	?PlayScript3D@AudioSystem@@QAEPAVSound3D@@H_NV?$NiPointer@VNiAVObject@@@@VNiPoint3@@MHMMH@Z	script in EAX, node, position	FUN_005285f0
+128a10	func	?PlaySoundFile3D@AudioSystem@@QAEPAVSound3D@@PBDVNiPoint3@@MHMMV?$NiPointer@VNiAVObject@@@@@Z	name, position, node	FUN_00528a10
+128d50	func	?PlaySoundGroup@AudioSystem@@QAEPAVSoundGroup@@HMM@Z	command 0x22 stores its result in the handle	FUN_00528d50
+128e70	func	?PlayMusic@AudioSystem@@QAE_NHMMH_NM0PAXH@Z	checks the system, forwards to 12f700 on +0x518 with two zeros	FUN_00528e70
+128ee0	func	?PlayMusicIfIdle@AudioSystem@@QAE_NHMMH_NM0PAXH@Z	as 128e70 unless 12fc20 on +0x518	FUN_00528ee0
+12f700	func	?Play@MusicPlayer@@QAE_NHMMH_NM0PAXH0H@Z	the music player's start (this in EAX)	FUN_0052f700
+12faf0	func	?Stop@MusicPlayer@@QAE_NM@Z	releases both tracks (slot 23) unless fading	FUN_0052faf0
+12fbb0	func	?StopSound@MusicPlayer@@QAE_NHM@Z	the tracks whose sound id matches	FUN_0052fbb0
+12fd80	func	?SetVolume@MusicPlayer@@QAEXM@Z	this in ECX, one float	FUN_0052fd80
+12c350	func	?StopAll@SoundGroup@@QAEXXZ	slot 23 (1) on every sound of the vector	FUN_0052c350
+12c4a0	func	?FadeOut@SoundGroup@@QAEXM@Z	stores the time and the system time	FUN_0052c4a0
+12c4d0	func	?SetVolume@SoundGroup@@QAEXM@Z	stores the volume, applies it to every sound	FUN_0052c4d0
+12c980	func	?MakeSoundFileName@@YAPBDPBD0H@Z	sprintf "-%03d%s" with ECX; tries name-NNN.ext then name.ext into the buffer at 8ca640	FUN_0052c980
+3260b4	data	s_audioQueueRemarkGroup	"Sound", read only by a12f0	PTR_s_Sound_007260b4
+327160	data	s_percentBar	100 '*', the histogram bars of a13c0	s_****_00727160
+4c7188	data	s_maxQueueSize	max of Pending at Post	DAT_008c7188
+4c7184	data	s_maxQueueDelay	max of now - command.time in Process	DAT_008c7184
+4c7180	data	s_maxThreadDelay	max lateness of a Process round over 30 ms	DAT_008c7180
+4c717c	data	s_totalThreadDelay	sum of the lateness over 10 ms	DAT_008c717c
+4c70b0	data	s_delayHistogram	51 ints, delay / 10 clamped to 50	DAT_008c70b0
+4ee1e8	data	?s_lastRound@?1??Process@AudioQueue@@QAEXXZ@4KA	Process's local static, timeGetTime of the last round	DAT_008ee1e8
+4ee1ec	data	?$S5@?1??Process@AudioQueue@@QAEXXZ@4IA	its guard	DAT_008ee1ec
+	field	AudioManager::m_queueDisabled	+0x274f: every queued member returns without posting when set; direct calls still run (the tavern's g_bPassingTime, 4e8eff)	m_unk274F
+	field	AudioManager::m_musicStartTime	+0x2750: -1 in a06c0 and the constructor; game time in ms from commands 0x1c / 0x1d	m_unk2750
+	field	AudioManager::m_cues	+0x2754: count and points, freed by the destructor, loaded by a0c00	m_unk2754, m_unk2758
+	field	AudioSystem::m_music	+0x518: this of 12f700, 12faf0, 12fbb0, 12fd80
+	field	AudioSystem::m_scripts3D	+0x730: stride 0x58, sound id at +4, 244 rows	m_unk730
+	field	AudioSystem::m_startPosition	+0x798 (8ed510): -1 / -2 from 9f130, written by 1281c0 and the sound when it starts	INT_008ed510
+	type	Sound, Sound2D, Sound3D	the handle classes: 2D vtable 313280 (slot 51 returns the Script2D at +0x5c), 3D vtable 3133d4 (slot 60 the Script3D at +0xb0)
+	type	MusicPlayer, MusicTrack	the object at system+0x518: two {sound, sound id, ?} tracks at +0 and +0xc
+	type	SoundGroup	command 0x22's result; a vector of sounds at +0 (begin +4, end +8), flag +0x32
+	type	Script3D	0x58-byte rows of Audio3DScripts.csv
+	type	AudioThread	vtable 30ab5c, 0x34 bytes (Thread), created by 97fd0
+	enum	eAudioCommand	the dispatcher's cases, named after the member each one calls
+1cea70	func	??0NiPoint3@@QAE@XZ	the constructor vector_constructor_iterator runs over AudioCommand::points (size 0xc, count 2) in a1330; engine code	FUN_005cea70

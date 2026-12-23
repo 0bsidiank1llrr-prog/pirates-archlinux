@@ -1,0 +1,10 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?AssignNarrow@?$BasicString@G@@QAEAAV1@PBD@Z	f3390	match	small			low	0 1/3 (pushed | regargx3)
+?AssignWide@?$BasicString@D@@QAEAAV1@PBG@Z	f1810	match	small			low	0 1/3 (pushed | regargx3)
+?FormatV@?$BasicString@D@@QAEXPBDPAD@Z	f2620	open	small	128(compared)		medium	
+?FormatV@?$BasicString@D@@QAEXPBDPAD@Z	f2620	open	small			low	1 1/2 (compared | comparedx2); 32 2/3 (comparedx2 | comparedx3)
+?FormatV@?$BasicString@G@@QAEXPBGPAD@Z	f3560	match	small			low	32 2/1 (comparedx2 | compared)
+?Replace@?$BasicString@D@@QAEHPBD0@Z	f20d0	inlined+	small			low	0 2/6 (compared,stored | comparedx3,storedx3)
+?Trim@?$BasicString@D@@QAEXD@Z	ccf60	inlined	small			low	-0(stored): via FUN_004f1b70
+?Unescape@?$BasicString@D@@QAEXXZ	f2aa0	inlined+	small			low	0 10/11 (regarg,storedx9 | regarg,storedx10); 1 3/2 (pushedx3 | pushedx2)
+?WordWrap@?$BasicString@D@@QAEHH@Z	f22c0	inlined+	small			low	0 1/2 (stored | regarg,stored)

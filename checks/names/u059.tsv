@@ -1,0 +1,36 @@
+840f0	func	SetTavernLighting	body: in the tavern only, FUN_004bed70(room, set) and the room's "shadow_%02d" point given to every character model (m_shadowPoint); set in EAX	FUN_004840f0
+841b0	func	PlayTownSceneAnimation	body: under the wait cursor, the animation into 4be9f8 / 326024 and into every cue with the start time; 4caac4 = 1; animation in EAX	FUN_004841b0
+842d0	func	SetTownSceneText	body: strcpy into 4bea80 (text in EAX), 4be9f4 = the flag	FUN_004842d0
+842f0	func	DrawTownSceneCharacters	body: letterbox (GF_InTownScene), the room, each character of the place at its animation's time; idle tavern patrons' highlight animations 5004 / 5005; the 30 ms frame wait	FUN_004842f0
+84bd0	func	DrawTownScene	body: the dialog boxes' frame callback (Governor's UnkShowMsgOrAskPlayer); DrawTownSceneCharacters while an animation plays, else the cues walk to their targets and the camera follows cue 0	FUN_00484bd0
+85380	func	BeginPlunderScene	body: plunder_*background.nif / div_plndr.nif / pl_ramparts..., the time-of-day backdrop .dds, crew / chest / specialist / surrender / divide-plunder models by scene 0..15, cam_plunder.kfm, world lights off, water hidden	FUN_00485380
+862a0	func	DrawPlunderScene	body: the plunder scene's frame callback (UnkShowMsgOrAskPlayer): music 0x29, the backdrop quad, the models at the scene's animation, the camera; near 50 / far 666	FUN_004862a0
+867b0	func	EndPlunderScene	body: the reverse of BeginPlunderScene: screen id, camera, models, shadow direction, world lights, water; stops the music of scene 13	FUN_004867b0
+81280	func	DrawStudyFloorReflection	body: with pixel shaders > 10, renders the study's floor reflection (4e66d8, "f_st_floor_shader"); its only caller draws the study	FUN_00481280
+c0980	func	?SetZBuffer@SceneModel@@QAEX_N0@Z	body: GetProperty(root, 0xb) or a new NiZBufferProperty, its test / write flags; this in EDI	FUN_004c0980
+4bee78	data	g_townSceneCueTargets	21 x 0x1c beside g_townSceneCues; copied into the cue (rep movsd 7) when the slot arrives, character set to -1	DAT_008bee78
+4bebb4	data	g_bTownSceneCuesWalk	body: the cues step towards their targets only while set	INT_008bebb4
+326024	data	g_townSceneActiveAnimation	body: set with 4be9f8 by PlayTownSceneAnimation, initial -1; DrawTownScene draws the characters while it is not -1	INT_00726024
+4caac4	data	g_bTownSceneAnimating	body: set to 1 by PlayTownSceneAnimation	INT_008caac4
+4caacc	data	g_townSceneAnimationStartMs	body: GetElapsedTimeMs at PlayTownSceneAnimation	INT_008caacc
+4caac8	data	g_sceneTimeMs	body: the town scene's frame time (30 ms wait against it), the plunder scene's start (g_currentScaledInputLogTimeMs); town/TownScene's too	INT_008caac8
+4caad0	data	s_townScenePrevHighlightMask	body: g_tavernHighlightMask at the end of DrawTownSceneCharacters	INT_008caad0
+4caad4	data	s_townCameraRates	body: four StepTurnRate rates (x, y, distance, heading) of cue 0, 4caad4..4caae0	INT_008caad4
+4beb60	data	s_townSceneAnchorX	21 ints by slot: x where the walk began, drawn there for TSCF_WALK_MOVES_MODEL	DAT_008beb60
+4beb08	data	s_townSceneAnchorY	21 ints by slot	DAT_008beb08
+4e66c0	data	g_sceneSavedShadow	body: g_unkSceneTriple saved by BeginTownScene and BeginPlunderScene, restored at their ends	INT_008e66c0
+4caae4	data	g_sceneBackdrop	body: the plunder scene's room model; town/TownScene's leader scenes load theirs into it too	INT_008caae4
+4be9d8	data	g_leaderSceneIdleOverride	body: town/TownScene's; BeginPlunderScene resets it to 0	INT_008be9d8
+4be9e0	data	g_leaderSceneDialogLine	body: town/TownScene's; BeginPlunderScene resets it to -1	INT_008be9e0
+4be9e4	data	g_sceneAnimationTimeMs	body: DrawPlunderScene counts its frames in it; town/TownScene sets it	INT_008be9e4
+46bb48	data	g_messageBoxStartMs	body: UnkShowMsgOrAskPlayer (u018) sets it to the elapsed time and ends its wait at a5 ms past it; DrawTownSceneCharacters zeroes it	INT_0086bb48
+4be9d0	data	g_plunderAnimation	body: the plunder scene's models' animation: 0 / 2 (divide plunder), 0x5c (surrender), 0x5d, 3	INT_008be9d0
+4be9d4	data	g_plunderScene	body: BeginPlunderScene's scene, folded (9 to 8, 11 to 10, 15 to 14)	INT_008be9d4
+4caae8	data	s_plunderModels	body: seven model pointers 4caae8..4cab00 (crew, the player, the prop, the camera, three more)	INT_008caae8
+4cab04	data	s_plunderAmbient	body: plunder_ambient.nif	INT_008cab04
+4cab08	data	s_plunderCandle	body: fx_candle_flame.kfm at the divide-plunder room's "fx_candle" dummies	INT_008cab08
+4e66ec	data	s_spPlunderBackdropTexture	body: plunder_*background*.dds by scene and time of day, drawn full screen (DrawHudQuad)	INT_008e66ec
+326028	data	s_plunderBackdrops	16 .dds names by scene: plunder_background, _s_, _n_, the 02 three, pl_ramparts01, pl_land_battle, then plunder_background	PTR_s_plunder_background_dds_00726028
+326068	data	s_specialistModels	8 .kfm names by specialist: carpenter .. cook	PTR_s_carpenter_kfm_00726068
+4ed61c	data	??_B?1??GetElapsedTimeMs@@YAIXZ@51	body: the same guard as u017.tsv's ?$S3 row, under the name cl 13.10 gives it in some files	g_bLastSystemTicksMsInitialized
+11ac30	func	??4?$NiPointer@VNiTexture@@@@QAEAAV0@PAVNiTexture@@@Z	engine template: NiPointer<T>::operator=(T*), one body for every T after folding (Ghidra names it the NiShaderLibraryDesc instance)	NiPointer<NiShaderLibraryDesc>::operator=

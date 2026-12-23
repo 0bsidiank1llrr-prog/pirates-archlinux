@@ -1,0 +1,10 @@
+5cc70	func	UpdateLandScenery	body: returns while the party is within 300000 of g_landSceneryOrigin; else moves the 41 x 41 grid (4de180) to it and fills the new places by ground height, canopy density and rand	FUN_0045cc70
+5d2b0	func	MoveLandingParty	body: MoveShip's step ashore: UpdateLandScenery and the scenery draw, the leader walked by GetInputAxis("Sail") or to the click destination, followers in a wedge, digging at a map-quest cell, the quests found, the "What shall we do captain?" prompt	FUN_0045d2b0
+476d00	data	g_landSceneryModels	body: MoveLandingParty draws scenery with [kind % 10][detail] (21 per kind); 5c270 fills the 210 pointers up to 477048, 5cab0 releases them	DAT_00876d00
+477048	data	g_landingPartyModels	body: MoveLandingParty draws member i with [memberKind[i]] and passes [memberKind[0]] to UpdateSailingSounds	g_unkLandingPartyObjects
+325728	data	g_bHideSceneryNearLandmarks	body: while set the scenery's detail is multiplied by its opacity (0 or 100) / 100, so hidden scenery is not drawn	CHAR_01h_00725728
+325724	data	g_landingPartyStep	body: the leader's step (13332 / (rise + 2), level 6666, times 12 / 9), also the followers' keep-up distance	INT_00725724
+4ca9e4	data	g_landingPartyMoveFlags	body: bit 1 set when a member walks, bit 2 = bit 1 of the last frame (followers move only then), bit 4 when the leader is within 333333 of the flagship; (flags & 5) == 4 returns the party	INT_008ca9e4
+4ca9e0	data	g_bLandingPartyJustLanded	body: 5c270 sets it on landing; MoveLandingParty clears it when the leader walks; while set, a party off land is stepped back and the at-ship test is skipped	CHAR_00h_008ca9e0
+	field	LandingParty.destXPosHi	body: the sailing loop's click stores the clicked point * 1000; MoveLandingParty walks the leader while nonzero and clears it on arrival, turn input or at the ship	field_E0
+	field	LandingParty.destYPosHi	as destXPosHi	treasureDirXPlus

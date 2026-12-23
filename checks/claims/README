@@ -1,0 +1,2 @@
+# One table per source file: checks/claims/<File>.tsv, named after the .cpp, written by the worker that writes the file.
+# symbol (decorated, as tucheck prints it)<TAB>rva in the target image (gog), hex<TAB>note

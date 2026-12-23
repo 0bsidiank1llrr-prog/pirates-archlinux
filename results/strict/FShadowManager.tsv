@@ -1,0 +1,6 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0FShadowManager@@QAE@PAVNiCamera@@ABVNiColorA@@@Z	10b1d0	match	vtable			low	counts ours/original: PTR_FUN_00711680 1/2
+??0SceneModelShadow@@QAE@PAVNiAVObject@@@Z	10d070	match	small			low	0 37/6 (comparedx19,storedx18 | comparedx2,storedx4); 1 4/5 (pushedx4,storedx4 | pushedx4,storedx5)
+?BlurRenderedTexture@@YAXPAVNiRenderedTexture@@I@Z	10bc90	match	order	ind+34 ind+38 ind+34 ind+38	ind+38 ind+34 ind+38 ind+34	low	same callees, another order from call 7
+?BuildStripFaces@SceneModelShadow@@QAEXXZ	10e4d0	open	small		4(compared)	medium	
+?BuildVolume@SceneModelShadow@@QAEXXZ	10d9c0	inlined+	small			low	0 20/22 (comparedx7,pushedx6,storedx7 | comparedx12,pushedx6,storedx4)

@@ -1,0 +1,61 @@
+12df0	func	??0?$BasicString@D@@QAE@ABV0@@Z	body: sets the empty buffer, then copies length and characters (String copy constructor; template body in core/String.cpp)	string_setS2
+12ec0	func	??4?$BasicString@D@@QAEAAV0@ABV0@@Z	body: Assign(other chars, other length); same shape as wide f3e90	string_setS
+12f90	func	?Clear@?$BasicString@D@@QAEXXZ	body: terminates at 0, length 0; same shape as wide f3e10	string_clear
+89300	func	??Y?$BasicString@D@@QAEAAV0@ABV0@@Z	f2aa0 inlines it on a Mid result and calls it on the last piece	string_appendS
+ccf60	proto	FUN_004ccf60	f22c0 passes the string in EDI and ' ' in BL; pedia/PediaScreen.h declares it without parameters	FUN_004ccf60
+f17f0	func	?InitFormat@?$BasicString@D@@QAAAAV1@PBDZZ	body: sets the empty buffer, then string_vsformat with the varargs	FUN_004f17f0
+f1810	func	?AssignWide@?$BasicString@D@@QAEAAV1@PBG@Z	body: f3130 over the whole wcslen of the argument	FUN_004f1810
+f1840	func	?Mid@?$BasicString@D@@QBE?AV1@HH@Z	body: clamps first/count to the string, copies the range (CString::Mid); exposed as string_mid	string_setFromTrimmedSubstringS
+f18c0	func	?Tokenize@?$BasicString@D@@QBE?AV1@PAHD@Z	body: Mid from *pos to the next separator, *pos past it or -1	string_setFromSubstringFromCharS
+f1930	func	?Between@?$BasicString@D@@QBE?AV1@PAHDD@Z	body: Mid between the next open char and the close char after it; f46e0 passes '"','"' for /FXSLOAD=	FUN_004f1930
+f1a10	func	?Extension@?$BasicString@D@@QBE?AV1@XZ	body: Mid from the last '.' when it is after the last '\'	FUN_004f1a10
+f1b10	func	?TrimEnd@?$BasicString@D@@QAEXXZ	body: strips trailing isspace	string_trimEnd
+f1b70	func	?TrimEnd@?$BasicString@D@@QAEXD@Z	body: strips trailing copies of one char	FUN_004f1b70
+f1ba0	func	?TrimEnd@?$BasicString@D@@QAEXPBD@Z	body: strips trailing chars found in a set (strchr)	FUN_004f1ba0
+f1c20	func	?TrimStart@?$BasicString@D@@QAEXXZ	body: strips leading isspace	FUN_004f1c20
+f1c80	func	?TrimStart@?$BasicString@D@@QAEXD@Z	body: strips leading copies of one char	FUN_004f1c80
+f1cc0	func	?TrimStart@?$BasicString@D@@QAEXPBD@Z	body: strips leading chars found in a set	FUN_004f1cc0
+f1d50	func	?Delete@?$BasicString@D@@QAEHHH@Z	body: removes count chars at index, returns the length (CString::Delete)	FUN_004f1d50
+f1dc0	func	?EraseAll@?$BasicString@D@@QAEHPBD@Z	body: Delete of every strstr hit	FUN_004f1dc0
+f1e40	func	?Insert@?$BasicString@D@@QAEHHD@Z	body: grows by one and shifts (CString::Insert(int, char))	FUN_004f1e40
+f1ec0	func	?Insert@?$BasicString@D@@QAEHHPBD@Z	body: CString::Insert(int, const char*)	FUN_004f1ec0
+f1f80	func	?CollapseRuns@?$BasicString@D@@QAEHD@Z	body: ReverseFind c, deletes all but one of each run; returns the removed count; WordWrap uses it on spaces	FUN_004f1f80
+f20a0	func	?Replace@?$BasicString@D@@QAEHDD@Z	body: CString::Replace(char, char)	FUN_004f20a0
+f20d0	func	?Replace@?$BasicString@D@@QAEHPBD0@Z	body: CString::Replace(const char*, const char*)	FUN_004f20d0
+f22c0	func	?WordWrap@?$BasicString@D@@QAEHH@Z	pemf: the wrap routine WrapText calls; body: tabs to spaces, breaks at spaces within width, returns lines	FUN_004f22c0
+f24f0	func	?Count@?$BasicString@D@@QBEHDH@Z	body: counts strchr hits from a start index	FUN_004f24f0
+f2530	func	?FindWord@?$BasicString@D@@QBEHPBDH@Z	body: strstr from a start index, skipping hits with isalnum on either side	FUN_004f2530
+f2620	func	?FormatV@?$BasicString@D@@QAEXPBDPAD@Z	body: MFC CString::FormatV (length estimate, GetBuffer, vsprintf, ReleaseBuffer)	string_vsformat
+f2aa0	func	?Unescape@?$BasicString@D@@QAEXXZ	body: switch on the char after '\' (a b f n r t v x, octal digits)	FUN_004f2aa0
+f3050	func	?GetBuffer@?$BasicString@D@@QAEPADH@Z	body: grows to minLength keeping the length, returns the chars; f40f0 passes it to RegQueryValueExA	FUN_004f3050
+f30a0	func	?ReleaseBuffer@?$BasicString@D@@QAEXH@Z	body: -1 takes strlen, else sets and terminates	FUN_004f30a0
+f30d0	func	?AssignSub@?$BasicString@D@@QAEXPBDHH@Z	body: assign count chars from src+start; exposed as string_setFromSubstringS	string_setFromSubstringS
+f3130	func	?AssignWide@?$BasicString@D@@QAEXPBGHH@Z	body: WideString of the range, string_format "%S", assigned to dest	FUN_004f3130
+f31c0	func	?ParseInt@?$BasicString@D@@QBEHH@Z	body: digits from the end times radix powers, radix 2..36, sign at the front; f2aa0 uses radix 8/16	FUN_004f31c0
+f3270	func	?Encrypt@?$BasicString@D@@QAEXXZ	body: every char +1 (meant to wrap 0xff to 1)	FUN_004f3270
+f32b0	func	?Decrypt@?$BasicString@D@@QAEXXZ	body: every char -1, 1 wraps to 0xff	FUN_004f32b0
+f32e0	func	?Reallocate@?$BasicString@D@@QAEXH@Z	body: new capacity+9, copies, frees the old block unless shared; exposed as string_resize	string_resize
+f3350	func	?SetLength@?$BasicString@D@@QAEXH@Z	body: clear at 0, grow in 32-byte steps; exposed as string_setLength	string_setLength
+f3390	func	?AssignNarrow@?$BasicString@G@@QAEAAV1@PBD@Z	body: f3b00 over the whole strlen	FUN_004f3390
+f33d0	func	?Mid@?$BasicString@G@@QBE?AV1@HH@Z	body: wide copy of f1840	FUN_004f33d0
+f3450	func	?TrimEnd@?$BasicString@G@@QAEXPBG@Z	body: wide copy of f1ba0	FUN_004f3450
+f34c0	func	?TrimStart@?$BasicString@G@@QAEXPBG@Z	body: wide copy of f1cc0	FUN_004f34c0
+f3540	func	?Format@?$BasicString@G@@QAAXPBGZZ	body: wide copy of string_format	FUN_004f3540
+f3560	func	?FormatV@?$BasicString@G@@QAEXPBGPAD@Z	body: wide copy of string_vsformat, in the "C" LC_CTYPE when there are narrow arguments	FUN_004f3560
+f3a80	func	?GetBuffer@?$BasicString@G@@QAEPAGH@Z	body: wide copy of f3050	FUN_004f3a80
+f3ad0	func	?ReleaseBuffer@?$BasicString@G@@QAEXH@Z	body: wide copy of f30a0	FUN_004f3ad0
+f3b00	func	?AssignNarrow@?$BasicString@G@@QAEXPBDHH@Z	body: String of the range, wstring_format L"%S", assigned to dest	FUN_004f3b00
+f3b90	func	?AssignSub@?$BasicString@G@@QAEXPBGHH@Z	body: wide copy of f30d0	FUN_004f3b90
+f3bf0	func	?Reallocate@?$BasicString@G@@QAEXH@Z	body: wide copy of f32e0 (new 2*capacity+10)	FUN_004f3bf0
+f3c60	func	?SetLength@?$BasicString@G@@QAEXH@Z	body: wide copy of f3350	FUN_004f3c60
+f3ca0	func	??0?$BasicString@D@@QAE@PBDH@Z	body: empty buffer, SetLength(count), then assign count chars	FUN_004f3ca0
+f3d30	func	?AppendChar@?$BasicString@G@@QAEAAV1@G@Z	body: appends one wchar_t unless 0	FUN_004f3d30
+f3d90	func	??0LocaleSwitch@@QAE@HPBD@Z	body: copies setlocale(category, NULL), then setlocale(category, locale); f3560 restores it after vswprintf	FUN_004f3d90
+f3e10	func	?Clear@?$BasicString@G@@QAEXXZ	body: wide copy of string_clear	FUN_004f3e10
+f3e30	func	??0?$BasicString@G@@QAE@ABV0@@Z	body: wide copy of string_setS2	FUN_004f3e30
+f3e90	func	??4?$BasicString@G@@QAEAAV0@ABV0@@Z	body: wide copy of string_setS	FUN_004f3e90
+f3ee0	func	??0?$BasicString@G@@QAE@PBGH@Z	body: empty buffer, then assign count wide chars	FUN_004f3ee0
+	type	BasicString	body: the {capacity, length} header 8 bytes before the chars, shared empty buffer g_emptyStr; narrow and wide copies of every operation, with sizeof(T) in the sizes	string (the header struct keeps its name)
+	type	WideString	body: wide copies f33d0..f3ee0; wcslen/wcschr/vswprintf
+	type	LocaleSwitch	body: f3d90 and its inlined destructor in f3560
+75ff0	func	?AppendChar@?$BasicString@D@@QAEAAV1@D@Z	body of f2aa0 and f3d30: Append(&c, c != 0); the narrow out-of-line copy is u053's string_appendChar	string_appendChar

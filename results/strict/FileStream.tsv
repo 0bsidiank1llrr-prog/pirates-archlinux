@@ -1,0 +1,8 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??1FileStream@@UAE@XZ	12ff0	identical	vtable	FileStream	stream	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_GFileStream@@UAEPAXI@Z	13020	identical	vtable	FileStream	stream	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?GetUserGameDirectory@@YA?AV?$BasicString@D@@XZ	f14a0	inlined	small			low	0 10/12 (comparedx2,pushedx2,storedx6 | comparedx2,pushedx3,storedx7)
+?GetUserGameDirectory@@YA?AV?$BasicString@D@@XZ	f14a0	inlined	args			low	constant on one side only: GetCurrentDirectoryA#0 ours(*, *) orig(0x104, *)
+?Open@FileStream@@UAEHPBDW4eFileMode@@W4eFileFlags@@H@Z	f0e40	inlined+	small			low	-47(compared): via stream_setFilePath; -92(stored): via stream_setFilePath
+?ReadAllBytes@@YAPAKPBDW4eFileFlags@@@Z	f1390	match	vtable	FileStream	stream	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?ReadAllBytes@@YAPAKPBDW4eFileFlags@@@Z	f1390	match	order	operator_new stream_read stream_close operator_delete	stream_close operator_delete operator_new stream_read	low	same callees, another order from call 1

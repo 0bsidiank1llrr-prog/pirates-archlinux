@@ -1,0 +1,8 @@
+#rva	kind	name	evidence	old name
+3ffc0	func	ShowCareerScreen	body: a pause menu page (FUN_004b21a0's switch): "Achievement Points: @NUM", "Wealth Points", the ranks, "Pirates Defeated", "Treasure Found", the quests, "Romance", "Villains Avenged"; "(click an icon to relive your adventures)" replays the promotion, duel, dig, wedding, rescue, lost city	FUN_0043ffc0
+56b20	func	CreateRankModel	body: a switch on the rank (EAX) news a SceneModel of a rank insignia .dds under the interface root; the career page loads one for each rank 0..9 and draws them as the rank icons	FUN_00456b20
+57100	func	GetDaughterIconPath	body: "daug_%s_%c%1d_icon.dds" from the city's daughterBeauty ("plain", "attr", "beau"), the nation's letter and the city's parity	FUN_00457100
+3270ac	data	g_mapPieceCorners	data: four pointers to "UL", "UR", "LR", "LL"; formatted into "smallMap_%s.dds"	PTR_DAT_007270ac
+3255f8	data	g_skyDomeHeight	data: 550.0f; the replays put the sky dome back at (0, 0, this) after moving it to -250	INT_007255f8
+4d5798	data	g_pirateFlagIcons	u016 loads flag_morgan_Icon.dds .. flag_Rackham_Icon.dds here, 0xc0 apart, right after g_questIcons; the career page draws [pirate - 1] for a treasure found	DAT_008d5798
+4d4058	data	g_mapIcon	u016 loads mapIcon.dds here; the career page draws it for a letter of marque	DAT_008d4058

@@ -1,0 +1,128 @@
+[
+ {"name": "IDirect3DDevice9 vtable indices hooked", "kind": "list", "source": "src/widescreen.cpp:380-397; src/observer.cpp:46-52; src/sailing-observation.h:254",
+  "values": [
+   {"value": 16, "name": "Reset", "note": ""}, {"value": 17, "name": "Present", "note": ""},
+   {"value": 37, "name": "SetRenderTarget", "note": "MSAA"}, {"value": 38, "name": "GetRenderTarget", "note": "MSAA"},
+   {"value": 39, "name": "SetDepthStencilSurface", "note": "MSAA"}, {"value": 40, "name": "GetDepthStencilSurface", "note": "MSAA"},
+   {"value": 41, "name": "BeginScene", "note": "MSAA"}, {"value": 43, "name": "Clear", "note": "MSAA"},
+   {"value": 44, "name": "SetTransform", "note": "projection correction"}, {"value": 47, "name": "SetViewport", "note": "observer only"},
+   {"value": 57, "name": "SetRenderState", "note": "MSAA"}, {"value": 81, "name": "DrawPrimitive", "note": ""},
+   {"value": 82, "name": "DrawIndexedPrimitive", "note": "UI/background classification"}, {"value": 83, "name": "DrawPrimitiveUP", "note": ""},
+   {"value": 84, "name": "DrawIndexedPrimitiveUP", "note": ""}, {"value": 94, "name": "SetVertexShaderConstantF", "note": "observation"}
+  ]},
+ {"name": "IDirect3DVertexBuffer9 vtable indices hooked", "kind": "list", "source": "src/sailing-buffer.h:45-47",
+  "values": [{"value": 11, "name": "Lock", "note": ""}, {"value": 12, "name": "Unlock", "note": ""}]},
+ {"name": "ScreenQuad classification (DrawIndexedPrimitive, FVF 0x142, 4 verts / 2 prims, interface view)", "kind": "enum", "source": "src/widescreen.cpp:53-89",
+  "values": [
+   {"value": "Background", "name": "full-screen backdrop", "note": "x +-320, z +-240, coplanar |y|<=2 (merchant -0.52, map backing -1.14); widened only with FillBackgrounds or scene-composite"},
+   {"value": "DialogueGradient", "name": "dialogue backing", "note": "untextured 642x242: x +-321, y 0, z +-121; widened"},
+   {"value": "MapBacking", "name": "map chart quad", "note": "x +-320, |y|<=1, z -200..240; parchment side strips"},
+   {"value": "CinematicBar", "name": "recruitment overlay bar", "note": "untextured black x +-321, y 0, z +-20, WORLD identity except _43 = 221 or -222, -0.05<=_42<=0; omitted"},
+   {"value": "Other", "name": "", "note": "keeps centered 4:3 projection + scissor"}
+  ]},
+ {"name": "Interface camera recognition", "kind": "list", "source": "src/widescreen.cpp:299,306-309; docs/map-menu-discovery.md:55-56",
+  "values": [
+   {"value": "VIEW", "name": "interface view", "note": "_11=1,_12=0,_13=0,_21=0,_22=0,_23=1,_31=0,_32=1,_33=0,_41=0,_42=0,_43>0 (VIEW distance 640)"},
+   {"value": "PROJECTION", "name": "interface projection", "note": "_11=2, _33=2.5, _43<0, _34=1, _44=0; near=960, far=1600, horizontal extent 1, vertical extent H/W; recorded (1.5, 2.66667, 2.5, 1)"},
+   {"value": "Frustum", "name": "NiScreenElements camera", "note": "perspective, far/near = 5/3, left=-0.5, right=0.5, top=-bottom <= 0.375 (native top = H/(2W), near 921.6, far 1536 at test)"},
+   {"value": "Frustum", "name": "world camera", "note": "perspective, (r-l)/(t-b) = 4/3 within 0.0002, far/near != 5/3"}
+  ]},
+ {"name": "UI mouse message range remapped", "kind": "list", "source": "src/widescreen.cpp:274-282",
+  "values": [{"value": "0x200..0x209", "name": "WM_MOUSEFIRST..WM_MBUTTONDBLCLK", "note": "0x20A (wheel) untouched (tests/coordinates.cpp:26)"}]},
+ {"name": "Config.ini [User Settings] keys used", "kind": "list", "source": "launcher/Launcher.cs:26,110,234; docs/texture-filtering.md:5",
+  "values": [
+   {"value": "WindowWidth", "name": "render width", "note": "Documents\\My Games\\Sid Meier's Pirates!\\Config.ini"},
+   {"value": "WindowHeight", "name": "render height", "note": ""},
+   {"value": "FullScreen", "name": "exclusive fullscreen", "note": "launcher forces 0 (borderless window) to avoid exclusive-mode device loss"},
+   {"value": "TrilinearFiltering", "name": "", "note": "= 1 in the inspected install"},
+   {"value": "MyName", "name": "", "note": "seen in self-test sample"}
+  ]},
+ {"name": "PiratesWide.ini [Widescreen] keys", "kind": "list", "source": "src/widescreen.cpp:344-356",
+  "values": [
+   {"value": "World=1", "name": "widen world", "note": ""}, {"value": "CenterUI=1", "name": "", "note": ""},
+   {"value": "FillBackgrounds=1", "name": "", "note": ""}, {"value": "Borderless=0", "name": "", "note": ""},
+   {"value": "Trace=0", "name": "", "note": ""}, {"value": "MapExpansionTrial=0", "name": "", "note": ""},
+   {"value": "ExperimentalSailing120=0", "name": "", "note": "forced off in PIRATES_LAYOUT_ONLY"},
+   {"value": "MSAA=0/2/4/8", "name": "", "note": ""}, {"value": "TextureFiltering=0/1/2", "name": "native/bilinear/trilinear", "note": ""},
+   {"value": "Anisotropy=0/2/4/8/16", "name": "", "note": ""}
+  ]},
+ {"name": "KeyMap.ini modes", "kind": "list", "source": "launcher/Controls.cs:18,124",
+  "values": [
+   {"value": "Sail", "name": "Sailing", "note": ""}, {"value": "Battle", "name": "Ship battle", "note": ""},
+   {"value": "Dance", "name": "Dancing", "note": ""}, {"value": "Duel", "name": "Dueling", "note": ""},
+   {"value": "Fight", "name": "Land battle", "note": ""}, {"value": "Sneak", "name": "Sneaking", "note": ""}
+  ]},
+ {"name": "KeyMap.ini key tokens", "kind": "list", "source": "launcher/Controls.cs:20-47,68-73,262-265",
+  "values": [
+   {"value": "a..z", "name": "letters", "note": "lowercase"}, {"value": "Key48..Key57", "name": "digits", "note": ""},
+   {"value": "Num1..Num9", "name": "numpad", "note": "native aliases Num1..9 = Key{291,296,290,293,268,295,292,294,289}"},
+   {"value": "Key368..Key379", "name": "F1..F12", "note": "367+n"},
+   {"value": "Space", "name": "", "note": ""}, {"value": "Key9", "name": "Tab", "note": "shipped as name 'Tab' which the native parser ignores"},
+   {"value": "Key272/273/274", "name": "Shift/Ctrl/Alt", "note": "keydown events add 256 to VK; held-action identifiers use raw VK (Key16/Key17)"},
+   {"value": "Key13/Key27/Key8", "name": "Enter/Escape/Backspace", "note": ""},
+   {"value": "Key293..Key296", "name": "Left/Up/Right/Down arrows", "note": ""},
+   {"value": "Key292/291/289/290", "name": "Home/End/PageUp/PageDown", "note": ""},
+   {"value": "Key301/302", "name": "Insert/Delete", "note": ""},
+   {"value": "format", "name": "Action_Source = Token ; comment", "note": "native parser accepts letters, Space, NumN, numeric KeyNN; reads byte strings (cp1252), Unicode INI loses mappings"}
+  ]},
+ {"name": "World/mode flags 0x85A164", "kind": "flags", "source": "src/timing-diagnostic.h:179-197; src/owned-render-proof.h:31",
+  "values": [{"value": "0x4", "name": "world pause", "note": "game's existing world pause flag"}]},
+ {"name": "Render flags 0x7263BC", "kind": "flags", "source": "src/sailing.h:146-154",
+  "values": [{"value": "0x1", "name": "consume labels / simulation path", "note": "cleared for extra draws"}, {"value": "0x800", "name": "transient redraw", "note": ""}]},
+ {"name": "Native timing waits", "kind": "list", "source": "src/timing-diagnostic.h:112-139",
+  "values": [
+   {"value": "31 ms", "name": "sailing loop", "note": "0x472890 cmp elapsed,31 then Sleep(2) retry"},
+   {"value": "31/100 ms", "name": "naval combat selectable wait", "note": "0x47F289"},
+   {"value": "30 ms", "name": "scene pacing caps", "note": "0x484B58, 0x485338"},
+   {"value": "Sleep(10)", "name": "governor loop", "note": "0x43108F"}
+  ]},
+ {"name": "Ship cache model / type", "kind": "list", "source": "src/sailing-visual-probe.h:39-41; src/sailing-observation.h:29",
+  "values": [{"value": "model = type % 9", "name": "", "note": "player type 0..35"}]},
+ {"name": "Observed node vtables", "kind": "list", "source": "src/sailing-observation.h:40; src/sailing-visual-probe.h:109-110; src/strict-rigid-observation.h:37-40",
+  "values": [
+   {"value": "0x6C0BD8", "name": "NiNode", "note": "children"}, {"value": "0x6C1A00", "name": "geometry (hull:6)", "note": ""},
+   {"value": "0x6C2478", "name": "geometry variant", "note": ""}, {"value": "0x6C1C88", "name": "node with children", "note": "not 0x6C0BD8: 'excludes billboard'"},
+   {"value": "0x70D8C0", "name": "NiCamera", "note": ""}
+  ]},
+ {"name": "Map zoom levels / assets", "kind": "list", "source": "src/map-expansion.h:27,38; docs/experimental-wide-maps.md:7",
+  "values": [{"value": 2, "name": "caribbeanmap2.bmp", "note": ""}, {"value": 4, "name": "caribbeanmap4.bmp", "note": ""}, {"value": 6, "name": "caribbeanmap6.bmp", "note": "searched in Pak0..Pak4.FPK"}]},
+ {"name": "Texture fingerprints (FNV-1a 64 over top-level compressed blocks)", "kind": "list", "source": "docs/map-menu-discovery.md:22-28; docs/map-decoration-trial.md:11-12; src/tavern-light.h:24",
+  "values": [
+   {"value": "0x93250c33d7594773", "name": "pauseMenuBG.dds", "note": "Pak3 1024x1024 DXT3, authored area 1024x768"},
+   {"value": "0x07687d5743b2ca34", "name": "mapEdgeMaskLarge.dds", "note": "Pak2 1024x512 DXT3; Caribbean navigation; WORLD 0.625 / y -0.53 / z -80"},
+   {"value": "0xcd3a352b015adea1", "name": "mapEdgeMask.dds", "note": "Pak6 1024x256 DXT5; governor nearest enemy city; WORLD 0.625 / y -0.12 / z -160"},
+   {"value": "0xcd4d3b45c39891a3", "name": "mapPanel.dds", "note": "Pak3 256x256 DXT5 compass surround; WORLD 0.5, translation (237,-0.42,-122)"},
+   {"value": "0x145bd1cbe0ed1285", "name": "Spanish tavern doorway light texture", "note": "128x256"}
+  ]},
+ {"name": "Town background fingerprints", "kind": "list", "source": "src/town-assets.h:2-16",
+  "values": [
+   {"value": "0xea66d742a8713f97", "name": "tm_e_townback_rich.dds", "note": ""}, {"value": "0xea15e39a8a6e0701", "name": "tm_e_settlement.dds", "note": ""},
+   {"value": "0x0dec3bd95db50a33", "name": "tm_p_townback.dds", "note": ""}, {"value": "0xf95920fc9c00db5e", "name": "tm_s_townback_rich.dds", "note": ""},
+   {"value": "0x21e1d04c1cd2002e", "name": "tm_d_settlement.dds", "note": ""}, {"value": "0x9cd9d93d85004d89", "name": "tm_e_townback_poor.dds", "note": ""},
+   {"value": "0x401ddb55e82c923f", "name": "tm_f_townback_rich.dds", "note": ""}, {"value": "0x3f00dba86c15c5d9", "name": "tm_s_settlement.dds", "note": ""},
+   {"value": "0x340067055b2d00f3", "name": "tm_s_townback_poor.dds", "note": ""}, {"value": "0xaccbc3f5222cf1b8", "name": "tm_f_settlement.dds", "note": ""},
+   {"value": "0xd7919eaab87a4452", "name": "tm_d_townback_poor.dds", "note": ""}, {"value": "0xde245ea737096b9a", "name": "tm_d_townback_rich.dds", "note": ""},
+   {"value": "0x75f75f4cd0888b25", "name": "tm_f_townback_poor.dds", "note": ""}
+  ]},
+ {"name": "Town companion fingerprints (flags, clouds)", "kind": "list", "source": "src/town-assets.h:17-55",
+  "values": [
+   {"value": "0x6206d502e3e52093", "name": "townflagdutch2.dds / flag_dut1.dds", "note": "identical bytes"},
+   {"value": "0xbf0d26ce74c2e326", "name": "townflageng4.dds", "note": ""}, {"value": "0x74745b0906a154f0", "name": "townflagdutch4.dds", "note": ""},
+   {"value": "0x3174925e41437f63", "name": "townflagfren2.dds", "note": ""}, {"value": "0xa0ea49f36ddc8891", "name": "flag_dut3.dds", "note": ""},
+   {"value": "0x8e68e420a8b28eab", "name": "flag_fre3.dds", "note": ""}, {"value": "0x80827ba68c32d80e", "name": "townflagdutch1.dds / flag_dut0.dds", "note": ""},
+   {"value": "0xd8cff764c1622e55", "name": "townflageng1.dds", "note": ""}, {"value": "0x0e697f757f2f5aa9", "name": "townflagspain4.dds", "note": ""},
+   {"value": "0x816409e9ac2588e1", "name": "flag_spa2.dds / townflagspain3.dds", "note": ""}, {"value": "0xd34d793861eaf55f", "name": "tm_cloud_02.dds", "note": ""},
+   {"value": "0xe8ee9498d66e12bd", "name": "townflageng3.dds", "note": ""}, {"value": "0xce84e367dc28d044", "name": "flag_spa3.dds", "note": ""},
+   {"value": "0x5899349af13c0c16", "name": "flag_eng3.dds", "note": ""}, {"value": "0xd6d80dc6593962a6", "name": "flag_fre1.dds", "note": ""},
+   {"value": "0x0e8f8893a3180d7d", "name": "flag_pir0.dds", "note": ""}, {"value": "0xb2eeaca24c024cbb", "name": "tm_cloud_01.dds", "note": ""},
+   {"value": "0xb37dc40482d0ff5d", "name": "flag_pir1.dds", "note": ""}, {"value": "0xbb03066e805fede8", "name": "townflagspain1.dds / flag_spa0.dds", "note": ""},
+   {"value": "0x5248b4d16a86b86d", "name": "townflagspain2.dds / flag_spa1.dds", "note": ""}, {"value": "0x15e3266e7bcb1a41", "name": "flag_eng2.dds", "note": ""},
+   {"value": "0x48bb48ad9d558c44", "name": "flag_pir2.dds", "note": ""}, {"value": "0xfc12a42ea66b44ca", "name": "flag_eng0.dds", "note": ""},
+   {"value": "0x82d5ce79a182b088", "name": "flag_eng1.dds", "note": ""}, {"value": "0x9d3bf1dc298aca1e", "name": "flag_dut2.dds / townflagdutch3.dds", "note": ""},
+   {"value": "0x6819382b13b2de6c", "name": "townflagfren3.dds", "note": ""}, {"value": "0xb6d7427abdb52acd", "name": "flag_fre2.dds", "note": ""},
+   {"value": "0x6f9d66598d9a884e", "name": "townflageng2.dds", "note": ""}, {"value": "0x9caeddbaf0cf90be", "name": "townflagfren4.dds", "note": ""},
+   {"value": "0xfad35ea2d66d161e", "name": "flag_fre0.dds", "note": ""}, {"value": "0xe9dc9df9c6988c8a", "name": "townflagfren1.dds", "note": ""}
+  ]},
+ {"name": "Native sampler state observed (sailing world draws)", "kind": "list", "source": "docs/texture-filtering.md:5,24",
+  "values": [{"value": "MIN/MAG/MIP 2,2,2 MAXANISOTROPY 1", "name": "native", "note": "linear trilinear, no anisotropy; map mask U address mode 3 (CLAMP) per map-decoration-trial.md:14"}]}
+]

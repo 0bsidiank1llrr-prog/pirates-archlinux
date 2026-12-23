@@ -1,0 +1,14 @@
+# Functions accepted although the gate does not report them identical or match.
+# category:
+#   convention   the original takes or returns something in a register only whole-program optimisation produces;
+#                the callees, constants and globals agree and the difference is the prologue and argument access
+#   inlined      the original has a callee inlined (or not) differently from the single-file compile
+#   source       rewritten for readability or the port after it passed
+#   unexplained  resisted every attempt; NOTES.md says what was tried
+# symbol	category	reason
+??4SaveSlotInfo@@QAEAAU0@ABU0@@Z	inlined	the original inlines String::operator=(const String&) (its Clear / SetLength / memmove calls show); cl does not inline it here, and __forceinline on it loses 13 other functions (inline pass, checks/lanes/inline.md)
+??4PediaStyle@@QAEAAU0@ABU0@@Z	inlined	the original inlines String::operator=(const String&) here; as SaveSlotInfo's (checks/lanes/inline.md)
+?GetPediaFileName@@YAXPAV?$BasicString@D@@@Z	inlined	the original inlines String::operator=(const String&) here; as SaveSlotInfo's (checks/lanes/inline.md)
+?ParseColour@@YAXV?$BasicString@D@@PAI@Z	inlined	the original inlines String::operator=(const String&) here; as SaveSlotInfo's (checks/lanes/inline.md)
+??0StringCacheSlot@@QAE@V?$BasicString@D@@K@Z	inlined	the original inlines the String copy constructor here; it stays noinline for the 31 functions it fixed (NOTES 2026-11-13, u069)
+?GetAxisAlignedDistance@@YAHIH@Z	source	the original reads one int past g_sinTable at the last step of the quarter turn (its image puts audio/AudioQueue.cpp's s_delayHistogram[0] there, 0 with no sound played); the transcription reads 0 there (the matching build; the modern build with SineTableEnd off; on, it interpolates to 65536 under PIRATES_MODERN) instead of past its own table, and its products wrap through MulWrap (unsigned 32-bit) where the original's imul wraps

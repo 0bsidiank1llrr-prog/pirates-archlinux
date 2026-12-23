@@ -1,0 +1,80 @@
+# landscape lane: the terrain cluster in u124 range (written into terrain/FLandscapeCells).
+# rva	kind	name	evidence	old name
+118d30	func	?DestroyLandscapeCellGlobals@@YAXXZ	frees the 4cad3c map (values deleted virtually), 1254f0, g_pTerrainShaderChoice, 4ea524; callers DestroyRenderer and 111e50	FUN_00518d30 / ShutdownUnkStringMap
+4cad3c	data	?g_pCellGeometryByType@@3PAV?$NiTPointerMap@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@A	map surface type -> NiTArray<NiGeometryPtr> (vtable 312780), filled by 11bd20	INT_008cad3c
+4ea524	data	?g_spCellAlphaProperty@@3V?$NiPointer@VNiAlphaProperty@@@@A	NiAlphaProperty made once by 11c490	DAT_008ea524
+e6420	func	?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@QAEXXZ	NiTMapBase::RemoveAll, one body	stringint_map_clear
+118960	func	??0FLandscapeCell@@QAE@PAVFLandscape@@IIII@Z	vtable 311fbc; copies the landscape's sizes, makes a NiSortAdjustNode	FUN_00518960
+118a40	func	?GetSampleBlend@FLandscapeCell@@UAEIHHPADPAMPBI_N@Z	slot 3	FUN_00518a40
+118b90	func	?GetSampleTypes@FLandscapeCell@@UAEIHHPADPBI@Z	slot 4: the five type bytes of the sample's terrain code	FUN_00518b90
+118c20	func	?GetShaderMapCount@FLandscapeCell@@UAEIXZ	slot 5: sums GetShaderMapCount of the node's geometry	FUN_00518c20
+118c90	func	?GetSampleType@FLandscapeCell@@QAEEHH@Z	clamped terrain map byte or GetSampleTypes' first	FUN_00518c90
+118d00	func	?Build@FLandscapeCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	slot 1, stores the maps	FUN_00518d00
+11a7e0	func	??0LandscapeSurfaceTypeMap@@QAE@XZ	map ctor + RemoveAll; made as a temporary by 11a830	FUN_0051a7e0
+11a830	func	??0LandscapeSurfaceTypeMap@@QAE@PBD@Z	FLandscape 111a00 news it (0x10) with "%s.BHI"	FUN_0051a830
+11a8d0	func	?GetSurfaceBlendWeight@@YAMEPBI@Z	nibble 12 + 4 * index of the dword / 15	FUN_0051a8d0
+11a960	func	?Load@LandscapeSurfaceTypeMap@@QAEHPBD@Z	reads the .BHI: dword, then code + 5 bytes	FUN_0051a960
+11ab30	func	?DeleteTypes@LandscapeSurfaceTypeMap@@QAEXXZ	delete[] each value, RemoveAll	FUN_0051ab30
+1253c0	func	??_GFLandscapeCell@@UAEPAXI@Z	vtable 311fbc slot 0	FUN_005253c0
+11ac80	func	?Create@CellLayerBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	vtable 312784 (derived from QuadMeshBuilder 31169c)	FUN_0051ac80
+11aef0	func	??1FixedFunctionCell@@UAE@XZ	vtable 312790	FUN_0051aef0
+11af70	func	?Build@FixedFunctionCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	slot 1	FUN_0051af70
+11b0d0	func	?SetShadow@FixedFunctionCell@@UAEXPAVLandscapeShadowMap@@@Z	slot 2: dark maps from LandscapeShadowMap::GetCellTexture	FUN_0051b0d0
+11b2b0	func	?CreateGeometry@FixedFunctionCell@@UAEHPAV?$NiPointer@VNiTexturingProperty@@@@PBEPBI@Z	slot 9	FUN_0051b2b0
+11b4b0	func	?CreateLayers@FixedFunctionCell@@UAEHGG@Z	slot 16	FUN_0051b4b0
+11b780	func	?FillVertices@FixedFunctionCell@@UAEXPAVNiPoint3@@@Z	slot 10	FUN_0051b780
+11b880	func	?FillTexCoords@FixedFunctionCell@@UAEXPAVNiPoint2@@@Z	slot 11	FUN_0051b880
+11ba60	func	?AddQuad@FixedFunctionCell@@UAEXHHGGGGPBI@Z	slot 14	FUN_0051ba60
+11bc60	func	?AddQuads@FixedFunctionCell@@UAEXPBI@Z	slot 12	FUN_0051bc60
+11bcc0	func	?AddTypeQuad@FixedFunctionCell@@UAEXPBGPBMEE@Z	slot 15	FUN_0051bcc0
+11bd20	func	?AddToBatches@FixedFunctionCell@@UAEXPBUCellLayerGeometry@@@Z	slot 7	FUN_0051bd20
+11be10	func	?RemoveFromBatches@FixedFunctionCell@@UAEXXZ	slot 8	FUN_0051be10
+11c250	func	?AddWeights@CellLayerBuilder@@QAEXPBGPBM@Z	max weight per output vertex	FUN_0051c250
+11c390	func	??_GCellRendererData@@UAEPAXI@Z	vtable 312848	FUN_0051c390
+11c3f0	func	?CreateClone@CellRendererData@@UBEPAVRendererData@NiRendererSpecificProperty@@AAVNiCloningProcess@@@Z	slot 2	FUN_0051c3f0
+11c440	func	??0ShaderCellBuilder@@QAE@IIPAV?$NiTArray@PAM@@PAV?$NiTMap@EG@@PBIH@Z	vtable 31289c, 0x48	FUN_0051c440
+11c490	func	?Create@ShaderCellBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	weight streams, shader maps	FUN_0051c490
+11cb70	func	?AddQuads@ShaderCellBuilder@@QAEXXZ	quads with any weight	FUN_0051cb70
+11ccf0	func	??0ShaderCell@@QAE@PAVFLandscape@@IIII@Z	vtable 312860	FUN_0051ccf0
+11cd90	func	??1ShaderCell@@UAE@XZ		FUN_0051cd90
+11ce10	func	?Build@ShaderCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	slot 1	FUN_0051ce10
+11cf40	func	?CreateGeometry@ShaderCell@@UAEPAVNiGeometry@@PAV?$NiPointer@VNiTexturingProperty@@@@@Z	slot 9	FUN_0051cf40
+11d190	func	?FillVertices@ShaderCell@@UAEXPAVNiPoint3@@@Z	slot 10	FUN_0051d190
+11d290	func	?FillNormals@ShaderCell@@UAEXPAVNiPoint3@@@Z	slot 11	FUN_0051d290
+11d350	func	?FillTexCoords@ShaderCell@@UAEXPAVNiPoint2@@@Z	slot 12	FUN_0051d350
+11d410	func	?BuildLayers@ShaderCell@@UAEXAAV?$NiTArray@PAM@@AAV?$NiTMap@EG@@@Z	slot 13	FUN_0051d410
+11d660	func	?SetShaderMapTexture@@YAXPAVNiGeometry@@ABUShaderMapTexture@@@Z	geometry ECX, entry ESI	FUN_0051d660
+11d6c0	func	?SetTexture@ShaderCell@@UAEXHPAVNiTexture@@@Z	slot 6	FUN_0051d6c0
+11d720	func	?AddToBatches@ShaderCell@@UAEXPBUCellLayerGeometry@@@Z	slot 7	FUN_0051d720
+11da20	func	?RemoveFromBatches@ShaderCell@@UAEXXZ	slot 8	FUN_0051da20
+11dbd0	func	?SetShaderMapTextures@@YAXPAVNiAVObject@@UShaderMapTexture@@@Z	recursive over nodes	FUN_0051dbd0
+3265d4	data	?g_bCloneCellTextures@@3_NA	set from FLandscape+0xa5 by 11af70, read by 11ac80	DAT_007265d4
+e6420	func	?RemoveAll@?$NiTMapBase@V?$DFALL@G@@EG@@QAEXXZ	NiTMapBase::RemoveAll, one body	stringint_map_clear
+e6420	func	?RemoveAll@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@QAEXXZ	NiTMapBase::RemoveAll, one body	stringint_map_clear
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@QAEXEPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@Z	NiTMapBase::SetAt, one body	FUN_00524e90
+124e90	func	?SetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@QAEXIPAULandscapeSurfaceTypes@@@Z	NiTMapBase::SetAt, one body	FUN_00524e90
+11bfc0	func	?GetAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@QBE_NEAAPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@Z	NiTMapBase::GetAt, one body	map_strint_lookup
+11bf30	func	??0?$NiTPointerMap@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@QAE@I@Z	engine template: the map's constructor (vtables 3127f0 / 3127d4), this ESI, size EAX	FUN_0051bf30
+f5670	func	?SetSize@?$NiTArray@PAVCellLayerBuilder@@@@QAEXI@Z	NiTArray::SetSize, one body for pointer arrays	struct2_resize
+f5670	func	?SetSize@?$NiTArray@PAM@@QAEXI@Z	NiTArray::SetSize, one body for pointer arrays	struct2_resize
+11c040	func	?SetSize@?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@QAEXI@Z	NiTArray<NiPointer>::SetSize	FUN_0051c040
+181300	func	?SetAt@?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@QAEXIABV?$NiPointer@VNiGeometry@@@@@Z	NiTArray<NiPointer>::SetAt, one body
+118e30	func	??0NiSortAdjustNode@@QAE@XZ	engine
+1553b0	func	??0NiRendererSpecificProperty@@QAE@XZ	engine
+1c9680	func	?Create@NiRendererExtraData@@SAPAV1@I@Z	engine
+155340	func	??1RendererData@NiRendererSpecificProperty@@UAE@XZ	engine (base destructor, out of line)	FUN_00555340
+f4e80	func	?Seek@AssetStream@@UAEKJK@Z	vtable 2f583c slot 7	FUN_004f4e80
+11bf80	func	??_G?$NiTPointerMap@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@UAEPAXI@Z	engine template deleting destructor (vtable 3127d4)	FUN_0051bf80
+11c000	func	??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@EPAV?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@@@UAEPAXI@Z	engine template deleting destructor (vtable 3127f0)	FUN_0051c000
+11c1b0	func	??_G?$NiTArray@PAVCellLayerBuilder@@@@UAEPAXI@Z	engine template deleting destructor (vtable 312788)	FUN_0051c1b0
+11c1e0	func	??_G?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@UAEPAXI@Z	engine template deleting destructor (vtable 312780)	FUN_0051c1e0
+11c200	func	??1?$NiTArray@V?$NiPointer@VNiGeometry@@@@@@UAE@XZ	engine template destructor	FUN_0051c200
+11c3d0	func	??_GRendererData@NiRendererSpecificProperty@@UAEPAXI@Z	engine class, emitted in the game band	FUN_0051c3d0
+11dc70	func	??_G?$NiTMapBase@V?$DFALL@G@@EG@@UAEPAXI@Z	engine template deleting destructor (vtable 31280c)	FUN_0051dc70
+11dcb0	func	?SetValue@?$NiTMapBase@V?$DFALL@G@@EG@@MAEXPAV?$NiTMapItem@EG@@EG@Z	engine template	FUN_0051dcb0
+11dcd0	func	??_G?$NiTArray@PAM@@UAEPAXI@Z	engine template deleting destructor (vtable 312844)	FUN_0051dcd0
+11dd00	func	??_G?$NiTMap@EG@@UAEPAXI@Z	engine template deleting destructor (vtable 312828)	FUN_0051dd00
+11dd40	func	?NewItem@?$NiTMapBase@V?$DFALL@G@@EG@@MAEPAV?$NiTMapItem@EG@@XZ	engine template	FUN_0051dd40
+11dd60	func	?DeleteItem@?$NiTMapBase@V?$DFALL@G@@EG@@MAEXPAV?$NiTMapItem@EG@@@Z	engine template	FUN_0051dd60
+11abb0	func	??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAULandscapeSurfaceTypes@@@@UAEPAXI@Z	engine template deleting destructor (vtable 312730)	FUN_0051abb0
+11abf0	func	??_G?$NiTPointerMap@IPAULandscapeSurfaceTypes@@@@UAEPAXI@Z	engine template deleting destructor (vtable 31274c)	FUN_0051abf0

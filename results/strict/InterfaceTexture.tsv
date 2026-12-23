@@ -1,0 +1,8 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?CreatePcxTexture@@YAPAVNiTexture@@PBDHHPAH1@Z	cd6d0	match	small			low	0 1/2 (compared | comparedx2)
+?CreateTgaTexture@@YAPAVNiTexture@@PBDHHPAH1@Z	cd860	match	small			low	1 2/3 (comparedx2,pushed | comparedx2,pushedx2)
+?CreateTgaTexture@@YAPAVNiTexture@@PBDHHPAH1@Z	cd860	match	args			low	constant on one side only: NiPixelData#0 ours(*, *, *, *) orig(*, *, *, 1)
+?LoadInterfaceTexture@@YAPAVNiTexture@@PBDHHPAH1@Z	cddf0	match	small			low	0 2/3 (compared,pushed | comparedx2,pushed)
+?LoadInterfaceTexture@@YAPAVNiTexture@@PBDHHPAH1@Z	cddf0	match	args			low	constant on one side only: FUN_004cda50#1 ours(0x400, 0x400) orig()
+?LoadPcx@@YA_NPBD@Z	cd5d0	inlined+	vtable	FileStream	stream	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?LoadPcx@@YA_NPBD@Z	cd5d0	inlined+	small			low	0 3/5 (comparedx2,pushed | comparedx4,pushed)

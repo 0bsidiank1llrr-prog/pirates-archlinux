@@ -1,0 +1,6 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?LoadAudio2DScripts@@YA_NXZ	99810	open	small			low	0 1/9 (stored | regargx8,stored)
+?LoadAudio3DScripts@@YA_NXZ	9a010	open	small			low	0 1/15 (stored | regargx14,stored)
+?LoadAudioDefines@@YA_NXZ	98b50	open	small		48(compared)	medium	
+?LoadAudioDefines@@YA_NXZ	98b50	open	small			low	0 76/41 (comparedx68,storedx8 | comparedx3,regargx25,storedx13); 3 3/2 (compared,pushed,regarg | comparedx2); 4 3/2 (compared,pushed,regarg | comparedx2); 5 4/3 (compared,regarg,storedx2 | compared,storedx2); 12 1/2 (regarg | comparedx2); 16 1/2 (pushed | compared,pushed); 20 1/2 (pushed | compared,pushed); 28 2/1 (regarg,stored | stored)
+?LoadSoundScapes@@YA_NXZ	9aa50	open	small		60(compared)	medium	

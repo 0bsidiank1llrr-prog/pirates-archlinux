@@ -1,0 +1,81 @@
+#rva	kind	name	evidence	old name
+111900	func	??0FLandscape@@QAE@XZ	vtable 311868 stored first; Terrain::Terrain (e8ff0) calls it	FUN_00511900
+1119c0	func	??_GFLandscape@@UAEPAXI@Z	vtable 311868 slot 0	FUN_005119c0
+1118c0	func	?OutputLandscapeRemarksF@@YA_NHPBDZZ	the database's name; group "Landscape"	OutputLandscapeRemarksF
+32659c	data	s_landscapeRemarkGroup	points at "Landscape"; OutputLandscapeRemarksF's group	PTR_s_Landscape_0072659c
+111a00	func	?InitLandscape@FLandscape@@QAEHPBD000MMMIIPAI1HH_N2@Z	u103's name (LoadLandscape's call); body: sizes, node, .BHI table, render mode, maps	FUN_00511a00
+111c80	func	?Shutdown@FLandscape@@QAEHXZ	~LandscapeManager calls it per terrain; frees cells, node, maps, table, shadow	FUN_00511c80
+111e50	func	?ShutdownLandscapes@@YAHXZ	DestroyRenderer; deletes 4cad28, empties the texture table	FUN_00511e50
+111eb0	func	?InitLandscapes@@YAPAVFFileLoaderFactory@@XZ	CreateRenderer; empties the texture table, makes 4cad28	FUN_00511eb0
+4cad28	data	?g_pLandscapeLoaderFactory@@3PAVFFileLoaderFactory@@A	new(4) with vtable 311860 (FFileLoaderFactory) in 111eb0, deleted in 111e50	DAT_008cad28
+111f10	func	?UpdateCellTextures@FLandscape@@QAEXXZ	every cell's slot 6 with each texture-table base texture, then UpdateProperties	FUN_00511f10
+111f90	func	?LoadLandscapeTexture@@YAHPBDH@Z	u103's name; LoadTexture into the table slot's base map	FUN_00511f90
+1120c0	func	?SetLandscapeTexture@@YAHEPAVNiTexture@@@Z	u105's name; SetBaseTexture on the table slot	FUN_005120c0
+112180	func	?SetShadowMap@FLandscape@@QAEHPBDH@Z	u103's name (LoadLandscape, ini Shadowmap); makes the 0x14 shadow object at +0x68	FUN_00512180
+112240	func	?EnableShadows@FLandscape@@QAEX_N@Z	stores the bool at +0xa3, cells' slot 2 with +0x68 or NULL	FUN_00512240
+1122b0	func	?ReadMapInfo@FLandscape@@QAEHPBD@Z	ReadImageFileInfo of the height map; width, height, cell counts; 9 on failure	FUN_005122b0
+112330	func	?LoadFileData@FLandscape@@QAEHPBD000@Z	string "FLandscape::LoadFileData"	FUN_00512330
+4eddf8	data	?s_record@?1??LoadFileData@FLandscape@@QAEHPBD000@Z@4UProfileRecord@@A	profile record "FLandscape::LoadFileData"	DAT_008eddf8
+4edf28	data	?$S3@?1??LoadFileData@FLandscape@@QAEHPBD000@Z@4IA	its guard	DAT_008edf28
+112590	func	?AllocateTerrainCells@FLandscape@@QAEHXZ	string "FLandscape::AllocateTerrainCells"	FUN_00512590
+4edcc0	data	?s_record@?1??AllocateTerrainCells@FLandscape@@QAEHXZ@4UProfileRecord@@A	profile record	DAT_008edcc0
+4eddf0	data	?$S4@?1??AllocateTerrainCells@FLandscape@@QAEHXZ@4IA	its guard	DAT_008eddf0
+1126a0	func	?DeleteCells@FLandscape@@QAEHXZ	"deleting still allocated terrain cell"; frees m_cells	FUN_005126a0
+112780	func	?OnContextLoaded@FLandscape@@UAEHXZ	vtable 311868 slot 10; CopyBuffer of files 0, 1, 2, 4, then slot 6	FUN_00512780
+112870	func	?UnloadMaps@FLandscape@@QAEHXZ	frees the maps (DestroyBuffer or delete[]), detaches the cells, DeleteCells	FUN_00512870
+1129a0	func	?UnloadCell@FLandscape@@QAEHII@Z	slot 9, DetachChild, delete; errors 5 / 14	FUN_005129a0
+112a90	func	?LoadCell@FLandscape@@QAEPAVFLandscapeCell@@II@Z	the stream controller's; CreateCell with the clamped size	FUN_00512a90
+112b00	func	?CreateCell@FLandscape@@QAEPAVFLandscapeCell@@IIII@Z	string "FLandscape::CreateCell"	FUN_00512b00
+4edb88	data	?s_record@?1??CreateCell@FLandscape@@QAEPAVFLandscapeCell@@IIII@Z@4UProfileRecord@@A	profile record	DAT_008edb88
+4edcb8	data	?$S5@?1??CreateCell@FLandscape@@QAEPAVFLandscapeCell@@IIII@Z@4IA	its guard	DAT_008edcb8
+112d70	func	?AttachCell@FLandscape@@QAEXII@Z	string "FLandscape::AttachCell"	FUN_00512d70
+4eda50	data	?s_record@?1??AttachCell@FLandscape@@QAEXII@Z@4UProfileRecord@@A	profile record	DAT_008eda50
+4edb80	data	?$S6@?1??AttachCell@FLandscape@@QAEXII@Z@4IA	its guard	DAT_008edb80
+112e80	func	?WorldToCell@FLandscape@@QAE_NMMPAH0@Z	u103's name; the sample under a world position	FUN_00512e80
+112f70	func	?GetHeight@FLandscape@@QAEMABVNiPoint3@@PAV2@@Z	u103's name; InterpolateHeight relative to the node	FUN_00512f70
+113010	func	?InterpolateHeight@FLandscape@@SAMABVNiPoint3@@IIPBEMMMHPAV2@@Z	body: height of the heightmap triangle under a point, UnitCross normal	FUN_00513010
+113540	func	?GetTerrainCode@FLandscape@@QAE_NABVNiPoint3@@PAI@Z	u105's name; reads +0x60 as dwords	FUN_00513540
+113730	func	?GetCellTexture@LandscapeShadowMap@@QAE?AV?$NiPointer@VNiSourceTexture@@@@HH@Z	the cells' (11b0d0); makes the per-cell array and texture on first use	FUN_00513730
+113880	func	?CreateCellTexture@LandscapeShadowMap@@QAE?AV?$NiPointer@VNiSourceTexture@@@@HH@Z	PAL8 NiPixelData of the cell, ConvertPixelData to RGBA32, NiSourceTexture::Create	FUN_00513880
+113b00	func	?Unload@LandscapeShadowMap@@QAEXXZ	frees the textures and pixels; UnloadMaps and the inline destructor	FUN_00513b00
+113c00	func	?Load@LandscapeShadowMap@@QAEXPBD@Z	ReadImageFile, copy of the pixels and palette	FUN_00513c00
+113ca0	func	?ReleaseCellTexture@LandscapeShadowMap@@QAEXII@Z	UnloadCell's	FUN_00513ca0
+113cf0	func	?SplitFloat@@YAMMPAM@Z	modf, the whole part as a float	FUN_00513cf0
+113d20	func	?GetPalette@FBMPLoader@@QAE?AV?$NiPointer@VNiPalette@@@@XZ	returns +0x50 of the shadow map's loader	FUN_00513d20
+113d50	func	?SetPalette@LandscapeShadowMap@@QAEXV?$NiPointer@VNiPalette@@@@@Z	assigns +0xc	FUN_00513d50
+113d90	func	?GetPixels@LandscapeShadowMap@@QAEPAEXZ	new[res*res*width*height] on first use	FUN_00513d90
+113e20	func	?SetName@FLandscape@@QAEXPBD@Z	strncpy into +0x14 (0x3f chars); u122 range	FUN_00513e20
+113ed0	func	?GetVertexChannelRenderMode@@YAPAVLandscapeRenderMode@@XZ	render mode 1 singleton (4cad44, vtable 31185c); u122 range, not written	FUN_00513ed0
+11a830	func	??0LandscapeSurfaceTypeMap@@QAE@PBD@Z	new(0x10) then this in EBX, the .BHI path pushed; u124 range, not written	FUN_0051a830
+11ab30	func	?DeleteTypes@LandscapeSurfaceTypeMap@@QAEXXZ	called before the map's base destructors in 111c80; u124 range, not written	FUN_0051ab30
+140460	func	?SetName@NiObjectNET@@QAEXPBD@Z	engine: NiObjectNET::SetName	NiObjectNET::SetName
+110e60	func	??0ShadowProjector@@QAE@XZ	u083's row (Clone)	FUN_00510e60
+110ed0	func	?Init@ShadowProjector@@QAEXXZ	u083's row	FUN_00510ed0
+111330	func	?UpdateProjection@ShadowProjector@@QAEXXZ	the effect's model projection from the camera's right / up	FUN_00511330
+111480	func	?AimCamera@ShadowProjector@@QAEXXZ	camera 5000 back along the direction, LookAtWorldPoint, frustum from the bound	FUN_00511480
+111610	func	?Update@ShadowProjector@@QAEXXZ	u083's row	FUN_00511610
+111740	func	??_GFPropertyOverrideAccumulator@@UAEPAXI@Z	vtable 3117c8 slot 0 (calls 124f10)	FUN_00511740
+111760	func	?GetRTTI@FPropertyOverrideAccumulator@@UBEPBVNiRTTI@@XZ	vtable 3117c8 slot 1; the image names the class in its type record (4ecd68)	FUN_00511760
+4ecd68	data	?m_RTTI@FPropertyOverrideAccumulator@@2VNiRTTI@@B	the type record	FPropertyOverrideAccumulator_RTTI
+124f10	func	??1FPropertyOverrideAccumulator@@UAE@XZ	called by its deleting destructor 111740; u129 range	FUN_00524f10
+111810	func	?DetachDynamicEffects@@YAXPAVNiAVObject@@@Z	DetachAllEffects, then DetachChild of each NiDynamicEffect child (object in EDI)	FUN_00511810
+1116e0	func	?GetRTTI@NiShadeProperty@@UBEPBVNiRTTI@@XZ	engine inline, emitted here (vtable 311820 slot 1)	FUN_005116e0
+1116f0	func	?Type@NiShadeProperty@@UAEHXZ	engine inline: returns 5, SHADE (vtable 311820 slot 13)	FUN_005116f0
+111700	func	??_GNiAccumulator@@UAEPAXI@Z	engine inline: NiAccumulator deleting destructor (vtable 311788 slot 0)	FUN_00511700
+111730	func	?GetRTTI@NiAccumulator@@UBEPBVNiRTTI@@XZ	engine inline (vtable 311788 slot 1)	FUN_00511730
+111770	func	??_G?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@MAEPAXI@Z	engine template: the list base's deleting destructor (vtable 311814); the accumulator's property list	FUN_00511770
+1117c0	func	??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiGeometry@@@@UAEPAXI@Z	engine: NiTListBase<NiTPointerAllocator<unsigned>, NiGeometry*> deleting destructor (vtable 31177c, the base of 311770; NiBackToFrontAccumulator's and FPropertyOverrideAccumulator's object lists); not transcribed	FUN_005117c0
+1117e0	func	??_G?$NiTPointerList@PAVNiGeometry@@@@UAEPAXI@Z	engine: NiTPointerList<NiGeometry*> deleting destructor (vtable 311770: stored by NiBackToFrontAccumulator's destructor and FPropertyOverrideAccumulator's m_objects); RemoveAll then the base vtable 31177c; not transcribed	FUN_005117e0
+113ce0	func	empty function	a lone ret 4: FLandscape slots 8 / 9 and about 30 engine functions, folded by the linker; not claimed	FUN_00513ce0
+113dc0	func	??0NiPixelFormat@@QAE@XZ	engine inline: NiPixelFormat default constructor, out-of-line copy	FUN_00513dc0
+124fc0	func	?RegisterObject@FPropertyOverrideAccumulator@@UAE_NPAVNiGeometry@@@Z	vtable 3117c8 slot 15: AddTail of the object to the +0x20 list	FUN_00524fc0
+125010	func	?FinishAccumulating@FPropertyOverrideAccumulator@@UAEXXZ	vtable 3117c8 slot 14: swap properties, RenderImmediate without effects, swap back	FUN_00525010
+125140	func	?CreateClone@FPropertyOverrideAccumulator@@UAEPAVNiObject@@AAVNiCloningProcess@@@Z	vtable 3117c8 slot 2: new 0x30, NiObject::CopyMembers	FUN_00525140
+1251b0	func	?SwapProperties@FPropertyOverrideAccumulator@@SAXPAVNiPropertyState@@AAV?$NiTPointerList@V?$NiPointer@VNiProperty@@@@@@@Z	exchanges list properties with the state slot of their Type()	FUN_005251b0
+14bc90	func	??0NiAccumulator@@QAE@XZ	engine: NiAccumulator constructor	FUN_0054bc90
+151c10	func	??0NiTextureEffect@@QAE@XZ	engine	NiTextureEffect::NiTextureEffect
+151ce0	func	?UpdateProjection@NiTextureEffect@@QAEXXZ	engine	NiTextureEffect::UpdateProjection
+136b00	func	?LookAtWorldPoint@NiCamera@@QAE_NABVNiPoint3@@0@Z	engine (engine_changes.md table)	FUN_00536b00
+32743c	data	?m_RTTI@NiDynamicEffect@@2VNiRTTI@@B	engine type record	NiDynamicEffect_RTTI
+138400	func	??1NiObject@@UAE@XZ	engine: NiObject destructor (the accumulator base destructors end in it)	FUN_00538400
+149b90	func	?CopyMembers@NiObject@@IAEXPAV1@AAVNiCloningProcess@@@Z	engine	CopyMembers

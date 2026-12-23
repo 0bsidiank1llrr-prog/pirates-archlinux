@@ -1,0 +1,50 @@
+32a60	func	OrderLandUnit	body: (side, index, direction) on the stack; direction -1 sets LUF_Firing and the figures' reload; else steps into the free cell (rocks: sound 0xab) or charges the enemy there (LUF_Charging | LUF_Engaged); Ctrl only turns; callers u023 (keys) and RunLandUnitAI	FUN_00432a60
+33010	func	RunLandUnitAI	body: (side, index); picks unit.target among the enemies seen (HasLineOfSight) or last seen, then OrderLandUnit with -1 (fire) or GetLandPathDirection's step; caller SelectNextLandUnit for side 1	FUN_00433010
+33760	func	ClearLandMoveSquares	body: SetCell(layer 2 "lb_movesquare", then 3 "lb_attksquare", x, y, off) over the 16 x 16 grid	FUN_00433760
+337c0	func	SelectNextLandUnit	body: one bool on the stack; g_landSelectedUnit = the next unit without LUF_Done with moves, else StartLandTurn(1 - side); callers u023 (Tab, turn loop)	FUN_004337c0
+33930	func	DrawLandGamepadArrow	body: left stick (channels 16 / 17) past 0.35 picks one of 8 directions; FUN_004c1ac0 with "XLandBattleArrow.dds" when the cell is free; caller u021	FUN_00433930
+33ae0	func	GenerateLandTerrain	body: 170 steps of random walk writing 1 / 2 into g_landTerrain, then 5 for the town (x >= 14), the gate wall and ground height <= 0	FUN_00433ae0
+33cf0	func	SetUpLandBattle	body: city on the stack (0x2c the native village, "landbat_town_uv.nif"); loads every land battle model, the terrain, the scenery, PlaceLandTroops and the defenders (AddLandUnit(1, ..., 6)); caller u023	FUN_00433cf0
+35140	func	EndLandBattle	body: g_gameFlags back from 46c458, "TimeOfDay.nif", landscape streaming at the landing party; caller u023 after the battle loop	FUN_00435140
+39fe0	func	GetLandPathDirection	u020 call site and u023 body: fromX EAX, toX EBX, toY then fromY on the stack; -1 when from == to; path search then GetDirectionOfOffset of the first step	FUN_00439fe0
+aa340	func	?SetCell@LandGroundDecals@@QAEXHGG_NM@Z	LandGroundDecals::SetCell: u075 body: object ESI, layer EDI, (x, y, on, alpha) on the stack; toggles the layer's bit in +0x3224 and the vertex alphas	FUN_004aa340
+4ca984	data	g_pLandGround	u075 aa950: six layers "lb_treeshadows.dds", "lb_rockground.dds", "lb_movesquare.dds", "lb_attksquare.dds", "lb_grid.dds", "lb_target.dds"	PTR_008ca984
+4dc320	data	g_landFigureModels	u021: [side][unit][figure] clones of g_landUnitModels, released here as NiPointers	DAT_008dc320
+471368	data	g_landTreeModels	body: "lb_tree_%02d.nif" 1..10, 26 copies each at opacity i * 4	INT_00871368
+46c384	data	g_landRockModels	body: "lb_blockingrock_01.nif" / "_02.nif"	INT_0086c384
+46c380	data	g_landTownModel	body: "landbat_town_en/fr/du/sp/uv.nif" by the city's nation	INT_0086c380
+46c378	data	g_landPirateFlagModel	body: "landbattle_flag_pirate.nif"	INT_0086c378
+46c37c	data	g_landSpanishFlagModel	body: "landbattle_flag_span.nif"	INT_0086c37c
+46c374	data	g_landTownFlagModel	body: "townflag.nif"	INT_0086c374
+46c370	data	g_landProjectedModel	body: "Projected.nif" with its z-buffer test and write off; used with "XLandBattleArrow.dds"	INT_0086c370
+46e1e0	data	g_landSceneryX	body + u021: world x of a tree / rocks, 0 for none; u021 draws while non-zero	PTR_0086e1e0
+46d9e0	data	g_landSceneryY	body + u021	DAT_0086d9e0
+46d1e0	data	g_landSceneryZ	body: cleared; u021 fills it from GetGroundHeight the first time	DAT_0086d1e0
+46c9e0	data	g_landSceneryKind	body + u021: 1 draws g_landTreeModels, 2 g_landRockModels	DAT_0086c9e0
+46c5e0	data	g_landSceneryVariant	body: rand() % 10; u021 picks g_landTreeModels[variant]	DAT_0086c5e0
+471778	data	g_landCellHeight	body: (short) GetGroundHeight at ((origin + x) * 1000 - 8500, ...) per cell	DAT_00871778
+46c458	data	g_landSavedGameFlags	body: g_gameFlags saved here, restored in EndLandBattle	DAT_0086c458
+46c560	data	g_landWaterWasShown	body: g_pWater->m_bShown before Show(); EndLandBattle hides the sea when it was not	DAT_0086c560
+325528	data	g_landTownX	body: g_landGateX = (this + origin - 10) * 1000; the town model at column this + 1	INT_00725528
+32552c	data	g_landTownY	body: g_landGateY = (this + origin - 7) * 1000; the town model at row this	INT_0072552c
+325538	data	g_landShowGrid	body: g_difficulty == 0; u021 shows layer 4 ("lb_grid.dds") by it	CHAR_01h_00725538
+4ca958	data	g_landNativeVillage	body: city == 0x2c; "landbat_town_uv.nif", native defenders; u021 names the side NAT_Indian	CHAR_00h_008ca958
+4ca970	data	g_landPlayerSide	u023: the side its keys order; read in DrawLandGamepadArrow	INT_008ca970
+4cabd4	data	g_timeOfDay	duel/Duel.h's name; set to 1200 here and passed to FUN_004add70	INT_008cabd4
+4e8fdc	data	g_mainThreadId	body: compared with GetCurrentThreadId() before touching a SceneModel still loading	INT_008e8fdc
+	field	SceneModel::m_pLoading	u083 baaa0: GetRoot waits (BackgroundLoadFinish) while +0x50 is non-zero
+	field	LandGroundDecals::m_cellOffset	body: +-35 per cell into +0x3448 [layer][x][y]; u075 aa560 adds it to the cell's position
+	field	LandGroundDecals::m_cellMirror	body: rand() % 2 twice into +0x1824 [layer][x][y]; u075 aa7b0 reads it for the texture coordinates
+	field	LandGroundDecals::m_textureRepeat	body: 2 / 2 for layers 0 and 1 at +0x180c; u075 aa7b0 reads it per layer
+	field	LandGroundDecals::m_originX	body: (origin * 1000 - 8500) at +0x4c60; u075 aa560 adds it
+	type	LandGroundDecals	u075: 0x4c80 bytes by the offsets aa340 / aa560 / aa7b0 use
+	enum	LT_BlockedBare	body: value 5, turned into 2 once the scenery is placed; u023 3a3b0 treats 2 and 5 alike
+	enum	LUT_Swordsmen	g_landUnitTypes row 0 (melee 4, range 0); "land_battle_crew_1..3.kfm"
+	enum	LUT_Gunmen	row 1 (range 4); "land_battle_crew_4/6/7.kfm"
+	enum	LUT_Soldiers	row 2; "musk_s.kfm"
+	enum	LUT_Artillery	row 4 (moves 1, range 8, reload 10); "art_s.kfm"
+	enum	LUT_NativeArchers	row 5; "indian_archer.kfm"
+	enum	LUT_NativeScouts	row 7; "indian_scout.kfm"
+	enum	LUT_Officers	row 8; "land_battle_cpt_grd_s.kfm"
+	enum	eLandGroundLayer	u075 aa950: the textures it loads for layers 0..5
+ed370	func	?AddFeature@LandscapeManager@@QAEX_NMMMM@Z	LandscapeManager::AddFeature: u105 body: AL picks a 0x10-byte item into +0xac or a 0x24-byte one (x, y, z, radius) into +0xbc (m_features); u020 adds the town (radius 2000) and the native village (1000)	FUN_004ed370

@@ -1,0 +1,14 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0NiMatrix3@@QAE@XZ		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?CreateSinTable@@YAXXZ	95390	identical	1.000	19/19				
+?GetAxisAlignedDistance@@YAHIH@Z	953d0	open	0.153	54/77		+0x100		
+?GetDirectionFromVector@@YAHHH@Z	db150	match	0.248	64/81		~-0x1 ~-0x3 ~-0x7		
+?GetHeadingFromVector@@YAHHH@Z	db270	match	0.515	169/165				
+?MakeEulerRotation@@YA?AVNiMatrix3@@MMM@Z	dadc0	match	0.244	68/63		~+0x9		
+?SafeGetAxisAlignedDistance@@YAHHH@Z	db210	match	0.526	40/36				
+?SetCol@NiMatrix3@@QAEXIMMM@Z		unclaimed						
+?cos@@YAMM@Z		unclaimed						
+?sin@@YAMM@Z		unclaimed						
+_cosf		unclaimed						
+_sinf		unclaimed						

@@ -1,0 +1,18 @@
+# gog rvas that are function starts but that the Ghidra project has inside another function (Ghidra ran the function
+# on into the next one). tools/map/fnmap.py's Image adds these starts, the way it drops the ones in not_functions.tsv,
+# so the gate can find and compare their claims. Every one is a vtable slot (the slot is the proof), preceded by the
+# end of the function before it: its ret (c2 xx xx / c3) or the jump table of that function's switch.
+# rva	merged into	evidence
+a11d0	a11a0 std::length_error deleting destructor	the throw info at 3149a8 points at it; after a11a0's `pop esi; ret 4` (library code: a names row, gaps sweep)
+f1740	f1700 BufferedStream::BufferedStream	VirtualStream vtable 3104f4 slot 0; after the constructor's `pop edi; ret 4` (compiler-generated: a names row, gaps sweep)
+11a280	11a210 FTGALoader::GetBuffer	vtable 311ffc slot 5 (312010); after GetBuffer's tail `pop esi; jmp [edx+0xc]` (core lane)
+124770	124590 FInterfaceAccumulator::FinishAccumulating	vtable 312bf8 slot 16; after FinishAccumulating's `pop esi; pop ebx; ret` (fx lane)
+12dc10	12db30 AudioDriver::Close	AudioDriver vtable slot 6; after Close's switch jump table (audio lane)
+12de50	12dd30 AudioDriver::Play	AudioDriver vtable slot 15; after Play's switch jump table (audio lane)
+12e9d0	12e8d0 AudioDriver::SetPosition3D	AudioDriver vtable slots 29 and 31 (GetPosition3D, GetVelocity folded); after SetPosition3D's jump table (audio lane)
+12ec90	12ebc0 AudioDriver::SetOrientation	AudioDriver vtable slot 40; after SetOrientation's jump table (audio lane)
+12f340	12f2f0 AudioDriver::AllocVoice	AudioDriver vtable slot 44; after AllocVoice's jump table (audio lane)
+131730	1316b0 Sound2D::FadeOut	Sound2D vtable slot 15; after FadeOut's `pop esi; ret 0x10` (audio lane)
+1332a0	133260 Sound3D::SetPitch	Sound3D vtable slot 27; after SetPitch's `pop esi; ret 4` (audio lane)
+1335c0	133530 Sound3D::SetCone	Sound3D vtable slot 56; after SetCone's `pop esi; ret 0xc` (audio lane)
+133770	133760 Sound3D::HasFlags	Sound3D vtable slot 38; after HasFlags's `ret 4` (audio lane)

@@ -1,0 +1,57 @@
+be9c0	func	?DrawQuad@SceneModel@@QAEPAV1@HHHHHHHHHHHHHHHHHHHHIIII@Z	body: this in ECX; GetFreeInstance(true), Attach(100), the root's first NiTriStrips: colours / vertices / uvs of the four corners, bound, dirty 0xd	FUN_004be9c0
+bed70	func	?SetLightSet@SceneModel@@QAEXH@Z	body: flag 0x1000, +0x5c; each light of m_pLights SetSwitch by "setNN" in its or its parent's UserPropBuffer	FUN_004bed70
+beee0	func	?SetLitNode@SceneModel@@QAEXPAVNiNode@@@Z	body: this in ESI, node in EBX; flag 0x800, +0x58, AttachAffectedNode on each light	FUN_004beee0
+bef50	func	?ClearLitNode@SceneModel@@QAEXPAVNiNode@@@Z	body: this in EDI, node in EBX; +0x58 = 0, DetachAffectedNode on each light	FUN_004bef50
+befa0	func	?GetPartLayer@@YAHPAVNiAVObject@@@Z	body: object in EAX; "L:<digit>" in the UserPropBuffer, hull / rudder keep L:0	FUN_004befa0
+bf070	func	?MergeParts@SceneModel@@QAEXH@Z	body: this in ECX; RemoveAtAndFill from the other three part lists, AddFirstEmpty into the kept one; battle: 0 on a sinking hull	FUN_004bf070
+bf130	func	?SortParts@SceneModel@@QAEXPAVNiAVObject@@@Z	body: "sail*" geometry into +0x8c; billboards / geometry into m_parts[layer] ("%s is in layer %d")	FUN_004bf130
+bf320	func	?CollectLights@SceneModel@@QAEXPAVNiAVObject@@@Z	body: each node's effect list: NiLight into m_pLights (+0x88)	FUN_004bf320
+bf420	func	?GetHashSize@@YAII@Z	body: first prime of the table 3271d0 (3..251, 257) above the count (ECX); callers size NiTMaps	FUN_004bf420
+bf440	func	?MatchName@@YA_NPBD0@Z	body: name in EAX, pattern in EDI; file part, _stricmp / prefix _strnicmp + suffix _stricmp around '*'	FUN_004bf440
+bf530	func	?FindBaseTextureProperty@@YAPAVNiTexturingProperty@@PAVNiAVObject@@PBD@Z	body	FUN_004bf530
+bf5e0	func	?FindDecalTextureProperty@@YAPAVNiTexturingProperty@@PAVNiAVObject@@PBD@Z	body: decal count +0x40, map 6	FUN_004bf5e0
+bf690	func	?FindObject@@YAPAVNiAVObject@@PAV1@PBD1@Z	body	FUN_004bf690
+bf760	func	?ReplaceTexture@@YAXPAVNiAVObject@@PBD11@Z	body: base map and shader map 2	FUN_004bf760
+bf8c0	func	?SetPennantRotation@@YAXPAVNiAVObject@@ABVNiMatrix3@@@Z	body: "Dummy_pennant", rotate (9 dwords at +0x38)	FUN_004bf8c0
+bf940	func	?SetFlagPivotRotation@@YAXPAVNiAVObject@@ABVNiMatrix3@@@Z	body: "bone_flag_*_pivot"	FUN_004bf940
+bf9c0	func	?SetFlagNodeTexture@@YAXPAVNiAVObject@@PBDH@Z	body: object in EAX; "flag_*" property, name up to '_' + code + variant digit + ".dds"	FUN_004bf9c0
+bfaf0	func	?SetNationTexture@@YAXPAVNiAVObject@@PBD1@Z	body: object in ECX, pattern in EAX	FUN_004bfaf0
+bfbf0	func	?SetDecalNationTexture@@YAXPAVNiAVObject@@PBD1@Z	body: object in ECX, pattern in EAX; decal 0	FUN_004bfbf0
+bfce0	func	?ShowRopeGeometry@@YAXPAVNiAVObject@@_N@Z	body: "ship_rope*" geometry, flag bit 0	FUN_004bfce0
+bfdd0	func	?SetSailShape@@YAXPAVNiAVObject@@MM@Z	body: "saill*" geometry: MakeZRotation(turn), entries 11 / 22 * spread; not turned with |x| >= 100	FUN_004bfdd0
+bfef0	func	?SetSailDamageMaps@@YAXPAVNiGeometry@@I@Z	body: four shader maps (base, emblem, "ship_sail_damage%03d", "ship_sail_scorch%03d"), g_shaderChoices[0]->Attach	FUN_004bfef0
+c0120	func	?AttachHullShader@@YAXPAVNiAVObject@@_N@Z	body: g_shaderChoices[2] (ship hull) on geometry under a "ship_playercolor_*" node or with that base texture	FUN_004c0120
+c0240	func	?ShowSailDamage@@YAXPAVNiAVObject@@H@Z	body: "ship_sail_*" geometry: (damage / 5 + top 1 / gaff 2 / stay 3) / 4 to bfef0	FUN_004c0240
+c03c0	func	?ShowHullDamage@@YAXHPAVNiAVObject@@_N@Z	body: step in EAX; "ship_hull_damage%03d.dds" as decal 1 of the playercolor property, then c0120 when the third argument (SceneModel +0x4c) is set	FUN_004c03c0
+c0480	func	?SetQuadColours@@YAXPAVNiAVObject@@IIII@Z	body: object in EDI; NiTriStrips colours 1, 0, 2, 3, dirty 4	FUN_004c0480
+c0570	func	?GetAnimationLength@@YAMPAVNiObjectNET@@@Z	body: max of the controllers' hi key time (+0x1c? m_fHiKeyTime) over object, its 12 properties and children	FUN_004c0570
+c0680	func	?CopyGeometryData@@YAXPAVNiAVObject@@@Z	body: geometry: CreateDeepCopy of the model data, SetModelData (+0x74)	FUN_004c0680
+c0740	func	?SetLightsAffectedNode@@YAXPAVNiAVObject@@PAVNiNode@@M@Z	body: lights: DetachAllAffectedNodes, point light attenuations * scale / new scale, AttachAffectedNode	FUN_004c0740
+c0870	func	?SetUpdateCulled@SceneModel@@QAEX_N@Z	u083's name; flag 0x8000	FUN_004c0870
+c08b0	func	?SetLocalParticles@SceneModel@@QAEXPAVNiAVObject@@@Z	body: NiParticleSystem +0xcc (m_bWorldSpace) = 0	FUN_004c08b0
+c0940	func	?SetLocalParticles@SceneModel@@QAEXXZ	body: flag 0x4000, low-detail, c08b0 on the root; was SetUnk4000	FUN_004c0940
+c0980	func	?SetZBuffer@SceneModel@@QAEX_N0@Z	u083's name; this in EDI	FUN_004c0980
+c0a40	func	?ResetParticles@SceneModel@@QAEXPAVNiAVObject@@@Z	body: flag 2; NiParticleSystemController +0x88 (m_bReset) = 1 on the controllers, recursively	FUN_004c0a40
+c0b10	func	?PlayEffectAtNode@@YAXPAVSceneModel@@PBD0HHH@Z	u011's name; model in EAX, name in ECX, effect in EBX	FUN_004c0b10
+c0be0	func	?AttachEffectToNode@@YAXPAVSceneModel@@PBD0HHH@Z	body: model in EAX, name in ECX, effect in EDX; AddTimedEffect attached to the node	FUN_004c0be0
+c0c60	func	?RebindAnimations@SceneModel@@QAEXXZ	body: each animation with targets: delete the target array, FindTargets	FUN_004c0c60
+c0cf0	func	?AttachNifAtNode@@YA_NPAVSceneModel@@PBD1_N@Z	body: path in EDI; LoadNif, c0d40	FUN_004c0cf0
+c0d40	func	?AttachAtNode@@YA_NPAVNiAVObject@@PAVSceneModel@@0_N@Z	body: node in EAX; c0e60 when replacing, AttachChild, slow-machine strip, FindShadowCasters, SetUpTrail, c0c60	FUN_004c0d40
+c0e60	func	?EmptyNode@SceneModel@@QAEXPAVNiNode@@@Z	body: this in ECX; DetachChildAt from the last, timed effects / trail / shadows off, recursively	FUN_004c0e60
+c1000	func	?GetNodePosition@@YA?AVNiPoint3@@PAVSceneModel@@PBD@Z	body: model in ESI, result in EBX; Sleep(10) until loaded, world translate or ZERO	FUN_004c1000
+c1080	func	?AttachEffectToDummies@@YAXPAVSceneModel@@PBD0HH@Z	body: effect in EBX; "dummy_%s_%02d" from 01	FUN_004c1080
+c1150	func	?RemoveEffectFromDummies@@YAXPAVSceneModel@@PBD0@Z	body: effect in EAX; RemoveTimedEffectsOfModel	FUN_004c1150
+c1210	func	?FindDummyEffect@@YAPAUTimedEffect@@PBDHPAVSceneModel@@1@Z	body: name in EAX, index in ECX, effect in EDX	FUN_004c1210
+c12a0	func	?SetDummyEffectsState@@YAXPAVSceneModel@@PBD0H@Z	body: name in EBX; FindTimedEffect, QueueTimedEffectState(state, -1)	FUN_004c12a0
+c1360	func	?SetCollisionBox@@YAXPAVSceneModel@@_N1PAVNiPoint3@@PBV2@@Z	body: extents in EAX, centre in EBX; NiBoxBV, NiCollisionData USE_ABV, c1480 when asked	FUN_004c1360
+3271d0	data	s_hashSizes	bf420: the primes 3 .. 251, then 257	
+4c	field	SceneModel::m_bHullShader	c03c0 attaches the hull shader again when set; false for ship type 0 (SetHullShader, was SetUnk4c bcd00)	m_bUnk4c
+8c	field	SceneModel::m_pSails	bf130: the "sail*" geometry; given to the advanced lighting with cotton sails	m_pReflective
+bcd00	func	?SetHullShader@SceneModel@@QAEX_N@Z	the field it sets	SetUnk4c
+327854	data	?m_RTTI@NiTriStrips@@2VNiRTTI@@B	engine: the RTTI DynamicCast / the inline kind test take for the quad (be9c0, c0480)	NiTriStrips_RTTI
+3278a0	data	?m_RTTI@NiBillboardNode@@2VNiRTTI@@B	engine: bf130's kind test	NiBillboardNode_RTTI
+3278b0	data	?m_RTTI@NiPointLight@@2VNiRTTI@@B	engine: c0740's kind test	NiPointLight_RTTI
+328b20	data	?m_RTTI@NiParticleSystemController@@2VNiRTTI@@B	engine: c0a40's kind test	NiParticleSystemController_RTTI
+328b90	data	?m_RTTI@NiParticleSystem@@2VNiRTTI@@B	engine: c08b0's kind test	NiParticleSystem_RTTI
+189b60	func	??0NiBoxBV@@QAE@ABVNiPoint3@@0000@Z	engine: c1360 (extent, centre ZERO, UNIT_X / Y / Z)	NiBoxBV::NiBoxBV
+18edf0	func	??0NiCollisionData@@QAE@PAVNiAVObject@@@Z	engine: c1360	NiCollisionData::NiCollisionData

@@ -1,0 +1,8 @@
+# Written by fetch_apitrace.py --latest. The render oracle (tools/render_oracle) uses these builds.
+tag = "14.0"
+win32_url = "https://github.com/apitrace/apitrace/releases/download/14.0/apitrace-14.0-win32.7z"
+win32_archive_sha256 = "3f2548621ea25a714198ac367f429f6c6f095f04fbeb2a610e534131ed8febbe"
+win32_d3d9_sha256 = "fdb77d7b79418034a56310ad73035821928cdf12eff34a130f1bc315b5ea00cd"
+win64_url = "https://github.com/apitrace/apitrace/releases/download/14.0/apitrace-14.0-win64.7z"
+win64_archive_sha256 = "32c702683770ba00b06a12a95fe1afdd7d7353cf519adf2073e6433f78147dc3"
+win64_d3d9_sha256 = "d1c6aa712875f251a2b00fcca8c3939167dcd99e26cf7eb9ab0dd0d5c5393f73"

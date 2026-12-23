@@ -1,0 +1,33 @@
+d94f0	func	??0SkyDome@@QAE@PAVNiCamera@@PBDM_NM@Z	body: SkyBox part (100ce0), far plane 100000, cloud node and its point light, CreateClouds; u015 news 0x28 for g_pSkyDome	??0UnkSkyDome@@QAE@PAVNiCamera@@PBDMDI@Z
+d9630	func	??1SkyDome@@QAE@XZ	body: detaches the light's affected node, releases both, ~SkyBox (100ea0)	??1UnkSkyDome@@QAE@XZ
+d96a0	func	?SetModel@SkyDome@@QAEXPBDM@Z	body: clouds off the root, SkyBox::SetModel (100f70), clouds back on; the duel and the career replays pass skydome_*.nif	FUN_004d96a0
+d9730	func	?Render@SkyDome@@QAEXXZ	body: SkyBox::Render's body with the frustum's far plane replaced by +0x18; called by the world render d1240	FUN_004d9730
+d9850	func	?CreateClouds@SkyDome@@AAEXXZ	strings: domecloud1..5.nif; a node per cloud, named "%5d" of -(rand() % 1500), turned about z by 10..14 degree steps to 360	FUN_004d9850
+d9af0	func	?MoveClouds@SkyDome@@QAEXM@Z	body: accumulates time at +0x24, past 1/30 turns each cloud about z by atof(name) * 0.001 * time degrees	FUN_004d9af0
+d9bf0	func	??0SpyGlass@@QAE@V?$NiPointer@VNiCamera@@@@@Z	strings (da1e0): "SpyGlass.nif", "Rendered", "Stencil"; SailingRender's telescope; u015 news 0x5c for g_pSpyGlass	??0UnkSkyObject@@QAE@V?$NiPointer@VNiCamera@@@@@Z
+d9c80	func	??1SpyGlass@@QAE@XZ	body: detaches and deletes the model, releases the smart pointers	??1UnkSkyObject@@QAE@XZ
+d9d40	func	?PlaceCamera@SpyGlass@@QAEXHHHHHHH@Z	body: position, three headings (Y, Z, X rotations after a static base matrix), fov as a heading to SetCameraFov; sailing/SailingRender's name	FUN_004d9d40
+d9f50	func	?Show@SpyGlass@@QAEXHHHH@Z	body: screen position relative to the centre into +0x14 / +0x1c, +0x10 = 1, size +0x20, depth +0x18	FUN_004d9f50
+d9f90	func	?Render@SpyGlass@@QAEXXZ	body: render target the lens texture; the viewed model or the world (d1240 with the glass's camera as g_spCamera); then draws the glass (bbc10)	FUN_004d9f90
+da1e0	func	?CreateModel@SpyGlass@@AAEXXZ	body: loads SpyGlass.nif under the interface root; stencil test on "Rendered", stencil write / no colour / no depth on "Stencil"	FUN_004da1e0
+da6a0	func	?CreateTexture@SpyGlass@@AAEXXZ	body: 256 x 256 NiRenderedTexture (evicts managed resources and retries), base texture of "Rendered"	FUN_004da6a0
+da810	func	?ClearLensTexture@SpyGlass@@AAEXXZ	body: the lens's base map loses its texture, the rendered texture is released	FUN_004da810
+da940	func	?SetCamera@SpyGlass@@AAEXV?$NiPointer@VNiCamera@@@@@Z	body: keeps the view camera, new GameCamera(45) with the renderer and the view camera's frustum	FUN_004da940
+daa10	func	?SetViewedModel@SpyGlass@@QAEXPAVSceneModel@@HHHH@Z	body: clones the model when it changes, keeps three headings and a size, sets the pending flag; u018's message box shows a ship in the glass	FUN_004daa10
+daa70	func	?RenderViewedModel@SpyGlass@@AAEXXZ	body: white point light at the camera on the copy, turned / scaled, drawn with the glass's camera, pending flag cleared	FUN_004daa70
+dadc0	func	?MakeEulerRotation@@YA?AVNiMatrix3@@MMM@Z	u010's row; moved to core/Angles	MakeEulerRotation
+dad10	func	?ShowNumberedNodes@@YAXPAVNiAVObject@@PBDIHH@Z	u054's row; written in render/SceneGraph	ShowNumberedNodes
+db150	func	?GetDirectionFromVector@@YAHHH@Z	database name; body: eighths of a turn; written in core/Angles	GetDirectionFromVector
+db210	func	?SafeGetAxisAlignedDistance@@YAHHH@Z	database name; written in core/Angles	SafeGetAxisAlignedDistance
+db270	func	?GetHeadingFromVector@@YAHHH@Z	database name; written in core/Angles	GetHeadingFromVector
+d9bc0	func	??_GNiPointLight@@UAEPAXI@Z	engine: NiPointLight's scalar deleting destructor (also in the NiDirectionalLight / NiAmbientLight vtables: ICF); emitted for the inline NiPointLight constructor	FUN_004d9bc0
+d9be0	func	?GetRTTI@NiPointLight@@UBEPBVNiRTTI@@XZ	engine: returns NiPointLight::m_RTTI (3278b0)	FUN_004d9be0
+dafc0	func	?UpdateWorldRotate@NiAVObject@@AAEXXZ	engine: the rotation product of NiAVObject::UpdateWorldData (db0a0), register calling convention; name ours	FUN_004dafc0
+db0a0	func	?UpdateWorldData@NiAVObject@@MAEXXZ	engine: NiAVObject::UpdateWorldData (docs/engine_changes.md, change 2)	FUN_004db0a0
+4c9de8	data	g_pSpyGlass	the SpyGlass d9bf0 builds	g_pUnkSkyObject
+4c9dec	data	g_pSkyDome	the SkyDome d94f0 builds	g_pUnkSkyDome
+4c6cb0	data	g_sinTable	body (95390): 256 ints, 65535 * sin(i * pi / 510)	g_sinTable
+3179f4	data	?ms_kDefaultPrefs@NiRenderedTexture@@1VFormatPrefs@NiTexture@@A	engine: NiRenderedTexture::Create's default argument	DAT_007179f4
+4ed89c	data	?s_baseRotation@?1??PlaceCamera@SpyGlass@@QAEXHHHHHHH@Z@4VNiMatrix3@@A	body: PlaceCamera's local static (UNIT_Y, UNIT_Z, UNIT_X)	DAT_008ed89c
+4ed8c0	data	?$S1@?1??PlaceCamera@SpyGlass@@QAEXHHHHHHH@Z@4IA	body: its guard	DAT_008ed8c0
+282e0	func	?DetachProperty@NiAVObject@@QAEXPAVNiProperty@@@Z	engine: NiAVObject::DetachProperty (inline in NiAVObject.inl) emitted out of line (u015's reading)	FUN_004282e0

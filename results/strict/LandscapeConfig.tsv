@@ -1,0 +1,25 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0LandscapeManager@@QAE@MMMMMMM@Z	e65a0	match	float			low	counts ours/original: -1000000 3/1
+??0LandscapeManager@@QAE@MMMMMMM@Z	e65a0	match	vtable	?$NiTMap@EPAV?$BasicString@D@@ ?$NiTMapBase@V?$DFALL@PAV?$BasicString@D@@@@EPAV?$BasicString@D@@ ?$NiTPointerList@PAULandscapeFeature@@ ?$NiTPointerList@PAULandscapeFlatSpot@@	PTR_FUN_0070fd00 PTR_FUN_0070fd0c PTR_FUN_0070fd28 PTR_FUN_0070fdc4	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1LandscapeManager@@QAE@XZ	e6770	open	vtable	?$NiTListBase@V?$NiTPointerAllocator@I@@PAULandscapeFeature@@ ?$NiTListBase@V?$NiTPointerAllocator@I@@PAULandscapeFlatSpot@@ ?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiAVObject@@@@ ?$NiTMap@EPAV?$BasicString@D@@ ?$NiTMapBase@V?$DFALL@PAV?$BasicString@D@@@@EPAV?$BasicString@D@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAULandscapeFeature@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAULandscapeFlatSpot@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiAVObject@@@@	PTR_FUN_0070fcf4 PTR_FUN_0070fd00 PTR_FUN_0070fd0c PTR_FUN_0070fd28 PTR_FUN_0070fdc4 PTR_FUN_0070fe20	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1LandscapeManager@@QAE@XZ	e6770	open	small			low	0 21/12 (comparedx9,storedx12 | comparedx5,storedx7)
+?AddFeature@LandscapeManager@@QAEX_NMMMM@Z	ed370	match	small			low	0 15/14 (storedx15 | storedx14)
+?DeleteFeatures@LandscapeManager@@QAEXXZ	e8560	inlined	small			low	-0(storedx3): via FUN_00522010
+?DeleteFlatSpots@LandscapeManager@@QAEXXZ	e8500	inlined	small			low	-0(storedx3): via FUN_00522010
+?LoadLandscape@LandscapeManager@@QAEXXZ	e6ac0	match	vtable		PTR_FUN_007108ac	low	also stored by FUN_004f8f50
+?LoadLandscape@LandscapeManager@@QAEXXZ	e6ac0	match	vtable	?$NiTArray@PAUIniGroup@@ FadingFixedFunctionRenderMode FadingShaderRenderMode	PTR_FUN_0070fe58 PTR_FUN_0070fe90	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?LoadLandscape@LandscapeManager@@QAEXXZ	e6ac0	match	small			low	0 18/17 (comparedx10,pushedx5,storedx3 | comparedx9,pushedx5,storedx3)
+?LoadLandscapeGlobals@LandscapeManager@@QAEXPAUIniFile@@@Z	e80c0	match	order	OutputRemarksF2 FUN_004ee1c0 FUN_004ee100 FUN_004e93b0	FUN_004ee1c0 FUN_004ee100 FUN_004e93b0 OutputRemarksF2	low	same callees, another order from call 21
+?PrepareTerrains@LandscapeManager@@QAEX_N@Z	ed490	open	float			low	counts ours/original: 500 2/1
+?PrepareTerrains@LandscapeManager@@QAEX_N@Z	ed490	open	small			low	0 15/11 (comparedx4,pushed,storedx10 | regarg,storedx10)
+?ProbeLand@LandscapeManager@@QAEEHHH@Z	e7060	open	string			low	-"Context expected, but not found for 0x%x": via FUN_005196c0; -"Querying non-existant context (context=0x%x).": via FUN_005196c0
+?ProbeLand@LandscapeManager@@QAEEHHH@Z	e7060	open	float			low	counts ours/original: 1 3/5
+?ProbeLand@LandscapeManager@@QAEEHHH@Z	e7060	open	small			low	0 2/1 (compared,pushed | compared); -2(regargx2): via FUN_005196c0
+?ProbeLand@LandscapeManager@@QAEEHHH@Z	e7060	open	args			low	constant on one side only: FUN_00512f70#0 ours(*, 0) orig(*)
+?RestoreNavTextures@LandscapeManager@@QAEXXZ	e8ea0	inlined+	small			low	0 6/2 (comparedx2,storedx4 | compared,stored)
+?UpdateStreaming@LandscapeManager@@QAEXHH@Z	e7950	match	small			low	0 4/5 (pushed,storedx3 | compared,pushed,storedx3)
+?UpdateStreaming@LandscapeManager@@QAEXHH@Z	e7950	match	args			low	constant on one side only: FUN_004ee310#0 ours(0) orig(); ind#0 ours(0x3e8, *, *, *) orig(0x3e8, 0, *, *, *, *)
+?UseLBTextures@LandscapeManager@@QAEXXZ	e8860	inlined	small			low	0 4/3 (comparedx2,storedx2 | compared,storedx2)
+?UseLPTextures@LandscapeManager@@QAEXXZ	e8b60	open	small			low	0 12/13 (compared,storedx11 | comparedx2,storedx11)
+?UseNavTextures@LandscapeManager@@QAEXXZ	e8a10	inlined+	float		1	low	1.0 folded away on one side
+?UseNavTextures@LandscapeManager@@QAEXXZ	e8a10	inlined+	small			low	-0(compared,stored): via FUN_004e8ea0; 1 1/3 (stored | storedx3); -10(stored): via FUN_004e8ea0

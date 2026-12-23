@@ -1,0 +1,28 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0FxListBox@@QAE@XZ	102840	match	vtable	?$NiTArray@PAVFxText@@	PTR_FUN_00710f60	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0FxRadioButton@@QAE@XZ	1029b0	match	vtable	?$NiTPointerList@PAVFxRadioButton@@	PTR_FUN_00710f70	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_GFxListBox@@UAEPAXI@Z	1028e0	match	vtable	?$NiTArray@PAVFxText@@	PTR_FUN_00710f60	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?AddItem@FxListBox@@QAEHPBDHPBVNiColorA@@@Z	121e70	open	float	4294967296		medium	an unsigned to float conversion on one side only: check the signedness of the operand
+?AddItem@FxListBox@@QAEHPBDHPBVNiColorA@@@Z	121e70	open	float			low	+-0.1: ours inlines FUN_00522960
+?AppendChar@FxEditBox@@QAEXD@Z	1213f0	match	order	FUN_00521620 FUN_005142c0 FUN_00521840 string_setLength	FUN_005142c0 FUN_00521840 string_setLength memmove	low	same callees, another order from call 0
+?AttachWidget@FxListBox@@UAEXPAVFxWidget@@@Z	122730	open	small			low	0 2/1 (pushedx2 | pushed); -1(storedx2): via FUN_00507520
+?Backspace@FxEditBox@@QAEXXZ	1214d0	open	small	2(compared)		medium	
+?Backspace@FxEditBox@@QAEXXZ	1214d0	open	small			low	1 1/2 (pushed | compared,regarg)
+?Backspace@FxEditBox@@QAEXXZ	1214d0	open	order	FUN_005217f0 FUN_00412cb0 FUN_004f1d50 FUN_00521620	FUN_00412cb0 FUN_004f1d50 FUN_00521620 FUN_00521840	low	same callees, another order from call 0
+?DeleteChar@FxEditBox@@QAEXXZ	121570	open	small	2(compared)		medium	
+?DeleteChar@FxEditBox@@QAEXXZ	121570	open	small			low	1 1/2 (pushed | compared,regarg)
+?DeleteChar@FxEditBox@@QAEXXZ	121570	open	order	FUN_005217f0 string_setS2 FUN_004f1d50 FUN_00521620	string_setS2 FUN_004f1d50 FUN_00521620 FUN_00521840	low	same callees, another order from call 0
+?GetNextLinePosition@FxListBox@@QBE?AVNiPoint3@@XZ	122960	match	float	4294967296		medium	an unsigned to float conversion on one side only: check the signedness of the operand
+?InsertChar@FxEditBox@@QAEXD@Z	121340	open	order	FUN_00521620 FUN_005213f0 string_setS2 FUN_004f1e40	FUN_005213f0 string_setS2 FUN_004f1e40 FUN_00521620	low	same callees, another order from call 0
+?IsScrollable@FxListBox@@QBE_NXZ	122890	match	float	4294967296		medium	an unsigned to float conversion on one side only: check the signedness of the operand
+?Layout@FxListBox@@QAEXXZ	1229d0	match	small		1(regarg)	medium	
+?LoadBinary@FxListBox@@UAEXAAVNiStream@@@Z	122af0	match	small		0(compared)	medium	
+?OnEvent@FxListBox@@UAE_NPAVFxWidget@@HHH@Z	122640	open	small	3(compared)		medium	
+?OnEvent@FxListBox@@UAE_NPAVFxWidget@@HHH@Z	122640	open	small			low	1 1/2 (regarg | regargx2)
+?OnEvent@FxRadioButton@@UAE_NPAVFxWidget@@HHH@Z	121220	match	small			low	+1(regarg): ours inlines FUN_00521040
+?OnKey@FxEditBox@@UAE_NH_N@Z	121b30	match	small			low	0 2/1 (pushedx2 | regarg)
+?RemoveAll@FxListBox@@QAEXXZ	122010	inlined+	small			low	0 4/1 (comparedx3,stored | compared); -1(pushed,storedx2): via FUN_00503730
+?ScrollDown@FxListBox@@QAEXH@Z	122240	match	float	4294967296		medium	an unsigned to float conversion on one side only: check the signedness of the operand
+?ScrollUp@FxListBox@@QAEXH@Z	122190	match	float	4294967296		medium	an unsigned to float conversion on one side only: check the signedness of the operand
+?ShiftDigit@FxEditBox@@SADD@Z	1219c0	open	small		48(compared) 49(compared) 50(compared) 51(compared) 52(compared) 53(compared) 54(compared) 55(compared) 56(compared) 57(compared)	medium	
+?ShiftPunctuation@FxEditBox@@SADD@Z	121960	open	small		32(compared) 39(compared) 44(compared) 45(compared) 46(compared) 47(compared) 59(compared) 61(compared) 91(compared) 92(compared) 93(compared)	medium	

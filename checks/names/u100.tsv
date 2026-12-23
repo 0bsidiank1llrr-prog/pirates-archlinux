@@ -1,0 +1,38 @@
+e08d0	func	OutputPirateGraphicsRemarksF	remark wrapper for the PiratesGraphics group (level in EAX, then format, varargs)	OutputPirateGraphicsRemarksF
+e0910	func	?Load@WakeFunction@@QAE_NPBDMM@Z	body: ReadImageFile, "Could not load wake function image", "Expecting 8BPP function image"	FUN_004e0910
+e09b0	func	?SampleNearest@WakeFunction@@QBEMM@Z	body: rounds (width - 1) * t to the nearest pixel of row 0	FUN_004e09b0
+e0a80	func	?Sample@WakeFunction@@QBEMM@Z	body: lerp between the two pixels around (width - 1) * t	FUN_004e0a80
+e0b60	func	?LoadWakeSettings@@YA_NPBD@Z	body: ini group WAKE, "Error loading wake .ini file!"	FUN_004e0b60
+e0d10	func	?DestroyShipWakes@@YAXXZ	body: deletes every g_shipWakes entry	FUN_004e0d10
+e0d40	func	?ShutdownWakes@@YAXXZ	body: DestroyShipWakes, then releases both function images	FUN_004e0d40
+e0d80	func	??0ShipWake@@QAE@PAVNiAVObject@@M@Z	body: builds the strip on the ship's Dummy_Wake node; caller: new 0x36c	FUN_004e0d80
+e1470	func	??1ShipWake@@QAE@XZ	body: detaches the strip; callers: followed by operator delete	FUN_004e1470
+e1510	func	?Update@ShipWake@@QAEXPAVNiAVObject@@M_N@Z	body: adds points, rebuilds vertices, colours and uvs	FUN_004e1510
+e0d80	type	ShipWake	0x36c bytes (operator new in battle/BattleReset), g_shipWakes
+e0d80	type	WakePoint	0x1c-byte element of ShipWake's 30-point ring
+e0910	type	WakeFunction	12 bytes: NiPixelDataPtr, scale, offset; strings say "wake function image"
+32648c	data	g_pirateGraphicsRemarkGroup	points at "PiratesGraphics"; passed to OutputRemarksVF	PTR_s_PiratesGraphics_0072648c
+326490	data	g_wakeCreateTime	ini key WakeCreateTime	FLOAT_00726490
+326494	data	g_wakeDestroyTime	ini key WakeDestroyTime	DAT_00726494
+326498	data	g_wakeTextureScaling	ini key WakeTextureScaling	FLOAT_00726498
+32649c	data	g_wakeCreateDistance	ini key WakeCreateDistance	FLOAT_0072649c
+3264a0	data	g_wakeMaximumWidth	ini key WakeMaximumWidth	DAT_007264a0
+4ca120	data	g_wakeTexture	ini key WakeTexture; size 512 is a guess (next item at 4ca338)	DAT_008ca120
+4cac5c	data	g_bRenderWaypointLines	ini key RenderWaypointLines (WAKE group); no reader found in the prepared units	DAT_008cac5c
+4ea04c	data	g_wakeFunctions	two 12-byte WakeFunction, keys WakeSpreadFunc / WakeAlphaFunc	DAT_008ea04c
+327308	data	s_wakeFunctionKeys	{"WakeSpreadFunc", "WakeAlphaFunc"}	PTR_s_WakeSpreadFunc_00727308
+4e9fe8	data	g_spSceneRoot	smart pointer set in InitEngine; nodes are attached to it all over the game (u015 called it g_pSceneRoot)	INT_008e9fe8
+4e9fe8	data	?g_spSceneRoot@@3V?$NiPointer@VNiNode@@@@A	decorated name of the above	INT_008e9fe8
+31779c	data	?WHITE@NiColorA@@2V1@B	engine: (1, 1, 1, 1)	INT_0071779c
+327430	data	?ZERO@NiPoint3@@2V1@B	engine: (0, 0, 0)	FLOAT_00727430
+317a84	data	?ms_pfnMessageBox@NiMessageBox@@1P6AIPBD0PAX@ZA	engine: the message box function pointer	PTR_DefaultMessageBox_00717a84
+284c0	func	??8NiPoint3@@QBE_NABV0@@Z	engine: NiPoint3::operator==, out of line (Ghidra: D3DXVECTOR3::operator==)	NiPoint3::??8D3DXVECTOR3@@QBEHABU0@@Z
+14aad0	func	?GetImageConverter@NiImageConverter@@SAPAV1@XZ	engine: NiImageConverter::GetImageConverter	FUN_0054aad0
+1426d0	func	??0Map@NiTexturingProperty@@QAE@XZ	engine	NiTexturingProperty::Map::Map
+142a40	func	??0NiTexturingProperty@@QAE@PBD@Z	engine	NiTexturingProperty::NiTexturingProperty
+140c50	func	??0NiObjectNET@@IAE@XZ	engine	NiObjectNET::NiObjectNET
+1473e0	func	??0NiTriStrips@@QAE@GPAVNiPoint3@@0PAVNiColorA@@PAVNiPoint2@@GW4DataFlags@NiGeometryData@@GGPAG4@Z	engine	NiTriStrips::NiTriStrips
+134130	func	?UpdateProperties@NiAVObject@@QAEXXZ	engine: NiAVObject::UpdateProperties (u135's range)	FUN_00534130
+134350	func	?UpdateEffects@NiAVObject@@QAEXXZ	engine: NiAVObject::UpdateEffects (u135's range)	FUN_00534350
+f8f50	func	??1IniFile@@QAE@XZ	core/IniFile.h's destructor (core/Remarks claims it as IniFile_Destroy)	FUN_004f8f50
+114ae0	func	?IntersectSegments2D@@YA_NVNiPoint2@@000PAV1@@Z	body: 2D segment intersection, point out in ECX; only caller ShipWake::Update	FUN_00514ae0

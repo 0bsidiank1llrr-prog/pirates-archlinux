@@ -1,0 +1,3 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0FxPane@@QAE@PBD0MMMMPAVFxWidget@@@Z	1233d0	match	small			low	0 19/22 (comparedx4,pushedx3,storedx12 | comparedx4,pushedx2,storedx16)
+??0FxPane@@QAE@PBD0MMMMPAVFxWidget@@@Z	1233d0	match	args			low	constant on one side only: LoadTexture#0 ours(*, 0) orig()

@@ -1,0 +1,141 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiRect@M@@QAE@MMMM@Z		unclaimed						
+??0?$NiTArray@PAVFxText@@@@QAE@II@Z		unclaimed						
+??0?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFxRadioButton@@@@IAE@XZ		unclaimed						
+??0?$NiTPointerList@PAVFxRadioButton@@@@QAE@XZ		unclaimed						
+??0?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxRadioButton@@@@QAE@XZ		unclaimed						
+??0FxCheckBox@@IAE@XZ		unclaimed						
+??0FxEditBox@@QAE@XZ	1212a0	open	0.857	22/20			-g_emptyStr +?g_emptyStringBlock+8	
+??0FxListBox@@QAE@XZ	102840	match	0.912	35/33				
+??0FxRadioButton@@QAE@XZ	1029b0	match	0.882	18/16				
+??0NiColorA@@QAE@MMMM@Z		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiTArray@PAVFxText@@@@UAE@XZ		unclaimed						
+??1?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFxRadioButton@@@@MAE@XZ		unclaimed						
+??1?$NiTPointerList@PAVFxRadioButton@@@@UAE@XZ		unclaimed						
+??1?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxRadioButton@@@@UAE@XZ		unclaimed						
+??1FxCheckBox@@UAE@XZ		unclaimed						
+??1FxEditBox@@UAE@XZ		unclaimed						
+??1FxListBox@@UAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAVFxText@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFxRadioButton@@@@MAEPAXI@Z		unclaimed						
+??_G?$NiTPointerList@PAVFxRadioButton@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxRadioButton@@@@UAEPAXI@Z		unclaimed						
+??_GFxCheckBox@@UAEPAXI@Z		unclaimed						
+??_GFxEditBox@@UAEPAXI@Z	1212f0	identical	1.000	22/22			-g_emptysStr -g_emptyStr +?g_emptyStringBlock +?g_emptyStringBlock+8	
+??_GFxListBox@@UAEPAXI@Z	1028e0	match	0.974	19/20				
+??_GFxRadioButton@@UAEPAXI@Z	102a00	identical	1.000	16/16	-FUN_00502a90 +FUN_004fc070			
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Add@?$NiTArray@PAVFxText@@@@QAEIABQAVFxText@@@Z		unclaimed						
+?AddFirstEmpty@?$NiTArray@PAVFxText@@@@QAEIABQAVFxText@@@Z		unclaimed						
+?AddItem@FxListBox@@QAEHPBDHPBVNiColorA@@@Z	121e70	open	0.297	95/134	-FUN_00503730 -FUN_00522960 -ftol2 +UpdateScrollbar	+0xbdcccccd ~-0xfe ~-0x5		unexplained: +UpdateScrollbar -ftol2
+?AddNodeTail@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFxRadioButton@@@@IAEXPAV?$NiTListItem@PAVFxRadioButton@@@@@Z		unclaimed						
+?AddTail@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxRadioButton@@@@QAEXABQAVFxRadioButton@@@Z		unclaimed						
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?Allocate@?$NiTPointerAllocator@I@@QAEPAXXZ		unclaimed						
+?Append@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?AppendChar@FxEditBox@@QAEXD@Z	1213f0	match	0.119	62/73		~+0x4		
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?AttachWidget@FxListBox@@UAEXPAVFxWidget@@@Z	122730	open	0.416	52/102	-FUN_004b9720 +FUN_00507520 +UpdateScrollbar	~-0xfe ~-0x5		
+?AttachWidget@FxWidget@@UAEXPAV1@@Z		unclaimed						
+?Backspace@FxEditBox@@QAEXXZ	1214d0	open	0.360	56/55		+0xfffffff8 ~+0x2	-g_emptysStr +?g_emptyStringBlock	
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?Clear@FxEditBox@@QAEXXZ	1217f0	match	0.703	19/18				
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?CreateFreeMem@?$NiTAbstractPoolAllocator@I@@SAXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DeleteChar@FxEditBox@@QAEXXZ	121570	open	0.504	62/61		+0xfffffff8 ~+0x2	-g_emptysStr +?g_emptyStringBlock	
+?DeleteItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxRadioButton@@@@MAEXPAV?$NiTListItem@PAVFxRadioButton@@@@@Z		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?GetAt@?$NiTArray@PAVFxText@@@@QBEABQAVFxText@@I@Z		unclaimed						
+?GetAt@?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@QBE_NGAAPAUFontGlyph@@@Z		unclaimed						
+?GetEffectiveSize@?$NiTArray@PAVFxText@@@@QBEIXZ		unclaimed						
+?GetGlyph@FFont@@QAEPAUFontGlyph@@D@Z		unclaimed						
+?GetHeadPos@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFxRadioButton@@@@QBEPAXXZ		unclaimed						
+?GetItemText@FxListBox@@QBEHHPAD@Z	122ab0	match	0.667	25/23		~-0x4 ~+0x8		
+?GetNext@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxRadioButton@@@@QBEABQAVFxRadioButton@@AAPAX@Z		unclaimed						
+?GetNextLinePosition@FxListBox@@QBE?AVNiPoint3@@XZ	122960	match	0.083	20/28		~+0x4		
+?GetRTTI@FxCheckBox@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@FxEditBox@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@FxListBox@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@FxRadioButton@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetScreenPosition@FxWidget@@QBE?AVNiPoint3@@XZ		unclaimed						
+?GetSize@?$NiTArray@PAVFxText@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFxRadioButton@@@@QBEIXZ		unclaimed						
+?GetTextLength@FxEditBox@@QBEHXZ		unclaimed						
+?GetVisibleLineCount@FxListBox@@QBEHXZ	1228d0	match	0.125	6/10				
+?GetWorldTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?InsertChar@FxEditBox@@QAEXD@Z	121340	open	0.364	63/58		+0xfffffff8 ~+0x4	-g_emptysStr +?g_emptyStringBlock	
+?IsAlnumChar@@YA_NH@Z		unclaimed						
+?IsDigitChar@@YA_NH@Z		unclaimed						
+?IsExactKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?IsExactKindOf@NiObject@@SA_NPBVNiRTTI@@PBV1@@Z		unclaimed						
+?IsLineVisible@FxListBox@@QBE_NVNiPoint3@@@Z	122900	match	0.364	19/25		~-0x5		
+?IsPrintable@FxEditBox@@QBE_ND@Z	121a10	inlined+	0.375	20/12	-FUN_0050b1a0 +FUN_0050b150	~+0x0 ~+0x4		ours inlines FUN_0050b1a0: FUN_0050b150; ins 20/12, expected -16
+?IsScrollable@FxListBox@@QBE_NXZ	122890	match	0.444	23/22		~-0x5 ~+0x41		
+?Istr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed						
+?KeyToChar@FxEditBox@@SADH_N@Z	121a70	match	0.537	66/68		~-0x4		
+?Layout@FxListBox@@QAEXXZ	1229d0	match	0.409	68/64				
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?LinkObject@FxEditBox@@UAEXAAVNiStream@@@Z	121e00	inlined+	0.914	37/33	-FUN_0053bf20 +FUN_00503c60			via FUN_00503c60: FUN_0053bf20; ins 37/33, expected +18
+?LinkObject@FxListBox@@UAEXAAVNiStream@@@Z	122d80	open	0.806	73/71	-struct2_resize -FUN_0053bf20 +FUN_00503c60 +SetSize			unexplained: +SetSize -struct2_resize
+?LinkObject@FxRadioButton@@UAEXAAVNiStream@@@Z	1211b0	identical	1.000	42/42	-FUN_0053bf20 +FUN_00503c60			
+?LoadBinary@FxEditBox@@UAEXAAVNiStream@@@Z	121c10	match	0.776	75/77				
+?LoadBinary@FxListBox@@UAEXAAVNiStream@@@Z	122af0	match	0.716	98/103		~+0x0		
+?LoadBinary@FxRadioButton@@UAEXAAVNiStream@@@Z	1210e0	identical	1.000	34/34				
+?Lock@NiCriticalSection@@QAEXXZ		unclaimed						
+?NewItem@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVFxRadioButton@@@@MAEPAV?$NiTListItem@PAVFxRadioButton@@@@XZ		unclaimed						
+?NiAbs@@YAMM@Z		unclaimed						
+?OnAdded@FxWidget@@UAEXXZ		unclaimed						
+?OnEvent@FxListBox@@UAE_NPAVFxWidget@@HHH@Z	122640	open	0.585	78/86		-0xffffffdf		
+?OnEvent@FxRadioButton@@UAE_NPAVFxWidget@@HHH@Z	121220	match	0.396	53/48				
+?OnKey@FxEditBox@@UAE_NH_N@Z	121b30	match	0.200	108/92		~+0x0		
+?OnKey@FxListBox@@UAE_NH_N@Z	122570	match	0.504	67/68				
+?OnMouse@FxListBox@@UAE_NIII@Z	122310	open	0.358	174/200	-FUN_005228d0	~-0x5		not inlined+ (the original is 26 instructions longer though ours is the side that inlined): also -FUN_005228d0; ins 174/200, expected -10
+?OnRemoved@FxWidget@@UAEXXZ		unclaimed						
+?Ostr@NiStream@@QAEAAVNiBinaryStream@@XZ		unclaimed						
+?PostLinkObject@FxListBox@@UAEXAAVNiStream@@@Z	122e50	match	0.574	47/47				
+?RemoveAll@?$NiTArray@PAVFxText@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTListBase@V?$NiTPointerAllocator@I@@PAVFxRadioButton@@@@QAEXXZ		unclaimed						
+?RemoveAll@FxListBox@@QAEXXZ	122010	inlined+	0.207	47/88	-FUN_00504070 +FUN_00503730 +FUN_00507570	~-0x4		via FUN_00507570: FUN_00504070 (in FUN_00504160); also +FUN_00503730; ins 47/88, expected +54
+?SaveBinary@FxEditBox@@UAEXAAVNiStream@@@Z	121d10	match	0.912	81/79				
+?SaveBinary@FxListBox@@UAEXAAVNiStream@@@Z	122c30	match	0.933	113/112				
+?SaveBinary@FxRadioButton@@UAEXAAVNiStream@@@Z	121140	match	0.789	39/37				
+?ScrollDown@FxListBox@@QAEXH@Z	122240	match	0.594	65/73		~+0x4		
+?ScrollUp@FxListBox@@QAEXH@Z	122190	match	0.545	56/54		~-0x5 ~+0x4 ~+0x41		
+?Select@FxListBox@@QAEXH@Z	122120	match	0.582	40/39		~+0x4		
+?SetAppCulled@NiAVObject@@QAEX_N@Z		unclaimed						
+?SetAt@?$NiTArray@PAVFxText@@@@QAEXIABQAVFxText@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAVFxText@@@@QAEIIABQAVFxText@@@Z		unclaimed						
+?SetBit@NiAVObject@@AAEX_NG@Z		unclaimed						
+?SetChecked@FxCheckBox@@QAEXH@Z		unclaimed						
+?SetChecked@FxRadioButton@@QAEXH@Z	121040	match	0.769	49/42		~+0x4		
+?SetCursor@FxEditBox@@QAEXH@Z	121840	match	0.395	88/84		~+0x4		
+?SetFocus@FxEditBox@@UAEX_N@Z	121a30	match	0.727	15/18				
+?SetSize@?$NiTArray@PAVFxText@@@@QAEXI@Z		unclaimed						
+?SetStep@FxScrollbar@@QAEXH@Z		unclaimed						
+?SetText@FxEditBox@@QAEXPBD@Z	121620	open	0.524	147/143			-g_emptysStr -g_emptyStr +?g_emptyStringBlock +?g_emptyStringBlock+8	
+?SetTranslate@NiAVObject@@QAEXABVNiPoint3@@@Z		unclaimed						
+?ShiftDigit@FxEditBox@@SADD@Z	1219c0	open	0.487	37/41		+0xffffffd0 ~-0x30 ~-0x31 ~-0x32 ~-0x33 ~-0x34 ~-0x35 ~-0x36 ~-0x37 ~-0x38 ~-0x39 ~+0x9		
+?ShiftPunctuation@FxEditBox@@SADD@Z	121960	open	0.412	57/45		+0xffffffe0 ~-0x27 ~-0x2c ~-0x2d ~-0x2e ~-0x2f ~-0x3b ~-0x5b ~-0x5c ~-0x5d		
+?ToLowerChar@@YAHH@Z		unclaimed						
+?Unlock@NiCriticalSection@@QAEXXZ		unclaimed						
+?Unused35@FxWidget@@UAEXH@Z		unclaimed						
+?Unused36@FxWidget@@UAEXXZ		unclaimed						
+?Unused37@FxWidget@@UAEXXZ		unclaimed						
+?UpdateScrollbar@FxListBox@@QAEXXZ		unclaimed						
+?fabs@@YAMM@Z		unclaimed						
+_fabsf		unclaimed						

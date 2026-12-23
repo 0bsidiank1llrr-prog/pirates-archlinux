@@ -1,0 +1,18 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0Terrain@@QAE@XZ	e8ff0	identical	vtable	?$NiTArray@M ?$NiTMap@EV?$NiPointer@VNiTexture@@@@ ?$NiTMapBase@V?$DFALL@V?$NiPointer@VNiTexture@@@@@@EV?$NiPointer@VNiTexture@@@@	PTR_FUN_0070fd48 PTR_FUN_0070fd64 PTR_FUN_0070fe10	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1Terrain@@UAE@XZ	e9170	match	vtable	?$NiTArray@M ?$NiTMap@EV?$NiPointer@VNiTexture@@@@ ?$NiTMapBase@V?$DFALL@V?$NiPointer@VNiTexture@@@@@@EV?$NiPointer@VNiTexture@@@@	PTR_FUN_0070fd48 PTR_FUN_0070fd64 PTR_FUN_0070fe10	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreateCanopyCell@Terrain@@QAE_NII@Z	eb1d0	match	vtable	CanopyCellData	NiExtraData	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreateCanopyCell@Terrain@@QAE_NII@Z	eb1d0	match	small			low	0 1/2 (pushed | compared,pushed)
+?DetachModels@Terrain@@UAEXXZ	ea360	inlined	small			low	0 35/36 (comparedx24,storedx11 | comparedx24,storedx12)
+?DrawCanopy@Terrain@@QAEXPAVNiCamera@@@Z	e9480	open	small			low	-2(compared): via FUN_004ad820
+?FlattenFeatures@Terrain@@QAEXXZ	ec790	match	small			low	0 2/3 (comparedx2 | comparedx3)
+?FlattenSpots@Terrain@@QAEXXZ	ec270	match	small		1(regarg)	medium	
+?FlattenSpots@Terrain@@QAEXXZ	ec270	match	small			low	0 6/7 (comparedx6 | comparedx6,regarg)
+?IsSurfaceType@Terrain@@QAE_NMMPBD_N@Z	ed270	match	small			low	-0(compared): via FUN_00513540
+?LoadSurfLines@Terrain@@QAEXPBD@Z	e9a30	match	small			low	0 6/7 (comparedx2,pushedx4 | comparedx2,pushedx4,stored)
+?ReleaseCanopyCells@Terrain@@QAEXII@Z	eaf80	match	small			low	0 3/2 (comparedx2,stored | compared,stored)
+?SaveTextures@Terrain@@QAEXXZ	ec000	open	small			low	-0(stored): via stringint_map_clear
+?SetCanopyHidden@Terrain@@QAEX_N@Z	e9740	match	float			low	counts ours/original: 4.294967e+09 6/4
+?UpdateCanopyHeights@Terrain@@QAEXXZ	eb5b0	match	small			low	0 32/1 (storedx32 | pushed)
+?UpdateCanopyHeights@Terrain@@QAEXXZ	eb5b0	match	args			low	constant on one side only: Update#0 ours(*, 1) orig(0, 1)
+?UpdateModels@Terrain@@QAEXM@Z	e9920	match	float	3.428571	0.5714286 6	low	related: folded

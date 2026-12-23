@@ -1,0 +1,88 @@
+# The audio directory's rename map (src/audio/, quality pass 2026-11-13). Format: checks/rename/shared.tsv.
+# Applied with: python tools/quality/apply_renames.py --map checks/rename/audio.tsv
+# Addresses below are gog VAs; "exe scan" means every 4-byte occurrence of the address in the image (no relocations,
+# so absolute operands appear verbatim).
+# kind	old	new	owner	evidence	confidence
+function	SetSound2DPitch	SetSound2DVolumeScale		calls Sound::SetVolumeScale (audio.md u134 "Next in this lane")	sure
+function	SetSound3DPitch	SetSound3DVolumeScale		calls Sound::SetVolumeScale	sure
+function	SeekSound2D	SetSound2DPitchShift		AddFlags(SPF_Pitch) then Sound::SetPitch (Hz added to the base rate)	sure
+function	SeekSound3D	SetSound3DPitchShift		AddFlags(SPF_Pitch) then Sound::SetPitch	sure
+function	SeekSound2DWithPitch	SetSound2DPitchShiftAndScale		SetVolumeScale, then SetPitch	sure
+function	SeekSound3DWithPitch	SetSound3DPitchShiftAndScale		SetVolumeScale, then SetPitch	sure
+enumerator	AC_SetSound2DPitch	AC_SetSound2DVolumeScale		posted by SetSound2DVolumeScale	sure
+enumerator	AC_SetSound3DPitch	AC_SetSound3DVolumeScale		posted by SetSound3DVolumeScale	sure
+enumerator	AC_SeekSound2D	AC_SetSound2DPitchShift		posted by SetSound2DPitchShift	sure
+enumerator	AC_SeekSound3D	AC_SetSound3DPitchShift		posted by SetSound3DPitchShift	sure
+enumerator	AC_SeekSound2DWithPitch	AC_SetSound2DPitchShiftAndScale		posted by SetSound2DPitchShiftAndScale	sure
+enumerator	AC_SeekSound3DWithPitch	AC_SetSound3DPitchShiftAndScale		posted by SetSound3DPitchShiftAndScale	sure
+enumerator	AC_SetMusicUnk2C	AC_SetMusicTaperVolume		the dispatcher stores values[0] in MusicPlayer::m_taperVolume	sure
+enumerator	AC_SetMusicUnk18	AC_SetMusicCues		the dispatcher stores the MusicCue table and its count (QueueMusicCues)	sure
+enumerator	AC_ClearMusicUnk18	AC_ClearMusicCues		the dispatcher clears the cue table (QueueClearMusicCues)	sure
+enumerator	VC_Unk4	VC_Shell		AudioDefines.csv's fifth Sound Type is SHELL_SFX (MASTER, GAME_MUSIC, GAME_SFX, DANCE_MUSIC, SHELL_SFX); a script's sound type is its channel (Sound2D::GetMixVolume)	sure
+function	SetUnk45	SetVolumeFlag		sets Sound2DParams / Sound3DParams volumeFlag; no caller in src or the exe's game code	thin
+function	GetUnk45	GetVolumeFlag		returns volumeFlag; no caller	thin
+function	SetUnk5A4	SetSecondaryVolume		clamps to 0..1 like SetVolume and stores m_secondaryVolume, which no sound reads; no caller	thin
+function	GetUnk5A4	GetSecondaryVolume		returns m_secondaryVolume; no caller	thin
+type	AudioUnk770	AudioListenerMarkers		its flag makes UpdateSailingSounds draw flash.nif markers at, ahead of and above the listener; nothing sets it	thin
+global	g_unkSound6	g_menuMusicSound		script 68 Generic_MenuAmb (menu/MainMenu.cpp: MENU_MUSIC_SCRIPT); the sixth session handle AudioManager::Init forgets	sure
+global	g_unkSailingSound28	g_disembarkSound		sailing/LandingParty plays script 102 Sailing_Disembark on it	sure
+global	g_unkSailingSound30	g_rumbleSound		sailing/SailingRender plays script 105 Sailing_RumbleAmb on it; StopSailingSounds stops that script	sure
+global	g_unkSailingSound44	g_townAmbienceMusic		sailing/SailingRender: PlayMusicIfIdle script 95 Sailing_TownMusic, SetMusicVolume by the town's distance	sure
+global	g_unkSailingSound50	g_seagullSound		StartSailingSounds plays 3D script 30 Sailing_SeagullSingleAmb on it	sure
+global	g_unkSound16	g_windInSailSound		3D script 22 Sailing_WindInSail ahead of the listener while the sails luff	sure
+global	g_bUnkSound16On	g_bSailsLuffing		sailing/FleetAndLandmarks sets it for the flagship when the wind's angle is in the luffing range; the sailing and battle sounds play the wind in the sails (against the sails) while it is set	sure
+global	g_bUnkSound16WasOn	g_bSailsWereLuffing		g_bSailsLuffing as of the last frame's sounds	sure
+global	g_unkSailingSound3C	g_unusedSailingSound3C		only forgotten / released by Start/StopSailingSounds; nothing plays a sound on it (exe scan 8c823c)	sure
+global	g_unkSailingSound60	g_unusedSailingSound60		only forgotten / released (exe scan 8c8260)	sure
+global	g_unkSailingSound6C	g_unusedSailingSound6C		only forgotten / released (exe scan 8c826c)	sure
+global	g_sneakUnkSound	g_unusedSneakSound		only forgotten / stopped / released by Start/StopSneakSounds (exe scan 8c7898)	sure
+global	g_sneakUnkAudioState	g_sneakMusicPlaying		the g_sneakAlertMusic state whose music UpdateSneakMusic last started; sneak setup clears it	likely
+global	g_battleUnkSoundFlagB8	g_unusedBattleSoundFlagB8		only StartShipBattleSounds clears it (exe scan 8c73b8)	sure
+global	g_battleUnkSoundFlagB9	g_unusedBattleSoundFlagB9		only StartShipBattleSounds clears it (exe scan 8c73b9)	sure
+global	g_battleUnkSound2D	g_unusedBattleSound2D		only forgotten / stopped / released by the battle sounds (exe scan 8c73dc)	sure
+global	g_battleUnkSound3D	g_unusedBattleSound3D		only forgotten / released (exe scan 8c73f0)	sure
+global	g_duelUnkSound	g_unusedDuelSound		only forgotten / released (exe scan 8c7388)	sure
+global	g_danceUnkSound44	g_unusedDanceSound44		only forgotten / released (exe scan 8c7344)	sure
+global	g_danceUnkSound50	g_unusedDanceSound50		only forgotten / released (exe scan 8c7350)	sure
+global	g_shipWindSound	g_shipWakeSound		plays 3D script 25 Sailing_ShipWake (the old name said wind)	sure
+global	g_shipWindOffsetRange	g_shipWakePitchRange		the span of the wake's pitch shift over the ship's speed (Hz)	likely
+# The field rows below were applied by hand inside src/audio/ and checks/layout/Audio.cpp (the script resolves
+# members by owner only for qualified accesses, and several old names, m_unk18 / m_unk20 / m_unk24 / m_unk0, are
+# also other classes' members). Kept here as the record; they are comments so a rerun does not touch them.
+# field	unk0	visible	AudioUnk770	read by UpdateSailingSounds (draws the listener markers), cleared by Reset and StopSailingSounds; exe scan of 8ed4e8: those two only	thin
+# field	unk4	unused04	AudioUnk770	cleared by Reset and StopSailingSounds only (exe scan 8ed4ec..8ed4f4)	sure
+# field	unk10	unused10	AudioUnk770	cleared by Reset and StopSailingSounds only (exe scan 8ed4f8..8ed500)	sure
+# field	m_unk770	m_listenerMarkers	AudioSystem	the AudioListenerMarkers member	thin
+# field	m_unk78C	m_unused78C	AudioSystem	cleared by Clear and StopSailingSounds only (exe scan 8ed504: StopSailingSounds)	sure
+# field	m_unk009	m_unused009	AudioSystem	char[MAX_PATH], only Clear writes its first byte; exe scan of 8ecd81: none	sure
+# field	m_unk10D	m_unused10D	AudioSystem	char[MAX_PATH], only Clear writes its first byte; exe scan of 8ece85: none	sure
+# field	m_unk28C	m_unused28C	AudioSystem	no use in src; exe scan of 8ed004: none	sure
+# field	m_unk740	m_unused740	AudioSystem	only Clear writes it; exe scan of 8ed4b8: none	sure
+# field	m_unk5A4	m_secondaryVolume	AudioSystem	only Init / Clear (1.0) and the Set/GetSecondaryVolume slots touch it; no sound reads it	thin
+# field	m_unk9	m_unused09	AudioSettings	only Reset writes it; AudioSystem::Init copies the struct whole; nothing reads it	sure
+# field	m_unkA	m_unused0A	AudioSettings	only Reset writes it	sure
+# field	m_unkB	m_unused0B	AudioSettings	only Reset writes it (true)	sure
+# field	m_unkC	m_unused0C	AudioSettings	only Reset writes it (true)	sure
+# field	m_unkD	m_unused0D	AudioSettings	only Reset writes it (true)	sure
+# field	m_unkE	m_unused0E	AudioSettings	only Reset writes it	sure
+# field	m_unkF	m_unused0F	AudioSettings	only Reset writes it	sure
+# field	m_unk10	m_unused10	AudioSettings	only Reset writes it (8)	sure
+# field	m_unk14	m_unused14	AudioSettings	only Reset writes it (8)	sure
+# field	m_unk18	m_voiceLimit	AudioSettings	256; Sound2D::Open / Sound3D::Open steal a voice when the sounds of their kind (samples + streams) reach it, unless AudioVoiceStats::m_useAltVoiceLimit	likely
+# field	m_unk1C	m_unused1C	AudioSettings	only Reset writes it (64)	sure
+# field	m_unk20	m_altVoiceLimit	AudioSettings	0; the voice limit while AudioVoiceStats::m_useAltVoiceLimit is set, which nothing sets	thin
+# field	m_unk24	m_unused24	AudioSettings	only Reset writes it	sure
+# field	m_unk28	m_unused28	AudioSettings	only Reset writes it (256)	sure
+# field	m_unk38	m_unused38	AudioSettings	only Reset writes it	sure
+# field	m_unk0	m_useAltVoiceLimit	AudioVoiceStats	read by Sound2D::Open / Sound3D::Open to pick the voice limit; only the constructor writes it (false); exe scan of 8ecfdc: the two Opens	thin
+# field	m_unk1	m_unused1	AudioVoiceStats	only the constructor writes it	sure
+# field	m_unk8	m_unused8	AudioVoiceStats	only the constructor writes it	sure
+# field	m_unk18	m_unused18	AudioVoiceStats	only the constructor writes it	sure
+# field	m_unk24	m_unused24	AudioVoiceStats	only the constructor writes it	sure
+# field	m_unk274D	m_unused274D	AudioManager	only cleared (Init, the audio thread); nothing sets or reads it	sure
+# field	m_unk274E	m_musicStarted	AudioManager	PlayMusic sets it when it played directly; the audio thread clears it (with m_unused274D); nothing else reads it	thin
+# field	m_unk30	m_started	SoundGroup	Start sets it, StopAll clears it; nothing reads it	thin
+# field	m_unk31	m_unused31	SoundGroup	only the constructor and StopAll clear it	sure
+# field	m_unk20	m_positionCarried	MusicPlayer	Play sets it when the new track takes over the old one's position (keepPosition cues); StopSound and Reset clear it; nothing reads it	thin
+# field	unk45	volumeFlag	Sound2DParams	passed with the volume to AudioDriver::SetVolume, which ignores it; PlayScript2D / PlaySoundFile2D set it from their callers (always false)	thin
+# field	unk95	volumeFlag	Sound3DParams	Sound3D's copy of Sound2DParams::volumeFlag (Get/SetVolumeFlag)	thin

@@ -1,0 +1,23 @@
+#rva	kind	name	evidence	old name
+bbc80	func	?Draw@SceneModel@@QAEPAV1@HHHABVNiMatrix3@@HHH@Z	u064: the caller uses EAX after the call as the model (SetOpacity on it, the shadow lists); Draw returns this	draw_call
+ffa00	func	?IsBoundVisible@@YA_NPAVNiCamera@@ABVNiBound@@@Z	body (u113 corpus): EAX camera, ESI bound; NiBound::WhichSide against the six planes at camera +0x18c.., false when wholly outside one; u064 passes a guard's position with radius 1000	FUN_004ffa00
+fd880	func	?AddFirstEmpty@?$NiTArray@PAVSceneModel@@@@QAEIABQAVSceneModel@@@Z	NiTArray<T*>::AddFirstEmpty, one copy for pointer arrays; u064 fills SneakShadows' lists with it	struct2_4C3730
+326090	data	?g_sneakModelSize@@3HA	body: 1100 or 1000 (close camera) before the people, 1200 before the town; every Draw size argument of u064 reads it; initial value 1000	INT_00726090
+4ed5b8	data	s_sneakHouseTime	body: set per block corner from the torch flicker (crowd + 15) * 100 or 0, 2500 for courtyards; the houses' Draw time	INT_008ed5b8
+4c06b0	data	s_sneakNumberText	body: _itoa's buffer for the debug cell numbers (12 bytes to 4c06bc)	s__008c06b0
+4c7888	data	?g_sneakCrewSoundPending@@3_NA	body: when set, u064 starts sound 0xc9 at the exit crew and clears it; u072 sets it after releasing the sneak sound handles	CHAR_00h_008c7888
+4c788c	data	?g_sneakCrewSound@@3PAVSound3D@@A	body: the handle of that sound; otherwise u064 moves it to the crew; u072 releases it with the town sounds	DAT_008c788c
+4c2d34	data	?g_sneakCameraHeadingRate@@3HA	body: StepTurnRate's rate toward the player's heading + 5/3 degree; the heading is set to the target directly, the rate never applied	INT_008c2d34
+4c2d3c	data	?g_sneakCameraTargetRateY@@3HA	body: StepTurnRate(g_cameraTargetY, lookY, rate, 1, 20, 0); the target moves twice the rate	INT_008c2d3c
+4c2d40	data	?g_sneakCameraTargetRateX@@3HA	body: the same for g_cameraTargetX and lookX	INT_008c2d40
+31384c	data	s_sneakArrestDistance	the constant 1150.0f u064 scales the guard-to-player unit vector by	DAT_0071384c
+3137f0	data	s_sneakSignScale	the constant 0.7f u064 scales the sign's size by	DAT_007137f0
+313668	data	s_sneakSpotRunFraction	the constant 0.95f u064 compares the spot animation's progress with	DAT_00713668
+	field	SneakShadows.m_guards	body: u064 appends each drawn guard to the NiTArray at +0x1d0 (fd880, this in EAX); ClearFrameLists empties it	(none)
+	field	SneakShadows.m_buildings	body: +0x1e8: the mansion, tavern, houses, courtyard / church, decoration and props	(none)
+	field	SneakShadows.m_props	body: +0x200: the docks, palms, signs, blocks, walls and hiding places	(none)
+	field	SneakShadows.m_crew	body: +0x218: the three exit crewmen	(none)
+	field	SneakShadows.m_pGround	body: +0x230: the ground model's Draw result	(none)
+	field	SneakShadows.m_pPlayer	body: +0x234: the player model's Draw result	(none)
+	enum	SPA_STALK_WALK	body: SetAnimationTime(0x1a, time) on the stalking player who walks, once the stalk animation has played	(none)
+	enum	SPA_STALK_RUN	body: SetAnimationTime(0x1c, time) the same when running	(none)

@@ -1,0 +1,8 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?GenerateSneakMap@@YAXXZ	894d0	open	small	5(compared)	4(compared,storedx5)	medium	
+?UpdateSneakPlayerAndGuards@@YAXXZ	89e70	open	float			low	-1000: via FUN_004bc160
+?UpdateSneakPlayerAndGuards@@YAXXZ	89e70	open	small	20(stored)	8(compared)	medium	
+?UpdateSneakPlayerAndGuards@@YAXXZ	89e70	open	small			low	0 53/49 (comparedx20,pushedx11,storedx22 | comparedx21,pushedx4,regargx3,storedx21); 4 12/13 (comparedx10,storedx2 | comparedx11,storedx2); 21 4/5 (comparedx2,storedx2 | comparedx2,storedx3); 100 6/4 (compared,storedx5 | compared,storedx3)
+?UpdateSneakPlayerAndGuards@@YAXXZ	89e70	open	args			low	constant on one side only: UnkAudio1#1 ours(176, *, *, *, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0, -1, 0xffffffff) orig(); FUN_00489440#0 ours(*, *, *, 0xb60b60, 0x71c71c7, 0) orig(); FUN_00489940#0 ours(*, *, 5) orig(*, *, 5, 176, *, *, *, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0, -1, 0xffffffff)
+?UpdateSneakTownspeople@@YAXXZ	899f0	open	float			low	-1000: via FUN_004bc160
+?UpdateSneakTownspeople@@YAXXZ	899f0	open	small			low	0 7/6 (pushed,storedx6 | storedx6)

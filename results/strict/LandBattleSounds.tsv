@@ -1,0 +1,13 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?PlayLandEnemySightedSound@@YAXXZ	a93b0	match	float			low	counts ours/original: -1 9/21
+?PlayLandEnemySightedSound@@YAXXZ	a93b0	match	args			low	constant on one side only: UnkPlaySound1#0 ours(172, 0xffffffff, 0xffffffff, 0xffffffff, 0, -1, 0xffffffff) orig(r:0, r:0xffffffff, r:0xffffffff); FUN_004a14b0#0 ours() orig(172, 0xffffffff, 0xffffffff, -1)
+?PlayLandUnitFireSound@@YAXPAULandUnit@@H_N@Z	a90a0	open	small	167(pushed)		medium	
+?PlayLandUnitFireSound@@YAXPAULandUnit@@H_N@Z	a90a0	open	small			low	0 4/6 (pushedx3,stored | comparedx3,pushedx2,stored); 1 4/1 (pushedx4 | regarg)
+?PlayLandUnitRoutSound@@YAXPAULandUnit@@_N@Z	a9270	match	args			low	constant on one side only: FUN_004a9020#0 ours(*, *) orig(0)
+?StartLandBattleSounds@@YAXXZ	a86a0	inlined+	small	12(pushed)		medium	
+?StartLandBattleSounds@@YAXXZ	a86a0	inlined+	small			low	0 5/1 (comparedx2,storedx3 | stored); 1 2/4 (storedx2 | pushed,regarg,storedx2); -13(pushed): via FUN_00498850; -40(pushed): via FUN_00498850
+?StopLandBattleSounds@@YAXXZ	a88d0	open	small	12(pushed)		medium	
+?StopLandBattleSounds@@YAXXZ	a88d0	open	small			low	0 1/2 (compared | compared,pushed); 40 1/2 (pushed | pushedx2)
+?StopLandBattleSounds@@YAXXZ	a88d0	open	args			low	constant on one side only: FUN_00488fc0#0 ours(*, 0xffffffff, -1) orig(); FUN_00488ed0#0 ours(1) orig(); FUN_00489130#0 ours(*) orig(*, 1, *, 0xffffffff, -1)
+?UpdateLandBattleMusic@@YAXXZ	a92d0	match	small			low	0 2/5 (pushed,stored | comparedx3,pushed,stored)
+?UpdateLandUnitSounds@@YAXXZ	a8cc0	open	string			low	-"The audio manager has not been properly initialized yet": via FUN_00488b00

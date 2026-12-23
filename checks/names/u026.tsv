@@ -1,0 +1,2 @@
+#rva	kind	name	evidence	old name
+3e550	func	ShowFleetScreen	body: the pause menu page 2 (FUN_004b21a0 passes filesEnabled): "Ships" with each ship's type, name, crew, damage and upgrades, the make-flagship / abandon / rename buttons (pause menu ids 15 + 3 * ship), "Specialists"	FUN_0043e550

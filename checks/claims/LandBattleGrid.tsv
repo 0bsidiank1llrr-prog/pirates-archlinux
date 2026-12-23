@@ -1,0 +1,9 @@
+??0LandGroundDecals@@QAE@XZ	a96a0	was FUN_004a96a0 (in u074's range)
+??1LandGroundDecals@@QAE@XZ	a9770	was FUN_004a9770 (in u074's range)
+?Build@LandGroundDecals@@QAEXXZ	a97f0	was FUN_004a97f0
+?ShowLayers@LandGroundDecals@@QAEX_N@Z	aa230	was FUN_004aa230
+?SetCell@LandGroundDecals@@QAEXGGG_NM@Z	aa340	was FUN_004aa340
+?SetLayerTexture@LandGroundDecals@@QAEXGPBD@Z	aa460	was FUN_004aa460
+?MakeCellPositions@LandGroundDecals@@QAEXGGGPAPAVNiPoint3@@0@Z	aa560	was FUN_004aa560
+?MakeCellUVs@LandGroundDecals@@QAEXGGGPAPAVNiPoint2@@@Z	aa7b0	was FUN_004aa7b0
+?SetUpLandGround@@YAXXZ	aa950	was FUN_004aa950

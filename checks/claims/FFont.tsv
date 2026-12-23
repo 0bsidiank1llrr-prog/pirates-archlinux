@@ -1,0 +1,29 @@
+??0FFont@@QAE@XZ	108120	u116's range; this in EAX
+??1FFont@@QAE@XZ	108190	this in ESI
+?IsNamed@FFont@@QBE_NPBD@Z	1082d0	m_path in EAX
+?CreateGeometryGroup@FFont@@QAEXXZ	108340	inline in the header (InitEngine, LoadMenuFont, NewGame, the trade screen inline it), out of line for u037
+?CreateFromImage@FFont@@QAEXPBDPBG_N@Z	108360	image path in EAX, this in ESI
+?Load@FFont@@QAEXPBD@Z	108670	was FUN_00508670
+?CreateFontText@@YAPAVFFontText@@PAVFFont@@VNiPoint3@@PBDHVNiColorA@@@Z	108e20	was FUN_00508e20
+?Append@FFontText@@QAEXPBDVNiColorA@@@Z	108f20	this in ECX, m_font in EDX
+?BuildFontText@@YAXPAVFFont@@VNiPoint3@@PBDHPAVFFontText@@_NVNiColorA@@@Z	108fa0	was FUN_00508fa0
+?MeasureText@@YAMPAVFFont@@PBD_N@Z	109500
+?MeasureTextHeight@@YAMPBDPAVFFont@@@Z	1096b0	was FUN_005096b0; text in ECX, font in EDI
+?WrapText@@YAMPAVFFont@@MPBDPAD@Z	109720	was FUN_00509720
+?ReadGlyphs@FFont@@QAEXPBG_N@Z	109970	was FUN_00509970
+?SaveFnt@FFont@@QAEXPBDPBG@Z	109e40	this in EBX
+?IsGapColumn@@YA_NPBIIIIIPAI1@Z	109ee0	row in ECX, pitch in EAX
+?FindGlyphRow@@YAIPBIIIII@Z	109f90	row in EAX, pitch in ECX, width in EDX
+?CountGlyphs@FFont@@QAEIPBD@Z	10a010	text in EDI
+?VisibleCharacters@FFont@@QAE?AV?$BasicString@D@@PBD@Z	10a070
+?ParseMarkup@FFont@@QAEIPBDI_N@Z	10a180	text in EAX, pos in ECX
+??0FFontText@@QAE@PAVFFont@@HVNiColorA@@@Z	10a2d0	this in ESI, font in EAX, flags in ECX
+??1FFontText@@QAE@XZ	10a350	this in ESI
+?SetColor@FFontText@@QAEXVNiColorA@@@Z	10a3b0	was FUN_0050a3b0; this in EDI
+?SetQuadColor@FFontText@@QAEXIVNiColorA@@@Z	10a650	this in EAX, quad in ECX
+?SetText@FFontText@@QAEXPBD@Z	10a6d0	this in ESI
+?Reserve@FFontText@@QAEXI_N@Z	10a7c0	this in EBX, append in AL
+?UpdateGeometry@FFontText@@QAEXXZ	10ac30	this in EAX
+?AddQuad@FFontText@@QAEXMMMMMMMMVNiColorA@@@Z	10ade0	this in EDI
+?GetGlyph@FFont@@QAEPAUFontGlyph@@D@Z	10b1a0	inline in the header, out of line for u127
+?CreateFontFiles@@YAXXZ	cff30	u093's range; was FUN_004cff30 (ui/Fonts.h)

@@ -1,0 +1,30 @@
+#symbol	rva	note
+?OutputFileIoRemarksF@@YA_NHPBDZZ	f0d80	file static; was OutputRemarksF
+?Close@FileStream@@UAEHXZ	f0dc0	was stream_close
+?Open@FileStream@@UAEHPBDW4eFileMode@@W4eFileFlags@@H@Z	f0e40	was stream_openFile
+?OpenWide@FileStream@@UAEHPBGW4eFileMode@@W4eFileFlags@@H@Z	f0f80	was FUN_004f0f80
+?MapIntoMemory@FileStream@@QAEHXZ	f0fd0	was FUN_004f0fd0
+?Unmap@FileStream@@QAEHXZ	f10a0	was FUN_004f10a0
+?Read@FileStream@@UAEKPAXK@Z	f10f0	was stream_read
+?ReadUnbuffered@FileStream@@QAEKPAXK@Z	f1170	was virtualStream_readFromFile
+?Write@FileStream@@UAEKPBXK@Z	f11a0	was stream_write
+?Seek@FileStream@@UAEKJK@Z	f1220	was FUN_004f1220
+?SeekInMemory@FileStream@@QAEKJK@Z	f1280	was FUN_004f1280
+?SetLength@FileStream@@UAEXK@Z	f12d0	was FUN_004f12d0
+?DoesPathExist@@YA_NPBD@Z	f1310
+?CopyFileOnDisk@@YAHPBD0_N@Z	f1370	was FUN_004f1370
+?ReadAllBytes@@YAPAKPBDW4eFileFlags@@@Z	f1390
+?GetUserGameDirectory@@YA?AV?$BasicString@D@@XZ	f14a0
+??0BufferedStream@@QAE@PAVFileStream@@H@Z	f1700	was virtualStream1_ctor
+??_GBufferedStream@@UAEPAXI@Z	f1760	was virtualStream1_dtor
+?Flush@BufferedStream@@UAEXXZ	f17b0	was virtualStream1_flush
+?SetPath@FileStream@@QAEXPBD@Z	f17c0	was stream_setFilePath
+??1FileStream@@UAE@XZ	12ff0	was stream_dtor; inline in core/FileStream.h
+??_GFileStream@@UAEPAXI@Z	13020	was FUN_00413020; generated from core/FileStream.h
+?IsOpen@FileStream@@UAE_NXZ	13070	was FUN_00413070; inline in core/FileStream.h
+?ClampPosition@BufferedStream@@AAEKJKK@Z	fcc90
+?AllocateBuffer@BufferedStream@@UAEPAXXZ	fcd30
+?FlushBuffer@BufferedStream@@AAEXXZ	fcd60
+?Read@BufferedStream@@UAEKPAXK@Z	fcdb0
+?Write@BufferedStream@@UAEKPBXK@Z	fceb0
+?Seek@BufferedStream@@UAEKJK@Z	fcf80

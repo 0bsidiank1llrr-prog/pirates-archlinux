@@ -1,0 +1,4 @@
+# The core / platform / input quality pass's renames (format: checks/rename/shared.tsv).
+# kind	old	new	owner	evidence	confidence
+global	g_bUnkPausedBeforeDeactivate	g_bPausedBeforeDeactivate		OnDeactivate stores GF_Paused into it before setting the flag; OnActivate clears the flag unless it was set	sure
+addenum		FF_TriedOnDisk = 4	eFileFlags	AssetStream::Open adds it when it opens a path on disk before looking in the asset indexes; FileStream::Open does not read it	sure

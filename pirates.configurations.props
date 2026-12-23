@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Solution configurations: Debug, Release (Win32, x64). Imported after the project's Configuration property group,
+  before Microsoft.Cpp.props. Derives
+    PiratesDebug         true | false
+    PiratesConfigDefine  NDEBUG | _DEBUG, for the project's PreprocessorDefinitions
+  and turns off whole-program optimisation in Debug. The Debug compiler and linker settings are in
+  pirates.configurations.targets, which the project imports after its own item definitions.
+  /p:PiratesMatching=true builds with the original toolchain and flags and is Release|Win32 only.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PiratesDebug Condition="'$(Configuration)'=='Debug'">true</PiratesDebug>
+    <PiratesDebug Condition="'$(PiratesDebug)'!='true'">false</PiratesDebug>
+    <PiratesConfigDefine Condition="'$(PiratesDebug)'=='true'">_DEBUG</PiratesConfigDefine>
+    <PiratesConfigDefine Condition="'$(PiratesDebug)'!='true'">NDEBUG</PiratesConfigDefine>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PiratesDebug)'=='true'">
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <EnableUnitySupport>false</EnableUnitySupport>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,30 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Append@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?AppendChar@?$BasicString@D@@QAEAAV1@D@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?Find@?$BasicString@D@@QBEHDH@Z		unclaimed						
+?Find@?$BasicString@D@@QBEHPBDH@Z		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?MeasureTextScaled@@YANPAVFFont@@PBD@Z		unclaimed						
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						
+?TruncateTextToLine@@YA_NH@Z	87ce0	match	0.340	142/140				
+?TruncateTextToWidth@@YA_NHPAVFFont@@@Z	87fd0	open	0.248	123/167	+FUN_004f1b70 +FUN_004f1d50	+0xffffff85		unexplained: +0xffffff85
+?WordWrap@@YAHHH@Z	879f0	open	0.264	244/241	-string_clear -string_setLength -memmove			unexplained: -memmove -string_setLength
+?WordWrapToThreeLines@@YAHH@Z	87e90	open	0.395	78/99	-alloca_probe +chkstk			unexplained: +chkstk

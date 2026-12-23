@@ -1,0 +1,12 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DrawDialogFrame@@YAXHHHH@Z	881b0	inlined+	0.269	155/284	-kHudQuad -FUN_004cddf0 +FUN_004af030			via FUN_004af030: kHudQuad, FUN_004cddf0; ins 155/284, expected +270
+?DrawHudPanel@@YAXHHHHH@Z	884a0	inlined+	0.282	185/305	-kHudQuad -FUN_004cddf0 +FUN_004af030			via FUN_004af030: kHudQuad, FUN_004cddf0; ins 185/305, expected +270

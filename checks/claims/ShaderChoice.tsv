@@ -1,0 +1,9 @@
+#symbol	rva	note
+??0EnvironmentMapShaderChoice@@QAE@XZ	d4720
+?Attach@ShaderChoice@@UAE_NPAVNiGeometry@@I@Z	d4790
+?AttachAll@ShaderChoice@@UAE_NPAVNiAVObject@@I@Z	d47c0
+?Detach@ShaderChoice@@UAE_NPAVNiGeometry@@I@Z	d47f0
+?DetachAll@ShaderChoice@@UAE_NPAVNiAVObject@@I@Z	d4870
+??0ShipHullShaderChoice@@QAE@XZ	d4890
+??0OceanWaterShaderChoice@@QAE@XZ	d48e0
+??0SailShaderChoice@@QAE@XZ	d4950

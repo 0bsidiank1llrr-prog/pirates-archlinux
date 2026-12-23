@@ -1,0 +1,3 @@
+#symbol	rva	note
+?GetModuleVersion@@YAXPAUHINSTANCE__@@PAUFileVersion@@@Z	fdc60
+?GetFileVersion@@YAXPBDPAUFileVersion@@@Z	fdca0

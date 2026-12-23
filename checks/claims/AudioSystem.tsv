@@ -1,0 +1,87 @@
+#symbol	rva	note
+?Reset@AudioSettings@@QAEXXZ	a1230	was FUN_004a1230
+?OutputSoundRemarksF3@@YA_NHPBDZZ	127000	level in EAX
+??0AudioSystem@@QAE@XZ	127040	was FUN_00527040; this in EAX
+??_GAudioSystem@@UAEPAXI@Z	1271b0	compiler's deleting destructor, vtable slot 26
+??1AudioSystem@@UAE@XZ	1271d0	was FUN_005271d0
+?Clear@AudioSystem@@QAEXXZ	127300	was FUN_00527300; this in EDI
+?Init@AudioSystem@@UAE_NPBUAudioSettings@@@Z	127540	slot 0
+??4AudioSettings@@QAEAAU0@ABU0@@Z	1276f0	compiler's assignment; this in EBX
+?InitListener@AudioSystem@@UAE_NXZ	1277f0	slot 1
+?Shutdown@AudioSystem@@UAEXXZ	1278a0	slot 2
+?ShutdownListener@AudioSystem@@UAEXXZ	127950	slot 3
+?Update@AudioSystem@@UAEXXZ	127980	slot 4
+?GetTime@AudioSystem@@UAEMXZ	127a60	slot 5
+?IsInitialised@AudioSystem@@UAE_NXZ	127a70	slot 6
+?GetVoiceStats@AudioSystem@@UAE_NPAUAudioVoiceStats@@@Z	127a80	slot 7
+?SetRolloffFactor@AudioSystem@@UAEXM@Z	127ac0	slot 8
+?AcquireSoundData@AudioSystem@@QAEPAVSharedSoundData@@HPAH@Z	127af0	soundId in EAX
+?ReleaseSoundData@AudioSystem@@QAE_NHPAVSharedSoundData@@@Z	127cc0	soundId in EAX, data in ESI
+?FindSoundFile@@YAPBDPBD@Z	127d30	name in EAX
+?FreeCache@AudioSystem@@QAE_NI@Z	127db0	this in ESI
+?MoveToCacheFront@AudioSystem@@QAE_NPAVSharedSoundData@@@Z	127eb0	this in EAX
+?LoadContext@AudioSystem@@QAE_NHH@Z	127f40	this on the stack
+?UnloadContexts@AudioSystem@@QAE_NH@Z	1280d0	this in EAX
+?ResetMusic@AudioSystem@@QAEXXZ	128150	this in ESI
+?PlayScript2D@AudioSystem@@QAEPAVSound2D@@H_N0MMHH0@Z	1281c0	script in EAX, reportStart in BL, this on the stack
+?PlaySoundFile2D@AudioSystem@@QAEPAVSound2D@@PBDMMH_N@Z	1283d0	this in EAX
+?PlayScript3D@AudioSystem@@QAEPAVSound3D@@H_NV?$NiPointer@VNiAVObject@@@@VNiPoint3@@MHMMH@Z	1285f0	script in EAX, this on the stack
+??1Sound3DParams@@QAE@XZ	1289f0	this in EAX
+?PlaySoundFile3D@AudioSystem@@QAEPAVSound3D@@PBDVNiPoint3@@MHMMV?$NiPointer@VNiAVObject@@@@@Z	128a10	this in EAX
+?PlaySoundGroup@AudioSystem@@QAEPAVSoundGroup@@HMM@Z	128d50	this in EAX
+?PlayMusic@AudioSystem@@QAE_NHMMH_NM0PAXH@Z	128e70	this in ESI
+?PlayMusicIfIdle@AudioSystem@@QAE_NHMMH_NM0PAXH@Z	128ee0	this in EAX
+?AddSound2D@AudioSystem@@QAEXPAVSound2D@@@Z	128f60	this in EAX
+?RemoveSound2D@AudioSystem@@QAEXPAVSound2D@@@Z	128fe0	this in EDI
+?AddSoundData@AudioSystem@@QAEXPAVSharedSoundData@@@Z	129090	this in EBX
+?RemoveSoundData@AudioSystem@@QAEXPAVSharedSoundData@@@Z	129120	data in EAX
+?AddToCache@AudioSystem@@QAEXPAVSharedSoundData@@@Z	1291a0	this in EAX
+?RemoveFromCache@AudioSystem@@QAEXPAVSharedSoundData@@@Z	129200	this in ESI, data in EDI
+?AddSound3D@AudioSystem@@QAEXPAVSound3D@@@Z	129260	this in EAX
+?RemoveSound3D@AudioSystem@@QAEXPAVSound3D@@@Z	1292e0	this in EDI, sound in EBX
+?CreateSound2D@AudioSystem@@UAE_NPAPAVSound2D@@@Z	1293c0	slot 9; 1293e0 is its second half
+?CreateSound3D@AudioSystem@@UAE_NPAPAVSound3D@@@Z	129400	slot 10; 129420 is its second half
+?DestroyFinishedSounds@AudioSystem@@UAEXXZ	129440	slot 11
+?FreeUnloadedSoundData@AudioSystem@@UAEXXZ	129610	slot 12
+?CreateSoundData@AudioSystem@@UAE_NPAPAVSharedSoundData@@@Z	129660	slot 13; 129680 is its second half
+?GetListener@AudioSystem@@UAEPAVAudioListener@@XZ	1296a0	slot 14
+?SetVolume@AudioSystem@@UAE_NM@Z	1296e0	slot 15
+?GetVolume@AudioSystem@@UAE_NPAM@Z	1297c0	slot 16
+?SetSecondaryVolume@AudioSystem@@UAE_NM@Z	129800	slot 17
+?GetSecondaryVolume@AudioSystem@@UAE_NPAM@Z	129880	slot 18
+?StopSoundScapes@AudioSystem@@UAE_NXZ	1298c0	slot 19
+?Pause@AudioSystem@@UAE_N_N@Z	129940	slot 20
+?Resume@AudioSystem@@UAE_NXZ	129a10	slot 21
+?GetDopplerFactor@AudioSystem@@UAEMXZ	129aa0	slot 22
+?SetDopplerFactor@AudioSystem@@UAEXM@Z	129ab0	slot 23
+?GetDistanceFactor@AudioSystem@@UAEMXZ	129ad0	slot 24
+?SetDistanceFactor@AudioSystem@@UAEXM@Z	129ae0	slot 25
+?AllocSoundMemory@AudioSystem@@QAEPAXI@Z	129b00	size in EAX, this in ESI
+?FreeNameLists@AudioSystem@@QAEX_N@Z	129b50	this in ESI
+?FindName@AudioSystem@@QAEHHPBD@Z	129d60	list in EAX, this in ECX
+?FindContext@AudioSystem@@QAEHPBD@Z	129ec0	this in EDI
+?FindSoundType@AudioSystem@@QAEHPBD@Z	129f10	this in EDI
+?FindSoundId@AudioSystem@@QAEHPBD@Z	129f60	this in EDI
+?FindPositionType@AudioSystem@@QAEHPBD@Z	129fb0	this in EDI
+?FindScriptType@AudioSystem@@QAEHPBD@Z	12a000	name in EDI, this on the stack
+?FindLoadType@AudioSystem@@QAEHPBD@Z	12a060	name in EDI, this on the stack
+?OpenStream@AudioSystem@@QAE_NPAVSharedSoundData@@PBDH@Z	12a0c0	data in EBX, name in EDI, this on the stack
+?StealVoice2D@AudioSystem@@QAE_NPAVSound2D@@@Z	12a140	sound in EAX
+?StealVoice3D@AudioSystem@@QAE_NPAVSound3D@@@Z	12a1b0	sound in EAX, this in EDI
+?DestroySounds2D@AudioSystem@@QAEXXZ	12a220	this in ESI
+?DestroySounds3D@AudioSystem@@QAEXXZ	12a280	this in ESI
+?DestroySoundData@AudioSystem@@QAEXXZ	12a2e0	this in ESI
+?UpdateSoundVolumes@AudioSystem@@QAEXXZ	12a340	this on the stack
+?UpdateSounds2D@AudioSystem@@QAEXM@Z	12a460	this in EDI
+?UpdateSounds3D@AudioSystem@@QAEXM@Z	12a490	this in EDI
+?IsInContexts@AudioSystem@@QAE_NHH@Z	12a4c0	this in EDI
+?UpdateGroups@AudioSystem@@QAEXM@Z	12a520	this in EAX
+?OnSampleEnd@@YAXH@Z	12a550	driver callback
+?On3DSampleEnd@@YAXH@Z	12a5a0	driver callback
+?OnStreamEnd@@YAXH@Z	12a5f0	driver callback
+?On3DStreamEnd@@YAXH@Z	12a640	driver callback (was OnUnkEnd640)
+?AllocMilesMemory@@YAPAXI@Z	12a690	driver callback (was OnUnkEnd690)
+?FreeMilesMemory@@YAXPAX@Z	12a6e0	driver callback (was OnUnkEnd6E0)
+?Reset@AudioListenerMarkers@@QAEXXZ	12c0c0	this in EAX
+?GetVolume@VolumeChannel@@QAEMXZ	12c130	inline in audio/AudioSystem.h; the out-of-line copy (gap sweep)
+?Chain@VolumeChannel@@QAEXPAU1@@Z	12c150	inline in audio/AudioSystem.h; the out-of-line copy LoadAudioDefines calls (gap sweep)

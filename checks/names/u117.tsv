@@ -1,0 +1,42 @@
+108120	func	??0FFont@@QAE@XZ	body: this in EAX, zeroes the colours and the pointers, links it into g_pFontList (+0x60), m_defaultColor = NiColorA::WHITE	FUN_00508120
+108190	func	??1FFont@@QAE@XZ	body: unlinks it from g_pFontList, releases the texture and the properties, frees the path, glyphs and glyph map	FUN_00508190
+1082d0	func	?IsNamed@FFont@@QBE_NPBD@Z	body: _stricmp of the path, then _strnicmp of the part after the last separator	FUN_005082d0
+108340	func	?CreateGeometryGroup@FFont@@QAEXXZ	body: NiGeometryGroupManager::ms_pkManager->CreateGroup(DYNAMIC, 0) into +0x64	FUN_00508340
+108360	func	?CreateFromImage@FFont@@QAEXPBDPBG_N@Z	body: NiSourceTexture::Create (32-bit, smooth alpha, mipmapped), the properties, then 109970; caller cff30 makes fonts from the .tga's when g_bCreateFNT	FUN_00508360
+108670	func	?Load@FFont@@QAEXPBD@Z	body: reads the .fnt (count, UTF-16 characters, sizes, glyphs), loads the .dds / .tga of the same name	FUN_00508670
+108e20	func	?CreateFontText@@YAPAVFFontText@@PAVFFont@@VNiPoint3@@PBDHVNiColorA@@@Z	body: new 0x44 text, colour (-1, -1, -1, -1) means the font's default, then 108fa0	FUN_00508e20
+108f20	func	?Append@FFontText@@QAEXPBDVNiColorA@@@Z	body: 108fa0 appending from the last quad's right edge plus the spacing	FUN_00508f20
+108fa0	func	?BuildFontText@@YAXPAVFFont@@VNiPoint3@@PBDHPAVFFontText@@_NVNiColorA@@@Z	body: lays out the glyph quads, alignment flags 1 / 2 / 4 / 8, markup, '?' for a missing glyph	FUN_00508fa0
+109500	func	?MeasureText@@YAMPAVFFont@@PBD_N@Z	body: widest line in glyph advances; pemf's reading	MeasureText
+1096b0	func	?MeasureTextHeight@@YAMPBDPAVFFont@@@Z	body: line height times (line breaks + 1)	FUN_005096b0
+109720	func	?WrapText@@YAMPAVFFont@@MPBDPAD@Z	body: breaks at the last space before the width, returns lines * line height	FUN_00509720
+109970	func	?ReadGlyphs@FFont@@QAEXPBG_N@Z	body: scans the texture's pixels for glyph columns and rows; string "FFont::Not all rows are same size"	FUN_00509970
+109e40	func	?SaveFnt@FFont@@QAEXPBDPBG@Z	body: fopen "wb", writes what 108670 reads	FUN_00509e40
+109ee0	func	?IsGapColumn@@YA_NPBIIIIIPAI1@Z	body: a column of 0xff00ff / marker pixels; reads the 0xffff00 and green markers	FUN_00509ee0
+109f90	func	?FindGlyphRow@@YAIPBIIIII@Z	body: the row after the next all-0xff00ff row, -1 if none	FUN_00509f90
+10a010	func	?CountGlyphs@FFont@@QAEIPBD@Z	body: characters that are not ' ' or '\n', tags skipped	FUN_0050a010
+10a070	func	?VisibleCharacters@FFont@@QAE?AV?$BasicString@D@@PBD@Z	body: the same characters as 10a010, as a String	FUN_0050a070
+10a180	func	?ParseMarkup@FFont@@QAEIPBDI_N@Z	strings "COLOR:", "REVERTCOLOR"; returns the tag's length	FUN_0050a180
+10a2d0	func	??0FFontText@@QAE@PAVFFont@@HVNiColorA@@@Z	body: font, flags, colour, counts zeroed (CreateFontText's new 0x44)	FUN_0050a2d0
+10a350	func	??1FFontText@@QAE@XZ	body: releases +0x38 and +0x34	FUN_0050a350
+10a3b0	func	?SetColor@FFontText@@QAEXVNiColorA@@@Z	body: recolours the vertices of the old colour, marks the colours changed	FUN_0050a3b0
+10a650	func	?SetQuadColor@FFontText@@QAEXIVNiColorA@@@Z	body: four vertex colours of one quad	FUN_0050a650
+10a6d0	func	?SetText@FFontText@@QAEXPBD@Z	body: detaches the shape, rebuilds (108fa0), reattaches at the same translation	FUN_0050a6d0
+10a7c0	func	?Reserve@FFontText@@QAEXI_N@Z	body: grows the vertex arrays and makes a new NiTriShapeDynamicData	FUN_0050a7c0
+10ac30	func	?UpdateGeometry@FFontText@@QAEXXZ	body: new NiTriShape with the font's properties, or active counts and MarkAsChanged; the bound	FUN_0050ac30
+10ade0	func	?AddQuad@FFontText@@QAEXMMMMMMMMVNiColorA@@@Z	body: four vertices, uvs, colours, two triangles	FUN_0050ade0
+10b1a0	func	?GetGlyph@FFont@@QAEPAUFontGlyph@@D@Z	body: the glyph map's GetAt of (unsigned char)c, NULL if absent	FUN_0050b1a0
+10afa0	func	?SetAt@?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@QAEXGPAUFontGlyph@@@Z	engine template: NiTMapBase::SetAt (key in EBX, map in ESI); vtable 3115d8 slots	FUN_0050afa0
+10b150	func	?GetAt@?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@QBE_NGAAPAUFontGlyph@@@Z	engine template: NiTMapBase::GetAt (key in EBX, map in EDI)	FUN_0050b150
+10b020	func	??_G?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@UAEPAXI@Z	engine template: deleting destructor, vtable 3115bc slot 0	FUN_0050b020
+10b0b0	func	??_G?$NiTMap@GPAUFontGlyph@@@@UAEPAXI@Z	engine template: deleting destructor, vtable 3115d8 slot 0	FUN_0050b0b0
+10b060	func	?KeyToHashIndex@?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@MBEIG@Z	engine template: key % m_uiHashSize (vtable 3115bc / 3115d8 slot 1)	FUN_0050b060
+10b070	func	?IsKeysEqual@?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@MBE_NGG@Z	engine template: 16-bit key compare (slot 2)	FUN_0050b070
+10b090	func	?SetValue@?$NiTMapBase@V?$DFALL@PAUFontGlyph@@@@GPAUFontGlyph@@@@MAEXPAV?$NiTMapItem@GPAUFontGlyph@@@@GPAUFontGlyph@@@Z	engine template: SetValue (slot 3)	FUN_0050b090
+151880	func	??0NiTriShape@@QAE@PAVNiTriShapeData@@@Z	engine: new 0xcc with the data (10ac30)	FUN_00551880
+1535d0	func	??0NiTriShapeDynamicData@@QAE@GPAVNiPoint3@@0PAVNiColorA@@PAVNiPoint2@@GW4DataFlags@NiGeometryData@@GPAGGG@Z	engine: the facts' NiTriShapeDynamicData::NiTriShapeDynamicData	NiTriShapeDynamicData::NiTriShapeDynamicData
+10b0f0	func	??9NiColorA@@QBE_NABV0@@Z	engine: NiColorA::operator!= (folded with NiSphere's, the facts' name)	NiSphere::operator!=
+4cad20	data	?g_pFontList@@3PAVFFont@@A	body: FFont's constructor pushes onto it, the destructor unlinks; u122 walks it by m_path	DAT_008cad20
+327044	data	?g_assetSearchDirs@@3PAPBDA	body: 108670 sprintf("%s%s", dirs[i], name) until AssetExists; no writer in the game band	PTR_00727044
+327050	data	?g_assetSearchDirCount@@3IA	body: the loop's bound in 108670	DAT_00727050
+327b28	data	?ms_pkManager@NiGeometryGroupManager@@1PAV1@A	engine (u126's row): slot 1 CreateGroup, slot 6 AddObjectToGroup(NiGeometryData); the database's / u050's g_pUnkFontSource	INT_00727b28

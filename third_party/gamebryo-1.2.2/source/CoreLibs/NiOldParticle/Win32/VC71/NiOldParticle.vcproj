@@ -1,0 +1,641 @@
+<?xml version="1.0" encoding="Windows-1252"?>
+<VisualStudioProject
+	ProjectType="Visual C++"
+	Version="7.10"
+	Name="NiOldParticle"
+	ProjectGUID="{5FB6F5AA-73F4-4C88-8390-BBC33F558D83}">
+	<Platforms>
+		<Platform
+			Name="Win32"/>
+	</Platforms>
+	<Configurations>
+		<Configuration
+			Name="Release|Win32"
+			OutputDirectory="ReleaseLib"
+			IntermediateDirectory="ReleaseLib"
+			ConfigurationType="4"
+			UseOfMFC="0"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE">
+			<Tool
+				Name="VCCLCompilerTool"
+				AdditionalIncludeDirectories="..\;..\..\;..\..\..\NiMain;..\..\..\NiMain\Win32;..\..\..\NiSystem;..\..\..\NiSystem\Win32;..\..\..\NiAnimation"
+				PreprocessorDefinitions="NI_USE_PCH;NDEBUG;WIN32;_LIB;STRICT"
+				ExceptionHandling="FALSE"
+				RuntimeLibrary="2"
+				ForceConformanceInForLoopScope="TRUE"
+				UsePrecompiledHeader="3"
+				PrecompiledHeaderThrough="NiOldParticlePCH.h"
+				WarningLevel="3"/>
+			<Tool
+				Name="VCCustomBuildTool"/>
+			<Tool
+				Name="VCLibrarianTool"
+				OutputFile="..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)\$(ProjectName).lib"/>
+			<Tool
+				Name="VCMIDLTool"/>
+			<Tool
+				Name="VCPostBuildEventTool"
+				Description="Copying NiOldParticle headers to SDK"
+				CommandLine="if not exist &quot;$(TargetDir)..\..\..\Include&quot; mkdir &quot;$(TargetDir)..\..\..\Include&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.h&quot; &quot;$(TargetDir)..\..\..\Include\&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.inl&quot; &quot;$(TargetDir)..\..\..\Include\&quot;
+"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"
+				Description="Creating SDK directories"
+				CommandLine="if not exist &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot; mkdir &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot;"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="NDEBUG"
+				Culture="1033"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="Debug|Win32"
+			OutputDirectory="DebugLib"
+			IntermediateDirectory="DebugLib"
+			ConfigurationType="4"
+			UseOfMFC="0"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="0"
+				AdditionalIncludeDirectories="..\;..\..\;..\..\..\NiMain;..\..\..\NiMain\Win32;..\..\..\NiSystem;..\..\..\NiSystem\Win32;..\..\..\NiAnimation"
+				PreprocessorDefinitions="NI_USE_PCH;_DEBUG;WIN32;_LIB;STRICT"
+				ExceptionHandling="FALSE"
+				RuntimeLibrary="3"
+				ForceConformanceInForLoopScope="TRUE"
+				UsePrecompiledHeader="3"
+				PrecompiledHeaderThrough="NiOldParticlePCH.h"
+				WarningLevel="3"
+				DebugInformationFormat="3"/>
+			<Tool
+				Name="VCCustomBuildTool"/>
+			<Tool
+				Name="VCLibrarianTool"
+				OutputFile="..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)\$(ProjectName).lib"/>
+			<Tool
+				Name="VCMIDLTool"/>
+			<Tool
+				Name="VCPostBuildEventTool"
+				Description="Copying NiOldParticle headers to SDK"
+				CommandLine="if not exist &quot;$(TargetDir)..\..\..\Include&quot; mkdir &quot;$(TargetDir)..\..\..\Include&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.h&quot; &quot;$(TargetDir)..\..\..\Include\&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.inl&quot; &quot;$(TargetDir)..\..\..\Include\&quot;
+"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"
+				Description="Creating SDK directories"
+				CommandLine="if not exist &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot; mkdir &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot;"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="_DEBUG"
+				Culture="1033"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="Release DLL|Win32"
+			OutputDirectory="ReleaseDLL"
+			IntermediateDirectory="ReleaseDLL"
+			ConfigurationType="2"
+			UseOfMFC="0"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE"
+			CharacterSet="2">
+			<Tool
+				Name="VCCLCompilerTool"
+				AdditionalIncludeDirectories="..\;..\..\;..\..\..\NiMain;..\..\..\NiMain\Win32;..\..\..\NiSystem;..\..\..\NiSystem\Win32;..\..\..\NiAnimation"
+				PreprocessorDefinitions="NI_USE_PCH;NDEBUG;WIN32;_WINDOWS;_USRDLL;STRICT;NIOLDPARTICLE_EXPORT;NISYSTEM_IMPORT;NIMAIN_IMPORT;NIANIMATION_IMPORT"
+				ExceptionHandling="FALSE"
+				RuntimeLibrary="2"
+				ForceConformanceInForLoopScope="TRUE"
+				UsePrecompiledHeader="3"
+				PrecompiledHeaderThrough="NiOldParticlePCH.h"
+				WarningLevel="3"/>
+			<Tool
+				Name="VCCustomBuildTool"/>
+			<Tool
+				Name="VCLinkerTool"
+				AdditionalDependencies="NiSystem12VC71.lib NiMain12VC71.lib NiAnimation12VC71.lib"
+				OutputFile="..\..\..\..\sdk\Win32\DLL\$(ProjectName)12VC71.dll"
+				LinkIncremental="1"
+				SuppressStartupBanner="TRUE"
+				AdditionalLibraryDirectories="&quot;$(TargetDir)..\Lib\VC71\$(OutDir)\&quot;"
+				ImportLibrary="$(TargetDir)..\Lib\VC71\$(OutDir)\$(TargetName).lib"/>
+			<Tool
+				Name="VCMIDLTool"
+				PreprocessorDefinitions="NDEBUG"
+				MkTypLibCompatible="TRUE"/>
+			<Tool
+				Name="VCPostBuildEventTool"
+				Description="Copying NiOldParticle headers to SDK"
+				CommandLine="if not exist &quot;$(TargetDir)..\Include&quot; mkdir &quot;$(TargetDir)..\Include&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.h&quot; &quot;$(TargetDir)..\Include\&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.inl&quot; &quot;$(TargetDir)..\Include\&quot;
+"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"
+				Description="Creating SDK directories"
+				CommandLine="if not exist &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot; mkdir &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot;
+if not exist &quot;..\..\..\..\sdk\Win32\DLL&quot; mkdir &quot;..\..\..\..\sdk\Win32\DLL&quot;
+"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="NDEBUG"
+				Culture="1033"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="Debug DLL|Win32"
+			OutputDirectory="DebugDLL"
+			IntermediateDirectory="DebugDLL"
+			ConfigurationType="2"
+			UseOfMFC="0"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE"
+			CharacterSet="2">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="0"
+				AdditionalIncludeDirectories="..\;..\..\;..\..\..\NiMain;..\..\..\NiMain\Win32;..\..\..\NiSystem;..\..\..\NiSystem\Win32;..\..\..\NiAnimation"
+				PreprocessorDefinitions="NI_USE_PCH;_DEBUG;WIN32;_WINDOWS;_USRDLL;STRICT;NIOLDPARTICLE_EXPORT;NISYSTEM_IMPORT;NIMAIN_IMPORT;NIANIMATION_IMPORT"
+				ExceptionHandling="FALSE"
+				RuntimeLibrary="3"
+				ForceConformanceInForLoopScope="TRUE"
+				UsePrecompiledHeader="3"
+				PrecompiledHeaderThrough="NiOldParticlePCH.h"
+				WarningLevel="3"
+				DebugInformationFormat="3"/>
+			<Tool
+				Name="VCCustomBuildTool"/>
+			<Tool
+				Name="VCLinkerTool"
+				AdditionalDependencies="NiSystem12VC71D.lib NiMain12VC71D.lib NiAnimation12VC71D.lib"
+				OutputFile="..\..\..\..\sdk\Win32\DLL\$(ProjectName)12VC71D.dll"
+				LinkIncremental="1"
+				SuppressStartupBanner="TRUE"
+				AdditionalLibraryDirectories="&quot;$(TargetDir)..\Lib\VC71\$(OutDir)\&quot;"
+				GenerateDebugInformation="TRUE"
+				ProgramDatabaseFile="$(OutDir)\$(TargetName).pdb"
+				ImportLibrary="$(TargetDir)..\Lib\VC71\$(OutDir)\$(TargetName).lib"/>
+			<Tool
+				Name="VCMIDLTool"
+				PreprocessorDefinitions="_DEBUG"
+				MkTypLibCompatible="TRUE"/>
+			<Tool
+				Name="VCPostBuildEventTool"
+				Description="Copying NiOldParticle headers to SDK"
+				CommandLine="if not exist &quot;$(TargetDir)..\Include&quot; mkdir &quot;$(TargetDir)..\Include&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.h&quot; &quot;$(TargetDir)..\Include\&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.inl&quot; &quot;$(TargetDir)..\Include\&quot;
+"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"
+				Description="Creating SDK directories"
+				CommandLine="if not exist &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot; mkdir &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot;
+if not exist &quot;..\..\..\..\sdk\Win32\DLL&quot; mkdir &quot;..\..\..\..\sdk\Win32\DLL&quot;
+"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="_DEBUG"
+				Culture="1033"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCWebDeploymentTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="Debug NiMemory|Win32"
+			OutputDirectory="DebugMemoryLib"
+			IntermediateDirectory="DebugMemoryLib"
+			ConfigurationType="4"
+			UseOfMFC="0"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE">
+			<Tool
+				Name="VCCLCompilerTool"
+				Optimization="0"
+				AdditionalIncludeDirectories="..\;..\..\;..\..\..\NiMain;..\..\..\NiMain\Win32;..\..\..\NiSystem;..\..\..\NiSystem\Win32;..\..\..\NiAnimation"
+				PreprocessorDefinitions="NI_USE_PCH;_DEBUG;WIN32;_LIB;STRICT;NI_USE_MEMORY_MANAGEMENT"
+				ExceptionHandling="FALSE"
+				RuntimeLibrary="3"
+				ForceConformanceInForLoopScope="TRUE"
+				UsePrecompiledHeader="3"
+				PrecompiledHeaderThrough="NiOldParticlePCH.h"
+				WarningLevel="3"
+				DebugInformationFormat="3"/>
+			<Tool
+				Name="VCCustomBuildTool"/>
+			<Tool
+				Name="VCLibrarianTool"
+				OutputFile="..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)\$(ProjectName).lib"/>
+			<Tool
+				Name="VCMIDLTool"/>
+			<Tool
+				Name="VCPostBuildEventTool"
+				Description="Copying NiOldParticle headers to SDK"
+				CommandLine="if not exist &quot;$(TargetDir)..\..\..\Include&quot; mkdir &quot;$(TargetDir)..\..\..\Include&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.h&quot; &quot;$(TargetDir)..\..\..\Include\&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.inl&quot; &quot;$(TargetDir)..\..\..\Include\&quot;
+"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"
+				Description="Creating SDK directories"
+				CommandLine="if not exist &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot; mkdir &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot;"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="_DEBUG"
+				Culture="1033"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="Release NiMemory|Win32"
+			OutputDirectory="ReleaseMemoryLib"
+			IntermediateDirectory="ReleaseMemoryLib"
+			ConfigurationType="4"
+			UseOfMFC="0"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE">
+			<Tool
+				Name="VCCLCompilerTool"
+				AdditionalIncludeDirectories="..\;..\..\;..\..\..\NiMain;..\..\..\NiMain\Win32;..\..\..\NiSystem;..\..\..\NiSystem\Win32;..\..\..\NiAnimation"
+				PreprocessorDefinitions="NI_USE_PCH;NDEBUG;WIN32;_LIB;STRICT;NI_USE_MEMORY_MANAGEMENT;NI_RELEASE_MODE_LOGGING"
+				ExceptionHandling="FALSE"
+				RuntimeLibrary="2"
+				ForceConformanceInForLoopScope="TRUE"
+				UsePrecompiledHeader="3"
+				PrecompiledHeaderThrough="NiOldParticlePCH.h"
+				WarningLevel="3"/>
+			<Tool
+				Name="VCCustomBuildTool"/>
+			<Tool
+				Name="VCLibrarianTool"
+				OutputFile="..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)\$(ProjectName).lib"/>
+			<Tool
+				Name="VCMIDLTool"/>
+			<Tool
+				Name="VCPostBuildEventTool"
+				Description="Copying NiOldParticle headers to SDK"
+				CommandLine="if not exist &quot;$(TargetDir)..\..\..\Include&quot; mkdir &quot;$(TargetDir)..\..\..\Include&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.h&quot; &quot;$(TargetDir)..\..\..\Include\&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.inl&quot; &quot;$(TargetDir)..\..\..\Include\&quot;
+"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"
+				Description="Creating SDK directories"
+				CommandLine="if not exist &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot; mkdir &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot;"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="NDEBUG"
+				Culture="1033"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="Release NiProfile|Win32"
+			OutputDirectory="ReleaseProfileLib"
+			IntermediateDirectory="ReleaseProfileLib"
+			ConfigurationType="4"
+			UseOfMFC="0"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE">
+			<Tool
+				Name="VCCLCompilerTool"
+				AdditionalIncludeDirectories="..\;..\..\;..\..\..\NiMain;..\..\..\NiMain\Win32;..\..\..\NiSystem;..\..\..\NiSystem\Win32;..\..\..\NiAnimation"
+				PreprocessorDefinitions="NI_USE_PCH;NDEBUG;WIN32;_LIB;STRICT;NIPROFILE;NI_RELEASE_MODE_LOGGING"
+				ExceptionHandling="FALSE"
+				RuntimeLibrary="2"
+				ForceConformanceInForLoopScope="TRUE"
+				UsePrecompiledHeader="3"
+				PrecompiledHeaderThrough="NiOldParticlePCH.h"
+				WarningLevel="3"/>
+			<Tool
+				Name="VCCustomBuildTool"/>
+			<Tool
+				Name="VCLibrarianTool"
+				OutputFile="..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)\$(ProjectName).lib"/>
+			<Tool
+				Name="VCMIDLTool"/>
+			<Tool
+				Name="VCPostBuildEventTool"
+				Description="Copying NiOldParticle headers to SDK"
+				CommandLine="if not exist &quot;$(TargetDir)..\..\..\Include&quot; mkdir &quot;$(TargetDir)..\..\..\Include&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.h&quot; &quot;$(TargetDir)..\..\..\Include\&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.inl&quot; &quot;$(TargetDir)..\..\..\Include\&quot;
+"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"
+				Description="Creating SDK directories"
+				CommandLine="if not exist &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot; mkdir &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot;"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="NDEBUG"
+				Culture="1033"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+		<Configuration
+			Name="VTune|Win32"
+			OutputDirectory="VTuneLib"
+			IntermediateDirectory="VTuneLib"
+			ConfigurationType="4"
+			UseOfMFC="0"
+			ATLMinimizesCRunTimeLibraryUsage="FALSE">
+			<Tool
+				Name="VCCLCompilerTool"
+				AdditionalIncludeDirectories="..\;..\..\;..\..\..\NiMain;..\..\..\NiMain\Win32;..\..\..\NiSystem;..\..\..\NiSystem\Win32;..\..\..\NiAnimation"
+				PreprocessorDefinitions="NI_USE_PCH;NDEBUG;WIN32;_LIB;STRICT"
+				ExceptionHandling="FALSE"
+				RuntimeLibrary="2"
+				ForceConformanceInForLoopScope="TRUE"
+				UsePrecompiledHeader="3"
+				PrecompiledHeaderThrough="NiOldParticlePCH.h"
+				WarningLevel="3"
+				DebugInformationFormat="3"/>
+			<Tool
+				Name="VCCustomBuildTool"/>
+			<Tool
+				Name="VCLibrarianTool"
+				OutputFile="..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)\$(ProjectName).lib"/>
+			<Tool
+				Name="VCMIDLTool"/>
+			<Tool
+				Name="VCPostBuildEventTool"
+				Description="Copying NiOldParticle headers to SDK"
+				CommandLine="if not exist &quot;$(TargetDir)..\..\..\Include&quot; mkdir &quot;$(TargetDir)..\..\..\Include&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.h&quot; &quot;$(TargetDir)..\..\..\Include\&quot;
+copy &quot;$(ProjectDir)..\..\Ni*.inl&quot; &quot;$(TargetDir)..\..\..\Include\&quot;
+"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+			<Tool
+				Name="VCPreLinkEventTool"
+				Description="Creating SDK directories"
+				CommandLine="if not exist &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot; mkdir &quot;..\..\..\..\sdk\Win32\Lib\VC71\$(OutDir)&quot;"/>
+			<Tool
+				Name="VCResourceCompilerTool"
+				PreprocessorDefinitions="NDEBUG"
+				Culture="1033"/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"/>
+			<Tool
+				Name="VCManagedWrapperGeneratorTool"/>
+			<Tool
+				Name="VCAuxiliaryManagedWrapperGeneratorTool"/>
+		</Configuration>
+	</Configurations>
+	<References>
+	</References>
+	<Files>
+		<Filter
+			Name="Source Files"
+			Filter="cpp">
+			<File
+				RelativePath="..\..\NiEmitterModifier.cpp">
+			</File>
+			<File
+				RelativePath="..\..\NiGravity.cpp">
+			</File>
+			<File
+				RelativePath="..\..\NiOldParticlePCH.cpp">
+				<FileConfiguration
+					Name="Release|Win32">
+					<Tool
+						Name="VCCLCompilerTool"
+						UsePrecompiledHeader="1"/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Debug|Win32">
+					<Tool
+						Name="VCCLCompilerTool"
+						UsePrecompiledHeader="1"/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Release DLL|Win32">
+					<Tool
+						Name="VCCLCompilerTool"
+						UsePrecompiledHeader="1"/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Debug DLL|Win32">
+					<Tool
+						Name="VCCLCompilerTool"
+						UsePrecompiledHeader="1"/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Debug NiMemory|Win32">
+					<Tool
+						Name="VCCLCompilerTool"
+						UsePrecompiledHeader="1"/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Release NiMemory|Win32">
+					<Tool
+						Name="VCCLCompilerTool"
+						UsePrecompiledHeader="1"/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Release NiProfile|Win32">
+					<Tool
+						Name="VCCLCompilerTool"
+						UsePrecompiledHeader="1"/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="VTune|Win32">
+					<Tool
+						Name="VCCLCompilerTool"
+						UsePrecompiledHeader="1"/>
+				</FileConfiguration>
+			</File>
+			<File
+				RelativePath="..\..\NiOldParticleSDM.cpp">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleBomb.cpp">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleCollider.cpp">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleColorModifier.cpp">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleGrowFade.cpp">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleMeshModifier.cpp">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleModifier.cpp">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleRotation.cpp">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleSystemController.cpp">
+			</File>
+			<File
+				RelativePath="..\..\NiPlanarCollider.cpp">
+			</File>
+			<File
+				RelativePath="..\..\NiSphericalCollider.cpp">
+			</File>
+		</Filter>
+		<Filter
+			Name="Header Files"
+			Filter="h">
+			<File
+				RelativePath="..\..\NiEmitterModifier.h">
+			</File>
+			<File
+				RelativePath="..\..\NiGravity.h">
+			</File>
+			<File
+				RelativePath="..\..\NiOldParticle.h">
+			</File>
+			<File
+				RelativePath="..\..\NiOldParticleLibType.h">
+			</File>
+			<File
+				RelativePath="..\..\NiOldParticlePCH.h">
+			</File>
+			<File
+				RelativePath="..\..\NiOldParticleSDM.h">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleBomb.h">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleCollider.h">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleColorModifier.h">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleGrowFade.h">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleMeshModifier.h">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleModifier.h">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleRotation.h">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleSystemController.h">
+			</File>
+			<File
+				RelativePath="..\..\NiPerParticleData.h">
+			</File>
+			<File
+				RelativePath="..\..\NiPlanarCollider.h">
+			</File>
+			<File
+				RelativePath="..\..\NiSphericalCollider.h">
+			</File>
+		</Filter>
+		<Filter
+			Name="Inline Files"
+			Filter="inl">
+			<File
+				RelativePath="..\..\NiEmitterModifier.inl">
+			</File>
+			<File
+				RelativePath="..\..\NiGravity.inl">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleBomb.inl">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleCollider.inl">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleColorModifier.inl">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleGrowFade.inl">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleMeshModifier.inl">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleModifier.inl">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleRotation.inl">
+			</File>
+			<File
+				RelativePath="..\..\NiParticleSystemController.inl">
+			</File>
+			<File
+				RelativePath="..\..\NiPlanarCollider.inl">
+			</File>
+			<File
+				RelativePath="..\..\NiSphericalCollider.inl">
+			</File>
+		</Filter>
+	</Files>
+	<Globals>
+	</Globals>
+</VisualStudioProject>

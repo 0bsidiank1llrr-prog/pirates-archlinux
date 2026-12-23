@@ -1,0 +1,2 @@
+# One table per unit: checks/names/uNNN.tsv, written by the worker.
+# rva (gog, hex; empty for a field or type)<TAB>kind (func|data|field|type|enum)<TAB>name<TAB>evidence<TAB>old name

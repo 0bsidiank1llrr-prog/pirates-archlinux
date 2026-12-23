@@ -1,0 +1,14 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?QueuePlayOrResume2D@@YAXPAPAVSound2D@@HHHHMH@Z	889c0	open	small			low	1 2/1 (pushedx2 | regarg)
+?QueuePlayOrResume3D@@YAXPAPAVSound3D@@HVNiPoint3@@HHHHMH@Z	88b00	match	params	arg8	arg5	low	our parameter 8 is used as the original uses its 5 (int): the values are swapped at the callee or at its callers; the callers pass the values in that order too: consistent
+?QueuePlayOrResume3D@@YAXPAPAVSound3D@@HVNiPoint3@@HHHHMH@Z	88b00	match	params	arg10	arg7	low	our parameter 10 is used as the original uses its 7 (int): the values are swapped at the callee or at its callers; the callers pass the values in that order too: consistent
+?QueuePlaySound2D@@YAXHHHHPAPAVSound2D@@MH@Z	888e0	open	small			low	1 2/1 (pushedx2 | regarg)
+?QueuePlaySound3D@@YAXHVNiPoint3@@HHHHPAPAVSound3D@@MH@Z	88a80	match	params	arg7	arg4	low	our parameter 7 is used as the original uses its 4 (int): the values are swapped at the callee or at its callers; the callers pass the values in that order too: consistent
+?QueuePlaySound3DAtNode@@YAXHPAVNiAVObject@@HHHHPAPAVSound3D@@MH@Z	88ce0	match	args			low	constant on one side only: FUN_0049f930#0 ours(1, *, *, *, *, *, *, *, *, *, *, *, *) orig(*, *, *)
+?QueueSetMusicVolume@@YAXPAPAVSound2D@@HH@Z	88f40	inlined+	small		0(pushed)	medium	
+?QueueSetMusicVolume@@YAXPAPAVSound2D@@HH@Z	88f40	inlined+	args			low	constant on one side only: OutputSoundRemarksF#0 ours() orig("The audio manager has not been properly initialized yet", 0, r:1)
+?QueueStopMusic@@YAXHM@Z	88e50	inlined+	small			low	1 2/1 (pushedx2 | regarg)
+?QueueStopSound2D@@YAXPAPAVSound2D@@HM@Z	88fc0	inlined+	small			low	-0(pushed): via FUN_0049f3f0
+?QueueStopSound2D@@YAXPAPAVSound2D@@HM@Z	88fc0	inlined+	args			low	constant on one side only: OutputSoundRemarksF#0 ours() orig("The audio manager has not been properly initialized yet", 0, r:1)
+?QueueStopSound3D@@YAXPAPAVSound3D@@HM@Z	89040	inlined+	small			low	-0(pushed): via FUN_0049ff70
+?QueueStopSound3D@@YAXPAPAVSound3D@@HM@Z	89040	inlined+	args			low	constant on one side only: OutputSoundRemarksF#0 ours() orig("The audio manager has not been properly initialized yet", 0, r:1)

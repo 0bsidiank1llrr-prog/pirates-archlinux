@@ -1,0 +1,46 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0AssetIndex@@QAE@PBD000PAPAVThread@@@Z	d4b00	match	vtable	?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAVFpkArchive@@ ?$NiTStringPointerMap@PAVFpkArchive@@	PTR_FUN_0070c0e4 PTR_FUN_0070c100	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0AssetMap@@QAE@I@Z	fb640	match	vtable	?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUAssetEntry@@ ?$NiTPointerList@PAV?$BasicString@D@@ ?$NiTPointerMap@IPAUAssetEntry@@	PTR_FUN_007109d0 PTR_FUN_007109ec PTR_FUN_00710a14	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0FileCopyJob@@QAE@PAUAssetIndex@@PBD111_N@Z	fe5e0	inlined	small			low	47 2/3 (comparedx2 | comparedx3); 92 4/5 (comparedx2,storedx2 | comparedx2,storedx3)
+??0FpkArchive@@QAE@XZ	fbf10	match	vtable	FpkArchive	stream	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1?$NiTPointerList@PAV?$BasicString@D@@@@UAE@XZ	fc070	inlined	vtable	?$NiTListBase@V?$NiTPointerAllocator@I@@PAV?$BasicString@D@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAV?$BasicString@D@@	PTR_FUN_00710a08 PTR_FUN_00710a14	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1?$NiTPointerList@PAV?$BasicString@D@@@@UAE@XZ	fc070	inlined	small			low	-0(storedx3): via FUN_00522010
+??1AssetStream@@UAE@XZ	12d10	identical	vtable	FileStream	stream	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1FileCopyJob@@UAE@XZ	ff2b0	open	vtable		PTR_FUN_00710994 PTR_FUN_00710aac	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1FpkArchive@@UAE@XZ	fbec0	match	vtable	FileStream FpkArchive	stream	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAV?$BasicString@D@@@@MAEPAXI@Z	fbdf0	identical	vtable	?$NiTListBase@V?$NiTPointerAllocator@I@@PAV?$BasicString@D@@	PTR_FUN_00710a08	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_G?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUAssetEntry@@@@UAEPAXI@Z	fbe10	identical	vtable	?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUAssetEntry@@	PTR_FUN_007109d0	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_G?$NiTPointerList@PAV?$BasicString@D@@@@UAEPAXI@Z	fc050	open	vtable	?$NiTListBase@V?$NiTPointerAllocator@I@@PAV?$BasicString@D@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAV?$BasicString@D@@		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_G?$NiTPointerMap@IPAUAssetEntry@@@@UAEPAXI@Z	fbe50	match	vtable	?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUAssetEntry@@ ?$NiTPointerMap@IPAUAssetEntry@@	PTR_FUN_007109d0 PTR_FUN_007109ec	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_GAssetIndex@@QAEPAXI@Z	d4aa0	open	vtable		PTR_FUN_007109d0 PTR_FUN_007109ec	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_GAssetIndex@@QAEPAXI@Z	d4aa0	open	small			low	-1(pushed): via 1AssetIndex
+??_GAssetStream@@UAEPAXI@Z	12d50	identical	vtable	FileStream	stream	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??_GFpkArchive@@UAEPAXI@Z	fc300	inlined+	vtable		stream	low	also stored by FUN_004fbec0
+??_GFpkArchive@@UAEPAXI@Z	fc300	inlined+	vtable		PTR_FUN_007109b0	low	also stored by FUN_004fbec0
+?AssetExists@@YA_NPBD@Z	f4ed0	match	small	1(regarg)		medium	
+?Clear@AssetMap@@QAEX_N@Z	fb6a0	inlined	small			low	0 1/4 (compared | compared,storedx3)
+?CloseArchive@FpkArchive@@QAEXXZ	fe030	open	vtable	?$NiTListBase@V?$NiTPointerAllocator@I@@PAV?$BasicString@D@@ ?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUAssetEntry@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAV?$BasicString@D@@ ?$NiTPointerMap@IPAUAssetEntry@@	PTR_FUN_007109d0 PTR_FUN_007109ec	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CopyAssetFile@@YAHPBD0_N@Z	f50b0	open	vtable		stream	low	also stored by FUN_004f4f50
+?CopyAssetFile@@YAHPBD0_N@Z	f50b0	open	small			low	0 3/10 (pushedx2,regarg | comparedx7,pushedx3); 1 2/1 (regargx2 | regarg); 2 1/2 (pushed | pushed,regarg)
+?CopyAssetFile@@YAHPBD0_N@Z	f50b0	open	args			low	constant on one side only: ind#1 ours(*, *, *, *, *, *, *, *, *, *, *, *, *, *, *, *, *, *) orig(*, 47); ind#0 ours(*, *, *, *, *, *, *, *, *, *, *, *, *, *, *, *, *, *, r:1) orig(*, 92); FUN_004f4f50#0 ours(*, *, r:1) orig(0, r:1)
+?CopyMatching@FileCopyJob@@QAEXPBD0@Z	fe7f0	open	small	22(regarg)		medium	
+?CopyMatching@FileCopyJob@@QAEXPBD0@Z	fe7f0	open	small			low	0 3/2 (compared,regargx2 | compared,regarg)
+?CopyOneFile@FileCopyJob@@QAEXPBDPBU_WIN32_FIND_DATAA@@@Z	fe9c0	open	small			low	0 21/19 (comparedx7,pushedx6,storedx8 | compared,pushedx4,regargx4,storedx10); 1 4/7 (pushedx3,regarg | pushedx3,regargx4); 3 2/4 (pushedx2 | comparedx3,stored)
+?CopyOneFile@FileCopyJob@@QAEXPBDPBU_WIN32_FIND_DATAA@@@Z	fe9c0	open	args			low	constant on one side only: FUN_004f1d50#0 ours(0, 3) orig(r:0)
+?CreateDirs@FileCopyJob@@QAEXPBD@Z	ff0d0	inlined	small			low	0 3/4 (pushed,regarg,stored | pushed,regarg,storedx2)
+?Find@AssetMap@@QAEPAUAssetEntry@@PBD@Z	fb7c0	inlined+	small			low	0 3/1 (regarg,storedx2 | stored)
+?MountAssetIndex@@YAPAUAssetIndex@@PBD0@Z	f5290	match	vtable	?$NiTArray@PAUAssetIndex@@	PTR_FUN_00710658	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Refresh@AssetIndex@@QAEXPAUAssetEntry@@@Z	fc7a0	open	small			low	0 2/3 (pushed,stored | storedx3)
+?Refresh@AssetIndex@@QAEXPAUAssetEntry@@@Z	fc7a0	open	args			low	constant on one side only: strrchr#0 ours(*, 92, *, 4) orig(*, 92)
+?ScanArchives@AssetIndex@@QAEXPBD0@Z	fc360	inlined	small			low	0 4/14 (pushedx2,storedx2 | compared,pushedx2,storedx11)
+?ScanFolder@AssetMap@@QAEHPBD_N0@Z	fb970	open	small			low	0 17/10 (comparedx6,pushedx3,regarg,storedx7 | comparedx3,pushedx4,regargx3)
+?Set@AssetEntry@@QAEXPAV?$BasicString@D@@PBDPBU_FILETIME@@I1@Z	fe2d0	match	small			low	0 5/9 (compared,storedx4 | comparedx3,storedx6)
+?ShutdownAssetIndexes@@YAXXZ	d4a30	open	vtable		PTR_FUN_007109d0	low	also stored by FUN_004f53b0
+?ShutdownAssetIndexes@@YAXXZ	d4a30	open	vtable		PTR_FUN_007109ec	low	also stored by FUN_004f53b0
+?ShutdownAssetIndexes@@YAXXZ	d4a30	open	small			low	1 1/2 (pushed | pushedx2)
+?ShutdownAssetIndexes@@YAXXZ	d4a30	open	args			low	constant on one side only: FUN_004f53b0#0 ours(1) orig()
+?UnmountAll@AssetIndex@@QAEXXZ	fc180	open	vtable	?$NiTListBase@V?$NiTPointerAllocator@I@@PAV?$BasicString@D@@ ?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUAssetEntry@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAV?$BasicString@D@@ ?$NiTPointerMap@IPAUAssetEntry@@	PTR_FUN_007109b0 PTR_FUN_007109d0 PTR_FUN_007109ec stream	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?UnmountAll@AssetIndex@@QAEXXZ	fc180	open	small			low	0 6/3 (comparedx2,storedx4 | compared,storedx2); 1 2/3 (pushedx3 | pushedx3)
+?UnmountAllAssetIndexes@@YAX_N@Z	f53b0	open	vtable		PTR_FUN_007109d0 PTR_FUN_007109ec	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?UnmountAllAssetIndexes@@YAX_N@Z	f53b0	open	small			low	-1(pushedx2): via 1AssetIndex
+?UnmountAssetIndex@@YAXPAUAssetIndex@@@Z	f5330	open	small			low	-1(pushed): via 1AssetIndex

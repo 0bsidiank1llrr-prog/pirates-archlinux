@@ -1,0 +1,4 @@
+# The ui / menu / pedia quality pass's rename map (tools/quality/apply_renames.py --map checks/rename/ui.tsv).
+# Columns as checks/rename/shared.tsv.
+# kind	old	new	owner	evidence	confidence
+global	g_pUnkWheelScrollbar	g_pWheelScrollbar		PauseMenuListener::OnEvent steps it back / forward on FXE_WheelUp / FXE_WheelDown when it is the event's widget; no writer found in the game band	thin

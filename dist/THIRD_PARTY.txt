@@ -1,0 +1,24 @@
+Third-party components in this package
+======================================
+
+DXVK {DXVK_VERSION} (d3d9x64.dll: DXVK's x64 d3d9.dll, renamed)
+    https://github.com/doitsujin/dxvk
+    zlib/libpng licence; the full text is in pirates64_license_dxvk.txt.
+
+SDL 3.4.20 (SDL3.dll: the gamepads)
+    https://github.com/libsdl-org/SDL
+    zlib licence; the full text is in pirates64_license_sdl3.txt.
+
+Middleware
+----------
+The game uses the same middleware as the original. Each belongs to its owner.
+
+    Miles Sound System 9.3, RAD Game Tools      mss64.dll, mss64midi.dll, miles9\
+    Bink Video, RAD Game Tools                  binkw64.dll
+    Gamebryo, Emergent Game Technologies        linked into pirates64.exe
+    Steamworks API 1.65, Valve                  steam_api64.dll
+
+Sid Meier's Pirates!
+--------------------
+Sid Meier's Pirates! is the property of Firaxis Games and 2K. This is an unofficial fan project, not affiliated
+with or endorsed by them. It contains none of the game's data: you need your own copy of the game to play.

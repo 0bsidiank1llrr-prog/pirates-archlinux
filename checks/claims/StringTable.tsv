@@ -1,0 +1,21 @@
+#symbol	rva	note
+?Open@StringTable@@QAEHPBV?$BasicString@D@@_N1@Z	fd020	was StringTable_Open
+?ReadHeader@StringTable@@QAEHXZ	fd180	was StringTable_ReadHeader
+?ReadIndex@StringTable@@QAEHXZ	fd260	was StringTable_ReadIndex
+?Close@StringTable@@QAEXXZ	fd340	was StringTable_Close
+?Lookup@StringTable@@QAE_NIPAV?$BasicString@D@@@Z	fd440	was StringTable_Lookup
+?ReadEntry@StringTable@@QAE_NIPAV?$BasicString@D@@@Z	fd4c0	was StringTable_ReadEntry
+?GetFromBlock@StringTable@@QAE_NIPAV?$BasicString@D@@@Z	fd5e0	was StringTable_GetFromBlock
+?FillBlock@StringTable@@QAE_NI@Z	fd630	was StringTable_FillBlock
+?SuspendStringTables@@YAXXZ	fd6c0
+?ResumeStringTables@@YAXXZ	fd730
+?Find@StringTableCache@@QAE_NIPAV?$BasicString@D@@@Z	fd7b0	was StringTableCache_Find
+?Insert@StringTableCache@@QAEXIPBV?$BasicString@D@@@Z	fd810	was StringTableCache_Insert
+?AddFirstEmpty@?$NiTArray@PAVStringTable@@@@QAEIABQAVStringTable@@@Z	fd880	engine template (Gamebryo NiTArray.inl), instantiated from the header, not transcribed
+?EvictOldest@StringTableCache@@QAEIXZ	fda70	was StringTableCache_EvictOldest
+??8StringCacheSlot@@QBE_NABU0@@Z	f7cc0
+??0StringTableCache@@QAE@H@Z	f7fe0
+?Clear@StringTableCache@@QAEXXZ	f7e00
+??0StringTable@@QAE@XZ	f7f80
+??1StringTable@@QAE@XZ	f7ed0
+??0StringCacheSlot@@QAE@V?$BasicString@D@@K@Z	f7c50

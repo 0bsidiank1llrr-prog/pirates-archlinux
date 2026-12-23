@@ -1,0 +1,56 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$NiPointer@VNiAVObject@@@@QAE@PAVNiAVObject@@@Z		unclaimed						
+??0?$NiPointer@VNiCollisionObject@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VNiLines@@@@QAE@PAVNiLines@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0NiColorA@@QAE@MMMM@Z		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiCollisionObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiLines@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??4?$NiPointer@VNiCollisionObject@@@@QAEAAV0@PAVNiCollisionObject@@@Z		unclaimed						
+??8NiPoint3@@QBE_NABV0@@Z		unclaimed						
+??9?$NiPointer@VNiAVObject@@@@QBE_NPAVNiAVObject@@@Z		unclaimed						
+??9NiPoint3@@QBE_NABV0@@Z		unclaimed						
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??B?$NiPointer@VNiCollisionObject@@@@QBEPAVNiCollisionObject@@XZ		unclaimed						
+??B?$NiPointer@VNiLines@@@@QBEPAVNiLines@@XZ		unclaimed						
+??C?$NiPointer@VNiCollisionObject@@@@QBEPAVNiCollisionObject@@XZ		unclaimed						
+??C?$NiPointer@VNiLines@@@@QBEPAVNiLines@@XZ		unclaimed						
+??C?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_FNiColorA@@QAEXXZ		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddFirstEmpty@?$NiTArray@PAVNiAVObject@@@@QAEIABQAVNiAVObject@@@Z		unclaimed						
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?GetAt@?$NiTArray@PAVNiAVObject@@@@QBEABQAVNiAVObject@@I@Z		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetCenter@NiBoxBV@@QBEABVNiPoint3@@XZ		unclaimed						
+?GetCollisionObject@NiAVObject@@QBE?AV?$NiPointer@VNiCollisionObject@@@@XZ		unclaimed						
+?GetExtent@NiBoxBV@@QBEMH@Z		unclaimed						
+?GetModelSpaceABV@NiCollisionData@@QBEPAVNiBoundingVolume@@XZ		unclaimed						
+?GetSize@?$NiTArray@PAVNiAVObject@@@@QBEIXZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?ModelsCollide@@YA_NPAVSceneModel@@0@Z	c1a50	match	0.938	32/32				
+?RemoveAt@?$NiTArray@PAVNiAVObject@@@@QAEPAVNiAVObject@@I@Z		unclaimed						
+?SetAt@?$NiTArray@PAVNiAVObject@@@@QAEXIABQAVNiAVObject@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAVNiAVObject@@@@QAEIIABQAVNiAVObject@@@Z		unclaimed						
+?SetCenter@NiBoxBV@@QAEXABVNiPoint3@@@Z		unclaimed						
+?SetCollisionBox@@YAXPAVSceneModel@@_N1PAVNiPoint3@@PBV2@@Z	c1360	inlined	0.693	102/97	+GetSceneGraphObject	~-0xc		
+?SetCollisionMode@NiCollisionData@@QAEXW4CollisionMode@1@@Z		unclaimed						
+?SetCollisionObject@NiAVObject@@QAEXPAVNiCollisionObject@@@Z		unclaimed						
+?SetPrecacheAttributes@NiCollisionDataAccess@@SAXPAVNiAVObject@@W4CollisionMode@NiCollisionData@@@Z		unclaimed						
+?SetPropagationMode@NiCollisionData@@QAEXW4PropagationMode@1@@Z		unclaimed						
+?SetSize@?$NiTArray@PAVNiAVObject@@@@QAEXI@Z		unclaimed						
+?ShowBoundingBox@@YAXPAVSceneModel@@@Z	c1480	inlined+	0.741	500/475	-DynamicCast			also -DynamicCast; ins 500/475, expected -31

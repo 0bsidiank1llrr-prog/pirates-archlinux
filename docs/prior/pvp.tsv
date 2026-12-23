@@ -1,0 +1,155 @@
+#va	image	kind	name	type	note	source
+42b810	retail	func	MainMenu (FUN_0042b810)		visible 7-item main menu; choice -> byte table 0x7273C0 [0,7,13,11,12,14,8] -> switch; Steam: same 0x42B810 (first 16 bytes equal); gog_va=42b810 (derived: CALL_SHIPBATTLE/MENU_PUSH unshifted)	docs/DEVLOG.md:121
+7273c0	retail	data	MENU_CASE_TBL	uint8[7]	visible menu case table [0,7,13,11,12,14,8]; byte +3 (=11 Firaxis website) patched to 3 (ShipBattle(0)); Steam table byte-identical; gog_va=7253c0 (derived: pvp sig on gog exe)	docs/DEVLOG.md:121
+7273c3	retail	data	MENU_CASE_BYTE	orig=0b new=03	patch: 4th main-menu item case 11 (Visit The Firaxis Website) -> 3 (Ship Battle Simulator); verified live	docs/DEVLOG.md:185
+7273d0	retail	data	hidden 14-item menu case table	uint8[14]	[0,7,13,2,1,3,6,4,5,11,12,14,8,9]; exposes hidden cases; its menu text is NOT in the PC build	docs/DEVLOG.md:122
+6ff1c8	retail	string	menu text blob		whole 7-item main menu text, pushed at 0x42BAB2; Steam blob ptr 0x6FD1C8	docs/DEVLOG.md:202
+6fd1c8	steam	string	menu text blob (Steam)		Steam value of the MENU_PUSH imm32 (retail 0x6FF1C8)	docs/DEVLOG.md:444
+42bab2	retail	code	MENU_PUSH	orig=68c8f16f00 new=68<ptr to mod menu text>	push imm32 of main-menu text; patch the imm32 at 0x42BAB3 (first attempt wrongly patched 0x42BAB4); gog_va=42bab2	docs/DEVLOG.md:201
+42bab3	retail	code	MENU_PUSH_IMM	orig=c8f16f00 new=<ptr>	imm32 operand of the menu push (MENU_PUSH+1)	src/sigs.h:142
+419370	retail	func	FUN_00419370		main-menu case 1 = Select Difficulty...	docs/DEVLOG.md:124
+48c040	retail	func	FUN_0048c040		main-menu case 2	docs/DEVLOG.md:124
+42bd81	retail	code	CALL_SHIPBATTLE	call rel32 -> 0x479FA0	main-menu call ShipBattle(0) (case 3); hooked for exact battle begin/end bracketing; gog_va=42bd81	docs/DEVLOG.md:241
+479fa0	retail	func	ShipBattle (FUN_00479fa0)	int __cdecl ShipBattle(int mode)	23,753 bytes; mode 1 = campaign battle (from FUN_0047fe60), mode 0 = Pirates!! Ship Battle Simulator (1v1 without campaign state, difficulty prompt, key help); plain stack args (no register read before write); Steam 0x47A040; gog_va=47a040	docs/DEVLOG.md:125
+47a040	steam	func	ShipBattle (Steam)	int __cdecl(int mode)	Steam address of ShipBattle (first 8 bytes equal only)	docs/DEVLOG.md:167
+47fe60	retail	func	FUN_0047fe60		campaign caller of ShipBattle(1)	docs/DEVLOG.md:126
+47fc0b	retail	code	campaign duel call site		duel FUN_0041b1d0 called from campaign site 0x47FC0B	docs/DEVLOG.md:320
+47a1ad	retail	code	CALL_HELP_WAIT	call rel32 -> 0x42C4B0	key-help wait (Pirates!! Console Ship Battle) in simulator; skipped in PvP; gog_va=47a24d	docs/DEVLOG.md:347
+42c4b0	retail	func	FN_WAITKEY	int __cdecl(int)	wait-for-a-key; Steam 0x42C4E0 (+0x30); gog_va=42c4e0	docs/DEVLOG.md:409
+47a1f9	retail	code	CALL_DIFFPROMPT	call rel32 -> FN_DIALOG 0x430160	simulator difficulty question (Argh!/Aaargh!!/Aaaaaaaaaargh!) result stored to 0x85C158; gog_va=47a299	docs/DEVLOG.md:264
+47a280	retail	code	sim setup range start		deterministic sim setup 0x47A280..0x47A5D7: all random is rand(): wind dir, enemy type rand%5, nationality, crew, guns via difficulty; positions FUN_004dcac0	docs/DEVLOG.md:242
+47a29d	retail	code	CALL_PRESETUP	call rel32 -> 0x4809E0	hooked: pre_setup = srand(host seed) + difficulty := host's; gog_va=47a33d	docs/DEVLOG.md:244
+4809e0	retail	func	FN_PRESETUP (pre-setup)	__cdecl, plain stack args	called at 0x47A29D at the start of simulator setup; Steam 0x480A80; gog_va=480a80	docs/DEVLOG.md:279
+4dcac0	retail	func	FUN_004dcac0		ship start positions; pure trig, no rand	docs/DEVLOG.md:244
+47a5d7	retail	code	POST_SETUP	orig=8b2dd4b98b00 new=e8<rel32>90	mov ebp,[0x8BB9D4] (6 bytes) replaced by call post_setup + nop; end of setup, BEFORE the per-ship model loop; Steam 0x47A677; gog_va=47a677	src/pvp.c:2422
+47a90e	retail	code	per-ship model loop start		per-ship MODEL loop 0x47A90E-0x47AC2E runs after post_setup; mast flag bakes from +0x60 here	docs/DEVLOG.md:648
+47ac2e	retail	code	CALL_PLAYERFLAG	call rel32 -> 0x4AFBE0	last step of model loop; overrides ONLY player ship flag* node with local custom flag; skipped in PvP; gog_va=47acce	docs/DEVLOG.md:651
+4afbe0	retail	func	FN_PLAYERFLAG (FUN_004afbe0)	void __cdecl(void)	applies textures to ship model named nodes: flag* <- 0x8EAFB4, ship_playercolor_* <- 0x8EAFB0, ship_sail_emblem_lrg* <- 0x8EAFB8, ship_sail_emblem_sml* <- 0x8EAFBC; called per ship only when local_1f8==0; gog_va=4af760	docs/DEVLOG.md:626
+4bb170	retail	func	FUN_004bb170	(name)	model node lookup by name	docs/DEVLOG.md:629
+4bfc00	retail	func	FUN_004bfc00		model node lookup	docs/DEVLOG.md:629
+4bfcb0	retail	func	FUN_004bfcb0		model node lookup	docs/DEVLOG.md:629
+4bd2e0	retail	func	FUN_004bd2e0		handles Dummy MainSail / Bone_CNTR_sail_main* (sail furl)	docs/DEVLOG.md:637
+428fd0	retail	func	FUN_00428fd0 (game init)		sets custom-flag textures 0x8EAFB4/B8/BC from Config.ini via FUN_00502020	docs/DEVLOG.md:631
+502020	retail	func	FUN_00502020		Config.ini reader used by game init for custom flag	docs/DEVLOG.md:631
+4bc130	retail	func	FUN_004bc130		HUD flag icon (2D): table &DAT_008d9ad8 + nat*0x30, reads ship +0x60 live each frame	docs/DEVLOG.md:585
+43cd40	retail	func	FUN_0043cd40		builds flag textures flag_<nation>_<side>.dds into a cache (nation table PTR_DAT_00727694, 13 nations)	docs/DEVLOG.md:586
+4785f0	retail	func	FUN_004785f0		crew (D_Crew_) models, not the flag	docs/DEVLOG.md:616
+8eafb4	retail	data	DAT_008eafb4	texture ptr	custom flag texture applied to flag* node	docs/DEVLOG.md:627
+8eafb0	retail	data	DAT_008eafb0	texture ptr	ship_playercolor_* texture	docs/DEVLOG.md:628
+8eafb8	retail	data	DAT_008eafb8	texture ptr	ship_sail_emblem_lrg* texture (custom flag path)	docs/DEVLOG.md:628
+8eafbc	retail	data	DAT_008eafbc	texture ptr	ship_sail_emblem_sml* texture	docs/DEVLOG.md:629
+816330	retail	data	captain flag table (&DAT_00816330)	stride cap*0x22e	local_1f8!=0 branch: switch on captain flag table -> colors _DAT_0086bb48...	docs/DEVLOG.md:633
+727694	retail	data	PTR_DAT_00727694 (nation table)	ptr[13]	nation name table for flag textures, 13 nations	docs/DEVLOG.md:587
+8d9ad8	retail	data	DAT_008d9ad8 (flag icon table)	stride 0x30 per nationality	HUD flag icon table indexed nat*0x30	docs/DEVLOG.md:585
+47b4c2	retail	code	CALL_AIDECIDE	call rel32 -> 0x478690; add esp,8	single caller; cmp eax,-1 / -2 branches follow; gog_va=47b562	docs/DEVLOG.md:206
+478690	retail	func	AIDecide (FUN_00478690)	int __cdecl(int side,int slot)	AI per ship for side!=0; returns -1/-2 to end battle (0 = keep fighting); also handles AI collision/boarding (sword duel), striking, hull>99; Steam 0x478730; gog_va=478730	docs/DEVLOG.md:136
+479906	retail	code	AIDecide duel call site		duel FUN_0041b1d0 called from AIDecide at 0x479906	docs/DEVLOG.md:320
+47bb2d	retail	code	CALL_SHIPMOVE	call rel32 -> 0x477460; add esp,0xC	only caller of ShipMove (passes playerControlled=0); gog_va=47bbcd	docs/DEVLOG.md:206
+477460	retail	func	ShipMove (FUN_00477460)	int __cdecl(int side,int slot,char playerControlled)	reads player steering when side==0 OR playerControlled!=0 (FUN_0042d4d0(0x186,"Battle"), joyGetPosEx), then wind/damage physics; does NOT touch nationality; Steam 0x477500 (16 bytes equal); gog_va=477500	docs/DEVLOG.md:138
+42d4d0	retail	func	FUN_0042d4d0	(0x186,"Battle")	player steering input read in ShipMove	docs/DEVLOG.md:139
+477c10	retail	func	Fire (FUN_00477c10)	int __cdecl(int side,unsigned slot,int x,int y)	picks nearest target on other side, launches broadside; (-1,-1) only starts a broadside (sets +0x4C cannons to fire); Steam 0x477CB0; gog_va=477cb0	docs/DEVLOG.md:140
+479f49	retail	code	CALL_FIRE_OTHER	call rel32 -> 0x477C10	Fire from AI code with (-1,-1); gog_va=479fe9	docs/DEVLOG.md:206
+47e446	retail	code	CALL_FIRE_AI	call rel32 -> 0x477C10	AI broadside loop in ShipBattle: Fire(side,slot,x*100,y*100) fires queued cannons one per frame with rand spread (any ship); left unhooked from v4.2; gog_va=47e4e6	docs/DEVLOG.md:289
+47f25e	retail	code	CALL_FIRE_PLAYER	call rel32 -> 0x477C10	player Space -> Fire(0,0,-1,-1); gog_va=47f2fe	docs/DEVLOG.md:207
+42e410	retail	func	InputEvent / FN_DUEL_INPUT (FUN_0042e410)	int __cdecl(void)	returns next key/UI event; Steam 0x42E440 (+0x30); gog_va=42e440	docs/DEVLOG.md:142
+476090	retail	func	FUN_00476090	(x,y)	land test; map flags byte table 0x74FE48	docs/DEVLOG.md:145
+74fe48	retail	data	map flags byte table	uint8[]	used by land test FUN_00476090	docs/DEVLOG.md:145
+4760f0	retail	func	FUN_004760f0		frame start (design-doc hook target)	docs/PVP_DESIGN.md:22
+8be468	retail	data	SHIP_BASE	ship[2][4], 0x4A8 each	battle ship table, index side*4+slot; Steam 0x8BC468; gog_va=8bc468	docs/DEVLOG.md:129
+8bf708	retail	data	ship[1][0]	0x4A8	side 1 slot 0 entry (enemy / PvP puppet)	docs/DEVLOG.md:130
+8bf768	retail	data	DAT_008bf768	int32	ship[1][0]+0x60 enemy nationality set at setup = rand & 3	docs/DEVLOG.md:588
+8be4c8	retail	data	_DAT_008be4c8	int32	ship[0][0]+0x60 player nationality: set 4 then zeroed to 0 (Spanish)	docs/DEVLOG.md:616
+8bc468	steam	data	SHIP_BASE (Steam)	ship[2][4], 0x4A8 each	Steam address (.data shifted -0x2000)	docs/DEVLOG.md:406
+85c158	retail	data	DIFFICULTY	int32 0..2	sim difficulty Argh!/Aaargh!!/Aaaaaaaaaargh!; also gates the duel weapon dialog (only if != 0); Steam 0x85A158; gog_va=85a158	docs/DEVLOG.md:127
+85a158	steam	data	DIFFICULTY (Steam)	int32		docs/DEVLOG.md:406
+85c0f8	retail	data	WIND_SPEED	int32	wind speed, random walk 4..20 via rand(); Steam 0x85A0F8; gog_va=85a0f8	docs/DEVLOG.md:144
+85a0f8	steam	data	WIND_SPEED (Steam)	int32		docs/DEVLOG.md:407
+7273bc	retail	data	WIND_DIR_A	uint32	wind direction; gog_va=7253bc	docs/DEVLOG.md:144
+727800	retail	data	WIND_DIR_B	uint32	wind direction (second value); gog_va=725800	docs/DEVLOG.md:144
+8bb9d4	retail	data	BATTLE_ORIG_D4	int32	battle origin / location; Steam 0x8B99D4; gog_va=8b99d4	docs/DEVLOG.md:144
+8bb9d0	retail	data	BATTLE_ORIG_D0	int32	battle origin / location; gog_va=8b99d0	docs/DEVLOG.md:144
+8b99d4	steam	data	BATTLE_ORIG_D4 (Steam)	int32		docs/DEVLOG.md:407
+85c164	retail	data	battle flags	uint32	'p' pause toggles bit 2	docs/DEVLOG.md:143
+8bb9b0	retail	data	BOARD_COUNTER	int32	frames of contact (distance < 200000 && FUN_004c2120 collision && crews != 0, hulls < 100); > 30 -> board; gog_va=8b99b0	docs/DEVLOG.md:302
+4c2120	retail	func	FUN_004c2120		ship collision test used by boarding counter	docs/DEVLOG.md:303
+47e540	retail	code	boarding block start		boarding in the battle loop ~0x47E540..0x47E6F9	docs/DEVLOG.md:302
+47e5a7	retail	code	CALL_COLLIDE	call rel32 -> SetText 0x4F7660	sim (mode 0): SetText The ships collide...; hooked to start PvP boarding; gog_va=47e647	docs/DEVLOG.md:304
+47e638	retail	code	CALL_MELEE_TEXT	call rel32 -> AppendText 0x4F7680	AppendText @NUM Pirates vs. @NUM crewmen; hooked (duel / verdict sync); gog_va=47e6d8	docs/DEVLOG.md:305
+47e659	retail	code	MELEE_VERDICT	bytes 3b d0 7e 34 (cmp edx,eax; jle)	verdict: cmp crew0*lvl0, crew1*lvl1; jle -> captured (so a tie = both lose); gog_va=47e6f9	docs/DEVLOG.md:305
+480c30	retail	func	FUN_00480c30		battle-scene cleanup only	docs/DEVLOG.md:308
+478fa8	retail	code	PLAYAGAIN_0	call rel32 -> FN_DIALOG	Play again? dialog (AIDecide path); gog_va=479048	docs/DEVLOG.md:309
+4791a0	retail	code	PLAYAGAIN_1	call rel32 -> FN_DIALOG	Play again? dialog (AIDecide path); gog_va=479240	docs/DEVLOG.md:309
+4792a7	retail	code	PLAYAGAIN_2	call rel32 -> FN_DIALOG	Play again? dialog (AIDecide path); gog_va=479347	docs/DEVLOG.md:309
+47cbee	retail	code	PLAYAGAIN_3	call rel32 -> FN_DIALOG	Play again? dialog; gog_va=47cc8e	docs/DEVLOG.md:309
+47e6d7	retail	code	PLAYAGAIN_4	call rel32 -> FN_DIALOG	Play again? dialog; gog_va=47e777	docs/DEVLOG.md:309
+47b56b	retail	code	CALL_HUD_NAME0	call rel32 -> SetText	my ship HUD title Pirate @SHIPTYPE '@SHIPNAME' (type, 12-byte name); gog_va=47b60b	docs/DEVLOG.md:293
+47b52c	retail	code	CALL_HUD_NAME1	call rel32 -> SetText	other ship HUD title @NATIONALITY @SHIPTYPE (nat, type); gog_va=47b5cc	docs/DEVLOG.md:294
+47b680	retail	code	HUD_FLAG0	orig=b904000000 new=b9<flag>	mov ecx,4 = my ship HUD flag icon index (4 = Pirate); imm patched to chosen flag; gog_va=47b720	docs/DEVLOG.md:295
+430160	retail	func	FN_DIALOG (FUN_00430160)	int __cdecl(int x,int y,const char* pcx,unsigned disabledMask,unsigned timeoutMs(-1 none),void* cb6,void(__cdecl* cb7)(int sel),int=-1,int=0,int noEsc)	game dialog; returns option index / -1 Esc / -2 timeout; cb7 called every frame; text from SetText, lines starting with a space are options; Steam 0x430190; gog_va=430190	docs/DEVLOG.md:260
+430b48	retail	code	dialog cb7 call site	add esp,4	per-frame callback call inside FN_DIALOG (cdecl)	docs/DEVLOG.md:261
+4f7660	retail	func	FN_SETTEXT (FUN_004f7660)	int __cdecl(const char* fmt,...) + ESI = text-formatter object (0x8EBF58)	set dialog text, @ tokens; passes ESI to FUN_004f76a0; game does mov esi,0x8EBF58 before 736 of its 745 calls; Steam 0x4F6090 (-0x15D0); gog_va=4f6090	docs/DEVLOG.md:262
+4f7680	retail	func	FN_APPENDTEXT	int __cdecl(const char* fmt,...) + ESI	append text; sig bytes: mov ecx,[esp+4]; push 1; lea eax,[esp+12]; push eax; call (SetText pushes 0); Steam 0x4F60B0; gog_va=4f60b0	src/sigdata.h:20
+4f76a0	retail	func	FUN_004f76a0		text formatter; uses ESI as formatter object (lea eax,[esi+0x6c])	docs/DEVLOG.md:276
+8ebf58	retail	data	SETTEXT_OBJ	text formatter object	ESI value for SetText; Steam 0x8E9F58; gog_va=8e9f58	docs/DEVLOG.md:276
+42c140	retail	func	FUN_0042c140		WM_CHAR handler: stores the char in 0x86E338	docs/DEVLOG.md:263
+86e338	retail	data	WMCHAR_STORE (INPUT_CHAR)	int32	WM_CHAR slot read by the dialog; writing 0x1B closes the dialog (Esc); gog_va=86c338	docs/DEVLOG.md:263
+42e1a0	retail	func	FUN_0042e1a0		dialog reads the stored char (0x1B = Esc closes)	docs/DEVLOG.md:263
+85c26c	retail	data	SCREEN_W	int32	screen width; gog_va=85a26c	docs/DEVLOG.md:264
+85c268	retail	data	SCREEN_H	int32	screen height; gog_va=85a268	docs/DEVLOG.md:264
+4f6090	retail	func	wndproc 0x4F6090		game window proc: WM_ACTIVATE inactive -> app[+4]=0, vtable+0x10 (deactivate) -> game pauses on focus loss (NB: same number as Steam/gog SetText)	docs/DEVLOG.md:237
+4ff360	retail	func	single-instance check (FUN_004ff360)		CreateMutexA(name) -> GetLastError()==ERROR_ALREADY_EXISTS -> FindWindowA + SetForegroundWindow -> return 0 -> game exits	docs/DEVLOG.md:225
+4f5620	retail	func	FUN_004f5620		caller of the single-instance check	docs/DEVLOG.md:225
+317a4a	retail	data	KERNEL32!CreateMutexA thunk	value as written	CreateMutexA imported directly, thunk 0x317A4A (value as written; not an in-image VA, likely an RVA)	docs/DEVLOG.md:229
+41b1d0	retail	func	FN_DUEL (FUN_0041b1d0)	void __cdecl(int* res,int myCrew,int myLvl,int enemyCrew,int enemyLvl+1,int enemyNat,int captain(-1),int [0x7277FC],int 0,int 0) + ECX = place	sword duel, 32,911 bytes, one function, called from 8 places (tavern, ship, rampart duels); res[0]=1 fighter 0 won / -1 lost, res[1]/res[2] = crews after; Steam same; gog_va=41b1d0	docs/DEVLOG.md:306
+7277fc	retail	data	DUEL_ARG_7277FC	int32	passed as duel arg 8; gog_va=7257fc	docs/DEVLOG.md:321
+72ecd8	retail	data	DUEL_FIGHTERS (fighter 0)	Fighter 0x4C	fighter 0; Steam 0x72CCD8; gog_va=72ccd8	docs/DEVLOG.md:323
+72ed24	retail	data	fighter 1	Fighter 0x4C	fighter 1 (= 0x72ECD8 + 0x4C)	docs/DEVLOG.md:323
+72ed18	retail	data	fighter 0 crew	int32	res[1] = fighter 0 +0x40 crew after duel	docs/DEVLOG.md:322
+72ed64	retail	data	fighter 1 crew	int32	res[2] = fighter 1 +0x40 crew after duel	docs/DEVLOG.md:322
+72ecb8	retail	data	DUEL_WPN0	int32	fighter 0 weapon (from weapon dialog at 0x41C997, only if difficulty != 0); gog_va=72ccb8	docs/DEVLOG.md:324
+72ecbc	retail	data	DUEL_WPN1	int32	fighter 1 weapon = rand()%3; gog_va=72ccbc	docs/DEVLOG.md:324
+72eb4c	retail	data	duel place	int32	place	docs/DEVLOG.md:325
+41c997	retail	code	CALL_DUEL_WEAPON	call rel32 -> FN_DIALOG	Select your weapon dialog; return stored as fighter 0 weapon; gog_va=41c997	docs/DEVLOG.md:324
+41c8f8	retail	code	CALL_DUEL_TEXT	call rel32 -> SetText	duel subtitle (The ships collide with a mighty crash!); gog_va=41c8f8	docs/DEVLOG.md:341
+41ecae	retail	code	CALL_DUEL_PIRATES	call rel32 -> SetText	right crew label Pirates; left label = text in 0x86BB48 at duel start; gog_va=41ecae	docs/DEVLOG.md:361
+41f9be	retail	code	CALL_DUEL_INPUT	call rel32 -> 0x42E410	duel key/mouse event read per frame; gog_va=41f9be	docs/DEVLOG.md:333
+41e969	retail	code	duel dt computation		dt = (game ms diff)*2/5 clamped 5..20 at 0x41E969..0x41E97E; frame pacing >= 31 ms	docs/DEVLOG.md:326
+41e977	retail	code	DUEL_DT_SITE	orig=03c0a3ec887200 new=e8<rel32>9090	add eax,eax; mov [0x7288EC],eax replaced by call duel_dt_stub (lockstep barrier + fixed dt); gog_va=41e977	src/pvp.c:2457
+7288ec	retail	data	DUEL_DT_TGT	int32	duel time-step store target; gog_va=7268ec	src/sigdata.h:80
+41f077	retail	code	background crew fight range		0x41F077..0x41F235 weighs (adv+100)*(10-difficulty)*crew0 vs (180-adv)*crew1*enemyLvl -> asymmetric crew loss	docs/DEVLOG.md:357
+41f0af	retail	code	DUEL_CREWFIGHT_JE	orig=0f8480010000 new=e98101000090	je -> jmp: no background crew fight, no advantage drift; gog_va=41f0af	src/pvp.c:1007
+8cc91c	retail	data	DUEL_2P_FLAG	uint8	unused debug two-player flag: fighter 1 reads input (device [0x8CCBA8+4]) instead of AI and gets fighter 0's speed/parry rules; gog_va=8ca91c	docs/DEVLOG.md:327
+8ccba8	retail	data	DUEL_DEV_8CCBA8	int32[]	duel input device table ([+4] = fighter 1 device); gog_va=8caba8	docs/DEVLOG.md:327
+8ca4dc	retail	data	DUEL_DEV_8CA4DC	int32	duel input device in use for the current read; gog_va=8c84dc	src/pvp.c:793
+86bb20	retail	data	PLAYER_BYTES	uint8[16]	player character bytes 0x86BB20..0x86BB2F the duel reads; gog_va=869b20	docs/DEVLOG.md:332
+86bb48	retail	data	DUEL_CREWNAME	char[]	text buffer: enemy crew name passed to the duel; also holds end-of-battle message text (enemy ship sinks / strikes her colors ...); colors _DAT_0086bb48 in flag branch; gog_va=869b48	docs/DEVLOG.md:360
+86e35c	retail	data	MOUSE_MODE	int32	duel mouse mode (==2 alternate mapping; bit 4 -> event 0x127); gog_va=86c35c	src/pvp.c:733
+419000	retail	code	duel code range start		rand() callers in 0x419000..0x42B000 = duel logic (verified on Steam: 0x41xxxx duel, 0x48xxxx render/battle)	src/pvp.c:807
+70e008	retail	string	disc prompt		Please insert Sid Meier's Pirates, Disk 2 and press OK. (missing in Steam build)	docs/DEVLOG.md:108
+4ab6c0	retail	code	disc check site		decode obfuscated file name, GetLogicalDriveStringsA, GetDriveTypeA()==5, MessageBoxA 0x70E008 retry/cancel	docs/DEVLOG.md:106
+4b16e0	retail	code	disc check site		as 0x4AB6C0	docs/DEVLOG.md:106
+4cd2ff	retail	code	disc check site		as 0x4AB6C0; first calls GetLocalTime and only checks from 2005-11-01 on	docs/DEVLOG.md:106
+4da9f0	retail	code	disc check site		as 0x4AB6C0	docs/DEVLOG.md:106
+4dc16a	retail	code	disc check site		as 0x4AB6C0	docs/DEVLOG.md:106
+710574	retail	string	User Settings		Steam 0x70E4AC	docs/DEVLOG.md:164
+70e4ac	steam	string	User Settings (Steam)			docs/DEVLOG.md:164
+708738	steam	string	battle HUD string (Steam)			docs/DEVLOG.md:164
+4d27d0	retail	func	SettingsLoad		Steam 0x4D1A60 (16 bytes equal)	docs/DEVLOG.md:167
+4d1a60	steam	func	SettingsLoad (Steam)			docs/DEVLOG.md:167
+477500	steam	func	ShipMove (Steam)	int __cdecl(int,int,char)	Steam address (+0xA0 battle-code shift)	docs/DEVLOG.md:166
+42e440	steam	func	InputEvent (Steam)			docs/DEVLOG.md:166
+42c4e0	steam	func	FN_WAITKEY (Steam)			docs/DEVLOG.md:409
+430190	steam	func	FN_DIALOG (Steam)			docs/DEVLOG.md:409
+477cb0	steam	func	FN_FIRE (Steam)			docs/DEVLOG.md:410
+478730	steam	func	FN_AIDECIDE (Steam)			docs/DEVLOG.md:410
+480a80	steam	func	FN_PRESETUP (Steam)			docs/DEVLOG.md:411
+47a677	steam	code	POST_SETUP (Steam)			docs/DEVLOG.md:411
+4f6090	steam	func	FN_SETTEXT (Steam)			docs/DEVLOG.md:413
+4f60b0	steam	func	FN_APPENDTEXT (Steam)			docs/DEVLOG.md:413
+72ccd8	steam	data	DUEL_FIGHTERS (Steam)			docs/DEVLOG.md:406
+8e9f58	steam	data	SETTEXT_OBJ (Steam)			docs/DEVLOG.md:406
+401000	retail	const	TEXT_VA / TEXT_SIZE	0x2C05BA bytes	.text SHA-256 over VirtualSize 0x2C05BA = cac930ce25dbf0f8a7766d59e7f054262b4315540e6b142a79851336146b79ba (retail gate / cross-build compat token)	src/pvp.c:43
+8bc668	retail	data	cannonball block (unmapped)		cannonball state layout 0x8BC668 block: not mapped	docs/PVP_DESIGN.md:73
+8bb9d8	retail	data	cannonball block (unmapped)		0x8BB9D8 block: not mapped; hit resolution function not mapped	docs/PVP_DESIGN.md:73
+7c366be9	unknown	func	MSVCR71!rand	int __cdecl(void)	msvcr71.dll RVA 0x26BE9 at preferred base (no reloc); first insn call _getptd (E8 48 2A FE FF); Steam reaches it through a DRM-wrapper thunk	docs/DEVLOG.md:546
+7c366bdc	unknown	func	MSVCR71!srand	void __cdecl(unsigned)	logged address of srand via GetProcAddress on Steam	docs/DEVLOG.md:477

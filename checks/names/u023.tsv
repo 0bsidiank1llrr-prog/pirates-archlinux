@@ -1,0 +1,13 @@
+39fe0	func	GetLandPathDirection	body: a local PathFinder (16 x 16, estimate 3a3e0, cost 39f50, can-step 39f10); FindPath from (fromX EAX, fromY stack 2) to (toX EBX, toY stack 1); GetDirectionOfOffset of the found node's first step; caller RunLandUnitAI	FUN_00439fe0
+39f10	func	CanLandPathStep	body: PathStepFn; 0 into LT_Blocked, else FindLandUnitAt(to, side 1) == -1	FUN_00439f10
+39f50	func	LandPathStepCost	body: PathStepFn; 100 - g_landCellHeight / 50, plus 100 (cavalry 170, gunmen with a target 55) where g_featureMap[x * 293 + y] == 1	FUN_00439f50
+3a3e0	func	EstimateLandPath	body: PathEstimateFn; the rough distance of (x0 - x1, y0 - y1)	FUN_0043a3e0
+	enum	LAND_HINT_GOAL_INDEX	body (3a0c0): case 15 is the goal text; LAND_HINT_GOAL (0x8000) is its bit	
+38e30	func	?RunLandBattle@@YA?AUDuelOutcome@@H@Z	body: city in EAX, result buffer pushed; StartLandTurn(0), SetUpLandBattle, the frame loop (UpdateLandBattleSide x2, SelectNextLandUnit, DrawLandBattle, "Fight" keys, clicks, edge scrolling, 30 ms pacing) until outcome > 1000 / < -1000 or g_bQuitting; frees the models, EndLandBattle; {outcome > 0, party figures * g_landMenPerFigure, uninitialised}	FUN_00438e30
+3a240	func	OpenLandBattleScene	body: a86a0, music 0xa5 (PlayMusic inlined), new LandGroundDecals into 4ca984, af990(6), PushScreenState(g_screenId | 0x0fffffff); caller SetUpLandBattle	FUN_0043a240
+3a350	func	CloseLandBattleScene	body: a88d0, delete g_pLandGround, PopScreenState; caller EndLandBattle	FUN_0043a350
+3a3b0	func	IsLandStepOpen	body: PathStepFn of 3a800's finder: 0 into LT_Blocked or LT_BlockedBare	FUN_0043a3b0
+3a420	func	FindLandRockToClear	body: the LT_Blocked cell with the least rough distance to the gate (13, 9) plus to (x, y); out pointers; false when none	FUN_0043a420
+3a800	func	CheckLandPathsToGate	body: a finder (estimate 3a3e0, can-step 3a3b0); each open cell FindPath to (13, 9); with the bool, rocks from 3a420 become rand() % 2 (open / forest) until it finds one; returns whether a cell was cut off, true at once when no rock is left	FUN_0043a800
+	enum	LUF_Holding	body (38e30): Space ends the selected unit's turn with movesLeft 0, stepCounter -99, panic less a quarter and this flag; OrderLandUnit clears it; HasLineOfSight widens the view with it	LUF_Unk80
+	enum	LUT_Unused	body (38e30): the model release skips type 6; no unit or model has it	

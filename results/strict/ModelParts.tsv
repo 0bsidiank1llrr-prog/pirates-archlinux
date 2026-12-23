@@ -1,0 +1,3 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?SetSailDamageMaps@@YAXPAVNiGeometry@@I@Z	bfef0	match	vtable	ShaderMap@NiTexturingProperty	PTR_FUN_0070d038	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?SetSailDamageMaps@@YAXPAVNiGeometry@@I@Z	bfef0	match	order	LoadTexture operator_new operator_new Map	operator_new LoadTexture operator_new Map	low	same callees, another order from call 8

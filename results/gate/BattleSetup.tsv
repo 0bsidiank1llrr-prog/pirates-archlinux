@@ -1,0 +1,58 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$NiPointer@VNiKFMTool@@@@QAE@PAVNiKFMTool@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VSceneModel@@@@QAE@PAVSceneModel@@@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiRefObject@@QAE@XZ		unclaimed						
+??0SceneModel@@QAE@PBDIPAVNiNode@@HHHHIHHHH@Z		unclaimed						
+??0WaitCursor@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiKFMTool@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VSceneModel@@@@QAE@XZ		unclaimed						
+??1NiRefObject@@UAE@XZ		unclaimed						
+??1WaitCursor@@QAE@XZ		unclaimed						
+??4?$NiPointer@VSceneModel@@@@QAEAAV0@PAVSceneModel@@@Z		unclaimed						
+??9?$NiPointer@VSceneModel@@@@QBE_NPAVSceneModel@@@Z		unclaimed						
+??B?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??C?$NiPointer@VSceneModel@@@@QBEPAVSceneModel@@XZ		unclaimed						
+??I@YA?AW4ePlayerGameFlags@@W40@0@Z		unclaimed						
+??I@YA?AW4eShipFlags@@W40@0@Z		unclaimed						
+??S@YA?AW4eGameFlags@@W40@@Z		unclaimed						
+??U@YA?AW4eBattleShipFlags@@W40@0@Z		unclaimed						
+??U@YA?AW4eGameFlags@@W40@0@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_GNiRefObject@@UAEPAXI@Z		unclaimed						
+??_GSceneModel@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?BeginBattleScene@@YAXXZ	80a80	inlined	0.480	179/200	+FUN_004e4370 +FUN_004e4530	~-0x64 ~-0x3c	-INT_007264b8 -CHAR_01h_007264bc	
+?CreateBattleShipsAndDoBattle@@YAHH@Z	7ff00	open	0.504	678/731	-ftol2 -FUN_004e7510 -FUN_004e7760	-0x4000 ~-0x10	-PTR_0072cd78	
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?EndBattleScene@@YAXXZ	80cd0	open	0.771	224/235	+FUN_004e4370 +FUN_004e4530	-0xfffe ~-0x64 ~-0x3c		unexplained: -0xfffe +FUN_004e4370
+?GetHeadPos@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUTimedEffect@@@@QBEPAXXZ		unclaimed						
+?GetNext@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUTimedEffect@@@@QBEABQAUTimedEffect@@AAPAX@Z		unclaimed						
+?GetRoughDistanceFromComponents@@YAHHH@Z		unclaimed						
+?GetSinkingShipOpacity@@YAHHH@Z	80f90	match	0.507	99/118				
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IsEmpty@?$NiTListBase@V?$NiTPointerAllocator@I@@PAUTimedEffect@@@@QBE_NXZ		unclaimed						
+?PopScreenState@@YAXXZ		unclaimed						
+?PopWorldLights@@YAXXZ		unclaimed						
+?PushScreenState@@YAXH@Z		unclaimed						
+?Restore@WaitCursor@@QAEXXZ		unclaimed						
+?RestoreWorldLights@@YAXXZ	81180	match	0.947	19/19				
+?SceneX@@YAHH@Z		unclaimed						
+?SceneY@@YAHH@Z		unclaimed						
+?SetSwitch@NiDynamicEffect@@QAEX_N@Z		unclaimed						
+?TurnOffWorldLights@@YAXXZ	81100	match	0.889	14/13				
+?TurnOnWorldLights@@YAXXZ	81140	match	0.889	14/13				

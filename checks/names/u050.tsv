@@ -1,0 +1,31 @@
+#rva	kind	name	evidence	old name
+6f6d0	func	UnloadIntroTavernScene	body: the reverse of LoadIntroTavernScene (6ee50): world lights popped, fx_candle taken off, the tavern's lights off g_pActorRoot, PopCamera, the scene's smart pointers released, a85a0, the screen state popped	FUN_0046f6d0
+6f860	func	DrawIntroTavernScene	body: the background quad of s_pIntroScene (+0x40) and every model drawn with the scene's animation (+0x44) at its time (+0x48), the camera animated; the time advanced by the frame's	FUN_0046f860
+6fa20	func	PlayIntroTavernShot	body: loads the background picture (EDX), plays the animation for the player's animation length or the stack duration, music by animation (3100..3400: the nations' music), draws the caption from 1200 ms; returns 1 when Esc / Space / Enter / a click / quitting cut it short	FUN_0046fa20
+6fd50	func	HighlightIntroCaptain	body: dims the previous table's fx_candle and captain light (dimmer 1.0) and brightens the new one's (dimmer 2.0); caller 6fe30 when the table under the cursor changes	FUN_0046fd50
+6fe30	func	PlayIntroTavern	body: the tavern of the opening: "Seeking passage...", the sign-up sheet (71a40), "Take yer pick!" over the four tables, picks g_playersInitialCity from the chosen table's nation, "Welcome aboard Mr. @PCNAME"	FUN_0046fe30
+709b0	func	??1IntroTavernScene@@QAE@XZ	body: releases +0x40, then +0x2c .. +0x0 in reverse: the implicit destructor of 6fe30's local	FUN_004709b0
+70a80	func	TrimNameToFit	body: drops the last character while the name is over 25 characters or wider than a quarter of the screen; returns 1 when nothing was dropped; callers: the player's name (70b90), the ship's name (71120), CityEconomy's load (28fd0)	FUN_00470a80
+70b90	func	EnterPlayerName	body: the name typed on the sign-up sheet (DrawSignupSheet(1)), blinking '_' cursor, Esc clears, Backspace, Enter or Continue finish; stores g_playerName	FUN_00470b90
+71120	func	EnterShipName	body: "Name your @SHIPTYPE:  " over pauseMenuBG.dds, the same typing as 70b90; stores g_playerShipNames[EAX]; caller 3e550 (fleet screen)	FUN_00471120
+71860	func	BeginSignupSheet	body: signUp_BG.dds, the Fx widget library, the Continue button (id 15), screen 0x80700, the three menu fonts, signupfont_48pt.fnt	FUN_00471860
+719a0	func	EndSignupSheet	body: the reverse of 71860	FUN_004719a0
+71a40	func	RunSignupSheet	body: 71860, defaults (Apprentice, fencing, era 3), name then choices until accepted, the era to the start year, 719a0	FUN_00471a40
+71ab0	func	StartNewCareer	body: PiratesOpening1.bik, clears the event log, copies the default city table, the tavern (6fe30), PiratesOpening2.bik; false when quitting	FUN_00471ab0
+476bdc	data	s_pIntroScene	body: 6fa20 and 6fe30 store the scene there, 6f860 draws it	INT_00876bdc
+bc160	func	?GetAnimationDurationMs@SceneModel@@QAEHH@Z	body: model in ECX, animation in EAX: -1 the model's own duration (+0x2c), else the animation's (GetAnimation, ba7c0), times 1000 to int	FUN_004bc160
+bed70	proto	void FUN_004bed70(SceneModel* model, int lightSet)	body: model and set on the stack (ret 8), +0x5c = set, lights at +0x88 switched by their extra data; header had two unsigned ints	FUN_004bed70
+c1210	proto	void* FUN_004c1210(const char* dummyName, int index, SceneModel* effect, SceneModel* model)	u003's reading, confirmed at 6fd50 (name EAX, index ECX, effect EDX, model on the stack); header had char ()	FUN_004c1210
+b17f0	func	AddPauseMenuButton	body: menu EDX, id ECX, (text, model, x, y, a7) on the stack; ids 15..38 scale x by 1024/640 and y by 768/480; new 0x294-byte button	FUN_004b17f0
+b1940	func	RemovePauseMenuButton	body: menu ESI, id EDI: detaches the button from the widgets when shown, releases it	FUN_004b1940
+b20f0	func	LoadMenuFont	body: index EBX: deletes g_fonts[index], loads a new font from the name table 3261f4[index]	FUN_004b20f0
+b2170	func	FreeMenuFonts	body: deletes the three g_fonts	FUN_004b2170
+108120	func	??0FFont@@QAE@XZ	body: this in EAX, zeroes the font, links it into the font list 4cad20 (+0x60)	FUN_00508120
+108190	func	??1FFont@@QAE@XZ	body: this in ESI, unlinks it from 4cad20, releases its textures	FUN_00508190
+108670	proto	int FUN_00508670(FFont* font, const char* path)	callers 71860 / b20f0 push the new font and the .fnt name	FUN_00508670
+327b28	data	?ms_pkManager@NiGeometryGroupManager@@1PAV1@A	engine: set by the constructor at 1510a0 (vtable 6c228c); its CreateGroup(DYNAMIC, 0) gives a font's +0x64 (was g_pUnkFontSource; u117)	INT_00727b28
+4c9568	data	g_fonts	u029's name; b20f0 / b2170 load and free them, [2] draws the player's name on the sign-up sheet	PTR_008c9568
+81180	func	RestoreWorldLights	battle/BattleSetup.h names it so: PopWorldLights out of line with g_bUpdateEffects set after; called by 6fe30 on quitting	FUN_00481180
+71b40	func	PrepareSailing	body: wait cursor; flagship position to g_playerX/YPosLo, the nearest port city and g_nearestTownDistance, the landscape (ed490, streaming forced), storms, wakes, g_unkPortEntryTable cleared, garrisons clamped at 0, privateers / raiders get a home city, sea sounds restarted; callers 71e00 (the sailing loop), b6070	FUN_00471b40
+4ca9c0	data	g_unkSailingState	body: PrepareSailing sets it to 2; meaning not read	INT_008ca9c0
+4b9991	data	g_bSeaMusicPending	guess: PrepareSailing clears it after restarting the sea sounds (98260 / 97fd0 / a24b0)	CHAR_00h_008b9991

@@ -1,0 +1,41 @@
+#rva	kind	name	evidence	old name
+102840	func	??0FxListBox@@QAE@XZ	body (u127); this in ESI	FUN_00102840
+1028e0	func	??_GFxListBox@@UAEPAXI@Z	body (u127)	FUN_001028e0
+1029b0	func	??0FxRadioButton@@QAE@XZ	body (u127); this in ESI	FUN_001029b0
+102a00	func	??_GFxRadioButton@@UAEPAXI@Z	body (u127)	FUN_00102a00
+121040	func	?SetChecked@FxRadioButton@@QAEXH@Z	body (u127); checked in EBX, this in EDI	FUN_00121040
+1210e0	func	?LoadBinary@FxRadioButton@@UAEXAAVNiStream@@@Z	body (u127)	FUN_001210e0
+121140	func	?SaveBinary@FxRadioButton@@UAEXAAVNiStream@@@Z	body (u127)	FUN_00121140
+1211b0	func	?LinkObject@FxRadioButton@@UAEXAAVNiStream@@@Z	body (u127)	FUN_001211b0
+121220	func	?OnEvent@FxRadioButton@@UAE_NPAVFxWidget@@HHH@Z	body (u127); vtable slot 45	FUN_00121220
+1212a0	func	??0FxEditBox@@QAE@XZ	body (u127); this in ESI	FUN_001212a0
+1212f0	func	??_GFxEditBox@@UAEPAXI@Z	body (u127)	FUN_001212f0
+4ecd34	data	?m_RTTI@FxRadioButton@@2VNiRTTI@@B	facts: FxRadioButton_RTTI	FxRadioButton_RTTI
+4ecd3c	data	?m_RTTI@FxEditBox@@2VNiRTTI@@B	facts: FxEditBox_RTTI	FxEditBox_RTTI
+4ecd44	data	?m_RTTI@FxListBox@@2VNiRTTI@@B	facts: FxListBox_RTTI	FxListBox_RTTI
+121e70	func	?AddItem@FxListBox@@QAEHPBDHPBVNiColorA@@@Z	body: new FxText (0x2a0) of the text in the list's font at GetNextLinePosition, coloured, appended to +0x2d8; this in EDI	FUN_00521e70
+121340	func	?InsertChar@FxEditBox@@QAEXD@Z	body: at the end AppendChar, else a copy of +0x2cc with the char inserted at +0x290, SetText, cursor + 1	FUN_00521340
+1213f0	func	?AppendChar@FxEditBox@@QAEXD@Z	body: FxText AppendChar (the password char if set) in white, cursor + 1, char appended to +0x2cc	FUN_005213f0
+1214d0	func	?Backspace@FxEditBox@@QAEXXZ	body: Delete(cursor - 1, 1) of a copy, SetText, cursor - 1; under two chars Clear; OnKey's VK_BACK	FUN_005214d0
+121570	func	?DeleteChar@FxEditBox@@QAEXXZ	body: Delete(cursor, 1) unless at the end; OnKey's VK_DELETE	FUN_00521570
+121620	func	?SetText@FxEditBox@@QAEXPBD@Z	body: +0x2cc = text; shown masked by +0x2c8; FxText slot 50 or a new FxText at +0x2a4 + (4, 0, -0.1)	FUN_00521620
+1217f0	func	?Clear@FxEditBox@@QAEXXZ	body: detaches +0x2c0, cursor 0, empties +0x2cc	FUN_005217f0
+121840	func	?SetCursor@FxEditBox@@QAEXH@Z	body: clamps to the text length, puts +0x2c4's translate after the text's width (114310), stores +0x290	FUN_00521840
+121960	func	?ShiftPunctuation@FxEditBox@@SADD@Z	body: - = [ ] \ ; ' , . / to their US shifted characters, space to space, else 0	FUN_00521960
+1219c0	func	?ShiftDigit@FxEditBox@@SADD@Z	body: 1..0 to !@#$%^&*()	FUN_005219c0
+121a10	func	?IsPrintable@FxEditBox@@QBE_ND@Z	body: space or line break, else the font's GetGlyph	FUN_00521a10
+121a30	func	?SetFocus@FxEditBox@@UAEX_N@Z	vtable 312a58 slot 47; shows / hides the cursor widget	FUN_00521a30
+121a70	func	?KeyToChar@FxEditBox@@SADH_N@Z	body: MapVirtualKeyA(key, 2) (0x92 '='); letters lower case unless shift; shift tables	FUN_00521a70
+121b30	func	?OnKey@FxEditBox@@UAE_NH_N@Z	vtable 312a58 slot 46; editing keys, else typed when printable, else FxWidget::OnKey	FUN_00521b30
+121c10	func	?LoadBinary@FxEditBox@@UAEXAAVNiStream@@@Z	vtable 312a58 slot 3	FUN_00521c10
+121d10	func	?SaveBinary@FxEditBox@@UAEXAAVNiStream@@@Z	vtable 312a58 slot 6; version 1.01	FUN_00521d10
+121e00	func	?LinkObject@FxEditBox@@UAEXAAVNiStream@@@Z	vtable 312a58 slot 4	FUN_00521e00
+121e60	func	?GetRTTI@FxEditBox@@UBEPBVNiRTTI@@XZ	vtable 312a58 slot 1; mov eax, &FxEditBox_RTTI; ret: NiDeclareRTTI's inline GetRTTI, not transcribed	FUN_00521e60
+122310	func	?OnMouse@FxListBox@@UAE_NIII@Z	vtable 310e98 slot 43; click selects a line, wheel flags scroll	FUN_00522310
+122730	func	?AttachWidget@FxListBox@@UAEXPAVFxWidget@@@Z	vtable 310e98 slot 42; an exact FxScrollbar becomes +0x2d4	FUN_00522730
+114310	func	?GetTextWidth@FxText@@QAEMH@Z	body (u122): MeasureText of the first count chars of +0x298 (-1 all, 0 for an empty text); this in EBX; declared by u127	FUN_00514310
+1142c0	func	?AppendChar@FxText@@QAEXDVNiColorA@@@Z	body (u122): FFontText::Append of the char in the colour, then the char appended to +0x298; char in BL, this in ESI; declared by u127	FUN_005142c0
+313654	data	EDIT_BOX_VERSION	the float 1.01 FxEditBox's loader compares the version with and its saver writes	DAT_00713654
+3134f8	data	EDIT_BOX_TEXT_INSET	the float 4.0 FxEditBox::SetText adds to the text offset's x	DAT_007134f8
+3136b0	data	EDIT_BOX_TEXT_LIFT	the float 0.1 FxEditBox::SetText takes off the text offset's z	DAT_007136b0
+313508	data	EDIT_BOX_CURSOR_GAP	the float 2.0 FxEditBox::SetCursor adds between the text's end and the cursor	DAT_00713508

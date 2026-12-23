@@ -1,0 +1,18 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?StartIntroTavernSounds@@YAXXZ	a8420	inlined+	small	4(pushed) 7(pushed) 15(pushed) 100(pushed)		medium	
+?StartIntroTavernSounds@@YAXXZ	a8420	inlined+	small			low	0 4/2 (pushedx4 | compared,pushed); +1(pushedx2): ours inlines FUN_0049aed0; -27(pushed): via FUN_00498850; -40(pushed): via FUN_00498850
+?StartMansionSounds@@YAXHH_N@Z	a7cd0	open	small	9(pushed) 13(pushed)		medium	
+?StartMansionSounds@@YAXHH_N@Z	a7cd0	open	small			low	1 5/2 (pushedx5 | pushed,regarg); -21(pushed): via FUN_00498850; -40(pushed): via FUN_00498850
+?StartMansionSounds@@YAXHH_N@Z	a7cd0	open	args			low	constant on one side only: FUN_004a7a40#0 ours(1) orig(); FUN_004890c0#2 ours(*) orig(*, *, *, 1)
+?StartTavernSounds@@YAXHH_N0@Z	a8050	open	small	8(pushed) 14(pushed)		medium	
+?StartTavernSounds@@YAXHH_N0@Z	a8050	open	small			low	1 5/2 (pushedx5 | pushed,regarg); -24(pushed): via FUN_00498850; -40(pushed): via FUN_00498850
+?StartTavernSounds@@YAXHH_N0@Z	a8050	open	args			low	constant on one side only: FUN_004a7a40#0 ours(1) orig(); FUN_004890c0#1 ours(*) orig(*, *, 1)
+?StartTownSounds@@YAX_N@Z	a78a0	inlined+	small	11(pushed)		medium	
+?StartTownSounds@@YAX_N@Z	a78a0	inlined+	small			low	-0(pushed): via FUN_00498850; -12(pushed): via FUN_00498850; -40(pushed): via FUN_00498850
+?StopIntroTavernSounds@@YAXXZ	a85a0	open	small			low	-0(pushed): via FUN_00498a50; +15(pushed): ours inlines FUN_004a0b70; -40(pushed): via FUN_00498a50
+?StopMansionSounds@@YAX_N@Z	a7ee0	open	small	13(pushed)		medium	
+?StopMansionSounds@@YAX_N@Z	a7ee0	open	small			low	-0(pushed): via FUN_00498a50; -40(pushed): via FUN_00498a50
+?StopTavernSounds@@YAX_N0@Z	a82b0	open	small	14(pushed)		medium	
+?StopTavernSounds@@YAX_N0@Z	a82b0	open	small			low	-0(pushed): via FUN_00498a50; -40(pushed): via FUN_00498a50
+?StopTownSounds@@YAX_N@Z	a7a40	open	small	11(pushed)		medium	
+?StopTownSounds@@YAX_N@Z	a7a40	open	small			low	0 1/2 (stored | pushed,stored); -40(pushed): via FUN_00498a50

@@ -1,0 +1,16 @@
+#symbol	rva	note
+?HandleIndexInput@Pedia@@QAEXH@Z	cad00
+?DrawIndex@Pedia@@QAEXXZ	cb470
+?ShortenToWidth@@YA_NPAV?$BasicString@D@@HH@Z	cc0c0
+?SelectRightLink@Pedia@@QAEXXZ	cc3c0
+?SelectLeftLink@Pedia@@QAEXXZ	cc4d0
+?SelectUpperLink@Pedia@@QAEXXZ	cc5e0
+?SelectLowerLink@Pedia@@QAEXXZ	cc760
+?SelectFirstLink@Pedia@@QAEXXZ	cc8f0
+?GetIndexRow@Pedia@@QAEHH@Z	cc990
+?GetIndexColumn@Pedia@@QAEHH@Z	cc9d0
+?GetLetterColumn@Pedia@@QAEHH@Z	cca20
+?GetColumnLetter@Pedia@@QAEHH@Z	cca70
+?RefreshSelectedLink@Pedia@@QAEXXZ	ccab0
+?Clear@PediaLink@@QAEXXZ	cd150	Pedia.h's inline PediaLink::Clear, out of line in the original here
+?Reset@PediaPicture@@QAEXXZ	cd170

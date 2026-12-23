@@ -1,0 +1,28 @@
+d5910	func	?OnEvent@ShipwrightListener@@UAE_NPAVFxWidget@@HHH@Z	vtable 70e9bc slot 1 (the listener new'ed in d5a50: {vtable, shipwright, -1}); event 0 / 4 / 5 on the ship buttons 3..10	FUN_004d5910
+d5a50	func	??0Shipwright@@QAE@HH@Z	this in EDI, upgrade in EDX; nulls the 13 smart pointers at +0x30, makes the listener, widget manager and FInterface, runs d5bd0 and d6600, frees them; returns this	VisitShipwrightCore
+d5b90	func	??1Shipwright@@QAE@XZ	d6330, then releases +0x60 and the 12 pointers at +0x30 in reverse: a destructor	FUN_004d5b90
+d5bd0	func	?Open@Shipwright@@QAEXXZ	body: TBB_HigherAlpha.dds, menu fonts, time 750, sw_scene.nif / sw_dock.nif / pouch.kfm / shipw_pc.kfm, the fleet's models	FUN_004d5bd0
+d6330	func	?Close@Shipwright@@QAEXXZ	body: the reverse of d5bd0; d65b4 is its tail (the audio command posted)	FUN_004d6330
+d6600	func	?Run@Shipwright@@QAEXXZ	body: the screen's loop (repair / sell / upgrade, keys, the ship buttons)	InteractWithShipwright
+d8090	func	?MoveSelectionDown@Shipwright@@QAEX_N00@Z	body: switch on +0xc; key VK_DOWN; can-sell pushed, can-repair CL, can-upgrade DL	FUN_004d8090
+d8270	func	?MoveSelectionUp@Shipwright@@QAEX_N00@Z	body: the same for VK_UP; can-repair pushed, can-upgrade CL, can-sell DL	FUN_004d8270
+d84c0	func	?Select@Shipwright@@QAEXH@Z	body: highlight sequence on button EDI, normal on EBX (the old +0xc), +0xc = EDI	FUN_004d84c0
+d8570	func	?SelectShip@Shipwright@@QAEXH@Z	body: the ship button's sequences, 3263c0 = ship, releases +0x60; refusal sound 0x2e	FUN_004d8570
+d86d0	func	?UpdateButtons@Shipwright@@QAEXXZ	body: new(0x290) FxButton per missing button, name compared for the ship buttons	FUN_004d86d0
+d8ba0	func	?GetShipwrightButtonModel@@YA?AV?$BasicString@D@@HH@Z	body: button in EAX, result in ECX, upgrade pushed	FUN_004d8ba0
+d8c30	func	?GetShipwrightButtonName@@YA?AV?$BasicString@D@@H@Z	body: button in EAX, result in ECX	FUN_004d8c30
+d8cb0	func	?GetShipButtonName@@YA?AV?$BasicString@D@@HH@Z	body: type in EAX, slot pushed, result EDI; "%s:%d"	FUN_004d8cb0
+d8da0	func	?GetShipButtonModel@@YA?AV?$BasicString@D@@H@Z	body: kind (type % 9) in EAX, result ESI; button_<hull>.kfm	FUN_004d8da0
+d8e70	func	?GetShipwrightButtonPlace@@YAXHPAH00@Z	body: button in ECX, x EDI, y ESI, scale EBX; times 1.6	FUN_004d8e70
+d9040	func	?DrawShipwrightScene@@YAXXZ	body: the scene's frame; also the confirmation box's scene callback	FUN_004d9040
+d93f0	func	?GetUpgradeButtonModel@@YA?AV?$BasicString@D@@H@Z	body: switch (1 << upgrade in CL), result ESI	FUN_004d93f0
+3263c0	data	s_shipwrightShip	the fleet slot shown; only the shipwright's functions use it	g_unkShipIndex
+4cac48	data	s_shipwrightPlayerAnimation	2 repair, 4 upgrade, 6 sell, back to 0 when the animation of shipw_pc.kfm ends	INT_008cac48
+4cac4c	data	s_shipwrightPlayerAnimationStart	g_currentScaledInputLogTimeMs when 4cac48 was set	INT_008cac4c
+4cac50	data	s_shipwrightScroll	StepTurnRate towards ship * 800; the fleet's and the camera's x	INT_008cac50
+4cac54	data	s_shipwrightScrollRate	StepTurnRate's rate	INT_008cac54
+4ea014	data	s_shipwrightFleetModels	8 SceneModel pointers by fleet slot, released by d6330's first loop	DAT_008ea014
+4ea034	data	s_shipwrightModels	5 SceneModel pointers (shipwright, player, pouch, scene, dock), released by d6330's second loop	INT_008ea034
+c1000	func	GetNodePosition	render/ModelNodes.h's name (that unit has no rows yet); called by d5bd0	FUN_004c1000
+c1080	func	AttachEffectToDummies	render/ModelNodes.h's name (that unit has no rows yet); called by d5bd0	FUN_004c1080
+c1150	func	RemoveEffectFromDummies	render/ModelNodes.h's name (that unit has no rows yet); called by d6330	FUN_004c1150

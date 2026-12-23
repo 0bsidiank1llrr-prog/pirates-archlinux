@@ -1,0 +1,85 @@
+#rva	kind	name	evidence	old name
+d2100	func	?WriteConfigString@@YAXPAUIniFile@@PBDV?$BasicString@D@@@Z	body: GetString, then SetString when the key exists, else PutString; WriteConfigFile's string keys	FUN_004d2100
+d2860	func	LoadWaitCursor	body: wait_lowend.ani / Wait.ani by Windows version, LoadCursorFromFileA into 4cacd8	FUN_004d2860
+d3720	func	ShutdownEngine	body: releases what InitEngine made, in about the reverse order; stops the audio manager, DestroyRenderer	FUN_004d3720
+d3c60	func	PurgeTextCache	body: walks the map at 326bb4 (DrawWorldText's "%s,%08x,%d,%d,%d" cache): clears used, else removes and deletes	FUN_004d3c60
+d3d70	func	FormatFileTime	body: GetDateFormatA / GetTimeFormatA appended to the buffer (static 4ed5c8 for NULL); WinMain formats the exe's time into g_buildVersion	FUN_004d3d70
+d3df0	func	?Idle@PiratesApp@@UAE_NXZ	vtable 70de80 slot 1, called by the message loop f4010 when no message waits; runs 2b810, returns false	FUN_004d3df0
+d3e00	func	?HandleMessage@PiratesApp@@UAE_NPAJPAUHWND__@@IIJ@Z	vtable slot 2 (WndProc's first call); FilterInputMessage, WM_CLOSE sets g_bQuitting	FilterWindowMessage
+d3e50	func	?OnActivate@PiratesApp@@UAEXXZ	vtable slot 3, WndProc WM_ACTIVATE; audio resume (0x32), restores GF_Paused, black quad	FUN_004d3e50
+d3ef0	func	?OnDeactivate@PiratesApp@@UAEXXZ	vtable slot 4; audio pause (0x31), sets GF_Paused remembering it	FUN_004d3ef0
+d3f50	func	?OnSessionLogoff@PiratesApp@@UAEXXZ	vtable slot 6, WndProc WTS_SESSION_LOGOFF; audio pause	FUN_004d3f50
+d3f90	func	?OnSessionLogon@PiratesApp@@UAEXXZ	vtable slot 7, WndProc WTS_SESSION_LOGON; audio resume	FUN_004d3f90
+d4480	func	ApplyVolumeSettings	body: the four volume globals into g_audioSystem's channels 0..3	ApplyFn
+d4500	func	SetAudio3DDriver	body: stores the String argument at 326b30 and passes a copy to AudioManager::Set3DAudioDriver	FUN_004d4500
+d4c60	func	??_GPiratesApp@@UAEPAXI@Z	vtable 70de80 slot 0: the quit sequence, then the base destructor d4cb0, delete when flagged	FUN_004d4c60
+d4cb0	func	??1GameApp@@UAE@XZ	stores vtable 70df44; quit sequence, the strings at +0x48/+0x44/+0x38, CloseHandle(+0x34), SystemParametersInfo restores	FUN_004d4cb0
+f3f40	func	?Create@GameApp@@QAEPAUHWND__@@PBD0PAUHINSTANCE__@@HH_NPAUHICON__@@3@Z	body: single-instance mutex (fdbe0), g_pApp, CreateGameWindow, wtsapi32 session notification, srand, slot 8, version (fdc60); returns +0x54	FUN_004f3f40
+f4010	func	?Run@GameApp@@QAEHXZ	body: PeekMessage loop until WM_QUIT; Idle (slot 1) when empty, WaitMessage while +6 is set	FUN_004f4010
+f40c0	func	?Quit@GameApp@@QAEXH@Z	body: once: DestroyWindow, PostQuitMessage(code); g_pApp = NULL	FUN_004f40c0
+f4260	func	CreateShortcut	body: CoCreateInstance IShellLink; WinMain makes "Saves", "Config", "KeyMap" to the user folder	FUN_004f4260
+f46e0	func	GetCommandLineSaveFile	body: GetCommandLineA, the text between quotes after /FXSLOAD=	FUN_004f46e0
+f47b0	func	?OnCreate@GameApp@@UAEXXZ	vtable slot 8, called by Create; GetModuleFileNameA, SetCurrentDirectoryA to its folder	FUN_004f47b0
+100080	func	CreateRenderer	body: NiStaticDataManager::Init, image converter, NiDX9Renderer creation into 4ea08c; InitEngine treats non-zero as failure	FUN_00500080
+ffe70	func	DestroyRenderer	called last by ShutdownEngine and on InitEngine's failure path	FUN_004ffe70
+100950	func	SetGamma	called with g_gamma by InitEngine	FUN_00500950
+1004e0	func	LoadShaderLibrary	arguments "assets/shaders/lib", "assets/shaders/fx/", "*.nl9"	FUN_005004e0
+ff360	func	??0GameCamera@@QAE@M@Z	body: NiCamera::NiCamera, zeroes +0x1f4..0x210, vtable 70d868, fov argument	FUN_004ff360
+ad050	func	GetDirectXVersion	InitEngine compares the out value with 0x90003 before "requires DirectX 9.0c"	FUN_004ad050
+d4a30	func	ShutdownAssetIndexes	body: deletes g_pBaseAssetIndex (the destructor inlined), then UnmountAllAssetIndexes(true)	FUN_004d4a30
+b0560	func	SetNumLock	body: VK_NUMLOCK through SetKeyboardState (Win9x) or SendInput; WinMain passes the state it read at start	FUN_004b0560
+af030	func	DrawHudImage	WinMain: name in EDX, then DrawHudQuad's arguments ("titleScreen_Euro.dds")	FUN_004af030
+10b1d0	func	??0FShadowManager@@QAE@PAVNiCamera@@ABVNiColorA@@@Z	InitEngine: new 0x24, camera pushed, four floats (0.05, 0, 0.05, 0.5) by address	FUN_0050b1d0
+10b630	func	??1FShadowManager@@QAE@XZ	ShutdownEngine deletes 4c97d0 with it	FUN_0050b630
+10ba80	func	??1RenderTexture@@QAE@XZ	ShutdownEngine deletes the screen flash's +0xc with it; releases +0, +4, zeroes +8, +0xc	FUN_0050ba80
+113f40	func	??0TrailList@@QAE@XZ	body: this in EDI; new 0x18 list (vtable 711994) at +0, new NiNode at +4	FUN_00513f40
+954c0	func	??1AdvancedLighting@@QAE@XZ	ShutdownEngine deletes g_pAdvancedLighting (4cab30) with it	FUN_004954c0
+108120	func	??0FFont@@QAE@XZ	InitEngine: new 0x68, then the .fnt load (108670); g_pDefaultFont	FUN_00508120
+108190	func	??1FFont@@QAE@XZ	ShutdownEngine deletes g_pDefaultFont with it	FUN_00508190
+d4950	func	??0SailShaderChoice@@QAE@XZ	body: vtable 70df34, "SailShaderNSF" / "SailShaderNSF_MultiPass"	FUN_004d4950
+d48e0	func	??0OceanWaterShaderChoice@@QAE@XZ	body: vtable 70df34, "TOceanWater_11" / "_14" / "_20"	FUN_004d48e0
+d4890	func	??0ShipHullShaderChoice@@QAE@XZ	body: vtable 70df34, "TShipHull_11" or none	FUN_004d4890
+d4720	func	??0EnvironmentMapShaderChoice@@QAE@XZ	body: vtable 70df34, "EnvironmentMapNSF" / "EnvMapMultiPassNSF"	FUN_004d4720
+f74e0	func	?Reset@TextFormatter@@QAEXXZ	ShutdownEngine, formatter in EAX; body empties the arrays at +8 and +0x20 (names, strings)	FUN_004f74e0
+d4b00	func	??0AssetIndex@@QAE@PBD000PAPAVThread@@@Z	InitEngine: new 0x34, ("Assets", 0, 0, 0, 0) into g_pBaseAssetIndex	FUN_004d4b00
+ed8f0	func	?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAUTextCacheEntry@@@@QAE_NPBD@Z	engine template instance (NiTMapBase::RemoveAt), map in ESI, key pushed	FUN_004ed8f0
+cce40	func	?SetViewFrustum@NiCamera@@QAEXABVNiFrustum@@@Z	body: NiCamera::SetViewFrustum (copies the frustum, clamps near); pemf's 24 set-frustum sites	SetViewFrustum
+134350	func	?UpdateEffects@NiAVObject@@QAEXXZ	u015's row	FUN_00534350
+134130	func	?UpdateProperties@NiAVObject@@QAEXXZ	u015's row	FUN_00534130
+326b38	data	?g_app@@3VPiratesApp@@A	the object WinMain passes to f3f40 / f4010 in ESI; vtable 70de80 set by the static initialiser 2bb400	PTR_PTR_00726b38
+326b38	data	g_app	as above	PTR_PTR_00726b38
+326364	data	g_windowTitle	"Sid Meier's ~ Pirates!", the window title (in .data)	s_Sid_Meier's___Pirates__00726364
+326b30	data	g_audio3DDriverName	Config.ini "3DAudioDriver"	PTR_g_emptyStr_00726b30
+326ba0	data	g_versionText	WinMain copies g_app+0x48 into it: FileVersion::text (fdca0 formats "%d.%d.%d.%d (version)" there)	PTR_g_emptyStr_00726ba0
+32680c	data	g_commandLineSaveFile	WinMain stores GetCommandLineSaveFile (/FXSLOAD=) into it	PTR_g_emptyStr_0072680c
+326384	data	g_interfaceCameraDistance	640; the interface camera's translation (0, -D, 0), near 0.9 D, far 1.5 D	INT_00726384
+4c9df8	data	g_exeFileTime	WinMain: GetFileTime of argv[0], last write	_FILETIME_008c9df8
+4c9790	data	g_watchdogLateMsTotal	WatchdogThreadFunc adds elapsed - 10 for each late wake	DAT_008c9790
+4c9600	data	g_recentWatchdogWarnings	WatchdogThreadFunc, 100 DWORDs indexed by 4c9794	g_recentWatchdogWarnings
+4cac2c	data	g_heapCheck	Config.ini "HeapCheck"	g_heapCheck
+4cad10	data	g_bDisableShadersActive	InitEngine copies g_bDisableShaders into it; GetSupportedShaderVersions answers 0 while it is set	g_bDisableShaders2
+4cac25	data	g_bPausedBeforeDeactivate	OnDeactivate stores GF_Paused into it before setting it; OnActivate clears the flag unless set	DAT_008cac25
+4c9ddc	data	g_pWorldTextFont	InitEngine sets it and g_pCurrentFont to g_pDefaultFont	INT_008c9ddc
+4ed5c8	data	s_fileTimeText	FormatFileTime's buffer for NULL, 64 bytes	DAT_008ed5c8
+4e9fd8	data	g_spCamera	InitEngine: new camera (fov 45), scene 4e9fe8, translation (10000, 10000, 3000)	INT_008e9fd8
+4e9fdc	data	g_spMainCamera	InitEngine: = 4e9fd8	INT_008e9fdc
+4e9fe0	data	g_spInterfaceCamera	InitEngine: the camera of 4ea008	kUiCamera
+4e9fec	data	g_spSetRoot	u015's g_pSetRoot; smart pointer	INT_008e9fec
+4e9ff0	data	g_spBattleModelParent	u053's g_pBattleModelParent; smart pointer	INT_008e9ff0
+4e9ff4	data	g_spWaterRoot	GameGlobals' g_pWaterRoot; smart pointer	INT_008e9ff4
+4e9ff8	data	g_spModelRoot	InitEngine: child of 4e9fe8	INT_008e9ff8
+4e9ffc	data	g_spCutsceneRoot	u015's g_pCutsceneRoot; smart pointer	INT_008e9ffc
+4ea000	data	g_spActorRoot	u015's g_pActorRoot; smart pointer	INT_008ea000
+4ea004	data	g_spWorldTextRoot	InitEngine: child of 4e9fe8	INT_008ea004
+4ea008	data	g_spInterfaceRoot	g_spInterfaceCamera's scene (u076's g_pInterfaceRoot, u049's g_pInterfaceRoot)	INT_008ea008
+4ea00c	data	g_spBackdropRoot	InitEngine: child of 4e9fe8	INT_008ea00c
+4ea010	data	g_spLowDetailModelRoot	InitEngine: made, not attached	INT_008ea010
+4ea08c	data	g_spRenderer	CreateRenderer stores the NiDX9Renderer here; SetResolution calls Recreate on it	kRendererPtr
+4cac3c	data	g_pScreenFlash	InitEngine: new 0x18 zeroed; ab800 / ab9e0 use it	PTR_008cac3c
+4c97c8	data	g_shaderChoices	InitEngine: new[] of 4 pointers to the shader choices	PTR_008c97c8
+4c97cc	data	g_pTrailList	InitEngine: new 8 + 113f40	PTR_008c97cc
+4c97d0	data	g_pShadowManager	InitEngine: new 0x24 + 10b1d0 with the world camera	PTR_008c97d0
+326bb4	data	g_textCache	DrawWorldText (aeb20) looks texts up in it; PurgeTextCache sweeps it	stringint_map_00726ba4
+13c8d0	func	??DNiMatrix3@@QBE?AV0@ABV0@@Z	engine: NiMatrix3::operator* (the facts' name)	NiMatrix3::operator*
+d49c0	func	??0NiFogProperty@@QAE@XZ	engine: NiFogProperty::NiFogProperty (the facts' name), instance in u095's range	NiFogProperty::NiFogProperty
+310648	data	s_windowClassName	"WinClass_FXS": the window class CreateGameWindow registers and AcquireSingleInstance finds	s_WinClass_FXS_00710648

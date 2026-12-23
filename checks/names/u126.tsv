@@ -1,0 +1,85 @@
+11dd80	func	??0SelectionCursor@@QAE@ABVNiPoint3@@0@Z	body: loads "Art\Models\SelectionCursor.NIF" once, attaches eight clones at the box corners +-3 under a new NiNode; (this, min) pushed, max in EBX	FUN_0051dd80
+11e290	func	??0SelectionCursor@@QAE@ABV0@@Z	body: clones the other's root (other in EAX, this in ESI), counts	FUN_0051e290
+11e2f0	func	??0FMesh@@QAE@PBD_N@Z	body: "Error loading mesh file %s"; first NiNode of the stream, bounds, geometry group, animation length	FUN_0051e2f0
+11e4d0	func	??_GFMesh@@UAEPAXI@Z	the deleting destructor (vtable 31291c slot 0)	FUN_0051e4d0
+11e4f0	func	??1FMesh@@UAE@XZ	body: removes its geometry from the group, releases the root and the selection cursor	FUN_0051e4f0
+11e5e0	func	?Release@FMesh@@SAXAAPAV1@@Z	body: finds the mesh in the cache map, counts down, removes and deletes at zero; the pointer is cleared	FUN_0051e5e0
+11e6a0	func	?ReleaseAll@FMesh@@SAXXZ	body: "ERROR: %s still in mesh map, cnt=%d"; called by the renderer's shutdown	FUN_0051e6a0
+11e7d0	func	?Acquire@FMesh@@SAPAV1@PBD_N@Z	body: the cache map (made with 37 buckets), new FMesh on a miss; path in EAX, animated pushed	FUN_0051e7d0
+11e870	func	?ComputeBounds@FMesh@@QAEHPAVNiAVObject@@@Z	body: world vertices of every non-particle geometry grow the min/max box at +0x14/+0x8	FUN_0051e870
+11ed00	func	?RegisterGeometry@FMesh@@QAEHXZ	body: the root's NiTriShape children's model data into +0x24 and NiGeometryGroupManager::AddObjectToGroup(g_pMeshGeometryGroup)	FUN_0051ed00
+11ee00	func	?FindAnimationLength@FMesh@@QAEXPAVNiObjectNET@@@Z	body: the largest controller end key time (+0x1c) over controllers, properties and children into +0x44	FUN_0051ee00
+1202b0	func	??0FEntity@@QAE@XZ	body: vtables 312a2c/312a20; made by the renderer's sky box with new(0x80)	FUN_005202b0
+120390	func	??_GFEntity@@UAEPAXI@Z	the deleting destructor (vtable 312a2c slot 0)	FUN_00520390
+1203b0	func	??1FEntity@@UAE@XZ	body	FUN_005203b0
+120490	func	?Init@FEntity@@UAEHPAVFMesh@@_N@Z	vtable slot 1: clones the mesh's root, keeps the old root's parent, translate and culling	FUN_00520490
+120670	func	?Load@FEntity@@UAEHPBD_N1@Z	vtable slot 2: Init(FMesh::Acquire(path, arg3), arg2)	FUN_00520670
+1206a0	func	?CollectLights@FEntity@@QAEXPAVNiAVObject@@@Z	body: the NiLight effects of every node into the list at +0x54	FUN_005206a0
+120790	func	?SetPosition@FEntity@@UAEXMMM@Z	vtable slot 4: the root's translate, dirty when it changed	FUN_00520790
+120800	func	?SetUnused30@FEntity@@UAEX_N@Z	vtable slot 6: stores +0x30	FUN_00520800
+120810	func	?Update@FEntity@@UAEXM@Z	vtable slot 3: "FEntity::Update" profile record	FUN_00520810
+1208f0	func	?ReleaseRoot@FEntity@@QAEXXZ	body: detaches and releases the root, deletes the selection, FMesh::Release (this in EAX)	FUN_005208f0
+1209b0	func	?SetAlpha@FEntity@@QAEHM@Z	body: material alphas; an NiAlphaProperty (src alpha, inv src alpha) below 1, removed at 1 (this in EAX)	FUN_005209b0
+120b00	func	?CollectMaterials@FEntity@@QAEXPAVNiAVObject@@@Z	body: each geometry's NiMaterialProperty (type 3) once into +0x64	FUN_00520b00
+120bd0	func	?SaveMaterials@FEntity@@QAEXXZ	body: ambient, diffuse, emittance, alpha of each material into new[] 0x28-byte records (this in ESI)	FUN_00520bd0
+120cb0	func	??_EFEntity@@W7AEPAXI@Z	compiler thunk: sub ecx, 8; jmp 120390 (vtable 312a20 slot 0)	FUN_00520cb0
+120cc0	func	?UnusedSlot1@FEntity@@UAEHH@Z	xor eax, eax; ret 4 (vtable 312a20 slots 1 and 2)	FUN_00520cc0
+120cd0	func	?SetScale@FEntity@@UAEXMH@Z	vtable slot 5: the root's scale = fabs(arg1), dirty	FUN_00520cd0
+11ffd0	func	??0Profiler@@QAE@XZ	body: two vectors reserved for 64, a std::string, FLT_MAX / -FLT_MAX; made with new(0x70) into 4ca53c	FUN_0051ffd0
+120050	func	?Destroy@Profiler@@SAXXZ	body: deletes the instance at 4ca53c (renderer shutdown)	FUN_00520050
+1200b0	func	?Begin@Profiler@@QAEXPAUProfileRecord@@@Z	body: timeGetTime into the record, the record pushed onto the list the first time (profiler in EAX)	FUN_005200b0
+120190	func	?End@Profiler@@QAEXPAUProfileRecord@@@Z	body: time since Begin added to the record and to its enclosing record (profiler in EDI)	FUN_00520190
+11eec0	func	??_G?$NiTArray@PAVFMesh@@@@UAEPAXI@Z	engine template: NiTArray deleting destructor, vtable 3128c4 (the static array at 327068)	FUN_0051eec0
+11eef0	func	??1?$NiTStringTemplateMap@V?$NiTMap@PBDPAUMeshEntry@@@@PAUMeshEntry@@@@UAE@XZ	engine template: frees the copied keys, then the NiTMap / NiTMapBase destructors (vtables 3128c8, 312900, 3128e4)	FUN_0051eef0
+11ef70	func	??0?$NiTStringMap@PAUMeshEntry@@@@QAE@I_N@Z	engine template: NiTStringMap(hash size in EAX, bCopy pushed)	FUN_0051ef70
+11efc0	func	??_G?$NiTMapBase@V?$DFALL@PAUMeshEntry@@@@PBDPAUMeshEntry@@@@UAEPAXI@Z	engine template: vtable 3128e4 slot 0	FUN_0051efc0
+11f000	func	??_G?$NiTMap@PBDPAUMeshEntry@@@@UAEPAXI@Z	engine template: vtable 312900 slot 0	FUN_0051f000
+11f040	func	??_G?$NiTStringMap@PAUMeshEntry@@@@UAEPAXI@Z	engine template: vtable 3128c8 slot 0	FUN_0051f040
+11f060	func	??_G?$NiTArray@PAVNiGeometryData@@@@UAEPAXI@Z	engine template: vtable 3128c0 slot 0 (FMesh +0x24)	FUN_0051f060
+120cf0	func	??_G?$NiTArray@PAVNiMaterialProperty@@@@UAEPAXI@Z	engine template: vtable 3129f8 slot 0 (FEntity +0x64)	FUN_00520cf0
+120d20	func	??_G?$NiTListBase@V?$NiTPointerAllocator@I@@PAVNiLight@@@@MAEPAXI@Z	engine template: vtable 312a08 slot 0	FUN_00520d20
+120e70	func	??_G?$NiTPointerList@PAVNiLight@@@@UAEPAXI@Z	engine template: vtable 312a14 slot 0 (FEntity +0x54)	FUN_00520e70
+120e90	func	??1?$NiTPointerList@PAVNiLight@@@@UAE@XZ	engine template: RemoveAll through DeleteItem, then the NiTListBase vtable	FUN_00520e90
+120ed0	func	??_GUnusedEntityInterface@@UAEPAXI@Z	vtable 3129fc slot 0 (FEntity's base at +8); in u127's range	(none)
+11bfc0	func	?GetAt@?$NiTMapBase@V?$DFALL@PAUMeshEntry@@@@PBDPAUMeshEntry@@@@QBE_NPBDAAPAUMeshEntry@@@Z	engine template NiTMapBase::GetAt, one body for every 4-byte map	map_strint_lookup
+124e90	func	?SetAt@?$NiTMapBase@V?$DFALL@PAUMeshEntry@@@@PBDPAUMeshEntry@@@@QAEXPBDPAUMeshEntry@@@Z	engine template NiTMapBase::SetAt, one body for every 4-byte map	FUN_00524e90
+ed8f0	func	?RemoveAt@?$NiTMapBase@V?$DFALL@PAUMeshEntry@@@@PBDPAUMeshEntry@@@@QAE_NPBD@Z	engine template NiTMapBase::RemoveAt (map in ESI)	FUN_004ed8f0
+f5670	func	?SetSize@?$NiTArray@PAVNiGeometryData@@@@QAEXI@Z	engine template NiTArray::SetSize, one body for pointer arrays	struct2_resize
+fd880	func	?AddFirstEmpty@?$NiTArray@PAVNiMaterialProperty@@@@QAEIABQAVNiMaterialProperty@@@Z	engine template NiTArray::AddFirstEmpty, one body for pointer arrays	struct2_4C3730
+31778c	data	?BLACK@NiColorA@@2V1@B	engine: (0, 0, 0, 1); FEntity's constructor copies the 16 bytes 31778c..31779b (u102 has NiColor::BLACK here: the three floats are the same)	DAT_0071778c
+327b28	data	?ms_pkManager@NiGeometryGroupManager@@1PAV1@A	engine: slots +0x18 / +0x24 are AddObjectToGroup / RemoveObjectFromGroup (NiGeometryData overloads; MSVC orders overloads in reverse); u050 calls it g_pUnkFontSource	INT_00727b28
+317a3c	data	?ms_pPointsTransform@NiProcessorSpecificCode@@1P6AXGPBMPAMPBVNiTransform@@@ZA	engine: called by NiProcessorSpecificCode::TransformPoints (inline)	PTR_TransformPointsBasic_00717a3c
+327558	data	?m_RTTI@NiParticles@@2VNiRTTI@@B	engine RTTI record	NiParticles_RTTI
+327c44	data	?m_RTTI@NiTriShape@@2VNiRTTI@@B	engine RTTI record	NiTriShape_RTTI
+4cad58	data	?ms_count@SelectionCursor@@2HA	incremented by both SelectionCursor constructors, never read	DAT_008cad58
+4cad5c	data	?g_pMeshGeometryGroup@@3PAVNiGeometryGroup@@A	set by the renderer's initialisation from ms_pkManager->CreateGroup (100215); FMesh adds its geometry to it	INT_008cad5c
+4cad60	data	s_pMeshes	FMesh's cache: NiTStringMap<MeshEntry*> made on first Acquire	INT_008cad60
+4ea528	data	s_selectionCursorPath	a String, initialised to "Art\Models\SelectionCursor.NIF" (2bbc70)	DAT_008ea528
+4ea52c	data	?g_spSelectionCursor@@3V?$NiPointer@VNiNode@@@@A	NiNodePtr; released by the renderer's shutdown and an atexit destructor (2bf810)	DAT_008ea52c
+327068	data	s_meshesToRelease	NiTArray<FMesh*>(100, 10) (2bbca0); read by ReleaseAll only	PTR_00727068
+313558	data	SELECTION_MARGIN	the float 3.0 the corners are offset by	DAT_00713558
+4ca53c	data	?ms_pInstance@Profiler@@2PAV1@A	the profiler, made on first use with new(0x70)	PTR_008ca53c
+4ed918	data	?s_profile@?1??Update@FEntity@@UAEXM@Z@4UProfileRecord@@A	"FEntity::Update"; 0x130 bytes, guard bit at 4eda48	DAT_008ed918
+4eda48	data	?$S10@?1??Update@FEntity@@UAEXM@Z@4IA	the guard of FEntity::Update's static	DAT_008eda48
+12a720	func	?reserve@?$vector@PAUProfileRecord@@V?$allocator@PAUProfileRecord@@@std@@@std@@QAEXI@Z	standard library template: vector<T*>::reserve (vector in ECX, count in EDX); the profiler's constructor reserves 64 twice	FUN_0052a720
+12c640	func	?push_back@?$vector@PAUProfileRecord@@V?$allocator@PAUProfileRecord@@@std@@@std@@QAEXABQAUProfileRecord@@@Z	standard library template: vector<T*>::push_back (vector in EAX, element pointer in EDI); Profiler::Begin	FUN_0052c640
+113e60	func	?GetBlendTextureRenderMode@@YAPAVLandscapeRenderMode@@XZ	body: new BlendTextureRenderMode (vtable 311864, slot 0 = 113e90) into 4cad64 once; InitLandscape's case 3	FUN_00513e60 / GetUnk3RenderMode
+113e90	func	?CreateCell@BlendTextureRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	vtable 311864 slot 0: new(0x88) + 11f090	FUN_00513e90
+4cad64	data	?g_pBlendTextureRenderMode@@3PAVLandscapeRenderMode@@A	written by 113e60, freed by FreeLandscapeObjects (100c60)	PTR_008cad64
+11f090	func	??0BlendTextureCell@@QAE@PAVFLandscape@@IIII@Z	body: FLandscapeCell ctor, vtable 312970, two NiTArrays (+0x54 vtable 312964, +0x70 vtable 312968), loads TerrainAlpha01..15.tga once	FUN_0051f090
+11f140	func	??_GBlendTextureCell@@UAEPAXI@Z	vtable 312970 slot 0	FUN_0051f140
+11f160	func	??1BlendTextureCell@@UAE@XZ	body: clears base / dark maps of the node's geometry, detaches and releases the node, the two arrays, then vtable 311fbc	FUN_0051f160
+11f2f0	func	?Build@BlendTextureCell@@UAEHPAE00PBIPAV?$NiPointer@VNiTexturingProperty@@@@@Z	slot 1: FLandscapeCell::Build inline, then slot 9	FUN_0051f2f0
+11f330	func	?CreateGeometry@BlendTextureCell@@UAEHPAV?$NiPointer@VNiTexturingProperty@@@@PBEPBI@Z	slot 9: shader TTerrain_BlendTex, shader map 1 = the alpha mask of the layer's quadrants	FUN_0051f330
+11f580	func	?GetDominantType@BlendTextureCell@@QAEEI@Z	body: counts[256] of GetSampleType (inline) over a cell-sized window shifted by half a cell per quadrant (jump table 11f6c4)	FUN_0051f580
+11f6e0	func	?CreateLayers@BlendTextureCell@@UAEHGG@Z	slot 16: per quadrant the dominant type, records {type, mask, 0, builder}, sorted by type, first mask 0xf	FUN_0051f6e0
+11f880	func	?FillTexCoords@BlendTextureCell@@UAEXPAVNiPoint2@@M@Z	slot 11: three UV sets, the third (x/(w-1), y/(h-1), 1) * (translate(-0.5) * ZRotation(angle) + 0.5)	FUN_0051f880
+11fc70	func	?AddQuad@BlendTextureCell@@UAEXHHGGGG@Z	slot 14: weights 1, parity of (m_x + x) ^ (m_y + y)	FUN_0051fc70
+11fcf0	func	?AddQuads@BlendTextureCell@@UAEXPBI@Z	slot 12	FUN_0051fcf0
+11fd40	func	?AddTypeQuad@BlendTextureCell@@UAEXPBGPBM_N@Z	slot 15: QuadMeshBuilder::AddQuad (10bf50) on every layer's builder	FUN_0051fd40
+11fd80	func	?Create@BlendLayerBuilder@@UAEPAVNiTriBasedGeom@@IPBVNiPoint3@@0PBVNiPoint2@@IPAV?$NiPointer@VNiTexturingProperty@@@@@Z	vtable 3129b4 slot 0: QuadMeshBuilder::Create, vertex colour + alpha properties, texturing with shader map 0	FUN_0051fd80
+11ff70	func	??_G?$NiTArray@PAUBlendTextureLayer@@@@UAEPAXI@Z	engine template: NiTArray deleting destructor, vtable 312968 (BlendTextureCell +0x70)	FUN_0051ff70
+11ffa0	func	??_G?$NiTArray@PAVBlendLayerBuilder@@@@UAEPAXI@Z	engine template: NiTArray deleting destructor, vtable 312964 (BlendTextureCell +0x54)	FUN_0051ffa0
+4ca4f8	data	s_terrainAlphaTextures	NiSourceTexture*[16], entries 1..15 written by 11f090, read by 11f330 by quadrant mask	DAT_008ca4fc
+3265d8	data	s_blendTexShaderName	a char* to "TTerrain_BlendTex" (3129e4), read by 11f330	PTR_s_TTerrain_BlendTex_007265d8
+f5670	func	?SetSize@?$NiTArray@PAUBlendTextureLayer@@@@QAEXI@Z	engine template NiTArray::SetSize, one body for pointer arrays (BlendTextureCell constructor and Add)	struct2_resize

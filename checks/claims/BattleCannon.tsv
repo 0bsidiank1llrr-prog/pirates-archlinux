@@ -1,0 +1,5 @@
+?MoveBattleShip@@YAXHH_N@Z	77500	the battle ship's frame: helm (input, joystick), turn, speed, move, reef damage
+?FireCannon@@YAHHHHH@Z	77cb0	one gun of a broadside: target, lead, spread, the ball, the reload
+?CheckBattleShipsOnReef@@YAXHH@Z	78410	a reef cell during a battle: holes the player's ships, turns the enemy's away
+?ShowCrewOnDeck@@YAXPAVSceneModel@@HH@Z	78690	model on the stack, crew in ECX, type in EAX
+?RunBattleShipAI@@YAHHH@Z	78730	the enemy's turn: tactic, shot, course, strike / slip away, escort ramming (sword fight), steering

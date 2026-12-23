@@ -1,0 +1,2 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0PiratesScreenShot@@QAE@XZ	d5860	match	vtable	PiratesScreenShot ScreenShot	PTR_FUN_0070e99c PTR_FUN_00710bfc	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)

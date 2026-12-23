@@ -1,0 +1,4 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?ChooseSailingDirection@@YAHHHHHHH@Z	750c0	match	small			low	1 2/3 (compared,stored | comparedx2,stored)
+?GetCityNearShip@@YAHH@Z	5b5d0	match	small	4(compared)		medium	
+?RecordShipPath@@YAXHHHHHH@Z	74f10	open	small	0(storedx2)		medium	

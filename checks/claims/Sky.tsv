@@ -1,0 +1,17 @@
+??0SkyDome@@QAE@PAVNiCamera@@PBDM_NM@Z	d94f0	was UnkSkyDome's constructor; this in EAX, camera in EDX
+??1SkyDome@@QAE@XZ	d9630	this in EAX
+?SetModel@SkyDome@@QAEXPBDM@Z	d96a0	this in EAX
+?Render@SkyDome@@QAEXXZ	d9730
+?CreateClouds@SkyDome@@AAEXXZ	d9850
+?MoveClouds@SkyDome@@QAEXM@Z	d9af0
+??0SpyGlass@@QAE@V?$NiPointer@VNiCamera@@@@@Z	d9bf0	was UnkSkyObject's constructor; this in ESI
+??1SpyGlass@@QAE@XZ	d9c80	this in ESI
+?PlaceCamera@SpyGlass@@QAEXHHHHHHH@Z	d9d40
+?Show@SpyGlass@@QAEXHHHH@Z	d9f50	x in EAX
+?Render@SpyGlass@@QAEXXZ	d9f90
+?CreateModel@SpyGlass@@AAEXXZ	da1e0
+?CreateTexture@SpyGlass@@AAEXXZ	da6a0
+?ClearLensTexture@SpyGlass@@AAEXXZ	da810
+?SetCamera@SpyGlass@@AAEXV?$NiPointer@VNiCamera@@@@@Z	da940	this in EBX
+?SetViewedModel@SpyGlass@@QAEXPAVSceneModel@@HHHH@Z	daa10	this in ESI, model in EBX
+?RenderViewedModel@SpyGlass@@AAEXXZ	daa70

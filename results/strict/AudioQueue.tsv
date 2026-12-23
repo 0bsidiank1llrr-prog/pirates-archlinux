@@ -1,0 +1,7 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??4AudioCommand@@QAEAAU0@ABU0@@Z	a15a0	inlined+	small			low	0 1/3 (stored | storedx3)
+?Close@AudioQueue@@QAEXXZ	a13c0	match	args			low	constant on one side only: FUN_004f8b80#3 ours("\ttotal thread delay: %dms\n", *) orig("\ttotal thread delay: %dms\n", *, "\tmax thread delay: %dms\n", *, "\tmax queue delay: %dms\n", *, "\tmax queue size: %d\n", *); FUN_004f8b80#2 ours("\tmax thread delay: %dms\n", *) orig(); FUN_004f8b80#1 ours("\tmax queue delay: %dms\n", *) orig(); FUN_004f8b80#0 ours("\tmax queue size: %d\n", *, *) orig()
+?ExecuteAudioCommand@@YAXABUAudioCommand@@@Z	a1780	open	float			low	counts ours/original: 1000 1/2
+?ExecuteAudioCommand@@YAXABUAudioCommand@@@Z	a1780	open	float			low	width (4 float, 8 double): 1000 ours 8, original 4
+?ExecuteAudioCommand@@YAXABUAudioCommand@@@Z	a1780	open	small			low	0 38/37 (compared,pushedx31,storedx6 | compared,pushedx18,regargx12,storedx6)
+?Post@AudioQueue@@QAE_NUAudioCommand@@@Z	a14b0	match	order	operator_delete ind timeGetTime FUN_004a15a0	ind timeGetTime FUN_004a15a0 operator_delete	low	same callees, another order from call 1

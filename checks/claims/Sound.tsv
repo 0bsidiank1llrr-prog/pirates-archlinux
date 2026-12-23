@@ -1,0 +1,92 @@
+#symbol	rva	note
+?StopAll@MusicPlayer@@QAE_NXZ	12f5d0	this in EAX
+?Update@MusicPlayer@@QAEXXZ	12f640	this in ESI
+?Stop@MusicPlayer@@QAE_NM@Z	12faf0	this in ESI
+?StopSound@MusicPlayer@@QAEXHM@Z	12fbb0	this in EAX
+?IsPlaying@MusicPlayer@@QAE_NXZ	12fc20	this in EAX
+?CanCrossFade@MusicPlayer@@QAE_NXZ	12fc80	this in ESI; FindCue inlined for the current track
+?FindCue@MusicPlayer@@QAEHH@Z	12fd00	this in ECX, soundId in EDI
+?SetVolumeScale@MusicPlayer@@QAEXM@Z	12fd30	this in EAX
+?SetVolume@MusicPlayer@@QAEXM@Z	12fd80	this in ECX
+?TaperFor@MusicPlayer@@QAEXM@Z	12fe10	this in ESI
+?Reset@SoundScapeSet@@QAE_NXZ	12fe60	this in EAX
+?Clear@SoundScapeSet@@QAEXXZ	12fee0	this in EAX
+?AudioError@@YA_NPBDZZ	12ff60
+?AudioReport@@YAXPBDZZ	12ffc0
+??0AudioListener@@QAE@XZ	130260	this in ESI
+??_GAudioListener@@UAEPAXI@Z	1302e0	slot 11
+??1AudioListener@@UAE@XZ	130300
+?Init@AudioListener@@UAE_NPBUAudioListenerParams@@@Z	130370	slot 0
+?Shutdown@AudioListener@@UAEXXZ	1303c0	slot 1
+?SetNode@AudioListener@@UAEXV?$NiPointer@VNiAVObject@@@@@Z	130410	slot 2
+?GetNode@AudioListener@@UAE?AV?$NiPointer@VNiAVObject@@@@XZ	130450	slot 3
+?Update@AudioListener@@UAEXXZ	130470	slot 4
+?Set@AudioListener@@UAE_NPBUAudioListenerParams@@@Z	1304f0	slot 5
+?Get@AudioListener@@UAEXPAUAudioListenerParams@@@Z	130520	slot 6
+?SetPosition@AudioListener@@UAE_NABVNiPoint3@@@Z	130540	slot 7
+?GetPosition@AudioListener@@UAEXPAVNiPoint3@@@Z	130590	slot 8
+?SetTransform@AudioListener@@UAE_NABVNiPoint3@@0@Z	1305b0	slot 9
+?GetTransform@AudioListener@@UAEXPAVNiPoint3@@0@Z	130630	slot 10
+?Update@SoundFade@@QAEMM@Z	130670	this in ESI
+?Play@MusicPlayer@@QAE_NHMMH_NM0PAPAVSound2D@@H00@Z	12f700	this in EAX; reportStart in BL to PlayScript2D
+??_GSound2D@@UAEPAXI@Z	130730	slot 5
+?OpenSample@Sound2D@@AAE_N_N@Z	130790	this in ESI
+?Update@Sound2D@@UAEXM@Z	130810	slot 6
+?SetParams@Sound2D@@UAE_NPBX@Z	130890	slot 43
+?Clear@Sound2D@@UAEXXZ	1308d0	slot 40
+?Destroy@Sound2D@@UAEXXZ	130910	slot 0
+?Init@Sound2D@@UAE_NPBD@Z	130940	slot 2
+?Open@Sound2D@@UAE_NPBD@Z	130980	slot 41
+?Shutdown@Sound2D@@UAE_NXZ	130b90	slot 3
+?Play@Sound2D@@UAE_NXZ	130c10	slot 7
+?Halt@Sound2D@@UAE_NXZ	130cf0	slot 11
+?Pause@Sound2D@@UAE_NXZ	130d50	slot 8
+?ServiceStream@Sound2D@@UAE_NXZ	130dc0	slot 9
+?Restart@Sound2D@@UAE_NXZ	130de0	slot 10
+?Stop@Sound2D@@UAEX_N@Z	130e30	slot 23
+?OnEnd@Sound2D@@UAEXXZ	130e60	slot 21
+?IsPlaying@Sound2D@@UAE_NXZ	130ea0	slot 16
+?IsPaused@Sound2D@@UAE_NXZ	130ee0	slot 17
+?SetLoop@Sound2D@@UAE_N_NH@Z	130ef0	slot 19
+?GetParams@Sound2D@@UAE_NPAX@Z	130f50	slot 44
+?SetSettings@Sound2D@@UAE_NPBX@Z	130f70	slot 45
+?GetSettings@Sound2D@@UAE_NPAX@Z	130fb0	slot 46
+?GetDataSize@Sound2D@@UAEKXZ	130fd0	slot 20
+?SetVolume@Sound2D@@UAE_NM_N@Z	130ff0	slot 24
+?GetVolume@Sound2D@@UAE_NPAM@Z	131060	slot 25
+?GetMixVolume@Sound2D@@AAEMXZ	131070	this in EAX
+?UpdateVolume@Sound2D@@AAEXXZ	1310c0	this in EDX
+?SetPan@Sound2D@@UAE_NM@Z	131110	slot 47
+?GetPan@Sound2D@@UAE_NPAM@Z	1311a0	slot 48
+?SetLocation@Sound2D@@UAE_NVNiPoint3@@@Z	1311b0	slot 49
+?SetScript2D@Sound2D@@UAEXPAUScript2D@@@Z	131200	slot 50
+?GetScript2D@Sound2D@@UAEPAUScript2D@@XZ	131210	slot 51
+?ApplyScript@Sound2D@@UAEXXZ	131220	slot 52
+?UpdateDelay@Sound2D@@UAEXXZ	131250	slot 53
+?RandomizeVolume@Sound2D@@UAEXXZ	1313d0	slot 54
+?RandomizePitch@Sound2D@@UAEXXZ	131460	slot 55
+?RandomizePan@Sound2D@@UAEXXZ	1314e0	slot 56
+?UpdateFade@Sound2D@@UAEMM@Z	131690	slot 13
+?FadeOut@Sound2D@@UAE_NMMMM@Z	1316b0	slot 14
+?FadeIn@Sound2D@@UAE_NMMMM@Z	131730	slot 15; merged into 1316b0 by Ghidra
+?SetPitch@Sound2D@@UAE_NH@Z	1317b0	slot 26
+?GetPitch@Sound2D@@UAE_NPAH@Z	131800	slot 27
+?GetBaseRate@Sound2D@@UAE_NPAH@Z	131810	slot 28
+?GetVolumeScale@Sound2D@@UAEMXZ	131820	slot 29
+?SetVolumeScale@Sound2D@@UAEXM@Z	131830	slot 30
+?GetPosition@Sound2D@@UAEHXZ	131840	slot 33
+?SetPosition@Sound2D@@UAE_NH@Z	131880	slot 34
+?GetVolumeFlag@Sound2D@@UAE_NXZ	1318c0	slot 35
+?SetVolumeFlag@Sound2D@@UAEX_N@Z	1318d0	slot 36
+?HasFlags@Sound2D@@UAE_NH@Z	1318e0	slot 37
+?AddFlags@Sound2D@@UAEXH@Z	1318f0	slot 38
+?RemoveFlags@Sound2D@@UAEXH@Z	131900	slot 39
+?GetPriority@Sound2D@@UAEMXZ	131920	slot 42
+??RSound2DLess@@QBE_NPAVSound2D@@0@Z	131940	a in EDI, b in ESI
+?IsStreamed@Sound2D@@UAE_NXZ	1319d0	slot 32 (also Sound3D slot 32)
+?IsFinished@Sound2D@@UAE_NXZ	1319e0	slot 22
+?IsInitialised@Sound2D@@UAE_NXZ	1319f0	slot 4
+?HasParams@Sound2D@@UAE_NXZ	131a00	slot 1
+?Reset@SoundScapeInstance@@QAE_NXZ	1339f0	this in EAX
+?Update@SoundScapeInstance@@QAEXXZ	133a60	this in EAX
+?PlayScript@SoundScapeInstance@@QAE_NHHVNiPoint3@@@Z	133ac0	this in ESI, type in ECX, script in EAX

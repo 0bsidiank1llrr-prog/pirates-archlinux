@@ -1,0 +1,13 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?CreatePortraitModel@@YA?AV?$NiPointer@VSceneModel@@@@H@Z	2f100	match	vtable	NiRefObject SceneModel	PTR_FUN_006fd14c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?CreatePortraitModel@@YA?AV?$NiPointer@VSceneModel@@@@H@Z	2f100	match	small			low	+28(compared): ours inlines FUN_004bdca0
+?CreateSpecialItemModel@@YA?AV?$NiPointer@VSceneModel@@@@H@Z	2e900	match	vtable	NiRefObject SceneModel	PTR_FUN_006fd14c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?DrawContinueButton@@YAXH_NHH@Z	2fee0	match	float			low	width (4 float, 8 double): 1000 ours 8, original 4
+?DrawContinueButton@@YAXH_NHH@Z	2fee0	match	args			low	constant on one side only: ftol2#1 ours(60, 0, *, *) orig(); kHudModel#0 ours(*, *) orig(*, *, *, 60, 0); memmove#1 ours(*, *, 0x1000) orig(*, *, 0x1000, *, *, *, *, 0xffffffff, 1, 0xffffffff, 0); DrawHudText#0 ours(0, *, *, *, *, 0xffffffff, 1, 0xffffffff, 0) orig(r:0)
+?DrawMessagePicture@@YAXXZ	2fc70	match	float			low	counts ours/original: 2 2/1
+?DrawMessagePicture@@YAXXZ	2fc70	match	small			low	0 10/8 (pushedx10 | pushedx8)
+?SetMessagePicture@@YAXHH@Z	2f7d0	match	small			low	0 78/74 (pushedx77,stored | pushedx68,regargx5,stored)
+?ShowMessageBox@@YAHHHPBDIIP6AXXZP6AXH@ZH_N3@Z	30190	inlined+	float			low	counts ours/original: -1 4/5
+?ShowMessageBox@@YAHHHPBDIIP6AXXZP6AXH@ZH_N3@Z	30190	inlined+	vtable		PTR_FUN_006fd14c	low	also stored by FUN_004baa30
+?ShowMessageBox@@YAHHHPBDIIP6AXXZP6AXH@ZH_N3@Z	30190	inlined+	small			low	0 70/76 (comparedx10,pushedx53,storedx7 | comparedx11,pushedx43,regargx8,storedx14); 1 6/8 (pushedx11 | compared,pushedx9,regarg); 54 3/4 (pushedx3 | pushedx4)
+?ShowMessageBox@@YAHHHPBDIIP6AXXZP6AXH@ZH_N3@Z	30190	inlined+	args			low	constant on one side only: ftol2#4 ours(*, 0) orig(); ftol2#2 ours(*, 0) orig(); GetRawInput#2 ours(0) orig(*); kHudQuad#0 ours(*, 0, 0, *, *, 0, 0, *, *, *, 0) orig(*, 0, 0, *, *, 0, 0, *, *, 0xffffffff, 0); DrawHudText#4 ours(0, *, *, *, 50, 0xffffff80, 0x40000004, 0x384, 0) orig(*, *, *, 50, 0xffffff80, 0x40000004, 0x384, 0, 120, 0, r:0); DrawHudText#2 ours(0, *, *, *, *, 0xffffcc00, 1, 0xffffffff, 0) orig(r:0); kHudModel#0 ours(*, *) orig(*, *, *, *, 0); sprintf#0 ours(*, "%s_%03X", "Menu", *) orig(*, "%s_%03X", "Menu", *, *, *, *, *, 0xffffcc00|0xffffffff, 1, 0xffffffff, 0); WordWrap#0 ours(120, 0) orig(); string_format#0 ours(*, *, *) orig("Beta Version %s\n"|"Version %s\n", *)

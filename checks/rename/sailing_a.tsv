@@ -1,0 +1,3 @@
+# kind	old	new	owner	evidence	confidence
+global	s_hudHoverQuest	HUD_HOVER_QUEST		a shared constant in sailing/SailingLoop.h, not a file static: g_hudHoverId of the quest icons (OverworldHud) + the quest	sure
+global	s_hudHoverVillain	HUD_HOVER_VILLAIN		the same for the villain icons	sure

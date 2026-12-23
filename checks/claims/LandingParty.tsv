@@ -1,0 +1,9 @@
+?PlaceLandingParty@@YA_NXZ	75850	u052
+?IsLandingPartyOnLand@@YA_NXZ	75b00	u052
+?HideSceneryNearLandmark@@YAXHH@Z	75bd0	u052
+?IsNearLandmark@@YA_NHHPAH@Z	75db0	u052
+?UpdateLandScenery@@YAXXZ	5cc70	u041, was FUN_0045cc70
+?MoveLandingParty@@YAXXZ	5d2b0	u041, was FUN_0045d2b0
+?ReturnToMapAtCity@@YAXH@Z	5c070	u040, was FUN_0045c070
+?StartLandingParty@@YAX_N@Z	5c270	u040, was FUN_0045c270
+?EndLandingParty@@YAX_N@Z	5cab0	u040, was FUN_0045cab0

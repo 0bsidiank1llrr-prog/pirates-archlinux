@@ -1,0 +1,57 @@
+#rva	kind	name	evidence	old name
+f0280	func	OutputGamepadRemarksF	body: remark group "GamePad"; file static	OutputGamepadRemarksF2
+f02c0	func	OpenGamepads	string "Opening GamePad[%d] (0x%X)"; clears the four 100-byte pad records	FUN_004f02c0
+f0320	func	PollGamepads	body: per port, reads the joystick into the pad record and sets the connected flag; dead hot-plug branches with "Closing GamePad[%d]"	FUN_004f0320
+f0420	func	UpdateGamepadChannels	body: SetGamepadChannelState for 8 buttons, 8 analog buttons, 4 thumb axes with a 0.375 dead zone, pads 1-4	FUN_004f0420
+f0560	func	?ShowGamepadReconnectScreen@@YAXPAK@Z	strings "Player 1,\nPlease reconnect the\ncontroller to port @NUM.", "Press Start to continue"; written by the gap sweep (platform/Gamepad.cpp)	FUN_004f0560
+f0af0	func	SetGamepadRumble	body: clamps two floats to 1, scales by 65535 into the pad's rumble words, returns result == ERROR_IO_PENDING (0x3e5)	FUN_004f0af0
+f0ba0	func	ReadGamepadState	body: joyGetPosEx(0) into the Xbox XINPUT_STATE layout (thumbs, analog buttons, dpad from POV)	FUN_004f0ba0
+f0d80	func	OutputFileIoRemarksF	body: remark group "FileIO"; file static	OutputRemarksF
+f0dc0	func	FileStream::Close	string "Closing %s"; vtable 2f5864 slot 3	stream_close
+f0e40	func	FileStream::Open	string "Opening %s (%.1fKb)"; vtable 2f5864 slot 2	stream_openFile
+f0f80	func	FileStream::OpenWide	body: sprintf "%S" then vtable slot 2; vtable 2f5864 slot 1	FUN_004f0f80
+f0fd0	func	FileStream::MapIntoMemory	body: CreateFileMappingA / MapViewOfFile over the handle; called by u112	FUN_004f0fd0
+f10a0	func	FileStream::Unmap	body: UnmapViewOfFile, CloseHandle on the mapping	FUN_004f10a0
+f10f0	func	FileStream::Read	vtable 2f5864 slot 8	stream_read
+f1170	func	FileStream::ReadUnbuffered	body: ReadFile on the stream's handle; caller u112 buffered read	virtualStream_readFromFile
+f11a0	func	FileStream::Write	vtable 2f5864 slot 9	stream_write
+f1220	func	FileStream::Seek	body: SetFilePointer, else the mapped or buffered seek; vtable 2f5864 slot 7	FUN_004f1220
+f1280	func	FileStream::SeekInMemory	body: moves the mapped-view cursor, clamped to the view	FUN_004f1280
+f12d0	func	FileStream::SetLength	body: seek, SetEndOfFile, seek 0, GetFileSize; vtable 2f5864 slot 5	FUN_004f12d0
+f1310	func	DoesPathExist	IDA name; GetFileAttributesA	DoesPathExist
+f1370	func	CopyFileOnDisk	body: CopyFileA(src, dest, !overwrite), returns 1 on failure like CopyFile (u109)	FUN_004f1370
+f1390	func	ReadAllBytes	IDA name	ReadAllBytes
+f14a0	func	GetUserGameDirectory	IDA name; returns the String by value (hidden return pointer)	GetUserGameDirectory
+f1700	func	BufferedStream::BufferedStream	vtable 31050c stored; called by FileStream::Open	virtualStream1_ctor
+f1760	func	BufferedStream::~BufferedStream	vtable 31050c slot 0 (scalar deleting destructor)	virtualStream1_dtor
+f17b0	func	BufferedStream::Flush	vtable 31050c slot 1	virtualStream1_flush
+f17c0	func	FileStream::SetPath	body: assigns the path and turns '/' into '\'	stream_setFilePath
+1dbe80	func	FileStream::GetLength	vtable 2f5864 slot 4: mov eax,[ecx+0x24]; ret (shared by identical-code folding; inline in FileStream.h)	FUN_005dbe80
+13070	func	FileStream::IsOpen	vtable 2f5864 slot 6 (inline in FileStream.h; u008's range)	FUN_00413070
+12ff0	func	FileStream::~FileStream	stores vtable 2f5864, Close, frees the path (inline in FileStream.h; u008's range)	stream_dtor
+2f5864	type	FileStream	the vtable ReadAllBytes and stream_dtor store; ten slots	stream_vtbl_1
+31050c	type	BufferedStream	the vtable virtualStream1_ctor stores; six slots	virtualStream_type1
+3104f4	type	VirtualStream	abstract base: deleting destructor (f1740) then five _purecall slots	virtualStream_base_vtbl
+fcd30	proto	AllocateBuffer	u112: BufferedStream slot 5 (allocBuffer), called virtually from the constructor	virtualStream1_allocBuffer
+fcd60	proto	FlushBuffer	u112: BufferedStream's non-virtual flush, called by the destructor and Flush	virtualStream1_flushBuffer
+12f10	proto	??4?$BasicString@D@@QAEAAV0@PBD@Z	u108's String::operator=(const char*) is string_set: DoesPathExist / SetPath	string_set
+12f90	proto	?Clear@?$BasicString@D@@QAEXXZ	u108's String::Clear is string_clear; inline in the original's Close	string_clear
+12df0	proto	??0?$BasicString@D@@QAE@ABV0@@Z	u108's String copy constructor is string_setS2: GetUserGameDirectory's return	string_setS2
+12ec0	proto	??4?$BasicString@D@@QAEAAV0@ABV0@@Z	u108's String::operator=(const String&) is string_setS (dest ECX, src EAX)	string_setS
+12e50	proto	??Y?$BasicString@D@@QAEAAV0@PBD@Z	u108's String::operator+=(const char*) is string_append	string_append
+89300	proto	??Y?$BasicString@D@@QAEAAV0@ABV0@@Z	u108's String::operator+=(const String&) is string_appendS (dest ECX, src EAX)	string_appendS
+f1840	proto	?Mid@?$BasicString@D@@QBE?AV1@HH@Z	u108's String::Mid(first, count): EDX is first, ECX is count (Adam's names index/length are swapped)	string_setFromTrimmedSubstringS
+4ca338	data	s_gamepadPorts	body: 4 x 100-byte records {device, XINPUT_STATE, XINPUT_FEEDBACK}; file static	DAT_008ca338
+4cacc4	data	s_openGamepadCount	body: ++ on open, -- on close; file static	DAT_008cacc4
+4c84d0	data	s_gamepadConnected	body: per-port bool written by PollGamepads; file static	DAT_008c84d0
+4ed5c0	data	s_connectedGamepadPorts	guess: a port bit mask, passed by address to ShowGamepadReconnectScreen which tests 1 << (port - 1); file static	DAT_008ed5c0
+4cacc0	data	s_bGamepadReconnectScreenEnabled	guess: only read, never written by any unit; gates the reconnect screen; file static	DAT_008cacc0
+4cacc1	data	g_bGamepadReconnectActive	body: set before the reconnect screen, cleared at its end; u076 skips PollGamepads while set	CHAR_00h_008cacc1
+4caba8	data	g_playerGamepadPorts	body: compared with port + 1 for players 1 and 2; u076 copies [0] to DUEL_DEV_8CA4DC	DUEL_DEV_8CCBA8
+3264c0	data	s_gamepadRemarksGroup	data: pointer to "GamePad"; file static	PTR_s_GamePad_007264c0
+3264c4	data	s_gamepadThumbDeadZone	data: 0.375f; file static	_0_375
+3264c8	data	s_gamepadJoystickStatus	data: 167 = JOYERR_UNPLUGGED; nothing writes it; file static	DAT_007264c8
+3264cc	data	s_fileIoRemarksGroup	data: pointer to "FileIO"; file static	PTR_s_FileIO_007264cc
+326c0c	data	s_userGameDirectory	body: the cached result of GetUserGameDirectory; file static	LPSTR_00726c0c
+4cace8	data	g_remarkLevels	u110 (core/Remarks.h) name; two bits per remark group, tested != 0 by every OutputXRemarksF	LONGLONG_008cace8
+3137b4	data	?s_reconnectFlagOffsetY@@3MB	the float 120 ShowGamepadReconnectScreen adds to the flag's y (a pool constant other code shares)	DAT_007137b4

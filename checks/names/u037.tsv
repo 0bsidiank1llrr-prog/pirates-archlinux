@@ -1,0 +1,8 @@
+#rva	kind	name	evidence	old name
+544e0	func	ComputeChampionRecord	body: fills the 44-byte record (record in ESI): GetFamePoints, g_lastCityVisited, g_difficulty, the wealth, rank, pirate, treasure, romance and quest points as GetFamePoints counts them, and the profession from the points (fame * 3 / 2 in triangular steps, at most 18); the retirement screen saves it with AddChampion	FUN_004544e0
+547d0	func	AddChampion	body: loads champ.ion's ten records and names, inserts the record and name before the first with fewer points (shifting the rest down) and saves the file with the new entry's index	FUN_004547d0
+56990	func	GetRetirementPortraitPath	body: a switch on the profession (EAX) giving "retired_PC_<profession>.dds" into the String at ESI; the retirement screen shows it	FUN_00456990
+56dd0	func	FormatRetirementText	body: "You retire at the age of @NUM in @HEALTH health. ", the city and profession, the wife or romance, the best rank, the wealth, Montalban, the relatives, the notoriety; takes the record by value	FUN_00456dd0
+54a30	func	ClearChampions	body: writes champ.ion with ten empty records and names (the hall of champions screen's "Clear Entries")	FUN_00454a30
+54af0	func	ShowHallOfChampions	body: "The Hall Of Champions!", the champ.ion entries with the hall_*.dds column headings, "Clear Entries" (ClearChampions after asking), Exit	FUN_00454af0
+55ca0	func	ShowCredits	body: reads Credits<lang>.txt into lines, parses each line's |size;font;r;g;b| prefix, scrolls the lines up over pauseMenuBG.dds until input or the end, under the credits music	FUN_00455ca0

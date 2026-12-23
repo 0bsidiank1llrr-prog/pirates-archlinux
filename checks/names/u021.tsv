@@ -1,0 +1,17 @@
+35260	func	DrawLandBattle	body: the frame of the land battle: turn banner, both sides' figures, flags, scenery, the selected unit's label / move squares / targets / keypad, the goal hint, the camera; callers PlaceLandTroops (u019) and the battle loop (u023)	FUN_00435260
+3a0c0	func	ShowLandUnitHint	u023 body: type in ECX, always in AL; returns early unless always when the hint's bit of g_landHintsShown is set, g_difficulty != 0 or g_landPlacingTroops; else sets the bit and word-wraps the unit type's text (case 15: the goal)	FUN_0043a0c0
+bc950	func	?SetFlagTexture@SceneModel@@QAEXPBDH@Z	u084 body: recurses into m_pLowDetail, then bf9c0 (the "flag_*" node's texture, LoadTexture) on the root; u021 passes g_nationCodes[nation] and 3 - panic / 25	FUN_004bc950
+4ca96c	data	g_landFrame	body (u023): zeroed when the battle starts, +1 a frame unless paused; u021: & 4 blinks the chosen target and the keypad, (frame + unit * 3) * 30 the flags' animation time	INT_008ca96c
+46c5d4	data	g_landCity	body (u023): set to the city argument before SetUpLandBattle; u021 reads g_cityStats[it].nation for the turn banner and the defenders' flags	INT_0086c5d4
+4ca980	data	g_landCameraMayRecentre	body (u023): false while the mouse scrolls at a screen edge; u021: when the selected unit is off screen and this is set the camera aims at it, then sets it	CHAR_00h_008ca980
+46c56c	data	g_landCameraSpeed	body (u021): ramps by 10 up to 400 towards g_cameraAimX / Y and down when closer than the braking distance	INT_0086c56c
+46c568	data	g_landHintHold	body (u021): only read (== 0 lets the unit type hint show); no writer in the corpora	INT_0086c568
+46c564	data	g_landCameraZoomRate	body (u021): StepTurnRate's rate for g_landCameraDistance towards 20000 / 32000 / 10000	INT_0086c564
+46c58c	data	g_landFireTargetCount	body (u021): counts the entries written to g_landFireTargets; u023 cycles g_landFireTargetIndex below it	INT_0086c58c
+	field	LandUnit::shownFigures	body (u021): a hidden defender's count goes down 1 at random a frame, a visible one's up to 12; figures past it are not drawn	paused
+	field	LandUnit::figureFadeOut	body (u021): non-zero draws the figure on its own clone at opacity 100 - n * 2.5 and counts up; the clone is freed at 0	figureGone
+	field	LandUnitType::modelSize	body (u021): the figure's Draw size is modelSize * 100 / 2; table: 8, artillery 10, captain 9	unk6
+	field	LandGroundDecals::m_bGridHidden	body (u021): set to !g_landShowGrid with the grid layer's app-culled flag	m_unk00[9]
+	enum	LFA_Run	body (u021): the animation drawn for a walking unit that is routed, engaged or cavalry	
+	enum	LFA_WalkInForest	body (u021): 200 drawn for 'd' on a forest cell (not artillery / cavalry)	
+	enum	LFA_StandInForest	body (u021): 210 drawn for 'n' on a forest cell	

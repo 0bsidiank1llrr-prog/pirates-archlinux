@@ -1,0 +1,26 @@
+# symbol	rva	note
+?GetElapsedSeconds@@YANXZ	aaf00	
+?ResetInputLogTime@@YAXN@Z	aaf70	
+?UpdateInputLogTime@@YAX_N@Z	aafd0	
+?PlayBikMovie@@YA_NPBDM@Z	abb50	
+??0BinkMovie@@QAE@XZ	abc50	
+?UseDirectSound@BinkMovie@@SAXXZ	abca0	
+?Open@BinkMovie@@QAE_NPBDM@Z	abce0	
+?ShowFrame@BinkMovie@@QAE_NXZ	abf10	
+?Close@BinkMovie@@QAEXXZ	ac130	
+??1CursorHider@@QAE@XZ	ac1d0	
+?Clear@MovieSubtitles@@QAEXXZ	ac200	
+?Draw@MovieSubtitles@@QAEXH@Z	ac2b0	
+?Update@MovieSubtitles@@QAEXXZ	ac340	
+?Load@MovieSubtitles@@QAEXV?$BasicString@D@@@Z	ac4b0	
+??0Subtitle@@QAE@ABV?$BasicString@D@@@Z	ac660	
+?Next@MovieSubtitles@@QAEXXZ	ac860	
+?Start@MovieSubtitles@@QAEXXZ	ac880	
+?OutputGamepadChannelRemarksF@@YA_NHPBDZZ	ac8d0	
+?SetGamepadChannelState@@YAXHHM@Z	ac910	
+?UpdateGamepads@@YAX_N@Z	aca20	
+?OpenInputLog@@YAPAU_iobuf@@PBD0@Z	acb00	
+?LogGamepadInput@@YAXXZ	acb90	
+?GetInputLogTime@@YANXZ	accc0	
+?RumbleGamepads@@YAXHMM@Z	acd50	
+?UpdateGamepadRumble@@YAXXZ	acda0	

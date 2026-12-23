@@ -1,0 +1,57 @@
+# Every path the tooling uses. Resolved by tools/pirlib/paths.py; relative paths are
+# relative to this file's directory. Machine-specific absolute paths live here and
+# nowhere else, so a second machine only edits this file.
+
+[target]
+# Which of [targets] the tooling works on. PIRATES_TARGET in the environment overrides it
+# for one command. Everything derived from a target lives under build/<target>/.
+default = "gog"
+
+# The reference binary: the 2007-02-16 compile, as GOG ships it (and Steam, under a
+# packer). Copied from the GOG install (D:\games\Sid Meier's Pirates) so the pin does not
+# depend on that folder. Hash-checked by paths.verify(). There is no PDB (the image only
+# names d:\projects\archive\PiratesPC\...).
+[targets.gog]
+exe = "artifacts/target/gog/Pirates!.exe"
+exe_sha256 = "6e88b90e4e2e30248d9e4de747b521cc03822b7ffeb214fd272b8ad1817447c9"
+
+# The 2005-07-06 compile (retail 1.02) with patches in .text and two empty sections
+# appended: the exe at the repo root, tracked in git. Not the target, but Adam Milazzo's
+# database and the pvp project's addresses are for this compile, so it stays analysed as
+# the other side of the function map. idb = true: build/idb (tools/idb/export_names.py)
+# is addressed in this image.
+[targets.retail05]
+exe = "Pirates!.exe"
+exe_sha256 = "ff63d5dcd4532a22049aa3c224cdebe63a960c2f0843744346474083838a153e"
+idb = true
+
+[toolchain]
+# Visual Studio .NET 2003 Professional, cl 13.10.3077 / link 7.10.3077 -- the build the
+# Rich header records for the game's 161 /GL objects. Not installed: the two retail discs
+# (archive.org X09-46364, X09-46368) unpacked and merged, run in place with
+# PATH = Vc7\bin;Common7\IDE, INCLUDE = Vc7\include, LIB = Vc7\lib. No Platform SDK in it.
+vs2003 = "artifacts/toolchain/vs2003"
+# What the VS2003 build compiles and links against (tools/toolchain/vc71.py). All unpacked,
+# none installed.
+#   psdk      Platform SDK February 2003 (archive.org psdk-full.-1), CoreSDK-x86.msi unpacked
+#             with msiexec /a; headers and libs under common\
+#   dxsdk     DirectX 9.0 SDK Summer 2004 (archive.org dxsdk_sum2004): its static d3dx9.lib
+#             is the D3DX in the image, byte for byte
+#   gamebryo  Gamebryo 1.1.2 evaluation SDK (10.1.0.0): headers, and the VC7.1 ReleaseLib
+#             static libs that are the engine in the image
+psdk     = "artifacts/extracted/psdk_feb2003_core/common"
+dxsdk    = "artifacts/extracted/dxsdk_sum2004/x"
+gamebryo = "artifacts/extracted/gamebryo_1.1.2_eval/SDK/Win32"
+# For the modern build only: Microsoft's redistributable D3DX (NuGet Microsoft.DXSDK.D3DX 9.29.952.8, the June
+# 2010 d3dx9_43): headers, x86 and x64 import libraries, and the DLL. The Summer 2004 static D3DX has no x64 build.
+d3dx     = "third_party/d3dx9/build/native"
+# Ghidra 12.1.3, driven from CPython via PyGhidra. Shared with the ck2 project's install.
+ghidra = 'D:\vault\ck2\artifacts\extracted\ghidra_12.1.3_PUBLIC'
+ghidra_heap = "8G"
+
+[paths]
+src       = "src"         # the reconstructed source
+build     = "build"       # everything regenerable
+results   = "results"     # machine-readable scores; NOTES.md quotes these
+artifacts = "artifacts"   # acquired inputs, not in git
+unpacked  = "unpacked"    # the FPK archives' contents (tools/fpk/unfpk.py), not in git

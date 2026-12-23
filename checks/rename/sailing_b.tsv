@@ -1,0 +1,8 @@
+# The sailing-B quality pass's rename map (format: checks/rename/shared.tsv's header; applied with
+# python tools/quality/apply_renames.py --map checks/rename/sailing_b.tsv).
+# kind	old	new	owner	evidence	confidence
+global	g_unkMapIcon2	g_unusedMapIcon		LoadGameModels loads mapIcon.dds into it (g_mapIcon's file); no read in src/ and no reference in build/prep/*/asm.txt besides the load	likely
+global	g_statusButtonModels	g_systemButtonModels		LoadGameModels loads system_up.nif / system_down.nif into it; status_*.nif go to g_statusPageButtons	sure
+global	g_bowWaveModels	g_sideFrothModels		LoadGameModels loads fx_ship_sidefroth_<hull>.nif into it, by hull kind	sure
+global	g_bowWaveScales	g_sideFrothScales		the scale of g_sideFrothModels' model, by hull kind (DrawMapBowFroth, the battle's bow froth)	sure
+global	g_bowWaveDepths	g_sideFrothDepths		how far below the bow froth the side froth is drawn, by hull kind (DrawMapBowFroth)	sure

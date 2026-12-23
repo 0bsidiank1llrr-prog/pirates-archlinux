@@ -1,0 +1,43 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$BasicString@G@@QAE@XZ		unclaimed						
+??0AssetStream@@QAE@XZ		unclaimed						
+??0CsvTable@@QAE@HH_N@Z	fadc0	match	0.842	51/44		~+0xc		
+??0FileStream@@QAE@XZ		unclaimed						
+??0TextFileStream@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$BasicString@G@@QAE@XZ		unclaimed						
+??1AssetStream@@UAE@XZ		unclaimed						
+??1CsvTable@@UAE@XZ	fae60	identical	1.000	56/56				
+??1FileStream@@UAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??_E?$BasicString@D@@QAEPAXI@Z		unclaimed						
+??_GAssetStream@@UAEPAXI@Z		unclaimed						
+??_GCsvTable@@UAEPAXI@Z	fae40	identical	1.000	11/11				
+??_GFileStream@@UAEPAXI@Z		unclaimed						
+??_GTextFileStream@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Append@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?AppendChar@?$BasicString@D@@QAEAAV1@D@Z		unclaimed						
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?CompareCuePositions@@YAHPBX0@Z	fb620	match	0.909	12/10				
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?EmptyChars@?$BasicString@G@@SAPAGXZ		unclaimed						
+?Free@CueList@@QAEXXZ		unclaimed						
+?Get@CsvTable@@QBEPBDHH@Z	fb1f0	match	0.200	16/14		~+0x8		
+?GetLength@FileStream@@UAEKXZ		unclaimed						
+?GetMode@FileStream@@QBE?AW4eFileMode@@XZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?Header@?$BasicString@G@@QBEPAUstring@@XZ		unclaimed						
+?IsOpen@FileStream@@UAE_NXZ		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?Load@CsvTable@@QAE_NPBD@Z	faef0	inlined	0.149	229/200	+string_setLength +memmove	~-0x0 ~-0x8 ~+0x4		
+?LoadCueFile@CueList@@QAEHPBD@Z	fb210	open	0.380	134/150	-FUN_004fe190 -stream_read +FUN_00412d10	~-0x0 ~-0x8		unexplained: -FUN_004fe190 -stream_read
+?LoadWaveCues@CueList@@QAEHPAD@Z	fb400	match	0.298	182/181		~-0x0		
+?OpenText@TextFileStream@@QAEHPBDW4eFileMode@@W4eFileFlags@@H@Z		unclaimed						
+?Set@CsvTable@@QAE_NHHPBD@Z	fb190	open	0.212	36/30	-operator_delete +FUN_00412c90	-0xfffffff8 ~-0x4 ~+0xc	-g_emptysStr	unexplained: -0xfffffff8
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						

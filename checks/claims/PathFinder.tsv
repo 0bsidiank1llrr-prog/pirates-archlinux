@@ -1,0 +1,6 @@
+?Free@PathFinder@@QAEXXZ	102c80	this in ESI
+?Init@PathFinder@@QAEXHH_N0P6AHHHPAXPAV1@@ZP6AHHHHH@ZP6AHPAUPathNode@@5H12@Z6661@Z	102cd0	this in ECX, width in EAX
+?FindPath@PathFinder@@QAE_NHHHH_NH0@Z	102e10	this in ESI, startY in EAX
+?ExpandNode@PathFinder@@AAEXPAUPathNode@@@Z	103040	node in EAX
+?TryStep@PathFinder@@AAEXPAUPathNode@@0@Z	103120	from in EBX, to in ESI, this in EDI
+?AddToOpenList@PathFinder@@AAEXPAUPathNode@@@Z	1031e0	node in EAX, this in ECX

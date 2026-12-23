@@ -1,0 +1,20 @@
+93380	func	ReleaseTreasureMapArt	body: when the flag at 4cab2c is set, clears it and releases the smart pointers 4e671c, 4e67a8, 4e6720..4e672c, 4e6730..4e67a4 (what 923b0 loads)	FUN_00493380
+94e80	func	ShowTreasureMapsPage	body: only with the pause menu open and its button 15 free; adds the Left / Right arrow buttons (15, 16), loops GiveMapPiece(quest, player position, 0) moving through the active map quests on VK_LEFT / VK_RIGHT; caller PauseMenu::Run with m_treasureMap	FUN_00494e80
+4e671c	data	s_treasureMapBackground	923b0 loads treasureMapBG.dds into it; GiveMapPiece draws it first	INT_008e671c
+4e6720	data	s_treasureMapMasks	923b0: mapMask_UL / UR / LR / LL.dds; GiveMapPiece draws [i] while flags bit 0x100 << i (a missing corner) is set	INT_008e6720
+4e6730	data	s_treasureMapIcons	923b0 loads 25 pictures into 30 slots; GiveMapPiece draws [DescribeMapFeature's return]; released as 4e6730..4e67a8	INT_008e6730
+4e67a8	data	s_treasureMapUnusedModel	only released (93380)	DAT_008e67a8
+4cab2c	data	s_bTreasureMapArtLoaded	set by 923b0 before loading, cleared by 93380; GiveMapPiece loads and releases the art itself when it is clear	CHAR_00h_008cab2c
+3260a0	data	s_treasureMapWidth	400; GiveMapPiece: screen x = w / 2 - [3260a8] + column * [3260a0] / 9	INT_007260a0
+3260a4	data	s_treasureMapHeight	320; screen y = h / 2 - row * [3260a4] / 9 + [3260ac] - 16	INT_007260a4
+3260a8	data	s_treasureMapHalfWidth	200	INT_007260a8
+3260ac	data	s_treasureMapHalfHeight	160	INT_007260ac
+95510	func	?Init@AdvancedLighting@@QAEXXZ	body: two RenderTextures 512 x 512 (draw d1240, 95a10), the 8-slot list array, LoadSettings; RenderFrame news 0x18 into 4cab30 first	FUN_00495510
+955d0	func	?RenderWorldGlow@AdvancedLighting@@QAEXXZ	body: world texture with the shadows at ShadowDarkness, blurred; a DarkAmount black quad and an AddAmount additive quad of it; RenderFrame calls it outside the menus with advanced lighting on	FUN_004955d0
+957c0	func	?LoadSettings@AdvancedLighting@@QAEXPBD0@Z	body: DarkAmount +0xc, AddAmount +0x10, ShadowDarkness +0x14 from the ini group	FUN_004957c0
+95850	func	?RenderReflectiveGlow@AdvancedLighting@@QAEXXZ	body: the reflective lists drawn (96170), blurred, blurred again (95dc0), an additive 0x40 quad; empties the lists	FUN_00495850
+95a10	func	?DrawWorldBlur@AdvancedLighting@@SAXXZ	body: RenderTexture draw function: the world texture as additive quads offset by 1; set by 955d0 for the texture it never renders	FUN_00495a10
+95dc0	func	?DrawReflectiveBlur@AdvancedLighting@@SAXXZ	body: RenderTexture draw function: the world texture as additive quads offset by 2 (0x60) and in place (0x80)	FUN_00495dc0
+96170	func	?DrawReflectiveLists@AdvancedLighting@@SAXXZ	body: RenderTexture draw function: each list accumulated and displayed from the world camera	FUN_00496170
+96340	func	??_G?$NiTArray@PAV?$NiTArray@PAVNiAVObject@@@@@@UAEPAXI@Z	engine: the list array deleting destructor (vtable 30aaec slot 0)	FUN_00496340
+30aaec	data	??_7?$NiTArray@PAV?$NiTArray@PAVNiAVObject@@@@@@6B@	engine: NiTArray<NiTArray<NiAVObject*>*> vtable	PTR_FUN_0070aaec

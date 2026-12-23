@@ -1,0 +1,3 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?Begin@Profiler@@QAEXPAUProfileRecord@@@Z	1200b0	match	float			low	width (4 float, 8 double): 4.294967e+09 ours 8, original 4
+?End@Profiler@@QAEXPAUProfileRecord@@@Z	120190	match	float			low	width (4 float, 8 double): 4.294967e+09 ours 8, original 4

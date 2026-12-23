@@ -1,0 +1,24 @@
+# Upscaler weights for tools/assets/font_hires.py, from the official Real-ESRGAN releases (BSD-3-Clause,
+# https://github.com/xinntao/Real-ESRGAN). Downloaded on first use into artifacts/models/<dir>/ and checked against
+# sha256 here.
+
+[[model]]
+name = "RealESRGAN_x4plus_anime_6B"
+dir = "realesrgan"
+file = "RealESRGAN_x4plus_anime_6B.pth"
+url = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.2.4/RealESRGAN_x4plus_anime_6B.pth"
+sha256 = "F872D837D3C90ED2E05227BED711AF5671A6FD1C9F7D7E91C911A61F155E99DA"
+
+[[model]]
+name = "RealESRGAN_x4plus"
+dir = "realesrgan"
+file = "RealESRGAN_x4plus.pth"
+url = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
+sha256 = "4FA0D38905F75AC06EB49A7951B426670021BE3018265FD191D2125DF9D682F1"
+
+[[model]]
+name = "realesr-general-x4v3"
+dir = "realesrgan"
+file = "realesr-general-x4v3.pth"
+url = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth"
+sha256 = "8DC7EDB9AC80CCDC30C3A5DCA6616509367F05FBC184AD95B731F05BECE96292"

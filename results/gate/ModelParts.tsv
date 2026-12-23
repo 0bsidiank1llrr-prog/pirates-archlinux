@@ -1,0 +1,107 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0NiMatrix3@@QAE@XZ		unclaimed						
+??0ShaderMap@NiTexturingProperty@@QAE@PAVNiTexture@@IW4ClampMode@1@W4FilterMode@1@I@Z		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??4?$NiPointer@VNiTexture@@@@QAEAAV0@PAVNiTexture@@@Z		unclaimed						
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??B?$NiPointer@VNiGeometryData@@@@QBEPAVNiGeometryData@@XZ		unclaimed						
+??B?$NiPointer@VNiObject@@@@QBEPAVNiObject@@XZ		unclaimed						
+??B?$NiPointer@VNiTexture@@@@QBEPAVNiTexture@@XZ		unclaimed						
+??B?$NiPointer@VNiTimeController@@@@QBEPAVNiTimeController@@XZ		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_GShaderMap@NiTexturingProperty@@UAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AttachHullShader@@YAXPAVNiAVObject@@_N@Z	c0120	inlined	0.724	104/106	+FUN_004c0120			
+?CopyGeometryData@@YAXPAVNiAVObject@@@Z	c0680	inlined	0.972	72/72	+FUN_004c0680			
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?FindBaseTextureProperty@@YAPAVNiTexturingProperty@@PAVNiAVObject@@PBD@Z	bf530	inlined	0.776	77/75	+FUN_004bf530			
+?FindDecalTextureProperty@@YAPAVNiTexturingProperty@@PAVNiAVObject@@PBD@Z	bf5e0	inlined	0.760	76/74	+FUN_004bf5e0			
+?FindObject@@YAPAVNiAVObject@@PAV1@PBD1@Z	bf690	inlined	0.744	88/84	+FUN_004bf690			
+?GetAnimationLength@@YAMPAVNiObjectNET@@@Z	c0570	inlined	0.770	99/101	+FUN_004c0570			
+?GetArrayCount@NiNode@@QBEIXZ		unclaimed						
+?GetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QBEABQAVMap@NiTexturingProperty@@I@Z		unclaimed						
+?GetAt@?$NiTArray@PAVShaderMap@NiTexturingProperty@@@@QBEABQAVShaderMap@NiTexturingProperty@@I@Z		unclaimed						
+?GetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEABV?$NiPointer@VNiAVObject@@@@I@Z		unclaimed						
+?GetAt@NiNode@@QBEPAVNiAVObject@@I@Z		unclaimed						
+?GetBaseMap@NiTexturingProperty@@QAEPAVMap@1@XZ		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetBaseTexture@NiTexturingProperty@@QBEPAVNiTexture@@XZ		unclaimed						
+?GetBit@NiAlphaProperty@@ABE_NG@Z		unclaimed						
+?GetClampMode@Map@NiTexturingProperty@@QBE?AW4ClampMode@2@XZ		unclaimed						
+?GetColors@NiGeometryData@@QAEPAVNiColorA@@XZ		unclaimed						
+?GetConstantAttenuation@NiPointLight@@QBEMXZ		unclaimed						
+?GetControllers@NiObjectNET@@QBEPAVNiTimeController@@XZ		unclaimed						
+?GetDecalMap@NiTexturingProperty@@QAEPAVMap@1@I@Z		unclaimed						
+?GetDecalMapCount@NiTexturingProperty@@QBEIXZ		unclaimed						
+?GetEndKeyTime@NiTimeController@@QBEMXZ		unclaimed						
+?GetEntry@NiMatrix3@@QBEMII@Z		unclaimed						
+?GetFilename@NiSourceTexture@@QBEPBDXZ		unclaimed						
+?GetFilterMode@Map@NiTexturingProperty@@QBE?AW4FilterMode@2@XZ		unclaimed						
+?GetHashSize@@YAII@Z	bf420	match	0.941	9/8				
+?GetID@ShaderMap@NiTexturingProperty@@QBEIXZ		unclaimed						
+?GetLinearAttenuation@NiPointLight@@QBEMXZ		unclaimed						
+?GetModelData@NiGeometry@@QBEPAVNiGeometryData@@XZ		unclaimed						
+?GetName@NiObjectNET@@QBEPBDXZ		unclaimed						
+?GetNext@NiTimeController@@QBEPAV1@XZ		unclaimed						
+?GetNoSorter@NiAlphaProperty@@QBE_NXZ		unclaimed						
+?GetQuadraticAttenuation@NiPointLight@@QBEMXZ		unclaimed						
+?GetScale@NiAVObject@@QBEMXZ		unclaimed						
+?GetShaderMap@NiTexturingProperty@@QAEPAVShaderMap@1@I@Z		unclaimed						
+?GetSize@?$NiTArray@PAVShaderMap@NiTexturingProperty@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEIXZ		unclaimed						
+?GetTexture@Map@NiTexturingProperty@@QBEPAVNiTexture@@XZ		unclaimed						
+?GetTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?IncRevisionID@NiDynamicEffect@@QAEXXZ		unclaimed						
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?IsKindOf@NiObject@@SA_NPBVNiRTTI@@PBV1@@Z		unclaimed						
+?MarkAsChanged@NiGeometryData@@QAEXG@Z		unclaimed						
+?MatchName@@YA_NPBD0@Z	bf440	match	0.774	110/107				
+?NiAbs@@YAMM@Z		unclaimed						
+?ReplaceTexture@@YAXPAVNiAVObject@@PBD11@Z	bf760	inlined	0.370	141/129	+FUN_004bf760	~+0x0		
+?SetAlphaTestReference@@YAXPAVNiAVObject@@E@Z	c2810	inlined	0.983	58/58	+FUN_004c2810			
+?SetAlphaTesting@NiAlphaProperty@@QAEX_N@Z		unclaimed						
+?SetAppCulled@NiAVObject@@QAEX_N@Z		unclaimed						
+?SetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QAEXIABQAVMap@NiTexturingProperty@@@Z		unclaimed						
+?SetBaseTexture@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetBit@NiAVObject@@AAEX_NG@Z		unclaimed						
+?SetBit@NiAlphaProperty@@AAEX_NG@Z		unclaimed						
+?SetConstantAttenuation@NiPointLight@@QAEXM@Z		unclaimed						
+?SetDecalNationTexture@@YAXPAVNiAVObject@@PBD1@Z	bfbf0	match	0.762	95/86				
+?SetEmittanceRecursive@@YAXPAVNiAVObject@@PBVNiColor@@@Z	c27a0	inlined	0.584	44/45	+FUN_004c27a0			
+?SetEntry@NiMatrix3@@QAEXIIM@Z		unclaimed						
+?SetField@NiAlphaProperty@@AAEXGGG@Z		unclaimed						
+?SetFlagNodeTexture@@YAXPAVNiAVObject@@PBDH@Z	bf9c0	match	0.730	109/102				
+?SetFlagPivotRotation@@YAXPAVNiAVObject@@ABVNiMatrix3@@@Z	bf940	inlined	0.943	54/52	+FUN_004bf940			
+?SetLightsAffectedNode@@YAXPAVNiAVObject@@PAVNiNode@@M@Z	c0740	inlined	0.874	99/100	+FUN_004c0740			
+?SetLinearAttenuation@NiPointLight@@QAEXM@Z		unclaimed						
+?SetNationTexture@@YAXPAVNiAVObject@@PBD1@Z	bfaf0	match	0.775	97/94				
+?SetPennantRotation@@YAXPAVNiAVObject@@ABVNiMatrix3@@@Z	bf8c0	inlined	0.943	54/52	+FUN_004bf8c0			
+?SetQuadColours@@YAXPAVNiAVObject@@IIII@Z	c0480	match	0.350	84/76				
+?SetQuadraticAttenuation@NiPointLight@@QAEXM@Z		unclaimed						
+?SetRotate@NiAVObject@@QAEXABVNiMatrix3@@@Z		unclaimed						
+?SetSailDamageMaps@@YAXPAVNiGeometry@@I@Z	bfef0	match	0.599	201/200				
+?SetSailShape@@YAXPAVNiAVObject@@MM@Z	bfdd0	inlined	0.918	98/96	+FUN_004bfdd0	~-0x5 ~+0x1		
+?SetScale@NiAVObject@@QAEXM@Z		unclaimed						
+?SetTestMode@NiAlphaProperty@@QAEXW4TestFunction@1@@Z		unclaimed						
+?SetTestRef@NiAlphaProperty@@QAEXE@Z		unclaimed						
+?SetTexture@Map@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetTextureIndex@Map@NiTexturingProperty@@QAEXI@Z		unclaimed						
+?ShowHullDamage@@YAXHPAVNiAVObject@@_N@Z	c03c0	match	0.676	70/69				
+?ShowRopeGeometry@@YAXPAVNiAVObject@@_N@Z	bfce0	inlined	0.570	84/88	+FUN_004bfce0 +SetAppCulled	~-0x1 ~-0xfe		
+?ShowSailDamage@@YAXPAVNiAVObject@@H@Z	c0240	inlined	0.940	141/140	+FUN_004c0240			
+?fabs@@YAMM@Z		unclaimed						
+_fabsf		unclaimed						

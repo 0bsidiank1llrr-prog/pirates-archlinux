@@ -1,0 +1,7 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?AnimateTimedEffects@@YAXPAUTimedEffectList@@@Z	ab440	match	float			low	counts ours/original: 0.001 2/1
+?ClearTimedEffects@@YAXPAUTimedEffectList@@@Z	ab230	inlined	small			low	-0(storedx3): via FUN_00522010
+?StartScreenFlash@@YAXPAUScreenFlash@@M@Z	ab800	inlined+	vtable		PTR_FUN_006fd14c	low	also stored by FUN_004baa30
+?StartScreenFlash@@YAXPAUScreenFlash@@M@Z	ab800	inlined+	small			low	0 20/36 (pushedx17,storedx3 | comparedx6,pushedx17,storedx13)
+?UpdateScreenFlash@@YAXPAUScreenFlash@@M@Z	ab9e0	match	order	ftol2 FUN_004bd600 FUN_004bd600 kKeypadIcon	FUN_0050ba80 operator_delete ind+0 ftol2	low	same callees, another order from call 0
+?UpdateTimedEffects@@YAXPAUTimedEffectList@@M@Z	ab530	inlined+	small			low	-1(storedx2): via FUN_004a0100

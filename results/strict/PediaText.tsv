@@ -1,0 +1,19 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??4PediaStyle@@QAEAAU0@ABU0@@Z	ccb10	inlined+	small			low	-0(stored): via string_setS
+?DrawArticle@Pedia@@QAEXXZ	c6070	inlined+	small			low	0 23/59 (pushedx10,regargx2,storedx11 | comparedx15,pushedx8,regargx4,storedx32)
+?DrawArticle@Pedia@@QAEXXZ	c6070	inlined+	args			low	constant on one side only: ftol2#13 ours(100, 0) orig(); ftol2#11 ours(*, 0) orig(); kHudModel#1 ours(*, *) orig(*, *, *, 100, 0); kHudModel#0 ours(*, *) orig(*, *, *, *, 0)
+?DrawStyledText@Pedia@@QAEXHABUPediaStyle@@PAIABV?$BasicString@D@@PAH3@Z	c69f0	inlined+	float			low	--1: via FUN_0042e730
+?DrawStyledText@Pedia@@QAEXHABUPediaStyle@@PAIABV?$BasicString@D@@PAH3@Z	c69f0	inlined+	float			low	counts ours/original: 0.01 1/3
+?DrawStyledText@Pedia@@QAEXHABUPediaStyle@@PAIABV?$BasicString@D@@PAH3@Z	c69f0	inlined+	small	5(pushed)		medium	
+?DrawStyledText@Pedia@@QAEXHABUPediaStyle@@PAIABV?$BasicString@D@@PAH3@Z	c69f0	inlined+	small			low	-54(pushed): via FUN_0042e730; 67 13/12 (pushedx4,regarg,storedx8 | pushedx4,storedx8)
+?DrawStyledText@Pedia@@QAEXHABUPediaStyle@@PAIABV?$BasicString@D@@PAH3@Z	c69f0	inlined+	args			low	constant on one side only: DrawHudText#3 ours(0, *, *, *, 67, *, 1, 0xffffffff, 0) orig(*, *, *, 67, *, 1, 0xffffffff, 0, *, *, *, 67, *, 1, 0xffffffff, 0, r:0); DrawHudText#2 ours(0, *, *, *, 67, *, 1, 0xffffffff, 0) orig(r:0)
+?DrawTaggedText@Pedia@@QAE_NV?$BasicString@D@@PAH111@Z	c6e90	open	string			low	+"/": ours inlines FUN_004c74b0
+?DrawTaggedText@Pedia@@QAE_NV?$BasicString@D@@PAH111@Z	c6e90	open	small			low	0 5/18 (storedx5 | comparedx5,storedx13); +1(pushed): ours inlines FUN_004c6950
+?HandleArticleInput@Pedia@@QAEXH@Z	c79c0	open	float			low	--1: via FUN_0042e730
+?HandleArticleInput@Pedia@@QAEXH@Z	c79c0	open	small	221(compared)		medium	
+?HandleArticleInput@Pedia@@QAEXH@Z	c79c0	open	small			low	0 12/18 (storedx12 | regargx4,storedx14); 1 5/7 (pushedx4,stored | regargx5,storedx2); +2(pushedx2): ours inlines FUN_004c4860; +3(pushed): ours inlines UnkPlaySound1; 5 7/3 (comparedx2,pushedx5 | comparedx2,regarg); -45(pushedx3): via FUN_0042e730; -46(pushed): via FUN_0042e730; -54(pushed): via FUN_0042e730
+?OpenArticle@Pedia@@QAEXV?$BasicString@D@@@Z	c5d60	inlined+	vtable	NiRefObject SceneModel	PTR_FUN_006fd14c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?OpenArticle@Pedia@@QAEXV?$BasicString@D@@@Z	c5d60	inlined+	small			low	0 20/17 (comparedx6,pushedx6,storedx8 | comparedx4,pushedx4,storedx9)
+?OpenArticle@Pedia@@QAEXV?$BasicString@D@@@Z	c5d60	inlined+	args			low	constant on one side only: FUN_004bdca0#0 ours("PediaAlpha2.dds", 0, *, 0, 0, *, *, 0xffffffff, 0, 0, 0x400, 0x300) orig(*, 0, 0, *, *, 0xffffffff, 0, 0, 0x400, 0x300, r:"PediaAlpha2.dds")
+?ParseColour@@YAXV?$BasicString@D@@PAI@Z	c7520	inlined+	small			low	-0(stored): via string_setS
+?ParseLink@@YAXV?$BasicString@D@@PAV1@@Z	c78b0	open	small			low	-0(stored): via string_setS

@@ -1,0 +1,17 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0FAnimation@@QAE@XZ	104990	inlined+	vtable	?$NiTArray@PAX ?$NiTMapBase@V?$DFALL@PAVNiKFMTool@@@@PBDPAVNiKFMTool@@ ?$NiTMapBase@V?$DFALL@V?$NiPointer@VNiControllerSequence@@@@@@PBDV?$NiPointer@VNiControllerSequence@@@@ ?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUFAnimSequence@@ ?$NiTPointerList@PAUFAnimMorph@@ ?$NiTPointerList@PAUFAnimSequence@@ ?$NiTPointerMap@IPAUFAnimSequence@@ ?$NiTStringMap@PAVNiKFMTool@@ ?$NiTStringMap@V?$NiPointer@VNiControllerSequence@@@@	PTR_FUN_00711254 PTR_FUN_00711270 PTR_FUN_0071128c PTR_FUN_0071131c PTR_FUN_00711328	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??0FAnimation@@QAE@XZ	104990	inlined+	small			low	0 34/32 (comparedx4,storedx30 | comparedx4,storedx28); 148 3/1 (pushedx3 | pushed)
+??1FAnimation@@QAE@XZ	104b10	inlined+	string			low	-"Attempt to invalidate cache for uncached animation (anim=0x%x)": via FUN_00524d90
+??1FAnimation@@QAE@XZ	104b10	inlined+	vtable	?$NiTArray@PAX ?$NiTListBase@V?$NiTPointerAllocator@I@@PAUFAnimMorph@@ ?$NiTListBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@ ?$NiTMapBase@V?$NiTPointerAllocator@I@@IPAUFAnimSequence@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUFAnimMorph@@ ?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAUFAnimSequence@@ ?$NiTPointerMap@IPAUFAnimSequence@@	PTR_FUN_00711254 PTR_FUN_00711270 PTR_FUN_0071128c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+??1FAnimation@@QAE@XZ	104b10	inlined+	small			low	-2(regarg): via FUN_00524d90
+?ClearSequences@FAnimation@@QAEXXZ	104e80	inlined	small			low	0 2/18 (compared,stored | comparedx8,storedx10)
+?EndMorph@FAnimation@@QAEXPAUFAnimMorph@@@Z	1063d0	match	order	StopMorph FUN_00573b80 FUN_00500b50 operator_delete	FUN_00573b80 StopMorph FUN_00500b50 operator_delete	low	same callees, another order from call 1
+?Load@FAnimation@@QAEXPBD_N1@Z	1050f0	match	vtable		PTR_FUN_007108ac	low	also stored by FUN_005054a0
+?Load@FAnimation@@QAEXPBD_N1@Z	1050f0	match	vtable	?$NiTArray@PAUIniGroup@@		low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?Load@FAnimation@@QAEXPBD_N1@Z	1050f0	match	small			low	0 1/34 (compared | comparedx28,storedx6)
+?LoadSequences@FAnimation@@QAEXXZ	1054a0	match	small			low	0 1/4 (compared | storedx4); 1 1/2 (pushedx4,stored | pushedx5,storedx2)
+?LoadSequences@FAnimation@@QAEXXZ	1054a0	match	args			low	constant on one side only: FUN_00524e90#1 ours(0xffffffff, *) orig(*)
+?ReleaseCachedSequences@FAnimation@@QAEXXZ	104fa0	match	small			low	0 2/3 (comparedx2 | comparedx3)
+?ReleaseCaches@FAnimation@@SAXXZ	104c40	open	small			low	0 4/3 (comparedx4 | compared,storedx2)
+?Update@FAnimation@@QAEXM_N@Z	1059e0	open	small	32(regargx3)		medium	
+?Update@FAnimation@@QAEXM_N@Z	1059e0	open	small			low	0 8/6 (comparedx5,pushed,storedx2 | comparedx3,pushed,storedx2)

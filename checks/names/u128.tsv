@@ -1,0 +1,16 @@
+#rva	kind	name	evidence	old name
+122ee0	func	??0FxBoundingBox@@QAE@XZ	body (u128); this in EAX	FUN_00122ee0
+122f40	func	?AddObject@FxBoundingBox@@QAEXPAVNiAVObject@@_N@Z	body (u128)	FUN_00122f40
+1233d0	func	??0FxPane@@QAE@PBD0MMMMPAVFxWidget@@@Z	body (u128); this on the stack, the file in ECX, the parent in EAX	FUN_001233d0
+1235a0	func	??_GFxPane@@UAEPAXI@Z	body (u128)	FUN_001235a0
+1235c0	func	??0FxPane@@QAE@PBD0ABV?$NiRect@M@@PBV1@PAVFxWidget@@@Z	body (u128); name in EAX, the file in ECX, this in EDX	FUN_001235c0
+123720	func	??1FxPane@@UAE@XZ	body (u128)	FUN_00123720
+123820	func	?SetImage@FxPane@@QAEXPBDABV?$NiRect@M@@PBV2@VNiColorA@@@Z	body (u128); the file in ECX, rect in EAX, this in EDI	FUN_00123820
+123b80	func	?SetImage@FxPane@@QAEXV?$NiPointer@VNiTexture@@@@ABV?$NiRect@M@@PBV3@VNiColorA@@@Z	body (u128); rect in EAX, this in ESI	FUN_00123b80
+123ec0	func	?SetColor@FxPane@@QAEXVNiColorA@@@Z	body (u128); this in EAX	FUN_00123ec0
+123f70	func	?Contains@FxPane@@UAE_NMM@Z	body (u128); vtable slot 50	FUN_00123f70
+124030	func	?SetRect@FxPane@@QAE_NABV?$NiRect@M@@_N@Z	body (u128); rect in EAX, recenter in DL, this in ESI	FUN_00124030
+124250	func	?CreatePaneQuad@@YAPAVNiTriStrips@@ABV?$NiRect@M@@PBV2@PAVNiTexture@@@Z	body (u128); rect in EAX	FUN_00124250
+1244b0	func	?OnMouse@FxPane@@UAE_NIII@Z	body (u128); vtable slot 43	FUN_001244b0
+4ecd4c	data	?m_RTTI@FxPane@@2VNiRTTI@@B	facts: FxPane_RTTI	FxPane_RTTI
+4ecd60	data	?m_RTTI@FxScrollableArea@@2VNiRTTI@@B	facts: FxScrollableArea_RTTI	FxScrollableArea_RTTI

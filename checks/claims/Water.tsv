@@ -1,0 +1,27 @@
+??0Water@@QAE@XZ	e24b0	was FUN_004e24b0
+??1Water@@QAE@XZ	e2730	was FUN_004e2730
+?AddReflectedObject@Water@@QAEXV?$NiPointer@VNiAVObject@@@@@Z	e28a0	was FUN_004e28a0
+?RemoveReflectedObject@Water@@QAEXV?$NiPointer@VNiAVObject@@@@@Z	e2920	was FUN_004e2920
+?Init@Water@@QAEXV?$NiPointer@VNiCamera@@@@V?$NiPointer@VNiNode@@@@1@Z	e2970	was FUN_004e2970
+?Release@Water@@QAEXXZ	e2c10	was FUN_004e2c10
+?Show@Water@@QAEXXZ	e2df0	was FUN_004e2df0
+?Hide@Water@@QAEXXZ	e2e40	was FUN_004e2e40
+?Update@Water@@QAEXMPAVLandscapeManager@@@Z	e2ec0	was FUN_004e2ec0
+?MirrorReflectedScene@Water@@AAEX_N@Z	e3330	was FUN_004e3330
+?RenderReflection@Water@@AAEXXZ	e3490	was FUN_004e3490
+?GetReflectionTexture@Water@@AAEPAVNiRenderedTexture@@XZ	e3800	was FUN_004e3800
+?CreateReflectionCamera@Water@@AAEXXZ	e38f0	was FUN_004e38f0
+?UpdateReflectionConstants@Water@@AAEXXZ	e39f0	was FUN_004e39f0
+?GetReflectionMatrix@Water@@AAEXPAUD3DXMATRIX@@@Z	e3a60	was FUN_004e3a60
+?CreateBasin@Water@@AAEXXZ	e3c70	was FUN_004e3c70
+?SetGeometryShader@@YAXPAVNiGeometry@@PBD@Z	e3e70	was FUN_004e3e70
+?CreateReflectiveWater@Water@@AAEXXZ	e3ee0	was FUN_004e3ee0
+?SetReflectiveShaders@Water@@AAEXH@Z	e4100	was FUN_004e4100
+?CreateSimpleWater@Water@@QAEXV?$NiPointer@VNiNode@@@@@Z	e4190	was FUN_004e4190
+?SetShipBattle@Water@@QAEX_N@Z	e4370	was FUN_004e4370
+?SetDetail@Water@@QAEXH@Z	e43c0	was FUN_004e43c0
+?SetWaterTexScale@@YAXM@Z	e4530	was FUN_004e4530
+?GetWaterTexScale@@YAMXZ	e4550	was FUN_004e4550
+?SetHeight@Water@@QAEXH@Z	e4580	was FUN_004e4580
+?SetRotation@Water@@QAEXHHH@Z	e45e0	was FUN_004e45e0 (in u102's range)
+?SetCamera@Water@@QAE?AV?$NiPointer@VNiCamera@@@@V2@@Z	53810	was FUN_00453810 (in u036's range)

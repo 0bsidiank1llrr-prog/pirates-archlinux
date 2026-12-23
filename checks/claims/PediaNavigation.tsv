@@ -1,0 +1,14 @@
+#symbol	rva	note
+?DrawNavigationLabel@Pedia@@QAEXXZ	c4640
+?ShowNext@Pedia@@QAEXH@Z	c4860
+?ShowPrevious@Pedia@@QAEXH@Z	c4980
+?GetNextTopic@Pedia@@QAE?AV?$BasicString@D@@H@Z	c4aa0
+?GetPreviousTopic@Pedia@@QAE?AV?$BasicString@D@@H@Z	c5030
+?ClearHistory@Pedia@@QAEXXZ	c56d0
+?PushHistory@Pedia@@QAEXV?$BasicString@D@@H@Z	c5770
+?ApplyHistoryMove@Pedia@@QAEXH@Z	c5840
+?IsListedTitle@@YA_NV?$BasicString@D@@@Z	c58c0
+?HistoryForward@Pedia@@QAEXXZ	c5910
+?HistoryBack@Pedia@@QAEXXZ	c5960
+?ScrollDown@Pedia@@QAEXH@Z	c59b0
+?ScrollUp@Pedia@@QAEXH@Z	c5a60

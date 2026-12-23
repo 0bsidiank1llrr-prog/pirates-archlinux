@@ -1,0 +1,187 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??$?5DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?5GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?6DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?6GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_ostream@GU?$char_traits@G@std@@@0@AAV10@ABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@DABV10@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@0@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@G@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@PBG@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@GABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@PBGABV10@@Z		unclaimed						
+??$CopyBuffer@E@FFileBackgroundLoader@@QAE_NPAXIPAPAE@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@D@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@G@Z		unclaimed						
+??$use_facet@V?$ctype@D@std@@@std@@YAABV?$ctype@D@0@ABVlocale@0@@Z		unclaimed						
+??$use_facet@V?$ctype@G@std@@@std@@YAABV?$ctype@G@0@ABVlocale@0@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VNiPalette@@@@QAE@PAVNiPalette@@@Z		unclaimed						
+??0?$NiPointer@VNiPixelData@@@@QAE@PAVNiPixelData@@@Z		unclaimed						
+??0?$NiPointer@VNiSourceTexture@@@@QAE@ABV0@@Z		unclaimed						
+??0?$NiPointer@VNiSourceTexture@@@@QAE@PAVNiSourceTexture@@@Z		unclaimed						
+??0?$NiPointer@VNiTexture@@@@QAE@PAVNiTexture@@@Z		unclaimed						
+??0FFileLoaderFactory@@QAE@XZ		unclaimed						
+??0FLandscape@@QAE@XZ	111900	match	0.926	49/46				
+??0FormatPrefs@NiTexture@@QAE@XZ		unclaimed						
+??0LandscapeShadowMap@@QAE@PAVFLandscape@@H@Z		unclaimed						
+??0NiPixelFormat@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0ProfileRecord@@QAE@PBD@Z		unclaimed						
+??0_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiPalette@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiPixelData@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiSourceTexture@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiTexture@@@@QAE@XZ		unclaimed						
+??1LandscapeShadowMap@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??4?$NiPointer@VNiNode@@@@QAEAAV0@PAVNiNode@@@Z		unclaimed						
+??4?$NiPointer@VNiPalette@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiPalette@@@@QAEAAV0@PAVNiPalette@@@Z		unclaimed						
+??4?$NiPointer@VNiPixelData@@@@QAEAAV0@PAVNiPixelData@@@Z		unclaimed						
+??4?$NiPointer@VNiSourceTexture@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiSourceTexture@@@@QAEAAV0@PAVNiSourceTexture@@@Z		unclaimed						
+??4?$NiPointer@VNiTexture@@@@QAEAAV0@PAVNiTexture@@@Z		unclaimed						
+??4?$NiPointer@VNiTexturingProperty@@@@QAEAAV0@PAVNiTexturingProperty@@@Z		unclaimed						
+??8?$NiPointer@VNiNode@@@@QBE_NPAVNiNode@@@Z		unclaimed						
+??8?$NiPointer@VNiSourceTexture@@@@QBE_NPAVNiSourceTexture@@@Z		unclaimed						
+??8?$NiPointer@VNiTexturingProperty@@@@QBE_NPAVNiTexturingProperty@@@Z		unclaimed						
+??9?$NiPointer@VNiNode@@@@QBE_NPAVNiNode@@@Z		unclaimed						
+??9?$NiPointer@VNiPixelData@@@@QBE_NPAVNiPixelData@@@Z		unclaimed						
+??9?$NiPointer@VNiSourceTexture@@@@QBE_NPAVNiSourceTexture@@@Z		unclaimed						
+??9?$NiPointer@VNiTexturingProperty@@@@QBE_NPAVNiTexturingProperty@@@Z		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??B?$NiPointer@VNiPalette@@@@QBEPAVNiPalette@@XZ		unclaimed						
+??B?$NiPointer@VNiPixelData@@@@QBEPAVNiPixelData@@XZ		unclaimed						
+??B?$NiPointer@VNiTexture@@@@QBEPAVNiTexture@@XZ		unclaimed						
+??B?$NiPointer@VNiTexturingProperty@@@@QBEPAVNiTexturingProperty@@XZ		unclaimed						
+??Bsentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??C?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??C?$NiPointer@VNiPixelData@@@@QBEPAVNiPixelData@@XZ		unclaimed						
+??C?$NiPointer@VNiTexturingProperty@@@@QBEPAVNiTexturingProperty@@XZ		unclaimed						
+??D?$NiPointer@VNiPixelData@@@@QBEAAVNiPixelData@@XZ		unclaimed						
+??DNiPoint3@@QBEMABV0@@Z		unclaimed						
+??GNiPoint3@@QBE?AV0@XZ		unclaimed						
+??KNiPoint3@@QBE?AV0@M@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiSourceTexture@@@@QAEPAXI@Z		unclaimed						
+??_F?$NiPointer@VNiSourceTexture@@@@QAEXXZ		unclaimed						
+??_GFLandscape@@UAEPAXI@Z	1119c0	inlined	0.688	13/19	+??1?$NiPointer			
+??_GLandscapeShadowMap@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AllocateTerrainCells@FLandscape@@QAEHXZ	112590	open	0.674	93/88			+?$S2	
+?AttachCell@FLandscape@@QAEXII@Z	112d70	open	0.802	93/89			+?$S4	
+?AttachModels@FLandscape@@UAEXXZ		unclaimed						
+?CreateCell@FLandscape@@QAEPAVFLandscapeCell@@IIII@Z	112b00	open	0.516	184/192			+?$S3	
+?CreateCellTexture@LandscapeShadowMap@@QAE?AV?$NiPointer@VNiSourceTexture@@@@HH@Z	113880	match	0.476	215/214		~-0x10 ~+0xc		
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DeleteCells@FLandscape@@QAEHXZ	1126a0	match	0.596	75/76				
+?DetachModels@FLandscape@@UAEXXZ		unclaimed						
+?DetachParent@NiAVObject@@QAEXXZ		unclaimed						
+?DisplayMessage@NiMessageBox@@SAIPBD0PAX@Z		unclaimed						
+?DynamicCast@NiObject@@QBEPAXPBVNiRTTI@@@Z		unclaimed						
+?DynamicCast@NiObject@@SAPAXPBVNiRTTI@@PBV1@@Z		unclaimed						
+?EnableShadows@FLandscape@@QAEX_N@Z	112240	match	0.821	51/44		~+0x4		
+?Get@Profiler@@SAPAV1@XZ		unclaimed						
+?GetArrayCount@NiNode@@QBEIXZ		unclaimed						
+?GetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QBEABQAVMap@NiTexturingProperty@@I@Z		unclaimed						
+?GetBaseMap@NiTexturingProperty@@QAEPAVMap@1@XZ		unclaimed						
+?GetBaseRTTI@NiRTTI@@QBEPBV1@XZ		unclaimed						
+?GetBaseTexture@NiTexturingProperty@@QBEPAVNiTexture@@XZ		unclaimed						
+?GetBlendMap@FLandscape@@QBEPBIXZ		unclaimed						
+?GetCellTexture@LandscapeShadowMap@@QAE?AV?$NiPointer@VNiSourceTexture@@@@HH@Z	113730	match	0.775	130/128		~+0x2		
+?GetHeight@FLandscape@@QAEMABVNiPoint3@@PAV2@@Z	112f70	match	0.271	48/48		~-0x4 ~+0x8		
+?GetHeight@NiPixelData@@QBEII@Z		unclaimed						
+?GetNode@FLandscapeCell@@QBEPAVNiNode@@XZ		unclaimed						
+?GetPalette@NiPixelData@@QAEPAVNiPalette@@XZ		unclaimed						
+?GetPixels@LandscapeShadowMap@@QAEPAEXZ	113d90	match	0.486	18/19				
+?GetPixels@NiPixelData@@QAEPAEI@Z		unclaimed						
+?GetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEIXZ		unclaimed						
+?GetSizeInBytes@NiPixelData@@QBEII@Z		unclaimed						
+?GetTerrainCode@FLandscape@@QAE_NABVNiPoint3@@PAI@Z	113540	match	0.468	131/138		~-0x4 ~+0x8		
+?GetTexture@Map@NiTexturingProperty@@QBEPAVNiTexture@@XZ		unclaimed						
+?GetWidth@NiPixelData@@QBEII@Z		unclaimed						
+?GetWorldTranslate@NiAVObject@@QBEABVNiPoint3@@XZ		unclaimed						
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?InitLandscape@FLandscape@@QAEHPBD000MMMIIPAI1HH_N2@Z	111a00	match	0.521	188/188				
+?InitLandscapes@@YAPAVFFileLoaderFactory@@XZ	111eb0	match	0.912	29/28				
+?InterpolateHeight@FLandscape@@SAMABVNiPoint3@@IIPBEMMMHPAV2@@Z	113010	match	0.264	354/372				
+?IsKindOf@NiObject@@QBE_NPBVNiRTTI@@@Z		unclaimed						
+?Length@NiPoint3@@QBEMXZ		unclaimed						
+?Load@LandscapeShadowMap@@QAEXPBD@Z	113c00	match	0.874	66/69		~-0x8 ~+0x0 ~+0x4		
+?LoadCell@FLandscape@@QAEPAVFLandscapeCell@@II@Z	112a90	match	0.429	52/46		~-0x4 ~+0x8		
+?LoadFileData@FLandscape@@QAEHPBD000@Z	112330	open	0.786	195/192		~-0x14	+?$S1	
+?LoadLandscapeTexture@@YAHPBDH@Z	111f90	match	0.459	117/105		~+0x6		
+?NiMessageBox@@YAIPBD0PAX@Z		unclaimed						
+?NiSqrt@@YAMM@Z		unclaimed						
+?OnCellLoaded@FLandscape@@UAEXPAVFLandscapeCell@@@Z		unclaimed						
+?OnCellUnloading@FLandscape@@UAEXPAVFLandscapeCell@@@Z		unclaimed						
+?OnContextLoaded@FLandscape@@UAEHXZ	112780	match	0.297	73/82				
+?OutputLandscapeRemarksF@@YA_NHPBDZZ	1118c0	match	0.186	20/23				
+?ReadMapInfo@FLandscape@@QAEHPBD@Z	1122b0	open	0.582	67/43	-FUN_00513dc0	~+0x1 ~+0x2 ~+0x8	+?ms_uiBPPMask +?ms_uiBPPShift +?ms_uiFormatMask +?ms_uiFormatShift	
+?ReleaseCellTexture@LandscapeShadowMap@@QAEXII@Z	113ca0	match	0.600	19/21		~-0x4 ~+0x8		
+?RoundHalfTowardZero@@YAHN@Z		unclaimed						
+?SetAt@?$NiTArray@PAVMap@NiTexturingProperty@@@@QAEXIABQAVMap@NiTexturingProperty@@@Z		unclaimed						
+?SetBaseMap@NiTexturingProperty@@QAEXPAVMap@1@@Z		unclaimed						
+?SetBaseTexture@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetFilterMode@Map@NiTexturingProperty@@QAEXW4FilterMode@2@@Z		unclaimed						
+?SetLandscapeTexture@@YAHEPAVNiTexture@@@Z	1120c0	match	0.788	71/61				
+?SetName@FLandscape@@QAEXPBD@Z	113e20	match	0.508	36/27		~+0x4		
+?SetPalette@LandscapeShadowMap@@QAEXV?$NiPointer@VNiPalette@@@@@Z	113d50	match	0.909	29/26				
+?SetPalette@NiPixelData@@QAEXPAVNiPalette@@@Z		unclaimed						
+?SetScaleZ@FLandscape@@UAEXM@Z	edf00	identical	1.000	3/3				
+?SetShadowMap@FLandscape@@QAEHPBDH@Z	112180	match	0.680	77/76		~-0xc ~+0x8		
+?SetTexture@Map@NiTexturingProperty@@QAEXPAVNiTexture@@@Z		unclaimed						
+?SetTextureOffsetX@FLandscape@@UAEXM@Z	edf40	identical	1.000	9/9				
+?SetTextureOffsetY@FLandscape@@UAEXM@Z	edf10	identical	1.000	9/9				
+?SetTextureScaleX@FLandscape@@UAE_NM_N@Z	edea0	match	0.875	24/24				
+?SetTextureScaleY@FLandscape@@UAE_NM_N@Z	ede40	match	0.875	24/24				
+?SetTranslate@NiAVObject@@QAEXABVNiPoint3@@@Z		unclaimed						
+?Shutdown@FLandscape@@QAEHXZ	111c80	open	0.442	160/166	-FUN_0051ab30 -stringint_map_clear	~-0x4		unexplained: -FUN_0051ab30
+?ShutdownLandscapes@@YAHXZ	111e50	match	0.963	27/27				
+?SplitFloat@@YAMMPAM@Z	113cf0	match	0.750	12/12				
+?UnitCross@NiPoint3@@QBE?AV1@ABV1@@Z		unclaimed						
+?Unload@LandscapeShadowMap@@QAEXXZ	113b00	match	0.901	107/106				
+?UnloadCell@FLandscape@@QAEHII@Z	1129a0	match	0.701	89/85		~+0x8		
+?UnloadMaps@FLandscape@@QAEHXZ	112870	match	0.842	106/103				
+?UpdateCellCounts@FLandscape@@QAEXXZ		unclaimed						
+?UpdateCellTextures@FLandscape@@QAEXXZ	111f10	match	0.875	58/54				
+?WorldToCell@FLandscape@@QAE_NMMPAH0@Z	112e80	match	0.454	73/68		~-0x5 ~-0x8 ~+0x90 ~+0x10		
+?floor@@YAMM@Z		unclaimed						
+?sqrt@@YAMM@Z		unclaimed						
+_floorf		unclaimed						
+_sqrtf		unclaimed						

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<VisualStudioProject
+	ProjectType="Visual C++"
+	Version="7.10"
+	Name="Miles Deployment"
+	ProjectGUID="{17CE5837-B309-42B0-BB05-1BA31C615558}"
+	RootNamespace="Miles Deployment"
+	Keyword="Win32Proj">
+	<Platforms>
+		<Platform
+			Name="Win32"/>
+	</Platforms>
+	<Configurations>
+		<Configuration
+			Name="Debug|Win32"
+			OutputDirectory="$(SolutionDir)obj\$(ProjectName)-$(ConfigurationName)"
+			IntermediateDirectory="$(SolutionDir)obj\$(ProjectName)-$(ConfigurationName)"
+			ConfigurationType="10"
+			CharacterSet="2">
+			<Tool
+				Name="VCCustomBuildTool"/>
+			<Tool
+				Name="VCMIDLTool"/>
+			<Tool
+				Name="VCPostBuildEventTool"
+				Description="Deploying Miles SDK"
+				CommandLine="xcopy $(SolutionDir)obj\mss32-$(ConfigurationName)\mss32.lib $(SolutionDir)external\miles\lib\mss.lib /C /Y
+xcopy $(SolutionDir)obj\mss32-$(ConfigurationName)\mss32.dll $(SolutionDir)bin\mss32.dll /C /Y
+xcopy $(SolutionDir)obj\mssds3d-$(ConfigurationName)\mssds3d.m3d $(SolutionDir)bin\miles\ /C /Y
+xcopy $(SolutionDir)obj\mssdsp-$(ConfigurationName)\mssdsp.flt $(SolutionDir)bin\miles\ /C /Y
+xcopy $(SolutionDir)obj\msseax-$(ConfigurationName)\msseax.m3d $(SolutionDir)bin\miles\ /C /Y
+xcopy $(SolutionDir)obj\mssmp3-$(ConfigurationName)\mssmp3.asi $(SolutionDir)bin\miles\ /C /Y
+xcopy $(SolutionDir)obj\msssoft-$(ConfigurationName)\msssoft.m3d $(SolutionDir)bin\miles\ /C /Y
+"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+		</Configuration>
+		<Configuration
+			Name="Release|Win32"
+			OutputDirectory="$(SolutionDir)obj\$(ProjectName)-$(ConfigurationName)"
+			IntermediateDirectory="$(SolutionDir)obj\$(ProjectName)-$(ConfigurationName)"
+			ConfigurationType="10"
+			CharacterSet="2">
+			<Tool
+				Name="VCCustomBuildTool"/>
+			<Tool
+				Name="VCMIDLTool"/>
+			<Tool
+				Name="VCPostBuildEventTool"
+				Description="Deploying Miles SDK"
+				CommandLine="xcopy $(SolutionDir)obj\mss32-$(ConfigurationName)\mss32.lib $(SolutionDir)external\miles\lib\mss.lib /C /Y
+xcopy $(SolutionDir)obj\mss32-$(ConfigurationName)\mss32.dll $(SolutionDir)bin\mss32.dll /C /Y
+xcopy $(SolutionDir)obj\mssds3d-$(ConfigurationName)\mssds3d.m3d $(SolutionDir)bin\miles\ /C /Y
+xcopy $(SolutionDir)obj\mssdsp-$(ConfigurationName)\mssdsp.flt $(SolutionDir)bin\miles\ /C /Y
+xcopy $(SolutionDir)obj\msseax-$(ConfigurationName)\msseax.m3d $(SolutionDir)bin\miles\ /C /Y
+xcopy $(SolutionDir)obj\mssmp3-$(ConfigurationName)\mssmp3.asi $(SolutionDir)bin\miles\ /C /Y
+xcopy $(SolutionDir)obj\msssoft-$(ConfigurationName)\msssoft.m3d $(SolutionDir)bin\miles\ /C /Y
+"/>
+			<Tool
+				Name="VCPreBuildEventTool"/>
+		</Configuration>
+	</Configurations>
+	<References>
+	</References>
+	<Files>
+	</Files>
+	<Globals>
+	</Globals>
+</VisualStudioProject>

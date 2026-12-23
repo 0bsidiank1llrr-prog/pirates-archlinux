@@ -1,0 +1,26 @@
+#rva	kind	name	evidence	old name
+45090	func	DrawCityRouteOverlay	body: ShowMap overlay passed by 451f0: the title panel from 472b40 (dialog frame when wider than 44), then while both route cities are set the route dashes (45550) growing every 200 ms	FUN_00445090
+451f0	func	ShowCityRouteOnMap	body: title in EAX copied to 472b40, the two cities stored at 325540 / 325544, route 0 between them (45410), ShowMap centred between them at zoom 6 / 4 / 2 by rough distance (<= 10, <= 50) with overlay 45090; the governor's caller titles it "Nearest Enemy City: @CITYNAME"	FUN_004451f0
+45370	func	MapRouteEstimate	body: GetRoundedDistance(a1 - a3, a2 - a4); the path finder's estimate callback (+4), called with the goal and a cell	FUN_00445370
+453b0	func	MapRouteStepCost	body: the path finder's step cost callback (+8): (|dy| + |dx| + 2 + height * 100) * 3 - coast distance of the cell stepped to	FUN_004453b0
+189be0	func	MapRouteCanStep	body: `mov eax, 1; ret`, the path finder's step test callback (+0xc) here; a folded return-1 body shared by other functions	FUN_00589be0
+456c0	func	DrawCityPrices	body: when the city's details are known (flags & 0x101 or game flag 0x20): "Prices..." trimmed of ".\x85" as a title, then "@ITEM: @NUM" and the good's icon for goods 1..5 from g_cities[].goodPrices; g_strBuffer kept	FUN_004456c0
+458d0	func	DrawMapImage	body: when zoom or zoom * origin changed, copies 646 rows of 1024 bytes from CaribbeanMap<zoom>.bmp (bottom-up rows) into a 1024 x 1024 PAL8 NiPixelData of a NiSourceTexture made once; then DrawHudQuad of it (1024 x 646) into the given rectangle; prior (pemf): the overworld map renderer	FUN_004458d0
+45d40	func	LoadMapBitmapHeader	body: zoom in EAX; reads the BITMAPFILEHEADER, BITMAPINFOHEADER and 256-colour palette of CaribbeanMap<zoom>.bmp, keeps bfOffBits / width / height and a new NiPalette of it; prior (pemf): map bitmap loader	FUN_00445d40
+46050	func	ResetMapLabels	body: the defaults for the two 0x854-byte label sets at 471a98: colour (180, 110, 10), font 2, and per zoom (3) and city (44) offset (0, -10), size 40 / 50 / 60, angle 0	FUN_00446050
+460e0	func	LoadMapLabels	body: reads assets\data\maplabel.dta (0x10a8 bytes) into 471a98, or 46050 when it cannot be opened	FUN_004460e0
+49320	func	FreeMapImages	body: releases the map texture (4dc920), the three bitmap palettes (4dc924, step 0x10) and the route dash model (472bc4); called by ShowMap on leaving; sits in u032's range	FUN_00449320
+4ca98c	data	s_mapRoutes	body: two path finders (0x4c bytes, 102cd0) made by 45410 per slot, walked by 45550, freed by ShowMap	PTR_008ca98c
+472bc4	data	s_mapRouteDash	body: the SceneModel of treasuremap_icon_dash01.nif, made by 45410, drawn by 45550, freed by 49320	INT_00872bc4
+4dc920	data	s_mapTexture	body: the NiSourceTexture DrawMapImage makes once and fills; released by 49320	INT_008dc920
+4dc924	data	s_mapBitmaps	body: three 16-byte entries {NiPalette*, bfOffBits, biWidth, biHeight} filled by 45d40 for zooms 2, 4, 6	DAT_008dc924
+32554c	data	s_mapImageZoom	body: the zoom of the map image last copied (458d0); -1 initially and after ShowMap	INT_0072554c
+325550	data	s_mapImageLeftShown	body: zoom * originX of the map image last copied (458d0)	DAT_00725550
+325554	data	s_mapImageTopShown	body: zoom * originY of the map image last copied (458d0)	DAT_00725554
+471a98	data	s_mapLabels	body: the two label sets of maplabel.dta (460e0), read by ShowMap per zoom and city	INT_00871a98
+3178c8	data	?PAL8@NiPixelFormat@@2V1@B	body: the 9 dwords copied as the NiPixelFormat for the map image's NiPixelData: format 2 (PAL), 8 bits; the next item is format 3 (PALA8)	DAT_007178c8
+3179a4	data	?ms_kDefaultPrefs@NiSourceTexture@@1VFormatPrefs@NiTexture@@A	body: {6, 2, 3}, NiTexture::FormatPrefs all defaults: NiSourceTexture::Create's default argument	DAT_007179a4
+102c80	func	?Free@PathFinder@@QAEXXZ	body: this in ESI; deletes the node columns (+0x48, +0x1c of them) and the column table	FUN_00502c80
+102cd0	func	?Init@PathFinder@@QAEXHH_N0P6AHHHPAXPAV1@@ZP6AHHHHH@ZP6AHPAUPathNode@@5H12@Z6661@Z	body: this in ECX, width in EAX; stores the callbacks, user data, grid size and wrap flags, allocates width columns of height 0x28-byte nodes	FUN_00502cd0
+102e10	func	?FindPath@PathFinder@@QAE_NHHHH_NH0@Z	body: this in ESI, start y in EAX; start (+0x24/+0x28) and goal (+0x2c/+0x30) checks, open / closed lists (+0x3c / +0x40), the goal node to +0x44 when reached	FUN_00502e10
+327520	data	?m_RTTI@NiSourceTexture@@2VNiRTTI@@B	body: the RTTI passed to NiObject::DynamicCast (49390) for the map texture; the facts name it NiSourceTexture_RTTI	NiSourceTexture_RTTI

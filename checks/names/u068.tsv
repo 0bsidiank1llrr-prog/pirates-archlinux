@@ -1,0 +1,47 @@
+#rva	kind	name	evidence	old name
+983f0	func	?Set3DAudioDriver@AudioManager@@QAEXV?$BasicString@D@@@Z	body + caller d4500: stores the config file's "3DAudioDriver" string (LoadConfigFile d1d8b) at +0x2724, which InitAudioSystem hands to the audio system	FUN_004983f0
+98450	func	?GetMovieVolume@@YAMXZ	body: 0 unless the audio system is initialised, else volume channel 2 (sound) times channel 0 (master); only caller PlayBikMovie. Name a guess from the caller	FUN_00498450
+984a0	func	?InitAudioSystem@AudioManager@@QAE_N_N@Z	body: builds the settings (a1230), copies the 3D driver name in, calls g_audioSystem's slot 0 (127540, "Initializing audio system...")	FUN_004984a0
+98570	func	?Pause@AudioManager@@QAEX_N0@Z	body: posts command 0x31 or calls the system's slot 20 (129940: pauses the sounds, optionally not the generic ones) and counts the pause; the dispatcher's case 0x31 does the same	FUN_00498570
+985e0	func	??0AudioCommand@@QAE@ABU0@@Z	body: copies 0x60 bytes in the groups 2/8/4/4/6 dwords, then the String; every Post caller builds the by-value argument with it	FUN_004985e0
+98670	func	?Resume@AudioManager@@QAEX_N@Z	body: posts command 0x32 or undoes one pause, calling slot 21 (129a10) at zero; the dispatcher's case 0x32	FUN_00498670
+986e0	func	?AttachListener@AudioManager@@QAEX_NV?$NiPointer@VNiAVObject@@@@@Z	body: posts command 0 with the node, or hands the node to the listener's slot 2 (130410). Node type NiAVObject a guess (ref-counted Ni object)	FUN_004986e0
+987a0	func	?SetListenerTransform@AudioManager@@QAEX_NVNiPoint3@@1@Z	body: posts command 3 with two points, or passes both to the listener's slot 9 (1305b0). Which points they are is a guess	FUN_004987a0
+98850	func	?PushScene@AudioManager@@QAEXH@Z	body: waits for the queue, pushes the scene on the vector at +0x2738, unloads all but generic, loads the scene's context; duel scenes 3..9 also load the opponent's context (g_duelOpponentSounds + 14). Dispatcher case 6	FUN_00498850
+98a50	func	?PopScene@AudioManager@@QAEXH@Z	body: waits for the queue, pops the scene vector, reloads the context of the scene now on top. Scene in EBX. Dispatcher case 7	FUN_00498a50
+98b50	func	LoadAudioDefines	body: "AudioDefines.csv", fills g_audioSystem's sound defines, context masks, volume channels and the name lists	FUN_00498b50
+99810	func	LoadAudio2DScripts	body: "Audio2DScripts.csv", fills g_audioSystem's 2D scripts and their names	FUN_00499810
+4ecd78	data	?g_audioSystem@@3VAudioSystem@@A	the object itself (vtable 312e08 at this address; callers pass 0x8ecd78 as this)	INT_008ecd78
+4e67b0	data	?g_audioManager@@3VAudioManager@@A	this of every AudioManager member (callers load 0x8e67b0); queue at +4	DAT_008e67b0
+4c7354	data	?g_duelOpponentSounds@@3HA	PushScene adds 14 (In DuelCapt1) to it; set by u073 (a679d) to rand(4), 4 + rand(2) or 6, -1 at a6929	INT_008c7354
+4cac26	data	?g_bAudioDuringQuit@@3DA	set to 1 with g_bQuitting (10694, b57b4); audio commands still go through while it is set. Name a guess	CHAR_00h_008cac26
+a14b0	func	?Post@AudioQueue@@QAE_NUAudioCommand@@@Z	body (u071): checks the system, waits while 98 are pending, stamps timeGetTime, assigns into the ring at +10000, advances mod 100	FUN_004a14b0
+a15a0	func	??4AudioCommand@@QAEAAU0@ABU0@@Z	body (u071): copies 0x60 bytes then String assignment; called only by Post: the compiler's assignment	FUN_004a15a0
+a1230	func	?Reset@AudioSettings@@QAEXXZ	body (u071): sets every settings field (22050, 2 channels, 1.0f, empty driver name); the caller constructs the String member first, so this is called from the constructor	FUN_004a1230
+a0b70	func	?GetSceneSoundContext@@YAHH@Z	body (u071): scene 0..15 -> context 1, 2, 3, 4..10, 11, 12, 13, 21, 24, 27, else -1	FUN_004a0b70
+a0d90	func	?push_back@?$vector@HV?$allocator@H@std@@@std@@QAEXABH@Z	body (u071): VC7.1 vector<int>::push_back (capacity test, else _Insert_n)	FUN_004a0d90
+9aed0	func	?LoadSoundContext@AudioManager@@QAE_NHH@Z	body (u069): under the mutex at +0x2720, system 127f40(context, unk), on success push_back to the vector at +0x2728	FUN_0049aed0
+9af70	func	?UnloadSoundContexts@AudioManager@@QAE_NHPBH@Z	body (u069): under the mutex, system 1280d0(mask); clears the loaded vector or erases the entries not in the -1-terminated list	FUN_0049af70
+129f60	func	?FindSoundId@AudioSystem@@QAEHPBD@Z	body (u131): _stricmp through the list at +0x74c (sound id names), 0 when absent	FUN_00529f60
+129f10	func	?FindSoundType@AudioSystem@@QAEHPBD@Z	body (u131): the same over +0x754 (sound type names)	FUN_00529f10
+12a060	func	?FindLoadType@AudioSystem@@QAEHPBD@Z	body (u131): the same over +0x76c (load type names), -1 when absent or empty	FUN_0052a060
+12c150	func	?Chain@VolumeChannel@@QAEXPAU1@@Z	body (u131): walks the parent chain to its end and attaches the new parent; LoadAudioDefines inlines the first step	FUN_0052c150
+127540	func	?Init@AudioSystem@@UAE_NPBUAudioSettings@@@Z	vtable 312e08 slot 0; "Initializing audio system..."	FUN_00527540
+127980	func	?Update@AudioSystem@@UAEXXZ	slot 4; advances the clocks and updates every sound; the audio thread (97d30) calls it each loop	FUN_00527980
+127a60	func	?GetTime@AudioSystem@@UAEMXZ	slot 5; returns the float at +0x218 (seconds, advanced by Update)	FUN_00527a60
+127a70	func	?IsInitialised@AudioSystem@@UAE_NXZ	slot 6; returns the byte at +8, set at the end of Init	FUN_00527a70
+1296a0	func	?GetListener@AudioSystem@@UAEPAVAudioListener@@XZ	slot 14; creates the 0x2c-byte object (vtable 313238) at +0x5a8 on first use	FUN_005296a0
+129940	func	?Pause@AudioSystem@@UAE_N_N@Z	slot 20; pauses both sound lists, skipping generic-context sounds when the flag is set; sets +0x260	FUN_00529940
+129a10	func	?Resume@AudioSystem@@UAE_NXZ	slot 21; resumes the paused sounds, clears +0x260	FUN_00529a10
+1271b0	func	??_GAudioSystem@@UAEPAXI@Z	slot 26; the deleting destructor	FUN_005271b0
+130410	func	?SetNode@AudioListener@@UAEXV?$NiPointer@VNiAVObject@@@@@Z	vtable 313238 slot 2; AttachListener passes the node by value	FUN_00530410
+1305b0	func	?SetTransform@AudioListener@@UAEXABVNiPoint3@@0@Z	vtable 313238 slot 9; SetListenerTransform passes the addresses of its two points	FUN_005305b0
+	type	AudioSystem	vtable 312e08 (ctor 127040); fields placed from LoadAudioDefines' and the slots' stores
+	type	AudioManager	g_audioManager; layout from ctor 97e60, dtor 97f10, Init 97fd0 (u067) and this unit
+	type	AudioCommand	0x64 bytes; copy constructor 985e0, assignment a15a0, the dispatcher a1780's reads
+	type	AudioQueue	the ring at AudioManager+4: 100 commands, write +10000, read +0x2714
+	type	AudioSettings	0x50 bytes, Reset a1230, passed to AudioSystem::Init
+	type	VolumeChannel	{float, parent}: new[5] with a cookie in LoadAudioDefines; ApplyFn (d4480) stores the four volume settings in channels 0..3
+	type	AudioListener	vtable 313238 (u133), returned by AudioSystem slot 14
+	type	SoundDefine	0x4c bytes per AudioDefines.csv row
+	type	Script2D	0x40 bytes per Audio2DScripts.csv row

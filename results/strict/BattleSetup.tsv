@@ -1,0 +1,8 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?BeginBattleScene@@YAXXZ	80a80	inlined	string			low	-"fWaterTexScale": via FUN_004e4530
+?BeginBattleScene@@YAXXZ	80a80	inlined	vtable	NiRefObject SceneModel	PTR_FUN_006fd14c	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?BeginBattleScene@@YAXXZ	80a80	inlined	small			low	0 48/50 (comparedx12,pushedx24,storedx12 | comparedx14,pushedx24,storedx12); -4(pushed): via FUN_004e4530
+?CreateBattleShipsAndDoBattle@@YAHH@Z	7ff00	open	small			low	1 4/10 (compared,pushed,storedx2 | compared,pushedx4,regargx3,storedx2)
+?EndBattleScene@@YAXXZ	80cd0	open	string			low	-"fWaterTexScale": via FUN_004e4530
+?EndBattleScene@@YAXXZ	80cd0	open	float			low	counts ours/original: 1 1/2
+?EndBattleScene@@YAXXZ	80cd0	open	small			low	0 22/23 (comparedx11,pushed,storedx10 | comparedx12,storedx11); -4(pushed): via FUN_004e4530

@@ -1,0 +1,13 @@
+#symbol	rva	note
+?QueueTimedEffectState@@YAXPAUTimedEffect@@HH@Z	ab0d0	u076's range
+?RemoveTimedEffectsOfModel@@YAXPAUTimedEffectList@@PAVSceneModel@@PAVNiAVObject@@@Z	ab180	u076's range
+?RemoveTimedEffectsAttachedTo@@YAXPAUTimedEffectList@@PAVNiAVObject@@@Z	ab1c0	u076's range
+?FindTimedEffect@@YAPAUTimedEffect@@PAUTimedEffectList@@PAVSceneModel@@PAVNiAVObject@@@Z	ab200	u076's range
+?ClearTimedEffects@@YAXPAUTimedEffectList@@@Z	ab230	u076's range
+?AddTimedEffect@@YAPAUTimedEffect@@PAUTimedEffectList@@PAVSceneModel@@PAVNiAVObject@@HHHHHHHHHH@Z	ab290	u076's range
+?AddTimedEffect@@YAPAUTimedEffect@@PAUTimedEffectList@@PAVSceneModel@@HHHHHHHHHH@Z	ab380	u076's range
+?RemoveTimedEffect@@YAXPAUTimedEffectList@@PAUTimedEffect@@@Z	ab3c0	u076's range
+?AnimateTimedEffects@@YAXPAUTimedEffectList@@@Z	ab440	u076's range
+?UpdateTimedEffects@@YAXPAUTimedEffectList@@M@Z	ab530	u076's range
+?StartScreenFlash@@YAXPAUScreenFlash@@M@Z	ab800	u076's range
+?UpdateScreenFlash@@YAXPAUScreenFlash@@M@Z	ab9e0	u076's range

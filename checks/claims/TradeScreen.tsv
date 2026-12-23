@@ -1,0 +1,22 @@
+?OnEvent@TradeScreenListener@@UAE_NPAVFxWidget@@HHH@Z	dcdb0	u099
+??0TradeScreen@@QAE@_NHHPAH1H@Z	dcf20	u099
+??1TradeScreen@@QAE@XZ	dd090	u099
+?Open@TradeScreen@@QAEXXZ	dd0c0	u099
+?Close@TradeScreen@@QAEXXZ	dd5d0	u099
+?CreateTradeButton@@YAPAVFxButton@@PBD0HHH@Z	dd760	u099
+?CreateTradeCheckBox@@YAPAVFxCheckBox@@PBD0HHH@Z	dd800	u099
+?LoadFonts@TradeScreen@@QAEXXZ	dd890	u099
+?Run@TradeScreen@@QAEXXZ	dd8f0	u099
+?Draw@TradeScreen@@QAEXXZ	de1e0	u099
+?GetTradeButtonGood@@YAHH@Z	dfec0	u100's range
+?CanBuy@TradeScreen@@QBE_NH@Z	dff30	u100's range
+?Sell@TradeScreen@@QAEX_NH@Z	dff80	u100's range
+?Buy@TradeScreen@@QAEX_NH@Z	e0030	u100's range
+?SetKeepPrize@TradeScreen@@QAEX_N0@Z	e00d0	u100's range
+?NextRow@TradeScreen@@QAEXXZ	e01e0	u100's range
+?PreviousRow@TradeScreen@@QAEXXZ	e02a0	u100's range
+?GetSellAllValue@TradeScreen@@QBEHXZ	e0350	u100's range
+?GetShipHudModelPose@@YAXPAH000W4eShipType@@@Z	e0390	u100's range; declared in render/Wake.h
+?IsFleetSpeedReduced@TradeScreen@@QBE_NXZ	e0460	u100's range
+?DumpCargoToFit@TradeScreen@@QAEXXZ	e0700	u100's range
+?CanTakeAll@TradeScreen@@QBE_NXZ	e0880	u100's range

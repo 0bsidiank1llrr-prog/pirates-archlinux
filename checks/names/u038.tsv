@@ -1,0 +1,3 @@
+#rva	kind	name	evidence	old name
+57190	func	ShowRetirementScreen	body: the career's account (FormatRetirementText), the professions (@QUAYLE) with the one retired to highlighted, the retired_PC_ portrait, "Rank", "Villain Avenged", "Relatives Rescued", "Pirates", "Treasures", "Romance", "Fame", "Lost Cities Found" with click regions that replay the scenes, an Exit button; on leaving AddChampion (champ.ion); called from DivideLoot's retirement	FUN_00457190
+4d38d8	data	g_famePointsFrame	u016 loads "famepointsframe.dds" into it; the retirement screen draws it under the fame points	DAT_008d38d8

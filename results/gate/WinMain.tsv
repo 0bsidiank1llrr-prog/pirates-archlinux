@@ -1,0 +1,187 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??$?5DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?5GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?6DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAAV?$basic_ostream@DU?$char_traits@D@std@@@0@AAV10@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$?6GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YAAAV?$basic_ostream@GU?$char_traits@G@std@@@0@AAV10@ABV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@DABV10@@Z		unclaimed						
+??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@0@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@G@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@ABV10@PBG@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@GABV10@@Z		unclaimed						
+??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@PBGABV10@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z		unclaimed						
+??$getline@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@YAAAV?$basic_istream@DU?$char_traits@D@std@@@0@AAV10@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@D@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@@Z		unclaimed						
+??$getline@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@YAAAV?$basic_istream@GU?$char_traits@G@std@@@0@AAV10@AAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@G@Z		unclaimed						
+??$use_facet@V?$ctype@D@std@@@std@@YAABV?$ctype@D@0@ABVlocale@0@@Z		unclaimed						
+??$use_facet@V?$ctype@G@std@@@std@@YAABV?$ctype@G@0@ABVlocale@0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiPointer@VNiCamera@@@@QAE@PAVNiCamera@@@Z		unclaimed						
+??0?$NiPointer@VNiFogProperty@@@@QAE@PAVNiFogProperty@@@Z		unclaimed						
+??0?$NiPointer@VNiNode@@@@QAE@PAVNiNode@@@Z		unclaimed						
+??0?$NiPointer@VNiProperty@@@@QAE@PAVNiProperty@@@Z		unclaimed						
+??0?$NiTArray@PAUIniGroup@@@@QAE@II@Z		unclaimed						
+??0AudioCommand@@QAE@ABU0@@Z		unclaimed						
+??0AudioCommand@@QAE@XZ		unclaimed						
+??0FileVersion@@QAE@XZ		unclaimed						
+??0GameApp@@QAE@XZ		unclaimed						
+??0IniFile@@QAE@XZ		unclaimed						
+??0InstanceMutex@@QAE@XZ		unclaimed						
+??0NiColor@@QAE@MMM@Z		unclaimed						
+??0NiColorA@@QAE@MMMM@Z		unclaimed						
+??0NiFogProperty@@QAE@XZ		unclaimed						
+??0NiMatrix3@@QAE@XZ		unclaimed						
+??0NiPoint3@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??0NiProperty@@QAE@XZ		unclaimed						
+??0PiratesApp@@QAE@XZ		unclaimed						
+??0ScreenFlash@@QAE@XZ		unclaimed						
+??0_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@AAV12@_N@Z		unclaimed						
+??0sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??0sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@AAV12@@Z		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiCamera@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiFogProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiNode@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiProperty@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1?$NiTArray@PAUIniGroup@@@@UAE@XZ		unclaimed						
+??1AccessibilityKeys@@QAE@XZ		unclaimed						
+??1AudioCommand@@QAE@XZ		unclaimed						
+??1FileVersion@@QAE@XZ		unclaimed						
+??1InstanceMutex@@QAE@XZ		unclaimed						
+??1NiProperty@@UAE@XZ		unclaimed						
+??1PiratesApp@@UAE@XZ		unclaimed						
+??1ScreenFlash@@QAE@XZ		unclaimed						
+??1TrailList@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1_Sentry_base@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ		unclaimed						
+??1sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??4?$NiPointer@VNiCamera@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiCamera@@@@QAEAAV0@PAVNiCamera@@@Z		unclaimed						
+??4?$NiPointer@VNiFogProperty@@@@QAEAAV0@PAVNiFogProperty@@@Z		unclaimed						
+??4?$NiPointer@VNiNode@@@@QAEAAV0@PAVNiNode@@@Z		unclaimed						
+??4?$NiPointer@VNiProperty@@@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$NiPointer@VNiRenderer@@@@QAEAAV0@PAVNiRenderer@@@Z		unclaimed						
+??9?$NiPointer@VNiCamera@@@@QBE_NPAVNiCamera@@@Z		unclaimed						
+??9?$NiPointer@VNiNode@@@@QBE_NPAVNiNode@@@Z		unclaimed						
+??B?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??B?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??B?$NiPointer@VNiFogProperty@@@@QBEPAVNiFogProperty@@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??Bsentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QBE_NXZ		unclaimed						
+??Bsentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QBE_NXZ		unclaimed						
+??C?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??C?$NiPointer@VNiDX9Renderer@@@@QBEPAVNiDX9Renderer@@XZ		unclaimed						
+??C?$NiPointer@VNiFogProperty@@@@QBEPAVNiFogProperty@@XZ		unclaimed						
+??C?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??S@YA?AW4eGameFlags@@W40@@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAUIniGroup@@@@UAEPAXI@Z		unclaimed						
+??_GAdvancedLighting@@QAEPAXI@Z		unclaimed						
+??_GFFont@@QAEPAXI@Z		unclaimed						
+??_GFFontText@@QAEPAXI@Z		unclaimed						
+??_GFShadowManager@@QAEPAXI@Z		unclaimed						
+??_GGameApp@@UAEPAXI@Z	d4d80	identical	1.000	11/11				
+??_GNiFogProperty@@UAEPAXI@Z		unclaimed						
+??_GNiProperty@@UAEPAXI@Z		unclaimed						
+??_GPiratesApp@@UAEPAXI@Z	d4c60	inlined+	0.684	15/23	-DestroyWindow -PostQuitMessage +FUN_004f40c0		-INT_008cacd4	via FUN_004f40c0: DestroyWindow, PostQuitMessage, INT_008cacd4; ins 15/23, expected +12
+??_GRenderTexture@@QAEPAXI@Z		unclaimed						
+??_GScreenFlash@@QAEPAXI@Z		unclaimed						
+??_GTrailList@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AddHead@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@QAEXABV?$NiPointer@VNiProperty@@@@@Z		unclaimed						
+?AddNodeHead@?$NiTListBase@V?$NiTPointerAllocator@I@@V?$NiPointer@VNiProperty@@@@@@IAEXPAV?$NiTListItem@V?$NiPointer@VNiProperty@@@@@@@Z		unclaimed						
+?AddViewerStrings@NiObject@@UAEXPAV?$NiTArray@PAD@@@Z		unclaimed						
+?AnimateCamera@@YAXPAVNiCamera@@M@Z		unclaimed						
+?ApplyVolumeSettings@@YAXXZ	d4480	match	0.657	35/35				
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?AttachProperty@NiAVObject@@QAEXPAVNiProperty@@@Z		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?CreateGeometryGroup@FFont@@QAEXXZ		unclaimed						
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?FormatFileTime@@YAPADPBU_FILETIME@@PAD@Z	d3d70	match	0.968	48/47				
+?GetAudioSystem@@YAAAVAudioSystem@@XZ		unclaimed						
+?GetChannel@AudioSystem@@QAEPAUVolumeChannel@@H@Z		unclaimed						
+?GetFirstPos@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAUTextCacheEntry@@@@QBEPAXXZ		unclaimed						
+?GetManager@NiGeometryGroupManager@@SAPAV1@XZ		unclaimed						
+?GetNext@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAUTextCacheEntry@@@@QBEXAAPAXAAPBDAAPAUTextCacheEntry@@@Z		unclaimed						
+?GetRTTI@NiFogProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRTTI@NiProperty@@UBEPBVNiRTTI@@XZ		unclaimed						
+?GetRotate@NiAVObject@@QBEABVNiMatrix3@@XZ		unclaimed						
+?HandleMessage@GameApp@@UAE_NPAJPAUHWND__@@IIJ@Z		unclaimed						
+?HandleMessage@PiratesApp@@UAE_NPAJPAUHWND__@@IIJ@Z	d3e00	match	0.652	22/24				
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?Idle@GameApp@@UAE_NXZ		unclaimed						
+?Idle@PiratesApp@@UAE_NXZ	d3df0	identical	1.000	3/3				
+?IncRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?InitEngine@@YA_NPAUHWND__@@HH_N1@Z	d2950	inlined	0.693	1143/1122	+FUN_004ce5c0			
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?LoadConfigFile@@YAXPBD@Z	d1a60	match	0.468	462/456		~-0x0		
+?LoadWaitCursor@@YAXXZ	d2860	match	0.584	76/78				
+?OnActivate@GameApp@@UAEXXZ		unclaimed						
+?OnActivate@PiratesApp@@UAEXXZ	d3e50	match	0.716	39/42				
+?OnDeactivate@GameApp@@UAEXXZ		unclaimed						
+?OnDeactivate@PiratesApp@@UAEXXZ	d3ef0	match	0.605	20/23				
+?OnDestroy@GameApp@@UAEXXZ		unclaimed						
+?OnSessionLogoff@GameApp@@UAEXXZ		unclaimed						
+?OnSessionLogoff@PiratesApp@@UAEXXZ	d3f50	match	0.414	13/16				
+?OnSessionLogon@GameApp@@UAEXXZ		unclaimed						
+?OnSessionLogon@PiratesApp@@UAEXXZ	d3f90	match	0.444	12/15				
+?Pause@AudioManager@@QAEX_N0@Z		unclaimed						
+?PurgeTextCache@@YAXXZ	d3c60	inlined	0.318	65/105	+FUN_0050a350	~-0x1		
+?RemoveAt@?$NiTMapBase@V?$NiTPointerAllocator@I@@PBDPAUTextCacheEntry@@@@QAE_NPBD@Z		unclaimed						
+?Resume@AudioManager@@QAEX_N@Z		unclaimed						
+?SetAudio3DDriver@@YAXV?$BasicString@D@@@Z	d4500	open	0.476	42/42		-0xfffffff8		
+?SetBit@NiFogProperty@@AAEX_NG@Z		unclaimed						
+?SetDepth@NiFogProperty@@QAEXM@Z		unclaimed						
+?SetField@NiFogProperty@@AAEXGGG@Z		unclaimed						
+?SetFog@NiFogProperty@@QAEX_N@Z		unclaimed						
+?SetFogColor@NiFogProperty@@QAEXABVNiColor@@@Z		unclaimed						
+?SetFogFunction@NiFogProperty@@QAEXW4FogFunction@1@@Z		unclaimed						
+?SetRenderer@NiCamera@@QAEXPAVNiRenderer@@@Z		unclaimed						
+?SetResolution@@YAXHH@Z	d3ab0	match	0.656	121/120				
+?SetRotate@NiAVObject@@QAEXABVNiMatrix3@@@Z		unclaimed						
+?SetScene@NiCamera@@QAEXPAVNiNode@@@Z		unclaimed						
+?SetTranslate@NiAVObject@@QAEXABVNiPoint3@@@Z		unclaimed						
+?SetViewFrustum@NiCamera@@QAEXABVNiFrustum@@@Z		unclaimed						
+?ShutdownEngine@@YAXXZ	d3720	open	0.906	313/336	-FUN_0050ba80 +1ScreenFlash			unexplained: +1ScreenFlash
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						
+?Type@NiFogProperty@@UAEHXZ		unclaimed						
+?WatchdogThreadFunc@@YGKPAX@Z	d27a0	match	0.863	51/51				
+?WriteConfigFile@@YAXPBD@Z	d2170	match	0.393	469/462				
+?WriteConfigString@@YAXPAUIniFile@@PBDV?$BasicString@D@@@Z	d2100	match	0.675	43/40				
+_$E1	2bb400	match	0.681	20/27				
+_$E2	2bf0d0	open	0.421	6/13	-DestroyWindow -PostQuitMessage +FUN_004f40c0	~-0x1	-kGameWindow -INT_008cacd4	unexplained: -kGameWindow
+_WinMain@16	d3fd0	open	0.720	340/366	-string_setS2 -string_clear -string_setLength -memmove		+?BREAK_OPTION	unexplained: -memmove +?BREAK_OPTION -string_setS2 -string_setLength

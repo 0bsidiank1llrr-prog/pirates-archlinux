@@ -1,0 +1,27 @@
+96370	func	ReleaseSeaLife	body: deletes every node of the creature list, head included (not the creatures); called by DestroyWorldScene and (jmp thunk 2bed40) as g_seaLife's atexit destructor	FUN_00496370
+963a0	func	?Remove@SeaLifeList@@QAEXPAVSeaCreature@@@Z	body: finds the node (creature in EDI), moves the tail back, calls vtable +0xc then the deleting destructor, unlinks and frees the node	FUN_004963a0
+96410	func	UpdateSeaLife	body: flagship direction vectors, spawns per MaxDolphinz / DolphinzFreq / DolphinzStartAt and MaxGullz / GullzFreq / GullzEndAt, updates each creature, removes the done ones	FUN_00496410
+96650	func	??0SeaDolphin@@QAE@XZ	body: vtable 30ab28; loads dolphin.kfm with the first one, takes the ships' stencil property onto it; m_kind 0	FUN_00496650
+96720	func	??_GSeaDolphin@@UAEPAXI@Z	body: count down, deletes the model with the last one; base vtable 30ab18	FUN_00496720
+96770	func	?Start@SeaDolphin@@UAEXXZ	vtable 30ab28 slot 1: state 9 (surface), random offset, z -500, lifetime 12..18 s	FUN_00496770
+96820	func	?Update@SeaDolphin@@UAEXXZ	vtable 30ab28 slot 2: the state machine (2, 9, 10, 11, 20, 21 = the animation drawn), draws dolphin.kfm and the splash	FUN_00496820
+97420	func	empty function	a lone ret: SeaCreature's three empty virtuals (vtable 30ab18 slots 1-3, the derived classes' slot 3) and 30 engine functions, folded by the linker; not claimed	FUN_00497420
+97430	func	??0SeaGull@@QAE@XZ	body: vtable 30ab38; loads parrot.kfm with the first one; m_kind 1	FUN_00497430
+974c0	func	??_GSeaGull@@UAEPAXI@Z	body: count down, deletes the model with the last one; base vtable 30ab18	FUN_004974c0
+97510	func	?Start@SeaGull@@UAEXXZ	vtable 30ab38 slot 1: at the nearest port (GetClosestCity), speed 20	FUN_00497510
+975a0	func	?Update@SeaGull@@UAEXXZ	vtable 30ab38 slot 2: follows a point ahead of the flagship, swoops, turns for home; draws parrot.kfm	FUN_004975a0
+97ca0	func	??HNiPoint3@@QBE?AV0@ABV0@@Z	engine: NiPoint3::operator+ out of line (called by engine code at 17c1f0); not transcribed
+97cd0	func	??_GSeaCreature@@UAEPAXI@Z	vtable 30ab18 slot 0: the base's deleting destructor
+97cf0	func	?Cross@NiPoint3@@QBE?AV1@ABV1@@Z	engine: NiPoint3::Cross out of line (called by engine code at 17c1f0, 183390, 185b70); not transcribed
+30ab18	data	??_7SeaCreature@@6B@	vtable: deleting destructor 97cd0, three empty slots
+30ab28	data	??_7SeaDolphin@@6B@	vtable: 96720, 96770 Start, 96820 Update, 97420
+30ab38	data	??_7SeaGull@@6B@	vtable: 974c0, 97510 Start, 975a0 Update, 97420
+4cab4c	data	?g_seaLife@@3VSeaLifeList@@A	the list's head node pointer, then (4cab50) its tail; made by the initialiser at 2bab70	PTR_008cab4c
+4cab54	data	?ms_count@SeaDolphin@@2HA	body: incremented by the constructor, decremented by the destructor, compared with g_maxDolphins	INT_008cab54
+4cab58	data	?ms_pModel@SeaDolphin@@2PAVSceneModel@@A	body: "dolphin.kfm", made with the first dolphin	INT_008cab58
+4cab5c	data	?ms_count@SeaGull@@2HA	body: as the dolphins', compared with g_maxGulls	DAT_008cab5c
+4cab60	data	?ms_pModel@SeaGull@@2PAVSceneModel@@A	body: "parrot.kfm", made with the first gull	DAT_008cab60
+4cadc8	data	s_flagshipForward	body: (cos, sin, 0) of the flagship's heading as a math angle (450 - degrees)	DAT_008cadc8
+4cadd4	data	s_flagshipSide	body: s_flagshipForward x NiPoint3::UNIT_Z	DAT_008cadd4
+4cdbd8	data	?g_seaLifeSplashModel@@3VSceneModel@@A	loaded from fx_dolphin_splash.nif at 29fc8 (u016); drawn by the dolphin's leaps	DAT_008cdbd8
+32758c	data	?m_RTTI@NiStencilProperty@@2VNiRTTI@@B	engine: NiStencilProperty's RTTI	NiStencilProperty_RTTI

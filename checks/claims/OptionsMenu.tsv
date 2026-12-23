@@ -1,0 +1,13 @@
+?IsKnown3DSoundProvider@@YA_NV?$BasicString@D@@@Z	b12e0	u079 (the options page's helper)
+?RunOptionsPage@@YAX_N@Z	b4760	u081
+?RunSailsAndFlagsPage@@YA_N_NHPAV?$NiTArray@V?$BasicString@D@@@@H1@Z	b7c70	u082
+?AddOptionSlider@@YAPAVFxDragWidget@@PBD0HMMMH@Z	b2a70	u080
+?AddOptionCheckBox@@YAPAVFxCheckBox@@PBD0H_NMM@Z	b2d00	u080
+?BuildModeList@@YAHPAPAUDisplayMode@@@Z	b2df0	u080
+?SetOptionLabel@@YAXH@Z	b2f10	u080
+?IsOptionDisabled@@YA_NH@Z	b31e0	u080
+?DrawOptionValue@@YAXHPAV?$NiPointer@VFxWidget@@@@HH@Z	b3270	u080
+?MeasureOptionRows@@YAHHHPAV?$NiPointer@VFxWidget@@@@_N@Z	b3420	u080
+?InitOptionsPage@@YAXXZ	b3590	u080
+?ShowOptionRows@@YAXHHHPAV?$NiPointer@VFxWidget@@@@@Z	b3640	u080
+?ApplyOptionRows@@YAXHHPAV?$NiPointer@VFxWidget@@@@@Z	b40b0	u080

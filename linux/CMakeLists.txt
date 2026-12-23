@@ -1,0 +1,67 @@
+# Native x86-64 Linux build. The supported target is Arch Linux.
+cmake_minimum_required(VERSION 3.25)
+project(pirates64 C CXX)
+
+include(CTest)
+
+get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
+
+find_package(SDL3 CONFIG REQUIRED)
+find_package(PkgConfig REQUIRED)
+
+set(DEPS /usr CACHE PATH "System dependency prefix")
+set(WINE_INCLUDE /usr/include/wine/windows CACHE PATH "Wine Windows SDK headers")
+set(DXVK_PREFIX "${CMAKE_BINARY_DIR}" CACHE PATH "Prefix where the DXVK Native SDL3 library was installed")
+
+find_library(DXVK_D3D9_LIBRARY NAMES dxvk_d3d9 PATHS "${DXVK_PREFIX}/lib" NO_DEFAULT_PATH)
+if(NOT DXVK_D3D9_LIBRARY)
+  message(FATAL_ERROR "libdxvk_d3d9.so not found in ${DXVK_PREFIX}/lib. Run ./build.sh first.")
+endif()
+
+include(${CMAKE_CURRENT_SOURCE_DIR}/sources.cmake)
+list(TRANSFORM GAMEBRYO_INCLUDE_DIRS PREPEND ${ROOT}/)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_EXTENSIONS ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE RelWithDebInfo)
+endif()
+
+option(PIRATES_ASAN "Build with AddressSanitizer" OFF)
+if(PIRATES_ASAN)
+  add_compile_options(-fsanitize=address -fsanitize-recover=address -fno-omit-frame-pointer)
+  add_link_options(-fsanitize=address)
+endif()
+
+# Windows types used by the reconstructed game are compile-time compatibility headers only.
+add_library(win_compat INTERFACE)
+target_include_directories(win_compat INTERFACE
+  ${CMAKE_CURRENT_SOURCE_DIR}/compat/include
+  ${ROOT}/build/casefix)
+target_include_directories(win_compat SYSTEM INTERFACE
+  ${WINE_INCLUDE}
+  ${DEPS}/include)
+target_compile_definitions(win_compat INTERFACE
+  WIN32 _WINDOWS _DX9 NDEBUG PIRATES_LINUX
+  WINE_UNICODE_NATIVE "__vectorcall=")
+target_compile_options(win_compat INTERFACE
+  -include ${CMAKE_CURRENT_SOURCE_DIR}/compat/pirates_linux.h
+  -fdeclspec -fshort-wchar -fno-strict-aliasing -fwrapv
+  -fno-delete-null-pointer-checks
+  -mavx2 -mfma -ffast-math -fno-finite-math-only)
+
+set(PIRATES_PLATFORM_ID linux)
+set(PIRATES_PLATFORM_LABEL Linux)
+include(${CMAKE_CURRENT_SOURCE_DIR}/common.cmake)
+pirates_add_libraries()
+
+target_link_libraries(pirates64 PRIVATE win_compat
+  -Wl,--start-group ${ENGINE_LIBS} winshim d3dx miles bink -Wl,--end-group
+  SDL3::SDL3 ${DXVK_D3D9_LIBRARY} pthread dl m
+  -static-libstdc++ -static-libgcc)
+set_target_properties(pirates64 PROPERTIES BUILD_RPATH "\$ORIGIN/lib" INSTALL_RPATH "\$ORIGIN/lib")
+
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()

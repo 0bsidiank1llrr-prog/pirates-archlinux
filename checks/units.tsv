@@ -1,0 +1,256 @@
+# The unit plan's file names: unit (tools/plan/units.py, an address range of the game band) -> source file under src/,
+# without extension. Assigned by the lead from the names and strings each unit holds; provisional: a worker who finds
+# the name wrong for what the code does says so in its report. The ranges themselves are in build/plan/units.tsv.
+# Consolidation of the core units (2026-11-13): where their ranges went (the unit's file above keeps the rest).
+#   u008 game/ShipSpawn: 129c0..12a60, 12c90..12cb0, 12df0..12fe0 (String members) -> core/String; 12be0, 12d10, 12d50
+#     (AssetStream) -> core/AssetIndex; 12970, 12b40, 12bc0, 12c50 (TextFileStream) -> core/TextFile;
+#     12ff0..13070 (FileStream, inline) claimed in core/FileStream.
+#   u107 core/FileStream: f0280..f0d7f (the gamepad layer) -> platform/Gamepad.
+#   u109 core/TextFormat: f48a0..f4b1f (window) -> platform/Application; f4b20..f577f (asset streams, asset
+#     indexes, NiTArray templates) -> core/AssetIndex.
+#   u110 core/Remarks: f8110..f8aff (text files) -> core/TextFile; f8f50..fa6ff (ini files, temp file) -> core/IniFile;
+#     f7c50, f7cc0, f7e00, f7ed0, f7f80, f7fe0 -> core/StringTable; f8060, f80b0 -> core/TextFormat.
+#   u111 core/Containers (the file is gone): fa6c0 -> core/TextFile; fa8b0..fad9f -> core/Thread; fadc0..fb63f (CSV
+#     table, cue list) -> core/CsvTable; fb640..fcbdf (asset index, AssetFile) -> core/AssetIndex.
+#   u112 core/VirtualStream: fd020..fdbdf (string tables) -> core/StringTable; fdf40..fe50f (FPK archive, AssetEntry)
+#     and fe5e0..ff3ff (FileCopyJob) -> core/AssetIndex.
+#   u113 render/Renderer (2026-11-13): ff360..ffa7f (GameCamera and the camera helpers) -> render/GameCamera;
+#     ffa80..100cdf stays render/Renderer (engine set-up, stream, background loads, shader libraries);
+#     100ce0..10113f (SkyBox) -> render/SkyBox; 101140..10225f (scene-graph walkers) -> render/SceneGraph.
+#     Engine / template code in the range, not transcribed: 1002b0, 100b10, 100ba0 (the background-load list's
+#     NiTPointerList destructors), 100b50 (NiTPointerList::Remove), 100bf0 (NiD3DShaderProgramFactory::
+#     SetProgramDirectory), 1021b0 (a template array's deleting destructor, vtable 710bf8), 1021e0 / 102220
+#     (NiTexturingProperty::SetGlowMap / SetGlossMap out of line).
+#   String members out of other units' ranges are in core/String: 75ff0, 76050 (u053), 89280, 89300 (u060), b0f10,
+#     b0fa0, b1130 (u078).
+# Town lane (2026-11-13): u060 town/TownScene keeps 86990..879ef (the leader's scene, not written yet); 879f0..881af
+#   (word wrap and truncation of g_strBuffer) -> core/TextWrap; 881b0..887cf (the nine-piece frames) ->
+#   render/HudPanel; 887d0 -> game/EventLog; 88840..8927f (the game's audio calls) -> audio/GameAudio, which also
+#   claims u074's a8020 (StopTownDialogSounds, inline).
+# Battle lane (2026-11-13): u039 (the plan's battle/BattleReset) is not battle code: 59f80 -> core/TextFile;
+#   5a050 / 5a0b0 / 5a100 NiTArray<String> destructor / constructor / deleting destructor (engine template, not
+#   transcribed); 5a120, 5a7c0..5ac8f -> sailing/MapShips; 5a160 -> sailing/Dolphins; 5ac90, 5ae30 -> sailing/MapShots.
+# Ui lane (2026-11-13): u018 ui/MessageBox keeps 2e900..311ff; 31400 (IsDigitChar) and 314b0 -> input/Input; 31210..
+#   313ff are engine templates (string map destructors, NiFloatData::GetRTTI), not transcribed.
+# Hud lane (2026-11-13): u078 render/HudDraw holds helpers of several kinds (text, quads, world / screen, model
+#   material helpers, the custom-file list, Num Lock); ae700 / ae720 are game/GameState.h's inline screen push / pop,
+#   claimed in checks/claims/HudDraw.tsv. u077 render/SceneLighting: the world camera, fog and time of day; ace40 /
+#   ad050 are the DirectX SDK sample's GetDXVer code.
+# Frame render (2026-11-13): u093 (cff30..d1a5f) is render/FrameRender: d0650..d1240 (the frame) and dae80 (u097's
+#   range, slot 15 of the accumulator d1240 builds). cff30 -> ui/FFont (CreateFontFiles); d02e0 -> core/IniFile
+#   (ParseColorText); d0080, d0340 (the scene lights) -> render/SceneLighting; d05f0 (SetTrilinearFiltering) ->
+#   render/Renderer. d0880 is the NiTPointerList<LightDistance*> deleting destructor (claimed, compiler-emitted).
+# Lighting lane (2026-11-13): u097 render/Sky keeps d94f0..daaff (SkyDome, SpyGlass); dad10 -> render/SceneGraph;
+#   dadc0, db150..db3c6 and u066's 95390..954bf (the sine table, GetAxisAlignedDistance) -> core/Angles; dae80 is
+#   slot 15 of the game's NiTextureAccumulator subclass (vtable 30dfa0, built in u093's d1240): u093's; d9bc0 / d9be0
+#   (NiPointLight's deleting destructor and GetRTTI), dafc0 / db0a0 (NiAVObject::UpdateWorldData and its rotation
+#   product) are engine code, not transcribed. u066's 954c0..96332 (AdvancedLighting) -> render/AdvancedLighting (written).
+#   u118 render/FShadowManager is 10b1d0..10c49f (FShadowManager, RenderTexture, BlurRenderedTexture, QuadMeshBuilder);
+#   10c4a0..10c7ff are FxDragWidget's (the ui lane's ui/FxDragAndDrop). u119's 10d070..10ee00 is not ui code: it is
+#   SceneModelShadow (the shadow volumes FShadowManager draws): written into render/FShadowManager (2026-11-13, ends 10edf3).
+# Core lane (2026-11-13): u124 core/BackgroundLoader keeps 118450..118940 and 118ed0..11a700 (the background loader,
+#   its file loaders and their engine templates); 118940 (the stream controller's deleting destructor) goes with
+#   u123 terrain/LandscapeStreaming; 118960..118d30 and 11a7e0..11abf0 (the base of the terrain render modes' cell
+#   classes, vtable 311fbc, and the blend table FLandscape loads) -> terrain/TerrainShader. u125 is not a string map:
+#   the virtual members of those cell classes (vtables 30fd80, 30fdd4, 312790, 312860), whose constructors are u106's.
+# Landscape lane (2026-11-13): 118940 and the eleven templates 118710..118900 go with u123 terrain/LandscapeStreaming
+#   (names rows in checks/names/u123.tsv). 118960..118d30, 11a7e0..11abf0 and all of u125 -> terrain/FLandscapeCells
+#   (not terrain/TerrainShader: u106's file); 118d30 is written there (DestroyLandscapeCellGlobals). u126's
+#   11f090..11ffcf (the blend-texture cell class, vtable 312970) -> terrain/FLandscapeCells too (landscape lane).
+#   Landscape lane, unit 2 written (2026-11-13): 118960..118d30, 11a7e0..11ab30, all of u125 (game code; the engine
+#   templates in it have names rows in checks/names/u125.tsv), 1253c0 (~FLandscapeCell, u129's range) and 11fba0
+#   (FixedFunctionCell::FillNormals, u126's range) are in terrain/FLandscapeCells.
+# Scene lane (2026-11-13): u059 is split: 840f0..8537f (the town scene's drawing) -> scene/TownInterior, 85380..86980
+#   (the plunder scene) -> scene/PlunderScene (the row below names the second only: a row holds one file); u041
+#   (5cc70, 5d2b0: the landing party's scenery and its walk) -> sailing/LandingParty; u034's 4f150, 4fa40 (the wedding
+#   and the lost city cutscenes) -> scene/WeddingAndLostCity. u092 is not town scenery (written): cd340..cddf0 the
+#   interface textures -> render/InterfaceTexture (the row); ce080..ce670 (PiratesTextFormatter, vtable 70db80, its
+#   four overrides, ~TextFormatter ce670, ParseNameRecord ce190) -> core/TextFormat; ce700 NiTArray<int>'s deleting
+#   destructor (engine, not transcribed); ce730 BenchmarkSystem -> platform/Benchmark. scene/TownScenery.h only
+#   forwards. u056's 811d0 / 81280 (the study floor reflection) -> scene/TownInterior.
+# Sailing lane (2026-11-13): u052 sailing/OverworldHud keeps 741b0 (the HUD); 74f10, 750c0 (the AI ships' route
+#   search) -> sailing/ShipNavigation; 75850, 75b00, 75bd0, 75db0 (the landing party, the landmark radius tests) ->
+#   sailing/LandingParty; 757c0, 75760 (leave / return to the sailing screen) -> sailing/SailingLoop; 75810
+#   (FindActivePirateHunter) -> sailing/MoveShip. u045 is one function, 63cd0 DrawMapCells (the plan's
+#   "SailingHudText").
+# Sealife lane (2026-11-13): u067 sailing/SeaLife is 96370..97cef (the dolphins and gulls; 97ca0 / 97cf0 are engine
+#   NiPoint3 copies, 97420 a folded empty function); its tail 97d30..983ef is audio/AudioManager's (claimed there).
+#   u135 (133b70..13539a) has no file: mss.lib's MSS_auto_cleanup, NiAVObject members and two pointer-list
+#   destructors (checks/names/u135.tsv); render/EngineTail.h was deleted, the row below stays only for the plan.
+# Fx lane (2026-11-13): u126 render/FEntity is 11dd80..11f06f (SelectionCursor, FMesh and its cache) and
+#   1202b0..120ecf (FEntity); 11ffd0..1201af (the section profiler) -> core/Profiler; 11f090..11ffcf (a terrain cell
+#   class with the blend textures) belongs to terrain (declared in terrain/FLandscapeCells.h, not written).
+#   u115 render/FAnimation is the whole range 104990..106c2f (26 functions of FAnimation, 23 engine templates).
+#   u120 render/FTrail is the whole range (110cd0 compiler-generated). u129 holds three things: 124540..124aa0
+#   FInterfaceAccumulator -> render/FInterfaceAccumulator (124770, its Sort, is not a function in the Ghidra project;
+#   124aa0 an NiTArray template); 124ad0..124e90 the anim tag handler (render/AnimTagHandler; 124e90 NiTMapBase::SetAt);
+#   124f10..1251b0 FPropertyOverrideAccumulator (its constructor 110ed0 and deleting destructor 111740 are u121's: with
+#   terrain/FLandscape, not written); 1252c0..126ff0 terrain cell code (the class of vtable 712d20, FTerrainTriShape
+#   126e60 / 126f70 / 126ff0: terrain/FLandscapeCells, not written).
+# Landscape lane (2026-11-13, u126 / u122): 11f090..11ffcf (BlendTextureCell, its builder, render mode 3) is written in
+#   terrain/FLandscapeCells. u122 is five things: 113e20 FLandscape::SetName (terrain/FLandscape), 113e60..113f00 the
+#   render modes 3 and 1 (terrain/FLandscapeCells; 113ed0 / 113f00, mode 1, not written), 113f40..114060 TrailList
+#   (render/FTrail), 114090..114a80 FxText (ui/FxText; 114090 / 1141c0 / 114260 / 114430 written, the rest not),
+#   114ae0 / 114da0 the segment helpers (core/MathUtil), 114f80..1155b0 the scene functors and their engine
+#   templates (render/SceneGraph).
+# unit	file
+# Land lane (2026-11-13): u023 is land/LandBattleLoop (was LandBattleInput: the battle loop, not input); a96a0 / a9770
+#   (in u074's range: LandGroundDecals' constructor and destructor) -> land/LandBattleGrid.
+# Gamesound lane (2026-11-13): u073 is the ship battle's, the duel's and the dance's sounds (audio/SceneSounds). u074
+#   a86a0..a9600 is the land battle's sounds (audio/LandBattleSounds, with RandomBelow / RandomUnit, declared in
+#   core/MathUtil.h); a7840..a85a0 (the town scenes' and the introduction tavern's sounds) -> audio/TownSounds.
+# World lane (2026-11-13): u048 sailing/WorldLocations keeps 6baa0..6c8d0+ (the places' models, the new game's
+#   world); 6b790 / 6b8d0 (time passing, the world step) -> sailing/WorldClock. u016 is the game's model loader
+#   (29610, sailing/GameModels) and the main menu (2b660..2c000 -> menu/MainMenu, menu lane, 2026-11-13).
+# Sailing lane (2026-11-13): u040 game/CrewAllocation keeps 5ba40..5c06f (the crew); 5b5d0 / 5b740 (a ship's home
+#   port) -> sailing/ShipNavigation; 5b770 (the sails' trim) -> sailing/FleetAndLandmarks; 5b890 (the sailing
+#   master's card) -> sailing/SailingLoop; 5c070..5cc6f (back at a city, going ashore, back aboard) ->
+#   sailing/LandingParty.
+u000	game/SaveGame
+u001	game/NameTables
+u002	game/GameState
+u003	town/TownGossip
+u004	town/Tavern
+u005	town/TownLeaders
+u006	town/Governor
+u007	town/TownMenu
+u008	game/ShipSpawn
+u009	dance/Dance
+u010	dance/DanceSupport
+u011	duel/Duel
+u014	duel/DuelIntro
+u015	game/CityEconomy
+u016	sailing/GameModels
+u017	input/Input
+u018	ui/MessageBox
+u019	land/LandBattleSetup
+u020	land/LandBattleScene
+u021	land/LandBattleDraw
+u022	land/LandBattleCombat
+u023	land/LandBattleLoop
+u024	game/EventLog
+u025	ui/LogScreen
+u026	ui/FleetStatusScreen
+u027	ui/CareerScreen
+u028	ui/CareerScreen
+u029	ui/StatusScreen
+u030	ui/MapScreen
+u031	ui/MapScreen
+u032	quest/VillainQuests
+u033	quest/Missions
+u034	quest/DeliveryMissions
+u035	scene/MaroonAndPrison
+u036	scene/PirateCaptainEncounter
+u037	ui/HallOfFame
+u038	ui/RetirementScreen
+u039	sailing/MapShips
+u040	game/CrewAllocation
+u041	sailing/LandingParty
+u042	game/CityQueries
+u043	game/MonthlyUpdate
+u044	sailing/SailingRender
+u045	sailing/MapCells
+u046	sailing/FleetAndLandmarks
+u047	sailing/MoveShip
+u048	sailing/WorldLocations
+u049	menu/NewGame
+u050	menu/IntroScene
+u051	sailing/SailingLoop
+u052	sailing/OverworldHud
+u053	battle/BattleShipMotion
+u054	battle/BattleCannon
+u055	battle/ShipBattleCore
+u056	battle/BattleSetup
+u057	scene/CrewModels
+u058	scene/TownInterior
+u059	scene/PlunderScene
+u060	town/TownScene
+u061	sneak/SneakSupport
+u062	sneak/SneakDemo
+u063	sneak/SneakAroundTown
+u064	sneak/SneakDraw
+u065	quest/MapFeatures
+u066	quest/TreasureMaps
+u067	sailing/SeaLife
+u068	audio/AudioDefines
+u069	audio/Audio3DScripts
+u070	audio/SoundNames
+u071	audio/AudioQueue
+u072	audio/AudioControl
+u073	audio/SceneSounds
+u074	audio/LandBattleSounds
+u075	land/LandBattleGrid
+u076	platform/MovieAndGamepad
+u077	render/SceneLighting
+u078	render/HudDraw
+u079	menu/PauseMenu
+u080	menu/VideoOptions
+u081	menu/OptionsMenu
+u082	menu/LoadSaveMenu
+u083	render/SceneModel
+u084	render/SceneModelSetup
+u085	render/ModelParts
+u086	render/ModelCollision
+# u086's c1ac0 (SceneModel::DrawProjected) -> render/SceneModelParts; c2f00 / c2f70 / c3000 (TrailList::Add, FTrail::Start,
+#   TrailList::Remove) -> render/FTrail, with u122's 113f40 / 113fe0 (TrailList's constructor and Update);
+#   c2cd0 / c2d20 are engine inlines, c2d70 LandscapeManager::FindTerrainAt(int, int, int) (inline). render/BackgroundObjects.h is gone.
+u087	pedia/PediaIndex
+u088	pedia/PediaNavigation
+u089	pedia/PediaText
+u090	pedia/PediaPages
+u091	pedia/PediaScreen
+u092	render/InterfaceTexture
+u093	render/FrameRender
+u094	platform/WinMain
+u095	render/Reflection
+# u095 (the plan's render/ShipShaders): d4720..d49ff (the shader choices) -> render/ShaderChoice; d5860..d58ff (PiratesScreenShot) -> render/ScreenShot; the reflection stays.
+u096	town/Shipwright
+u097	render/Sky
+u098	render/SneakLighting
+u099	town/TradeScreen
+u100	render/Wake
+u101	render/Water
+u102	render/WaterSparkle
+u103	terrain/LandscapeConfig
+u104	terrain/Terrain
+u105	terrain/Terrain
+u106	terrain/TerrainShader
+u107	core/FileStream
+u108	core/String
+u109	core/TextFormat
+u110	core/Remarks
+u111	core/Thread
+u112	core/VirtualStream
+u113	render/Renderer
+u114	ui/FxWidgets
+# u114: 1022c0..10245f is ScreenShot -> render/ScreenShot; 102840..102a8f FxListBox / FxRadioButton default constructors and
+# destructors -> ui/FxInputWidgets (102940, 102a50..102a90 are NiTArray / NiTPointerList template instances); 102c80..10326f
+# -> core/PathFinder. u116: 106c30..106e5f -> ui/FxCheckBox. u118: 10c4a0 FxButton::LoadBinary -> ui/FxWidgets, 10c4d0..10c7af
+# FxDragWidget -> ui/FxDragAndDrop. u119: 10c7b0..10d06f is ui/FxDragAndDrop; 10d070..10ea00 is shadow code (render lane).
+# u127: 120ed0 FEntity's; 120ef0 / 120fa0 the screenshot's .tga writer -> render/ScreenShot. u128: 124500 FxPane::SaveBinary
+# (folded with FxButton's, claimed there).
+u115	render/FAnimation
+u116	ui/FxWidgetBase
+u117	ui/FFont
+u118	render/FShadowManager
+u119	ui/FxDragAndDrop
+u120	render/FTrail
+u121	terrain/FLandscape
+u122	terrain/FLandscapeCells
+u123	terrain/LandscapeStreaming
+u124	core/BackgroundLoader
+u125	terrain/FLandscapeCells
+u126	render/FEntity
+u127	ui/FxInputWidgets
+u128	ui/FxPane
+u129	render/AnimTagHandler
+u130	audio/AudioSystem
+u131	audio/SharedSoundData
+# u131's 129b50..12a6e0 and 12c0c0 are AudioSystem members and its callbacks -> audio/AudioSystem; 133980
+# (SoundPool::Release, in u134's range) -> audio/SharedSoundData. u133 and u134 share audio/Sound.h (the classes).
+u132	audio/AudioDriver
+# u132's 12c980..12d4a0 (MakeSoundFileName, CountSoundVariants, SharedSoundData slots 2..12, LoadSoundVariants) -> audio/SharedSoundData
+u133	audio/Sound
+u134	audio/Sound3D
+# u134's 1339f0..133ac0 (SoundScapeInstance Reset / Update / PlayScript) -> audio/Sound; 133980 -> audio/SharedSoundData
+u135	render/EngineTail

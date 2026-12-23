@@ -1,0 +1,11 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?AttachCrewSwords@@YAXPAVSceneModel@@@Z	19ac0	inlined+	small			low	-0(regargx4): via FUN_004c0cf0
+?DuelFightersFree@@YAHXZ	19a60	open	small			low	-40(compared): via FUN_00419a20; -47(compared): via FUN_00419a20; -66(compared): via FUN_00419a20; -69(compared): via FUN_00419a20; -80(compared): via FUN_00419a20; -83(compared): via FUN_00419a20
+?DuelTestMenu@@YAXXZ	19370	open	small			low	0 51/31 (pushedx47,storedx4 | pushedx27,storedx4); 5 1/2 (compared | comparedx2)
+?DuelTestMenu@@YAXXZ	19370	open	args			low	constant on one side only: UnkShowMsgOrAskPlayer#8 ours(*, *, "mutiny.pcx", 0, 0xffffffff, 0, 0, 0xffffffff, 0, 0) orig(*, *, "mutiny.pcx", *, 0xffffffff, *, *, 0xffffffff, *, *); UnkShowMsgOrAskPlayer#7 ours(*, *, "mutiny.pcx", 0, 0xffffffff, 0, 0, 0xffffffff, 0, 0) orig(*, *, "mutiny.pcx", *, 0xffffffff, *, *, 0xffffffff, *, *); UnkShowMsgOrAskPlayer#5 ours(*, *, "mutiny.pcx", 0, 0xffffffff, 0, 0, 0xffffffff, 0, 0) orig(*, *, "mutiny.pcx", *, 0xffffffff, *, *, 0xffffffff, *, *); UnkShowMsgOrAskPlayer#4 ours(*, *, "mutiny.pcx", 0, 0xffffffff, 0, 0, 0xffffffff, 0, 0) orig(*, *, "mutiny.pcx", *, 0xffffffff, *, *, 0xffffffff, *, *)
+?InitDuelWaterReflection@@YAXPAVNiNode@@PAVReflection@@@Z	19de0	match	small			low	compared 10 against 11 (< against <=)
+?LoadTavernInterface@@YAPAVSceneModel@@H@Z	19cc0	match	small			low	0 36/35 (pushedx36 | pushedx32,regargx3)
+?ReleaseDuelWaterReflection@@YAXPAVReflection@@@Z	19e90	match	small			low	compared 10 against 11 (< against <=)
+?RenderDuelWaterReflection@@YAXPAVReflection@@PAVNiAVObject@@@Z	19ec0	match	small			low	compared 10 against 11 (< against <=)
+?RenderDuelWaterReflection@@YAXPAVReflection@@PAVNiAVObject@@@Z	19ec0	match	args			low	constant on one side only: ind+70#1 ours(*, *) orig(*, 1); ind+70#0 ours(*, *) orig(*, 1)
+?SetDuelTimeOfDay@@YAHH_N@Z	1a1e0	match	args			low	constant on one side only: FUN_004add70#1 ours(0x78a) orig(); FUN_004ad730#0 ours(*, *, *) orig(*, *, 0x78a)

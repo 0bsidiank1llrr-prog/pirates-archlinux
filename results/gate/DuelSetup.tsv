@@ -1,0 +1,50 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0DuelOptions@@QAE@XZ		unclaimed						
+??0NiColor@@QAE@MMM@Z		unclaimed						
+??0NiPoint3@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiAVObject@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DPass@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenPolygon@@@@QAE@XZ		unclaimed						
+??1?$NiPointer@VNiScreenTexture@@@@QAE@XZ		unclaimed						
+??1DuelOptions@@QAE@XZ		unclaimed						
+??9?$NiPointer@VSceneModel@@@@QBE_NPAVSceneModel@@@Z		unclaimed						
+??B?$NiPointer@VNiAVObject@@@@QBEPAVNiAVObject@@XZ		unclaimed						
+??B?$NiPointer@VNiCamera@@@@QBEPAVNiCamera@@XZ		unclaimed						
+??B?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??C?$NiPointer@VNiNode@@@@QBEPAVNiNode@@XZ		unclaimed						
+??C?$NiPointer@VSceneModel@@@@QBEPAVSceneModel@@XZ		unclaimed						
+??S@YA?AW4eGameFlags@@W40@@Z		unclaimed						
+??_E?$NiPointer@VNiAVObject@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DPass@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiD3DShaderConstantMapEntry@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenPolygon@@@@QAEPAXI@Z		unclaimed						
+??_E?$NiPointer@VNiScreenTexture@@@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?AttachCrewSwords@@YAXPAVSceneModel@@@Z	19ac0	inlined+	0.373	57/120	-FUN_00500600 -FUN_004c0d40 +FUN_004c0cf0			via FUN_004c0cf0: FUN_00500600, FUN_004c0d40; ins 57/120, expected +132
+?AttachDuelSword@@YAXPAVSceneModel@@@Z	19c20	match	0.568	47/41				
+?DecRefCount@NiD3DPass@@QAEXXZ		unclaimed						
+?DecRefCount@NiRefObject@@QAEXXZ		unclaimed						
+?DrawDuelKeypad@@YAIIH@Z	1a110	match	0.671	78/71				
+?DuelFightersFree@@YAHXZ	19a60	open	0.367	18/31		-0x44c -0x44f -0x46a -0x46b ~-0x28 ~-0x2f ~-0x42 ~-0x45 ~-0x50 ~-0x53		
+?DuelTestMenu@@YAXXZ	19370	open	0.274	513/487	+operator_delete	-0xfffffff5 +0xfffffff8		
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?ForgetDuelAnimResults@@YAXXZ	199e0	identical	1.000	19/19				
+?FreeTavernInterface@@YAXPAVSceneModel@@@Z	19dc0	match	0.857	11/10				
+?GetAt@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEABV?$NiPointer@VNiAVObject@@@@I@Z		unclaimed						
+?GetAt@NiNode@@QBEPAVNiAVObject@@I@Z		unclaimed						
+?GetRandomDuelingSkill@@YA?AW4eDuelingSkill@@_N@Z	192f0	match	0.805	44/43				
+?GetSize@?$NiTArray@V?$NiPointer@VNiAVObject@@@@@@QBEIXZ		unclaimed						
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?InitDuelWaterReflection@@YAXPAVNiNode@@PAVReflection@@@Z	19de0	match	0.649	60/54		~-0xb ~+0xa		
+?IsDuelStairsAnim@@YA_NH@Z	19a20	match	0.816	25/24				
+?LoadTavernInterface@@YAPAVSceneModel@@H@Z	19cc0	match	0.753	91/95				
+?ReleaseDuelWaterReflection@@YAXPAVReflection@@@Z	19e90	match	0.357	14/14		~-0xb ~+0xa		
+?RenderDuelWaterReflection@@YAXPAVReflection@@PAVNiAVObject@@@Z	19ec0	match	0.550	114/108		~-0xb ~+0xa		
+?SetAppCulled@NiAVObject@@QAEX_N@Z		unclaimed						
+?SetBit@NiAVObject@@AAEX_NG@Z		unclaimed						
+?SetDuelShadowPoints@@YAXHPAV?$NiPointer@VSceneModel@@@@PAVSceneModel@@00@Z	1a000	match	0.433	102/101				
+?SetDuelTimeOfDay@@YAHH_N@Z	1a1e0	match	0.809	49/45				

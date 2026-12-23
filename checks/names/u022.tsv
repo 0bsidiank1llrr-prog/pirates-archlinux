@@ -1,0 +1,53 @@
+36ac0	func	FindNearestLandUnit	body: side in EAX, (x, y) on the stack; the unit of that side whose figure 0 is nearest by the rough distance, -1 for none; caller u023 picks the unit under the cursor	FUN_00436ac0
+36c30	func	UpdateLandBattleSide	body: per unit of the side: targeting, firing / melee with the "Attack:" / "Defend:" breakdown, outcome, figure movement and animation; caller u023 runs it for side 0 then 1 each frame	FUN_00436c30
+46e9e8	data	g_landUnits	body: 2 sides x 16 units of 0x14c bytes; type -1 empty (u019 31c80 fills a slot)	DAT_0086e9e8
+471978	data	g_landTerrain	body: 16 x 16 chars indexed [gridX][gridY]; 1 halves fire ("Cover: /2") and divides cavalry ("Forest: /3")	DAT_00871978
+325418	data	g_landUnitTypes	body: 7-byte rows by unit type: moves, melee (shown as Attack / Defend), ?, firepower, range, reload, ?	DAT_00725418
+46c390	data	g_landUnitModels	body: SceneModel* by type, 5 slots a type (u020 loads land_battle_crew_1/2/3 into type 0 and 4/6/7 into type 1)	DAT_0086c390
+46c36c	data	g_landMenPerFigure	u021: "@NUM @LAND_PARTY" shows figures * this; u020 sets it from the crew, clamped 3..20	INT_0086c36c
+46c5dc	data	g_landOriginX	body: retreat limit originX - 1000 / + 17000; u019 31c80: x = gridX * 1000 + this	INT_0086c5dc
+46c5d8	data	g_landOriginY	u019 31c80: y = gridY * 1000 + this	INT_0086c5d8
+325520	data	g_landGridOriginX	body: gridX = (x - this * 1000 + 8500) / 1000 % 16	INT_00725520
+325524	data	g_landGridOriginY	body: as g_landGridOriginX for y	INT_00725524
+46c580	data	g_landGateX	body: once g_landBattleOutcome > 0 every standing player unit's destination x	INT_0086c580
+46c57c	data	g_landGateY	body: as g_landGateX; u020 sets it from g_landGridOriginY	INT_0086c57c
+46c584	data	g_landNewTurn	body: forces targeting for every unit; u023 sets it, and clears it after both sides' update	INT_0086c584
+46c588	data	g_landFireTargetIndex	body: indexes g_landFireTargets for a firing player unit	INT_0086c588
+46c590	data	g_landFireTargets	body: the target a firing player unit is given (low 16 bits); u021 / u023 fill it	DAT_0086c590
+325530	data	g_landTimeStep	body: added to every animation time per frame; scales the slope penalty	INT_00725530
+325534	data	g_landMessageTimer	body: set to 150 with g_landMessage; u020 counts it down	INT_00725534
+46c460	data	g_landMessage	body: strcpy of the word-wrapped goal hint; u020 draws it	DAT_0086c460
+4ca95c	data	g_landSelectedUnit	body: only the selected player unit's figures fidget; u019 sets it to -1	INT_008ca95c
+4ca960	data	g_landActiveSide	body: the camera follows a newly seen enemy only when not 0; u019 31840 sets it at turn start	INT_008ca960
+4ca964	data	g_landCombatActive	body: set while a unit fights or walks; u023 clears it each frame and waits on it	INT_008ca964
+4ca968	data	g_landCombatResolveTime	body: elapsed ms at which an engagement's outcome is applied; 0 starts a new one	INT_008ca968
+4ca974	data	g_landBattleOutcome	body: +1 per player unit at the gate, -1 / +1 when a side has nobody standing; grows away from 0 every update; u021 shows the end messages from it	INT_008ca974
+4ca978	data	g_landHintsShown	body: bit 0x8000 the goal hint; set to all ones at the first shot	DAT_008ca978
+4ca97c	data	g_landPlacingTroops	body: suppresses the goal hint; u019 sets 1 / 0 around the troop placement screen (renamed by u019 from g_landUnk97C)	INT_008ca97c
+4ca981	data	g_landReachedGate	body: set when a player unit stands within one cell of (13, 9)	CHAR_00h_008ca981
+4c7190	data	g_landEnemySighted	body: set the first time a player unit sees a hidden enemy, with PlayLandEnemySightedSound	DAT_008c7190
+45a128	data	g_cameraAimX	body: the point the camera moves to (the fight, a newly seen enemy); u020 sets it to the selected unit	INT_0085a128
+45a124	data	g_cameraAimY	body: as g_cameraTargetX	INT_0085a124
+31930	func	LandGridX	body (u019): x in EAX, (x - g_landGridOriginX * 1000 + 8500) / 1000 % 16; inlined in 36c30	FUN_00431930
+31970	func	LandGridY	body (u019): as LandGridX with g_landGridOriginY	FUN_00431970
+319b0	func	GetLandTerrain	body (u019): x EAX, y ECX; g_landTerrain[LandGridX(x)][LandGridY(y)]	FUN_004319b0
+31a30	func	GetLandTerrainAtCell	body (u019): gridX EAX, gridY ECX, each % 16; inlined in 36c30	FUN_00431a30
+31a60	func	HasLineOfSight	body (u019): from (stack x, EDX y) to (ECX x, EAX y), side / index on the stack; 0 when a forest cell lies between	FUN_00431a60
+31bc0	func	GetFormationPosition	body (u019): type EAX, ECX player side, EDX heading; offsets from the table at 325460 by [side][figure]	FUN_00431bc0
+31e50	func	FindLandUnitAt	body (u019): side in EDI (-1 any); a unit standing (figures, panic < 100) on the cell	FUN_00431e50
+a90a0	func	PlayLandUnitFireSound	caller: EAX the unit, (figure, melee) on the stack, when a figure's shot or blow lands	FUN_004a90a0
+a91e0	func	PlayLandFigureDeathSound	caller: EAX the unit, figure on the stack, when a figure is killed	FUN_004a91e0
+a9270	func	PlayLandUnitRoutSound	caller: EAX the routed unit, bool true for the defenders; body: sound 0xda - flag	FUN_004a9270
+a93b0	func	PlayLandEnemySightedSound	caller: once, when the player first sees a hidden enemy	FUN_004a93b0
+	type	LandUnit	body: the 0x14c-byte record of g_landUnits; fields from this unit's and u019 / u020 / u021's bodies
+	type	LandUnitType	body: the 7-byte row of g_landUnitTypes
+	field	LandUnit::panic	u021: shown as Angry / Wavering / Panicked / Routed at 25 / 50 / 75 / 100; u023 "That unit has been routed!"
+	field	LandUnit::figures	u021: "@NUM @LAND_PARTY" with figures * g_landMenPerFigure
+	field	LandUnit::movesLeft	u021: "@NUM moves"; u019 31840 resets it from the type's first byte
+	field	LandUnit::lastSeenX	body: written when the other side sees the unit, read for targeting the unseen
+	field	LandUnit::figureGone	body: set when the figure is killed; a fleeing defender's figures drop out at random
+	field	LandUnit::stepCounter	u020: decremented per step; -99 ends the unit's turn (u023 tests it)
+	field	LandUnit::savedMoves	body: a defender with nothing to shoot keeps its moves here; adds to firing strength
+	field	LandUnit::paused	u021 counts it 0..12; non-zero keeps a hidden defender at normal speed
+	enum	LUT_Cavalry	body: type 3 attacks at /3 and defends at /2 in forest ("Forest: /3"); u019 gives it two thirds of the figures and a wider formation
+	enum	LAND_GATE_GRID_X	body: a player unit within one cell of (13, 9) has reached the gate ("reach the city gates")

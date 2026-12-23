@@ -1,0 +1,9 @@
+# The battle directory's rename map (src/battle/; the quality pass, 2026-11-13). Same format as shared.tsv.
+# kind	old	new	owner	evidence	confidence
+global	g_unkDebrisThrownCount	g_debrisThrownCount		incremented by BlastOverboard for every piece thrown, reset by audio/SceneSounds; nothing else reads it in src/ or the listings	thin
+global	g_unkBattleCoordX	g_unusedBattleX		written only (the simulator's start, -1 after setup, 16 every frame); no read in src/ or in the listings	sure
+global	g_unkBattleCoordY	g_unusedBattleY		written only (the simulator's start, 16 every frame); no read in src/ or in the listings	sure
+global	g_unkBattleCameraFlag	g_unusedBattleCamera		written only (50 by CreateBattleShipsAndDoBattle, 0 by the chase camera each frame); no read in src/ or in the listings	sure
+global	g_unkSwell	g_battleSwell		SafeGetAxisAlignedDistance(frame * 2.5 degrees, 5 degrees): the swell's amplitude this frame, an angle; the ship's roll and (by hull size) its pitch	likely
+global	g_unkBattleHandicap	g_bPersistentFoe		1 when the enemy flagship has SF_Persistent (CreateBattleShipsAndDoBattle); its gunners hit one step more often and the easy level's extra damage to it is off	likely
+field	splashSound	screamSound	BattleDebris	BlastOverboard plays script 45, S3D_ShipBattle_Scream, through it, for crewmen only; audio/SceneSounds moves it with SCRIPT_SCREAM	sure

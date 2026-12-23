@@ -1,0 +1,78 @@
+#symbol	rva	note
+?Open3DProvider@AudioDriver@@CAIXZ	12d4b0
+?Enumerate3DProviders@AudioDriver@@CAXXZ	12d5e0
+?SetSampleFile@AudioDriver@@CAHPAU_SAMPLE@@PBXI_N@Z	12d6d0	sample in EDX, file in ECX, size in EAX
+?SetStreamVolume@AudioDriver@@CAXPAU_STREAM@@M@Z	12d700	stream in ESI
+?SetSamplePosition3D@AudioDriver@@CAXPAU_SAMPLE@@VNiPoint3@@@Z	12d730
+?SetStreamPosition3D@AudioDriver@@CAXPAU_STREAM@@VNiPoint3@@@Z	12d750
+?SetSampleVelocity@AudioDriver@@CAXPAUh3DPOBJECT@@VNiPoint3@@@Z	12d780
+?SetStreamVelocity@AudioDriver@@CAXPAU_STREAM@@VNiPoint3@@@Z	12d7a0
+?SetSampleCone@AudioDriver@@CAXPAUh3DPOBJECT@@HHM@Z	12d7c0	sample in ECX
+?SetStreamCone@AudioDriver@@CAXPAU_STREAM@@HHM@Z	12d7e0	stream in ECX
+?SetSampleOrientation@AudioDriver@@CAXPAUh3DPOBJECT@@VNiPoint3@@1@Z	12d810
+?SetStreamOrientation@AudioDriver@@CAXPAU_STREAM@@VNiPoint3@@1@Z	12d840
+?Init@AudioDriver@@UAE_NHHH_N@Z	12d880	slot 0
+?Shutdown@AudioDriver@@UAE_N_N@Z	12d950	slot 1
+?GetDirectSound@AudioDriver@@UAEPAXPAPAX@Z	12d9a0	slot 3
+?Open@AudioDriver@@UAEHHPBXI_N@Z	12d9c0	slot 4
+?Close@AudioDriver@@UAEXHH@Z	12db30	slot 5
+?SetDistanceFactor@AudioDriver@@UAE_NM@Z	12dc10	slot 6 (not a function in the Ghidra project)
+?SetRolloffFactor@AudioDriver@@UAE_NM@Z	12dc30	slot 7
+?SetDopplerFactor@AudioDriver@@UAE_NM@Z	12dc50	slot 8
+?InitListener@AudioDriver@@UAE_NXZ	12dc70	slot 9
+?ShutdownListener@AudioDriver@@UAE_NXZ	12dc90	slot 10
+?SetListenerPosition@AudioDriver@@UAE_NMMM@Z	12dcb0	slot 11
+?SetListenerVelocity@AudioDriver@@UAE_NMMM@Z	12dce0	slot 12
+?SetListenerOrientation@AudioDriver@@UAE_NMMMMMM@Z	12dcf0	slot 13
+?Play@AudioDriver@@UAE_NHH@Z	12dd30	slot 14
+?Pause@AudioDriver@@UAE_NHH@Z	12de50	slot 15 (not a function in the Ghidra project)
+?SetPaused@AudioDriver@@UAE_NHH_N@Z	12df00	slot 16
+?Restart@AudioDriver@@UAE_NHH@Z	12dfd0	slot 17
+?ServiceStream@AudioDriver@@UAE_NHH@Z	12e080	slot 18
+?GetPlaybackRate@AudioDriver@@UAE_NHHPAH@Z	12e0d0	slot 19
+?SetPlaybackRate@AudioDriver@@UAE_NHHH@Z	12e1a0	slot 20
+?GetLoopCount@AudioDriver@@UAE_NHHPAH@Z	12e270	slot 21
+?SetLoopCount@AudioDriver@@UAE_NHHH@Z	12e340	slot 22
+?GetVolume@AudioDriver@@UAE_NHHPAM@Z	12e410	slot 23
+?SetVolume@AudioDriver@@UAE_NHHM_N@Z	12e4f0	slot 24
+?GetPan@AudioDriver@@UAE_NHHPAM@Z	12e600	slot 25
+?SetPan@AudioDriver@@UAE_NHHM_N@Z	12e690	slot 26
+?GetPosition@AudioDriver@@UAE_NHHPAI@Z	12e730	slot 27
+?SetPosition@AudioDriver@@UAE_NHHI@Z	12e800	slot 28
+?GetPosition3D@AudioDriver@@UAE_NHHPAVNiPoint3@@@Z	12e9d0	slot 29; slot 31 (GetVelocity) is the same folded stub (not a function in the Ghidra project)
+?SetPosition3D@AudioDriver@@UAE_NHHVNiPoint3@@@Z	12e8d0	slot 30
+?SetVelocity@AudioDriver@@UAE_NHHVNiPoint3@@@Z	12e9e0	slot 32
+?SetDistances@AudioDriver@@UAE_NHHMM@Z	12ea80	slot 34
+?GetCone@AudioDriver@@UAE_NHHPAH0PAM@Z	12eb10	slot 35
+?SetCone@AudioDriver@@UAE_NHHHHM@Z	12eb20	slot 36
+?GetDistances@AudioDriver@@UAE_NHHPAM0@Z	12ebb0	slot 33; slot 37 (GetOrientation) is the same folded stub
+?SetOrientation@AudioDriver@@UAE_NHHVNiPoint3@@0@Z	12ebc0	slot 38
+?CountVoices@AudioDriver@@UAE_NXZ	12ec90	slot 40 (not a function in the Ghidra project)
+?CreateSamples@AudioDriver@@UAE_NXZ	12ee80	slot 45
+?FreeSamples@AudioDriver@@UAE_NXZ	12ef10	slot 46
+?Create3DSamples@AudioDriver@@UAE_NXZ	12ef50	slot 47
+?Free3DSamples@AudioDriver@@UAE_NXZ	12efe0	slot 48
+?CreateStreams@AudioDriver@@UAE_NXZ	12f020	slot 49
+?FreeStreams@AudioDriver@@UAE_NXZ	12f060	slot 50
+?Create3DStreams@AudioDriver@@UAE_NXZ	12f070	slot 51
+?Free3DStreams@AudioDriver@@UAE_NXZ	12f0b0	slot 52
+?CreateVoices@AudioDriver@@UAE_NH@Z	12f0c0	slot 41
+?FreeVoices@AudioDriver@@UAE_NH@Z	12f120	slot 42
+?FindFreeSample@AudioDriver@@AAEHXZ	12f180	this in EDI
+?FindFreeSample3D@AudioDriver@@AAEHXZ	12f1e0	this in EDI
+?FindFreeStream@AudioDriver@@AAEHXZ	12f230
+?CloseStream@AudioDriver@@AAEXH@Z	12f260	index in EAX, this in EDI
+?FindFreeStream3D@AudioDriver@@AAEHXZ	12f290
+?CloseStream3D@AudioDriver@@AAEXH@Z	12f2c0	index in EAX, this in EDI
+?AllocVoice@AudioDriver@@UAEHH@Z	12f2f0	slot 43
+?FreeVoice@AudioDriver@@UAEXHH@Z	12f340	slot 44 (not a function in the Ghidra project)
+?MilesSampleEnd@AudioDriver@@CGXPAU_SAMPLE@@@Z	12f3a0	AILSAMPLECB
+?Miles3DSampleEnd@AudioDriver@@CGXPAUh3DPOBJECT@@@Z	12f3e0	AIL3DSAMPLECB
+?MilesStreamEnd@AudioDriver@@CGXPAU_STREAM@@@Z	12f420	AILSTREAMCB
+?Miles3DStreamEnd@AudioDriver@@CGXPAU_STREAM@@@Z	12f460	AILSTREAMCB
+?MilesAlloc@AudioDriver@@CGPAXI@Z	12f4a0	AILMEMALLOCCB
+?MilesFree@AudioDriver@@CGXPAX@Z	12f4c0	AILMEMFREECB
+?Reset@AudioDriver@@UAEXXZ	12f4e0	slot 39
+?Update@AudioDriverBase@@UAE_NM@Z	12f4f0	slot 2 of both vtables
+?Init@AudioDriverBase@@UAE_NHHH_N@Z	12f500	vtable 313150 slot 0
+?Shutdown@AudioDriverBase@@UAE_N_N@Z	12f570	vtable 313150 slot 1

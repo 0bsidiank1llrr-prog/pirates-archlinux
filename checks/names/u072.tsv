@@ -1,0 +1,55 @@
+#rva	kind	name	evidence	old name
+a2080	func	?PrepareMusic@@YAXHHHH@Z	body: track (EAX) streamed on 4c8288 (PlayStreamed2D, reportStart), track2 a music track on 4c8284 (QueueMusicTrack); the music waits for a21c0	FUN_004a2080
+a21c0	func	?StartPreparedMusic@@YAXXZ	body: posts AC_ResumeSoundB for both channels, waits up to 5 s for g_audioSystem.m_startPosition > 0, releases the first channel on -2 or timeout	FUN_004a21c0
+a22f0	func	?StopPreparedMusic@@YAX_N0M@Z	body: releases 4c8288, posts AC_StopAllMusic for the second channel (fade -1 -> 1 s)	FUN_004a22f0
+a24b0	func	?StartSailingSounds@@YAXXZ	body: PushScene(AS_Sailing), forgets the sailing handles, starts wind 0x61, surf 0x64, sea group 0, ship wind 0x19	FUN_004a24b0
+a29c0	func	?StopSailingSounds@@YAXXZ	body: releases the sailing handles, detaches the listener, PopScene(AS_Sailing)	FUN_004a29c0
+a2c20	func	?StopSeaAmbience@@YAXXZ	body: stops sound groups 2, 0, 1 and the storm, wind, surf, ship wind, landing party, 0x16 sounds	FUN_004a2c20
+a2d50	func	?UpdateSailingSounds@@YAXPAVSceneModel@@H@Z	body: listener at the model (or the landing party), storm, landing party, surf volume by GetSurfDistance, ship wind by speed, pirate hunter music	FUN_004a2d50
+a3790	func	?PlayRudderSound@@YAXHH@Z	body: scripts 0x12 / 0x13 when the rudder (ECX) leaves 0 or changes sign from previous (EAX)	UnkHandleTurnRateChange
+a39e0	func	?UpdateStormSounds@@YAXXZ	body: switch on g_flagshipStormLevel: storm sound 0x5e, sound group 2	FUN_004a39e0
+a3b20	func	?StartPirateHunterMusic@@YAXPAUShip@@@Z	body: stops 0x68, sound 0x1a at the ship (EAX), music 0x67	FUN_004a3b20
+a3c40	func	?PlayLandmarkSound@@YAXPAUShip@@HH@Z	body: five slots of (handle, x, y) at 4c78b4; sound 0x1d at (x, y) * 1000 within 5000 of the ship	FUN_004a3c40
+a3db0	func	?StartLandSounds@@YAX_N@Z	body: sound group 1, surf 0x64 -> 0x65, stops the ship wind	FUN_004a3db0
+a3f10	func	?StartSeaSounds@@YAX_N@Z	body: optional sound group 0 (flag in AL), stops group 1, surf 0x65 -> 0x64, ship wind 0x19	FUN_004a3f10
+a40a0	func	?StopFarLandmarkSounds@@YAXPAUShip@@@Z	body: releases the landmark slots more than 5000 from the ship (EBX)	FUN_004a40a0
+a4140	func	?StartSneakSounds@@YAXXZ	body: forgets the sneak handles, PushScene(AS_Town), the music cue table, music 0, sound group 6	FUN_004a4140
+a4340	func	?StopSneakSounds@@YAXXZ	body: stops and releases the sneak handles, stops the music and group 6, PopScene(AS_Town)	FUN_004a4340
+a44e0	func	?UpdateSneakSounds@@YAXPAVSceneModel@@HH@Z	body: guard steps every 5 s, sneak music, listener at the player's model (EAX)	FUN_004a44e0
+a46f0	func	?UpdateSneakMusic@@YAXXZ	body: g_sneakAlertMusic 0 / 1 / 2 -> music scripts 0 / 2 / 1, fade 5 s out of state 1	FUN_004a46f0
+a4880	func	?FloodGuardSteps@@YAXHHHH@Z	body: recursive flood over g_sneakMap street cells, depth-limited, least step count into 4c78f0	FUN_004a4880
+a4910	func	?MeasureGuardSteps@@YAXHHH@Z	body: clears 4c78f0 and 4c2330, floods from the player's cell, reads each guard's cell	FUN_004a4910
+a49c0	func	?AreGuardsNear@@YA_NXZ	body: 2 guards within 3 steps, 4 within 6 or 5 within 9	FUN_004a49c0
+4c821c	data	g_landAmbience	a3db0: the handle of sound group 1	DAT_008c821c
+4c8220	data	g_seaAmbience	a24b0: the handle of sound group 0; a2d50 sets its volume from the surf distance	DAT_008c8220
+4c8224	data	g_stormAmbience	a39e0: the handle of sound group 2 at storm level 3	DAT_008c8224
+4c8228	data	g_disembarkSound	a24b0 / a29c0: forgotten / released with the sailing sounds; u040 uses it	DAT_008c8228
+4c8230	data	g_rumbleSound	a29c0: StopSound2D script 0x69 over 0.25 s; u044 uses it	DAT_008c8230
+4c8238	data	g_surfSound	a24b0 / a3db0 / a3f10: script 0x64 at sea, 0x65 ashore; a2d50 sets its level	DAT_008c8238
+4c823c	data	g_unusedSailingSound3C	a24b0 / a29c0 only	DAT_008c823c
+4c8244	data	g_townAmbienceMusic	a24b0; u044 uses it	DAT_008c8244
+4c8248	data	g_stormSound	a39e0: script 0x5e	INT_008c8248
+4c8250	data	g_seagullSound	a24b0: script 0x1e at (-1, -1, -1)	DAT_008c8250
+4c8254	data	g_shipWakeSound	a24b0: script 0x19; a2d50 seeks it by the ship's speed and moves it ahead of the listener	DAT_008c8254
+4c8258	data	g_windInSailSound	a2d50: script 0x16 ahead of the listener while 4c81f4 is set	DAT_008c8258
+4c825c	data	g_landingPartySound	a2d50: script 0x18 at the landing party	INT_008c825c
+4c8260	data	g_unusedSailingSound60	a24b0 / a29c0 only	DAT_008c8260
+4c8264	data	g_rudderSound	a3790: scripts 0x12 / 0x13	DAT_008c8264
+4c826c	data	g_unusedSailingSound6C	a24b0 / a29c0 only	DAT_008c826c
+4c81fc	data	g_unkSailingSoundState	a24b0 sets -1; u044 compares it	INT_008c81fc
+4c8204	data	g_surfTimer	a2d50: ms, the surf is measured above 250	INT_008c8204
+4c8208	data	g_landingPartySoundState	a2d50: g_landingParty.field_A0[0] as last seen	INT_008c8208
+4c81f1	data	g_bLandSounds	a2d50: set while ashore, the landing party sound stopped when it clears	CHAR_00h_008c81f1
+4c81f2	data	g_bPirateHunterMusic	a2d50: set while FindActivePirateHunter finds one	CHAR_00h_008c81f2
+4c81f3	data	g_bSailsWereLuffing	a2d50: 4c81f4 as last seen	CHAR_00h_008c81f3
+4c81f4	data	g_bSailsLuffing	u040 sets it, a2d50 plays script 0x16 while it is set	CHAR_00h_008c81f4
+4c8214	data	g_stormSoundLevel	a39e0: g_flagshipStormLevel as last seen	DAT_008c8214
+3260b8	data	g_shipWakePitchRange	a2d50: 22000, times the ship's speed fraction, less 22000, is the wind sound's seek offset	INT_007260b8
+4c78b4	data	g_landmarkSounds	a3c40: 5 x {handle, x, y}, -1 free	DAT_008c78b4
+4c7898	data	g_unusedSneakSound	a4140 / a4340: forgotten, stopped and released with the sneak handles	DAT_008c7898
+4c78a0	data	g_sneakMusicTimer	a46f0: ms, the guards are counted again from 5000	INT_008c78a0
+4c78a4	data	g_sneakGuardTimer	a44e0: ms, the guard steps are measured again above 5000	INT_008c78a4
+4c78a8	data	g_sneakAmbience	a4140: the handle of sound group 6	DAT_008c78a8
+4c78f0	data	g_sneakGuardFlood	a4910: 48 x 48 bytes, 0xff not reached	DAT_008c78f0
+4c2330	data	g_sneakGuardSteps	a4910: 32 ints, -1 out of reach; a49c0 counts them	DAT_008c2330
+30bd54	data	s_sneakMusicCues	a4140: the table AC_SetMusicCues is posted with: {0, 55, 1}, {1, 56, 1}, {2, 57, 1}	DAT_0070bd54

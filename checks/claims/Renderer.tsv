@@ -1,0 +1,24 @@
+?OutputFAxisRemarksF@@YA_NHPBDZZ	ffa80	
+?GetTexture@GameTexturePalette@@UAEPAVNiTexture@@PBDPAV2@@Z	ffac0	was FUN_004ffac0
+?ListSourceTextures@@YAX_NPAI1@Z	ffbc0	was FUN_004ffbc0
+?GetNextSearchPath@GameSearchPath@@UAE_NPAD@Z	ffd80	was FUN_004ffd80
+?Get@Renderer@@SAPAV1@XZ	ffe50	was FUN_004ffe50; inline, out of line in the original only for 107fa0
+?DestroyRenderer@@YAHXZ	ffe70	was FUN_004ffe70
+?CreateBackgroundStream@@YAXXZ	fffb0	was FUN_004fffb0
+??_GGameSearchPath@@UAEPAXI@Z	100060	was FUN_00500060
+?CreateRenderer@@YAHPAVNiDX9Renderer@@HPAUHWND__@@HH_N@Z	100080	was FUN_00500080
+?GetD3DDevice@@YAPAUIDirect3DDevice9@@XZ	1002d0	was FUN_005002d0; inline, inlined at most of its uses
+?GetSupportedShaderVersions@@YAXPAI0@Z	1002f0	
+?AreShadersSupported@@YA_NXZ	100410	
+?CreateShaderLibrary@@YA_NPBDPAVNiRenderer@@HQAPAD_NPAPAVNiShaderLibrary@@@Z	100460	was FUN_00500460
+?LoadShaderLibrary@@YAHPBD00@Z	1004e0	was FUN_005004e0
+?LoadNif@@YAPAVNiNode@@PBD@Z	100600	was FUN_00500600
+?QueueBackgroundLoad@@YAIPAVSceneModelLoad@@@Z	1006e0	was FUN_005006e0
+?BackgroundLoadOnExit@GameStream@@UAEXXZ	100730	was FUN_00500730
+?PollBackgroundLoads@@YAIXZ	1007e0	was FUN_005007e0
+?LoadTexture@@YAPAVNiTexture@@PBDPAVFormatPrefs@1@@Z	100850	
+?SetBackgroundColor@@YAXVNiColor@@@Z	100920	was FUN_00500920
+?SetGamma@@YAXM@Z	100950	was FUN_00500950
+?ChooseDeviceDesc@@YA?AW4DeviceDesc@NiDX9Renderer@@XZ	1009f0	was FUN_005009f0
+?FreeLandscapeObjects@@YAXXZ	100c60	was FUN_00500c60
+?SetTrilinearFiltering@@YAX_N@Z	d05f0	was FUN_004d05f0 (u093); on in BL

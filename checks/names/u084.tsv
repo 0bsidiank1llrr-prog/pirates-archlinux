@@ -1,0 +1,58 @@
+bc450	func	?SetWarColours@SceneModel@@QAEX_N@Z	body: the "ship_playercolor_*" decal's file with "_war" appended or taken off; flag 4 / 8	FUN_004bc450
+bc5c0	func	?ApplyShipOptions@SceneModel@@QAEXI@Z	body: stores m_shipOptions; bit 0 picks "<decal>_copper.dds" or "ship_upgrade_empty.dds" as the detail map	FUN_004bc5c0
+bc7e0	func	?SetShipNation@SceneModel@@QAEXPBD_N1@Z	body: nation code -> SMF_FLAG_* flag, then flag / crew / playercolor / emblems / pennant textures	FUN_004bc7e0
+bc950	func	?SetFlagTexture@SceneModel@@QAEXPBDH@Z	u083's name; body inline in render/SceneModel.h	FUN_004bc950
+bc990	func	?SetCrewNation@SceneModel@@QAEXPBD@Z	body: SetNationTexture(root, "ship_crewman_*", code)	FUN_004bc990
+bc9c0	func	?SetHullNation@SceneModel@@QAEXPBD@Z	body: SetNationTexture(root, "ship_playercolor_*", code)	FUN_004bc9c0
+bc9f0	func	?SetPennantNation@SceneModel@@QAEXPBD@Z	body: SetNationTexture(root, "pennant_*", code)	FUN_004bc9f0
+bca20	func	?SetSailEmblems@SceneModel@@QAEXPBD@Z	body: SetDecalNationTexture on "ship_sail_emblem_lrg_*" and "_sml_*"	FUN_004bca20
+bcb20	func	?ShowRopes@SceneModel@@QAEX_N@Z	body: ShowRopeGeometry (bfce0, "ship_rope*") when +0x4d says the other state	FUN_004bcb20
+bcc10	func	?TurnSailsWithMainSail@SceneModel@@QAEXXZ	body: main sail dummy's Z Euler angle / 3 (/ 4 on sloop1.nif) to bfdd0 with the spread	FUN_004bcc10
+bcd00	func	?SetHullShader@SceneModel@@QAEX_N@Z	u083's name	FUN_004bcd00
+bcd30	func	?SetZRotation@SceneModel@@QAEXH@Z	u083's name	FUN_004bcd30
+bcd90	func	?DressPlayerModel@@YAXPAVSceneModel@@W4eRank@@W4eNation@@H@Z	earlier name	UnkSetUpPlayerNicelyDressedModel
+bd520	func	?DressPlayerInRags@@YAXPAVSceneModel@@H@Z	body: "Player_head_%s_rags.dds" on the prison models	FUN_004bd520
+bd600	func	?SetQuadColour@@YAXPAVSceneModel@@I@Z	body: c0480 with the colour four times on the root's first child	FUN_004bd600
+bd640	func	?SetQuadTexture@@YAXPAVSceneModel@@PAVNiTexture@@@Z	body: SetBaseTexture on the first child's texturing property	FUN_004bd640
+bd700	func	?SetModelLightDirection@@YAXPAVSceneModel@@VNiPoint3@@@Z	earlier name	FUN_004bd700
+bd7a0	func	?BlendShadowDirection@SceneModel@@QAEXM@Z	u083's name	FUN_004bd7a0
+bd880	func	?FindShadowCasters@SceneModel@@QAEXPAVNiAVObject@@@Z	u083's name	FUN_004bd880
+bd940	func	?AddShadows@SceneModel@@QAEXPAVNiAVObject@@@Z	body: new SceneModelShadow per NiGeometry under the object	FUN_004bd940
+bdaa0	func	?QueueShadows@SceneModel@@QAEXXZ	u083's name	FUN_004bdaa0
+bdb30	func	?RemoveShadow@SceneModel@@QAE_NPAVNiAVObject@@@Z	body: the shadow whose node is the argument, off the manager's queue and deleted	FUN_004bdb30
+bdbc0	func	?SetUpTrail@SceneModel@@QAEXPAVNiAVObject@@@Z	u083's name	FUN_004bdbc0
+bdc40	func	?RemoveTrail@SceneModel@@QAE_NPAVNiAVObject@@@Z	body: trail with that end node: off g_pUnkNodeList, deleted	FUN_004bdc40
+bdca0	func	?Load@SceneModel@@QAEXPBDIPAVNiNode@@HHHHIHHHH@Z	u083's name	FUN_004bdca0
+bdd90	func	?SetLowDetailModel@SceneModel@@QAE_NPBD@Z	body: m_pLowDetail = new SceneModel(path, 0, m_pParent, ...)	FUN_004bdd90
+bde20	func	?LoadText@SceneModel@@QAE_NPBDI@Z	body: CreateFontText of the path under a new NiNode	FUN_004bde20
+bdf20	func	?OnBackgroundLoaded@SceneModel@@SAXPAVSceneModelLoad@@@Z	body: SceneModelLoad::m_pfnLoaded set by bdfc0	FUN_004bdf20
+bdfc0	func	?LoadNifFile@SceneModel@@QAE_NPBD@Z	body: a SceneModelLoad queued, or LoadNif	FUN_004bdfc0
+be0c0	func	?LoadKfmFile@SceneModel@@QAE_NPBD@Z	body: NiKFMTool::StreamFile, then bdfc0 on its model path	FUN_004be0c0
+be140	func	?LoadAnimations@@YAXPAVSceneModel@@IZZ	body: count, then that many event codes on the stack (or all of the .kfm)	FUN_004be140
+be3f0	func	?LoadQuad@SceneModel@@QAE_NPBDHHHHIEHHHH@Z	body: one NiTriStrips quad with texturing, vertex colour and alpha properties	FUN_004be3f0
+c30a0	func	?RemoveShadow@FShadowManager@@QAEXPAUSceneModelShadow@@@Z	body: remove by value from the owner's NiTArray at +0x20 (g_pShadowManager's queue)	FUN_004c30a0
+bf440	func	?MatchName@@YA_NPBD0@Z	body (u085): '*' wildcard compare of the file part, any case	FUN_004bf440
+bf530	func	?FindBaseTextureProperty@@YAPAVNiTexturingProperty@@PAVNiAVObject@@PBD@Z	earlier name	FUN_004bf530
+bf5e0	func	?FindDecalTextureProperty@@YAPAVNiTexturingProperty@@PAVNiAVObject@@PBD@Z	earlier name	FUN_004bf5e0
+bf690	func	?FindObject@@YAPAVNiAVObject@@PAV1@PBD1@Z	body (u085): name pattern, then base texture pattern	FUN_004bf690
+bf760	func	?ReplaceTexture@@YAXPAVNiAVObject@@PBD11@Z	body (u085): base map and shader map 2 textures matching old become new	FUN_004bf760
+bf8c0	func	?SetPennantRotation@@YAXPAVNiAVObject@@ABVNiMatrix3@@@Z	body (u085): copies the rotation into each "Dummy_pennant"	FUN_004bf8c0
+bf940	func	?SetFlagPivotRotation@@YAXPAVNiAVObject@@ABVNiMatrix3@@@Z	body (u085): copies the rotation into each "bone_flag_*_pivot"	FUN_004bf940
+bf9c0	func	?SetFlagNodeTexture@@YAXPAVNiAVObject@@PBDH@Z	body (u085): "flag_*" property; called by SetFlagTexture	FUN_004bf9c0
+bfaf0	func	?SetNationTexture@@YAXPAVNiAVObject@@PBD1@Z	callers: pattern in EAX, root in ECX, code on the stack	FUN_004bfaf0
+bfbf0	func	?SetDecalNationTexture@@YAXPAVNiAVObject@@PBD1@Z	callers: the decal-map version (bf5e0) of bfaf0	FUN_004bfbf0
+bfce0	func	?ShowRopeGeometry@@YAXPAVNiAVObject@@_N@Z	body (u085): app-culled flag of "ship_rope*" textured geometry	FUN_004bfce0
+10d070	func	??0SceneModelShadow@@QAE@PAVNiAVObject@@@Z	bd940: new (0x68), node pushed, this in ESI	FUN_0050d070
+10ee00	func	??0SwordTrail@@QAE@PAVNiAVObject@@0PBD@Z	bdbc0: new (0x60), top in EAX, bottom in ECX, texture pushed	FUN_0050ee00
+10a350	func	??1FFontText@@QAE@XZ	bde20: called on the text before operator delete	FUN_0050a350
+1dbd70	func	?GetName@NiExtraData@@QBEPBDXZ	bd880: on the NiStringExtraData (identical-code folded with u095's GetImplementation)	FUN_005dbd70
+327890	data	?m_RTTI@NiStringExtraData@@2VNiRTTI@@B	bd880: DynamicCast of the "UserPropBuffer" extra data	NiStringExtraData_RTTI
+f5720	func	?SetAt@?$NiTArray@PAUSceneModelShadow@@@@QAEXIABQAUSceneModelShadow@@@Z	NiTArray<T*>::SetAt, one copy for pointer arrays	struct2_4FBA30
+f5670	func	?SetSize@?$NiTArray@PAUSceneModelShadow@@@@QAEXI@Z	NiTArray<T*>::SetSize, one copy for pointer arrays	struct2_resize
+100b50	func	?Remove@?$NiTPointerListBase@V?$NiTPointerAllocator@I@@PAVSceneModelLoad@@@@QAEPAVSceneModelLoad@@ABQAV2@@Z	SceneModel::Unload's out-of-line NiTPointerList template	FUN_00500b50
+3272a8	data	?g_headAgeNames@@3PAPBDA	bd520: "Player_head_%s[_rags].dds" by aging	PTR_DAT_007272a8
+3272b4	data	?g_rankOutfitNames@@3PAPBDA	bcd90: "PC_%s_%c.dds" by rank	RankNames
+4cabfc	data	?g_sceneModelLoadCount@@3JA	bdfc0: InterlockedIncrement in SceneModelLoad's inline constructor	LONG_008cabfc
+40	field	SceneModel::m_hullDamage	bcac0: damage / 20 compared and stored; Reset -1	m_unk40
+44	field	SceneModel::m_sailDamage	bca60: damage / 6 * 6 compared and stored; Reset 0	m_unk44
+4d	field	SceneModel::m_bRopesHidden	bcb20: !show stored before ShowRopeGeometry	m_bUnk4d

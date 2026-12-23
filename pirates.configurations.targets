@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug compiler and linker settings (pirates.configurations.props has the rest). Imported after the project's own
+  item definitions, so these win over its release settings; the CRT stays the project's choice (static or DLL), only
+  in its debug flavour.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemDefinitionGroup Condition="'$(PiratesDebug)'=='true'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <InlineFunctionExpansion>Default</InlineFunctionExpansion>
+      <IntrinsicFunctions>false</IntrinsicFunctions>
+      <OmitFramePointers>false</OmitFramePointers>
+      <WholeProgramOptimization>false</WholeProgramOptimization>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <RuntimeLibrary Condition="'%(RuntimeLibrary)'=='MultiThreaded'">MultiThreadedDebug</RuntimeLibrary>
+      <RuntimeLibrary Condition="'%(RuntimeLibrary)'=='MultiThreadedDLL'">MultiThreadedDebugDLL</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <OptimizeReferences>false</OptimizeReferences>
+      <EnableCOMDATFolding>false</EnableCOMDATFolding>
+      <LinkTimeCodeGeneration>Default</LinkTimeCodeGeneration>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <Target Name="PiratesCheckConfiguration" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(Configuration)'!='Debug' And '$(Configuration)'!='Release'"
+           Text="Unknown configuration '$(Configuration)': use Debug or Release." />
+    <Error Condition="'$(PiratesMatching)'=='true' And ('$(PiratesDebug)'=='true' Or '$(Platform)'!='Win32')"
+           Text="PiratesMatching builds the original x86 exe with its flags: use Release|Win32." />
+  </Target>
+</Project>

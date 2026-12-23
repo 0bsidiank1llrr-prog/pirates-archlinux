@@ -1,0 +1,39 @@
+#rva	kind	name	evidence	old name
+127e0	func	DrawHudTextLeft	body: DrawHudText with flags 1, the logbook's left-aligned text; mirror of DrawHudTextRight (u024)	FUN_004127e0
+12840	func	SetCameraNearFar	body: compares near/far with the camera's view frustum (+0x128, 7 dwords) and only then calls FUN_004ff590 + FUN_004ad820; callers pass (1.0, 100000.0) etc.	FUN_00412840
+128a0	func	DrawHudModelSized	body: DrawHudModelAt with scale = size * 100 / fullSize; caller Duel	FUN_004128a0
+12900	func	DrawHudModelAt	body: DrawHudModel at (left + width * scale / 200, top + height * scale / 200), the model's corner given; 7 callers in different screens (keypad, duel, HUD)	kKeypadIcon
+12970	func	?Close@TextFileStream@@UAEHXZ	vtable 2f5814 slot 3: frees the two text strings, then the asset stream's Close (f4de0)	FUN_00412970
+129c0	func	string_concatCS	body: String(lhs) + rhs's characters, copied into the result; String operator+(const char*, const String&)	FUN_004129c0
+12a60	func	string_concatSC	body: copy of lhs + strlen'd rhs, copied into the result; String operator+(const String&, const char*)	FUN_00412a60
+12b40	func	??1TextFileStream@@UAE@XZ	stores vtable 2f5814, frees +0x38 then +0x34, then the asset stream's and the file stream's destructors	FUN_00412b40
+12bc0	func	??_GTextFileStream@@UAEPAXI@Z	vtable 2f5814 slot 0; not in the unit's function list
+12be0	func	?OpenWide@AssetStream@@UAEHPBGW4eFileMode@@W4eFileFlags@@H@Z	vtables 2f583c/2f5814 slot 1: narrows the path (string_setWide) and calls slot 2, Open	FUN_00412be0
+12c50	func	?GetLength@TextFileStream@@UAEKXZ	vtable 2f5814 slot 4 (FileStream::GetLength): in FM_Read the held text's length, else (entry or file length - start) / character size	FUN_00412c50
+12c90	func	string_delete2	body: identical to string_delete (String::Free), object in esi	FUN_00412c90
+12cb0	func	string_initC	body: sets g_emptyStr then copies a C string; String(const char*)	FUN_00412cb0
+12d10	func	??1AssetStream@@UAE@XZ	stores vtable 2f583c, calls f4de0 (Close), then the file stream's destructor	FUN_00412d10
+12d50	func	??_GAssetStream@@UAEPAXI@Z	vtable 2f583c slot 0	FUN_00412d50
+12da0	func	??1WaitCursor@@QAE@XZ	body: SetCursor(saved cursor); caller Duel pairs it with 12db0	FUN_00412da0
+12db0	func	??0WaitCursor@@QAE@XZ	body: saves GetCursor, sets g_hWaitCursor or LoadCursorA(NULL, IDC_WAIT)	FUN_00412db0
+12f70	func	Sign	body: 1, 0 or -1	FUN_00412f70
+12fe0	func	string_init	body: *this = g_emptyStr; String()	FUN_00412fe0
+12ff0	func	??1FileStream@@UAE@XZ	inline in core/FileStream.h; emitted here	stream_dtor
+13020	func	??_GFileStream@@UAEPAXI@Z	vtable 2f5864 slot 0	FUN_00413020
+13070	func	?IsOpen@FileStream@@UAE_NXZ	vtable 2f5864 slot 6; inline in core/FileStream.h	FUN_00413070
+131d0	func	GetShipLaunchDirection	body: the most open of the 8 directions around the city on g_landCountMap; caller InitializeGameData stores it as City.shipLaunchDirection	UnkGetDirection1
+14d00	func	SpawnTradeShip	body: CreateEmptyShip at the city, then the best price difference per good over 44 ports, less traders already bound there, over distance; type from g_traderShipTypes	FUN_00414d00
+f4de0	func	?Close@AssetStream@@UAEHXZ	vtable 2f583c slot 3; called by 12970, 12b40, 12d10 (u109 owns it)	FUN_004f4de0
+4cacd8	data	g_hWaitCursor	name proposed by u000; read by WaitCursor	g_hInstance
+322988	data	g_traderShipTypes	body: SpawnTradeShip reads the low word of entry (good - 2) * 8 + nation * 2 + atWar; 32 ints, ends where g_treasureShipCity starts	DAT_00722988
+3b10a0	data	g_landCountMap	corpus name; declared locally as in GameState.cpp and SaveGame.cpp	g_landCountMap
+3252d0	data	g_nationWarshipTypes	corpus name; [6][5] signed char as CityQueries.cpp declares it	g_nationWarshipTypes
+	type	AssetStream	vtable 2f583c: FileStream with an archive and an entry (+0x28, +0x2c); f4c70 sets them when the file is found in an archive
+	type	TextFileStream	vtable 2f5814: AssetStream holding the whole text (+0x34 narrow, +0x38 wide, +0x30 which); users LoadShipNames, LoadCityNames, LoadPirateNames
+	type	ArchiveEntry	guess: f4c70's archive entry; +0x18 read as the file length by 12c50
+	type	HudModel	guess: DrawHudModel's model; +0x34/+0x38 read as width and height at scale 100
+	type	WaitCursor	body: 12db0/12da0 pair around Duel
+	enum	eDirection	guess: DIR_S = 4 from the database; others by heading = dir << 29 clockwise from north
+	field	AssetStream.m_pArchive	guess: f4b20 passes &this->m_pArchive to FUN_004f5480 and opens loose when it stays NULL
+	field	TextFileStream.m_bWide	body: 12c50 picks the wide text and halves the byte count when set
+	field	TextFileStream.m_textStart	guess: subtracted from the byte length in 12c50 (a byte-order mark?)

@@ -1,0 +1,13 @@
+#symbol	rva	note
+?ReleaseSeaLife@@YAXXZ	96370	u067, was FUN_00496370; g_seaLife's atexit destructor (2bed40) jumps here too
+?Remove@SeaLifeList@@QAEXPAVSeaCreature@@@Z	963a0	u067, was FUN_004963a0
+?UpdateSeaLife@@YAXPAH@Z	96410	u067, was FUN_00496410
+??0SeaDolphin@@QAE@XZ	96650	u067, was FUN_00496650
+??_GSeaDolphin@@UAEPAXI@Z	96720	u067, was FUN_00496720
+?Start@SeaDolphin@@UAEXXZ	96770	u067, was FUN_00496770
+?Update@SeaDolphin@@UAEXXZ	96820	u067, was FUN_00496820
+??0SeaGull@@QAE@XZ	97430	u067, was FUN_00497430
+??_GSeaGull@@UAEPAXI@Z	974c0	u067, was FUN_004974c0
+?Start@SeaGull@@UAEXXZ	97510	u067, was FUN_00497510
+?Update@SeaGull@@UAEXXZ	975a0	u067, was FUN_004975a0
+??_GSeaCreature@@UAEPAXI@Z	97cd0	u067, not in the corpus (Ghidra missed it; vtable 30ab18 slot 0)

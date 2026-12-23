@@ -1,0 +1,31 @@
+#symbol	rva	note
+?CreateCell@FadingShaderRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	edac0	was FUN_004edac0 (vtable 30fe58)
+??_GFadingShaderCell@@UAEPAXI@Z	edb20	was FUN_004edb20 (vtable 30fdd4 slot 0)
+?CreateCell@FadingFixedFunctionRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	edb50	was FUN_004edb50 (vtable 30fe90)
+??_GFadingFixedFunctionCell@@UAEPAXI@Z	edbe0	was FUN_004edbe0 (vtable 30fd80 slot 0)
+?FillPool@CanopyPool@@QAEHI@Z	ee100	was FUN_004ee100
+??0CanopyPool@@QAE@V?$NiPointer@VNiAVObject@@@@I@Z	ee1c0	was FUN_004ee1c0
+?GetShaderRenderMode@@YAPAVLandscapeRenderMode@@XZ	ee3c0	was QPlatformIntegration::clipboard (a wrong library match)
+?CreateCell@ShaderRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	ee3f0	was FUN_004ee3f0 (vtable 30fd44)
+?GetFixedFunctionRenderMode@@YAPAVLandscapeRenderMode@@XZ	ee430	was FUN_004ee430
+?CreateCell@FixedFunctionRenderMode@@UAEPAVFLandscapeCell@@PAVFLandscape@@IIII@Z	ee460	was FUN_004ee460 (vtable 30fdd0)
+?AddQuad@FadingFixedFunctionCell@@UAEXHHGGGGPBI@Z	ee650	was FUN_004ee650 (vtable 30fd80 slot 14)
+?BuildLayers@FadingShaderCell@@UAEXAAV?$NiTArray@PAM@@AAV?$NiTMap@EG@@@Z	ee9c0	was FUN_004ee9c0 (vtable 30fdd4 slot 13)
+?CreateTerrainShaders@@YAXXZ	eee00	was FUN_004eee00
+?DeleteTerrainShaders@@YAXXZ	eeff0	was FUN_004eeff0
+?UpdateSandColorConstants@@YAXXZ	ef080	was FUN_004ef080
+?PackFloat3ToUByte4@@YAIAAUPackingParameters@@@Z	ef100	was FUN_004ef100 (engine change 8)
+?PackFloat1ToUByte4@@YAIAAUPackingParameters@@@Z	ef750	was FUN_004ef750
+?PackFloat2ToUByte4@@YAIAAUPackingParameters@@@Z	ef850	was FUN_004ef850
+?PackFloat4ToUByte4@@YAIAAUPackingParameters@@@Z	ef9d0	was FUN_004ef9d0
+?GetName@TerrainShaderChoiceUC@@UAEPBDI@Z	efc50	was FUN_004efc50 (vtable 310328 slot 6)
+?GetIndex@TerrainShaderChoiceUC@@UAEEEE@Z	efca0	was FUN_004efca0 (vtable 310328 slot 5)
+?OnGeometryCreated@FadingShaderCell@@UAEXPAVNiGeometry@@@Z	efcc0	was FUN_004efcc0 (vtable 30fdd4 slot 14)
+?CreateGeometry@FadingShaderCell@@UAEPAVNiGeometry@@I@Z	efcf0	was FUN_004efcf0 (vtable 30fdd4 slot 9)
+?Attach@TerrainShaderChoice@@UAE_NPAVNiGeometry@@I@Z	f0130	was FUN_004f0130 (vtable 310344 slot 0)
+?AttachAll@TerrainShaderChoice@@UAE_NPAVNiAVObject@@I@Z	f0160	was FUN_004f0160 (slot 1)
+?Detach@TerrainShaderChoice@@UAE_NPAVNiGeometry@@I@Z	f0190	was FUN_004f0190 (slot 2)
+?DetachAllLayers@TerrainShaderChoice@@UAE_NPAVNiAVObject@@I@Z	f01c0	was FUN_004f01c0 (slot 4)
+?GetIndex@TerrainShaderChoice@@UAEEEE@Z	f01f0	was FUN_004f01f0 (slot 5)
+?GetName@TerrainShaderChoice@@UAEPBDI@Z	f0210	was FUN_004f0210 (slot 6)
+??0TerrainShaderChoiceUC@@QAE@H@Z	f0230	was FUN_004f0230

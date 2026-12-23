@@ -1,0 +1,3 @@
+?SneakAroundTown@@YAHHW4eNation@@HH@Z	8c160	read against asm
+?SetUpSneakScene@@YAXXZ	914e0	gap sweep: was BeginSneakScene (u065's range)
+?TearDownSneakScene@@YAXXZ	915a0	gap sweep: was EndSneakScene (u065's range)

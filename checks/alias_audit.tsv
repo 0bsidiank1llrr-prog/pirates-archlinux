@@ -1,0 +1,13 @@
+# Overlaps tools/modern/audit_aliases.py finds between our data symbols (one inside or at another's address in the
+# gog image, with the original's 32-bit sizes) that were checked and are kept. Anything else it finds is a live
+# alias: one original variable under two names in our source, each name used by different functions.
+# name	name (either order; * patterns)	verdict	reason
+g_duelStagePlacements	g_duelMoveAnims	read-only-copy	g_duelMoveAnims has 11 rows ([DUEL_MOVE_FIGHT_OVER]); the original's 10-row table is followed by g_duelStagePlacements, whose [0] {0, 0, 0, -90} Duel reads as row 10. Ours copies those bytes; nothing writes either (globals_audit.tsv)
+s_merchantModelFormat	s_crewModelPaths	read-only-copy	town/TownScene's "merchant_%c.kfm" is s_crewModelPaths[CREW_MODEL_MERCHANT] in the original (BeginLeaderScene inlines CreateCrewModel's lookup); both const and equal
+s_bLeaderScenePirate*	g_bCrewModelHasPirateNation	read-only-copy	[CREW_MODEL_MAYOR] false and [CREW_MODEL_MERCHANT] true, inlined into BeginLeaderScene; nothing writes the table or the copies (globals_audit.tsv)
+g_duelStagePlacement	g_duelNumberText	longer	g_duelNumberText is char[20] where the original has 12 bytes (_itoa writes at most 12); g_duelStagePlacement and the two after it are separate variables in both
+g_bDuel*	g_duelNumberText	longer	as g_duelStagePlacement
+s_soundFileName	g_soundFilePath	longer	g_soundFilePath is char[MAX_PATH] where the original has 256 bytes before s_soundFileName; kept longer for deep install paths (globals_audit.tsv)
+s_pLeaderScene*	s_plunderModels	shared-storage	the original's leader and plunder scenes keep their models in the same seven slots; the two scenes never run at once and each frees what it made, and no function of one reads a slot the other wrote (the image's users: 85380 / 862a0 / 867b0 plunder, 86990 / 87200 / 874e0 / 87850 leader)
+s_spLeaderSceneBackdrop	s_spPlunderBackdropTexture	shared-storage	as s_plunderModels: each scene loads and frees its own backdrop
+*	g_battleButtonModels	dead-branch	in the original 4d1058 is one array of 68 models (static initialiser 2ba4d0) that the game names in parts (g_menuBulletDownModel at [4] .. g_hullDamageIcons at [24]); DrawBattleButtons indexes it by button id, but the only button is the compass (7), drawn by its own branch, so ours never reads the 28 slots

@@ -1,0 +1,104 @@
+#symbol	rva	verdict	sim	ins	calls	consts	globals	note
+??0?$BasicString@D@@QAE@ABV0@@Z		unclaimed						
+??0?$BasicString@D@@QAE@XZ		unclaimed						
+??0?$NiTArray@H@@QAE@II@Z		unclaimed						
+??0?$NiTArray@PAUIniGroup@@@@QAE@II@Z		unclaimed						
+??0?$NiTArray@PAUTextVariable@@@@QAE@II@Z		unclaimed						
+??0?$NiTArray@PAV?$BasicString@D@@@@QAE@II@Z		unclaimed						
+??0?$NiTArray@V?$BasicString@D@@@@QAE@II@Z		unclaimed						
+??0IniFile@@QAE@XZ		unclaimed						
+??0PiratesTextFormatter@@QAE@XZ		unclaimed						
+??0TextFormatter@@QAE@XZ	f5780	match	0.562	82/71				
+??0TextVariable@@QAE@XZ		unclaimed						
+??1?$BasicString@D@@QAE@XZ		unclaimed						
+??1?$NiTArray@H@@UAE@XZ		unclaimed						
+??1?$NiTArray@PAUIniGroup@@@@UAE@XZ		unclaimed						
+??1?$NiTArray@PAUTextVariable@@@@UAE@XZ		unclaimed						
+??1?$NiTArray@PAV?$BasicString@D@@@@UAE@XZ		unclaimed						
+??1PiratesTextFormatter@@QAE@XZ		unclaimed						
+??1TextFormatter@@QAE@XZ	ce670	match	0.950	41/39				
+??1TextVariable@@QAE@XZ		unclaimed						
+??4?$BasicString@D@@QAEAAV0@ABV0@@Z		unclaimed						
+??4?$BasicString@D@@QAEAAV0@PBD@Z		unclaimed						
+??_E?$BasicString@D@@QAEPAXI@Z		unclaimed						
+??_G?$BasicString@D@@QAEPAXI@Z		unclaimed						
+??_G?$NiTArray@H@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAUIniGroup@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAUTextVariable@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@PAV?$BasicString@D@@@@UAEPAXI@Z		unclaimed						
+??_G?$NiTArray@V?$BasicString@D@@@@UAEPAXI@Z		unclaimed						
+??_GStringTable@@QAEPAXI@Z		unclaimed						
+??_GTextVariable@@QAEPAXI@Z		unclaimed						
+??_H@YGXPAXIHP6EPAX0@Z@Z		unclaimed						
+??_I@YGXPAXIHP6EX0@Z@Z		unclaimed						
+?Add@?$NiTArray@H@@QAEIABH@Z		unclaimed						
+?Add@?$NiTArray@PAUTextVariable@@@@QAEIABQAUTextVariable@@@Z		unclaimed						
+?Add@?$NiTArray@PAV?$BasicString@D@@@@QAEIABQAV?$BasicString@D@@@Z		unclaimed						
+?Add@?$NiTArray@V?$BasicString@D@@@@QAEIABV?$BasicString@D@@@Z		unclaimed						
+?AddFirstEmpty@?$NiTArray@PAV?$BasicString@D@@@@QAEIABQAV?$BasicString@D@@@Z		unclaimed						
+?Append@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?AppendChar@?$BasicString@D@@QAEAAV1@D@Z		unclaimed						
+?AppendText@TextFormatter@@QAAPADPBDZZ	f60b0	match	0.571	8/6				
+?Assign@?$BasicString@D@@QAEXPBDH@Z		unclaimed						
+?Capacity@?$BasicString@D@@QBEHXZ		unclaimed						
+?Clear@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearOutOfLine@?$BasicString@D@@QAEXXZ		unclaimed						
+?ClearVariables@TextFormatter@@QAEXXZ	f7630	match	0.460	71/68		~-0x0		
+?CompareVariableNamesDescending@@YAHPBX0@Z	f8060	identical	1.000	35/35				
+?EmptyChars@?$BasicString@D@@SAPADXZ		unclaimed						
+?ExpandTokens@TextFormatter@@QAEXPAPAV?$BasicString@D@@0PAD@Z	f61a0	open	0.163	545/1053	-struct2_4F90B0 +FUN_00476050 +FUN_004c2f00 +NamePlaceholderSuffix	~-0x10 ~+0x5	~-g_emptysStr+4	
+?Find@?$BasicString@D@@QBEHDH@Z		unclaimed						
+?FindVariable@TextFormatter@@QAEHPBD@Z	f6040	match	0.613	40/35				
+?FormatV@TextFormatter@@QAEPADPBDPAD_N@Z	f60d0	match	0.541	88/82		~-0x8 ~+0xc		
+?GetAt@?$NiTArray@PAUIniGroup@@@@QBEABQAUIniGroup@@I@Z		unclaimed						
+?GetAt@?$NiTArray@PAUIniKey@@@@QBEABQAUIniKey@@I@Z		unclaimed						
+?GetAt@?$NiTArray@PAUTextVariable@@@@QBEABQAUTextVariable@@I@Z		unclaimed						
+?GetBase@?$NiTArray@H@@QAEPAHXZ		unclaimed						
+?GetBase@?$NiTArray@PAUTextVariable@@@@QAEPAPAUTextVariable@@XZ		unclaimed						
+?GetBase@?$NiTArray@V?$BasicString@D@@@@QAEPAV?$BasicString@D@@XZ		unclaimed						
+?GetEffectiveSize@?$NiTArray@PAUTextVariable@@@@QBEIXZ		unclaimed						
+?GetLanguageCode@PiratesTextFormatter@@UAE?AV?$BasicString@D@@XZ	ce080	match	0.500	85/87				
+?GetLanguageCode@TextFormatter@@UAE?AV?$BasicString@D@@XZ	f5ef0	match	0.612	66/68				
+?GetSize@?$NiTArray@H@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAUIniGroup@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAUIniKey@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAUTextVariable@@@@QBEIXZ		unclaimed						
+?GetSize@?$NiTArray@PAV?$BasicString@D@@@@QBEIXZ		unclaimed						
+?GetStringTableName@PiratesTextFormatter@@UAEXHPAV?$BasicString@D@@@Z	ce640	identical	1.000	14/14				
+?GetStringTableName@TextFormatter@@UAEXHPAV?$BasicString@D@@@Z	f5db0	match	0.509	74/87				
+?HasStringTable@TextFormatter@@QAE_NH@Z	f5fe0	match	0.697	33/33				
+?Header@?$BasicString@D@@QBEPAUstring@@XZ		unclaimed						
+?IsAlnumChar@@YA_NH@Z		unclaimed						
+?Length@?$BasicString@D@@QBEHXZ		unclaimed						
+?LoadTokens@TextFormatter@@QAE_NPBD@Z	f5870	inlined	0.311	277/270	+struct2_4FBA30 +string_delete	~-0x0		
+?OnTextFormatted@PiratesTextFormatter@@UAEXPAV?$BasicString@D@@@Z	ce3d0	inlined+	0.558	162/182	-memmove +FUN_004f1d50	~-0x14 ~+0xb ~+0x15		via FUN_004f1d50: memmove; ins 162/182, expected +49
+?OnTextFormatted@TextFormatter@@UAEXPAV?$BasicString@D@@@Z		unclaimed						
+?ParseNameRecord@@YAXPBV?$BasicString@D@@PAUNameRecord@@@Z	ce190	open	0.370	176/192	-string_clear -string_setLength -memmove			unexplained: -memmove -string_setLength
+?RemoveAll@?$NiTArray@H@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTArray@PAUTextVariable@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTArray@PAV?$BasicString@D@@@@QAEXXZ		unclaimed						
+?RemoveAll@?$NiTArray@V?$BasicString@D@@@@QAEXXZ		unclaimed						
+?RemoveAt@?$NiTArray@PAUTextVariable@@@@QAEPAUTextVariable@@I@Z		unclaimed						
+?RemoveAt@?$NiTArray@PAV?$BasicString@D@@@@QAEPAV?$BasicString@D@@I@Z		unclaimed						
+?Reset@TextFormatter@@QAEXXZ	f74e0	match	0.646	132/131				
+?ResolvePlaceholders@TextFormatter@@QAEXPAPAV?$BasicString@D@@0@Z	f6fa0	open	0.226	416/442	-string_delete +PlaceholderSuffixLength	+0xfffffff9 +0xfffffffa ~-0xc ~-0xd ~-0xf		unexplained: +PlaceholderSuffixLength +0xfffffff9 +0xfffffffa
+?ReverseFind@?$BasicString@D@@QBEHDH@Z		unclaimed						
+?SelectDefaultLanguage@PiratesTextFormatter@@UAEX_N@Z	ce5c0	match	0.605	46/40		~-0x0		
+?SelectDefaultLanguage@TextFormatter@@UAEX_N@Z	f5bd0	open	0.566	83/83		+0x400 +0xfc00		
+?SetAt@?$NiTArray@H@@QAEXIABH@Z		unclaimed						
+?SetAt@?$NiTArray@PAUTextVariable@@@@QAEXIABQAUTextVariable@@@Z		unclaimed						
+?SetAt@?$NiTArray@PAV?$BasicString@D@@@@QAEXIABQAV?$BasicString@D@@@Z		unclaimed						
+?SetAt@?$NiTArray@V?$BasicString@D@@@@QAEXIABV?$BasicString@D@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@H@@QAEIIABH@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAUTextVariable@@@@QAEIIABQAUTextVariable@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@PAV?$BasicString@D@@@@QAEIIABQAV?$BasicString@D@@@Z		unclaimed						
+?SetAtGrow@?$NiTArray@V?$BasicString@D@@@@QAEIIABV?$BasicString@D@@@Z		unclaimed						
+?SetLanguage@TextFormatter@@QAEXH_N@Z	f5ce0	match	0.552	76/69		~-0x4 ~+0x8		
+?SetSize@?$NiTArray@H@@QAEXI@Z		unclaimed						
+?SetSize@?$NiTArray@PAUTextVariable@@@@QAEXI@Z		unclaimed						
+?SetSize@?$NiTArray@PAV?$BasicString@D@@@@QAEXI@Z		unclaimed						
+?SetSize@?$NiTArray@V?$BasicString@D@@@@QAEXI@Z		unclaimed						
+?SetText@TextFormatter@@QAAPADPBDZZ	f6090	match	0.571	8/6				
+?TextLength@?$BasicString@D@@SAHPBD@Z		unclaimed						
+?TextVariable_AddValue@@YAXPAUTextVariable@@PBV?$BasicString@D@@@Z	f80b0	match	0.767	38/35		~-0x4		
+?Translate@TextFormatter@@QAEXPAPAV?$BasicString@D@@0@Z	f6f40	inlined+	0.214	75/37	-string_setS +string_clear +string_setLength +memmove	~+0x0 ~+0x8		ours inlines string_setS: string_clear, string_setLength, memmove; ins 75/37, expected -36

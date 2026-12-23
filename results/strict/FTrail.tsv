@@ -1,0 +1,13 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+??0FTrail@@QAE@PAVNiAVObject@@0PBD@Z	10ee00	open	small			low	0 52/59 (comparedx19,pushedx2,storedx31 | comparedx23,pushedx3,storedx33); -28(pushedx2): via FUN_004aad20
+??0TrailList@@QAE@XZ	113f40	match	vtable	?$NiTArray@PAVFTrail@@	PTR_FUN_00711994	low	without a name on one side: cannot be compared (give the vtable a name in checks/names)
+?AddSegment@FTrail@@QAEXHABVNiPoint3@@0PAV2@PAVNiColorA@@PAVNiPoint2@@@Z	10f5b0	open	float	0.1666666		low	related: 0.1666667 rounded differently
+?AddSegment@FTrail@@QAEXHABVNiPoint3@@0PAV2@PAVNiColorA@@PAVNiPoint2@@@Z	10f5b0	open	float	0.3333333		low	related: 2 x 0.1666667, 0.1666667 on both sides (an unrolled loop)
+?AddSegment@FTrail@@QAEXHABVNiPoint3@@0PAV2@PAVNiColorA@@PAVNiPoint2@@@Z	10f5b0	open	float	0.3333333		low	related: 2 x 0.1666667, 0.1666667 on both sides (an unrolled loop)
+?AddSegment@FTrail@@QAEXHABVNiPoint3@@0PAV2@PAVNiColorA@@PAVNiPoint2@@@Z	10f5b0	open	float	0.5		low	related: 3 x 0.1666667, 0.1666667 on both sides (an unrolled loop)
+?AddSegment@FTrail@@QAEXHABVNiPoint3@@0PAV2@PAVNiColorA@@PAVNiPoint2@@@Z	10f5b0	open	float	0.6666666		low	related: 4 x 0.1666667, 0.1666667 on both sides (an unrolled loop)
+?AddSegment@FTrail@@QAEXHABVNiPoint3@@0PAV2@PAVNiColorA@@PAVNiPoint2@@@Z	10f5b0	open	float	0.6666667		low	related: 4 x 0.1666667, 0.1666667 on both sides (an unrolled loop)
+?AddSegment@FTrail@@QAEXHABVNiPoint3@@0PAV2@PAVNiColorA@@PAVNiPoint2@@@Z	10f5b0	open	float	0.8333333		low	related: 5 x 0.1666667, 0.1666667 on both sides (an unrolled loop)
+?AddSegment@FTrail@@QAEXHABVNiPoint3@@0PAV2@PAVNiColorA@@PAVNiPoint2@@@Z	10f5b0	open	float	0.8333334		low	related: 5 x 0.1666667, 0.1666667 on both sides (an unrolled loop)
+?AddSegment@FTrail@@QAEXHABVNiPoint3@@0PAV2@PAVNiColorA@@PAVNiPoint2@@@Z	10f5b0	open	float			low	counts ours/original: 0.1666667 13/2
+?AddSegment@FTrail@@QAEXHABVNiPoint3@@0PAV2@PAVNiColorA@@PAVNiPoint2@@@Z	10f5b0	open	small			low	6 1/2 (compared | comparedx2)

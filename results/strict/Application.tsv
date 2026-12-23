@@ -1,0 +1,8 @@
+#function	rva	gate	kind	ours-only	original-only	severity	note
+?CreateShortcut@@YA_NPBD0@Z	f4260	open	small			low	0 5/4 (comparedx2,pushedx2,regarg | comparedx2,pushedx2)
+?GetCommandLineSaveFile@@YA?AV?$BasicString@D@@XZ	f46e0	match	args			low	constant on one side only: FUN_004f1930#0 ours(*, *, 34) orig(*, 34, 34)
+?RegisterSaveFileAssociation@@YA_NPBD@Z	f4440	inlined+	small			low	0 25/23 (compared,pushedx22,regargx2 | compared,pushedx21,regarg)
+?RegisterSaveFileAssociation@@YA_NPBD@Z	f4440	inlined+	args			low	constant on one side only: ind#7 ours(*, "command", 0, 0, 0, 2, 0, *, *) orig(*, "command", *, *, *, 2, *, *, *); ind#6 ours(*, "open", *, *, *, 6, *, *, *) orig(*, "open", 0, 0, 0, 6, 0, *, *)
+?WndProc@@YGJPAUHWND__@@IIJ@Z	f49b0	match	small	5(compared)		medium	
+?WndProc@@YGJPAUHWND__@@IIJ@Z	f49b0	match	small			low	6 2/1 (comparedx2 | compared)
+?WndProc@@YGJPAUHWND__@@IIJ@Z	f49b0	match	order	ind+1c ind+18 FUN_004f40c0 DefWindowProcA	ind+18 ind+1c FUN_004f40c0 DefWindowProcA	low	same callees, another order from call 7

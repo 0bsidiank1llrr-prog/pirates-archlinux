@@ -1,0 +1,8 @@
+#symbol	rva	note
+??_GFPropertyOverrideAccumulator@@UAEPAXI@Z	111740	vtable 3117c8 slot 0 (u121 range)
+?GetRTTI@FPropertyOverrideAccumulator@@UBEPBVNiRTTI@@XZ	111760	vtable 3117c8 slot 1 (u121 range)
+??1FPropertyOverrideAccumulator@@UAE@XZ	124f10	was FUN_00524f10
+?RegisterObject@FPropertyOverrideAccumulator@@UAE_NPAVNiGeometry@@@Z	124fc0	vtable 3117c8 slot 15
+?FinishAccumulating@FPropertyOverrideAccumulator@@UAEXXZ	125010	vtable 3117c8 slot 14
+?CreateClone@FPropertyOverrideAccumulator@@UAEPAVNiObject@@AAVNiCloningProcess@@@Z	125140	vtable 3117c8 slot 2
+?SwapProperties@FPropertyOverrideAccumulator@@SAXPAVNiPropertyState@@AAV?$NiTPointerList@V?$NiPointer@VNiProperty@@@@@@@Z	1251b0	was FUN_005251b0

@@ -1,0 +1,32 @@
+#rva	kind	name	evidence	old name
+43a00	func	ShowStatusScreen	body: the pause menu page 1 (FUN_004b21a0's switch): "The Illustrious Captain @PCNAME", the career text, "Fleet stores", "Special items" five at a time with the "StatusScroller" scrollbar; loops until a tab, Esc or Space	FUN_00443a00
+44770	func	IsMapPointUnderPauseMenu	guess: ShowMap with a6 set (the pause menu's map) adds no click region for a city where this is true: x > 410 or within a rough distance of four points; why those is not known	FUN_00444770
+44a90	func	MapPositionToScreen	body: rescales med x / y to the 800 x 640 map image at (100, 5), then by the view's origin and zoom to screen units; true within half a screen outside	FUN_00444a90
+44b70	func	DrawShipRouteOverlay	body: ShowMap overlay passed by 44e10: grows the dash count every 200 ms, draws the routes (45550), the ship's flag or icon, the title panel and the "Evil Spaniard" / "Smuggler" / @SHIPNAME label	FUN_00444b70
+44e10	func	ShowShipRouteOnMap	body: keeps g_strBuffer, plans the routes start city -> ship -> destination (45410), ShowMap centred between the cities with zoom 200 / (length + 1) clamped 2..6, overlay 44b70; callers are the mayor / abbot / pirate captain / tavern talks	FUN_00444e10
+2e900	func	CreateSpecialItemModel	body: switch on the item in EAX (0..33) building "balanced_sword.nif", "one_shot_pistol.nif", ... "silk_fencing_shirt.nif" (3 + 17), new SceneModel (vtable 6fd14c) of it, returned as a smart pointer	FUN_0042e900
+45410	func	FindMapRoute	body: under the wait cursor, makes route slot EAX (4ca98c[]) if missing and searches it between the two lo points (102cd0 with the 462 x 293 map and the cost callbacks 45370 / 453b0, then 102e10); loads treasuremap_icon_dash01.nif	FUN_00445410
+45550	func	DrawMapRoutes	body: walks the route slots' points drawing a dash model (DrawHudModel, heading from GetHeadingFromVector) at each visible point, up to the count	FUN_00445550
+b24a0	func	DrawPauseMenuBackdrop	body: backdrop quad, "@PAUSEMENU" title unless the second argument, the tabs; named by the menu lane (u049) in menu/PauseMenu.h	FUN_004b24a0
+b2760	func	GetPauseMenuInput	body: menu input map read; 1 after a tab click (timer at +0xf0); named by the menu lane (u049)	FUN_004b2760
+103270	func	??0FxScrollbar@@QAE@PBD0000MMMMMMPAVFxWidget@@_N@Z	body: this in EBX; FxWidget ctor then vtable 310dd0 (FxScrollbar); new FxDragWidget (0x2b4, vtable 310c40) at +0x298, two new FxButton (0x290, vtable 3116a0) at +0x290 / +0x294, +0x29c the vertical flag (last argument)	FUN_00503270
+103fb0	func	?AddWidget@FxWidgetManager@@QAEXPAVFxWidget@@@Z	body: recurses into child FxWidgets (RTTI chain test against FxWidget), registers the name in the map at +0x1c (124e90), stores the manager in the widget (+0xfc), lists it at +0x20 when it has +0xf8, calls widget vtable +0xc0	FUN_00503fb0
+104070	func	?RemoveWidget@FxWidgetManager@@QAEXPAVFxWidget@@@Z	body: clears the manager's +8..+0x18 slots that hold it, recurses into child FxWidgets, removes the name (ed8f0), unlists it, calls widget vtable +0xc4	FUN_00504070
+10c550	func	?SetStepX@FxDragWidget@@QAEXH@Z	body: this in ESI; if +0x2b0 and 0 <= step <= +0x290 and not +0xf2: moves by step / count * +0x2a8 - +0x2a0 (vtable +0xa0) and stores the new +0x2a0	FUN_0050c550
+10c5d0	func	?SetStepY@FxDragWidget@@QAEXH@Z	body: the y copy of 10c550 (+0x294, +0x2a4, +0x2ac)	FUN_0050c5d0
+134130	func	?UpdateProperties@NiAVObject@@QAEXXZ	body: NiPropertyState from the parent's UpdatePropertiesUpward (or a new one), vtable +0x58 (UpdatePropertiesDownward); Firaxis wrapped it in the scene lock (727404)	FUN_00534130
+106e60	func	??0FxWidget@@QAE@PBD0MMMMH@Z	body: this in EAX; NiNode ctor, vtable 3114b0 (FxWidget), name / model / kfm loading; "FxWidget::FxWidget" in its error box	FUN_00506e60
+4c9568	data	g_fonts	body: u016 (29610) loads three fonts here from the names at 3261f4 ("capt_kidd_30pt.fnt", ...); [0] is the status page's title font	PTR_008c9568
+3261dc	data	g_infoColumnX	body: initialised data 60, 238, 420, never written; x of the pause menu pages' columns (u026, u028, u029)	INT_007261dc
+3261e8	data	g_infoRowY	body: initialised data 60, 90, 147, never written; [0] - 0x30 is the pause menu title's y (b24a0)	DAT_007261e8
+4cdc98	data	g_goodIcons	body: u016 loads goldIcon.dds, foodIcon.dds, luxuriesIcon.dds, goodsIcon.dds, spiceIcon.dds, sugarIcon.dds, cannonIcon.dds into 0xc0-byte SceneModels here; was g_unkHudModels (u002)	DAT_008cdc98
+4d7ad8	data	g_nationFlagIcons	body: u016 loads flag_spanish, flag_english, flag_french, flag_dutch, flag, flag_indian, flag_mission .dds into consecutive SceneModels; indexed by nation	DAT_008d7ad8
+4d3698	data	g_mapRouteVillainIcon	guess: a SceneModel drawn (DrawHudModelAt, 50) for the ship when the route kind is 1 ("Evil Spaniard"); its file is not found yet	DAT_008d3698
+472b40	data	s_mapRouteTitle	body: 44e10 copies its title here (0x80 bytes up to 472bc0); 44b70 measures and draws it centred at the top	DAT_00872b40
+472bc0	data	s_mapRouteKind	body: 44e10's third argument; 44b70 switches on it (0 none, 1 "Evil Spaniard", 2 "Smuggler", 3 @SHIPNAME)	INT_00872bc0
+472bc8	data	s_mapRouteDashCount	body: 44b70 increments it every 200 ms, clamps 0..100000 and passes it to 45550	INT_00872bc8
+472bcc	data	s_mapRouteShip	body: 44e10 stores its ship index; 44b70 draws that ship	INT_00872bcc
+325540	data	s_mapRouteFromCity	body: 44e10 stores the ship's startingCity, -1 again at the end; ShowMap labels only this and the next city while it is not -1	INT_00725540
+325544	data	s_mapRouteToCity	body: 44e10 stores the ship's destinationCity, -1 again at the end	INT_00725544
+325548	data	s_mapRouteDashTime	body: the time 44b70 last grew the dash count	INT_00725548
+3267fc	data	s_mapRouteShipName	body: 44e10 copies g_sTmpShipName's gender, plural and text here; 44b70 passes it to @SHIPNAME	INT_007267fc
