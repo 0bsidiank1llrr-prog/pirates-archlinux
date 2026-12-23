@@ -178,6 +178,7 @@ class Utf8PrimitivesTests(unittest.TestCase):
                 "-Wextra",
                 "-Werror",
                 "-pedantic",
+                "-fshort-wchar",
                 "-I",
                 str(ROOT / "src"),
                 str(ROOT / "src/core/Utf8.cpp"),
