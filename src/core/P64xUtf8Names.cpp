@@ -171,7 +171,7 @@ bool Decode(std::span<const std::uint8_t> payload, NameSet& output) {
     }
 
     if (offset != crc_offset) return false;
-    if (!std::all_of(seen.begin(), seen.end(), [](bool value) { return value; })) return false;
+    if (std::find(seen.begin(), seen.end(), false) != seen.end()) return false;
 
     std::size_t crc_read_offset = crc_offset;
     std::uint32_t stored_crc = 0;
