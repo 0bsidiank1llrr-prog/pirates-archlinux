@@ -11,6 +11,7 @@
 #include <new>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string>
 #include <string.h>
 #include <wchar.h>
 
@@ -520,17 +521,25 @@ void String::FormatV(const char* format, va_list args) {
         return;
     }
 
-    GetBuffer(needed);
-    va_list outputArgs;
-    va_copy(outputArgs, args);
-    int written = vsnprintf(m_chars, (size_t)needed + 1, format, outputArgs);
-    va_end(outputArgs);
-    if (written != needed) {
+    // Do not write directly into m_chars: a format argument may point into this String (for example,
+    // value.Format("%s!", value.m_chars)). Reallocating the destination before consuming that argument
+    // would leave it dangling. Format into independent storage, then replace the string.
+    char* formatted = (char*)malloc((size_t)needed + 1);
+    if (formatted == NULL) {
         Clear();
         return;
     }
-    // Keep String's existing byte-oriented, NUL-terminated length semantics.
-    ReleaseBuffer();
+    va_list outputArgs;
+    va_copy(outputArgs, args);
+    int written = vsnprintf(formatted, (size_t)needed + 1, format, outputArgs);
+    va_end(outputArgs);
+    if (written != needed) {
+        free(formatted);
+        Clear();
+        return;
+    }
+    Assign(formatted, needed);
+    free(formatted);
 }
 
 // Replaces C escape sequences (\n, \", \x41, \101 ...) by the characters they stand for; a backslash before any
