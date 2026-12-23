@@ -120,6 +120,55 @@ int main() {
               wide[0] == 0x041F && wide[1] == 0x0440,
           "wide %s preserves Cyrillic code points");
 
+    // ---- printf: long output, floating formats, dynamic width and guarded boundaries.
+    char longText[4097];
+    char longOutput[4097];
+    memset(longText, 'L', sizeof(longText) - 1);
+    longText[sizeof(longText) - 1] = '\0';
+    Check(snprintf(longOutput, sizeof(longOutput), "%s", longText) == 4096 &&
+              memcmp(longOutput, longText, sizeof(longText)) == 0,
+          "long narrow strings are not truncated by an intermediate buffer");
+
+    wchar_t longWide[1501];
+    char wideOutput[1501];
+    for (size_t i = 0; i < sizeof(longWide) / sizeof(longWide[0]) - 1; ++i) longWide[i] = L'W';
+    longWide[1500] = 0;
+    Check(snprintf(wideOutput, sizeof(wideOutput), "%S", longWide) == 1500 &&
+              strlen(wideOutput) == 1500 && wideOutput[1499] == 'W',
+          "long %S output is sized after wide-to-CP1251 conversion");
+
+    const char utf8Text[] = u8"Пиратский корабль 🌊";
+    char utf8Output[sizeof(utf8Text)];
+    Check(snprintf(utf8Output, sizeof(utf8Output), "%s", utf8Text) ==
+              (int)strlen(utf8Text) && memcmp(utf8Output, utf8Text, sizeof(utf8Text)) == 0,
+          "UTF-8 passed through %s remains byte-for-byte unchanged");
+
+    Check(snprintf(buf, sizeof(buf), "%F", 1.25) == 8 && strcmp(buf, "1.250000") == 0,
+          "%F uses fixed-point floating formatting");
+    Check(snprintf(buf, sizeof(buf), "%a", 1.5) == 8 && strcmp(buf, "0x1.8p+0") == 0,
+          "%a formats hexadecimal floating point");
+    Check(snprintf(buf, sizeof(buf), "%A", 1.5) == 8 && strcmp(buf, "0X1.8P+0") == 0,
+          "%A formats uppercase hexadecimal floating point");
+
+    char longFloat[1600];
+    int longFloatLength = snprintf(longFloat, sizeof(longFloat), "%.*F", 1500, 1.25);
+    Check(longFloatLength == 1502 && strlen(longFloat) == (size_t)longFloatLength &&
+              longFloat[0] == '1' && longFloat[1] == '.' && longFloat[2] == '2',
+          "large floating precision is not truncated at 1023 bytes");
+
+    Check(snprintf(buf, sizeof(buf), "%*s", 8, "abc") == 8 && strcmp(buf, "     abc") == 0,
+          "positive dynamic width right-justifies");
+    Check(snprintf(buf, sizeof(buf), "%*.*s", -8, -1, "abc") == 8 && strcmp(buf, "abc     ") == 0,
+          "negative dynamic width left-justifies and negative precision is omitted");
+
+    char guarded[12];
+    memset(guarded, '#', sizeof(guarded));
+    int guardedLength = snprintf(guarded + 2, 4, "%s", "abcdef");
+    Check(guardedLength == 6 && guarded[0] == '#' && guarded[1] == '#' &&
+              guarded[2] == 'a' && guarded[3] == 'b' && guarded[4] == 'c' &&
+              guarded[5] == '\0' && guarded[6] == '#' && guarded[11] == '#',
+          "bounded output leaves canaries intact at an undersized buffer boundary");
+
     // ---- Integer conversions.
     Check(strcmp(_itoa(255, buf, 16), "ff") == 0, "_itoa hexadecimal is lower-case");
     Check(strcmp(_itoa(-255, buf, 10), "-255") == 0, "_itoa decimal keeps the sign");
