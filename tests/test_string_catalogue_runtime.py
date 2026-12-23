@@ -704,6 +704,7 @@ class StringTableLookupAndEntryTests(unittest.TestCase):
         prefix = r"""
 #include <algorithm>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <map>
 #include <string>
