@@ -126,7 +126,7 @@ int main() {
                 Utf8::ByteOffsetForCodePoint(view, 2, end_offset) && end_offset == sizeof(raw) &&
                 Utf8::DecodeNext(view, 1, cp, next) == Utf8::DecodeStatus::Success &&
                 cp == 0x00E9 && next == sizeof(raw);
-            std::cout << (ok ? "ok" : "fail") << '\\n';
+            std::cout << (ok ? "ok" : "fail") << '\n';
         } else if (operation == 'X') {
             for (std::uint32_t value = 0; value <= 0x10FFFF; ++value) {
                 if (value >= 0xD800 && value <= 0xDFFF) continue;
