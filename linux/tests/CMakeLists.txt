@@ -38,3 +38,12 @@ add_executable(crtcheck crtcheck.cpp)
 target_link_libraries(crtcheck PRIVATE win_compat winshim SDL3::SDL3 pthread dl)
 add_test(NAME winshim.microsoft_crt COMMAND crtcheck)
 set_tests_properties(winshim.microsoft_crt PROPERTIES LABELS "linux;unit" TIMEOUT 30)
+
+# Standalone P64X UTF-8 Names schema-v1 codec (no game runtime dependencies).
+add_executable(p64x_utf8_names
+  p64x_utf8_names.cpp
+  ${ROOT}/src/core/P64xUtf8Names.cpp
+  ${ROOT}/src/core/Utf8.cpp)
+target_include_directories(p64x_utf8_names PRIVATE ${ROOT}/src)
+add_test(NAME linux.p64x_utf8_names COMMAND p64x_utf8_names)
+set_tests_properties(linux.p64x_utf8_names PROPERTIES LABELS "linux;unit" TIMEOUT 30)
