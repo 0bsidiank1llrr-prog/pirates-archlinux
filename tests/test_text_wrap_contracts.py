@@ -210,7 +210,7 @@ class TextWrapContractTests(unittest.TestCase):
             "bool TruncateTextToWidth(int maxWidth, FFont* font) {",
         )
         copy_helper = extract_cpp_definition(wrap_source, "static void CopyToGameTextBuffer(const char* text) {")
-        functions = copy_helper + "\\n\\n" + "\\n\\n".join(
+        functions = copy_helper + "\n\n" + "\n\n".join(
             extract_cpp_definition(wrap_source, marker) for marker in markers
         )
 
