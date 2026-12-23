@@ -29,6 +29,8 @@ public:
     String(const char* text) : value(text != NULL ? text : "") { Refresh(); }
     int Length() const { return static_cast<int>(value.size()); }
     void Set(const char* text) { value.assign(text != NULL ? text : ""); Refresh(); }
+    void Assign(const char* text, int length) { value.assign(text, static_cast<size_t>(length)); Refresh(); }
+    void Unlock() {}
     char* m_chars = NULL;
 private:
     void Refresh() { m_chars = value.empty() ? NULL : value.data(); }
@@ -69,17 +71,27 @@ static bool IsPrintChar(char value) {
     return std::isprint(static_cast<unsigned char>(value)) != 0;
 }
 
+static float MeasureText(FFont*, const char* text, bool) {
+    size_t count = 0;
+    Utf8::CountCodePoints(std::string_view(text != NULL ? text : ""), count);
+    return static_cast<float>(count);
+}
+
 class FxText {
 public:
+    enum { FXT_WHOLE_TEXT = -1 };
     FFontText* m_pText = NULL;
     String m_text;
     void SetColor(NiColorA color);
+    float GetTextWidth(int count);
 };
 
 __SET_COLOR__
 
+__GET_TEXT_WIDTH__
+
 int main(int argc, char** argv) {
-    if (argc != 2) return 2;
+    if (argc != 3) return 2;
     FFont font;
     font.unicode = false;
     FFontText drawn;
@@ -90,6 +102,7 @@ int main(int argc, char** argv) {
     text.m_text.Set(argv[1]);
     text.SetColor(NiColorA(0.5f, 0.6f, 0.7f, 1.0f));
     if (drawn.outOfBounds) return 3;
+    std::printf("|%.0f", text.GetTextWidth(std::atoi(argv[2])));
     for (size_t i = 0; i < drawn.whiteQuads.size(); ++i) {
         if (i != 0) std::putchar(',');
         std::printf("%u", drawn.whiteQuads[i]);
@@ -154,10 +167,27 @@ class FxTextUnicodeColorTests(unittest.TestCase):
         else:
             raise AssertionError("unterminated FxText::SetColor definition")
 
+        width_marker = "float FxText::GetTextWidth(int count) {"
+        width_start = source.find(width_marker)
+        if width_start < 0:
+            raise AssertionError("production FxText::GetTextWidth was not found")
+        width_opening = source.find("{", width_start)
+        width_depth = 0
+        for width_position in range(width_opening, len(source)):
+            if source[width_position] == "{":
+                width_depth += 1
+            elif source[width_position] == "}":
+                width_depth -= 1
+                if width_depth == 0:
+                    production_width_method = source[width_start:width_position + 1]
+                    break
+        else:
+            raise AssertionError("unterminated FxText::GetTextWidth definition")
+
         cls.temp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.temp.cleanup)
         directory = Path(cls.temp.name)
-        driver = DRIVER.replace("__SET_COLOR__", production_method)
+        driver = DRIVER.replace("__SET_COLOR__", production_method).replace("__GET_TEXT_WIDTH__", production_width_method)
         (directory / "driver.cpp").write_text(driver, encoding="utf-8")
         cls.executable = directory / "fxttext-color"
         build = subprocess.run(
@@ -182,13 +212,13 @@ class FxTextUnicodeColorTests(unittest.TestCase):
     def test_nonprintable_quads_stay_white_with_multibyte_utf8_text(self):
         text = "\x01Ж\x7f🙂A"
         result = subprocess.run(
-            [str(self.executable), text],
+            [str(self.executable), text, "2"],
             capture_output=True,
             text=True,
             timeout=30,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.strip(), "0,2")
+        self.assertEqual(result.stdout.strip(), "0,2|2")
 
 
 if __name__ == "__main__":
