@@ -44,6 +44,11 @@ int main() {
     Check(strcmp(value.m_chars, "abc     ") == 0,
           "String::FormatV treats negative dynamic precision as omitted");
 
+    value = "self-alias";
+    value.Format("%s!", value.m_chars);
+    Check(strcmp(value.m_chars, "self-alias!") == 0,
+          "String::FormatV keeps arguments that alias the destination alive until formatting completes");
+
     value.Format("%.0f", 1.0);
     Check(strcmp(value.m_chars, "1") == 0,
           "String::FormatV handles zero floating precision");
