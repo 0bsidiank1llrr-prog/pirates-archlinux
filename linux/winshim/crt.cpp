@@ -837,6 +837,10 @@ extern "C" int PiratesSwprintf(wchar_t* buffer, const wchar_t* format, ...) {
 
 namespace {
 
+// Keep hostile or accidental width/precision values from requesting unbounded temporary allocations.
+// One MiB is far above any game UI/config string while still bounding each conversion and full result.
+static const size_t kMaxFormattedOutput = 1024u * 1024u;
+
 struct Output {
     char* buffer;
     size_t size;
@@ -844,6 +848,10 @@ struct Output {
     bool overflow;
 
     void Put(const char* text, size_t count) {
+        if (count > kMaxFormattedOutput || length > kMaxFormattedOutput - count) {
+            overflow = true;
+            return;
+        }
         for (size_t i = 0; i < count; ++i) {
             if (buffer != NULL && size != 0 && length < size - 1) {
                 buffer[length] = text[i];
@@ -865,7 +873,7 @@ static bool FormatOne(std::string* output, const char* format, ...) {
     va_copy(measure, args);
     int needed = vsnprintf(NULL, 0, format, measure);
     va_end(measure);
-    if (needed < 0 || needed == INT_MAX) {
+    if (needed < 0 || (size_t)needed > kMaxFormattedOutput) {
         va_end(args);
         return false;
     }
@@ -915,10 +923,15 @@ static int FormatMicrosoftImpl(char* buffer, size_t size, const char* format, va
                 if (flags.find('-') == std::string::npos) flags += '-';
                 width = -width;
             }
+            if ((size_t)width > kMaxFormattedOutput) return -1;
             if (width != 0) widthText = std::to_string(width);
         } else {
+            size_t parsedWidth = 0;
             while (*format >= '0' && *format <= '9') {
-                widthText += *format++;
+                unsigned digit = (unsigned)(*format++ - '0');
+                if (parsedWidth > (kMaxFormattedOutput - digit) / 10) return -1;
+                parsedWidth = parsedWidth * 10 + digit;
+                widthText += (char)('0' + digit);
             }
         }
 
@@ -929,12 +942,17 @@ static int FormatMicrosoftImpl(char* buffer, size_t size, const char* format, va
                 int precision = va_arg(args, int);
                 ++format;
                 if (precision >= 0) {
+                    if ((size_t)precision > kMaxFormattedOutput) return -1;
                     precisionText = "." + std::to_string(precision);
                 }
             } else {
                 precisionText = ".";
+                size_t parsedPrecision = 0;
                 while (*format >= '0' && *format <= '9') {
-                    precisionText += *format++;
+                    unsigned digit = (unsigned)(*format++ - '0');
+                    if (parsedPrecision > (kMaxFormattedOutput - digit) / 10) return -1;
+                    parsedPrecision = parsedPrecision * 10 + digit;
+                    precisionText += (char)('0' + digit);
                 }
             }
         }
@@ -984,6 +1002,7 @@ static int FormatMicrosoftImpl(char* buffer, size_t size, const char* format, va
                     narrowed = "(null)";
                 } else {
                     for (; *wideText != 0; ++wideText) {
+                        if (narrowed.size() >= kMaxFormattedOutput) return -1;
                         narrowed += WideToWindows1251(*wideText);
                     }
                 }
@@ -994,7 +1013,7 @@ static int FormatMicrosoftImpl(char* buffer, size_t size, const char* format, va
             }
             spec += 's';
             int needed = snprintf(NULL, 0, spec.c_str(), value);
-            if (needed < 0 || needed == INT_MAX) return -1;
+            if (needed < 0 || (size_t)needed > kMaxFormattedOutput) return -1;
             formatted.resize((size_t)needed + 1);
             int made = snprintf(&formatted[0], formatted.size(), spec.c_str(), value);
             if (made != needed) return -1;
@@ -1070,7 +1089,7 @@ static int FormatMicrosoftImpl(char* buffer, size_t size, const char* format, va
     if (buffer != NULL && size > 0) {
         buffer[out.length < size ? out.length : size - 1] = '\0';
     }
-    if (out.overflow || out.length > (size_t)INT_MAX) return -1;
+    if (out.overflow || out.length > (size_t)INT_MAX || out.length > kMaxFormattedOutput) return -1;
     return (int)out.length;
 }
  
@@ -1114,7 +1133,7 @@ extern "C" int PiratesVsnprintfMs(char* buffer, size_t size, const char* format,
     va_copy(copy, args);
     int needed = FormatMicrosoft(NULL, 0, format, copy);
     va_end(copy);
-    if (needed < 0 || needed == INT_MAX) {
+    if (needed < 0 || (size_t)needed > kMaxFormattedOutput) {
         return -1;
     }
     std::string whole((size_t)needed + 1, '\0');
