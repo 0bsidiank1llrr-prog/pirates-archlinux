@@ -116,7 +116,7 @@ int main() {
         }
         std::vector<std::uint8_t> output;
         const auto result = Utf8NamesCodec::EncodeChunk(names, output);
-        std::cout << Utf8NamesCodec::ResultName(result) << '\\n' << ToHex(output) << '\\n';
+        std::cout << Utf8NamesCodec::ResultName(result) << '\n' << ToHex(output) << '\n';
         return 0;
     }
 
@@ -130,7 +130,7 @@ int main() {
         Names output;
         output.playerName = "sentinel";
         const auto result = Utf8NamesCodec::DecodeChunk(tag, bytes.data(), bytes.size(), output);
-        std::cout << Utf8NamesCodec::ResultName(result) << '\\n';
+        std::cout << Utf8NamesCodec::ResultName(result) << '\n';
         PrintNames(output);
         return 0;
     }
@@ -235,19 +235,19 @@ class Utf8NamesCodecTests(unittest.TestCase):
     def test_outer_tag4_chunk_round_trip_and_header(self) -> None:
         names = self.default_names()
         names[0] = "Капитан Ёж".encode()
-        input_text = "\\n".join(["encode_chunk", *(value.hex() for value in names)]) + "\\n"
+        input_text = "\n".join(["encode_chunk", *(value.hex() for value in names)]) + "\n"
         output = self.run_driver(input_text)
         self.assertEqual(output[0], "Success")
         chunk = bytes.fromhex(output[1])
         tag, size = struct.unpack_from("<II", chunk)
         self.assertEqual(tag, 4)
         self.assertEqual(size, len(chunk) - 8)
-        decoded = self.run_driver(f"decode_chunk\\n{tag}\\n{chunk[8:].hex()}\\n")
+        decoded = self.run_driver(f"decode_chunk\n{tag}\n{chunk[8:].hex()}\n")
         self.assertEqual(decoded[0], "Success")
         self.assertEqual(bytes.fromhex(decoded[1]), names[0])
 
     def test_outer_chunk_rejects_wrong_tag(self) -> None:
-        output = self.run_driver("decode_chunk\\n3\\n\\n")
+        output = self.run_driver("decode_chunk\n3\n\n")
         self.assertEqual(output[0], "InvalidData")
         self.assertEqual(bytes.fromhex(output[1]), b"sentinel")
 
