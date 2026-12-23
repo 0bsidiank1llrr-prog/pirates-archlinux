@@ -173,6 +173,11 @@ int main() {
     Check(overLimitResult == -1 && overLimit[0] == '\\0',
           "formatting rejects precision above the documented one-MiB limit");
 
+    memset(overLimit, 'X', sizeof(overLimit));
+    int overWidthResult = snprintf(overLimit, sizeof(overLimit), "%1048577d", 1);
+    Check(overWidthResult == -1 && overLimit[0] == '\0',
+          "formatting rejects width above the documented one-MiB limit");
+
     char guarded[12];
     memset(guarded, '#', sizeof(guarded));
     int guardedLength = snprintf(guarded + 2, 4, "%s", "abcdef");
