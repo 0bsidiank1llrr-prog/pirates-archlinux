@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <wchar.h>
+#include <limits.h>
 
 static int s_failures;
 
@@ -160,6 +161,11 @@ int main() {
           "positive dynamic width right-justifies");
     Check(snprintf(buf, sizeof(buf), "%*.*s", -8, -1, "abc") == 8 && strcmp(buf, "abc     ") == 0,
           "negative dynamic width left-justifies and negative precision is omitted");
+
+    memset(buf, 'X', sizeof(buf));
+    int invalidWidthResult = snprintf(buf, sizeof(buf), "abc%*d", INT_MIN, 1);
+    Check(invalidWidthResult == -1 && buf[0] == '\\0',
+          "formatting errors leave a bounded destination as an empty string");
 
     char guarded[12];
     memset(guarded, '#', sizeof(guarded));
