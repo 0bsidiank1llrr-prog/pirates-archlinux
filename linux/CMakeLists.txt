@@ -56,6 +56,9 @@ set(PIRATES_PLATFORM_LABEL Linux)
 include(${CMAKE_CURRENT_SOURCE_DIR}/common.cmake)
 pirates_add_libraries()
 
+# Keep the UTF-8 primitives independent of the legacy String implementation.
+target_sources(pirates64 PRIVATE ${ROOT}/src/core/Utf8.cpp)
+
 target_link_libraries(pirates64 PRIVATE win_compat
   -Wl,--start-group ${ENGINE_LIBS} winshim d3dx miles bink -Wl,--end-group
   SDL3::SDL3 ${DXVK_D3D9_LIBRARY} pthread dl m
