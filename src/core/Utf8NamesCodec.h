@@ -39,6 +39,14 @@ enum class Result {
 // Encode one complete tag-4 payload. output is changed only on success.
 [[nodiscard]] Result Encode(const Names& names, std::vector<std::uint8_t>& output);
 
+// Encode/decode the complete outer P64X tag-4 envelope (u32 tag, u32 size, payload).
+[[nodiscard]] Result EncodeChunk(const Names& names, std::vector<std::uint8_t>& output);
+[[nodiscard]] Result DecodeChunk(
+    std::uint32_t tag,
+    const std::uint8_t* data,
+    std::size_t size,
+    Names& output);
+
 // Decode one complete tag-4 payload. output is changed only on success.
 [[nodiscard]] Result Decode(
     const std::uint8_t* data,
