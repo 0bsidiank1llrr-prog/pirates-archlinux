@@ -12,6 +12,7 @@ DRIVER = r"""
 #define PIRATES_MODERN 1
 #include <cctype>
 #include <cstdio>
+#include <cstdlib>
 #include <string>
 #include <vector>
 
@@ -102,12 +103,11 @@ int main(int argc, char** argv) {
     text.m_text.Set(argv[1]);
     text.SetColor(NiColorA(0.5f, 0.6f, 0.7f, 1.0f));
     if (drawn.outOfBounds) return 3;
-    std::printf("|%.0f", text.GetTextWidth(std::atoi(argv[2])));
     for (size_t i = 0; i < drawn.whiteQuads.size(); ++i) {
         if (i != 0) std::putchar(',');
         std::printf("%u", drawn.whiteQuads[i]);
     }
-    std::putchar('\n');
+    std::printf("|%.0f\n", text.GetTextWidth(std::atoi(argv[2])));
     return 0;
 }
 """
