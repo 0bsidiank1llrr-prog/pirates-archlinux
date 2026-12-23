@@ -82,9 +82,9 @@ static bool DecodeNextFontCodePoint(std::string_view text, size_t byteOffset, un
     return true;
 }
 
-// The original .fnt atlas was authored with Windows-1251 slots. Modern UTF-8 text
-// first looks up its Unicode scalar value, then falls back to the corresponding
-// CP1251 slot for legacy atlases. .ufnt files never use that compatibility path.
+// .ufnt maps Unicode scalars directly. A legacy .fnt atlas is a Windows-1251 slot map;
+// reverse-map Unicode text to that byte slot rather than treating U+0080..U+00FF as
+// the identically numbered byte.
 static unsigned int UnicodeToLegacyFontSlot(unsigned int codePoint) {
     static const unsigned int windows1251[128] = {
         0x0402, 0x0403, 0x201a, 0x0453, 0x201e, 0x2026, 0x2020, 0x2021,
