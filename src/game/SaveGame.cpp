@@ -228,7 +228,8 @@ static void ReconcileUtf8NamesWithLegacy() {
         }
     }
     for (int i = 0; i < FLEET_SIZE; ++i) {
-        if (used[i]) continue;
+        // `used` tracks old slots reserved as matches, not current slots already reconciled above.
+        if (currentSnapshots[i] == oldSnapshots[i]) continue;
         int match = -1;
         if (!currentSnapshots[i].empty()) {
             for (int j = 0; j < FLEET_SIZE; ++j) {
