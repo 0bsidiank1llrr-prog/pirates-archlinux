@@ -208,11 +208,11 @@ static bool LoadOrSaveExtension() {
         if (g_bIronManCareer)
             ok &= WriteSaveChunk(SAVE_CHUNK_IRON_MAN, g_ironManSaveName, sizeof(g_ironManSaveName));
         EnsureUtf8NamesInitialized();
-        std::vector<std::uint8_t> utf8Payload;
-        const Utf8NamesCodec::Result encoded = Utf8NamesCodec::Encode(s_utf8Names, utf8Payload);
+        std::vector<std::uint8_t> utf8Chunk;
+        const Utf8NamesCodec::Result encoded = Utf8NamesCodec::EncodeChunk(s_utf8Names, utf8Chunk);
         if (encoded == Utf8NamesCodec::Result::Success) {
-            ok &= WriteSaveChunk(SAVE_CHUNK_UTF8_NAMES, utf8Payload.data(),
-                                 static_cast<unsigned int>(utf8Payload.size()));
+            ok &= g_stream.Write(utf8Chunk.data(), static_cast<unsigned int>(utf8Chunk.size())) ==
+                  utf8Chunk.size();
         } else {
             ok = false;
         }
@@ -264,7 +264,8 @@ static bool LoadOrSaveExtension() {
             std::vector<std::uint8_t> payload(size);
             if (size != 0 && g_stream.Read(payload.data(), size) != size) return true;
             Utf8NamesCodec::Names decoded;
-            if (Utf8NamesCodec::Decode(payload, decoded) == Utf8NamesCodec::Result::Success)
+            if (Utf8NamesCodec::DecodeChunk(tag, payload.data(), payload.size(), decoded) ==
+                Utf8NamesCodec::Result::Success)
                 stagedUtf8Names = std::move(decoded);
             else
                 utf8NamesValid = false;
