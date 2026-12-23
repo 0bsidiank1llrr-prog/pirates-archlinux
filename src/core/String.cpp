@@ -525,7 +525,7 @@ void String::FormatV(const char* format, va_list args) {
     va_copy(outputArgs, args);
     int written = vsnprintf(m_chars, (size_t)needed + 1, format, outputArgs);
     va_end(outputArgs);
-    if (written < 0) {
+    if (written != needed) {
         Clear();
         return;
     }
