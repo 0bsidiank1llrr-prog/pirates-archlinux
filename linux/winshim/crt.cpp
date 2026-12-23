@@ -1016,10 +1016,15 @@ static int FormatMicrosoft(char* buffer, size_t size, const char* format, va_lis
         case 'x':
         case 'X':
         case 'o': {
+            const bool isSigned = conversion == 'd' || conversion == 'i';
             if (width == SIZE_LongLong || width == SIZE_Pointer) {
                 spec += "ll";
                 spec += conversion;
-                if (!FormatOne(&formatted, spec.c_str(), va_arg(args, long long))) return -1;
+                if (isSigned) {
+                    if (!FormatOne(&formatted, spec.c_str(), va_arg(args, long long))) return -1;
+                } else {
+                    if (!FormatOne(&formatted, spec.c_str(), va_arg(args, unsigned long long))) return -1;
+                }
             } else if (width == SIZE_Short) {
                 spec += 'h';
                 spec += conversion;
@@ -1027,7 +1032,11 @@ static int FormatMicrosoft(char* buffer, size_t size, const char* format, va_lis
             } else {
                 // Windows long is 32-bit, as the argument the game passes is.
                 spec += conversion;
-                if (!FormatOne(&formatted, spec.c_str(), va_arg(args, int))) return -1;
+                if (isSigned) {
+                    if (!FormatOne(&formatted, spec.c_str(), va_arg(args, int))) return -1;
+                } else {
+                    if (!FormatOne(&formatted, spec.c_str(), va_arg(args, unsigned int))) return -1;
+                }
             }
             break;
         }
