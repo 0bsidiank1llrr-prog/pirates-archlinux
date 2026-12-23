@@ -3,6 +3,10 @@
 
 #include <stddef.h>
 
+#ifdef PIRATES_MODERN
+#include <string>
+#endif
+
 #include "game/GameTypes.h"
 
 // What LoadOrSaveGameCore does. Saves of the old format have no format marker after the header and a shorter player
@@ -29,6 +33,9 @@ void ResetPlayer(bool bResetMissions, eResetPlayer resetType);
 void ResetUtf8NamesFromLegacy();
 void UpdateUtf8PlayerNameFromLegacy();
 void UpdateUtf8PlayerShipNameFromLegacy(int shipIndex);
+std::string GetUtf8PlayerShipName(int shipIndex);
+void SetUtf8PlayerShipName(int shipIndex, const std::string& name);
+void MoveUtf8PlayerShipName(int fromIndex, int toIndex);
 #endif
 bool LoadOrSaveStrings(NameRecord* strings, int count);
 bool LoadOrSaveGameCore(int mode);
