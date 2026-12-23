@@ -10,6 +10,7 @@
 #else
 #include <malloc.h>
 #endif
+#include <stdint.h>
 #include <string>
 #include <unistd.h>
 #if defined(PIRATES_MACOS)
