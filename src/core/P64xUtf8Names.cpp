@@ -6,6 +6,7 @@
 #include <array>
 #include <limits>
 #include <string_view>
+#include <utility>
 
 namespace P64xUtf8Names {
 namespace {
@@ -47,7 +48,8 @@ bool ReadU32(std::span<const std::uint8_t> bytes, std::size_t& offset,
 }
 
 bool ValidName(std::string_view value) noexcept {
-    if (value.size() > MaxNameBytes || value.find('\0') != std::string_view::npos) {
+    if (value.size() > MaxNameBytes || value.find('\0') != std::string_view::npos ||
+        value.starts_with("\xEF\xBB\xBF")) {
         return false;
     }
     return Utf8::IsValid(value);
