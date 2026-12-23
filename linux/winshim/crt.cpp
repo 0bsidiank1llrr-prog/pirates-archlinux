@@ -883,7 +883,7 @@ static bool FormatOne(std::string* output, const char* format, ...) {
 
 }  // namespace
 
-static int FormatMicrosoft(char* buffer, size_t size, const char* format, va_list args) {
+static int FormatMicrosoftImpl(char* buffer, size_t size, const char* format, va_list args) {
     Output out = {buffer, size, 0, false};
     while (*format != '\0') {
         if (*format != '%') {
@@ -1073,6 +1073,17 @@ static int FormatMicrosoft(char* buffer, size_t size, const char* format, va_lis
     if (out.overflow || out.length > (size_t)INT_MAX) return -1;
     return (int)out.length;
 }
+ 
+// Keep bounded destinations in a valid empty-string state on every formatting error, including
+// early returns while parsing or formatting an individual conversion.
+static int FormatMicrosoft(char* buffer, size_t size, const char* format, va_list args) {
+    int result = FormatMicrosoftImpl(buffer, size, format, args);
+    if (result < 0 && buffer != NULL && size > 0) {
+        buffer[0] = '\\0';
+    }
+    return result;
+}
+
 extern "C" int PiratesVsnprintf(char* buffer, size_t size, const char* format, va_list args) {
     return FormatMicrosoft(buffer, size, format, args);
 }
