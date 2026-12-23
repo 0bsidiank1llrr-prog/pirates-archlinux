@@ -160,6 +160,7 @@ class StringWide16Tests(unittest.TestCase):
         extract = lambda marker: extract_cpp_definition(crt, marker)
         output = extract("struct Output {") + ";"
         format_one = extract("static bool FormatOne(std::string* output, const char* format, ...) {")
+        formatter_impl = extract("static int FormatMicrosoftImpl(char* buffer, size_t size, const char* format, va_list args) {")
         formatter = extract("static int FormatMicrosoft(char* buffer, size_t size, const char* format, va_list args) {")
         wcslen = extract('extern "C" size_t PiratesWcslen(const wchar_t* text) {')
         vswprintf = extract('extern "C" int PiratesVswprintf(wchar_t* buffer, const wchar_t* format, va_list args) {')
@@ -191,7 +192,7 @@ char WideToWindows1251(unsigned int value) {
     return value <= 0x7f ? static_cast<char>(value) : '?';
 }
 unsigned int Windows1251ToWide(unsigned char value) { return value; }
-""" + "\n\n".join((output, format_one, formatter, wcslen, vswprintf, swprintf, vsnprintf, vsprintf,
+""" + "\n\n".join((output, format_one, formatter_impl, formatter, wcslen, vswprintf, swprintf, vsnprintf, vsprintf,
                    strnset, wtoi.replace("PiratesWtoi", "_wtoi"))) + "\n"
         (d / "crt_excerpt.cpp").write_text(crt_adapter, encoding="utf-8")
         cls.exe = d / "string-wide-16"
