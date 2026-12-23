@@ -209,7 +209,10 @@ class TextWrapContractTests(unittest.TestCase):
             "int WordWrapToThreeLines(int width) {",
             "bool TruncateTextToWidth(int maxWidth, FFont* font) {",
         )
-        functions = "\n\n".join(extract_cpp_definition(wrap_source, marker) for marker in markers)
+        copy_helper = extract_cpp_definition(wrap_source, "static void CopyToGameTextBuffer(const char* text) {")
+        functions = copy_helper + "\\n\\n" + "\\n\\n".join(
+            extract_cpp_definition(wrap_source, marker) for marker in markers
+        )
 
         strnset = re.search(r'extern "C" char\* _strnset\(.*?\n\}', crt_source, re.S)
         wtoi = re.search(r'extern "C" int PiratesWtoi\(.*?\n\}', crt_source, re.S)
