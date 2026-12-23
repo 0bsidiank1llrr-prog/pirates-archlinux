@@ -499,7 +499,10 @@ int main(int argc, char** argv) {
     def test_read_index_accepts_zero_size_and_reports_truncated_pairs(self):
         self.assertEqual(self.run_driver("index", b"", 0), ["0"])
         self.assertEqual(self.run_driver("index", b"\x01\x02\x03\x04", 8), ["11"])
-        self.assertEqual(self.run_driver("index", b"\x01\x02\x03\x04" * 2, 9), ["11"])
+        self.assertEqual(
+            self.run_driver("index", b"\x01\x02\x03\x04" * 2, 9),
+            ["11", "04030201 67305985"],
+        )
 
 
 
