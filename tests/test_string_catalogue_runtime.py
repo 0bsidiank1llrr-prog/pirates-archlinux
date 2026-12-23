@@ -848,6 +848,7 @@ class StringTableLookupAndEntryTests(unittest.TestCase):
         read_entry = extract_cpp_function(source, "bool StringTable::ReadEntry(")
         prefix = r"""
 #include <algorithm>
+#include <climits>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -856,7 +857,8 @@ class StringTableLookupAndEntryTests(unittest.TestCase):
 #include <unordered_map>
 #include <vector>
 using DWORD = unsigned int;
-static const int FILE_BEGIN = 0;
+using LONG = int;
+static const DWORD FILE_BEGIN = 0;
 """ + enum.group(0) + r"""
 static int ReleaseMutex(void*) { return 1; }
 struct Mutex { void* m_handle = nullptr; void Lock() {} };
@@ -867,14 +869,17 @@ public:
     bool open = true;
     std::vector<unsigned char> data;
     size_t position = 0;
-    bool IsOpen() const { return open; }
-    bool Seek(DWORD offset, int) {
-        if (offset > data.size()) return false;
-        position = offset;
-        return true;
+    DWORD reportedLength = 0;
+    bool IsOpen() { return open; }
+    DWORD GetLength() {
+        return reportedLength != 0 ? reportedLength : static_cast<DWORD>(data.size());
+    }
+    DWORD Seek(LONG offset, DWORD) {
+        position = offset < 0 ? 0 : static_cast<size_t>(offset);
+        return static_cast<DWORD>(position);
     }
     DWORD Read(void* destination, DWORD size) {
-        size_t count = std::min<size_t>(size, data.size() - position);
+        size_t count = position <= data.size() ? std::min<size_t>(size, data.size() - position) : 0;
         if (count) std::memcpy(destination, data.data() + position, count);
         position += count;
         return static_cast<DWORD>(count);
@@ -914,7 +919,7 @@ struct StringTable {
 """ + "\n"
         main = r"""
 int main(int argc, char** argv) {
-    if (argc != 3) return 2;
+    if (argc < 3 || argc > 6) return 2;
     StringTable table;
     String out;
     const std::string mode(argv[1]);
@@ -935,7 +940,7 @@ int main(int argc, char** argv) {
         table.m_count = 1;
         table.m_entrySize = 9;
         table.m_dataOffset = 0;
-        table.m_file.data = {3, 0, 0, 0, 'o', 'l', 'd'};
+        table.m_file.data = {3, 0, 0, 0, 'o', 'l', 'd', 0, 0, 0, 0, 0, 0};
         bool found = table.Lookup(static_cast<unsigned int>(std::strtoul(argv[2], nullptr, 10)), &out);
         std::printf("%d ", found ? 1 : 0);
         for (int i = 0; i < out.Length(); ++i)
@@ -944,13 +949,20 @@ int main(int argc, char** argv) {
         return 0;
     }
     if (mode == "read-entry" || mode == "read-entry-wide") {
-        table.m_count = 1;
-        table.m_entrySize = 3;
-        table.m_dataOffset = 0;
         table.m_wideChars = mode == "read-entry-wide" ? 1 : 0;
+        table.m_entrySize = argc > 3
+            ? static_cast<unsigned int>(std::strtoul(argv[3], nullptr, 10))
+            : (table.m_wideChars ? 4u : 3u);
+        table.m_count = argc > 4
+            ? static_cast<unsigned int>(std::strtoul(argv[4], nullptr, 10))
+            : 1u;
+        table.m_dataOffset = 0;
         table.m_file.data.clear();
         int c;
         while ((c = std::getchar()) != EOF) table.m_file.data.push_back(static_cast<unsigned char>(c));
+        if (argc > 5) {
+            table.m_file.reportedLength = static_cast<DWORD>(std::strtoul(argv[5], nullptr, 10));
+        }
         bool found = table.ReadEntry(static_cast<unsigned int>(std::strtoul(argv[2], nullptr, 10)), &out);
         std::printf("%d ", found ? 1 : 0);
         int printLength = out.Length();
@@ -984,9 +996,17 @@ int main(int argc, char** argv) {
         if result.returncode:
             raise AssertionError("Lookup/ReadEntry harness compilation failed:\n" + result.stderr)
 
-    def run_driver(self, mode, key, data=b""):
+    def run_driver(self, mode, key, data=b"", entry_size=None, entry_count=None, reported_length=None):
+        command = [str(self.exe), mode, str(key)]
+        if entry_size is not None or entry_count is not None or reported_length is not None:
+            default_size = 4 if mode == "read-entry-wide" else 3
+            command.append(str(default_size if entry_size is None else entry_size))
+            if entry_count is not None or reported_length is not None:
+                command.append(str(1 if entry_count is None else entry_count))
+            if reported_length is not None:
+                command.append(str(reported_length))
         result = subprocess.run(
-            [str(self.exe), mode, str(key)], input=data,
+            command, input=data,
             capture_output=True, timeout=30
         )
         self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", "replace"))
@@ -1006,11 +1026,57 @@ int main(int argc, char** argv) {
         self.assertEqual(self.run_driver("read-entry", 0, payload), "1 6f6c64")
         self.assertEqual(self.run_driver("read-entry", 1, payload), "0")
 
+    def test_read_entry_accepts_a_zero_length_string_in_a_complete_slot(self):
+        import struct
+        empty_slot = struct.pack("<I", 0) + b"\x00" * 3
+        self.assertEqual(self.run_driver("read-entry", 0, empty_slot), "1")
+
+    def test_read_entry_rejects_partial_slot_even_when_length_is_zero(self):
+        import struct
+        self.assertEqual(self.run_driver("read-entry", 0, struct.pack("<I", 0)), "0")
+
     def test_read_entry_rejects_truncated_length_and_payload(self):
         import struct
         self.assertEqual(self.run_driver("read-entry", 0, b"\x03\x00"), "0")
-        # Only the three bytes actually read are defined; don't assert anything about the rest of the buffer.
-        self.assertEqual(self.run_driver("read-entry", 0, struct.pack("<I", 4) + b"abc"), "0 616263")
+        truncated_payload = struct.pack("<I", 3) + b"ab"
+        self.assertEqual(self.run_driver("read-entry", 0, truncated_payload), "0")
+
+    def test_read_entry_rejects_negative_length_and_payload_beyond_slot(self):
+        import struct
+        negative_length_slot = struct.pack("<i", -1) + b"\x00" * 3
+        self.assertEqual(self.run_driver("read-entry", 0, negative_length_slot), "0")
+        oversized_slot = struct.pack("<I", 4) + b"abcd"
+        self.assertEqual(self.run_driver("read-entry", 0, oversized_slot, entry_size=3), "0")
+
+    def test_read_entry_rejects_excessive_lengths_before_allocation(self):
+        import struct
+        self.assertEqual(
+            self.run_driver(
+                "read-entry", 0, struct.pack("<I", 0x7ffffffe),
+                entry_size=0xfffffffb, reported_length=0xffffffff,
+            ),
+            "0",
+        )
+
+    def test_read_entry_rejects_index_whose_record_is_past_eof(self):
+        import struct
+        single_record = struct.pack("<I", 3) + b"old"
+        self.assertEqual(
+            self.run_driver("read-entry", 1, single_record, entry_size=3, entry_count=2),
+            "0",
+        )
+
+    def test_read_entry_wide_length_multiplication_is_checked_before_allocation(self):
+        import struct
+        self.assertEqual(
+            self.run_driver(
+                "read-entry-wide", 0, struct.pack("<I", 0x7ffffffd),
+                entry_size=0xfffffffb, reported_length=0xffffffff,
+            ),
+            "0",
+        )
+        payload = struct.pack("<I", 2) + "AB".encode("utf-16le")
+        self.assertEqual(self.run_driver("read-entry-wide", 0, payload, entry_size=3), "0")
 
     def test_read_entry_reads_wide_stbl_payload_as_utf16(self):
         import struct
