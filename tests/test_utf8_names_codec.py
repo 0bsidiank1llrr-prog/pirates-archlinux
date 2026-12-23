@@ -103,6 +103,38 @@ int main() {
         return 0;
     }
 
+    if (operation == "encode_chunk") {
+        Names names;
+        std::string line;
+        std::vector<std::uint8_t> bytes;
+        for (std::size_t i = 0; i < Utf8NamesCodec::RECORD_COUNT; ++i) {
+            if (!std::getline(std::cin, line) || !ReadHex(line, bytes)) return 7;
+            const std::string value(bytes.begin(), bytes.end());
+            if (i == 0) names.playerName = value;
+            else if (i <= Utf8NamesCodec::CITY_NAME_COUNT) names.cityNames[i - 1] = value;
+            else names.playerShipNames[i - 1 - Utf8NamesCodec::CITY_NAME_COUNT] = value;
+        }
+        std::vector<std::uint8_t> output;
+        const auto result = Utf8NamesCodec::EncodeChunk(names, output);
+        std::cout << Utf8NamesCodec::ResultName(result) << '\\n' << ToHex(output) << '\\n';
+        return 0;
+    }
+
+    if (operation == "decode_chunk") {
+        std::string line;
+        unsigned int tag = 0;
+        if (!std::getline(std::cin, line)) return 8;
+        tag = static_cast<unsigned int>(std::stoul(line));
+        std::vector<std::uint8_t> bytes;
+        if (!std::getline(std::cin, line) || !ReadHex(line, bytes)) return 9;
+        Names output;
+        output.playerName = "sentinel";
+        const auto result = Utf8NamesCodec::DecodeChunk(tag, bytes.data(), bytes.size(), output);
+        std::cout << Utf8NamesCodec::ResultName(result) << '\\n';
+        PrintNames(output);
+        return 0;
+    }
+
     if (operation == "decode") {
         std::string line;
         std::vector<std::uint8_t> bytes;
@@ -199,6 +231,25 @@ class Utf8NamesCodecTests(unittest.TestCase):
         status, payload = self.encode(names)
         self.assertEqual(status, "Success")
         return bytearray(payload)
+
+    def test_outer_tag4_chunk_round_trip_and_header(self) -> None:
+        names = self.default_names()
+        names[0] = "Капитан Ёж".encode()
+        input_text = "\\n".join(["encode_chunk", *(value.hex() for value in names)]) + "\\n"
+        output = self.run_driver(input_text)
+        self.assertEqual(output[0], "Success")
+        chunk = bytes.fromhex(output[1])
+        tag, size = struct.unpack_from("<II", chunk)
+        self.assertEqual(tag, 4)
+        self.assertEqual(size, len(chunk) - 8)
+        decoded = self.run_driver(f"decode_chunk\\n{tag}\\n{chunk[8:].hex()}\\n")
+        self.assertEqual(decoded[0], "Success")
+        self.assertEqual(bytes.fromhex(decoded[1]), names[0])
+
+    def test_outer_chunk_rejects_wrong_tag(self) -> None:
+        output = self.run_driver("decode_chunk\\n3\\n\\n")
+        self.assertEqual(output[0], "InvalidData")
+        self.assertEqual(bytes.fromhex(output[1]), b"sentinel")
 
     def test_crc32_iso_hdlc_known_vector(self) -> None:
         result = self.run_driver("crc\n" + b"123456789".hex() + "\n")
