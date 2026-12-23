@@ -56,9 +56,11 @@ static inline int HarnessIswdigit(wint_t value) { return value >= L'0' && value 
 #define wcschr HarnessWcschr
 #define iswdigit HarnessIswdigit
 extern "C" int PiratesVsprintf(char*, const char*, va_list);
+extern "C" int PiratesVsnprintf(char*, size_t, const char*, va_list);
 extern "C" int PiratesVswprintf(wchar_t*, const wchar_t*, va_list);
 extern "C" int PiratesSwprintf(wchar_t*, const wchar_t*, ...);
 #define vsprintf PiratesVsprintf
+#define vsnprintf PiratesVsnprintf
 #define vswprintf PiratesVswprintf
 #define swprintf PiratesSwprintf
 extern "C" char* _strnset(char*, int, size_t);
@@ -162,6 +164,7 @@ class StringWide16Tests(unittest.TestCase):
         vswprintf = extract('extern "C" int PiratesVswprintf(wchar_t* buffer, const wchar_t* format, va_list args) {')
         swprintf = extract('extern "C" int PiratesSwprintf(wchar_t* buffer, const wchar_t* format, ...) {')
         vsprintf = extract('extern "C" int PiratesVsprintf(char* buffer, const char* format, va_list args) {')
+        vsnprintf = extract('extern "C" int PiratesVsnprintf(char* buffer, size_t size, const char* format, va_list args) {')
         strnset = extract('extern "C" char* _strnset(char* text, int c, size_t count) {')
         wtoi = extract('extern "C" int PiratesWtoi(const wchar_t* text) {')
 
@@ -179,13 +182,15 @@ class StringWide16Tests(unittest.TestCase):
 #include <cstdarg>
 #include <cstdio>
 #include <cstdlib>
+#include <string>
 #include <cstring>
 #include <string>
+#undef vsnprintf
 char WideToWindows1251(unsigned int value) {
     return value <= 0x7f ? static_cast<char>(value) : '?';
 }
 unsigned int Windows1251ToWide(unsigned char value) { return value; }
-""" + "\n\n".join((output, format_one, formatter, wcslen, vswprintf, swprintf, vsprintf,
+""" + "\n\n".join((output, format_one, formatter, wcslen, vswprintf, swprintf, vsnprintf, vsprintf,
                    strnset, wtoi.replace("PiratesWtoi", "_wtoi"))) + "\n"
         (d / "crt_excerpt.cpp").write_text(crt_adapter, encoding="utf-8")
         cls.exe = d / "string-wide-16"
