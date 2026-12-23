@@ -128,6 +128,13 @@ int main(int argc, char** argv) {
         if (argc != 4) return 2;
         g_hudWidth = std::atoi(argv[3]);
         result = WordWrapToThreeLines(std::atoi(argv[2]));
+    } else if (operation == "legacy") {
+        if (argc != 3) return 2;
+        String legacy(input.c_str());
+        result = legacy.WordWrap(std::atoi(argv[2]));
+        if (legacy.Length() >= static_cast<int>(sizeof(g_strBuffer))) return 3;
+        std::memcpy(g_strBuffer, legacy.m_chars, static_cast<size_t>(legacy.Length()));
+        g_strBuffer[legacy.Length()] = '\0';
     } else {
         return 2;
     }
@@ -354,6 +361,63 @@ class TextWrapContractTests(unittest.TestCase):
         changed, result = self.run_text("width", "WWПривет", 5)
         self.assertEqual(changed, 1)
         self.assertEqual(result.decode("utf-8"), "WW…")
+
+    def test_utf8_wrap_handles_four_or_more_automatic_breaks_without_losing_words(self):
+        original = (
+            "Капитан поднялся на палубу и приказал матросам поднять паруса "
+            "перед долгим путешествием через открытое море"
+        )
+        lines, result = self.run_text("wrap", original, 13, 0)
+        decoded = result.decode("utf-8")
+        self.assertGreaterEqual(lines, 5)
+        self.assertGreaterEqual(decoded.count("\n"), 4)
+        self.assertEqual(decoded.split(), original.split())
+
+    def test_utf8_wrap_preserves_explicit_newlines_while_wrapping_each_paragraph(self):
+        first = "Первая длинная строка содержит несколько важных слов"
+        second = "Вторая строка тоже должна переноситься автоматически"
+        original = first + "\n" + second
+        lines, result = self.run_text("wrap", original, 14, 0)
+        decoded = result.decode("utf-8")
+        self.assertGreaterEqual(lines, 5)
+        self.assertGreaterEqual(decoded.count("\n"), 2)
+        self.assertEqual(decoded.split(), original.split())
+
+        words_before_boundary = len(first.split())
+        observed_boundaries = []
+        seen_words = 0
+        for line in decoded.split("\n")[:-1]:
+            seen_words += len(line.split())
+            observed_boundaries.append(seen_words)
+        self.assertIn(words_before_boundary, observed_boundaries)
+
+    def test_utf8_wrap_never_splits_a_long_unbroken_cyrillic_word(self):
+        long_word = "сверхдлинноесловобезпробелов"
+        original = long_word + " корабль выходит из гавани при ветре"
+        _lines, result = self.run_text("wrap", original, 8, 0)
+        decoded = result.decode("utf-8")
+        self.assertIn(long_word, decoded.splitlines())
+        self.assertEqual(decoded.split(), original.split())
+
+    def test_utf8_wrap_line_breaks_match_legacy_wordwrap_for_equivalent_text(self):
+        samples = (
+            "Капитан поднялся на палубу, приказал поднять паруса и выйти в море.",
+            "Первый абзац: несколько слов, затем продолжение; и финальная фраза.",
+            "Сначала ветер, потом штиль, затем снова сильный попутный ветер.",
+            "Одна строка\nВторая длинная строка продолжается через весь текст",
+        )
+        for sample in samples:
+            legacy_sample = "".join(
+                char if ord(char) < 128 else (" " if char.isspace() else "x")
+                for char in sample
+            )
+            for width in (8, 11, 14, 19):
+                with self.subTest(sample=sample, width=width):
+                    _utf8_lines, utf8_result = self.run_text("wrap", sample, width, 0)
+                    _legacy_lines, legacy_result = self.run_text("legacy", legacy_sample, width)
+                    utf8_line_lengths = [len(line) for line in utf8_result.decode("utf-8").split("\n")]
+                    legacy_line_lengths = [len(line) for line in legacy_result.decode("ascii").split("\n")]
+                    self.assertEqual(utf8_line_lengths, legacy_line_lengths)
 
     def test_invalid_utf8_cp1251_input_keeps_the_legacy_byte_truncation_path(self):
         raw = bytes([0xcf, 0xf0, 0xe8, 0xe2, 0xe5, 0xf2])
