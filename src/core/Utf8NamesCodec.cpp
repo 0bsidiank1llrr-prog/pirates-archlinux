@@ -293,6 +293,33 @@ Result Decode(
     return Result::Success;
 }
 
+Result EncodeChunk(const Names& names, std::vector<std::uint8_t>& output) {
+    std::vector<std::uint8_t> payload;
+    const Result result = Encode(names, payload);
+    if (result != Result::Success) return result;
+    if (payload.size() > MAX_PAYLOAD_BYTES ||
+        payload.size() > std::numeric_limits<std::uint32_t>::max()) {
+        return Result::SizeLimitExceeded;
+    }
+    std::vector<std::uint8_t> chunk;
+    chunk.reserve(8 + payload.size());
+    AppendU32(chunk, P64X_TAG_UTF8_NAMES);
+    AppendU32(chunk, static_cast<std::uint32_t>(payload.size()));
+    chunk.insert(chunk.end(), payload.begin(), payload.end());
+    output.swap(chunk);
+    return Result::Success;
+}
+
+Result DecodeChunk(
+    std::uint32_t tag,
+    const std::uint8_t* data,
+    std::size_t size,
+    Names& output) {
+    if (tag != P64X_TAG_UTF8_NAMES) return Result::InvalidData;
+    if (size > MAX_PAYLOAD_BYTES) return Result::SizeLimitExceeded;
+    return Decode(data, size, output);
+}
+
 const char* ResultName(Result result) noexcept {
     switch (result) {
     case Result::Success:
