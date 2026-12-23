@@ -137,6 +137,8 @@ static bool WriteSaveChunk(unsigned int tag, const void* data, unsigned int size
 
 // Full UTF-8 names live separately from the byte-oriented NameRecord::text fields. Each legacy snapshot records
 // the exact CP1251 bytes represented by its UTF-8 value; save-time reconciliation refreshes only changed slots.
+// Legacy name bytes are explicitly interpreted as Windows-1251. No locale/code-page guessing is performed here; a
+// future non-CP1251 language pack must provide an explicit encoding contract before it can use this save bridge.
 static_assert(CITY_COUNT == Utf8NamesCodec::CITY_NAME_COUNT, "UTF-8 city-name table must match CITY_COUNT");
 static_assert(FLEET_SIZE == Utf8NamesCodec::PLAYER_SHIP_NAME_COUNT, "UTF-8 ship-name table must match FLEET_SIZE");
 
