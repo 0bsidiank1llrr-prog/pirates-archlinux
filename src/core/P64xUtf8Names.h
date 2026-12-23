@@ -35,11 +35,14 @@ struct NameSet {
 // CRC-32/ISO-HDLC (reflected polynomial 0xEDB88320, init/xorout FFFFFFFF).
 [[nodiscard]] std::uint32_t Crc32IsoHdlc(std::span<const std::uint8_t> bytes) noexcept;
 
-// Encode schema-v1 payload bytes, including the trailing CRC. On validation
-// failure, output is unchanged. Allocation failures may propagate normally.
+// Encode schema-v1 payload bytes, including the trailing CRC. Names must be
+// strict UTF-8 without embedded NUL or a leading UTF-8 BOM; bytes are preserved
+// exactly (no Unicode normalization). On validation failure, output is
+// unchanged. Allocation failures may propagate normally.
 [[nodiscard]] bool Encode(const NameSet& names, std::vector<std::uint8_t>& output);
 
-// Decode a complete schema-v1 payload. The result is replaced only after all
+// Decode a complete schema-v1 payload. Names must be strict UTF-8 without
+// embedded NUL or a leading UTF-8 BOM. The result is replaced only after all
 // records, bounds, UTF-8 bytes, and CRC validate; on failure it is unchanged.
 [[nodiscard]] bool Decode(std::span<const std::uint8_t> payload, NameSet& output);
 
