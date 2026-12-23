@@ -1134,6 +1134,7 @@ extern "C" int PiratesVsnprintfMs(char* buffer, size_t size, const char* format,
     int needed = FormatMicrosoft(NULL, 0, format, copy);
     va_end(copy);
     if (needed < 0 || (size_t)needed > kMaxFormattedOutput) {
+        if (buffer != NULL && size > 0) buffer[0] = '\0';
         return -1;
     }
     std::string whole((size_t)needed + 1, '\0');
