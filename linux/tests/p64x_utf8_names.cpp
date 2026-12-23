@@ -142,6 +142,8 @@ void TestEncodeRejectsInvalidNames() {
     assert(!Encode(n, out) && out == std::vector<std::uint8_t>({1, 2, 3}));
     n.player_name = std::string("a\0b", 3);
     assert(!Encode(n, out));
+    n.player_name = "\xEF\xBB\xBFname"; // UTF-8 BOM is not part of schema text
+    assert(!Encode(n, out));
     n.player_name = std::string("\xC0\xAF", 2); // overlong slash
     assert(!Encode(n, out));
     n.player_name = std::string("\x80", 1); // stray continuation
@@ -191,6 +193,7 @@ void TestTextValidationAndBounds() {
 
     for (const std::vector<std::uint8_t>& invalid : {
              std::vector<std::uint8_t>{0},
+             std::vector<std::uint8_t>{0xEF, 0xBB, 0xBF},
              std::vector<std::uint8_t>{0xC0, 0xAF},
              std::vector<std::uint8_t>{0xE2, 0x28, 0xA1},
              std::vector<std::uint8_t>{0xED, 0xA0, 0x80},
