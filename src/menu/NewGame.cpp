@@ -10,6 +10,9 @@
 #include "core/TextWrap.h"
 #include "game/GameGlobals.h"
 #include "game/GameState.h"
+#ifdef PIRATES_MODERN
+#include "game/SaveGame.h"
+#endif
 #include "input/Input.h"
 #include "menu/IntroScene.h"
 #include "menu/PauseMenu.h"
@@ -621,6 +624,9 @@ void EnterPlayerName()
     name.TrimEnd();
     if (name.Length() != 0) {
         g_playerName.text = name.m_chars;
+#ifdef PIRATES_MODERN
+        UpdateUtf8PlayerNameFromLegacy();
+#endif
     }
 }
 
@@ -735,6 +741,9 @@ void EnterShipName(int shipIndex)
     g_playerShipNames[shipIndex].text = name.m_chars;
     g_playerShipNames[shipIndex].gender = 0;
     g_playerShipNames[shipIndex].plural = 0;
+#ifdef PIRATES_MODERN
+    UpdateUtf8PlayerShipNameFromLegacy(shipIndex);
+#endif
     background = NULL;
 }
 
@@ -776,6 +785,9 @@ void EndSignupSheet()
 
 void RunSignupSheet()
 {
+#ifdef PIRATES_MODERN
+    ResetUtf8NamesFromLegacy();
+#endif
     BeginSignupSheet();
     g_difficulty = DIF_Apprentice;
     g_playerSkill = PS_Fencing;
