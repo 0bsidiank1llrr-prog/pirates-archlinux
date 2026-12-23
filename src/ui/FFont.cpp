@@ -113,11 +113,25 @@ static unsigned int UnicodeToLegacyFontSlot(unsigned int codePoint) {
 }
 
 static FontGlyph* GetUnicodeGlyph(FFont* font, unsigned int codePoint) {
-    FontGlyph* glyph = font->GetGlyphCodePoint(codePoint);
-    if (glyph == NULL && !font->m_unicodeFont) {
+    FontGlyph* glyph = NULL;
+    if (font->m_unicodeFont) {
+        glyph = font->GetGlyphCodePoint(codePoint);
+    } else if (codePoint < 0x80) {
+        glyph = font->GetGlyphCodePoint(codePoint);
+    } else if (codePoint <= 0xff) {
+        // A legacy .fnt slot is a Windows-1251 byte, not the Unicode character with the same value.
         const unsigned int legacySlot = UnicodeToLegacyFontSlot(codePoint);
         if (legacySlot != 0) {
             glyph = font->GetGlyphCodePoint(legacySlot);
+        }
+    } else {
+        const unsigned int legacySlot = UnicodeToLegacyFontSlot(codePoint);
+        if (legacySlot != 0) {
+            glyph = font->GetGlyphCodePoint(legacySlot);
+        }
+        // Keep support for custom .fnt maps that explicitly contain Unicode code points outside the byte range.
+        if (glyph == NULL) {
+            glyph = font->GetGlyphCodePoint(codePoint);
         }
     }
     return glyph != NULL ? glyph : font->GetGlyphCodePoint('?');

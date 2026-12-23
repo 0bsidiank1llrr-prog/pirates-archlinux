@@ -78,12 +78,15 @@ int main() {
     Check(direct != NULL && direct->width == 11.0f,
           "legacy .fnt resolves Unicode Cyrillic through its CP1251 slot");
     AddGlyph(legacy, 0x0416, 13.0f);
-    Check(GetUnicodeGlyph(&legacy, 0x0416)->width == 13.0f,
-          "an exact Unicode glyph takes priority over a CP1251 compatibility slot");
+    Check(GetUnicodeGlyph(&legacy, 0x0416)->width == 11.0f,
+          "legacy CP1251 slot takes priority over a numerically colliding Unicode map key");
     legacy.glyphs.erase(0x0416);
     Check(UnicodeToLegacyFontSlot(0x0451) == 0xb8 &&
               GetUnicodeGlyph(&legacy, 0x0451)->width == 7.0f,
           "the CP1251 extension slots resolve Ё and ё");
+    AddGlyph(legacy, 0x00a3, 99.0f);
+    Check(GetUnicodeGlyph(&legacy, 0x00a3)->width == 1.0f,
+          "a non-CP1251 Unicode character never uses an unrelated byte slot");
 
     FFont unicode;
     unicode.m_unicodeFont = true;
