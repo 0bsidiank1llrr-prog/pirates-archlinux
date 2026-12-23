@@ -341,5 +341,163 @@ class StringCatalogueRuntimeTests(unittest.TestCase):
                 self.assertEqual(actual, expected)
 
 
+
+
+def extract_cpp_function(source, signature):
+    start = source.find(signature)
+    if start < 0:
+        raise AssertionError(f"production function not found: {signature}")
+    opening = source.find("{", start)
+    if opening < 0:
+        raise AssertionError(f"function body not found: {signature}")
+    depth = 0
+    for position in range(opening, len(source)):
+        if source[position] == "{":
+            depth += 1
+        elif source[position] == "}":
+            depth -= 1
+            if depth == 0:
+                return source[start:position + 1]
+    raise AssertionError(f"unterminated production function: {signature}")
+
+
+class StringTableStblBinaryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        compiler = next((shutil.which(name) for name in ("c++", "g++", "clang++")
+                         if shutil.which(name)), None)
+        if compiler is None:
+            raise unittest.SkipTest("no C++ compiler available")
+
+        source = (ROOT / "src/core/StringTable.cpp").read_text(encoding="utf-8")
+        header = (ROOT / "src/core/StringTable.h").read_text(encoding="utf-8")
+        enum = re.search(r"enum eStringTableError\s*\{[^}]*\};", header)
+        magic = re.search(r"static const DWORD STRING_TABLE_MAGIC\s*=\s*[^;]+;", source)
+        if not enum or not magic:
+            raise AssertionError("STBL constants or error enum not found")
+        read_header = extract_cpp_function(source, "int StringTable::ReadHeader()")
+        read_index = extract_cpp_function(source, "int StringTable::ReadIndex()")
+        prefix = r"""
+#include <algorithm>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <map>
+#include <vector>
+using DWORD = unsigned int;
+""" + enum.group(0) + "\n" + magic.group(0) + r"""
+class FileStream {
+public:
+    bool open = false;
+    std::vector<unsigned char> data;
+    size_t position = 0;
+    bool IsOpen() const { return open; }
+    DWORD Read(void* destination, DWORD size) {
+        size_t count = std::min<size_t>(size, data.size() - position);
+        if (count) std::memcpy(destination, data.data() + position, count);
+        position += count;
+        return static_cast<DWORD>(count);
+    }
+};
+template <typename K, typename V>
+class NiTMap {
+public:
+    explicit NiTMap(unsigned int) {}
+    void SetAt(K key, V value) { values[key] = value; }
+    std::map<K, V> values;
+};
+struct StringTable {
+    int m_version = 0;
+    int m_language = 0;
+    int m_wideChars = 0;
+    unsigned int m_count = 0;
+    unsigned int m_entrySize = 0;
+    unsigned int m_indexSize = 0;
+    FileStream m_file;
+    NiTMap<unsigned int, unsigned int>* m_keys = nullptr;
+};
+static std::vector<unsigned char> ReadAll() {
+    std::vector<unsigned char> bytes;
+    int c;
+    while ((c = std::getchar()) != EOF) bytes.push_back(static_cast<unsigned char>(c));
+    return bytes;
+}
+int main(int argc, char** argv) {
+    if (argc < 2) return 2;
+    StringTable table;
+    table.m_file.data = ReadAll();
+    table.m_file.open = true;
+    const char* mode = argv[1];
+    if (std::strcmp(mode, "header") == 0) {
+        int result = table.ReadHeader();
+        std::printf("%d %d %d %d %u %u %u\n", result, table.m_version,
+                    table.m_language, table.m_wideChars, table.m_count,
+                    table.m_entrySize, table.m_indexSize);
+        return 0;
+    }
+    if (std::strcmp(mode, "index") == 0 && argc == 3) {
+        table.m_indexSize = static_cast<unsigned int>(std::strtoul(argv[2], nullptr, 10));
+        int result = table.ReadIndex();
+        std::printf("%d\n", result);
+        if (table.m_keys) {
+            for (const auto& entry : table.m_keys->values)
+                std::printf("%08x %u\n", entry.first, entry.second);
+            delete table.m_keys;
+        }
+        return 0;
+    }
+    return 2;
+}
+"""
+        harness = prefix + "\n" + read_header + "\n" + read_index + "\n"
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        cpp = Path(cls.temp.name) / "stbl_harness.cpp"
+        cls.exe = Path(cls.temp.name) / "stbl_harness"
+        cpp.write_text(harness, encoding="utf-8")
+        result = subprocess.run(
+            [compiler, "-std=c++17", "-O1", "-w", str(cpp), "-o", str(cls.exe)],
+            capture_output=True, text=True, timeout=180
+        )
+        if result.returncode:
+            raise AssertionError("STBL harness compilation failed:\n" + result.stderr)
+
+    def run_driver(self, mode, data, *args):
+        result = subprocess.run(
+            [str(self.exe), mode, *map(str, args)], input=data,
+            capture_output=True, timeout=30
+        )
+        self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", "replace"))
+        return result.stdout.decode("ascii").splitlines()
+
+    def test_read_header_accepts_stbl_and_exposes_all_header_words(self):
+        data = __import__("struct").pack("<7I", 0x4C425453, 3, 9, 1, 2, 12, 16)
+        lines = self.run_driver("header", data)
+        self.assertEqual(
+            list(map(int, lines[0].split())),
+            [0, 3, 9, 1, 2, 12, 16],
+        )
+
+    def test_read_header_rejects_bad_magic_and_truncated_header(self):
+        struct = __import__("struct")
+        bad_magic = struct.pack("<7I", 0x12345678, 1, 6, 0, 0, 0, 0)
+        self.assertEqual(int(self.run_driver("header", bad_magic)[0].split()[0]), 2)
+        self.assertEqual(int(self.run_driver("header", b"ST")[0].split()[0]), 12)
+        truncated = struct.pack("<3I", 0x4C425453, 1, 6)
+        self.assertEqual(int(self.run_driver("header", truncated)[0].split()[0]), 12)
+
+    def test_read_index_reads_hash_index_pairs(self):
+        import struct
+        data = struct.pack("<4I", 0x12345678, 0, 0xFFFFFFFF, 1)
+        lines = self.run_driver("index", data, len(data))
+        self.assertEqual(lines[0], "0")
+        self.assertEqual(lines[1:], ["12345678 0", "ffffffff 1"])
+
+    def test_read_index_accepts_zero_size_and_reports_truncated_pairs(self):
+        self.assertEqual(self.run_driver("index", b"", 0), ["0"])
+        self.assertEqual(self.run_driver("index", b"\x01\x02\x03\x04", 8), ["11"])
+        self.assertEqual(self.run_driver("index", b"\x01\x02\x03\x04" * 2, 9), ["11"])
+
+
 if __name__ == "__main__":
     unittest.main()
