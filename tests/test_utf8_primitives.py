@@ -109,6 +109,24 @@ int main() {
                 offset = next;
             }
             std::cout << (rebuilt == bytes ? '1' : '0') << '\n';
+        } else if (operation == 'Q') {
+            const char raw[] = {
+                'A', static_cast<char>(0xC3), static_cast<char>(0xA9)
+            };
+            const std::string_view view(raw, sizeof(raw));
+            std::size_t count = 0;
+            std::size_t first_offset = 99;
+            std::size_t end_offset = 0;
+            char32_t cp = 0;
+            std::size_t next = 0;
+            const bool ok =
+                Utf8::IsValid(view) &&
+                Utf8::CountCodePoints(view, count) && count == 2 &&
+                Utf8::ByteOffsetForCodePoint(view, 1, first_offset) && first_offset == 1 &&
+                Utf8::ByteOffsetForCodePoint(view, 2, end_offset) && end_offset == sizeof(raw) &&
+                Utf8::DecodeNext(view, 1, cp, next) == Utf8::DecodeStatus::Success &&
+                cp == 0x00E9 && next == sizeof(raw);
+            std::cout << (ok ? "ok" : "fail") << '\\n';
         } else if (operation == 'X') {
             for (std::uint32_t value = 0; value <= 0x10FFFF; ++value) {
                 if (value >= 0xD800 && value <= 0xDFFF) continue;
@@ -246,6 +264,8 @@ class Utf8PrimitivesTests(unittest.TestCase):
                 "e24180", "e28241",
                 "f0", "f090", "f09080", "f0908041",
                 "eda080", "edbfbf", "f4908080",
+                "c3", "61c3", "61e282", "61f09080",
+                "f0808080", "f08fbfbf", "61c08062",
             ]
         )
         lines = self.run_commands([f"V {value}" for value in invalid])
@@ -305,6 +325,9 @@ class Utf8PrimitivesTests(unittest.TestCase):
         ):
             with self.subTest(encoded=encoded):
                 self.assertEqual(self.run_commands([f"R {encoded}"]), ["1"])
+
+    def test_non_nul_terminated_input_buffer(self):
+        self.assertEqual(self.run_commands(["Q"]), ["ok"])
 
     def test_exhaustive_round_trip_for_every_unicode_scalar_value(self):
         self.assertEqual(self.run_commands(["X"]), ["ok"])
