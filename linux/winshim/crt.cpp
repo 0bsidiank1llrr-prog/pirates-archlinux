@@ -865,7 +865,7 @@ static bool FormatOne(std::string* output, const char* format, ...) {
     va_copy(measure, args);
     int needed = vsnprintf(NULL, 0, format, measure);
     va_end(measure);
-    if (needed < 0) {
+    if (needed < 0 || needed == INT_MAX) {
         va_end(args);
         return false;
     }
@@ -994,7 +994,7 @@ static int FormatMicrosoft(char* buffer, size_t size, const char* format, va_lis
             }
             spec += 's';
             int needed = snprintf(NULL, 0, spec.c_str(), value);
-            if (needed < 0) return -1;
+            if (needed < 0 || needed == INT_MAX) return -1;
             formatted.resize((size_t)needed + 1);
             int made = snprintf(&formatted[0], formatted.size(), spec.c_str(), value);
             if (made != needed) return -1;
@@ -1103,7 +1103,7 @@ extern "C" int PiratesVsnprintfMs(char* buffer, size_t size, const char* format,
     va_copy(copy, args);
     int needed = FormatMicrosoft(NULL, 0, format, copy);
     va_end(copy);
-    if (needed < 0) {
+    if (needed < 0 || needed == INT_MAX) {
         return -1;
     }
     std::string whole((size_t)needed + 1, '\0');
