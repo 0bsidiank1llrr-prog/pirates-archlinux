@@ -40,7 +40,7 @@ public:
 
     // The text's colour.
     void SetColor(NiColorA color);
-    // Adds the character to the end of the text, the glyph in the colour.
+    // Appends one byte, not a Unicode scalar; provide complete UTF-8 strings through SetText.
     void AppendChar(char c, NiColorA color);
     // The width of the text's first count characters (all of it for FXT_WHOLE_TEXT; 0 when there is no text), in
     // the font's pixels.
