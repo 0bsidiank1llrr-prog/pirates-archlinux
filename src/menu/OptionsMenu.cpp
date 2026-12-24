@@ -467,8 +467,8 @@ static bool CanUseOptionUtf8Formatter()
 // UTF-8 bytes; validate its result before any UTF-8 buffer publication.
 static bool PrepareOptionUtf8Text(Utf8Text& text)
 {
-    // Utf8Text currently rejects embedded U+0000 in TryCreate; keep the
-    // length-aware invariant explicit before passing bytes to String's C-string API.
+    // UTF-8 permits U+0000, but the game String and output APIs are NUL-terminated.
+    // Reject it before passing bytes to String's C-string constructor.
     if (text.Bytes().find('\0') != std::string_view::npos) {
         return false;
     }

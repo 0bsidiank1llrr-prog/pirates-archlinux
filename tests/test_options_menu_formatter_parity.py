@@ -823,6 +823,15 @@ static void TestPauseMenuAdapterParity() {
           "OptionsMenu PAUSEMENU adapter falls back for legacy STBL catalogues");
 }
 
+static void TestEmbeddedNulIsRejectedBeforeStringBridge() {
+    const std::string bytes("left\0right", 10);
+    Utf8Text text;
+    Check(Utf8Text::TryCreate(std::string_view(bytes.data(), bytes.size()), text),
+          "Utf8Text accepts a valid UTF-8 string containing U+0000");
+    Check(!PrepareOptionUtf8Text(text),
+          "OptionsMenu rejects embedded U+0000 before constructing a NUL-terminated String");
+}
+
 static void TestOverCapacityRussianFallback() {
     StringTable table;
     const char* source = "Water Detail";
@@ -902,6 +911,7 @@ int main() {
     TestFormatterAndGlobalCatalogueCoherence();
     TestLegacyCatalogueFallback();
     TestPauseMenuAdapterParity();
+    TestEmbeddedNulIsRejectedBeforeStringBridge();
     TestOverCapacityRussianFallback();
     TestHookAndFallbackParity();
     TestResolutionPromptAppendAndPadMarkup();
