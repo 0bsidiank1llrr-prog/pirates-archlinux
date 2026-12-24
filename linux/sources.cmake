@@ -578,6 +578,7 @@ set(GAME_SOURCES
   src/audio/GameAudio.cpp
   src/core/Utf8.cpp
   src/core/Utf8Text.cpp
+  src/core/Utf8TextFile.cpp
   src/core/Utf8NamesCodec.cpp
   src/game/Utf8NamesStore.cpp
   src/game/Utf8Names.cpp
@@ -585,6 +586,7 @@ set(GAME_SOURCES
   src/core/TextWrap.cpp
   src/render/HudPanel.cpp
   src/platform/MovieAndGamepad.cpp
+  src/platform/MovieSubtitleText.cpp
   src/platform/WinMain.cpp
   src/render/InterfaceTexture.cpp
   src/platform/Benchmark.cpp
