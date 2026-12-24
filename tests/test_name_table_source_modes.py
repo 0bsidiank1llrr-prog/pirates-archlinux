@@ -9,20 +9,20 @@ SOURCE = (ROOT / "src/game/NameTables.cpp").read_text(encoding="utf-8")
 
 def function_source(name: str) -> str:
     start = SOURCE.index(f"void {name}()")
-    end = SOURCE.find("\\nvoid ", start + 1)
+    end = SOURCE.find("\nvoid ", start + 1)
     return SOURCE[start:] if end < 0 else SOURCE[start:end]
 
 
 class NameTableSourceModeTests(unittest.TestCase):
     def test_modern_reader_is_in_a_modern_only_block(self):
-        start = SOURCE.index('#ifdef PIRATES_MODERN\\n\\nclass NameTableReader')
-        end = SOURCE.index("\\n#endif", start)
+        start = SOURCE.index('#ifdef PIRATES_MODERN\n\nclass NameTableReader')
+        end = SOURCE.index("\n#endif", start)
         block = SOURCE[start:end]
         self.assertIn("ReadUtf8TextAsset", block)
         self.assertIn("GetRussianNameTableCp1251FallbackResourcePath", block)
         self.assertNotIn("#else", block)
 
-        include_start = SOURCE.index('#ifdef PIRATES_MODERN\\n#include "core/Utf8TextFile.h"')
+        include_start = SOURCE.index('#ifdef PIRATES_MODERN\n#include "core/Utf8TextFile.h"')
         include_end = SOURCE.index("#endif", include_start)
         includes = SOURCE[include_start:include_end]
         self.assertIn("NameTablesResource.h", includes)
@@ -31,7 +31,7 @@ class NameTableSourceModeTests(unittest.TestCase):
         for name in ("LoadCityNames", "LoadShipNames", "LoadLocationNames", "LoadPirateNames"):
             with self.subTest(loader=name):
                 source = function_source(name)
-                matching_marker = source.index("#else\\n\\n    TextFileStream file;")
+                matching_marker = source.index("#else\n\n    TextFileStream file;")
                 matching_end = source.rindex("#endif")
                 modern_body = source[:matching_marker]
                 matching_body = source[matching_marker:matching_end]
