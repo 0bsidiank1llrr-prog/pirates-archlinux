@@ -81,6 +81,12 @@ class OptionsMenuFormatterMigrationTests(unittest.TestCase):
         self.assertIn("g_textFormatter.AppendText(keyboardPrompt);", self.source)
 
     def test_shared_buffer_helper_is_bounded_and_failure_atomic(self):
+        self.assertIn("#ifndef CORE_UTF8FORMATBUFFER_H", self.buffer)
+        self.assertIn("#if defined(PIRATES_MODERN)", self.buffer)
+        self.assertIn("prefix is caller-owned legacy storage", self.buffer)
+        self.assertNotIn("Utf8Text::IsValid(bytes)", self.buffer)
+        self.assertIn("target_compile_definitions(utf8_format_buffer_check PRIVATE PIRATES_MODERN)", self.cmake)
+        self.assertIn("text.Bytes().find('\\0')", self.source)
         for operation in ("CopyUtf8TextToBuffer", "AppendUtf8TextToBuffer"):
             self.assertIn(f"inline bool {operation}", self.buffer)
         self.assertIn("std::memchr(destination, '\\0', capacity)", self.buffer)

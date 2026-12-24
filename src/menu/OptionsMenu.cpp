@@ -467,6 +467,11 @@ static bool CanUseOptionUtf8Formatter()
 // UTF-8 bytes; validate its result before any UTF-8 buffer publication.
 static bool PrepareOptionUtf8Text(Utf8Text& text)
 {
+    // Utf8Text currently rejects embedded U+0000 in TryCreate; keep the
+    // length-aware invariant explicit before passing bytes to String's C-string API.
+    if (text.Bytes().find(' ') != std::string_view::npos) {
+        return false;
+    }
     String decorated(text.c_str());
     g_textFormatter.OnTextFormatted(&decorated);
     Utf8Text validated;

@@ -66,6 +66,7 @@ set_tests_properties(pedia.utf8_text PROPERTIES LABELS "linux;unit" TIMEOUT 30)
 add_executable(utf8_format_buffer_check utf8_format_buffer.cpp
   ${ROOT}/src/core/Utf8.cpp ${ROOT}/src/core/Utf8Text.cpp)
 target_include_directories(utf8_format_buffer_check PRIVATE ${ROOT}/src)
+target_compile_definitions(utf8_format_buffer_check PRIVATE PIRATES_MODERN)
 add_test(NAME core.utf8_format_buffer COMMAND utf8_format_buffer_check)
 set_tests_properties(core.utf8_format_buffer PROPERTIES LABELS "linux;unit" TIMEOUT 30)
 

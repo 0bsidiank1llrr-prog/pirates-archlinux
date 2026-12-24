@@ -1,5 +1,7 @@
-#pragma once
+#ifndef CORE_UTF8FORMATBUFFER_H
+#define CORE_UTF8FORMATBUFFER_H
 
+#if defined(PIRATES_MODERN)
 #include <cstddef>
 #include <cstring>
 #include <string_view>
@@ -17,8 +19,9 @@ inline bool CopyUtf8TextToBuffer(
         return false;
     }
 
+    // Utf8Text is valid by construction; only the destination capacity remains to check.
     const std::string_view bytes = text.Bytes();
-    if (!Utf8Text::IsValid(bytes) || bytes.size() >= capacity) {
+    if (bytes.size() >= capacity) {
         return false;
     }
 
@@ -50,6 +53,9 @@ inline bool AppendUtf8TextToBuffer(
         static_cast<const char*>(terminator) - destination;
     const std::string_view prefix(destination, used);
     const std::string_view suffix = text.Bytes();
+    // The existing buffer is caller-owned legacy storage, not Utf8Text. Validate
+    // it explicitly so an append cannot mix UTF-8 with CP1251 or malformed bytes.
+    // Keep the suffix check as a defensive assertion of Utf8Text's invariant.
     if (!Utf8Text::IsValid(prefix) || !Utf8Text::IsValid(suffix) ||
         suffix.size() > capacity - used - 1) {
         return false;
@@ -61,3 +67,7 @@ inline bool AppendUtf8TextToBuffer(
     destination[used + suffix.size()] = '\0';
     return true;
 }
+
+#endif  // defined(PIRATES_MODERN)
+
+#endif  // CORE_UTF8FORMATBUFFER_H
