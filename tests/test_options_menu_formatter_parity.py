@@ -184,6 +184,11 @@ public:
         Sync();
         return *this;
     }
+    String& operator=(const std::string& value) {
+        m_storage = value;
+        Sync();
+        return *this;
+    }
 
     int Length() const { return static_cast<int>(m_storage.size()); }
     void Append(const char* value) {
@@ -298,7 +303,6 @@ char* TextFormatter::AppendText(const char* format, ...) {
     return FormatV(format, args, true);
 }
 
-void TextFormatter::OnTextFormatted(String* text);
 
 static void ResetBuffer() {
     std::memset(g_strBuffer, 0, sizeof(g_strBuffer));
