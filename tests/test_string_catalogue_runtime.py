@@ -89,8 +89,10 @@ int main(int argc, char** argv) {
         std::string first, second;
         if (!HexDecode(lines[0], &first) || !HexDecode(lines[1], &second)) return 4;
         std::unordered_map<unsigned int, std::string> translations;
-        int firstResult = LoadCatalogue(first, &translations);
-        int secondResult = firstResult == STE_OK ? LoadCatalogue(second, &translations) : firstResult;
+        std::unordered_map<unsigned int, std::string> utf8Translations;
+        int firstResult = LoadCatalogue(first, &translations, &utf8Translations);
+        int secondResult = firstResult == STE_OK
+            ? LoadCatalogue(second, &translations, &utf8Translations) : firstResult;
         std::printf("%d\t%d\n", firstResult, secondResult);
         for (const auto& entry : translations) {
             std::printf("%08x\t", entry.first);
@@ -101,7 +103,8 @@ int main(int argc, char** argv) {
     }
     if (mode == "catalogue") {
         std::unordered_map<unsigned int, std::string> translations;
-        int result = LoadCatalogue(ReadAll(), &translations);
+        std::unordered_map<unsigned int, std::string> utf8Translations;
+        int result = LoadCatalogue(ReadAll(), &translations, &utf8Translations);
         std::printf("%d\n", result);
         if (result == STE_OK) {
             for (const auto& entry : translations) {
@@ -149,7 +152,8 @@ class StringCatalogueRuntimeTests(unittest.TestCase):
         cls.exe = Path(cls.temp.name) / "catalogue_harness"
         cpp.write_text(harness, encoding="utf-8")
         result = subprocess.run(
-            [compiler, "-std=c++17", "-O1", "-w", "-I", str(ROOT / "src"), str(cpp), str(ROOT / "src/core/Utf8.cpp"), "-o", str(cls.exe)],
+            [compiler, "-std=c++17", "-O1", "-w", "-I", str(ROOT / "src"), str(cpp),
+             str(ROOT / "src/core/Utf8.cpp"), str(ROOT / "src/core/Utf8Text.cpp"), "-o", str(cls.exe)],
             capture_output=True, text=True, timeout=180
         )
         if result.returncode:
@@ -164,7 +168,8 @@ class StringCatalogueRuntimeTests(unittest.TestCase):
         return self.run_driver(mode, ("\n".join(inputs) + "\n").encode("ascii")).split("\n")[:-1]
 
     def catalogue(self, text):
-        lines = self.run_driver("catalogue", text.encode("utf-8")).splitlines()
+        data = text.encode("utf-8") if isinstance(text, str) else text
+        lines = self.run_driver("catalogue", data).splitlines()
         code, entries = int(lines[0]), {}
         for line in lines[1:]:
             key, value = line.split("\t")
@@ -272,6 +277,14 @@ class StringCatalogueRuntimeTests(unittest.TestCase):
         self.assertEqual(first, self.errors["STE_OK"])
         self.assertEqual(second, self.errors["STE_DUPLICATE_HASH"])
 
+    def test_catalogue_accepts_unicode_outside_cp1251_while_legacy_projection_omits_it(self):
+        code, entries = self.catalogue(
+            "hash\ttranslation\n00000001\tCafé 🌍\n"
+        )
+        self.assertEqual(code, self.errors["STE_OK"])
+        # The old String map contains only values representable by its original code page.
+        self.assertEqual(entries, {})
+
     def test_hash_parser(self):
         cases = {
             "0": "00000000", "00000001": "00000001", "12345678": "12345678",
@@ -315,7 +328,7 @@ class StringCatalogueRuntimeTests(unittest.TestCase):
             ("translation\tsource\nX\tY\n", "STE_BAD_FORMAT"),
             ("hash\ttranslation\n00000001\n", "STE_BAD_FORMAT"),
             ("hash\ttranslation\nZZ\tX\n", "STE_BAD_HASH"),
-            ("hash\ttranslation\n00000001\t中文\n", "STE_BAD_ENCODING"),
+            (b"hash\ttranslation\n00000001\t\xff\n", "STE_BAD_ENCODING"),
             ("hash\ttranslation\n00000001\tA\n00000001\tB\n", "STE_DUPLICATE_HASH"),
         ]
         for text, error in cases:
@@ -568,6 +581,7 @@ class StringTableDynamicCatalogueTests(unittest.TestCase):
 #include <vector>
 #include "core/Cp1251.h"
 #include "core/Utf8.h"
+#include "core/Utf8Text.h"
 using DWORD = unsigned int;
 """ + enum.group(0) + r"""
 static const int FM_Read = 0;
@@ -643,7 +657,8 @@ int main(int argc, char** argv) {
     std::string staticData, dynamicData;
     if (!HexDecode(lines[0], &staticData) || !HexDecode(lines[1], &dynamicData)) return 4;
     std::unordered_map<unsigned int, std::string> translations;
-    int staticResult = LoadCatalogue(staticData, &translations);
+    std::unordered_map<unsigned int, std::string> utf8Translations;
+    int staticResult = LoadCatalogue(staticData, &translations, &utf8Translations);
     String path = {argv[1]};
     if (lines[1] != "-") {
         std::string dynamicPath(path.m_chars);
@@ -653,7 +668,7 @@ int main(int argc, char** argv) {
         AssetStream::files[dynamicPath] = dynamicData;
     }
     int dynamicResult = staticResult == STE_OK
-        ? LoadDynamicCatalogue(&path, &translations) : staticResult;
+        ? LoadDynamicCatalogue(&path, &translations, &utf8Translations) : staticResult;
     std::printf("%d\t%d\n", staticResult, dynamicResult);
     for (const auto& entry : translations) {
         std::printf("%08x\t", entry.first);
@@ -670,7 +685,7 @@ int main(int argc, char** argv) {
         cls.exe = Path(cls.temp.name) / "dynamic_catalogue_harness"
         cpp.write_text(harness, encoding="utf-8")
         result = subprocess.run(
-            [compiler, "-std=c++17", "-O1", "-w", "-I", str(ROOT / "src"), str(cpp), str(ROOT / "src/core/Utf8.cpp"), "-o", str(cls.exe)],
+            [compiler, "-std=c++17", "-O1", "-w", "-I", str(ROOT / "src"), str(cpp), str(ROOT / "src/core/Utf8.cpp"), str(ROOT / "src/core/Utf8Text.cpp"), "-o", str(cls.exe)],
             capture_output=True, text=True, timeout=180
         )
         if result.returncode:
