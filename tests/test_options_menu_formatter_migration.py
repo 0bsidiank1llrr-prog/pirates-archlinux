@@ -16,6 +16,7 @@ class OptionsMenuFormatterMigrationTests(unittest.TestCase):
         cls.source = OPTIONS.read_text(encoding="utf-8")
         cls.buffer = BUFFER.read_text(encoding="utf-8")
         cls.cmake = CMAKE.read_text(encoding="utf-8")
+        cls.pause_menu_header = (ROOT / "src/menu/PauseMenu.h").read_text(encoding="utf-8")
 
     def test_all_non_save_option_sites_use_the_utf8_adapter(self):
         # 110 ordinary source/choice calls, one typed @PAUSEMENU call, and
@@ -53,6 +54,7 @@ class OptionsMenuFormatterMigrationTests(unittest.TestCase):
     def test_pause_menu_uses_a_typed_list_index_and_has_legacy_fallback(self):
         self.assertIn('FormatUtf8("@PAUSEMENU", arguments, &formatted)', self.source)
         self.assertIn("Utf8FormatArgument::ListIndex(static_cast<std::size_t>(page))", self.source)
+        self.assertRegex(self.pause_menu_header, r"\bPMP_Options\s*=\s*9\s*,")
         self.assertIn('g_textFormatter.SetText("@PAUSEMENU", page);', self.source)
 
     def test_choose_prompt_pad_markup_and_complete_fallback_are_preserved(self):
