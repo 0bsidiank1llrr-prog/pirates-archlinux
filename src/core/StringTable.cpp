@@ -201,7 +201,7 @@ static int LoadCatalogue(
 static int LoadDynamicCatalogue(
     const String* path,
     std::unordered_map<unsigned int, std::string>* translations,
-    std::unordered_map<unsigned int, Utf8Text>* utf8Translations) {
+    std::unordered_map<unsigned int, std::string>* utf8Translations) {
     std::string extraPath(path->m_chars);
     const size_t separator = extraPath.find_last_of("/\\");
     const size_t filename = separator == std::string::npos ? 0 : separator + 1;

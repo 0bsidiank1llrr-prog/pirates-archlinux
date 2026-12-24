@@ -418,7 +418,7 @@ class StringTableUtf8LookupTests(unittest.TestCase):
         self.assertEqual(records[1]["utf8"], b"utf8-sentinel")
 
     def test_utf8_lookup_is_specific_to_tsv_catalogues(self):
-        static = "hash\\ttranslation\\n00000001\\tLegacy\\n"
+        static = "hash\ttranslation\n00000001\tLegacy\n"
         status, records = self.lookup(static, None, 1, path="legacy-stbl")
         self.assertEqual(status, (0, 0))
         self.assertFalse(records[1]["utf8_found"])
