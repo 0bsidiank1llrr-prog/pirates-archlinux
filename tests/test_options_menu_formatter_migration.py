@@ -28,7 +28,7 @@ class OptionsMenuFormatterMigrationTests(unittest.TestCase):
     def test_only_the_four_save_related_source_calls_remain_at_the_call_sites(self):
         run_options = self.source[
             self.source.index("void RunOptionsPage("):
-            self.source.index("void RunSailsAndFlagsPage(")
+            self.source.index("RunSailsAndFlagsPage(")
         ]
         for exact in (
             'g_textFormatter.SetText("quit");\n                    SaveGame(g_strBuffer, NULL, true);',
