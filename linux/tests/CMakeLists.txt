@@ -61,6 +61,14 @@ target_include_directories(pedia_utf8_check PRIVATE ${ROOT}/src)
 add_test(NAME pedia.utf8_text COMMAND pedia_utf8_check)
 set_tests_properties(pedia.utf8_text PROPERTIES LABELS "linux;unit" TIMEOUT 30)
 
+
+# Bounded, failure-atomic UTF-8 C-buffer adapters used by formatter consumers.
+add_executable(utf8_format_buffer_check utf8_format_buffer.cpp
+  ${ROOT}/src/core/Utf8.cpp ${ROOT}/src/core/Utf8Text.cpp)
+target_include_directories(utf8_format_buffer_check PRIVATE ${ROOT}/src)
+add_test(NAME core.utf8_format_buffer COMMAND utf8_format_buffer_check)
+set_tests_properties(core.utf8_format_buffer PROPERTIES LABELS "linux;unit" TIMEOUT 30)
+
 # Production-linked typed UTF-8 token formatter regression test.
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 add_test(NAME core.textformatter_utf8_tokens
