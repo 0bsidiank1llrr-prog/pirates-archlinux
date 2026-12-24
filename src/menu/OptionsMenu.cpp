@@ -544,7 +544,7 @@ static void SetResolutionSwitchPrompt()
     // Restart the complete legacy SetText/AppendText sequence after any failure.
     g_textFormatter.SetText(heading);
 #ifdef PIRATES_MODERN
-    g_textFormatter.AppendText(ChoosePrompt(keyboardPrompt, padPrompt));
+    g_textFormatter.AppendText(prompt);
 #else
     g_textFormatter.AppendText(keyboardPrompt);
 #endif

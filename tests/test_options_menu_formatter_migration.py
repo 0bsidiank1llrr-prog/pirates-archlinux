@@ -60,7 +60,7 @@ class OptionsMenuFormatterMigrationTests(unittest.TestCase):
         self.assertIn("ChoosePrompt(keyboardPrompt, padPrompt)", self.source)
         self.assertIn("AppendUtf8TextToBuffer(formattedPrompt, g_strBuffer, sizeof(g_strBuffer))", self.source)
         self.assertIn("g_textFormatter.SetText(heading);", self.source)
-        self.assertIn("g_textFormatter.AppendText(ChoosePrompt(keyboardPrompt, padPrompt));", self.source)
+        self.assertIn("g_textFormatter.AppendText(prompt);", self.source)
         self.assertIn("g_textFormatter.AppendText(keyboardPrompt);", self.source)
 
     def test_shared_buffer_helper_is_bounded_and_failure_atomic(self):
