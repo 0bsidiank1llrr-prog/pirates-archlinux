@@ -621,7 +621,7 @@ class OptionsMenuFormatterParityTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("matches legacy English output", result.stdout)
         self.assertIn("matches decoded legacy Russian output", result.stdout)
-        self.assertIn("pad markup survives", result.stdout)
+        self.assertIn("ChoosePrompt <B> markup survives", result.stdout)
         self.assertIn("full legacy SetText path", result.stdout)
 
 
