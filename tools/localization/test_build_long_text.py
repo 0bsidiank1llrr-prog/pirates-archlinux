@@ -48,7 +48,7 @@ class LongTextBuilderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "malformed"):
             validate_credits("|100;capt kidd 48pt Производство\n")
 
-    def test_builds_root_level_cp1251_resources_without_bom(self):
+    def test_builds_utf8_pedia_and_cp1251_credits_without_bom(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             source = root / "one-c"
@@ -74,8 +74,10 @@ class LongTextBuilderTests(unittest.TestCase):
             self.assertFalse(credits.startswith(b"\xef\xbb\xbf"))
             self.assertFalse(pedia.startswith(b"\xef\xbb\xbf"))
             self.assertIn("Cafe".encode("cp1251"), credits)
-            self.assertIn("Еж".encode("cp1251"), pedia)
-            self.assertIn("йод".encode("cp1251"), pedia)
+            decoded_pedia = pedia.decode("utf-8")
+            self.assertIn("Ёж", decoded_pedia)
+            self.assertIn("йод", decoded_pedia)
+            self.assertEqual(decoded_pedia.encode("utf-8"), pedia)
 
 
     def test_build_localizes_english_credit_role_labels(self):
