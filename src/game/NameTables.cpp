@@ -10,8 +10,13 @@
 #include "game/GameGlobals.h"
 #include "game/GameState.h"
 #include "game/ShipSpawn.h"
+#include "game/NameTablesResource.h"
 #ifdef PIRATES_MODERN
+#include "core/Utf8TextFile.h"
+#include "game/NameTableText.h"
 #include "game/Utf8Names.h"
+#include <string>
+#include <vector>
 #endif
 
 enum {
@@ -54,14 +59,89 @@ static __forceinline void ReadNameLine(TextFileStream& file, String& line)
     line.TrimEnd();
 }
 
+class NameTableReader {
+public:
+    NameTableReader()
+        : m_useUtf8(false)
+#ifdef PIRATES_MODERN
+        , m_nextLine(0)
+#endif
+    {
+    }
+
+    bool Open(const char* baseName) {
+        String suffix = g_textFormatter.GetLanguageCode();
+        const char* russianPath = GetRussianNameTableResourcePath(
+            g_textFormatter.m_language == LANGUAGE_RUSSIAN, baseName, suffix.m_chars);
+        if (russianPath != NULL) {
+#ifdef PIRATES_MODERN
+            Utf8Text document;
+            if (!ReadUtf8TextAsset(russianPath, document) ||
+                !NameTableText::DecodeUtf8Lines(document.Bytes(), m_utf8Lines)) {
+                return false;
+            }
+            m_useUtf8 = true;
+            return true;
+#else
+            m_legacy.OpenText(russianPath, FM_Read, FF_None, 0);
+            return true;
+#endif
+        }
+
+        String path;
+        MakeNameFilePath(path, baseName);
+        m_legacy.OpenText(path.m_chars, FM_Read, FF_None, 0);
+        return true;
+    }
+
+    bool AtEnd() {
+#ifdef PIRATES_MODERN
+        if (m_useUtf8) return m_nextLine >= m_utf8Lines.size();
+#endif
+        return m_legacy.AtEnd();
+    }
+
+    void ReadLine(String& line) {
+#ifdef PIRATES_MODERN
+        if (m_useUtf8) {
+            const std::string& value = m_utf8Lines[m_nextLine++];
+            line.Assign(value.data(), static_cast<int>(value.size()));
+            line.TrimStart();
+            line.TrimEnd();
+            return;
+        }
+#endif
+        ReadNameLine(m_legacy, line);
+    }
+
+    void Close() {
+#ifdef PIRATES_MODERN
+        if (m_useUtf8) {
+            m_utf8Lines.clear();
+            m_nextLine = 0;
+            return;
+        }
+#endif
+        m_legacy.Close();
+    }
+
+private:
+    TextFileStream m_legacy;
+#ifdef PIRATES_MODERN
+    std::vector<std::string> m_utf8Lines;
+    std::size_t m_nextLine;
+#endif
+    bool m_useUtf8;
+};
+
 // The name lists in PirateNames: lines up to the next list fill names[0], names[stride], ... until count names are
 // read or the file ends. Headers and comments are skipped, not counted.
-static __forceinline void ReadPirateNameList(TextFileStream& file, String& line, NameRecord* names, size_t count,
+static __forceinline void ReadPirateNameList(NameTableReader& file, String& line, NameRecord* names, size_t count,
                                               int stride)
 {
     NameRecord* end = names + count * stride;
     for (NameRecord* name = names; !file.AtEnd() && name < end;) {
-        ReadNameLine(file, line);
+        file.ReadLine(line);
         char first = line.m_chars[0];
         if (line.Length() != 0 && first != ';' && first != '#') {
             String* text = &name->text;
@@ -85,12 +165,11 @@ void LoadCityLocations()
 void LoadCityNames()
 {
     String line;
-    TextFileStream file;
-    MakeNameFilePath(line, "CityNames");
-    file.OpenText(line.m_chars, FM_Read, FF_None, 0);
+    NameTableReader file;
+    if (!file.Open("CityNames")) return;
     NameRecord* name = g_cityNames;
     while (!file.AtEnd()) {
-        ReadNameLine(file, line);
+        file.ReadLine(line);
         char first = line.m_chars[0];
         if (line.Length() != 0 && first != '#' && first != ';') {
             ParseNameRecord(&line, name);
@@ -102,16 +181,15 @@ void LoadCityNames()
 
 void LoadShipNames()
 {
-    TextFileStream file;
+    NameTableReader file;
     String line;
     int shipClass = -1;
     int index = 0;
-    MakeNameFilePath(line, "ShipNames");
-    file.OpenText(line.m_chars, FM_Read, FF_None, 0);
+    if (!file.Open("ShipNames")) return;
     // The lists are in nation order, SHIP_NAME_CLASSES lists per nation, each opened by a '#' header.
     int nationList = 0;
     do {
-        ReadNameLine(file, line);
+        file.ReadLine(line);
         char first = line.m_chars[0];
         if (line.Length() != 0 && first != ';') {
             if (first == '#') {
@@ -147,15 +225,14 @@ void NamePlayerShipsRevenge()
 
 void LoadLocationNames()
 {
-    TextFileStream file;
+    NameTableReader file;
     String line;
     int index = 0;
-    MakeNameFilePath(line, "Location_Names");
-    file.OpenText(line.m_chars, FM_Read, FF_None, 0);
+    if (!file.Open("Location_Names")) return;
     // One list per nation, each opened by a '#' header.
     int list = -LOCATION_NAMES_PER_NATION;
     do {
-        ReadNameLine(file, line);
+        file.ReadLine(line);
         char first = line.m_chars[0];
         if (line.Length() != 0 && first != ';') {
             if (first == '#') {
@@ -178,10 +255,9 @@ void LoadLocationNames()
 
 void LoadPirateNames()
 {
-    TextFileStream file;
+    NameTableReader file;
     String line;
-    MakeNameFilePath(line, "PirateNames");
-    file.OpenText(line.m_chars, FM_Read, FF_None, 0);
+    if (!file.Open("PirateNames")) return;
     ReadPirateNameList(file, line, g_topPirateNames, NAME_COUNT(g_topPirateNames), 1);
     ReadPirateNameList(file, line, &g_nationalPirateNames[0][NAT_Spanish], PIRATE_NAMES_PER_NATION, PIRATE_NATIONS);
     ReadPirateNameList(file, line, &g_nationalPirateNames[0][NAT_English], PIRATE_NAMES_PER_NATION, PIRATE_NATIONS);
