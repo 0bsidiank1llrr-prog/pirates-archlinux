@@ -31,14 +31,14 @@ class NameTableSourceModeTests(unittest.TestCase):
         for name in ("LoadCityNames", "LoadShipNames", "LoadLocationNames", "LoadPirateNames"):
             with self.subTest(loader=name):
                 source = function_source(name)
-                matching_marker = source.index("#else\n\n    TextFileStream file;")
+                path_position = source.index("MakeNameFilePath(line,")
+                matching_marker = source.rindex("#else", 0, path_position)
                 matching_end = source.rindex("#endif")
                 modern_body = source[:matching_marker]
                 matching_body = source[matching_marker:matching_end]
                 self.assertIn("NameTableReader file;", modern_body)
                 self.assertNotIn("NameTableReader", matching_body)
                 self.assertIn("TextFileStream file;", matching_body)
-                self.assertIn("MakeNameFilePath(line,", matching_body)
                 self.assertIn("file.OpenText(line.m_chars, FM_Read, FF_None, 0);", matching_body)
 
     def test_matching_resource_change_is_confined_to_the_path_suffix(self):
