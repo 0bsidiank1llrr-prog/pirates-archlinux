@@ -143,6 +143,14 @@ class StringCatalogueValidatorTests(unittest.TestCase):
             write_catalogue(catalogue, [make_row(translation="Ёж и ёлка")])
             self.assertEqual(validate_catalogue(catalogue), 1)
 
+    def test_catalogue_rejects_translations_outside_cp1251(self):
+        for filename in ("strings.tsv", "strings-dynamic.tsv"):
+            with self.subTest(filename=filename), tempfile.TemporaryDirectory() as temporary:
+                catalogue = Path(temporary) / filename
+                write_catalogue(catalogue, [make_row(translation="Перевод 🌍")])
+                with self.assertRaisesRegex(ValueError, "not supported by CP1251"):
+                    validate_catalogue(catalogue)
+
     def test_font_coverage_rejects_missing_opening_quote_and_number_sign(self):
         for unsupported in ("„", "№"):
             with self.subTest(unsupported=unsupported), tempfile.TemporaryDirectory() as temporary:

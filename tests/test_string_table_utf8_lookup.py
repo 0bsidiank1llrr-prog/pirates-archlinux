@@ -52,9 +52,12 @@ PREFIX = r"""
 #include "core/Utf8Text.h"
 
 using DWORD = unsigned int;
+using LONG = int;
 static const int FM_Read = 0;
 static const int FF_None = 0;
 static const int FILE_STREAM_BUFFER_SIZE = 4096;
+static const int FILE_CURRENT = 1;
+static const unsigned int STRING_TABLE_BLOCK = 16;
 enum eStringTableError {
     STE_OK = 0,
     STE_BAD_MAGIC = 2,
@@ -88,6 +91,15 @@ public:
         m_storage.assign(value, static_cast<std::size_t>(length));
         m_chars = m_storage.c_str();
     }
+    String& operator=(const char* value) {
+        m_storage = value;
+        m_chars = m_storage.c_str();
+        return *this;
+    }
+    void Clear() {
+        m_storage.clear();
+        m_chars = m_storage.c_str();
+    }
     std::string m_storage;
     const char* m_chars;
 };
@@ -111,6 +123,10 @@ public:
         position += count;
         return static_cast<DWORD>(count);
     }
+    DWORD Seek(LONG, int) {
+        position = 0;
+        return 0;
+    }
     void Close() {}
 };
 
@@ -126,24 +142,56 @@ public:
     std::map<Key, Value> values;
 };
 
+template <typename T>
+class NiTArray {
+public:
+    explicit NiTArray(unsigned int = 0, int = 0) {}
+    void AddFirstEmpty(const T& value) { values.push_back(value); }
+    std::vector<T> values;
+};
+
 class StringTableCache {
 public:
     bool Find(unsigned int, String*) { return false; }
     void Insert(unsigned int, String*) {}
 };
 
+struct TestMutex {
+    int m_handle = 0;
+    void Lock() {}
+};
+static TestMutex g_fileMutex;
+static void ReleaseMutex(int) {}
+
 struct StringTable {
-    bool m_isUtf8Catalogue = true;
+    bool m_isUtf8Catalogue = false;
     std::unordered_map<unsigned int, std::string> m_translations;
     std::unordered_map<unsigned int, std::string> m_utf8Translations;
     NiTMap<unsigned int, unsigned int>* m_keys = nullptr;
     StringTableCache m_cache;
-    void* m_block = nullptr;
+    NiTArray<String>* m_block = nullptr;
+    AssetStream m_file;
+    String m_path;
+    unsigned int m_dataOffset = 0;
+
+    void Close() {
+        m_isUtf8Catalogue = false;
+        m_translations.clear();
+        m_utf8Translations.clear();
+        m_file.Close();
+    }
+    int Open(const String*, bool, bool);
+    int ReadHeader() { return STE_OK; }
+    int ReadIndex() { return STE_OK; }
+    bool FillBlock(unsigned int) { return true; }
     bool Lookup(unsigned int, String*);
     bool LookupUtf8(unsigned int, Utf8Text*);
     bool ReadEntry(unsigned int, String*) { return false; }
     bool GetFromBlock(unsigned int, String*) { return false; }
 };
+
+static NiTArray<StringTable*>* g_openStringTables = nullptr;
+static StringTable* g_pStringTable = nullptr;
 
 static bool HexDecode(const std::string& input, std::string& output) {
     if (input == "-") {
@@ -208,16 +256,17 @@ int main(int argc, char** argv) {
         dynamicResult = LoadDynamicCatalogue(&path, &legacyTranslations, &utf8Translations);
     }
 
-    const bool opened = staticResult == STE_OK && dynamicResult == STE_OK;
-    if (!opened) {
-        legacyTranslations.clear();
-        utf8Translations.clear();
-    }
-
+    AssetStream::files[path.m_chars] = staticData;
     StringTable table;
-    table.m_isUtf8Catalogue = opened && std::strcmp(argv[1], "legacy-stbl") != 0;
-    table.m_translations = std::move(legacyTranslations);
-    table.m_utf8Translations = std::move(utf8Translations);
+    table.m_translations[0xFFFFFFFEu] = "stale-legacy";
+    table.m_utf8Translations[0xFFFFFFFEu] = "stale-utf8";
+    const int openResult = table.Open(&path, false, false);
+    const int expectedOpenResult = staticResult == STE_OK ? dynamicResult : staticResult;
+    if (openResult != expectedOpenResult) return 6;
+    if (openResult != STE_OK &&
+        (!table.m_translations.empty() || !table.m_utf8Translations.empty())) {
+        return 7;
+    }
 
     std::printf("%d\t%d\n", staticResult, dynamicResult);
     for (int i = 2; i < argc; ++i) {
@@ -253,6 +302,7 @@ class StringTableUtf8LookupTests(unittest.TestCase):
         functions = [
             source[source.find("static bool ParseTsv("):source.find("static int LoadDynamicCatalogue(")],
             extract_cpp_function(source, "static int LoadDynamicCatalogue("),
+            extract_cpp_function(source, "int StringTable::Open("),
             extract_cpp_function(source, "bool StringTable::Lookup("),
             extract_cpp_function(source, "bool StringTable::LookupUtf8("),
         ]
