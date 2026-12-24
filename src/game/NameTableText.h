@@ -21,8 +21,7 @@ namespace NameTableText {
 
 inline bool EncodeLegacyCodePoint(char32_t codePoint, unsigned char* byte) {
 #if PIRATES_LEGACY_CODEPAGE == 1251
-    // EncodeByte is deliberately used instead of the font-oriented
-    // EncodeCodePoint: name-table conversion must never substitute dashes.
+    // EncodeByte is exact; EncodeCodePoint has a font-oriented dash fallback.
     return Cp1251::EncodeByte(codePoint, byte);
 #else
     return Cp1252::EncodeByte(codePoint, byte);
@@ -70,18 +69,21 @@ inline bool LegacyToUtf8(std::string_view input, std::string& output) {
         if (!DecodeLegacyByte(byte, &codePoint) || codePoint == 0 ||
             Utf8::IsTextControl(codePoint) || !Utf8::Encode(codePoint, converted)) return false;
     }
-    if (converted.size() >= 3 && converted.compare(0, 3, "\\xEF\\xBB\\xBF", 3) == 0) return false;
+    if (converted.size() >= 3 && converted.compare(0, 3, "\xEF\xBB\xBF", 3) == 0) return false;
     output.swap(converted);
     return true;
 }
 
+// The original fallback resources are always CP1251. Decode CP1251 first, then
+// encode to the selected build code page; never relabel CP1251 bytes as CP1252.
 inline bool Cp1251ToLegacy(std::string_view input, std::string& output) {
     std::string converted;
     converted.reserve(input.size());
     for (unsigned char byte : input) {
         char32_t codePoint = 0;
         if (!Cp1251::DecodeByte(byte, &codePoint) || codePoint == 0 ||
-            Utf8::IsTextControl(codePoint) || !AppendExactLegacyCodePoint(codePoint, converted)) return false;
+            Utf8::IsTextControl(codePoint) ||
+            !AppendExactLegacyCodePoint(codePoint, converted)) return false;
     }
     output.swap(converted);
     return true;
@@ -92,14 +94,14 @@ inline bool SplitLines(std::string_view document, std::vector<std::string>& outp
     std::size_t lineStart = 0;
     while (lineStart < document.size()) {
         std::size_t lineEnd = lineStart;
-        while (lineEnd < document.size() && document[lineEnd] != '\\r' && document[lineEnd] != '\\n')
-            ++lineEnd;
+        while (lineEnd < document.size() &&
+               document[lineEnd] != '\r' && document[lineEnd] != '\n') ++lineEnd;
         lines.emplace_back(document.substr(lineStart, lineEnd - lineStart));
         if (lineEnd == document.size()) {
             lineStart = lineEnd;
         } else {
-            if (document[lineEnd] == '\\r' && lineEnd + 1 < document.size() && document[lineEnd + 1] == '\\n')
-                ++lineEnd;
+            if (document[lineEnd] == '\r' && lineEnd + 1 < document.size() &&
+                document[lineEnd + 1] == '\n') ++lineEnd;
             lineStart = lineEnd + 1;
         }
     }
@@ -108,7 +110,7 @@ inline bool SplitLines(std::string_view document, std::vector<std::string>& outp
 }
 
 inline bool DecodeUtf8Lines(std::string_view document, std::vector<std::string>& output) {
-    if (document.size() >= 3 && document.substr(0, 3) == "\\xEF\\xBB\\xBF") return false;
+    if (document.size() >= 3 && document.substr(0, 3) == "\xEF\xBB\xBF") return false;
     std::vector<std::string> utf8Lines;
     if (!SplitLines(document, utf8Lines)) return false;
     std::vector<std::string> converted;
