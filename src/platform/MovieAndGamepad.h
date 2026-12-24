@@ -5,6 +5,9 @@
 #include <NiTArray.h>
 
 #include "core/String.h"
+#ifdef PIRATES_MODERN
+#include "core/Utf8Text.h"
+#endif
 #include "game/GameTypes.h"
 #if defined(PIRATES_LINUX) || defined(PIRATES_MACOS)
 #include "platform/SdlHost.h"
@@ -68,7 +71,11 @@ void PulseGamepadRumble(float strength, unsigned int durationMs);
 class Subtitle {
 public:
     explicit Subtitle(const String& line);
-
+#ifdef PIRATES_MODERN
+    explicit Subtitle(const Utf8Text& line);
+    Utf8Text m_utf8Text;
+    bool m_usesUtf8Text = false;
+#endif
     String m_text;
     unsigned int m_endMs;
     unsigned int m_fadeInMs;

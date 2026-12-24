@@ -4,10 +4,16 @@
 #include <new>
 #include <stdlib.h>
 #include <string.h>
+#if defined(PIRATES_MODERN)
+#include <utility>
+#endif
 
 #include "core/IniFile.h"
 #include "core/String.h"
 #include "core/StringTable.h"
+#if defined(PIRATES_MODERN)
+#include "core/Utf8Text.h"
+#endif
 #include "game/GameGlobals.h"
 
 enum {
@@ -378,15 +384,72 @@ char* TextFormatter::FormatV(const char* format, va_list args, bool append) {
         result = out;
     }
     OnTextFormatted(result);
-    if (m_output != NULL) {
+    if (m_output != NULL && m_outputSize > 0) {
+        const size_t capacity = (size_t)m_outputSize;
+        size_t used = 0;
         if (append) {
-            strncat(m_output, result->m_chars, m_outputSize - strlen(m_output) - 1);
-        } else {
-            strncpy(m_output, result->m_chars, m_outputSize - 1);
+            while (used < capacity && m_output[used] != '\0') {
+                ++used;
+            }
+            if (used == capacity) {
+                m_output[capacity - 1] = '\0';
+                used = capacity - 1;
+            }
         }
+        size_t available = capacity - used - 1;
+        size_t count = strlen(result->m_chars);
+        if (count > available) {
+            count = available;
+        }
+        memmove(m_output + used, result->m_chars, count);
+        m_output[used + count] = '\0';
     }
     return result->m_chars;
 }
+
+#if defined(PIRATES_MODERN)
+// Lossless UTF-8 formatting for literal source text. This is intentionally separate from
+// FormatV/ExpandTokens/Translate/ResolvePlaceholders, which retain their legacy String contract.
+bool TextFormatter::FormatUtf8Literal(std::string_view source, Utf8Text* output) const {
+    if (output == NULL) {
+        return false;
+    }
+
+    Utf8Text sourceText;
+    if (!Utf8Text::TryCreate(source, sourceText)) {
+        return false;
+    }
+
+    // This API is deliberately literal-only. Do not accidentally run tokenized text
+    // through the legacy placeholder machinery or hash a partially expanded string.
+    if (source.find(m_tokenPrefix) != std::string_view::npos) {
+        return false;
+    }
+
+    Utf8Text result;
+    if (m_language != LANGUAGE_ENGLISH_US && m_stringTable != NULL) {
+        // Match TextFormatter::Translate exactly: hash the original source bytes with
+        // hash = hash * 33 + byte. In particular, do not decode, normalize, or re-encode
+        // the key before hashing it.
+        unsigned int hash = 0;
+        for (char byte : source) {
+            hash = hash * 33 + byte;
+        }
+
+        Utf8Text translation;
+        if (m_stringTable->LookupUtf8(hash, &translation)) {
+            result = std::move(translation);
+        } else {
+            result = std::move(sourceText);
+        }
+    } else {
+        result = std::move(sourceText);
+    }
+
+    *output = std::move(result);
+    return true;
+}
+#endif
 
 static const char* GenderSuffix(int gender, bool plural) {
     switch (gender) {

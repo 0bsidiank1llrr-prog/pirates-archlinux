@@ -1,5 +1,6 @@
 #include "core/StringTable.h"
 
+#include <limits.h>
 #include <new>
 #include <string.h>
 
@@ -8,7 +9,12 @@
 #include <vector>
 
 #include "core/AssetIndex.h"
+#include "core/Cp1251.h"
 #include "core/String.h"
+#include "core/Utf8.h"
+#ifdef PIRATES_MODERN
+#include "core/Utf8Text.h"
+#endif
 #include "core/Thread.h"
 #include "game/GameGlobals.h"
 
@@ -95,106 +101,45 @@ static bool ParseHash(const std::string& text, unsigned int* hash) {
     return true;
 }
 
-static bool AppendCp1251(unsigned int codePoint, std::string* output) {
-    static const unsigned int s_cp1251Special[] = {
-        0x0402, 0x0403, 0x201A, 0x0453, 0x201E, 0x2026, 0x2020, 0x2021,
-        0x20AC, 0x2030, 0x0409, 0x2039, 0x040A, 0x040C, 0x040B, 0x040F,
-        0x0452, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014,
-        0xFFFD, 0x2122, 0x0459, 0x203A, 0x045A, 0x045C, 0x045B, 0x045F,
-        0x00A0, 0x040E, 0x045E, 0x0408, 0x00A4, 0x0490, 0x00A6, 0x00A7,
-        0x0401, 0x00A9, 0x0404, 0x00AB, 0x00AC, 0x00AD, 0x00AE, 0x0407,
-        0x00B0, 0x00B1, 0x0406, 0x0456, 0x0491, 0x00B5, 0x00B6, 0x00B7,
-        0x0451, 0x2116, 0x0454, 0x00BB, 0x0458, 0x0405, 0x0455, 0x0457,
-    };
-
-    // The supplied 1C bitmap fonts have no separate glyphs for Ё/ё or typographic dashes.
-    if (codePoint == 0x0401) {
-        codePoint = 0x0415;
-    } else if (codePoint == 0x0451) {
-        codePoint = 0x0435;
-    } else if (codePoint == 0x2013 || codePoint == 0x2014) {
-        codePoint = '-';
-    }
-
-    if (codePoint == 0 || codePoint == 0xFFFD) {
+static bool IsValidCatalogueUtf8(const std::string& input) {
+    if (input.find('\0') != std::string::npos) {
         return false;
     }
-    if (codePoint < 0x80) {
-        output->push_back(static_cast<char>(codePoint));
-        return true;
+    if (input.size() >= 3 &&
+        static_cast<unsigned char>(input[0]) == 0xEF &&
+        static_cast<unsigned char>(input[1]) == 0xBB &&
+        static_cast<unsigned char>(input[2]) == 0xBF) {
+        return false;
     }
-    if (codePoint >= 0x0410 && codePoint <= 0x042F) {
-        output->push_back(static_cast<char>(0xC0 + codePoint - 0x0410));
-        return true;
-    }
-    if (codePoint >= 0x0430 && codePoint <= 0x044F) {
-        output->push_back(static_cast<char>(0xE0 + codePoint - 0x0430));
-        return true;
-    }
-    for (size_t i = 0; i < sizeof(s_cp1251Special) / sizeof(s_cp1251Special[0]); i++) {
-        if (s_cp1251Special[i] == codePoint) {
-            output->push_back(static_cast<char>(0x80 + i));
-            return true;
-        }
-    }
-    return false;
+    return Utf8::IsValid(input);
 }
 
 static bool Utf8ToCp1251(const std::string& input, std::string* output) {
     output->clear();
     output->reserve(input.size());
 
-    for (size_t i = 0; i < input.size();) {
-        const unsigned char first = static_cast<unsigned char>(input[i]);
-        unsigned int codePoint;
-        size_t continuationCount;
-        unsigned int minimum;
-
-        if (first < 0x80) {
-            codePoint = first;
-            continuationCount = 0;
-            minimum = 0;
-        } else if ((first & 0xE0) == 0xC0) {
-            codePoint = first & 0x1F;
-            continuationCount = 1;
-            minimum = 0x80;
-        } else if ((first & 0xF0) == 0xE0) {
-            codePoint = first & 0x0F;
-            continuationCount = 2;
-            minimum = 0x800;
-        } else if ((first & 0xF8) == 0xF0) {
-            codePoint = first & 0x07;
-            continuationCount = 3;
-            minimum = 0x10000;
-        } else {
+    for (size_t byteOffset = 0; byteOffset < input.size();) {
+        char32_t codePoint;
+        size_t nextByteOffset;
+        if (Utf8::DecodeNext(input, byteOffset, codePoint, nextByteOffset) != Utf8::DecodeStatus::Success) {
             return false;
         }
 
-        if (i + continuationCount >= input.size()) {
+        unsigned char encodedByte;
+        if (!Cp1251::EncodeCodePoint(codePoint, &encodedByte)) {
             return false;
         }
-        for (size_t j = 1; j <= continuationCount; j++) {
-            const unsigned char next = static_cast<unsigned char>(input[i + j]);
-            if ((next & 0xC0) != 0x80) {
-                return false;
-            }
-            codePoint = (codePoint << 6) | (next & 0x3F);
-        }
-        if (codePoint < minimum || codePoint > 0x10FFFF ||
-            (codePoint >= 0xD800 && codePoint <= 0xDFFF)) {
-            return false;
-        }
-        if (!AppendCp1251(codePoint, output)) {
-            return false;
-        }
-        i += continuationCount + 1;
+        output->push_back(static_cast<char>(encodedByte));
+        byteOffset = nextByteOffset;
     }
 
     return true;
 }
 
-static int LoadCatalogue(const std::string& content,
-                         std::unordered_map<unsigned int, std::string>* translations) {
+static int LoadCatalogue(
+    const std::string& content,
+    std::unordered_map<unsigned int, std::string>* translations,
+    std::unordered_map<unsigned int, std::string>* utf8Translations) {
     std::vector<std::vector<std::string>> rows;
     if (!ParseTsv(content, &rows) || rows.empty()) {
         return STE_BAD_FORMAT;
@@ -216,6 +161,7 @@ static int LoadCatalogue(const std::string& content,
     const size_t lastRequiredColumn = static_cast<size_t>(
         hashColumn > translationColumn ? hashColumn : translationColumn);
     translations->reserve(rows.size() - 1);
+    utf8Translations->reserve(rows.size() - 1);
     for (size_t i = 1; i < rows.size(); i++) {
         const std::vector<std::string>& row = rows[i];
         if (row.size() == 1 && row[0].empty()) {
@@ -230,20 +176,32 @@ static int LoadCatalogue(const std::string& content,
             return STE_BAD_HASH;
         }
 
-        std::string translation;
-        if (!Utf8ToCp1251(row[translationColumn], &translation)) {
+        if (!IsValidCatalogueUtf8(row[translationColumn])) {
             return STE_BAD_ENCODING;
         }
-        if (!translations->emplace(hash, std::move(translation)).second) {
+        if (utf8Translations->find(hash) != utf8Translations->end()) {
             return STE_DUPLICATE_HASH;
+        }
+
+        // Preserve the exact validated UTF-8 text independently of the legacy
+        // CP1251 projection. A translation outside CP1251 remains available to
+        // LookupUtf8, while the old Lookup API continues to expose only bytes
+        // it can represent without changing its historical conversion rules.
+        std::string legacyTranslation;
+        const bool hasLegacyTranslation = Utf8ToCp1251(row[translationColumn], &legacyTranslation);
+        utf8Translations->emplace(hash, row[translationColumn]);
+        if (hasLegacyTranslation) {
+            translations->emplace(hash, std::move(legacyTranslation));
         }
     }
 
-    return translations->empty() ? STE_BAD_FORMAT : STE_OK;
+    return utf8Translations->empty() ? STE_BAD_FORMAT : STE_OK;
 }
 
-static int LoadDynamicCatalogue(const String* path,
-                                  std::unordered_map<unsigned int, std::string>* translations) {
+static int LoadDynamicCatalogue(
+    const String* path,
+    std::unordered_map<unsigned int, std::string>* translations,
+    std::unordered_map<unsigned int, std::string>* utf8Translations) {
     std::string extraPath(path->m_chars);
     const size_t separator = extraPath.find_last_of("/\\");
     const size_t filename = separator == std::string::npos ? 0 : separator + 1;
@@ -267,7 +225,7 @@ static int LoadDynamicCatalogue(const String* path,
         return STE_READ_FAILED;
     }
     extraFile.Close();
-    return LoadCatalogue(content, translations);
+    return LoadCatalogue(content, translations, utf8Translations);
 }
 
 StringCacheSlot::StringCacheSlot(String text, DWORD lastUsed) : text(text), lastUsed(lastUsed) {
@@ -345,9 +303,9 @@ int StringTable::Open(const String* path, bool useBlockCache, bool makeCurrent) 
                     if (file->Read(content.data(), length) != length) {
                         result = STE_READ_FAILED;
                     } else {
-                        result = LoadCatalogue(content, &m_translations);
+                        result = LoadCatalogue(content, &m_translations, &m_utf8Translations);
                         if (result == STE_OK) {
-                            result = LoadDynamicCatalogue(path, &m_translations);
+                            result = LoadDynamicCatalogue(path, &m_translations, &m_utf8Translations);
                         }
                     }
                 }
@@ -377,6 +335,7 @@ int StringTable::Open(const String* path, bool useBlockCache, bool makeCurrent) 
     ReleaseMutex(g_fileMutex.m_handle);
     if (result != STE_OK) {
         m_translations.clear();
+        m_utf8Translations.clear();
         m_isUtf8Catalogue = false;
     }
     return result;
@@ -432,6 +391,7 @@ int StringTable::ReadIndex() {
 void StringTable::Close() {
     m_isUtf8Catalogue = false;
     m_translations.clear();
+    m_utf8Translations.clear();
     m_version = 1;
     m_wideChars = 0;
     m_language = 6;
@@ -505,22 +465,95 @@ bool StringTable::Lookup(unsigned int keyHash, String* out) {
     return found;
 }
 
+#ifdef PIRATES_MODERN
+bool StringTable::LookupUtf8(unsigned int keyHash, Utf8Text* out) {
+    if (out == NULL || !m_isUtf8Catalogue) {
+        return false;
+    }
+
+    const auto found = m_utf8Translations.find(keyHash);
+    if (found == m_utf8Translations.end()) {
+        return false;
+    }
+
+    return Utf8Text::TryCreate(found->second, *out);
+}
+#endif
+
 bool StringTable::ReadEntry(unsigned int index, String* out) {
     bool ok = false;
     g_fileMutex.Lock();
     FileStream* file = &m_file;
     if (file->IsOpen() && index < m_count) {
-        file->Seek((m_entrySize + 4) * index + m_dataOffset, FILE_BEGIN);
-        int length;
-        if (file->Read(&length, 4) == 4) {
-            if (!m_wideChars) {
-                ok = file->Read(out->GetBuffer(length), length) == (DWORD)length;
-                out->ReleaseBuffer(length);
-            } else {
-                WideString wide;
-                ok = file->Read(wide.GetBuffer(length), length * 2) == (DWORD)(length * 2);
-                wide.ReleaseBuffer(length);
-                out->AssignWide(wide.m_chars);
+        const DWORD fileLength = file->GetLength();
+        const unsigned long long dataOffset = m_dataOffset;
+        const unsigned long long entryStride = (unsigned long long)m_entrySize + sizeof(int);
+
+        // Entry offsets are derived from file-controlled header fields. Bound the calculation before multiplying.
+        if (dataOffset <= fileLength) {
+            const unsigned long long remainingData = fileLength - dataOffset;
+            if ((unsigned long long)index < remainingData / entryStride) {
+                const unsigned long long entryOffset = dataOffset + (unsigned long long)index * entryStride;
+                if (entryOffset <= fileLength && entryOffset <= (unsigned long long)INT_MAX) {
+                    const DWORD position = file->Seek((LONG)entryOffset, FILE_BEGIN);
+                    if (position == (DWORD)entryOffset && fileLength - position >= sizeof(int)) {
+                        int length = 0;
+                        if (file->Read(&length, sizeof(length)) == sizeof(length) && length >= 0 &&
+                            length < INT_MAX) {
+                            // The fixed STBL slot size is in bytes, while a wide length counts UTF-16 code units.
+                            const unsigned int bytesPerFileCharacter = m_wideChars ? 2u : 1u;
+                            const unsigned long long payloadBytes =
+                                (unsigned long long)(unsigned int)length * bytesPerFileCharacter;
+                            const DWORD payloadPosition = position + sizeof(length);
+                            const DWORD remainingFileBytes = fileLength - payloadPosition;
+
+                            // BasicString::CapacityFor rounds to 32-byte blocks and Reallocate adds a terminator
+                            // and the string header. Check those calculations in a wide type before GetBuffer.
+                            const unsigned long long allocationUnitSize =
+                                m_wideChars ? sizeof(wchar_t) : sizeof(char);
+                            const unsigned long long rawCapacityBytes =
+                                ((unsigned long long)(unsigned int)length + 1ULL) * allocationUnitSize;
+                            const unsigned long long sizeMax = (unsigned long long)static_cast<size_t>(-1);
+
+                            // Validate BasicString's 32-bit CapacityFor calculation before testing the file
+                            // bounds, so extreme lengths are rejected without reaching GetBuffer.
+                            if (rawCapacityBytes <= (unsigned long long)UINT_MAX - 31ULL) {
+                                const unsigned long long roundedCapacityBytes = (rawCapacityBytes + 31ULL) & ~31ULL;
+                                const unsigned long long capacity = roundedCapacityBytes / allocationUnitSize - 1ULL;
+                                const unsigned long long allocationBytes =
+                                    (capacity + 1ULL) * allocationUnitSize + sizeof(string);
+                                if (capacity < INT_MAX && allocationBytes <= sizeMax &&
+                                    payloadBytes <= m_entrySize && payloadBytes <= remainingFileBytes) {
+                                    if (length == 0) {
+                                        out->Clear();
+                                        ok = true;
+                                    } else if (!m_wideChars) {
+                                        char* buffer = out->GetBuffer(length);
+                                        const DWORD bytesRead = file->Read(buffer, (DWORD)payloadBytes);
+                                        if (bytesRead == 0) {
+                                            out->Clear();
+                                        } else {
+                                            out->ReleaseBuffer((int)bytesRead);
+                                        }
+                                        ok = bytesRead == (DWORD)payloadBytes;
+                                    } else {
+                                        WideString wide;
+                                        wchar_t* buffer = wide.GetBuffer(length);
+                                        const DWORD bytesRead = file->Read(buffer, (DWORD)payloadBytes);
+                                        const int charactersRead = (int)(bytesRead / sizeof(wchar_t));
+                                        if (charactersRead == 0) {
+                                            wide.Clear();
+                                        } else {
+                                            wide.ReleaseBuffer(charactersRead);
+                                        }
+                                        out->AssignWide(wide.m_chars);
+                                        ok = bytesRead == (DWORD)payloadBytes;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
     }

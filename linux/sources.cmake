@@ -576,9 +576,17 @@ set(GAME_SOURCES
   src/audio/Sound.cpp
   src/audio/Sound3D.cpp
   src/audio/GameAudio.cpp
+  src/core/Utf8.cpp
+  src/core/Utf8Text.cpp
+  src/core/Utf8TextFile.cpp
+  src/core/Utf8NamesCodec.cpp
+  src/game/Utf8NamesStore.cpp
+  src/game/Utf8Names.cpp
+  src/game/P64XSaveExtension.cpp
   src/core/TextWrap.cpp
   src/render/HudPanel.cpp
   src/platform/MovieAndGamepad.cpp
+  src/platform/MovieSubtitleText.cpp
   src/platform/WinMain.cpp
   src/render/InterfaceTexture.cpp
   src/platform/Benchmark.cpp

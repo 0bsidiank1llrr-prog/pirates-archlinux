@@ -38,3 +38,25 @@ add_executable(crtcheck crtcheck.cpp)
 target_link_libraries(crtcheck PRIVATE win_compat winshim SDL3::SDL3 pthread dl)
 add_test(NAME winshim.microsoft_crt COMMAND crtcheck)
 set_tests_properties(winshim.microsoft_crt PROPERTIES LABELS "linux;unit" TIMEOUT 30)
+
+# Production-linked UTF-8 user-text core API.
+add_executable(utf8_text_check utf8_text.cpp ${ROOT}/src/core/Utf8.cpp ${ROOT}/src/core/Utf8Text.cpp)
+target_include_directories(utf8_text_check PRIVATE ${ROOT}/src)
+add_test(NAME core.utf8_text COMMAND utf8_text_check)
+set_tests_properties(core.utf8_text PROPERTIES LABELS "linux;unit" TIMEOUT 30)
+
+# String::FormatV must size through the same Microsoft-dialect formatter used to write the bytes.
+add_executable(stringformatcheck stringformatcheck.cpp ${ROOT}/src/core/String.cpp)
+target_include_directories(stringformatcheck PRIVATE ${ROOT}/src)
+target_compile_options(stringformatcheck PRIVATE -ffunction-sections -fdata-sections)
+target_link_options(stringformatcheck PRIVATE -Wl,--gc-sections)
+target_link_libraries(stringformatcheck PRIVATE win_compat winshim SDL3::SDL3 pthread dl)
+add_test(NAME core.string_format COMMAND stringformatcheck)
+set_tests_properties(core.string_format PROPERTIES LABELS "linux;unit" TIMEOUT 30)
+
+
+# Strict UTF-8 parsing and Unicode-aware Pedia title helpers.
+add_executable(pedia_utf8_check pedia_utf8.cpp ${ROOT}/src/core/Utf8.cpp ${ROOT}/src/core/Utf8Text.cpp)
+target_include_directories(pedia_utf8_check PRIVATE ${ROOT}/src)
+add_test(NAME pedia.utf8_text COMMAND pedia_utf8_check)
+set_tests_properties(pedia.utf8_text PROPERTIES LABELS "linux;unit" TIMEOUT 30)

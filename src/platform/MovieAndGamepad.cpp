@@ -8,6 +8,11 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
+#ifdef PIRATES_MODERN
+#include <string_view>
+#include <utility>
+#include <vector>
+#endif
 
 #include "audio/AudioDriver.h"
 #include "audio/AudioManager.h"
@@ -23,7 +28,9 @@
 #include "input/Input.h"
 #include "platform/Gamepad.h"
 #ifdef PIRATES_MODERN
+#include "core/Utf8TextFile.h"
 #include "platform/CrashHandler.h"
+#include "platform/MovieSubtitleText.h"
 #include "ui/PadLegend.h"
 #endif
 #include "platform/WinMain.h"
@@ -473,8 +480,15 @@ void MovieSubtitles::Draw(int alpha) {
     int scale = m_textScale;
     g_hudTextSize = scale;
     int height = (int)GetHudTextHeight(m_font, NULL);
+#ifdef PIRATES_MODERN
+    const Subtitle* subtitle = m_lines.GetAt(m_current);
+    const char* text = subtitle->m_usesUtf8Text ? subtitle->m_utf8Text.c_str() : subtitle->m_text.m_chars;
+    DrawHudText(m_font, text, g_hudWidth / 2, s_subtitleBaseY - height, scale,
+                (alpha << 24) | m_colour, s_subtitleAlignCentred, -1, 0);
+#else
     DrawHudText(m_font, m_lines.GetAt(m_current)->m_text.m_chars, g_hudWidth / 2, s_subtitleBaseY - height, scale,
                 (alpha << 24) | m_colour, s_subtitleAlignCentred, -1, 0);
+#endif
     PurgeTextCache();
     g_spInterfaceRoot->Update(0.0f, true);
     g_spInterfaceCamera->Clear(6);
@@ -536,7 +550,9 @@ void MovieSubtitles::Update() {
 // Reads <movie>_<LANGUAGE>.txt, if there is one: a subtitle a line; empty lines and lines starting with ';' are
 // skipped.
 void MovieSubtitles::Load(String moviePath) {
-    NiTArray<String> lines;
+#ifdef PIRATES_MODERN
+    const bool isOpeningMovie = IsOpeningMovieSubtitlePath(moviePath.m_chars);
+#endif
     int dot = moviePath.ReverseFind('.');
     if (dot >= 0) {
         moviePath = moviePath.Left(dot);
@@ -544,6 +560,58 @@ void MovieSubtitles::Load(String moviePath) {
     moviePath += g_textFormatter.GetLanguageCode();
     moviePath += ".txt";
     const char* subtitlePath = moviePath.m_chars;
+#ifdef PIRATES_MODERN
+    if (isOpeningMovie) {
+        Utf8Text fileText;
+        if (ReadUtf8TextAsset(subtitlePath, fileText)) {
+            std::vector<Utf8Text> lines;
+            bool parsedAllLines = true;
+        const std::string_view bytes = fileText.Bytes();
+        for (std::size_t lineStart = 0; lineStart < bytes.size();) {
+            const std::size_t newline = bytes.find('\n', lineStart);
+            const std::size_t lineEnd = newline == std::string_view::npos ? bytes.size() : newline;
+            std::size_t contentStart = lineStart;
+            std::size_t contentEnd = lineEnd;
+            while (contentStart < contentEnd &&
+                   (bytes[contentStart] == '\r' || bytes[contentStart] == '\n')) {
+                ++contentStart;
+            }
+            while (contentEnd > contentStart &&
+                   (bytes[contentEnd - 1] == '\r' || bytes[contentEnd - 1] == '\n')) {
+                --contentEnd;
+            }
+
+            Utf8Text line;
+            if (!TryUnescapeMovieSubtitleLine(bytes.substr(contentStart, contentEnd - contentStart), line)) {
+                parsedAllLines = false;
+                break;
+            }
+            lines.push_back(std::move(line));
+
+            if (newline == std::string_view::npos) {
+                break;
+            }
+            lineStart = newline + 1;
+        }
+
+            if (parsedAllLines) {
+                if (!lines.empty()) {
+                    m_lines.SetSize(static_cast<unsigned int>(lines.size()));
+                    for (std::size_t i = 0; i < lines.size(); ++i) {
+                        const Utf8Text& text = lines[i];
+                        if (!text.Empty() && text.Bytes().front() != ';') {
+                            m_lines.Add(new Subtitle(text));
+                        }
+                    }
+                }
+                return;
+            }
+        }
+        // Unsupported encoding or invalid escaped bytes: retry through TextFileStream.
+    }
+#endif
+    // The legacy reader remains the compatibility path for other encodings.
+    NiTArray<String> lines;
     if (AssetExists(subtitlePath)) {
         ReadTextAssetLines(&lines, subtitlePath, true);
         if (lines.GetEffectiveSize() != 0) {
