@@ -64,15 +64,35 @@ int main(int argc, char** argv) {
     if (!input) return 3;
     const std::string document((std::istreambuf_iterator<char>(input)),
                                std::istreambuf_iterator<char>());
-    std::vector<std::string> lines;
-    Require(NameTableText::DecodeUtf8Lines(document, lines), "UTF-8 city table projection failed");
-    Require(lines.size() == 48 && lines[0] == "#CITY_NAMES", "city table shape changed");
+    // Keep source rows in UTF-8 for the save-store assertion, and independently
+    // verify that the production reader projects the same rows to CP1251.
+    std::vector<std::string> utf8Lines;
+    std::size_t lineStart = 0;
+    while (lineStart < document.size()) {
+        std::size_t lineEnd = document.find_first_of("\r\n", lineStart);
+        if (lineEnd == std::string::npos) lineEnd = document.size();
+        utf8Lines.emplace_back(document.substr(lineStart, lineEnd - lineStart));
+        if (lineEnd == document.size()) break;
+        if (document[lineEnd] == '\r' && lineEnd + 1 < document.size() &&
+            document[lineEnd + 1] == '\n') {
+            lineEnd += 2;
+        } else {
+            ++lineEnd;
+        }
+        lineStart = lineEnd;
+    }
+    std::vector<std::string> projectedLines;
+    Require(NameTableText::DecodeUtf8Lines(document, projectedLines),
+            "UTF-8 city table projection failed");
+    Require(utf8Lines.size() == 48 && projectedLines.size() == 48 &&
+            utf8Lines[0] == "#CITY_NAMES" && projectedLines[0] == "#CITY_NAMES",
+            "city table shape changed");
 
     std::array<std::string, Utf8NamesCodec::CITY_NAME_COUNT> legacyStorage{};
     std::array<std::string, Utf8NamesCodec::CITY_NAME_COUNT> expectedUtf8{};
     std::size_t cityCount = 0;
-    for (std::size_t line = 1; line < lines.size(); ++line) {
-        const std::string& entry = lines[line];
+    for (std::size_t line = 1; line < utf8Lines.size(); ++line) {
+        const std::string& entry = utf8Lines[line];
         const std::size_t comma = entry.rfind(',');
         Require(comma != std::string::npos, "city row has no gender metadata");
         std::string name = entry.substr(0, comma);
@@ -82,6 +102,10 @@ int main(int argc, char** argv) {
         expectedUtf8[cityCount] = name;
         Require(NameTableText::Utf8ToLegacyCp1251(name, legacyStorage[cityCount]),
                 "city name is not reversibly representable in CP1251");
+        std::string projectedEntry;
+        Require(NameTableText::Utf8ToLegacyCp1251(entry, projectedEntry) &&
+                projectedEntry == projectedLines[line],
+                "production reader projection differs from the source city row");
         ++cityCount;
     }
     Require(cityCount == 47, "city count changed");
