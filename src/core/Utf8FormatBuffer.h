@@ -53,7 +53,7 @@ inline bool AppendUtf8TextToBuffer(
         static_cast<const char*>(terminator) - destination;
     const std::string_view prefix(destination, used);
     const std::string_view suffix = text.Bytes();
-    // The existing buffer is caller-owned legacy storage, not Utf8Text. Validate
+    // The existing prefix is caller-owned legacy storage, not Utf8Text. Validate
     // it explicitly so an append cannot mix UTF-8 with CP1251 or malformed bytes.
     // Keep the suffix check as a defensive assertion of Utf8Text's invariant.
     if (!Utf8Text::IsValid(prefix) || !Utf8Text::IsValid(suffix) ||

@@ -264,7 +264,7 @@ static bool IsAlnumChar(int value) {
 class String {
 public:
     String() : m_storage(), m_chars(m_storage.data()) {}
-    explicit String(const char* value)
+    String(const char* value)
         : m_storage(value ? value : ""), m_chars(m_storage.data()) {}
     explicit String(const std::string& value)
         : m_storage(value), m_chars(m_storage.data()) {}
