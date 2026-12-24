@@ -9,6 +9,10 @@
 
 #include "core/AssetIndex.h"
 #include "core/String.h"
+
+#ifdef PIRATES_MODERN
+class Utf8Text;
+#endif
 #include "game/GameTypes.h"
 
 // A slot of the string table's recently-used cache: a string and the tick it was last read.
@@ -86,6 +90,10 @@ public:
     int ReadIndex();
     void Close();
     bool Lookup(unsigned int keyHash, String* out);
+#ifdef PIRATES_MODERN
+    // Lossless lookup for validated UTF-8 TSV catalogues; leaves out unchanged on failure.
+    bool LookupUtf8(unsigned int keyHash, Utf8Text* out);
+#endif
     bool ReadEntry(unsigned int index, String* out);
     bool GetFromBlock(unsigned int index, String* out);
     bool FillBlock(unsigned int index);
@@ -104,7 +112,10 @@ public:
     unsigned int m_blockFirst;
     unsigned int m_dataOffset;
     bool m_isUtf8Catalogue;
+    // CP1251-compatible projection used by the legacy String lookup API.
     std::unordered_map<unsigned int, std::string> m_translations;
+    // Exact validated catalogue text used by LookupUtf8 (static and dynamic TSV rows).
+    std::unordered_map<unsigned int, std::string> m_utf8Translations;
 };
 
 // Close every string table's file, and reopen them (a file copy may replace them in between).

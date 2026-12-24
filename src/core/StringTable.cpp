@@ -12,6 +12,9 @@
 #include "core/Cp1251.h"
 #include "core/String.h"
 #include "core/Utf8.h"
+#ifdef PIRATES_MODERN
+#include "core/Utf8Text.h"
+#endif
 #include "core/Thread.h"
 #include "game/GameGlobals.h"
 
@@ -98,6 +101,19 @@ static bool ParseHash(const std::string& text, unsigned int* hash) {
     return true;
 }
 
+static bool IsValidCatalogueUtf8(const std::string& input) {
+    if (input.find('\0') != std::string::npos) {
+        return false;
+    }
+    if (input.size() >= 3 &&
+        static_cast<unsigned char>(input[0]) == 0xEF &&
+        static_cast<unsigned char>(input[1]) == 0xBB &&
+        static_cast<unsigned char>(input[2]) == 0xBF) {
+        return false;
+    }
+    return Utf8::IsValid(input);
+}
+
 static bool Utf8ToCp1251(const std::string& input, std::string* output) {
     output->clear();
     output->reserve(input.size());
@@ -120,8 +136,10 @@ static bool Utf8ToCp1251(const std::string& input, std::string* output) {
     return true;
 }
 
-static int LoadCatalogue(const std::string& content,
-                         std::unordered_map<unsigned int, std::string>* translations) {
+static int LoadCatalogue(
+    const std::string& content,
+    std::unordered_map<unsigned int, std::string>* translations,
+    std::unordered_map<unsigned int, std::string>* utf8Translations) {
     std::vector<std::vector<std::string>> rows;
     if (!ParseTsv(content, &rows) || rows.empty()) {
         return STE_BAD_FORMAT;
@@ -143,6 +161,7 @@ static int LoadCatalogue(const std::string& content,
     const size_t lastRequiredColumn = static_cast<size_t>(
         hashColumn > translationColumn ? hashColumn : translationColumn);
     translations->reserve(rows.size() - 1);
+    utf8Translations->reserve(rows.size() - 1);
     for (size_t i = 1; i < rows.size(); i++) {
         const std::vector<std::string>& row = rows[i];
         if (row.size() == 1 && row[0].empty()) {
@@ -157,20 +176,32 @@ static int LoadCatalogue(const std::string& content,
             return STE_BAD_HASH;
         }
 
-        std::string translation;
-        if (!Utf8ToCp1251(row[translationColumn], &translation)) {
+        if (!IsValidCatalogueUtf8(row[translationColumn])) {
             return STE_BAD_ENCODING;
         }
-        if (!translations->emplace(hash, std::move(translation)).second) {
+        if (utf8Translations->find(hash) != utf8Translations->end()) {
             return STE_DUPLICATE_HASH;
+        }
+
+        // Preserve the exact validated UTF-8 text independently of the legacy
+        // CP1251 projection. A translation outside CP1251 remains available to
+        // LookupUtf8, while the old Lookup API continues to expose only bytes
+        // it can represent without changing its historical conversion rules.
+        std::string legacyTranslation;
+        const bool hasLegacyTranslation = Utf8ToCp1251(row[translationColumn], &legacyTranslation);
+        utf8Translations->emplace(hash, row[translationColumn]);
+        if (hasLegacyTranslation) {
+            translations->emplace(hash, std::move(legacyTranslation));
         }
     }
 
-    return translations->empty() ? STE_BAD_FORMAT : STE_OK;
+    return utf8Translations->empty() ? STE_BAD_FORMAT : STE_OK;
 }
 
-static int LoadDynamicCatalogue(const String* path,
-                                  std::unordered_map<unsigned int, std::string>* translations) {
+static int LoadDynamicCatalogue(
+    const String* path,
+    std::unordered_map<unsigned int, std::string>* translations,
+    std::unordered_map<unsigned int, Utf8Text>* utf8Translations) {
     std::string extraPath(path->m_chars);
     const size_t separator = extraPath.find_last_of("/\\");
     const size_t filename = separator == std::string::npos ? 0 : separator + 1;
@@ -194,7 +225,7 @@ static int LoadDynamicCatalogue(const String* path,
         return STE_READ_FAILED;
     }
     extraFile.Close();
-    return LoadCatalogue(content, translations);
+    return LoadCatalogue(content, translations, utf8Translations);
 }
 
 StringCacheSlot::StringCacheSlot(String text, DWORD lastUsed) : text(text), lastUsed(lastUsed) {
@@ -272,9 +303,9 @@ int StringTable::Open(const String* path, bool useBlockCache, bool makeCurrent) 
                     if (file->Read(content.data(), length) != length) {
                         result = STE_READ_FAILED;
                     } else {
-                        result = LoadCatalogue(content, &m_translations);
+                        result = LoadCatalogue(content, &m_translations, &m_utf8Translations);
                         if (result == STE_OK) {
-                            result = LoadDynamicCatalogue(path, &m_translations);
+                            result = LoadDynamicCatalogue(path, &m_translations, &m_utf8Translations);
                         }
                     }
                 }
@@ -304,6 +335,7 @@ int StringTable::Open(const String* path, bool useBlockCache, bool makeCurrent) 
     ReleaseMutex(g_fileMutex.m_handle);
     if (result != STE_OK) {
         m_translations.clear();
+        m_utf8Translations.clear();
         m_isUtf8Catalogue = false;
     }
     return result;
@@ -359,6 +391,7 @@ int StringTable::ReadIndex() {
 void StringTable::Close() {
     m_isUtf8Catalogue = false;
     m_translations.clear();
+    m_utf8Translations.clear();
     m_version = 1;
     m_wideChars = 0;
     m_language = 6;
@@ -431,6 +464,21 @@ bool StringTable::Lookup(unsigned int keyHash, String* out) {
     }
     return found;
 }
+
+#ifdef PIRATES_MODERN
+bool StringTable::LookupUtf8(unsigned int keyHash, Utf8Text* out) {
+    if (out == NULL || !m_isUtf8Catalogue) {
+        return false;
+    }
+
+    const auto found = m_utf8Translations.find(keyHash);
+    if (found == m_utf8Translations.end()) {
+        return false;
+    }
+
+    return Utf8Text::TryCreate(found->second, *out);
+}
+#endif
 
 bool StringTable::ReadEntry(unsigned int index, String* out) {
     bool ok = false;

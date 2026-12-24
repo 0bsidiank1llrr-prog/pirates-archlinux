@@ -45,3 +45,14 @@ bytes, resource identifiers, filesystem paths and UTF-16 values.
 This API is a storage and text-coordinate primitive only. It does not alter
 legacy string semantics, rendering, input handling, save formats or resource
 lookup.
+
+## StringTable catalogue lookup
+
+The UTF-8 TSV catalogue loader keeps two parallel views of each translation:
+
+- `StringTable::Lookup(unsigned int, String*)` remains the legacy CP1251-oriented API. For translations representable by the game's legacy code page, its bytes and historical conversion rules are unchanged.
+- `StringTable::LookupUtf8(unsigned int, Utf8Text*)` returns the exact validated UTF-8 bytes from the static or dynamic TSV catalogue. It does not normalize, case-fold, replace or convert the text.
+
+A valid UTF-8 translation that cannot be represented in CP1251 remains available in the UTF-8 view. The legacy lookup does not invent a lossy substitute for such an entry and returns `false`; callers that need the original Unicode text must use `LookupUtf8`. A failed lookup, a null output pointer, or a call against a non-TSV STBL table leaves the output unchanged.
+
+The static/dynamic merge order, duplicate-hash rejection, key hashes, TSV schema and catalogue lookup policy are unchanged.
