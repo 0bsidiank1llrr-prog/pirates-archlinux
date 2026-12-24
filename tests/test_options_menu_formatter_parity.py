@@ -446,8 +446,8 @@ static void SwapTexts(String** in, String** out) {
 }
 
 void TextFormatter::ExpandTokens(String** in, String** out, va_list args) {
-    // Ordinary literals use the no-token branch. PAUSEMENU is the single
-    // modeled token seam; the real FormatUtf8 body is tested separately.
+    // Ordinary literals use the production no-token branch. PAUSEMENU writes
+    // its expanded value into the output buffer, as the production token path does.
     if ((*in)->m_storage == "@PAUSEMENU") {
         const int index = va_arg(args, int);
         if (index >= 0 && static_cast<std::size_t>(index) < m_pauseMenuValues.size()) {
@@ -455,6 +455,7 @@ void TextFormatter::ExpandTokens(String** in, String** out, va_list args) {
         } else {
             **out = "";
         }
+        return;
     }
     SwapTexts(in, out);
 }
@@ -560,6 +561,7 @@ __SET_OPTION_PAUSEMENU__
 __RESOLUTION_PROMPT__
 
 static void TestEveryOptionInput(const StringTable& tableTemplate) {
+    g_bTalkLikeAPirateDay = false;
     static const char* const inputs[] = {
 __OPTION_INPUTS__
     };
@@ -593,7 +595,13 @@ __OPTION_INPUTS__
 
         ResetBuffer();
         SetOptionText(input);
-        Check(std::string(g_strBuffer) == legacyRussian,
+        const std::string utf8Russian(g_strBuffer);
+        if (utf8Russian != legacyRussian) {
+            std::printf("diagnostic RU parity input=[%s] expectedBytes=%zu actualBytes=%zu expected=[%s] actual=[%s]\\n",
+                        input, legacyRussian.size(), utf8Russian.size(),
+                        legacyRussian.c_str(), utf8Russian.c_str());
+        }
+        Check(utf8Russian == legacyRussian,
               "each migrated OptionsMenu source matches decoded legacy Russian output");
     }
 }
