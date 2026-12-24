@@ -131,6 +131,12 @@ class NameListBuilderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, r"U\+2014.*losslessly"):
             encode_runtime_text("Sea — Wolf", "sample.txt")
 
+    def test_rejects_controls_that_the_runtime_reader_will_not_accept(self):
+        for value in ("name\tmetadata", "name\x85text"):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, "control character"):
+                    encode_runtime_text(value, "sample.txt")
+
     def test_cp1251_failure_does_not_leave_partially_generated_resources(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
