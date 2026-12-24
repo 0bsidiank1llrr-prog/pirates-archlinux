@@ -63,19 +63,19 @@ class RuntimeTextEncodingTests(unittest.TestCase):
                 cp1251_data = (ROOT / cp1251_path).read_bytes()
                 for data in (utf8_data, cp1251_data):
                     self.assertFalse(data.startswith(bytes.fromhex("efbbbf")))
-                    self.assertNotIn(b"\\x00", data)
+                    self.assertNotIn(b"\x00", data)
                 utf8_text = utf8_data.decode("utf-8", errors="strict")
                 cp1251_text = cp1251_data.decode("cp1251", errors="strict")
                 self.assertEqual(utf8_text, cp1251_text)
                 self.assertRegex(utf8_text, r"[А-Яа-я]")
-                self.assertEqual(utf8_text.count("\\r\\n"), cp1251_text.count("\\r\\n"))
+                self.assertEqual(utf8_text.count("\r\n"), cp1251_text.count("\r\n"))
 
     def test_credits_utf8_and_cp1251_resources_have_identical_text(self):
         utf8_data = (ROOT / CREDITS_UTF8).read_bytes()
         cp1251_data = (ROOT / CREDITS_CP1251).read_bytes()
         for data in (utf8_data, cp1251_data):
             self.assertFalse(data.startswith(bytes.fromhex("efbbbf")))
-            self.assertNotIn(b"\\x00", data)
+            self.assertNotIn(b"\x00", data)
 
         utf8_text = utf8_data.decode("utf-8", errors="strict")
         cp1251_text = cp1251_data.decode("cp1251", errors="strict")
@@ -83,7 +83,7 @@ class RuntimeTextEncodingTests(unittest.TestCase):
         self.assertRegex(utf8_text, r"[А-Яа-я]")
         self.assertIn("Дизайнер/Программист", utf8_text)
         self.assertIn("Firaxis Games", utf8_text)
-        self.assertEqual(utf8_text.count("\\r\\n"), cp1251_text.count("\\r\\n"))
+        self.assertEqual(utf8_text.count("\r\n"), cp1251_text.count("\r\n"))
         self.assertEqual(utf8_text.count("|"), cp1251_text.count("|"))
         self.assertEqual(
             sum(not line for line in utf8_text.splitlines()),
@@ -96,7 +96,7 @@ class RuntimeTextEncodingTests(unittest.TestCase):
                          "the explicit UTF-8 Pedia loader strips a BOM")
         text = data.decode("utf-8", errors="strict")
         self.assertIn("Порт", text)
-        self.assertNotIn("\\x00", text)
+        self.assertNotIn("\x00", text)
 
     def test_opening_movie_subtitles_are_valid_utf8_without_bom(self):
         for relative_path in OPENING_SUBTITLE_FILES_UTF8:
@@ -104,7 +104,7 @@ class RuntimeTextEncodingTests(unittest.TestCase):
                 data = (ROOT / relative_path).read_bytes()
                 self.assertFalse(data.startswith(bytes.fromhex("efbbbf")))
                 decoded = data.decode("utf-8")
-                self.assertNotIn("\\x00", decoded)
+                self.assertNotIn("\x00", decoded)
                 self.assertRegex(decoded, r"[А-Яа-я]")
 
     def test_runtime_text_files_use_glyphs_shared_by_all_russian_fonts(self):
@@ -113,7 +113,7 @@ class RuntimeTextEncodingTests(unittest.TestCase):
             for relative_path in RUSSIAN_FONTS
         ]
         supported = set.intersection(*glyph_tables)
-        ignored = set(b" \\t\\r\\n")
+        ignored = set(b" \t\r\n")
         all_runtime_files = (
             RUNTIME_NAME_TABLES_UTF8
             + RUNTIME_TEXT_FILES_CP1251
