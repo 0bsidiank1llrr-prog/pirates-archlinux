@@ -28,7 +28,7 @@ class OptionsMenuFormatterMigrationTests(unittest.TestCase):
     def test_only_the_four_save_related_source_calls_remain_at_the_call_sites(self):
         run_options = self.source[
             self.source.index("void RunOptionsPage("):
-            self.source.index("RunSailsAndFlagsPage(")
+            self.source.index("bool RunSailsAndFlagsPage(")
         ]
         self.assertRegex(
             run_options,
