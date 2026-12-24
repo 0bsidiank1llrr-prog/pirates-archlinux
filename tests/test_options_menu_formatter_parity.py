@@ -656,8 +656,8 @@ static void TestHookAndFallbackParity() {
     SetOptionText(nonAscii);
     Check(std::string(g_strBuffer) == legacyNonAscii,
           "non-ASCII source dispatch keeps the validated UTF-8 bytes intact");
-    Check(g_textFormatter.m_hookCalls == 0,
-          "Russian UTF-8 output deliberately bypasses the ASCII-only legacy hook");
+    Check(g_textFormatter.m_hookCalls == 1,
+          "Russian UTF-8 output still invokes the legacy post-format hook");
 }
 
 static void TestResolutionPromptAppendAndPadMarkup() {

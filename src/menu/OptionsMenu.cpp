@@ -462,23 +462,11 @@ static bool CanUseOptionUtf8Formatter()
            g_textFormatter.m_stringTable->IsUtf8Catalogue();
 }
 
-// Match the old formatter's post-format behavior for ASCII output. The current
-// PiratesTextFormatter hook applies pirate-day and Canadian-English decorations;
-// the Russian UTF-8 catalogue does not enable those English-only modes. Keep this
-// contract explicit: non-ASCII UTF-8 results bypass the legacy byte-string hook.
+// Match FormatV's post-format contract: OnTextFormatted runs for every result,
+// not only ASCII text. String is byte-preserving, so the hook sees the exact
+// UTF-8 bytes; validate its result before any UTF-8 buffer publication.
 static bool PrepareOptionUtf8Text(Utf8Text& text)
 {
-    bool isAscii = true;
-    for (unsigned char byte : text.Bytes()) {
-        if (byte >= 0x80) {
-            isAscii = false;
-            break;
-        }
-    }
-    if (!isAscii) {
-        return true;
-    }
-
     String decorated(text.c_str());
     g_textFormatter.OnTextFormatted(&decorated);
     Utf8Text validated;
