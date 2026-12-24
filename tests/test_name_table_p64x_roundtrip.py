@@ -37,6 +37,7 @@ public:
         return count;
     }
     std::size_t Write(const void* source, std::size_t size) override {
+        if (size == 0) return 0;
         const auto* begin = static_cast<const std::uint8_t*>(source);
         bytes.insert(bytes.end(), begin, begin + size);
         position += size;
