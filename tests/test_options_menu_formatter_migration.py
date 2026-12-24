@@ -30,8 +30,11 @@ class OptionsMenuFormatterMigrationTests(unittest.TestCase):
             self.source.index("void RunOptionsPage("):
             self.source.index("RunSailsAndFlagsPage(")
         ]
+        self.assertRegex(
+            run_options,
+            r'g_textFormatter\.SetText\("quit"\);\s*SaveGame\(g_strBuffer, NULL, true\);',
+        )
         for exact in (
-            'g_textFormatter.SetText("quit");\n                    SaveGame(g_strBuffer, NULL, true);',
             'quitSave = g_textFormatter.SetText("quit");',
             'CopySavedGame(g_textFormatter.SetText("arrival"), quitSave.m_chars, false);',
             'CopySavedGame(g_textFormatter.SetText("battle"), quitSave.m_chars, false);',
