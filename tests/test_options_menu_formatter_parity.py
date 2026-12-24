@@ -498,6 +498,7 @@ __OPTION_INPUTS__
 static void TestLegacyOutputBufferContract() {
     g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
     g_textFormatter.m_stringTable = nullptr;
+    g_textFormatter.m_decorate = false;
     g_pStringTable = nullptr;
 
     ResetBuffer();
