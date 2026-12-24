@@ -442,14 +442,30 @@ int BuildModeList(DisplayMode** table)
 // Preserve the legacy lookup path whenever a non-US language still uses that format.
 static bool CanUseOptionUtf8Formatter()
 {
-    return g_textFormatter.m_language == LANGUAGE_ENGLISH_US ||
-           g_textFormatter.m_stringTable == NULL ||
+    // FormatUtf8 adapters publish directly to the game's output buffer, so they
+    // are valid only when SetText would publish to that same complete buffer.
+    if (g_textFormatter.m_output != g_strBuffer ||
+        g_textFormatter.m_outputSize != static_cast<int>(sizeof(g_strBuffer))) {
+        return false;
+    }
+
+    // TextFormatter::TextTranslates uses g_pStringTable. Require both pointers to
+    // agree before FormatUtf8 uses m_stringTable, matching the legacy lookup rule.
+    if (g_textFormatter.m_language == LANGUAGE_ENGLISH_US) {
+        return true;
+    }
+    if (g_textFormatter.m_stringTable == NULL && g_pStringTable == NULL) {
+        return true;
+    }
+    return g_textFormatter.m_stringTable != NULL &&
+           g_textFormatter.m_stringTable == g_pStringTable &&
            g_textFormatter.m_stringTable->IsUtf8Catalogue();
 }
 
-// Match the old formatter's post-format behavior for ASCII output. The pirate-day
-// and Canadian-English decorations are ASCII-only; Russian UTF-8 output is left
-// untouched (the Russian formatter hook is a no-op).
+// Match the old formatter's post-format behavior for ASCII output. The current
+// PiratesTextFormatter hook applies pirate-day and Canadian-English decorations;
+// the Russian UTF-8 catalogue does not enable those English-only modes. Keep this
+// contract explicit: non-ASCII UTF-8 results bypass the legacy byte-string hook.
 static bool PrepareOptionUtf8Text(Utf8Text& text)
 {
     bool isAscii = true;
@@ -482,6 +498,8 @@ static bool FormatOptionUtf8Text(const char* source, Utf8Text& output)
     }
 
     const std::string_view view(source);
+    // Deliberately conservative: even a future literal '@' (not a token) takes
+    // the legacy path, so literal formatting can never swallow token syntax.
     if (view.find('@') != std::string_view::npos) {
         return false;
     }

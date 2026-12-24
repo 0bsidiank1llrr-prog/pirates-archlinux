@@ -70,15 +70,79 @@ def extract_cpp_definition(source: str, marker: str) -> str:
     raise AssertionError(f"closing brace not found: {marker}")
 
 
-def option_call_arguments(source: str) -> list[str]:
-    """Extract call arguments while respecting C++ strings/comments/parentheses."""
-    pattern = re.compile(r"\bSetOptionText\s*\(")
-    results = []
-    for match in pattern.finditer(source):
-        prefix = source[max(0, match.start() - 48):match.start()]
-        if re.search(r"\b(?:static\s+)?void\s+$", prefix):
+def mask_cpp_non_code(source: str) -> str:
+    """Replace comments and quoted literals with spaces while preserving offsets."""
+    masked = list(source)
+    state = "code"
+    escaped = False
+    index = 0
+
+    def blank(position: int) -> None:
+        if source[position] not in "\\r\\n":
+            masked[position] = " "
+
+    while index < len(source):
+        char = source[index]
+        following = source[index + 1] if index + 1 < len(source) else ""
+
+        if state == "line_comment":
+            blank(index)
+            if char == "\\n":
+                state = "code"
+            index += 1
+            continue
+        if state == "block_comment":
+            blank(index)
+            if char == "*" and following == "/":
+                blank(index + 1)
+                state = "code"
+                index += 2
+            else:
+                index += 1
+            continue
+        if state in ("string", "character"):
+            blank(index)
+            if escaped:
+                escaped = False
+            elif char == "\\\\":
+                escaped = True
+            elif (state == "string" and char == '"') or (
+                state == "character" and char == "'"
+            ):
+                state = "code"
+            index += 1
             continue
 
+        if char == "/" and following == "/":
+            blank(index)
+            blank(index + 1)
+            state = "line_comment"
+            index += 2
+        elif char == "/" and following == "*":
+            blank(index)
+            blank(index + 1)
+            state = "block_comment"
+            index += 2
+        elif char == '"':
+            blank(index)
+            state = "string"
+            index += 1
+        elif char == "'":
+            blank(index)
+            state = "character"
+            index += 1
+        else:
+            index += 1
+
+    return "".join(masked)
+
+
+def option_call_arguments(source: str) -> list[str]:
+    """Extract SetOptionText call arguments, ignoring comments and string literals."""
+    code = mask_cpp_non_code(source)
+    pattern = re.compile(r"\\bSetOptionText\\s*\\(")
+    results = []
+    for match in pattern.finditer(code):
         opening = source.find("(", match.start(), match.end())
         depth = 1
         index = opening + 1
@@ -88,7 +152,7 @@ def option_call_arguments(source: str) -> list[str]:
             char = source[index]
             following = source[index + 1] if index + 1 < len(source) else ""
             if state == "line_comment":
-                if char == "\n":
+                if char == "\\n":
                     state = "code"
             elif state == "block_comment":
                 if char == "*" and following == "/":
@@ -97,7 +161,7 @@ def option_call_arguments(source: str) -> list[str]:
             elif state in ("string", "character"):
                 if escaped:
                     escaped = False
-                elif char == "\\":
+                elif char == "\\\\":
                     escaped = True
                 elif (state == "string" and char == '"') or (
                     state == "character" and char == "'"
@@ -121,9 +185,12 @@ def option_call_arguments(source: str) -> list[str]:
             index += 1
         if depth:
             raise AssertionError("unclosed SetOptionText call")
+
+        prefix = source[max(0, match.start() - 64):match.start()]
+        if re.search(r"\\b(?:static\\s+)?void\\s+$", prefix):
+            continue
         results.append(source[opening + 1:index - 1].strip())
     return results
-
 
 def option_source_fixtures(arguments: list[str]) -> list[str]:
     string_pattern = re.compile(r'"(?:\\.|[^"\\])*"', re.DOTALL)
@@ -248,6 +315,7 @@ public:
     String m_format;
     String m_text;
     bool m_decorate = false;
+    unsigned int m_hookCalls = 0;
 
     bool FormatUtf8Literal(std::string_view source, Utf8Text* output) const;
     bool FormatUtf8(std::string_view source, std::initializer_list<int>, Utf8Text* output) const {
@@ -261,6 +329,7 @@ public:
     void Translate(String** in, String** out);
     void ResolvePlaceholders(String** in, String** out);
     virtual void OnTextFormatted(String* text) {
+        ++m_hookCalls;
         if (m_decorate && m_language != LANGUAGE_RUSSIAN) {
             text->Append("[hook]");
         }
@@ -426,6 +495,76 @@ __OPTION_INPUTS__
     }
 }
 
+static void TestLegacyOutputBufferContract() {
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    g_textFormatter.m_stringTable = nullptr;
+    g_pStringTable = nullptr;
+
+    ResetBuffer();
+    char alternate[128] = {};
+    std::memcpy(g_strBuffer, "sentinel", sizeof("sentinel"));
+    g_textFormatter.m_output = alternate;
+    g_textFormatter.m_outputSize = static_cast<int>(sizeof(alternate));
+    Check(!CanUseOptionUtf8Formatter(),
+          "a non-game output destination selects the legacy formatter");
+    SetOptionText("Alternate output destination");
+    Check(std::string(alternate) == "Alternate output destination",
+          "fallback writes through TextFormatter::m_output");
+    Check(std::string(g_strBuffer) == "sentinel",
+          "UTF-8 adapter does not publish to g_strBuffer when legacy output differs");
+
+    ResetBuffer();
+    g_textFormatter.m_outputSize = 8;
+    Check(!CanUseOptionUtf8Formatter(),
+          "a smaller legacy output capacity selects the legacy formatter");
+    SetOptionText("123456789");
+    Check(std::string(g_strBuffer) == "1234567",
+          "fallback preserves TextFormatter's configured legacy truncation");
+
+    ResetBuffer();
+}
+
+static void TestFormatterAndGlobalCatalogueCoherence() {
+    StringTable active;
+    StringTable other;
+    g_textFormatter.m_language = LANGUAGE_RUSSIAN;
+    g_textFormatter.m_output = g_strBuffer;
+    g_textFormatter.m_outputSize = static_cast<int>(sizeof(g_strBuffer));
+
+    g_textFormatter.m_stringTable = nullptr;
+    g_pStringTable = nullptr;
+    Check(CanUseOptionUtf8Formatter(),
+          "no-table UTF-8 formatting matches the legacy no-translation state");
+
+    g_textFormatter.m_stringTable = &active;
+    g_pStringTable = nullptr;
+    Check(!CanUseOptionUtf8Formatter(),
+          "a formatter-only catalogue cannot bypass the legacy global lookup state");
+
+    g_textFormatter.m_stringTable = nullptr;
+    g_pStringTable = &active;
+    Check(!CanUseOptionUtf8Formatter(),
+          "a global-only catalogue selects the legacy lookup path");
+
+    g_textFormatter.m_stringTable = &other;
+    g_pStringTable = &active;
+    Check(!CanUseOptionUtf8Formatter(),
+          "different formatter and global catalogue pointers select the legacy path");
+
+    g_textFormatter.m_stringTable = &active;
+    g_pStringTable = &active;
+    active.m_isUtf8Catalogue = false;
+    Check(!CanUseOptionUtf8Formatter(),
+          "matching legacy STBL pointers still select the legacy formatter");
+    active.m_isUtf8Catalogue = true;
+    Check(CanUseOptionUtf8Formatter(),
+          "matching UTF-8 catalogue pointers select the UTF-8 formatter");
+
+    g_textFormatter.m_stringTable = nullptr;
+    g_pStringTable = nullptr;
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+}
+
 static void TestLegacyCatalogueFallback() {
     StringTable table;
     table.m_isUtf8Catalogue = false;
@@ -506,13 +645,18 @@ static void TestHookAndFallbackParity() {
           "undersized g_strBuffer falls back to legacy truncation without partial UTF-8 publication");
 
     const char* nonAscii = "Настройка";
+    g_textFormatter.m_language = LANGUAGE_RUSSIAN;
+    g_textFormatter.m_decorate = true;
     ResetBuffer();
     g_textFormatter.SetText(nonAscii);
     const std::string legacyNonAscii(g_strBuffer);
     ResetBuffer();
+    g_textFormatter.m_hookCalls = 0;
     SetOptionText(nonAscii);
     Check(std::string(g_strBuffer) == legacyNonAscii,
           "non-ASCII source dispatch keeps the validated UTF-8 bytes intact");
+    Check(g_textFormatter.m_hookCalls == 0,
+          "Russian UTF-8 output deliberately bypasses the ASCII-only legacy hook");
 }
 
 static void TestResolutionPromptAppendAndPadMarkup() {
@@ -562,12 +706,25 @@ static void TestResolutionPromptAppendAndPadMarkup() {
 int main() {
     StringTable tableTemplate;
     TestEveryOptionInput(tableTemplate);
+    TestLegacyOutputBufferContract();
+    TestFormatterAndGlobalCatalogueCoherence();
     TestLegacyCatalogueFallback();
     TestHookAndFallbackParity();
     TestResolutionPromptAppendAndPadMarkup();
     return failures == 0 ? 0 : 1;
 }
 """
+
+
+class OptionCallScannerTests(unittest.TestCase):
+    def test_ignores_comments_and_string_literals(self):
+        fixture = r'''
+            // SetOptionText("line comment")
+            /* SetOptionText("block comment") */
+            const char* message = "SetOptionText(\\\"string literal\\\")";
+            SetOptionText("real call");
+        '''
+        self.assertEqual(option_call_arguments(fixture), ['"real call"'])
 
 
 class OptionsMenuFormatterParityTests(unittest.TestCase):

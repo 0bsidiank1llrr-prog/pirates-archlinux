@@ -67,6 +67,10 @@ class OptionsMenuFormatterMigrationTests(unittest.TestCase):
         helper = self.source[helper_start:helper_end]
         self.assertIn("!CanUseOptionUtf8Formatter()", helper)
         self.assertIn("bool IsUtf8Catalogue() const", (ROOT / "src/core/StringTable.h").read_text(encoding="utf-8"))
+        self.assertIn("g_textFormatter.m_output != g_strBuffer", self.source)
+        self.assertIn("g_textFormatter.m_outputSize != static_cast<int>(sizeof(g_strBuffer))", self.source)
+        self.assertIn("g_textFormatter.m_stringTable == g_pStringTable", self.source)
+        self.assertIn("even a future literal '@'", self.source)
 
     def test_choose_prompt_pad_markup_and_complete_fallback_are_preserved(self):
         self.assertIn(r'"\n\nPress <B> to reject the change.\n"', self.source)
