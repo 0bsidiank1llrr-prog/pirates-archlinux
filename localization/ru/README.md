@@ -78,7 +78,10 @@ python tools/localization/build_name_lists.py \
 The builder reads the 1C source as strict UTF-8 (with an optional BOM) or UTF-16LE with a BOM and compares its line and
 section layout against the GOG originals in `fpk/unpacked/lang0/`, including blank lines, comments, section labels,
 entry counts and order. It validates M/F/N metadata without forcing Russian names to keep the grammatical gender of
-their English originals. It removes the 1C-only `^U[...]` case markup, which the game does not parse in name records,
+their English originals. The versioned `tools/localization/name_table_metadata_overrides.json` manifest also
+preserves reviewed Russian grammatical-gender corrections for seven ship-name rows whose markers in the external
+1C source are known to be incorrect; the generator verifies section, name, source marker and uniqueness before
+applying those corrections. It removes the 1C-only `^U[...]` case markup, which the game does not parse in name records,
 and writes two byte-identical-in-meaning runtime variants: UTF-8 without a BOM for Modern and strict CP1251 without
 a BOM for Matching. CP1251 generation is lossless: if a character cannot be represented, the builder stops and
 reports its Unicode code point instead of replacing or transliterating it. Ё/ё are preserved for the dedicated
@@ -87,9 +90,13 @@ Russian bitmap-font glyphs.
 Modern selects the UTF-8 `_ENU` resource names and loads them through `ReadUtf8TextAsset()`, retaining the normal
 `AssetStream` archive/loose-file lookup and overlay precedence. The reconstructed `NameRecord`/`String` fields remain
 byte-oriented and unchanged: the Modern reader projects each UTF-8 line into CP1251 only when the mapping round-trips
-exactly. The existing UTF-8 name store decodes those bytes into exact UTF-8 names, which are saved by the existing
-P64X schema-v1 names chunk. Matching selects the `_CP1251_ENU` companions and continues through the original
-`TextFileStream` path. Other languages continue to use their original resource names and reader.
+exactly. If UTF-8 reading or strict projection fails, it logs a warning and attempts the paired CP1251 resource;
+if both paths fail, it logs an error instead of silently returning. The existing UTF-8 name store decodes those bytes
+into exact UTF-8 names, which are saved by the existing P64X schema-v1 names chunk. Matching selects the
+`_CP1251_ENU` companions by changing only the resource suffix and keeps the original `TextFileStream` loader
+implementations; the Modern adapter and selector are not compiled into Matching. The Linux CI build also compiles
+the Matching `NameTables.cpp` branch as a compile-only target. Other languages continue to use their original
+resource names and reader.
 
 The generated files are placed at the root of `localization/ru/`, matching the resource paths requested by the game:
 

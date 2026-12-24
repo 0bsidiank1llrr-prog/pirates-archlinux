@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -62,6 +63,63 @@ def clean_runtime_text(text: str) -> str:
     return re.sub(r"\^U\[([^\]]+)\]", r"\1", text)
 
 
+
+def apply_source_metadata_overrides(resource: str, text: str) -> str:
+    """Apply reviewed Russian gender corrections to the external 1C source table.
+
+    The 1C source is still the text source of truth, but its ship-name gender
+    markers contain known regressions relative to the checked-in Russian
+    table. The versioned override manifest is keyed by section and exact name,
+    and accepts either the source value or the corrected value so an upstream
+    correction does not become a hard failure.
+    """
+    manifest_path = Path(__file__).with_name("name_table_metadata_overrides.json")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    rules = manifest.get(resource, [])
+    if not rules:
+        return text
+
+    by_section: dict[str, list[dict[str, str]]] = {}
+    seen: dict[tuple[str, str], int] = {}
+    for rule in rules:
+        key = (rule["section"], rule["name"])
+        if key in seen:
+            raise ValueError(f"{resource}: duplicate metadata override for {key!r}")
+        seen[key] = 0
+        by_section.setdefault(rule["section"], []).append(rule)
+
+    result = []
+    current_section = ""
+    for raw_line in text.splitlines(keepends=True):
+        line = raw_line.rstrip("\r\n")
+        ending = raw_line[len(line):]
+        if line.startswith("#"):
+            current_section = line
+        for rule in by_section.get(current_section, []):
+            name, separator, gender = line.rpartition(",")
+            if separator and name == rule["name"]:
+                actual = gender.strip()
+                allowed = {rule["source_gender"], rule["gender"]}
+                if actual not in allowed:
+                    raise ValueError(
+                        f"{resource}: {current_section}: {name!r} has unexpected gender "
+                        f"{actual!r}; expected {rule['source_gender']!r} or {rule['gender']!r}"
+                    )
+                seen[(rule["section"], rule["name"])] += 1
+                if seen[(rule["section"], rule["name"])] > 1:
+                    raise ValueError(
+                        f"{resource}: {current_section}: {name!r} occurs more than once"
+                    )
+                if actual != rule["gender"]:
+                    line = f"{name}, {rule['gender']}"
+                break
+        result.append(line + ending)
+
+    missing = [key for key, count in seen.items() if count != 1]
+    if missing:
+        raise ValueError(f"{resource}: metadata override source rows were not found exactly once: {missing!r}")
+    return "".join(result)
+
 def encode_runtime_text(text: str, resource: str) -> bytes:
     """Encode losslessly for the legacy CP1251 NameRecord boundary."""
     cleaned = clean_runtime_text(text)
@@ -103,6 +161,7 @@ def build_name_lists(gog_unpacked: Path, one_c_source: Path, output: Path) -> li
                 "(line types, section names or entry counts differ)"
             )
 
+        translated = apply_source_metadata_overrides(source_name, translated)
         cleaned = clean_runtime_text(translated)
         # Validate the CP1251 companion before writing any of the four resource pairs.
         cp1251 = encode_runtime_text(translated, source_name)

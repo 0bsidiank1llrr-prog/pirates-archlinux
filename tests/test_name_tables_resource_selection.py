@@ -23,6 +23,10 @@ int main() {
     if (GetRussianNameTableResourcePath(true, "Unknown", "enu") != NULL) return 7;
     if (GetRussianNameTableResourcePath(true, NULL, "enu") != NULL) return 8;
     if (GetRussianNameTableResourcePath(true, "CityNames", NULL) != NULL) return 9;
+    const char* fallback = GetRussianNameTableCp1251FallbackResourcePath(true, "CityNames", "enu");
+    if (fallback == NULL || std::strcmp(fallback, "CityNames_CP1251_ENU.txt") != 0) return 10;
+    if (GetRussianNameTableCp1251FallbackResourcePath(true, "Unknown", "enu") != NULL) return 11;
+    if (GetRussianNameTableCp1251FallbackResourcePath(false, "CityNames", "enu") != NULL) return 12;
     return 0;
 }
 """

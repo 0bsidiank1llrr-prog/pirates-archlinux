@@ -56,8 +56,8 @@ EXPECTED = {
         ],
         "comments": [],
         "gendered": True,
-        "utf8_sha256": "33d5073256260b045a90421164fcb8618ff6ad4ce6fd841d95329e7bcea0ee34",
-        "cp1251_sha256": "0d59ed472c58b99bcf8a5b6886247550badc801add3d19e28df9cfe3bba26c88",
+        "utf8_sha256": "d3d001515396a15e67d4d8fa54567c3f3d3585529eb589d6956a2d7d150736c2",
+        "cp1251_sha256": "1b58c7f3151766e033d4a4e35d382ef3d0fbbc897d75d1c414999f9f6e3778bf",
     },
     "PirateNames": {
         "utf8": "PirateNames_ENU.txt",
@@ -119,6 +119,33 @@ class NameTableResourceTests(unittest.TestCase):
                         self.assertTrue(separator)
                         self.assertTrue(name)
                         self.assertIn(gender.strip(), {"M", "F", "N"})
+
+
+    def test_ship_name_gender_metadata_retains_russian_grammatical_forms(self) -> None:
+        text = (RU / EXPECTED["ShipNames"]["utf8"]).read_text(encoding="utf-8")
+        section = ""
+        rows = {}
+        for line in text.splitlines():
+            if line.startswith("#"):
+                section = line
+            elif line and not line.startswith(";"):
+                name, separator, gender = line.rpartition(",")
+                if separator:
+                    rows[(section, name)] = gender.strip()
+
+        expected = {
+            ("#FRENCH MERCHANT SHIPS", "Порядочность"): "F",
+            ("#FRENCH MERCHANT SHIPS", "Сердце дуба"): "N",
+            ("#FRENCH WARSHIPS", "Весталка"): "F",
+            ("#DUTCH MERCHANT SHIPS", "Южное море"): "N",
+            ("#DUTCH WARSHIPS", "Тревога"): "F",
+            ("#DUTCH PIRATES", "Гадюка"): "F",
+            ("#PIRATE MERCHANT SHIPS", "Победа"): "F",
+        }
+        for key, gender in expected.items():
+            with self.subTest(name=key[1]):
+                self.assertEqual(rows.get(key), gender)
+
 
     def test_one_c_case_markup_is_absent_from_runtime_resources(self) -> None:
         for spec in EXPECTED.values():

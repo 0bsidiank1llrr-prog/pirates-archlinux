@@ -15,23 +15,33 @@ class NameListBuilderTests(unittest.TestCase):
         originals = {
             "citynames_enu.txt": "#CITY_NAMES\nAntigua, M\nBarbados, M\n",
             "location_names_enu.txt": "#SPANISH VILLAGE NAMES\nHavana, M\nAlbuquerque-Nuevo, M\n",
-            "shipnames_enu.txt": "#SPANISH MERCHANT SHIPS\nNina, M\nAntonio, M\n",
+            "shipnames_enu.txt": "#FRENCH MERCHANT SHIPS\nIntegrity, M\nOak Heart, M\n#DUTCH MERCHANT SHIPS\nSouth Sea, M\n#DUTCH WARSHIPS\nAlarm, M\n#FRENCH WARSHIPS\nVestal, M\n#DUTCH PIRATES\nViper, M\n#PIRATE MERCHANT SHIPS\nVictory, M\n",
             "piratenames_enu.txt": "; Names stay in this order\n#TOP10\nHenry Morgan\nCaptain Kidd\n",
         }
         for name, original in originals.items():
             (gog / "lang0" / name).write_text(original, encoding="utf-8-sig", newline="")
             value = (translated or {}).get(name)
             if value is None:
-                value = (
-                    original.replace("Antigua", "Антигуа")
-                    .replace("Barbados", "Барбадос")
-                    .replace("Havana", "Гавана")
-                    .replace("Albuquerque-Nuevo", "Альбукерке-Нуэво")
-                    .replace("Nina", "Нинья")
-                    .replace("Antonio", "Антонио")
-                    .replace("Henry Morgan", "Генри Морган")
-                    .replace("Captain Kidd", "Кэп Инкогнито")
-                )
+                if name == "shipnames_enu.txt":
+                    value = (
+                        "#FRENCH MERCHANT SHIPS\\nПорядочность, M\\nСердце дуба, M\\n"
+                        "#DUTCH MERCHANT SHIPS\\nЮжное море, M\\n"
+                        "#DUTCH WARSHIPS\\nТревога, M\\n"
+                        "#FRENCH WARSHIPS\\nВесталка, M\\n"
+                        "#DUTCH PIRATES\\nГадюка, M\\n"
+                        "#PIRATE MERCHANT SHIPS\\nПобеда, M\\n"
+                    )
+                else:
+                    value = (
+                        original.replace("Antigua", "Антигуа")
+                        .replace("Barbados", "Барбадос")
+                        .replace("Havana", "Гавана")
+                        .replace("Albuquerque-Nuevo", "Альбукерке-Нуэво")
+                        .replace("Nina", "Нинья")
+                        .replace("Antonio", "Антонио")
+                        .replace("Henry Morgan", "Генри Морган")
+                        .replace("Captain Kidd", "Кэп Инкогнито")
+                    )
             (one_c / name).write_text(value, encoding="utf-8-sig", newline="")
         return gog, one_c
 
@@ -96,6 +106,25 @@ class NameListBuilderTests(unittest.TestCase):
             self.assertEqual(len(written), 8)
             self.assertIn("Антигуа, F".encode("cp1251"),
                           (root / "output" / "CityNames_CP1251_ENU.txt").read_bytes())
+
+
+    def test_ship_metadata_overrides_preserve_russian_grammatical_gender_in_both_outputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            gog, one_c = self.write_sources(root)
+            output = root / "output"
+            build_name_lists(gog, one_c, output)
+            utf8 = (output / "ShipNames_ENU.txt").read_text(encoding="utf-8")
+            cp1251 = (output / "ShipNames_CP1251_ENU.txt").read_bytes().decode("cp1251")
+            expected = (
+                "Порядочность, F", "Сердце дуба, N", "Весталка, F",
+                "Южное море, N", "Тревога, F", "Гадюка, F", "Победа, F",
+            )
+            for row in expected:
+                with self.subTest(row=row):
+                    self.assertEqual(utf8.count(row), 1)
+                    self.assertEqual(cp1251.count(row), 1)
+
 
     def test_rejects_a_different_section_layout(self):
         with tempfile.TemporaryDirectory() as directory:
