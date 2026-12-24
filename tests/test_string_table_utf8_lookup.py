@@ -173,6 +173,7 @@ struct StringTable {
     AssetStream m_file;
     String m_path;
     unsigned int m_dataOffset = 0;
+    unsigned int m_blockFirst = 0;
 
     void Close() {
         m_isUtf8Catalogue = false;
