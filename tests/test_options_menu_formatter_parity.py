@@ -1,9 +1,11 @@
 """Production-linked RU/EN parity tests for OptionsMenu formatter consumers.
 
 The test compiles the exact production TextFormatter::FormatV, Translate and
-FormatUtf8Literal bodies, StringTable::LookupUtf8, and the actual OptionsMenu
-adapter functions. Only the token-expansion step is specialized for token-free
-literal inputs; @PAUSEMENU has a separate production-linked typed-token test.
+FormatUtf8Literal bodies, StringTable::LookupUtf8, the actual OptionsMenu literal,
+PAUSEMENU and resolution adapters, and PiratesTextFormatter::OnTextFormatted.
+The small harness models the PAUSEMENU token-expansion seam for the adapter test;
+the complete FormatUtf8 token implementation is independently compiled
+and tested in test_textformatter_utf8_tokens.py.
 """
 
 import ast
@@ -204,30 +206,60 @@ def option_source_fixtures(arguments: list[str]) -> list[str]:
         elif values:
             fixtures.extend(values)
         else:
-            # Getter-returned values (window mode, filtering, AA, frame rate,
-            # headphone mode) and the resolved value ternary are runtime ASCII.
-            fixtures.append(f"Dynamic option value {index + 1}")
+            # Runtime getter values are supplied from the concrete Linux option
+            # value sets below; do not inject synthetic strings for dynamic sites.
+            pass
+
+    fixtures.extend([
+        # OptionsMenu.cpp: s_windowModeNames.
+        "Window", "Full Screen", "Borderless Full Screen",
+        # Renderer.cpp: GetTextureFilteringName.
+        "Bilinear", "Trilinear", "Anisotropic 2x", "Anisotropic 4x",
+        "Anisotropic 8x", "Anisotropic 16x",
+        # Renderer.cpp: g_antialiasingChoices / GetAntialiasingName.
+        "Off", "MSAA 2x", "MSAA 4x", "MSAA 8x",
+        "Supersampling 2x", "Supersampling 4x", "Supersampling 8x",
+        # FramePacing.cpp: g_frameRateLimitChoices / GetFrameRateLimitName.
+        "Unlimited", "30", "60", "90", "120", "144", "165", "240",
+        # AudioDriver.cpp's Linux GetHeadphoneAudioName.
+        "On",
+        # AudioDriver.cpp: known Miles provider names used by DrawOptionValue.
+        "Miles Fast 2D Positional Audio", "Creative Labs EAX 3 (TM)",
+        "Creative Labs EAX 2 (TM)", "Creative Labs EAX (TM)", "Dolby Surround",
+        "DirectSound3D Hardware Support", "Aureal A3D Interactive (TM)",
+        "Aureal A3D 2.0 (TM)",
+        # DrawOptionValue's concrete aging/speed/attack/promotion branches.
+        "Normal", "Slower (3/4)", "Slow (1/2)", "Slowest (1/4)", "None",
+        "10 Times", "5 Times", "3 Times", "Every Attack", "Sacking Towns",
+        "Never", "8 Times", "4 Times", "Twice",
+    ])
     return list(dict.fromkeys(fixtures))
 
 
 HARNESS = r"""
+#include <cctype>
 #include <cstdarg>
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
-#include <initializer_list>
 #include <string>
 #include <string_view>
 #include <unordered_map>
+#include <vector>
 
 #include "core/Cp1251.h"
 #include "core/Utf8.h"
 #include "core/Utf8FormatBuffer.h"
 
 static constexpr int LANGUAGE_ENGLISH_US = 6;
-static constexpr int LANGUAGE_ENGLISH_CANADA = 11;
+static constexpr int LANGUAGE_ENGLISH_CANADA = 9;
 static constexpr int LANGUAGE_RUSSIAN = 25;
+static bool g_bTalkLikeAPirateDay = false;
+static bool IsAlnumChar(int value) {
+    return value >= -128 && value < 256 &&
+           std::isalnum(static_cast<unsigned char>(value)) != 0;
+}
 
 class String {
 public:
@@ -258,6 +290,37 @@ public:
     }
 
     int Length() const { return static_cast<int>(m_storage.size()); }
+    int Find(const char* value, int start) const {
+        if (value == nullptr || start < 0 ||
+            static_cast<std::size_t>(start) > m_storage.size()) return -1;
+        const std::size_t found = m_storage.find(value, static_cast<std::size_t>(start));
+        return found == std::string::npos ? -1 : static_cast<int>(found);
+    }
+    int FindWord(const char* word, int start) const {
+        const int wordLength = word != nullptr ? static_cast<int>(std::strlen(word)) : 0;
+        for (;;) {
+            const int position = Find(word, start);
+            if (position < 0) return position;
+            const char after = position + wordLength < Length() ? m_chars[position + wordLength] : '\0';
+            const char before = position > 0 ? m_chars[position - 1] : '\0';
+            if (!IsAlnumChar(before) && !IsAlnumChar(after)) return position;
+            start = position + 1;
+        }
+    }
+    void Delete(int position, int count) {
+        if (position >= 0 && count > 0 &&
+            static_cast<std::size_t>(position) <= m_storage.size()) {
+            m_storage.erase(static_cast<std::size_t>(position), static_cast<std::size_t>(count));
+            Sync();
+        }
+    }
+    void Insert(int position, const char* value) {
+        if (position >= 0 && value != nullptr &&
+            static_cast<std::size_t>(position) <= m_storage.size()) {
+            m_storage.insert(static_cast<std::size_t>(position), value);
+            Sync();
+        }
+    }
     void Append(const char* value) {
         m_storage += value ? value : "";
         Sync();
@@ -301,9 +364,21 @@ public:
     }
 };
 
+struct Utf8FormatArgument {
+    enum Kind { ListIndexKind };
+    Kind kind = ListIndexKind;
+    std::size_t listIndex = 0;
+    static Utf8FormatArgument ListIndex(std::size_t value) {
+        Utf8FormatArgument result;
+        result.listIndex = value;
+        return result;
+    }
+};
+
 class TextFormatter;
 static bool TextTranslates(const TextFormatter* formatter);
 static void SwapTexts(String** in, String** out);
+static unsigned int Hash(std::string_view bytes);
 
 class TextFormatter {
 public:
@@ -314,12 +389,25 @@ public:
     char m_tokenPrefix = '@';
     String m_format;
     String m_text;
-    bool m_decorate = false;
+    std::vector<std::string> m_pauseMenuValues;
     unsigned int m_hookCalls = 0;
 
     bool FormatUtf8Literal(std::string_view source, Utf8Text* output) const;
-    bool FormatUtf8(std::string_view source, std::initializer_list<int>, Utf8Text* output) const {
-        return output != nullptr && Utf8Text::TryCreate(source, *output);
+    bool FormatUtf8(std::string_view source,
+                    const std::vector<Utf8FormatArgument>& arguments,
+                    Utf8Text* output) const {
+        if (output == nullptr || source != "@PAUSEMENU" || arguments.size() != 1 ||
+            arguments[0].kind != Utf8FormatArgument::ListIndexKind ||
+            arguments[0].listIndex >= m_pauseMenuValues.size()) return false;
+        const std::string& value = m_pauseMenuValues[arguments[0].listIndex];
+        if (m_language != LANGUAGE_ENGLISH_US && m_stringTable != nullptr) {
+            Utf8Text translated;
+            if (m_stringTable->LookupUtf8(Hash(value), &translated)) {
+                *output = translated;
+                return true;
+            }
+        }
+        return Utf8Text::TryCreate(value, *output);
     }
 
     char* SetText(const char* format, ...);
@@ -328,17 +416,24 @@ public:
     void ExpandTokens(String** in, String** out, va_list args);
     void Translate(String** in, String** out);
     void ResolvePlaceholders(String** in, String** out);
-    virtual void OnTextFormatted(String* text) {
+    virtual void OnTextFormatted(String*) {}
+};
+
+__PIRATE_ENUM__
+__PIRATE_WORDS__
+__PLAIN_WORDS__
+
+class PiratesTextFormatter : public TextFormatter {
+public:
+    void OnTextFormatted(String* text) override {
         ++m_hookCalls;
-        if (m_decorate && m_language != LANGUAGE_RUSSIAN) {
-            text->Append("[hook]");
-        }
+        __PIRATE_HOOK_BODY__
     }
 };
 
-TextFormatter g_textFormatter;
+PiratesTextFormatter g_textFormatter;
 StringTable* g_pStringTable = nullptr;
-char g_strBuffer[4096] = {};
+char g_strBuffer[__G_STR_BUFFER_CAPACITY__] = {};
 
 static bool TextTranslates(const TextFormatter* formatter) {
     return g_pStringTable != nullptr && formatter->m_language != LANGUAGE_ENGLISH_US;
@@ -350,9 +445,17 @@ static void SwapTexts(String** in, String** out) {
     *out = temporary;
 }
 
-void TextFormatter::ExpandTokens(String** in, String** out, va_list) {
-    // All ordinary OptionsMenu inputs are token-free. This is exactly the
-    // production ExpandTokens no-token branch (SwapTexts).
+void TextFormatter::ExpandTokens(String** in, String** out, va_list args) {
+    // Ordinary literals use the no-token branch. PAUSEMENU is the single
+    // modeled token seam; the real FormatUtf8 body is tested separately.
+    if ((*in)->m_storage == "@PAUSEMENU") {
+        const int index = va_arg(args, int);
+        if (index >= 0 && static_cast<std::size_t>(index) < m_pauseMenuValues.size()) {
+            **out = m_pauseMenuValues[static_cast<std::size_t>(index)];
+        } else {
+            **out = "";
+        }
+    }
     SwapTexts(in, out);
 }
 
@@ -452,6 +555,8 @@ __FORMAT_OPTION__
 
 __SET_OPTION__
 
+__SET_OPTION_PAUSEMENU__
+
 __RESOLUTION_PROMPT__
 
 static void TestEveryOptionInput(const StringTable& tableTemplate) {
@@ -469,8 +574,7 @@ __OPTION_INPUTS__
         table.Clear();
         g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
         g_textFormatter.m_tokenPrefix = '@';
-        g_textFormatter.m_decorate = false;
-        ResetBuffer();
+            ResetBuffer();
         g_textFormatter.SetText(input);
         const std::string legacyEnglish(g_strBuffer);
 
@@ -483,8 +587,7 @@ __OPTION_INPUTS__
         const std::string russian = std::string("Настройки: ") + input;
         PutTranslation(table, input, russian);
         g_textFormatter.m_language = LANGUAGE_RUSSIAN;
-        g_textFormatter.m_decorate = true; // production Russian hook is a no-op
-        ResetBuffer();
+            ResetBuffer();
         g_textFormatter.SetText(input);
         const std::string legacyRussian = FromCp1251(g_strBuffer);
 
@@ -498,7 +601,6 @@ __OPTION_INPUTS__
 static void TestLegacyOutputBufferContract() {
     g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
     g_textFormatter.m_stringTable = nullptr;
-    g_textFormatter.m_decorate = false;
     g_pStringTable = nullptr;
 
     ResetBuffer();
@@ -576,7 +678,6 @@ static void TestLegacyCatalogueFallback() {
     g_textFormatter.m_stringTable = &table;
     g_textFormatter.m_language = LANGUAGE_RUSSIAN;
     g_textFormatter.m_tokenPrefix = '@';
-    g_textFormatter.m_decorate = false;
 
     Check(!CanUseOptionUtf8Formatter(),
           "a non-English legacy STBL/.STR catalogue selects the legacy formatter");
@@ -600,31 +701,40 @@ static void TestHookAndFallbackParity() {
     StringTable table;
     g_pStringTable = &table;
     g_textFormatter.m_stringTable = &table;
-    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
     g_textFormatter.m_tokenPrefix = '@';
-    g_textFormatter.m_decorate = true;
 
-    const char* hookInput = "A long enough English option message for the formatting hook.";
+    const char* pirateInput = "Video settings control the display mode.";
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    g_bTalkLikeAPirateDay = true;
+    g_textFormatter.m_hookCalls = 0;
     ResetBuffer();
-    g_textFormatter.SetText(hookInput);
-    const std::string legacyHook(g_strBuffer);
+    g_textFormatter.SetText(pirateInput);
+    const std::string legacyPirate(g_strBuffer);
+    Check(g_textFormatter.m_hookCalls == 1,
+          "legacy FormatV invokes the production pirate-day hook once");
     ResetBuffer();
-    SetOptionText(hookInput);
-    Check(std::string(g_strBuffer) == legacyHook &&
-          std::string(g_strBuffer).find("[hook]") != std::string::npos,
-          "new adapter preserves the legacy post-format hook for ASCII English");
+    g_textFormatter.m_hookCalls = 0;
+    SetOptionText(pirateInput);
+    Check(std::string(g_strBuffer) == legacyPirate &&
+          std::string(g_strBuffer).find("Ahoy! ") == 0,
+          "OptionsMenu adapter preserves the real pirate-day decoration");
+    Check(g_textFormatter.m_hookCalls == 1,
+          "UTF-8 adapter invokes the production pirate-day hook once");
 
+    const char* canadianInput = "The screen size changes after a restart";
+    g_bTalkLikeAPirateDay = false;
     g_textFormatter.m_language = LANGUAGE_ENGLISH_CANADA;
     ResetBuffer();
-    g_textFormatter.SetText(hookInput);
+    g_textFormatter.SetText(canadianInput);
     const std::string legacyCanadian(g_strBuffer);
     ResetBuffer();
-    SetOptionText(hookInput);
-    Check(std::string(g_strBuffer) == legacyCanadian,
-          "new adapter preserves English-variant post-format behavior");
+    SetOptionText(canadianInput);
+    Check(std::string(g_strBuffer) == legacyCanadian &&
+          std::string(g_strBuffer).size() >= 5 &&
+          std::string(g_strBuffer).substr(std::string(g_strBuffer).size() - 5) == ", eh?",
+          "OptionsMenu adapter preserves the real Canadian-English decoration at language ID 9");
 
     g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
-    g_textFormatter.m_decorate = false;
     g_textFormatter.m_tokenPrefix = 'T'; // force FormatUtf8Literal to reject the source
     const char* failureInput = "The fallback path remains legacy-compatible.";
     ResetBuffer();
@@ -637,6 +747,7 @@ static void TestHookAndFallbackParity() {
     g_textFormatter.m_tokenPrefix = '@';
 
     const std::string longInput(5000, 'x');
+    g_bTalkLikeAPirateDay = false;
     ResetBuffer();
     g_textFormatter.SetText(longInput.c_str());
     const std::string legacyTruncated(g_strBuffer);
@@ -647,7 +758,6 @@ static void TestHookAndFallbackParity() {
 
     const char* nonAscii = "Настройка";
     g_textFormatter.m_language = LANGUAGE_RUSSIAN;
-    g_textFormatter.m_decorate = true;
     ResetBuffer();
     g_textFormatter.SetText(nonAscii);
     const std::string legacyNonAscii(g_strBuffer);
@@ -657,7 +767,81 @@ static void TestHookAndFallbackParity() {
     Check(std::string(g_strBuffer) == legacyNonAscii,
           "non-ASCII source dispatch keeps the validated UTF-8 bytes intact");
     Check(g_textFormatter.m_hookCalls == 1,
-          "Russian UTF-8 output still invokes the legacy post-format hook");
+          "Russian UTF-8 output still invokes the production hook exactly once");
+}
+static void TestPauseMenuAdapterParity() {
+    static const char* const entries[] = {
+        "Ignore", "Status", "Fleet Status", "Personal Status",
+        "Captain's Log", "Treasure Map", "World Map", "Top 10 Pirates",
+        "Pirate-O-Pedia", "System Options", "Load/Save", "Ignore",
+        "Return To Game", "Ignore", "Ignore",
+    };
+    StringTable table;
+    g_textFormatter.m_pauseMenuValues.assign(entries, entries + sizeof(entries) / sizeof(entries[0]));
+    g_textFormatter.m_stringTable = &table;
+    g_pStringTable = &table;
+    g_textFormatter.m_tokenPrefix = '@';
+    g_bTalkLikeAPirateDay = false;
+
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    ResetBuffer();
+    g_textFormatter.SetText("@PAUSEMENU", 9);
+    const std::string legacyEnglish(g_strBuffer);
+    ResetBuffer();
+    SetOptionPauseMenuText(9);
+    Check(std::string(g_strBuffer) == legacyEnglish &&
+          std::string(g_strBuffer) == "System Options",
+          "OptionsMenu PAUSEMENU adapter matches legacy English expansion");
+
+    table.Clear();
+    PutTranslation(table, "System Options", "Системные настройки");
+    g_textFormatter.m_language = LANGUAGE_RUSSIAN;
+    ResetBuffer();
+    g_textFormatter.SetText("@PAUSEMENU", 9);
+    const std::string legacyRussian = FromCp1251(g_strBuffer);
+    ResetBuffer();
+    SetOptionPauseMenuText(9);
+    Check(std::string(g_strBuffer) == legacyRussian &&
+          std::string(g_strBuffer) == "Системные настройки",
+          "OptionsMenu PAUSEMENU adapter matches decoded legacy Russian output");
+
+    table.m_isUtf8Catalogue = false;
+    ResetBuffer();
+    g_textFormatter.SetText("@PAUSEMENU", 9);
+    const std::string legacyCatalogueBytes(g_strBuffer);
+    ResetBuffer();
+    SetOptionPauseMenuText(9);
+    Check(std::string(g_strBuffer) == legacyCatalogueBytes,
+          "OptionsMenu PAUSEMENU adapter falls back for legacy STBL catalogues");
+}
+
+static void TestOverCapacityRussianFallback() {
+    StringTable table;
+    const char* source = "Water Detail";
+    std::string longRussian;
+    for (int i = 0; i < 2200; ++i) {
+        longRussian += "\xD0\x96";
+    }
+    Check(longRussian.size() > sizeof(g_strBuffer) - 1,
+          "Russian UTF-8 fixture exceeds the real game output capacity");
+    Check(ToCp1251(longRussian).size() < sizeof(g_strBuffer) - 1,
+          "legacy CP1251 projection fits in the same game output buffer");
+    PutTranslation(table, source, longRussian);
+    g_textFormatter.m_language = LANGUAGE_RUSSIAN;
+    g_textFormatter.m_stringTable = &table;
+    g_pStringTable = &table;
+    g_textFormatter.m_tokenPrefix = '@';
+    g_bTalkLikeAPirateDay = false;
+
+    ResetBuffer();
+    g_textFormatter.SetText(source);
+    const std::string legacyBytes(g_strBuffer);
+    ResetBuffer();
+    SetOptionText(source);
+    Check(std::string(g_strBuffer) == legacyBytes,
+          "over-capacity Russian UTF-8 output restarts through legacy CP1251 formatting");
+    Check(legacyBytes.size() == 2200,
+          "legacy fallback retains the complete CP1251 translation");
 }
 
 static void TestResolutionPromptAppendAndPadMarkup() {
@@ -670,7 +854,6 @@ static void TestResolutionPromptAppendAndPadMarkup() {
     g_pStringTable = &table;
     g_textFormatter.m_stringTable = &table;
     g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
-    g_textFormatter.m_decorate = false;
 
     g_textFormatter.m_tokenPrefix = 'T'; // force the adapter's whole-chain fallback
     ResetBuffer();
@@ -710,6 +893,8 @@ int main() {
     TestLegacyOutputBufferContract();
     TestFormatterAndGlobalCatalogueCoherence();
     TestLegacyCatalogueFallback();
+    TestPauseMenuAdapterParity();
+    TestOverCapacityRussianFallback();
     TestHookAndFallbackParity();
     TestResolutionPromptAppendAndPadMarkup();
     return failures == 0 ? 0 : 1;
@@ -741,6 +926,16 @@ class OptionsMenuFormatterParityTests(unittest.TestCase):
         cls.options_source = (ROOT / "src/menu/OptionsMenu.cpp").read_text(encoding="utf-8")
         formatter_source = (ROOT / "src/core/TextFormat.cpp").read_text(encoding="utf-8")
         table_source = (ROOT / "src/core/StringTable.cpp").read_text(encoding="utf-8")
+        globals_cpp = (ROOT / "src/game/GameGlobals.cpp").read_text(encoding="utf-8")
+        globals_header = (ROOT / "src/game/GameGlobals.h").read_text(encoding="utf-8")
+
+        cpp_buffer_size = re.search(r"\bchar\s+g_strBuffer\[(\d+)\]\s*;", globals_cpp)
+        header_buffer_size = re.search(r"\bextern\s+char\s+g_strBuffer\[(\d+)\]\s*;", globals_header)
+        if cpp_buffer_size is None or header_buffer_size is None:
+            raise AssertionError("production g_strBuffer declaration was not found")
+        if cpp_buffer_size.group(1) != header_buffer_size.group(1):
+            raise AssertionError("GameGlobals.cpp and GameGlobals.h g_strBuffer sizes disagree")
+        game_buffer_size = cpp_buffer_size.group(1)
 
         arguments = option_call_arguments(cls.options_source)
         if len(arguments) != 110:
@@ -762,6 +957,19 @@ class OptionsMenuFormatterParityTests(unittest.TestCase):
             "__FORMAT_V__": extract_cpp_definition(
                 formatter_source, "char* TextFormatter::FormatV("
             ),
+            "__PIRATE_ENUM__": re.search(
+                r"enum\s*\{\s*PIRATE_WORD_COUNT\s*=.*?\};",
+                formatter_source, re.DOTALL
+            ).group(0),
+            "__PIRATE_WORDS__": extract_cpp_definition(
+                formatter_source, "static String s_pirateWords[PIRATE_WORD_COUNT] ="
+            ) + ";",
+            "__PLAIN_WORDS__": extract_cpp_definition(
+                formatter_source, "static String s_plainWords[PIRATE_WORD_COUNT] ="
+            ) + ";",
+            "__PIRATE_HOOK_BODY__": extract_cpp_definition(
+                formatter_source, "void PiratesTextFormatter::OnTextFormatted(String* text)"
+            ).split("{", 1)[1][:-1],
             "__CAN_USE_OPTION_UTF8__": extract_cpp_definition(
                 cls.options_source, "static bool CanUseOptionUtf8Formatter("
             ),
@@ -774,12 +982,16 @@ class OptionsMenuFormatterParityTests(unittest.TestCase):
             "__SET_OPTION__": extract_cpp_definition(
                 cls.options_source, "static void SetOptionText("
             ),
+            "__SET_OPTION_PAUSEMENU__": extract_cpp_definition(
+                cls.options_source, "static void SetOptionPauseMenuText("
+            ),
             "__RESOLUTION_PROMPT__": extract_cpp_definition(
                 cls.options_source, "static void SetResolutionSwitchPrompt("
             ),
             "__OPTION_INPUTS__": ",\n".join(
                 "        " + json.dumps(value, ensure_ascii=False) for value in fixtures
             ),
+            "__G_STR_BUFFER_CAPACITY__": game_buffer_size,
         }
         driver = HARNESS
         for marker, replacement in replacements.items():
@@ -809,6 +1021,8 @@ class OptionsMenuFormatterParityTests(unittest.TestCase):
                 + build.stdout + build.stderr
             )
         cls.executable = executable
+        cls.fixtures = fixtures
+        cls.game_buffer_size = int(game_buffer_size)
 
     def test_production_linked_options_menu_ru_en_and_fallback_parity(self):
         result = subprocess.run(
@@ -819,6 +1033,18 @@ class OptionsMenuFormatterParityTests(unittest.TestCase):
         self.assertIn("matches decoded legacy Russian output", result.stdout)
         self.assertIn("ChoosePrompt <B> markup survives", result.stdout)
         self.assertIn("full legacy SetText path", result.stdout)
+        self.assertIn("PAUSEMENU adapter matches legacy English expansion", result.stdout)
+        self.assertIn("PAUSEMENU adapter matches decoded legacy Russian output", result.stdout)
+        self.assertIn("over-capacity Russian UTF-8 output", result.stdout)
+        self.assertIn("real pirate-day decoration", result.stdout)
+        self.assertIn("real Canadian-English decoration", result.stdout)
+        self.assertEqual(self.game_buffer_size, 4096)
+        for fixture in (
+            "Window", "Full Screen", "Borderless Full Screen",
+            "Bilinear", "Anisotropic 16x", "MSAA 8x", "Supersampling 8x",
+            "Unlimited", "240", "On", "Slower (3/4)", "Every Attack",
+        ):
+            self.assertIn(fixture, self.fixtures)
 
 
 if __name__ == "__main__":
