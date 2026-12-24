@@ -20,6 +20,7 @@
 #include "core/String.h"
 #include "core/TextFormat.h"
 #ifdef PIRATES_MODERN
+#include "core/StringTable.h"
 #include "core/Utf8FormatBuffer.h"
 #endif
 #include "core/TextWrap.h"
@@ -437,6 +438,15 @@ int BuildModeList(DisplayMode** table)
 
 
 #ifdef PIRATES_MODERN
+// The additive UTF-8 API can read TSV catalogues, not the original STBL/.STR files.
+// Preserve the legacy lookup path whenever a non-US language still uses that format.
+static bool CanUseOptionUtf8Formatter()
+{
+    return g_textFormatter.m_language == LANGUAGE_ENGLISH_US ||
+           g_textFormatter.m_stringTable == NULL ||
+           g_textFormatter.m_stringTable->IsUtf8Catalogue();
+}
+
 // Match the old formatter's post-format behavior for ASCII output. The pirate-day
 // and Canadian-English decorations are ASCII-only; Russian UTF-8 output is left
 // untouched (the Russian formatter hook is a no-op).
@@ -467,7 +477,7 @@ static bool PrepareOptionUtf8Text(Utf8Text& text)
 // is needed. Literal formatting is safe only when the source has no @ token.
 static bool FormatOptionUtf8Text(const char* source, Utf8Text& output)
 {
-    if (source == NULL) {
+    if (source == NULL || !CanUseOptionUtf8Formatter()) {
         return false;
     }
 
@@ -511,7 +521,8 @@ static void SetOptionPauseMenuText(int page)
         Utf8FormatArgument::ListIndex(static_cast<std::size_t>(page)),
     };
     Utf8Text formatted;
-    if (g_textFormatter.FormatUtf8("@PAUSEMENU", arguments, &formatted) &&
+    if (CanUseOptionUtf8Formatter() &&
+        g_textFormatter.FormatUtf8("@PAUSEMENU", arguments, &formatted) &&
         PrepareOptionUtf8Text(formatted) &&
         CopyUtf8TextToBuffer(formatted, g_strBuffer, sizeof(g_strBuffer))) {
         return;

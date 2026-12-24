@@ -56,6 +56,17 @@ class OptionsMenuFormatterMigrationTests(unittest.TestCase):
         self.assertIn("Utf8FormatArgument::ListIndex(static_cast<std::size_t>(page))", self.source)
         self.assertRegex(self.pause_menu_header, r"\bPMP_Options\s*=\s*9\s*,")
         self.assertIn('g_textFormatter.SetText("@PAUSEMENU", page);', self.source)
+        pause_start = self.source.index("static void SetOptionPauseMenuText(")
+        pause_end = self.source.index("static void SetResolutionSwitchPrompt(", pause_start)
+        pause_adapter = self.source[pause_start:pause_end]
+        self.assertIn("CanUseOptionUtf8Formatter()", pause_adapter)
+
+    def test_legacy_catalogues_route_through_the_legacy_formatter(self):
+        helper_start = self.source.index("static bool FormatOptionUtf8Text(")
+        helper_end = self.source.index("\n#endif", helper_start)
+        helper = self.source[helper_start:helper_end]
+        self.assertIn("!CanUseOptionUtf8Formatter()", helper)
+        self.assertIn("bool IsUtf8Catalogue() const", (ROOT / "src/core/StringTable.h").read_text(encoding="utf-8"))
 
     def test_choose_prompt_pad_markup_and_complete_fallback_are_preserved(self):
         self.assertIn(r'"\n\nPress <B> to reject the change.\n"', self.source)

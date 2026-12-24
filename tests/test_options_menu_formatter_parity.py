@@ -216,6 +216,8 @@ public:
     std::unordered_map<unsigned int, std::string> m_translations;
     Utf8TranslationMap m_utf8Translations;
 
+    bool IsUtf8Catalogue() const { return m_isUtf8Catalogue; }
+
     bool Lookup(unsigned int hash, String* output) const {
         const auto found = m_translations.find(hash);
         if (found == m_translations.end() || output == nullptr) {
@@ -373,6 +375,8 @@ __TRANSLATE__
 
 __FORMAT_V__
 
+__CAN_USE_OPTION_UTF8__
+
 __PREPARE_OPTION__
 
 __FORMAT_OPTION__
@@ -420,6 +424,36 @@ __OPTION_INPUTS__
         Check(std::string(g_strBuffer) == legacyRussian,
               "each migrated OptionsMenu source matches decoded legacy Russian output");
     }
+}
+
+static void TestLegacyCatalogueFallback() {
+    StringTable table;
+    table.m_isUtf8Catalogue = false;
+    const char* source = "Picture Gamma";
+    table.m_translations[Hash(source)] = ToCp1251("Гамма");
+
+    g_pStringTable = &table;
+    g_textFormatter.m_stringTable = &table;
+    g_textFormatter.m_language = LANGUAGE_RUSSIAN;
+    g_textFormatter.m_tokenPrefix = '@';
+    g_textFormatter.m_decorate = false;
+
+    Check(!CanUseOptionUtf8Formatter(),
+          "a non-English legacy STBL/.STR catalogue selects the legacy formatter");
+
+    ResetBuffer();
+    g_textFormatter.SetText(source);
+    const std::string legacyBytes(g_strBuffer);
+    ResetBuffer();
+    SetOptionText(source);
+    Check(std::string(g_strBuffer) == legacyBytes,
+          "OptionsMenu preserves translations available only through legacy Lookup()");
+    Check(std::string(g_strBuffer) == ToCp1251("Гамма"),
+          "legacy .STR output stays in the original CP1251 byte encoding");
+
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    Check(CanUseOptionUtf8Formatter(),
+          "US English can use the UTF-8 literal formatter regardless of catalogue format");
 }
 
 static void TestHookAndFallbackParity() {
@@ -528,6 +562,7 @@ static void TestResolutionPromptAppendAndPadMarkup() {
 int main() {
     StringTable tableTemplate;
     TestEveryOptionInput(tableTemplate);
+    TestLegacyCatalogueFallback();
     TestHookAndFallbackParity();
     TestResolutionPromptAppendAndPadMarkup();
     return failures == 0 ? 0 : 1;
@@ -568,6 +603,9 @@ class OptionsMenuFormatterParityTests(unittest.TestCase):
             ),
             "__FORMAT_V__": extract_cpp_definition(
                 formatter_source, "char* TextFormatter::FormatV("
+            ),
+            "__CAN_USE_OPTION_UTF8__": extract_cpp_definition(
+                cls.options_source, "static bool CanUseOptionUtf8Formatter("
             ),
             "__PREPARE_OPTION__": extract_cpp_definition(
                 cls.options_source, "static bool PrepareOptionUtf8Text("
