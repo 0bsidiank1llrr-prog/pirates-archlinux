@@ -104,6 +104,10 @@ public:
     void ReadLine(String& line) {
 #ifdef PIRATES_MODERN
         if (m_useUtf8) {
+            if (m_nextLine >= m_utf8Lines.size()) {
+                line.Clear();
+                return;
+            }
             const std::string& value = m_utf8Lines[m_nextLine++];
             line.Assign(value.data(), static_cast<int>(value.size()));
             line.TrimStart();
