@@ -68,10 +68,15 @@ def encode_runtime_text(text: str, resource: str) -> bytes:
     # Cp1251::EncodeCodePoint intentionally maps typographic dashes to '-'
     # for the legacy bitmap fonts. Name tables must not silently inherit that loss.
     for character in cleaned:
+        code_point = ord(character)
         if character in {"\u2013", "\u2014"}:
             raise ValueError(
-                f"{resource}: character {character!r} (U+{ord(character):04X}) "
+                f"{resource}: character {character!r} (U+{code_point:04X}) "
                 "cannot be represented losslessly by the legacy name-table path"
+            )
+        if (code_point < 0x20 and character not in "\r\n") or 0x7F <= code_point <= 0x9F:
+            raise ValueError(
+                f"{resource}: control character U+{code_point:04X} is not allowed in a name table"
             )
     try:
         return cleaned.encode("cp1251")
