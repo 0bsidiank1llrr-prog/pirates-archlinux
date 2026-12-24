@@ -826,10 +826,10 @@ static void TestPauseMenuAdapterParity() {
 static void TestEmbeddedNulIsRejectedBeforeStringBridge() {
     const std::string bytes("left\0right", 10);
     Utf8Text text;
-    Check(Utf8Text::TryCreate(std::string_view(bytes.data(), bytes.size()), text),
-          "Utf8Text accepts a valid UTF-8 string containing U+0000");
-    Check(!PrepareOptionUtf8Text(text),
-          "OptionsMenu rejects embedded U+0000 before constructing a NUL-terminated String");
+    Check(!Utf8Text::TryCreate(std::string_view(bytes.data(), bytes.size()), text),
+          "Utf8Text rejects embedded U+0000 before it can reach the C-string bridge");
+    Check(text.Bytes().empty(),
+          "failed UTF-8 construction leaves its output unchanged");
 }
 
 static void TestOverCapacityRussianFallback() {
