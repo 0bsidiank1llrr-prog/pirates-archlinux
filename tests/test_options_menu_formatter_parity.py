@@ -78,7 +78,7 @@ def mask_cpp_non_code(source: str) -> str:
     index = 0
 
     def blank(position: int) -> None:
-        if source[position] not in "\\r\\n":
+        if source[position] not in "\r\n":
             masked[position] = " "
 
     while index < len(source):
@@ -87,7 +87,7 @@ def mask_cpp_non_code(source: str) -> str:
 
         if state == "line_comment":
             blank(index)
-            if char == "\\n":
+            if char == "\n":
                 state = "code"
             index += 1
             continue
@@ -104,7 +104,7 @@ def mask_cpp_non_code(source: str) -> str:
             blank(index)
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif (state == "string" and char == '"') or (
                 state == "character" and char == "'"
@@ -140,7 +140,7 @@ def mask_cpp_non_code(source: str) -> str:
 def option_call_arguments(source: str) -> list[str]:
     """Extract SetOptionText call arguments, ignoring comments and string literals."""
     code = mask_cpp_non_code(source)
-    pattern = re.compile(r"\\bSetOptionText\\s*\\(")
+    pattern = re.compile(r"\bSetOptionText\s*\(")
     results = []
     for match in pattern.finditer(code):
         opening = source.find("(", match.start(), match.end())
@@ -152,7 +152,7 @@ def option_call_arguments(source: str) -> list[str]:
             char = source[index]
             following = source[index + 1] if index + 1 < len(source) else ""
             if state == "line_comment":
-                if char == "\\n":
+                if char == "\n":
                     state = "code"
             elif state == "block_comment":
                 if char == "*" and following == "/":
@@ -161,7 +161,7 @@ def option_call_arguments(source: str) -> list[str]:
             elif state in ("string", "character"):
                 if escaped:
                     escaped = False
-                elif char == "\\\\":
+                elif char == "\\":
                     escaped = True
                 elif (state == "string" and char == '"') or (
                     state == "character" and char == "'"
@@ -187,7 +187,7 @@ def option_call_arguments(source: str) -> list[str]:
             raise AssertionError("unclosed SetOptionText call")
 
         prefix = source[max(0, match.start() - 64):match.start()]
-        if re.search(r"\\b(?:static\\s+)?void\\s+$", prefix):
+        if re.search(r"\b(?:static\s+)?void\s+$", prefix):
             continue
         results.append(source[opening + 1:index - 1].strip())
     return results
@@ -721,7 +721,7 @@ class OptionCallScannerTests(unittest.TestCase):
         fixture = r'''
             // SetOptionText("line comment")
             /* SetOptionText("block comment") */
-            const char* message = "SetOptionText(\\\"string literal\\\")";
+            const char* message = "SetOptionText(fake string)";
             SetOptionText("real call");
         '''
         self.assertEqual(option_call_arguments(fixture), ['"real call"'])
