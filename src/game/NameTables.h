@@ -4,10 +4,10 @@
 #include "game/GameTypes.h"
 
 void LoadCityLocations();
-bool LoadCityNames();
-bool LoadShipNames();
+void LoadCityNames();
+void LoadShipNames();
 void NamePlayerShipsRevenge();
-bool LoadLocationNames();
-bool LoadPirateNames();
+void LoadLocationNames();
+void LoadPirateNames();
 
 #endif

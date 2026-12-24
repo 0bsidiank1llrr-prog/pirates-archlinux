@@ -554,251 +554,251 @@ void SetOptionLabel(int row)
 {
     switch (row) {
     case OPT_Gamma:
-        SetOptionText("Picture Gamma");;
+        SetOptionText("Picture Gamma");
         break;
     case OPT_WaterDetail:
-        SetOptionText("Water Detail");;
+        SetOptionText("Water Detail");
         break;
     case OPT_ObjectDetail:
-        SetOptionText("Object Detail");;
+        SetOptionText("Object Detail");
         break;
     case OPT_WorldDetail:
-        SetOptionText("World Detail");;
+        SetOptionText("World Detail");
         break;
     case OPT_Resolution:
-        SetOptionText("Change Video Resolution");;
+        SetOptionText("Change Video Resolution");
         break;
 #ifdef PIRATES_MODERN
     case OPT_WindowMode:
-        SetOptionText("Display Mode");;
+        SetOptionText("Display Mode");
         break;
     case OPT_Monitor:
-        SetOptionText("Monitor");;
+        SetOptionText("Monitor");
         break;
     case OPT_ClipCursor:
-        SetOptionText("Confine Mouse to Window");;
+        SetOptionText("Confine Mouse to Window");
         break;
 #endif
     case OPT_Shadows:
-        SetOptionText("Enable Shadows");;
+        SetOptionText("Enable Shadows");
         break;
     case OPT_AdvancedLighting:
-        SetOptionText("Enable Advanced Lighting");;
+        SetOptionText("Enable Advanced Lighting");
         break;
 #ifdef PIRATES_MODERN
     case OPT_TextureFiltering:
-        SetOptionText("Texture Filtering");;
+        SetOptionText("Texture Filtering");
         break;
     case OPT_Antialiasing:
-        SetOptionText("Antialiasing");;
+        SetOptionText("Antialiasing");
         break;
     case OPT_VSync:
-        SetOptionText("Vertical Sync");;
+        SetOptionText("Vertical Sync");
         break;
     case OPT_FrameRateLimit:
-        SetOptionText("Frame Rate Limit");;
+        SetOptionText("Frame Rate Limit");
         break;
     case OPT_FieldOfView:
-        SetOptionText("Field of View");;
+        SetOptionText("Field of View");
         break;
 #else
     case OPT_TrilinearFiltering:
-        SetOptionText("Enable Trilinear Filtering");;
+        SetOptionText("Enable Trilinear Filtering");
         break;
 #endif
     case OPT_DisableShaders:
-        SetOptionText("Disable Shaders");;
+        SetOptionText("Disable Shaders");
         break;
     case OPT_ExitVideoSettings:
-        SetOptionText("Exit Video Settings");;
+        SetOptionText("Exit Video Settings");
         break;
     case OPT_MasterVolume:
-        SetOptionText("Master Volume");;
+        SetOptionText("Master Volume");
         break;
     case OPT_MusicVolume:
-        SetOptionText("Music Volume");;
+        SetOptionText("Music Volume");
         break;
     case OPT_SoundVolume:
-        SetOptionText("Sound FX Volume");;
+        SetOptionText("Sound FX Volume");
         break;
     case OPT_DanceMusicVolume:
-        SetOptionText("Dance Music Volume");;
+        SetOptionText("Dance Music Volume");
         break;
     case OPT_3DSoundDriver:
-        SetOptionText("3D Sound Driver");;
+        SetOptionText("3D Sound Driver");
         break;
 #if defined(PIRATES_LINUX) || defined(PIRATES_MACOS)
     case OPT_HeadphoneAudio:
-        SetOptionText("3D Headphone Audio");;
+        SetOptionText("3D Headphone Audio");
         break;
 #endif
     case OPT_ExitAudioSettings:
-        SetOptionText("Exit Audio Settings");;
+        SetOptionText("Exit Audio Settings");
         break;
     case OPT_VideoSettings:
-        SetOptionText("Video Settings");;
+        SetOptionText("Video Settings");
         break;
     case OPT_AudioSettings:
-        SetOptionText("Audio Settings");;
+        SetOptionText("Audio Settings");
         break;
     case OPT_SailsAndFlags:
-        SetOptionText("Modify Your Ship's Sails And Flags");;
+        SetOptionText("Modify Your Ship's Sails And Flags");
         break;
 #ifdef PIRATES_MODERN
     case OPT_ControlScheme:
         SetOptionText(g_controlScheme == CTRL_SCHEME_Wasd ? "Controls: WASD" :
-                                g_controlScheme == CTRL_SCHEME_Vim ? "Controls: Vim" : "Controls: Numpad");;
+                                g_controlScheme == CTRL_SCHEME_Vim ? "Controls: Vim" : "Controls: Numpad");
         break;
     case OPT_ControllerLayout:
-        SetOptionText("Controller Layout");;
+        SetOptionText("Controller Layout");
         break;
     case OPT_ControllerSettings:
-        SetOptionText("Controls and Timing");;
+        SetOptionText("Controls and Timing");
         break;
     case OPT_ShipHails:
         SetOptionText(g_shipHailPercent <= 100   ? "Ship Hails: Normal"
                                 : g_shipHailPercent <= 150 ? "Ship Hails: Slow"
                                 : g_shipHailPercent <= 200 ? "Ship Hails: Slower"
-                                                           : "Ship Hails: Slowest");;
+                                                           : "Ship Hails: Slowest");
         break;
     case OPT_GameplayFixes:
-        SetOptionText("Gameplay Fixes...");;
+        SetOptionText("Gameplay Fixes...");
         break;
     case OPT_Challenge:
-        SetOptionText("Challenge Settings");;
+        SetOptionText("Challenge Settings");
         break;
     case OPT_ChallengeCareer:
-        SetOptionText("Career");;
+        SetOptionText("Career");
         break;
     case OPT_IronMan:
-        SetOptionText("Iron-man (New Careers)");;
+        SetOptionText("Iron-man (New Careers)");
         break;
     case OPT_Aging:
-        SetOptionText("Aging");;
+        SetOptionText("Aging");
         break;
     case OPT_ChallengeCrew:
-        SetOptionText("Crew");;
+        SetOptionText("Crew");
         break;
     case OPT_CrewHappiness:
-        SetOptionText("Crew Wants Paying");;
+        SetOptionText("Crew Wants Paying");
         break;
     case OPT_ChallengeBattle:
-        SetOptionText("Battle");;
+        SetOptionText("Battle");
         break;
     case OPT_TenaciousTopPirates:
-        SetOptionText("Top Pirates Never Surrender");;
+        SetOptionText("Top Pirates Never Surrender");
         break;
     case OPT_ShotSpeed:
-        SetOptionText("Cannonball Speed");;
+        SetOptionText("Cannonball Speed");
         break;
     case OPT_ChallengePromotions:
-        SetOptionText("Promotions");;
+        SetOptionText("Promotions");
         break;
     case OPT_PromotionDifficulty:
-        SetOptionText("Favor Needed");;
+        SetOptionText("Favor Needed");
         break;
     case OPT_ResetFavorOnPromotion:
-        SetOptionText("Promotions Spend Favor");;
+        SetOptionText("Promotions Spend Favor");
         break;
     case OPT_NoGovernorDiscount:
-        SetOptionText("No Governor Discount");;
+        SetOptionText("No Governor Discount");
         break;
     case OPT_RelationsSettings:
-        SetOptionText("Relations Settings");;
+        SetOptionText("Relations Settings");
         break;
     case OPT_ExitChallengeSettings:
-        SetOptionText("Exit Challenge Settings");;
+        SetOptionText("Exit Challenge Settings");
         break;
     case OPT_ChallengeRelations:
-        SetOptionText("Relations");;
+        SetOptionText("Relations");
         break;
     case OPT_IndianRelations:
-        SetOptionText("Indian Relations");;
+        SetOptionText("Indian Relations");
         break;
     case OPT_JesuitRelations:
-        SetOptionText("Jesuit Relations");;
+        SetOptionText("Jesuit Relations");
         break;
     case OPT_PirateHavenRelations:
-        SetOptionText("Pirate Haven Relations");;
+        SetOptionText("Pirate Haven Relations");
         break;
     case OPT_DisguisesOnFoot:
-        SetOptionText("Disguises on Foot");;
+        SetOptionText("Disguises on Foot");
         break;
     case OPT_AttackMakesWanted:
-        SetOptionText("Attacks Make You Wanted");;
+        SetOptionText("Attacks Make You Wanted");
         break;
     case OPT_AttackCostsRank:
-        SetOptionText("Attacks Cost Rank");;
+        SetOptionText("Attacks Cost Rank");
         break;
     case OPT_EndlessWars:
-        SetOptionText("Endless Wars");;
+        SetOptionText("Endless Wars");
         break;
     case OPT_EnemyMerchantsRefuse:
-        SetOptionText("Enemy Merchants Refuse");;
+        SetOptionText("Enemy Merchants Refuse");
         break;
     case OPT_ExitRelationsSettings:
-        SetOptionText("Exit Relations Settings");;
+        SetOptionText("Exit Relations Settings");
         break;
     case OPT_DeadZone:
-        SetOptionText("Stick Dead Zone");;
+        SetOptionText("Stick Dead Zone");
         break;
     case OPT_DeadZoneShape:
-        SetOptionText("Dead Zone Shape");;
+        SetOptionText("Dead Zone Shape");
         break;
     case OPT_Vibration:
-        SetOptionText("Vibration");;
+        SetOptionText("Vibration");
         break;
     case OPT_NintendoLayout:
-        SetOptionText("Nintendo Button Layout");;
+        SetOptionText("Nintendo Button Layout");
         break;
     case OPT_DuelChordTime:
-        SetOptionText("Duel Button Chord Time");;
+        SetOptionText("Duel Button Chord Time");
         break;
     case OPT_DanceTiming:
-        SetOptionText("Dance Timing");;
+        SetOptionText("Dance Timing");
         break;
     case OPT_DuelTiming:
-        SetOptionText("Duel Timing");;
+        SetOptionText("Duel Timing");
         break;
 #if defined(PIRATES_LINUX) || defined(PIRATES_MACOS)
     case OPT_SteamKeyboard:
-        SetOptionText("Steam On-screen Keyboard");;
+        SetOptionText("Steam On-screen Keyboard");
         break;
 #endif
     case OPT_ExitControllerSettings:
-        SetOptionText("Exit Controls and Timing");;
+        SetOptionText("Exit Controls and Timing");
         break;
 #endif
     case OPT_AbandonGame:
-        SetOptionText("Abandon Game");;
+        SetOptionText("Abandon Game");
         break;
     case OPT_QuitGame:
-        SetOptionText("Quit Game");;
+        SetOptionText("Quit Game");
         break;
     case OPT_Return:
         if (g_pPauseMenu->m_open) {
-            SetOptionText("Return to Game");;
+            SetOptionText("Return to Game");
         } else {
-            SetOptionText("Return to Main Menu");;
+            SetOptionText("Return to Main Menu");
         }
         break;
     case OPT_XboxLive:
-        SetOptionText("Xbox Live Options");;
+        SetOptionText("Xbox Live Options");
         break;
     case OPT_ShowFPS:
-        SetOptionText("Enable FPS");;
+        SetOptionText("Enable FPS");
         break;
     case OPT_ShowTextureInfo:
-        SetOptionText("Enable Texture Info");;
+        SetOptionText("Enable Texture Info");
         break;
     case OPT_DumpMemoryStats:
-        SetOptionText("Dump Memory Stats");;
+        SetOptionText("Dump Memory Stats");
         break;
     case OPT_Wireframe:
-        SetOptionText("Enable Wireframe");;
+        SetOptionText("Enable Wireframe");
         break;
     case OPT_DrawSafeArea:
-        SetOptionText("Draw Safe Area");;
+        SetOptionText("Draw Safe Area");
         break;
     }
 }
@@ -847,13 +847,13 @@ void DrawOptionValue(int row, NiPointer<FxWidget>* widgets, int x, int y)
         DrawHudText(NULL, text.m_chars, x + 198, y + 4, 85, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
     } else if (row == OPT_3DSoundDriver) {
         if (!s_has3DSound) {
-            SetOptionText("Not Supported");;
+            SetOptionText("Not Supported");
             g_hudTextSize = 100;
             DrawHudText(NULL, g_strBuffer, x, y, 100, MENU_DISABLED_COLOUR, HUD_ALIGN_LEFT, -1, 0);
             return;
         }
         String driver(g_audioManager.m_3dDriverName);
-        SetOptionText("Default");;
+        SetOptionText("Default");
         if (driver.Length() != 0 && _stricmp(driver.m_chars, "Miles Fast 2D Positional Audio") != 0) {
             strcpy(g_strBuffer, driver.m_chars);
             TruncateTextToWidth(g_hudWidth / 3, NULL);
@@ -863,7 +863,7 @@ void DrawOptionValue(int row, NiPointer<FxWidget>* widgets, int x, int y)
         DrawHudText(NULL, driver.m_chars, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
 #ifdef PIRATES_MODERN
     } else if (row == OPT_WindowMode) {
-        SetOptionText(s_windowModeNames[g_windowModeSetting]);;
+        SetOptionText(s_windowModeNames[g_windowModeSetting]);
         g_hudTextSize = 100;
         DrawHudText(NULL, g_strBuffer, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
     } else if (row == OPT_Monitor) {
@@ -874,20 +874,20 @@ void DrawOptionValue(int row, NiPointer<FxWidget>* widgets, int x, int y)
         g_hudTextSize = 100;
         DrawHudText(NULL, text.m_chars, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
     } else if (row == OPT_TextureFiltering) {
-        SetOptionText(GetTextureFilteringName(g_textureFiltering));;
+        SetOptionText(GetTextureFilteringName(g_textureFiltering));
         g_hudTextSize = 100;
         DrawHudText(NULL, g_strBuffer, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
     } else if (row == OPT_Antialiasing) {
-        SetOptionText(GetAntialiasingName());;
+        SetOptionText(GetAntialiasingName());
         g_hudTextSize = 100;
         DrawHudText(NULL, g_strBuffer, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
     } else if (row == OPT_FrameRateLimit) {
-        SetOptionText(GetFrameRateLimitName(g_frameRateLimit));;
+        SetOptionText(GetFrameRateLimitName(g_frameRateLimit));
         g_hudTextSize = 100;
         DrawHudText(NULL, g_strBuffer, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
 #if defined(PIRATES_LINUX) || defined(PIRATES_MACOS)
     } else if (row == OPT_HeadphoneAudio) {
-        SetOptionText(GetHeadphoneAudioName(g_headphoneAudio));;
+        SetOptionText(GetHeadphoneAudioName(g_headphoneAudio));
         g_hudTextSize = 100;
         DrawHudText(NULL, g_strBuffer, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
 #endif
@@ -915,7 +915,7 @@ void DrawOptionValue(int row, NiPointer<FxWidget>* widgets, int x, int y)
                     : g_promotionDifficulty >= PROMOTION_DIFFICULTY_HARD   ? "Twice"
                                                                            : "Normal";
         }
-        SetOptionText(value);;
+        SetOptionText(value);
         g_hudTextSize = 100;
         DrawHudText(NULL, g_strBuffer, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
     } else if (row == OPT_DeadZone) {
@@ -1232,7 +1232,7 @@ void ApplyOptionRows(int first, int last, NiPointer<FxWidget>* widgets)
                     ShowMessageBox(g_hudWidth / 5, g_hudHeight / 4 + 1, "pauseMenuBG.dds", 0,
                                           MESSAGE_BOX_NO_TIMEOUT, NULL, NULL, -1, 0, 0);
                     SetResolution(s_displayModes[s_chosenDisplayMode].width, s_displayModes[s_chosenDisplayMode].height);
-                    SetOptionText("Do you wish to use these settings?\n Yes\n No\n");;
+                    SetOptionText("Do you wish to use these settings?\n Yes\n No\n");
                     int answer = ShowMessageBox(g_hudWidth / 4 + 16, g_hudHeight / 4 + 1,
                                                        "pauseMenuBG.dds", 0, 10000, NULL, NULL, -1, 0, 0);
                     SetPauseMenuWidgetsHidden(g_pPauseMenu, false);
@@ -1442,7 +1442,7 @@ void RunOptionsPage(bool filesEnabled)
             // Widescreen: the 4:3 backdrop centred with black bars; vanilla's fills a 4:3 screen.
             PillarboxFrame();
 #endif
-            SetOptionPauseMenuText(PMP_Options);;
+            SetOptionPauseMenuText(PMP_Options);
             g_hudTextSize = 100;
             DrawHudText(g_fonts[MENU_FONT_TITLE], g_strBuffer, g_hudWidth / 2, 12, 100, 0xffffffff, HUD_ALIGN_CENTRED, -1, 0);
         } else {
@@ -1741,7 +1741,7 @@ void RunOptionsPage(bool filesEnabled)
             // The choices the device can draw (no anisotropic level above its maximum), one per line; the one taken
             // applies at once and is written to Config.ini when the page closes.
             PlayMenuSound(MNS_Select2);
-            SetOptionText("Select the Texture Filtering\n");;
+            SetOptionText("Select the Texture Filtering\n");
             unsigned int maxAnisotropy = GetDeviceMaxAnisotropy();
             eTextureFiltering offered[TEXTURE_FILTERING_CHOICES];
             int offeredCount = 0;
@@ -1774,7 +1774,7 @@ void RunOptionsPage(bool filesEnabled)
 #endif
         case INPUT_KEY_REGION + OPT_DisableShaders:
             PlayMenuSound(MNS_CheckBoxClick);
-            SetOptionText("You must restart the game for this\nsetting to take full effect.\n");;
+            SetOptionText("You must restart the game for this\nsetting to take full effect.\n");
             WordWrap(48, 0);
             SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
             g_clickRegionCount = 0;
@@ -1785,7 +1785,7 @@ void RunOptionsPage(bool filesEnabled)
             break;
         case INPUT_KEY_REGION + OPT_3DSoundDriver: {
             PlayMenuSound(MNS_Select2);
-            SetOptionText("Select the 3D Sound Driver\n Default\n");;
+            SetOptionText("Select the 3D Sound Driver\n Default\n");
             // The providers by the line they are offered on; line 0 ("Default") is Miles's fast 2D one.
             int choices[MAX_3D_PROVIDERS];
             memset(choices, 0xff, sizeof(choices));
@@ -1822,7 +1822,7 @@ void RunOptionsPage(bool filesEnabled)
             SetPauseMenuWidgetsHidden(g_pPauseMenu, false);
             if (choice >= 0) {
                 SetAudio3DDriver(Get3DProviderName(choices[choice]));
-                SetOptionText("You must restart the game for this\nsetting to take full effect.\n");;
+                SetOptionText("You must restart the game for this\nsetting to take full effect.\n");
                 WordWrap(48, 0);
                 SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
                 PlayMenuSound(MNS_Select2);
@@ -1837,7 +1837,7 @@ void RunOptionsPage(bool filesEnabled)
             // Offered by eWindowMode, so the line chosen is the mode. It is written to Config.ini when the page
             // closes and takes effect at the next start, like the shader and sound driver settings.
             PlayMenuSound(MNS_Select2);
-            SetOptionText("Select the Display Mode\n");;
+            SetOptionText("Select the Display Mode\n");
             for (int mode = 0; mode < WMODE_COUNT; mode++) {
                 strcat(g_strBuffer, " ");
                 strcat(g_strBuffer, s_windowModeNames[mode]);
@@ -1851,7 +1851,7 @@ void RunOptionsPage(bool filesEnabled)
             SetPauseMenuWidgetsHidden(g_pPauseMenu, false);
             if (choice >= 0 && choice < WMODE_COUNT && choice != g_windowModeSetting) {
                 g_windowModeSetting = (eWindowMode)choice;
-                SetOptionText("You must restart the game for this\nsetting to take full effect.\n");;
+                SetOptionText("You must restart the game for this\nsetting to take full effect.\n");
                 WordWrap(48, 0);
                 SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
                 PlayMenuSound(MNS_Select2);
@@ -1864,7 +1864,7 @@ void RunOptionsPage(bool filesEnabled)
         case INPUT_KEY_REGION + OPT_Monitor: {
             // Line n is monitor n + 1 of GetMonitorList's order; as the display mode, for the next start.
             PlayMenuSound(MNS_Select2);
-            SetOptionText("Select the Monitor\n");;
+            SetOptionText("Select the Monitor\n");
             for (int monitor = 1; monitor <= s_monitorCount; monitor++) {
                 char line[32];
                 sprintf(line, monitor == 1 ? " %d (Primary)\n" : " %d\n", monitor);
@@ -1879,7 +1879,7 @@ void RunOptionsPage(bool filesEnabled)
             int current = g_monitorSetting >= 1 && g_monitorSetting <= s_monitorCount ? g_monitorSetting : 1;
             if (choice >= 0 && choice < s_monitorCount && choice + 1 != current) {
                 g_monitorSetting = choice + 1;
-                SetOptionText("You must restart the game for this\nsetting to take full effect.\n");;
+                SetOptionText("You must restart the game for this\nsetting to take full effect.\n");
                 WordWrap(48, 0);
                 SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
                 PlayMenuSound(MNS_Select2);
@@ -1942,7 +1942,7 @@ void RunOptionsPage(bool filesEnabled)
             // The choices the device has, one per line; the samples apply at once (a device reset), supersampling from
             // the next start. Written to Config.ini when the page closes.
             PlayMenuSound(MNS_Select2);
-            SetOptionText("Select the Antialiasing\n");;
+            SetOptionText("Select the Antialiasing\n");
             const AntialiasingChoice* offered[ANTIALIASING_CHOICES];
             int offeredCount = 0;
             for (int i = 0; i < ANTIALIASING_CHOICES; i++) {
@@ -1960,7 +1960,7 @@ void RunOptionsPage(bool filesEnabled)
             int choice = ShowMessageBox(g_hudWidth / 4, g_hudHeight / 8 + 1, "pauseMenuBG.dds", 0,
                                         MESSAGE_BOX_NO_TIMEOUT, NULL, NULL, -1, 0, 0);
             if (choice >= 0 && choice < offeredCount && SetAntialiasing(*offered[choice])) {
-                SetOptionText("You must restart the game for this\nsetting to take full effect.\n");;
+                SetOptionText("You must restart the game for this\nsetting to take full effect.\n");
                 WordWrap(48, 0);
                 g_clickRegionCount = 0;
                 ShowMessageBox(g_hudWidth / 4 + 16, g_hudHeight / 4 + 1, "pauseMenuBG.dds", 0, MESSAGE_BOX_NO_TIMEOUT,
@@ -1979,7 +1979,7 @@ void RunOptionsPage(bool filesEnabled)
             // The next mode (Off and On; on the Mac Off, Apple Spatial and HRTF); the back end is chosen when the audio
             // driver opens, so the next start. Written to Config.ini when the page closes.
             PlayMenuSound(MNS_CheckBoxClick);
-            SetOptionText("You must restart the game for this\nsetting to take full effect.\n");;
+            SetOptionText("You must restart the game for this\nsetting to take full effect.\n");
             WordWrap(48, 0);
             SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
             g_clickRegionCount = 0;
@@ -1992,7 +1992,7 @@ void RunOptionsPage(bool filesEnabled)
         case INPUT_KEY_REGION + OPT_FrameRateLimit: {
             // One limit per line; the one taken applies at once and is written to Config.ini when the page closes.
             PlayMenuSound(MNS_Select2);
-            SetOptionText("Select the Frame Rate Limit\n");;
+            SetOptionText("Select the Frame Rate Limit\n");
             for (int i = 0; i < FRAME_RATE_LIMIT_CHOICES; i++) {
                 strcat(g_strBuffer, " ");
                 strcat(g_strBuffer, GetFrameRateLimitName(g_frameRateLimitChoices[i]));
@@ -2066,7 +2066,7 @@ void RunOptionsPage(bool filesEnabled)
             int choice = 0;
             SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
             for (;;) {
-                SetOptionText("Gameplay Fixes (Off: as the original)\n");;
+                SetOptionText("Gameplay Fixes (Off: as the original)\n");
                 for (int fix = 0; fix < FIX_COUNT; fix++) {
                     strcat(g_strBuffer, " ");
                     strcat(g_strBuffer, GetFixLabel((eGameplayFix)fix));
@@ -2092,7 +2092,7 @@ void RunOptionsPage(bool filesEnabled)
             SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
             SetOptionText("Divide plunder in town and then retire to see the conclusion of your story, otherwise "
                               "you will lose all unsaved progress in the current game. Are you sure you want to "
-                              "quit?\n Yes \n No\n");;
+                              "quit?\n Yes \n No\n");
             WordWrap(40, 0);
             g_clickRegionCount = 0;
             int answer = ShowMessageBox(g_hudWidth / 3, g_hudHeight / 4 + 1, "pauseMenuBG.dds", 0,
@@ -2106,7 +2106,7 @@ void RunOptionsPage(bool filesEnabled)
         }
         case INPUT_KEY_REGION + OPT_QuitGame: {
             PlayMenuSound(MNS_Select2);
-            SetOptionText("Are you sure you want to quit?\n Yes \n No\n");;
+            SetOptionText("Are you sure you want to quit?\n Yes \n No\n");
             SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
             g_clickRegionCount = 0;
             int answer = ShowMessageBox(g_hudWidth / 4 + 16, g_hudHeight / 4 + 1, "pauseMenuBG.dds", 0,
@@ -2324,7 +2324,7 @@ bool RunSailsAndFlagsPage(bool standalone, int sailCount, NiTArray<String>* sail
         } else {
             DrawPauseMenuBackdrop(g_pPauseMenu, true);
         }
-        SetOptionText("Change Sails and Flags");;
+        SetOptionText("Change Sails and Flags");
         g_hudTextSize = 100;
         DrawHudText(g_fonts[MENU_FONT_TITLE], g_strBuffer, g_hudWidth / 2, 32, 100, 0xffffffff, HUD_ALIGN_CENTRED, -1, 0);
 
@@ -2332,7 +2332,7 @@ bool RunSailsAndFlagsPage(bool standalone, int sailCount, NiTArray<String>* sail
             DrawDialogFrame(420, 74, g_hudWidth / 2 - 210, g_hudHeight / 5 - 5);
         }
         if (sailCount == 0) {
-            SetOptionText("You have no custom sails that can be used.");;
+            SetOptionText("You have no custom sails that can be used.");
             g_hudTextSize = 80;
             DrawHudText(NULL, g_strBuffer, g_hudWidth / 2, g_hudHeight / 5 + 30, 80, 0xffffffff,
                         HUD_ALIGN_CENTRED, -1, 0);
@@ -2363,7 +2363,7 @@ bool RunSailsAndFlagsPage(bool standalone, int sailCount, NiTArray<String>* sail
             DrawDialogFrame(420, 74, g_hudWidth / 2 - 210, g_hudHeight / 5 + 75);
         }
         if (flagCount == 0) {
-            SetOptionText("You have no custom flags that can be used.");;
+            SetOptionText("You have no custom flags that can be used.");
             g_hudTextSize = 80;
             DrawHudText(NULL, g_strBuffer, g_hudWidth / 2, g_hudHeight / 5 + 110, 80, 0xffffffff,
                         HUD_ALIGN_CENTRED, -1, 0);
@@ -2429,38 +2429,38 @@ bool RunSailsAndFlagsPage(bool standalone, int sailCount, NiTArray<String>* sail
         }
         switch (hit) {
         case SFC_PreviousSail:
-            SetOptionText("Select Previous Sail");;
+            SetOptionText("Select Previous Sail");
             g_hudTextSize = 67;
             DrawHudText(NULL, g_strBuffer, g_hudWidth / 8 + 16, g_hudHeight / 5 + 54, 67, MENU_GOLD_COLOUR,
                         HUD_ALIGN_CENTRED, -1, 0);
             break;
         case SFC_NextSail:
-            SetOptionText("Select Next Sail");;
+            SetOptionText("Select Next Sail");
             g_hudTextSize = 67;
             DrawHudText(NULL, g_strBuffer, g_hudWidth - g_hudWidth / 8 - 4, g_hudHeight / 5 + 54, 67,
                         MENU_GOLD_COLOUR, HUD_ALIGN_CENTRED, -1, 0);
             break;
         case SFC_PreviousFlag:
-            SetOptionText("Select Previous Flag");;
+            SetOptionText("Select Previous Flag");
             g_hudTextSize = 67;
             DrawHudText(NULL, g_strBuffer, g_hudWidth / 8 + 16, g_hudHeight / 5 + 134, 67, MENU_GOLD_COLOUR,
                         HUD_ALIGN_CENTRED, -1, 0);
             break;
         case SFC_NextFlag:
-            SetOptionText("Select Next Flag");;
+            SetOptionText("Select Next Flag");
             g_hudTextSize = 67;
             DrawHudText(NULL, g_strBuffer, g_hudWidth - g_hudWidth / 8 - 4, g_hudHeight / 5 + 134, 67,
                         MENU_GOLD_COLOUR, HUD_ALIGN_CENTRED, -1, 0);
             break;
         case SFC_Cancel:
-            SetOptionText("Cancel Selection And Return To System Options");;
+            SetOptionText("Cancel Selection And Return To System Options");
             WordWrap(20, 0);
             g_hudTextSize = 67;
             DrawHudText(NULL, g_strBuffer, g_hudWidth / 3 - 16, g_hudHeight - g_hudHeight / 4, 67,
                         MENU_GOLD_COLOUR, HUD_ALIGN_RIGHT, -1, 0);
             break;
         case SFC_Accept:
-            SetOptionText("Accept This Sail And Return To System Options");;
+            SetOptionText("Accept This Sail And Return To System Options");
             WordWrap(20, 0);
             g_hudTextSize = 67;
             DrawHudText(NULL, g_strBuffer, g_hudWidth - g_hudWidth / 3 + 12,

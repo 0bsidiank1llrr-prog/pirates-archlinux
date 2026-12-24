@@ -291,7 +291,6 @@ static __forceinline void SetPlaceName(int city, const NameRecord* name)
 
 void InitializeWorld(bool loaded)
 {
-    if (g_bQuitting) return;
     memcpy(g_cityStats, g_defaultCityStats, sizeof(g_cityStats));
     WaitCursor waitCursor;
     g_pSkyDome->m_pEntity->SetPosition(0.0f, 0.0f, g_skyDomeHeight);
@@ -443,10 +442,7 @@ void InitializeWorld(bool loaded)
         // The minor places, each on land by the sea and away from the places before it; the nearest place's kind
         // decides what it is.
         int topPirateBases = 1;
-        if (!LoadLocationNames()) {
-            g_bQuitting = 1;
-            return;
-        }
+        LoadLocationNames();
         for (int i = s_fixedPlaces; i < CITY_COUNT; i++) {
             bool placed;
             int x;

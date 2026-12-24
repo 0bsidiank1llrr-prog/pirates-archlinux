@@ -219,9 +219,7 @@ void RunMainMenu()
             QueueStopSound2D(&g_menuMusicSound, S2D_Generic_MenuAmb, -1.0f);
             PushScreenState(s_careerScreenId);
             InitializeWorld(false);
-            if (!g_bQuitting) {
-                PlayCareer(1);
-            }
+            PlayCareer(1);
             PopScreenState();
             break;
         case MMA_LoadGame:

@@ -59,7 +59,7 @@ static __forceinline void AssignShipName(NameRecord& dst, const NameRecord& src)
     dst.plural = src.plural;
 }
 
-bool InitializeGameData() {
+void InitializeGameData() {
     g_elapsedGameTicks = 0;
     g_sailingFrameCount = 0;
     g_logEventCount = 0;
@@ -97,10 +97,9 @@ bool InitializeGameData() {
     for (Ship* s = g_ships; s < g_ships + SHIP_COUNT; ++s) {
         s->type = ST_None;
     }
-    if (!LoadShipNames() || !LoadCityNames() || !LoadPirateNames()) {
-        g_bQuitting = 1;
-        return false;
-    }
+    LoadShipNames();
+    LoadCityNames();
+    LoadPirateNames();
     NamePlayerShipsRevenge();
 
     for (City* c = g_cities; c < g_cities + MAJOR_CITY_COUNT; ++c) {
@@ -205,7 +204,6 @@ bool InitializeGameData() {
             s.upgrades &= ~(1 << rand() % 8);
         }
     }
-    return true;
 }
 
 int GetDayOfMonth(int ticks) {
