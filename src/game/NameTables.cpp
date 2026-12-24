@@ -62,9 +62,10 @@ static __forceinline void ReadNameLine(TextFileStream& file, String& line)
 class NameTableReader {
 public:
     NameTableReader()
-        : m_useUtf8(false)
 #ifdef PIRATES_MODERN
-        , m_nextLine(0)
+        : m_nextLine(0), m_useUtf8(false)
+#else
+        : m_useUtf8(false)
 #endif
     {
     }
