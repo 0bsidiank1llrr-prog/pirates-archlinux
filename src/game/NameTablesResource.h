@@ -9,7 +9,7 @@ inline const char* GetRussianNameTableResourcePath(
     const char* tableName,
     const char* languageCode) {
     if (!isRussian || tableName == NULL || languageCode == NULL ||
-        strcmp(languageCode, "_ENU") != 0) {
+        strcmp(languageCode, "enu") != 0) {
         return NULL;
     }
 #ifdef PIRATES_MODERN
