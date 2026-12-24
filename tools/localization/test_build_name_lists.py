@@ -24,12 +24,12 @@ class NameListBuilderTests(unittest.TestCase):
             if value is None:
                 if name == "shipnames_enu.txt":
                     value = (
-                        "#FRENCH MERCHANT SHIPS\\nПорядочность, M\\nСердце дуба, M\\n"
-                        "#DUTCH MERCHANT SHIPS\\nЮжное море, M\\n"
-                        "#DUTCH WARSHIPS\\nТревога, M\\n"
-                        "#FRENCH WARSHIPS\\nВесталка, M\\n"
-                        "#DUTCH PIRATES\\nГадюка, M\\n"
-                        "#PIRATE MERCHANT SHIPS\\nПобеда, M\\n"
+                        "#FRENCH MERCHANT SHIPS\nПорядочность, M\nСердце дуба, M\n"
+                        "#DUTCH MERCHANT SHIPS\nЮжное море, M\n"
+                        "#DUTCH WARSHIPS\nТревога, M\n"
+                        "#FRENCH WARSHIPS\nВесталка, M\n"
+                        "#DUTCH PIRATES\nГадюка, M\n"
+                        "#PIRATE MERCHANT SHIPS\nПобеда, M\n"
                     )
                 else:
                     value = (
