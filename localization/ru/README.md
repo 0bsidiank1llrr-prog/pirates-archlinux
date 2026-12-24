@@ -87,7 +87,7 @@ a BOM for Matching. CP1251 generation is lossless: if a character cannot be repr
 reports its Unicode code point instead of replacing or transliterating it. Ё/ё are preserved for the dedicated
 Russian bitmap-font glyphs.
 
-Modern selects the UTF-8 `_ENU` resource names and loads them through `ReadUtf8TextAsset()`, retaining the normal
+The game's `TextFormatter::GetLanguageCode()` returns the base code `enu` for Russian, but `PiratesTextFormatter::GetLanguageCode()` turns this into the filename suffix `_ENU` (prefix underscore, uppercase). The selector compares that exact suffix. Modern selects the UTF-8 `_ENU` resource names and loads them through `ReadUtf8TextAsset()`, retaining the normal
 `AssetStream` archive/loose-file lookup and overlay precedence. The reconstructed `NameRecord`/`String` fields remain
 byte-oriented and unchanged: the Modern reader projects each UTF-8 line into CP1251 only when the mapping round-trips
 exactly. If UTF-8 reading or strict projection fails, it logs a warning and attempts the paired CP1251 resource;

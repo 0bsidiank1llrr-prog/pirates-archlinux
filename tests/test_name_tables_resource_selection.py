@@ -13,20 +13,23 @@ DRIVER = r"""
 #include "game/NameTablesResource.h"
 
 int main() {
-    const char* selected = GetRussianNameTableResourcePath(true, "CityNames", "enu");
+    const char* selected = GetRussianNameTableResourcePath(true, "CityNames", "_ENU");
     if (selected == NULL || std::strcmp(selected, "__EXPECTED_CITY__") != 0) return 1;
-    if (GetRussianNameTableResourcePath(true, "Location_Names", "enu") == NULL) return 2;
-    if (GetRussianNameTableResourcePath(true, "ShipNames", "enu") == NULL) return 3;
-    if (GetRussianNameTableResourcePath(true, "PirateNames", "enu") == NULL) return 4;
-    if (GetRussianNameTableResourcePath(true, "CityNames", "fra") != NULL) return 5;
-    if (GetRussianNameTableResourcePath(false, "CityNames", "enu") != NULL) return 6;
-    if (GetRussianNameTableResourcePath(true, "Unknown", "enu") != NULL) return 7;
-    if (GetRussianNameTableResourcePath(true, NULL, "enu") != NULL) return 8;
+    if (GetRussianNameTableResourcePath(true, "Location_Names", "_ENU") == NULL) return 2;
+    if (GetRussianNameTableResourcePath(true, "ShipNames", "_ENU") == NULL) return 3;
+    if (GetRussianNameTableResourcePath(true, "PirateNames", "_ENU") == NULL) return 4;
+    if (GetRussianNameTableResourcePath(true, "CityNames", "_FRA") != NULL) return 5;
+    if (GetRussianNameTableResourcePath(false, "CityNames", "_ENU") != NULL) return 6;
+    if (GetRussianNameTableResourcePath(true, "Unknown", "_ENU") != NULL) return 7;
+    if (GetRussianNameTableResourcePath(true, NULL, "_ENU") != NULL) return 8;
     if (GetRussianNameTableResourcePath(true, "CityNames", NULL) != NULL) return 9;
-    const char* fallback = GetRussianNameTableCp1251FallbackResourcePath(true, "CityNames", "enu");
-    if (fallback == NULL || std::strcmp(fallback, "CityNames_CP1251_ENU.txt") != 0) return 10;
-    if (GetRussianNameTableCp1251FallbackResourcePath(true, "Unknown", "enu") != NULL) return 11;
-    if (GetRussianNameTableCp1251FallbackResourcePath(false, "CityNames", "enu") != NULL) return 12;
+    // TextFormatter::GetLanguageCode() returns "enu" for Russian, then
+    // PiratesTextFormatter::GetLanguageCode() prefixes "_" and uppercases it.
+    if (GetRussianNameTableResourcePath(true, "CityNames", "enu") != NULL) return 10;
+    const char* fallback = GetRussianNameTableCp1251FallbackResourcePath(true, "CityNames", "_ENU");
+    if (fallback == NULL || std::strcmp(fallback, "CityNames_CP1251_ENU.txt") != 0) return 11;
+    if (GetRussianNameTableCp1251FallbackResourcePath(true, "Unknown", "_ENU") != NULL) return 12;
+    if (GetRussianNameTableCp1251FallbackResourcePath(false, "CityNames", "_ENU") != NULL) return 13;
     return 0;
 }
 """

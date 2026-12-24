@@ -6,7 +6,7 @@
 // All other languages continue to use the original game resource names.
 inline bool IsRussianNameTableRequest(bool isRussian, const char* tableName, const char* languageCode) {
     return isRussian && tableName != NULL && languageCode != NULL &&
-        strcmp(languageCode, "enu") == 0 &&
+        strcmp(languageCode, "_ENU") == 0 &&
         (strcmp(tableName, "CityNames") == 0 ||
          strcmp(tableName, "Location_Names") == 0 ||
          strcmp(tableName, "ShipNames") == 0 ||
