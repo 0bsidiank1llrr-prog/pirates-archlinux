@@ -93,10 +93,12 @@ bool SetUtf8Names(const Utf8NamesCodec::Names& names) {
 }
 
 bool SetUtf8PlayerName(const std::string& name, const std::string& legacyName) {
-    if (!EnsureUtf8NamesInitialized()) return false;
-    Utf8NamesCodec::Names updated = s_utf8Names.Get();
-    updated.playerName = name;
-    if (!s_utf8Names.Replace(updated)) return false;
+    if (!Utf8PlayerNameRules::IsValidForStorage(name) ||
+        !Utf8PlayerNameRules::IsValidForStorage(legacyName) ||
+        !EnsureUtf8NamesInitialized() ||
+        !s_utf8Names.SetPlayerName(name)) {
+        return false;
+    }
     g_playerName.text = legacyName.c_str();
     s_playerLegacySnapshot = LegacyBytes(g_playerName.text);
     return true;
