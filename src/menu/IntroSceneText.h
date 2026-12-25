@@ -189,7 +189,7 @@ inline void SetWelcomeCaption(
 
     const std::vector<Utf8FormatArgument> arguments = {*nameArgument};
     Utf8Text formatted;
-    if (!formatter.FormatUtf8(kNationalityCaptionSource, arguments, &formatted)) {
+    if (!formatter.FormatUtf8(kWelcomeCaptionSource, arguments, &formatted)) {
         formatter.SetText(kWelcomeCaptionSource, playerName);
         return;
     }
