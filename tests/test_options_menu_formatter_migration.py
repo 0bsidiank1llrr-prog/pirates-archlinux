@@ -65,6 +65,13 @@ class OptionsMenuFormatterMigrationTests(unittest.TestCase):
         self.assertIn("TextInput::IsEncodedKey(key)", message_box)
         self.assertIn("MessageBoxOptionStartsWithKey(lines[candidate + firstOption] + 1, key)", message_box)
 
+    def test_wordwrap_preserves_the_message_box_option_tail(self):
+        text_wrap = (ROOT / "src/core/TextWrap.cpp").read_text(encoding="utf-8")
+        self.assertIn('const size_t tailStart = text.find("\\n ");', text_wrap)
+        self.assertIn("text = Utf8WordWrap(text, width);", text_wrap)
+        self.assertIn("text += tail;", text_wrap)
+
+
     def test_utf8_literal_and_non_ascii_dispatch_are_explicit(self):
         self.assertIn("FormatUtf8Literal(view, &output)", self.source)
         self.assertIn("FormatUtf8(view, {}, &output)", self.source)
