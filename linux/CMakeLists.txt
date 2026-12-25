@@ -62,7 +62,8 @@ set(PIRATES_PLATFORM_LABEL Linux)
 include(${CMAKE_CURRENT_SOURCE_DIR}/common.cmake)
 pirates_add_libraries()
 
-# The NameRecord formatter bridge is Modern/Linux-only and is kept out of the Windows project manifest.
+# The NameRecord formatter bridge is also listed in the Windows Modern manifest;
+# both platform builds provide PIRATES_LEGACY_CODEPAGE explicitly.
 target_sources(pirates64 PRIVATE ${ROOT}/src/core/Utf8FormatName.cpp)
 
 target_link_libraries(pirates64 PRIVATE win_compat
