@@ -122,3 +122,10 @@ foreach(case_name IN ITEMS
     LABELS "linux;unit;utf8;save"
     TIMEOUT 60)
 endforeach()
+
+# Production-linked UTF-8 migration coverage for the six IntroScene narrative captions.
+add_test(NAME game.formatter_package_4a.intro_caption_formatter
+  COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_intro_scene_formatter.py)
+set_tests_properties(game.formatter_package_4a.intro_caption_formatter PROPERTIES
+  LABELS "linux;unit;utf8;formatter"
+  TIMEOUT 240)
