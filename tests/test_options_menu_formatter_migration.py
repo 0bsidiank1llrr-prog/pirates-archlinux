@@ -52,7 +52,7 @@ class OptionsMenuFormatterMigrationTests(unittest.TestCase):
 
     def test_matching_build_uses_the_original_settext_fallback(self):
         start = self.source.index("static void SetOptionText(")
-        end = self.source.index("\\n}", start) + 2
+        end = self.source.index("\n}", start) + 2
         adapter = self.source[start:end]
         modern_start = adapter.index("#ifdef PIRATES_MODERN")
         modern_end = adapter.index("#endif", modern_start)

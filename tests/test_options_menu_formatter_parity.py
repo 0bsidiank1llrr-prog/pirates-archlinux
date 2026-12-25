@@ -253,6 +253,19 @@ HARNESS = r"""
 #include "core/Utf8.h"
 #include "core/Utf8FormatBuffer.h"
 
+static int _strnicmp(const char* left, const char* right, std::size_t count) {
+    for (std::size_t i = 0; i < count; ++i) {
+        const unsigned char a = static_cast<unsigned char>(left[i]);
+        const unsigned char b = static_cast<unsigned char>(right[i]);
+        const int foldedA = std::tolower(a);
+        const int foldedB = std::tolower(b);
+        if (foldedA != foldedB || a == 0 || b == 0) {
+            return foldedA - foldedB;
+        }
+    }
+    return 0;
+}
+
 static constexpr int INPUT_KEY_VIRTUAL = 0x100;
 __MESSAGE_BOX_FOLD_HELPER__
 __MESSAGE_BOX_KEY_HELPER__
@@ -1017,6 +1030,157 @@ class OptionsMenuFormatterParityTests(unittest.TestCase):
         message_box_source = (ROOT / "src/ui/MessageBox.cpp").read_text(encoding="utf-8")
         text_wrap_source = (ROOT / "src/core/TextWrap.cpp").read_text(encoding="utf-8")
         winmain_source = (ROOT / "src/platform/WinMain.cpp").read_text(encoding="utf-8")
+        gameplay_fix_labels = re.findall(
+            r'^\s*\{FIX_[A-Za-z0-9_]+,\s*"[^"]+",\s*"([^"]+)"\},\s*
+        formatter_source = (ROOT / "src/core/TextFormat.cpp").read_text(encoding="utf-8")
+        table_source = (ROOT / "src/core/StringTable.cpp").read_text(encoding="utf-8")
+        globals_cpp = (ROOT / "src/game/GameGlobals.cpp").read_text(encoding="utf-8")
+        globals_header = (ROOT / "src/game/GameGlobals.h").read_text(encoding="utf-8")
+
+        cpp_buffer_size = re.search(r"\bchar\s+g_strBuffer\[(\d+)\]\s*;", globals_cpp)
+        header_buffer_size = re.search(r"\bextern\s+char\s+g_strBuffer\[(\d+)\]\s*;", globals_header)
+        if cpp_buffer_size is None or header_buffer_size is None:
+            raise AssertionError("production g_strBuffer declaration was not found")
+        if cpp_buffer_size.group(1) != header_buffer_size.group(1):
+            raise AssertionError("GameGlobals.cpp and GameGlobals.h g_strBuffer sizes disagree")
+        game_buffer_size = cpp_buffer_size.group(1)
+
+        arguments = option_call_arguments(cls.options_source)
+        if len(arguments) != 110:
+            raise AssertionError(f"expected 110 migrated call sites, got {len(arguments)}")
+        fixtures = option_source_fixtures(arguments)
+        if not fixtures:
+            raise AssertionError("no OptionsMenu parity fixtures were found")
+
+        replacements = {
+            "__LOOKUP_UTF8__": extract_cpp_definition(
+                table_source, "bool StringTable::LookupUtf8(unsigned int keyHash, Utf8Text* out)"
+            ),
+            "__FORMAT_UTF8_LITERAL__": extract_cpp_definition(
+                formatter_source, "bool TextFormatter::FormatUtf8Literal("
+            ),
+            "__TRANSLATE__": extract_cpp_definition(
+                formatter_source, "void TextFormatter::Translate("
+            ),
+            "__FORMAT_V__": extract_cpp_definition(
+                formatter_source, "char* TextFormatter::FormatV("
+            ),
+            "__PIRATE_ENUM__": re.search(
+                r"enum\s*\{\s*PIRATE_WORD_COUNT\s*=.*?\};",
+                formatter_source, re.DOTALL
+            ).group(0),
+            "__PIRATE_WORDS__": extract_cpp_definition(
+                formatter_source, "static String s_pirateWords[PIRATE_WORD_COUNT] ="
+            ) + ";",
+            "__PLAIN_WORDS__": extract_cpp_definition(
+                formatter_source, "static String s_plainWords[PIRATE_WORD_COUNT] ="
+            ) + ";",
+            "__PIRATE_HOOK_BODY__": extract_cpp_definition(
+                formatter_source, "void PiratesTextFormatter::OnTextFormatted(String* text)"
+            ).split("{", 1)[1][:-1],
+            "__CAN_USE_OPTION_UTF8__": extract_cpp_definition(
+                cls.options_source, "static bool CanUseOptionUtf8Formatter("
+            ),
+            "__PREPARE_OPTION__": extract_cpp_definition(
+                cls.options_source, "static bool PrepareOptionUtf8Text("
+            ),
+            "__FORMAT_OPTION__": extract_cpp_definition(
+                cls.options_source, "static bool FormatOptionUtf8Text("
+            ),
+            "__SET_OPTION__": extract_cpp_definition(
+                cls.options_source, "static void SetOptionText("
+            ),
+            "__SET_OPTION_PAUSEMENU__": extract_cpp_definition(
+                cls.options_source, "static void SetOptionPauseMenuText("
+            ),
+            "__RESOLUTION_PROMPT__": extract_cpp_definition(
+                cls.options_source, "static void SetResolutionSwitchPrompt("
+            ),
+            "__OPTION_INPUTS__": ",\n".join(
+                "        " + json.dumps(value, ensure_ascii=False) for value in fixtures
+            ),
+            "__G_STR_BUFFER_CAPACITY__": game_buffer_size,
+            "__MESSAGE_BOX_FOLD_HELPER__": extract_cpp_definition(
+                message_box_source, "static char32_t FoldMessageBoxOptionCodePoint("
+            ),
+            "__MESSAGE_BOX_KEY_HELPER__": extract_cpp_definition(
+                message_box_source, "static bool IsMessageBoxOptionKey("
+            ) + "\n" + extract_cpp_definition(
+                message_box_source, "static bool MessageBoxOptionStartsWithKey("
+            ),
+            "__UTF8_IS_SPACE_HELPER__": extract_cpp_definition(
+                text_wrap_source, "static bool Utf8IsSpace("
+            ),
+            "__UTF8_IS_PUNCTUATION_HELPER__": extract_cpp_definition(
+                text_wrap_source, "static bool Utf8IsPunctuation("
+            ),
+            "__UTF8_WORD_WRAP_HELPER__": extract_cpp_definition(
+                text_wrap_source, "static std::string Utf8WordWrap("
+            ),
+            "__GAMEPLAY_FIX_LABELS__": ", ".join(json.dumps(label, ensure_ascii=False) for label in gameplay_fix_labels),
+        }
+        driver = HARNESS
+        for marker, replacement in replacements.items():
+            driver = driver.replace(marker, replacement)
+
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        directory = Path(cls.temp.name)
+        (directory / "harness.cpp").write_text(driver, encoding="utf-8")
+        executable = directory / "options-menu-formatter-parity"
+        build = subprocess.run(
+            [
+                compiler, "-std=c++17", "-DPIRATES_MODERN", "-O1", "-w",
+                "-I", str(ROOT / "src"),
+                str(directory / "harness.cpp"),
+                str(ROOT / "src/core/Utf8.cpp"),
+                str(ROOT / "src/core/Utf8Text.cpp"),
+                "-o", str(executable),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+        if build.returncode != 0:
+            raise AssertionError(
+                "failed to compile the production-linked OptionsMenu parity harness:\n"
+                + build.stdout + build.stderr
+            )
+        cls.executable = executable
+        cls.fixtures = fixtures
+        cls.game_buffer_size = int(game_buffer_size)
+
+    def test_production_linked_options_menu_ru_en_and_fallback_parity(self):
+        result = subprocess.run(
+            [str(self.executable)], capture_output=True, text=True, timeout=60
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("matches legacy English output", result.stdout)
+        self.assertIn("matches decoded legacy Russian output", result.stdout)
+        self.assertIn("ChoosePrompt <B> markup survives", result.stdout)
+        self.assertIn("full legacy SetText path", result.stdout)
+        self.assertIn("PAUSEMENU adapter matches legacy English expansion", result.stdout)
+        self.assertIn("PAUSEMENU adapter matches decoded legacy Russian output", result.stdout)
+        self.assertIn("over-capacity Russian UTF-8 output", result.stdout)
+        self.assertIn("real pirate-day decoration", result.stdout)
+        self.assertIn("real Canadian-English decoration", result.stdout)
+        self.assertEqual(self.game_buffer_size, 4096)
+        for fixture in (
+            "Window", "Full Screen", "Borderless Full Screen",
+            "Bilinear", "Anisotropic 16x", "MSAA 8x", "Supersampling 8x",
+            "Unlimited", "240", "On", "Slower (3/4)", "Every Attack",
+        ):
+            self.assertIn(fixture, self.fixtures)
+
+
+if __name__ == "__main__":
+    unittest.main()
+,
+            winmain_source,
+            re.MULTILINE,
+        )
+        if len(gameplay_fix_labels) != 27 or any(not label.isascii() for label in gameplay_fix_labels):
+            raise AssertionError("GetFixLabel's current production table must have 27 ASCII labels")
         formatter_source = (ROOT / "src/core/TextFormat.cpp").read_text(encoding="utf-8")
         table_source = (ROOT / "src/core/StringTable.cpp").read_text(encoding="utf-8")
         globals_cpp = (ROOT / "src/game/GameGlobals.cpp").read_text(encoding="utf-8")
