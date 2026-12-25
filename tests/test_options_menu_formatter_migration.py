@@ -4,6 +4,11 @@ from pathlib import Path
 import re
 import unittest
 
+try:
+    from test_options_menu_formatter_parity import option_call_arguments
+except ModuleNotFoundError:
+    from tests.test_options_menu_formatter_parity import option_call_arguments
+
 ROOT = Path(__file__).resolve().parents[1]
 OPTIONS = ROOT / "src/menu/OptionsMenu.cpp"
 BUFFER = ROOT / "src/core/Utf8FormatBuffer.h"
@@ -22,7 +27,7 @@ class OptionsMenuFormatterMigrationTests(unittest.TestCase):
         # 110 ordinary source/choice calls, one typed @PAUSEMENU call, and
         # three original SetText/AppendText operations represented by the
         # single resolution-prompt adapter (heading + either platform prompt).
-        self.assertEqual(len(re.findall(r"\bSetOptionText\s*\(", self.source)) - 1, 110)
+        self.assertEqual(len(option_call_arguments(self.source)), 110)
         self.assertEqual(self.source.count("SetOptionPauseMenuText(PMP_Options);"), 1)
         self.assertEqual(self.source.count("SetResolutionSwitchPrompt();"), 1)
 
@@ -44,6 +49,21 @@ class OptionsMenuFormatterMigrationTests(unittest.TestCase):
         self.assertEqual(run_options.count('g_textFormatter.SetText("quit")'), 2)
         self.assertEqual(run_options.count('g_textFormatter.SetText("arrival")'), 1)
         self.assertEqual(run_options.count('g_textFormatter.SetText("battle")'), 1)
+
+    def test_matching_build_uses_the_original_settext_fallback(self):
+        start = self.source.index("static void SetOptionText(")
+        end = self.source.index("\\n}", start) + 2
+        adapter = self.source[start:end]
+        modern_start = adapter.index("#ifdef PIRATES_MODERN")
+        modern_end = adapter.index("#endif", modern_start)
+        self.assertIn("FormatOptionUtf8Text(source, formatted)", adapter[modern_start:modern_end])
+        self.assertIn("g_textFormatter.SetText(source);", adapter[modern_end:])
+        self.assertLess(modern_end, adapter.index("g_textFormatter.SetText(source);"))
+
+    def test_message_boxes_accept_tagged_unicode_shortcut_keys(self):
+        message_box = (ROOT / "src/ui/MessageBox.cpp").read_text(encoding="utf-8")
+        self.assertIn("TextInput::IsEncodedKey(key)", message_box)
+        self.assertIn("MessageBoxOptionStartsWithKey(lines[candidate + firstOption] + 1, key)", message_box)
 
     def test_utf8_literal_and_non_ascii_dispatch_are_explicit(self):
         self.assertIn("FormatUtf8Literal(view, &output)", self.source)

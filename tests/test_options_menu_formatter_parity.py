@@ -249,8 +249,17 @@ HARNESS = r"""
 #include <vector>
 
 #include "core/Cp1251.h"
+#include "core/TextInput.h"
 #include "core/Utf8.h"
 #include "core/Utf8FormatBuffer.h"
+
+static constexpr int INPUT_KEY_VIRTUAL = 0x100;
+__MESSAGE_BOX_FOLD_HELPER__
+__MESSAGE_BOX_KEY_HELPER__
+__UTF8_IS_SPACE_HELPER__
+__UTF8_IS_PUNCTUATION_HELPER__
+__UTF8_WORD_WRAP_HELPER__
+static const char* const kGameplayFixLabels[] = { __GAMEPLAY_FIX_LABELS__ };
 
 static constexpr int LANGUAGE_ENGLISH_US = 6;
 static constexpr int LANGUAGE_ENGLISH_CANADA = 9;
@@ -823,6 +832,67 @@ static void TestPauseMenuAdapterParity() {
           "OptionsMenu PAUSEMENU adapter falls back for legacy STBL catalogues");
 }
 
+
+static void TestUnicodeMessageBoxHotkeys() {
+    Check(IsMessageBoxOptionKey(TextInput::EncodeKey(U'в')),
+          "tagged Cyrillic input is recognized as a message-box option key");
+    Check(MessageBoxOptionStartsWithKey("Возврат", TextInput::EncodeKey(U'в')),
+          "lowercase Cyrillic input selects an uppercase UTF-8 option");
+    Check(MessageBoxOptionStartsWithKey("возврат", TextInput::EncodeKey(U'В')),
+          "uppercase Cyrillic input selects a lowercase UTF-8 option");
+    Check(MessageBoxOptionStartsWithKey("Video", 'v'),
+          "ASCII option shortcuts remain case-insensitive");
+    Check(!IsMessageBoxOptionKey(INPUT_KEY_VIRTUAL + 1),
+          "virtual navigation keys are not treated as option-letter shortcuts");
+}
+
+static void TestRussianGameplayFixListUtf8Chain() {
+    StringTable table;
+    const char* source = "Gameplay Fixes (Off: as the original)\n";
+    const std::string russianHeading = "Исправления игры (выключено: как в оригинале)\n";
+    PutTranslation(table, source, russianHeading);
+    g_textFormatter.m_language = LANGUAGE_RUSSIAN;
+    g_textFormatter.m_stringTable = &table;
+    g_pStringTable = &table;
+    g_bTalkLikeAPirateDay = false;
+    ResetBuffer();
+    SetOptionText(source);
+    for (const char* label : kGameplayFixLabels) {
+        std::strcat(g_strBuffer, " ");
+        std::strcat(g_strBuffer, label);
+        std::strcat(g_strBuffer, ": On\n");
+    }
+
+    const std::string combined(g_strBuffer);
+    Check(Utf8::IsValid(combined),
+          "Russian heading plus real GetFixLabel values stays valid UTF-8 after strcat");
+    const std::string wrapped = Utf8WordWrap(combined, 120);
+    Check(Utf8::IsValid(wrapped),
+          "WordWrap preserves the Russian gameplay-fix dialogue as valid UTF-8");
+
+    std::size_t optionLines = 0;
+    std::size_t start = 0;
+    while (start < wrapped.size()) {
+        const std::size_t end = wrapped.find('\n', start);
+        const std::size_t length = (end == std::string::npos ? wrapped.size() : end) - start;
+        if (length != 0 && wrapped[start] == ' ') {
+            ++optionLines;
+        }
+        if (end == std::string::npos) {
+            break;
+        }
+        start = end + 1;
+    }
+    Check(optionLines == sizeof(kGameplayFixLabels) / sizeof(kGameplayFixLabels[0]),
+          "ShowMessageBox still receives every gameplay-fix label as its own option line");
+    Check(wrapped.find(russianHeading) == 0,
+          "the translated UTF-8 title survives the complete strcat and WordWrap chain");
+    for (const char* label : kGameplayFixLabels) {
+        Check(wrapped.find(label) != std::string::npos,
+              "every production gameplay-fix label survives the UTF-8 dialogue chain");
+    }
+}
+
 static void TestEmbeddedNulIsRejectedBeforeStringBridge() {
     const std::string bytes("left\0right", 10);
     Utf8Text text;
@@ -911,6 +981,8 @@ int main() {
     TestFormatterAndGlobalCatalogueCoherence();
     TestLegacyCatalogueFallback();
     TestPauseMenuAdapterParity();
+    TestUnicodeMessageBoxHotkeys();
+    TestRussianGameplayFixListUtf8Chain();
     TestEmbeddedNulIsRejectedBeforeStringBridge();
     TestOverCapacityRussianFallback();
     TestHookAndFallbackParity();
@@ -942,6 +1014,9 @@ class OptionsMenuFormatterParityTests(unittest.TestCase):
             raise unittest.SkipTest("no C++ compiler available")
 
         cls.options_source = (ROOT / "src/menu/OptionsMenu.cpp").read_text(encoding="utf-8")
+        message_box_source = (ROOT / "src/ui/MessageBox.cpp").read_text(encoding="utf-8")
+        text_wrap_source = (ROOT / "src/core/TextWrap.cpp").read_text(encoding="utf-8")
+        winmain_source = (ROOT / "src/platform/WinMain.cpp").read_text(encoding="utf-8")
         formatter_source = (ROOT / "src/core/TextFormat.cpp").read_text(encoding="utf-8")
         table_source = (ROOT / "src/core/StringTable.cpp").read_text(encoding="utf-8")
         globals_cpp = (ROOT / "src/game/GameGlobals.cpp").read_text(encoding="utf-8")
@@ -1010,6 +1085,24 @@ class OptionsMenuFormatterParityTests(unittest.TestCase):
                 "        " + json.dumps(value, ensure_ascii=False) for value in fixtures
             ),
             "__G_STR_BUFFER_CAPACITY__": game_buffer_size,
+            "__MESSAGE_BOX_FOLD_HELPER__": extract_cpp_definition(
+                message_box_source, "static char32_t FoldMessageBoxOptionCodePoint("
+            ),
+            "__MESSAGE_BOX_KEY_HELPER__": extract_cpp_definition(
+                message_box_source, "static bool IsMessageBoxOptionKey("
+            ) + "\n" + extract_cpp_definition(
+                message_box_source, "static bool MessageBoxOptionStartsWithKey("
+            ),
+            "__UTF8_IS_SPACE_HELPER__": extract_cpp_definition(
+                text_wrap_source, "static bool Utf8IsSpace("
+            ),
+            "__UTF8_IS_PUNCTUATION_HELPER__": extract_cpp_definition(
+                text_wrap_source, "static bool Utf8IsPunctuation("
+            ),
+            "__UTF8_WORD_WRAP_HELPER__": extract_cpp_definition(
+                text_wrap_source, "static std::string Utf8WordWrap("
+            ),
+            "__GAMEPLAY_FIX_LABELS__": "\"Land battle: sighting range\", \"Land battle: steps into rocks\", \"Land battle: defender paths\", \"Sea battle: merchant escorts\", \"Fleeing traders steer away\", \"Random ship upgrades\", \"Crew overflow between ships\", \"Fleet speed warning\", \"Closest villain quest\", \"Surf sound distance\", \"Landing party steps back\", \"Inland treasure temples\", \"Indian artifacts\", \"Movement near due N, E, S, W\", \"Town population past 51,000\", \"Garrison overflow\", \"Morale when offered a division\", \"Dutch rutter: some settlements\", \"Pledge allegiance at a tie\", \"Dance: judged on heard beat\", \"Dance: next step before beat\", \"Dance: even flourish window\", \"Attack towns you handed over\", \"Land battle: nation uniforms\", \"Gulls and dolphins at sea\", \"Landing on Barbados\", \"Landing on small islands\"",
         }
         driver = HARNESS
         for marker, replacement in replacements.items():
@@ -1041,6 +1134,8 @@ class OptionsMenuFormatterParityTests(unittest.TestCase):
         cls.executable = executable
         cls.fixtures = fixtures
         cls.game_buffer_size = int(game_buffer_size)
+        if len(labels) != 27 or any(not label.isascii() for label in labels):
+            raise AssertionError("GetFixLabel must keep its current labels ASCII until it has explicit UTF-8 data")
 
     def test_production_linked_options_menu_ru_en_and_fallback_parity(self):
         result = subprocess.run(
