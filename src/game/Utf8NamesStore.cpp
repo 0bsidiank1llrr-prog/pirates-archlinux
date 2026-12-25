@@ -86,6 +86,15 @@ bool Utf8NamesStore::Replace(const Utf8NamesCodec::Names& names) {
     return true;
 }
 
+bool Utf8NamesStore::SetPlayerName(std::string_view utf8Name) {
+    if (!m_initialized || !Utf8PlayerNameRules::IsValidForStorage(utf8Name)) return false;
+    Utf8NamesCodec::Names updated = m_names;
+    updated.playerName.assign(utf8Name.data(), utf8Name.size());
+    if (!ValidateNames(updated)) return false;
+    m_names = std::move(updated);
+    return true;
+}
+
 bool Utf8NamesStore::SyncCityName(std::size_t index, std::string_view legacyName) {
     if (!m_initialized || index >= m_names.cityNames.size()) return false;
     std::string converted;
@@ -197,3 +206,15 @@ bool Utf8NamesStore::IsInitialized() const noexcept {
 const Utf8NamesCodec::Names& Utf8NamesStore::Get() const noexcept {
     return m_names;
 }
+
+namespace Utf8PlayerNameRules {
+
+bool IsAllowedInputCodePoint(char32_t codePoint, bool playerName) noexcept {
+    return !playerName || codePoint != U'|';
+}
+
+bool IsValidForStorage(std::string_view playerName) noexcept {
+    return playerName.find('|') == std::string_view::npos;
+}
+
+} // namespace Utf8PlayerNameRules

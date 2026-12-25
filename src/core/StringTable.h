@@ -91,6 +91,10 @@ public:
     void Close();
     bool Lookup(unsigned int keyHash, String* out);
 #ifdef PIRATES_MODERN
+    // Whether the active catalogue supports lossless UTF-8 lookups.
+    bool IsUtf8Catalogue() const {
+        return m_isUtf8Catalogue;
+    }
     // Lossless lookup for validated UTF-8 TSV catalogues; leaves out unchanged on failure.
     bool LookupUtf8(unsigned int keyHash, Utf8Text* out);
 #endif

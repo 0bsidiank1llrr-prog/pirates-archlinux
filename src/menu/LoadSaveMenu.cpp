@@ -11,6 +11,7 @@
 #include "audio/GameAudio.h"
 #include "core/String.h"
 #include "core/TextFormat.h"
+#include "core/Utf8FormatBuffer.h"
 #include "core/TextWrap.h"
 #include "game/Challenge.h"
 #include "game/GameGlobals.h"
@@ -35,6 +36,8 @@
 #include "ui/PadLegend.h"
 #endif
 #include "ui/MessageBox.h"
+
+
 
 // The Files tab's two lines (their click regions too), 26 units apart from 40 below a quarter of the screen.
 enum {
@@ -180,10 +183,14 @@ bool RunFilesPage(bool standalone)
             }
             switch (line) {
             case FILES_LINE_LOAD:
-                g_textFormatter.SetText("Load Game");
+                if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "Load Game", g_strBuffer, sizeof(g_strBuffer))) {
+                    g_textFormatter.SetText("Load Game");
+                }
                 break;
             case FILES_LINE_SAVE:
-                g_textFormatter.SetText("Save Game");
+                if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "Save Game", g_strBuffer, sizeof(g_strBuffer))) {
+                    g_textFormatter.SetText("Save Game");
+                }
                 break;
             }
             DrawSceneModelScaled(&g_menuBulletDownModel, (g_hudWidth - lineWidth) / 2 + 12,
@@ -266,7 +273,9 @@ static __forceinline void DrawSlotPageFrame(bool standalone, const char* title)
     } else {
         DrawPauseMenuBackdrop(g_pPauseMenu, true);
     }
-    g_textFormatter.SetText(title);
+    if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, title, g_strBuffer, sizeof(g_strBuffer))) {
+        g_textFormatter.SetText(title);
+    }
     g_hudTextSize = 100;
     DrawHudText(g_fonts[MENU_FONT_TITLE], g_strBuffer, g_hudWidth / 2, 12, 100, 0xffffffff, HUD_ALIGN_CENTRED, -1, 0);
 }
@@ -341,7 +350,9 @@ static __forceinline void DrawSaveSlotDetails(const SaveSlotInfo& slot, SceneMod
     int x = ScaleToRange(slot.x, 0, MAP_WIDTH, s_slotMapWidth, s_slotMapLeft);
     int y = ScaleToRange(MAP_HEIGHT - slot.y, 0, MAP_HEIGHT, s_slotMapHeight, s_slotMapTop);
     g_hudModelCount += 100;
-    g_textFormatter.SetText("You are here.");
+    if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "You are here.", g_strBuffer, sizeof(g_strBuffer))) {
+        g_textFormatter.SetText("You are here.");
+    }
     DrawHudText(NULL, g_strBuffer, x, y - 20, 51, 0xffc00000, HUD_ALIGN_CENTRED, -1, 0);
     DrawHudModel(townIcon, x + 4, y + 4, 50.0f, 0.0f);
     g_hudModelCount -= 100;
@@ -350,7 +361,9 @@ static __forceinline void DrawSaveSlotDetails(const SaveSlotInfo& slot, SceneMod
 // Cancel (with its cross), its click region, and the map.
 static __forceinline void DrawSlotPageCancelAndMap(int cancelLine, int cancelId, int colour, SceneModel* xMark)
 {
-    g_textFormatter.SetText("Cancel");
+    if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "Cancel", g_strBuffer, sizeof(g_strBuffer))) {
+        g_textFormatter.SetText("Cancel");
+    }
     DrawHudText(NULL, g_strBuffer, g_hudWidth / 9, GetSlotLineY(cancelLine), GetSlotLineSize(), colour,
                 HUD_ALIGN_LEFT, -1, 0);
     DrawSceneModelScaled(xMark, g_hudWidth / 9 - 21, GetSlotLineY(cancelLine) + 2, 50.0f);
@@ -423,7 +436,9 @@ static __forceinline bool IsDeleteSaveKey(int key)
 static bool AskAndDeleteSave(const SaveSlotInfo& slot)
 {
     PlayMenuSound(MNS_Select2);
-    g_textFormatter.SetText("Are you sure you want to delete this game?\n Yes \n No\n");
+    if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "Are you sure you want to delete this game?\n Yes \n No\n", g_strBuffer, sizeof(g_strBuffer))) {
+        g_textFormatter.SetText("Are you sure you want to delete this game?\n Yes \n No\n");
+    }
     WordWrap(48, 0);
     g_clickRegionCount = 0;
     if (ShowMessageBox(g_hudWidth / 4, g_hudHeight / 4 | 1, "pauseMenuBG.dds", 0, MESSAGE_BOX_NO_TIMEOUT, NULL, NULL,
@@ -632,7 +647,9 @@ bool RunLoadGamePage(bool standalone)
             loaded = true;
             break;
         }
-        g_textFormatter.SetText("You will lose all unsaved progress in the current game. Are you sure?\n Yes \n No\n");
+        if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "You will lose all unsaved progress in the current game. Are you sure?\n Yes \n No\n", g_strBuffer, sizeof(g_strBuffer))) {
+            g_textFormatter.SetText("You will lose all unsaved progress in the current game. Are you sure?\n Yes \n No\n");
+        }
         WordWrap(48, 0);
         g_clickRegionCount = 0;
         if (ShowMessageBox(g_hudWidth / 4, g_hudHeight / 4 | 1, "pauseMenuBG.dds", 0, MESSAGE_BOX_NO_TIMEOUT, NULL,
@@ -701,7 +718,9 @@ bool RunSaveGamePage(bool standalone)
             DrawSlotCursorBar(line);
             if (line >= 0 && line < SAVE_SLOT_COUNT) {
                 if (!slots[line].used) {
-                    g_textFormatter.SetText("Empty Slot");
+                    if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "Empty Slot", g_strBuffer, sizeof(g_strBuffer))) {
+                        g_textFormatter.SetText("Empty Slot");
+                    }
                     DrawHudText(NULL, g_strBuffer, g_hudWidth / 2 - 32, g_hudHeight * 2 / 3 + 16, 100,
                                 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
                 } else {
@@ -715,7 +734,10 @@ bool RunSaveGamePage(bool standalone)
             DrawSceneModelScaled(&g_menuBulletDownModel, g_hudWidth / 9 - 12, GetSlotLineY(line) + 10, 12.0f);
             const char* text;
             if (!slots[line].used && line != SAVE_SLOT_COUNT - 1) {
-                text = g_textFormatter.SetText("Empty Slot");
+                text = TryFormatUtf8LiteralToBuffer(
+                           g_textFormatter, LANGUAGE_RUSSIAN, "Empty Slot", g_strBuffer, sizeof(g_strBuffer))
+                    ? g_strBuffer
+                    : g_textFormatter.SetText("Empty Slot");
             } else {
                 text = slots[line].saveName.m_chars;
             }

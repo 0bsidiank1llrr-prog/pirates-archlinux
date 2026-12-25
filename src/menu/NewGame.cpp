@@ -12,8 +12,9 @@
 #include "core/TextFormat.h"
 #include "core/TextWrap.h"
 #if defined(PIRATES_MODERN) && (defined(PIRATES_LINUX) || defined(PIRATES_MACOS))
-#include "core/Cp1251.h"
 #include "core/Utf8Text.h"
+#include "game/Utf8NameLegacyProjection.h"
+#include "game/Utf8NamesStore.h"
 #endif
 #include "game/GameGlobals.h"
 #ifdef PIRATES_MODERN
@@ -582,51 +583,12 @@ static std::string GetNameComposition()
 
 static bool TryEncodeLegacyNameCodePoint(char32_t codePoint, unsigned char& encoded)
 {
-#if PIRATES_LEGACY_CODEPAGE == 1251
-    return Cp1251::EncodeCodePoint(codePoint, &encoded);
-#else
-    if (codePoint < 0x80 || (codePoint >= 0xA0 && codePoint <= 0xFF)) {
-        encoded = static_cast<unsigned char>(codePoint);
-        return true;
-    }
-    static constexpr struct {
-        char32_t codePoint;
-        unsigned char byte;
-    } cp1252Extra[] = {
-        {0x20AC, 0x80}, {0x201A, 0x82}, {0x0192, 0x83}, {0x201E, 0x84},
-        {0x2026, 0x85}, {0x2020, 0x86}, {0x2021, 0x87}, {0x02C6, 0x88},
-        {0x2030, 0x89}, {0x0160, 0x8A}, {0x2039, 0x8B}, {0x0152, 0x8C},
-        {0x017D, 0x8E}, {0x2018, 0x91}, {0x2019, 0x92}, {0x201C, 0x93},
-        {0x201D, 0x94}, {0x2022, 0x95}, {0x2013, 0x96}, {0x2014, 0x97},
-        {0x02DC, 0x98}, {0x2122, 0x99}, {0x0161, 0x9A}, {0x203A, 0x9B},
-        {0x0153, 0x9C}, {0x017E, 0x9E}, {0x0178, 0x9F}
-    };
-    for (const auto& entry : cp1252Extra) {
-        if (entry.codePoint == codePoint) {
-            encoded = entry.byte;
-            return true;
-        }
-    }
-    return false;
-#endif
+    return Utf8NameLegacyProjection::TryEncodeCodePoint(codePoint, encoded);
 }
 
 static std::string Utf8NameToLegacyBytes(std::string_view utf8)
 {
-    Utf8Text validated;
-    if (!Utf8Text::TryCreate(utf8, validated)) {
-        return {};
-    }
-    std::string bytes;
-    bytes.reserve(validated.CodePointCount());
-    for (char32_t codePoint : validated) {
-        unsigned char encoded = '?';
-        if (!TryEncodeLegacyNameCodePoint(codePoint, encoded)) {
-            encoded = '?';
-        }
-        bytes.push_back(static_cast<char>(encoded));
-    }
-    return bytes;
+    return Utf8NameLegacyProjection::ToBytes(utf8);
 }
 
 static bool NameFits(const Utf8TextEditor& name, FFont* font, int maximumWidth)
@@ -656,31 +618,33 @@ static bool InsertNameCodePoint(Utf8TextEditor& name, char32_t codePoint, FFont*
     return true;
 }
 
-static bool InsertNameText(Utf8TextEditor& name, std::string_view text, FFont* font, int maximumWidth)
+static bool InsertNameText(Utf8TextEditor& name, std::string_view text, FFont* font, int maximumWidth,
+                            bool playerName)
 {
-    // The core editor's InsertText enforces only a code-point limit. The UI must
-    // additionally reject characters outside the active legacy code page and check
-    // the actual loaded font width before committing each code point.
     Utf8Text pasted;
     if (!Utf8Text::TryCreate(text, pasted)) {
         return false;
     }
+
+    // Legacy fonts need one representable byte per glyph and the actual loaded font width.
+    // The shared field policy skips '|' only for player names; ship-name paste is unchanged.
     bool inserted = false;
-    for (char32_t codePoint : pasted) {
+    Utf8PlayerNameRules::ForEachAllowedClipboardCodePoint(pasted, playerName, [&](char32_t codePoint) {
         unsigned char legacyByte = 0;
         if (Utf8::IsTextControl(codePoint) ||
             !TryEncodeLegacyNameCodePoint(codePoint, legacyByte)) {
-            continue;
+            return true;
         }
         if (!InsertNameCodePoint(name, codePoint, font, maximumWidth)) {
-            break;
+            return false;
         }
         inserted = true;
-    }
+        return true;
+    });
     return inserted;
 }
 
-static bool HandleNameEditorKey(Utf8TextEditor& name, int key, FFont* font, int maximumWidth)
+static bool HandleNameEditorKey(Utf8TextEditor& name, int key, FFont* font, int maximumWidth, bool playerName)
 {
     const bool shift = NameKeyDown(VK_SHIFT);
     if (key == 1) { // Ctrl+A
@@ -693,7 +657,7 @@ static bool HandleNameEditorKey(Utf8TextEditor& name, int key, FFont* font, int 
     }
     if (key == 22) { // Ctrl+V
         std::string clipboard;
-        return GetNameClipboard(clipboard) && InsertNameText(name, clipboard, font, maximumWidth);
+        return GetNameClipboard(clipboard) && InsertNameText(name, clipboard, font, maximumWidth, playerName);
     }
     if (key == 24) { // Ctrl+X
         const std::string selected = name.SelectedText();
@@ -721,7 +685,10 @@ static bool HandleNameEditorKey(Utf8TextEditor& name, int key, FFont* font, int 
         name.MoveEnd(shift);
         return true;
     }
-    return IsTextInputKey(key) && InsertNameCodePoint(name, TextInputCodePoint(key), font, maximumWidth);
+    if (!IsTextInputKey(key)) return false;
+    const char32_t codePoint = TextInputCodePoint(key);
+    return Utf8PlayerNameRules::IsAllowedInputCodePoint(codePoint, playerName) &&
+        InsertNameCodePoint(name, codePoint, font, maximumWidth);
 }
 
 static void DrawNameEditor(FFont* font, const Utf8TextEditor& name, int x, int y, int textSize,
@@ -770,12 +737,12 @@ static void DrawNameEditor(FFont* font, const Utf8TextEditor& name, int x, int y
 
 static bool StoreUtf8PlayerName(const Utf8TextEditor& name)
 {
-    if (!EnsureUtf8NamesInitialized()) {
-        return false;
-    }
     const std::string utf8(name.Text().Bytes());
     const std::string legacy = Utf8NameToLegacyBytes(utf8);
-    if (!SetUtf8PlayerName(utf8, legacy)) {
+    const bool stored = Utf8PlayerNameRules::StoreIfValid(utf8, [&]() {
+        return EnsureUtf8NamesInitialized() && SetUtf8PlayerName(utf8, legacy);
+    });
+    if (!stored) {
         OutputDebugStringA("Unable to store UTF-8 player name; the previous name was retained.\n");
         return false;
     }
@@ -857,7 +824,7 @@ void EnterPlayerName()
             PlayMenuSound(MNS_Back);
             name.SetText(saved);
             key = 0;
-        } else if (HandleNameEditorKey(name, key, g_fonts[s_signupNameFont], g_hudWidth / 4)) {
+        } else if (HandleNameEditorKey(name, key, g_fonts[s_signupNameFont], g_hudWidth / 4, true)) {
             QueuePlaySound2D(S2D_Opening_Pencil, -1, -1, -1, NULL, -1.0f, -1);
             cursorShown = true;
             continue;
@@ -1033,7 +1000,7 @@ void EnterShipName(int shipIndex)
             cursorShown = true;
             PlayMenuSound(MNS_ButtonClick);
         } else if (key == MI_Backspace || key == INPUT_KEY_VIRTUAL + VK_DELETE) {
-            if (HandleNameEditorKey(name, key, NULL, g_hudWidth / 4)) {
+            if (HandleNameEditorKey(name, key, NULL, g_hudWidth / 4, false)) {
                 cursorShown = true;
                 PlayMenuSound(MNS_ButtonClick);
             }
@@ -1045,7 +1012,7 @@ void EnterShipName(int shipIndex)
             PlayMenuSound(MNS_Back);
             name.SetText(saved);
             key = 0;
-        } else if (HandleNameEditorKey(name, key, NULL, g_hudWidth / 4)) {
+        } else if (HandleNameEditorKey(name, key, NULL, g_hudWidth / 4, false)) {
             cursorShown = true;
             PlayMenuSound(MNS_ButtonClick);
         } else if (key != 0) {

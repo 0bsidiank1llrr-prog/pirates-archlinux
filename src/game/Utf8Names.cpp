@@ -93,10 +93,12 @@ bool SetUtf8Names(const Utf8NamesCodec::Names& names) {
 }
 
 bool SetUtf8PlayerName(const std::string& name, const std::string& legacyName) {
-    if (!EnsureUtf8NamesInitialized()) return false;
-    Utf8NamesCodec::Names updated = s_utf8Names.Get();
-    updated.playerName = name;
-    if (!s_utf8Names.Replace(updated)) return false;
+    if (!Utf8PlayerNameRules::IsValidForStorage(name) ||
+        !Utf8PlayerNameRules::IsValidForStorage(legacyName) ||
+        !EnsureUtf8NamesInitialized() ||
+        !s_utf8Names.SetPlayerName(name)) {
+        return false;
+    }
     g_playerName.text = legacyName.c_str();
     s_playerLegacySnapshot = LegacyBytes(g_playerName.text);
     return true;
@@ -173,10 +175,16 @@ bool ReconcileUtf8NamesWithLegacy() {
     Utf8NamesStore::CityLegacyNames cities;
     Utf8NamesStore::ShipLegacyNames ships;
     for (std::size_t i = 0; i < cities.size(); ++i) {
-        cities[i] = LegacyBytes(g_cityNames[i].text);
+        const String& text = g_cityNames[i].text;
+        const int length = text.Length();
+        cities[i] = std::string_view(
+            text.m_chars, length > 0 ? static_cast<std::size_t>(length) : 0);
     }
     for (std::size_t i = 0; i < ships.size(); ++i) {
-        ships[i] = LegacyBytes(g_playerShipNames[i].text);
+        const String& text = g_playerShipNames[i].text;
+        const int length = text.Length();
+        ships[i] = std::string_view(
+            text.m_chars, length > 0 ? static_cast<std::size_t>(length) : 0);
     }
     const std::string player = LegacyBytes(g_playerName.text);
     return s_utf8Names.ReconcileFromLegacy(

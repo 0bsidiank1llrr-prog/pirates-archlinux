@@ -283,6 +283,68 @@ static void TestRealRussianCatalogueVarKey() {
           "formatter looks up the legacy CP1251 hash, not the UTF-8 hash");
 }
 
+static void TestPauseMenuOptionsIndex() {
+    TextFormatter formatter;
+    TextVariable pauseMenu;
+    SetVariable(pauseMenu, TTK_LIST, "PAUSEMENU");
+    NiTArray<String> values;
+    const char* const entries[] = {
+        "Ignore", "Status", "Fleet Status", "Personal Status",
+        "Captain's Log", "Treasure Map", "World Map", "Top 10 Pirates",
+        "Pirate-O-Pedia", "System Options", "Load/Save", "Ignore",
+        "Return To Game", "Ignore", "Ignore",
+    };
+    for (const char* entry : entries) {
+        values.Add(String(entry));
+    }
+    pauseMenu.values = &values;
+    formatter.m_variables.Add(&pauseMenu);
+
+    Utf8Text output;
+    Check(formatter.FormatUtf8("@PAUSEMENU",
+          {Utf8FormatArgument::ListIndex(9)}, &output),
+          "PMP_Options formats through the typed PAUSEMENU list argument");
+    Check(Bytes(output) == "System Options",
+          "PMP_Options index 9 selects System Options from the real text.ini list order");
+
+    StringTable table;
+    formatter.m_language = 25;
+    formatter.m_stringTable = &table;
+    Put(table, "System Options", "Системные настройки");
+    Check(formatter.FormatUtf8("@PAUSEMENU",
+          {Utf8FormatArgument::ListIndex(9)}, &output),
+          "Russian PAUSEMENU option title resolves through the real UTF-8 formatter");
+    Check(Bytes(output) == "Системные настройки",
+          "Russian PAUSEMENU index 9 preserves the translated UTF-8 output");
+    Check(table.m_utf8Translations.lastLookupHash == Hash("System Options"),
+          "PAUSEMENU lookup hashes the selected legacy source list value");
+}
+
+static void TestNonAsciiLiteralUsesLegacyCodePageKey() {
+    TextFormatter formatter;
+    formatter.m_language = 25;
+    StringTable table;
+    formatter.m_stringTable = &table;
+
+    const Utf8Text source = Text("Текст");
+    std::string legacyKey;
+    for (char32_t point : source) {
+        unsigned char encoded = 0;
+        Check(Cp1251::EncodeByte(point, &encoded),
+              "Russian literal scalar is representable in CP1251");
+        legacyKey.push_back(static_cast<char>(encoded));
+    }
+    Put(table, legacyKey, "Переведённый текст");
+
+    Utf8Text output;
+    Check(formatter.FormatUtf8("Текст", {}, &output),
+          "non-ASCII source literal formats through the typed UTF-8 API");
+    Check(Bytes(output) == "Переведённый текст",
+          "non-ASCII source literal uses its CP1251 catalogue translation");
+    Check(table.m_utf8Translations.lastLookupHash == Hash(legacyKey),
+          "non-ASCII literal lookup uses the legacy CP1251 hash, not UTF-8 bytes");
+}
+
 static void TestUtf8BomListAndUnrepresentableLiteral() {
     TextFormatter formatter;
     TextVariable list;
@@ -491,6 +553,8 @@ int main() {
 #if defined(PIRATES_LEGACY_CODEPAGE) && PIRATES_LEGACY_CODEPAGE == 1251
     TestEveryTokenKindAndReordering();
     TestRealRussianCatalogueVarKey();
+    TestPauseMenuOptionsIndex();
+    TestNonAsciiLiteralUsesLegacyCodePageKey();
     TestUtf8BomListAndUnrepresentableLiteral();
     TestMissingEmptyAndSpecialCases();
     TestFailuresAreAtomic();
