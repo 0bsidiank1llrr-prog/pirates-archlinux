@@ -2,6 +2,32 @@
 
 **Status:** read-only source audit. No game code or runtime behavior was changed.
 
+> **Implementation status update — 2026-12-25 (main `e5c2cc66c9fa67a8c6df719efb137b207a1d45a5`):**
+> Post-audit implementation record. The original read-only inventory (§§1–11), its exact audited
+> baseline `d25baaae555ede05294f90f3c19cca7d2d2b918a`, the 325-operation count and all historical
+> conclusions are unchanged.
+>
+> | Group | Scope | Status | PR | Ops |
+> |---|---|---|---|---:|
+> | 3A | TradeScreen + Shipwright labels/prompts | **Complete** | #133 | 35 |
+> | 3B | TownMenu::VisitTown (town-card + notifications) | **Complete** | #131 | 20 |
+> | 3C | TownLeaders + TownGossip helpers | Read-only audit accepted; not implemented | — | 68 |
+> | 3D | Tavern narrative state machines | Read-only audit accepted; B1 closed for unmodified stock-game reachability; edited/modded record contract unknown; not implemented | — | 84 |
+> | 3E | Governor dialogue | Read-only audit accepted; implementation not authorized | — | 83 |
+> | 3F | VisitMerchant + DivideLoot + TradeScreen prize-ship panel | Read-only audit accepted; not implemented | — | 33 |
+>
+> Package 3F (33 operations) is accepted as read-only analysis: VisitMerchant (3), DivideLoot (20),
+> and TradeScreen prize-ship panel (10). Full report: [formatter-package-3f-exceptional-dialogues-audit.md](formatter-package-3f-exceptional-dialogues-audit.md).
+> Two separately scoped operations remain in the raw inventory: separate `Your fleet is full` (1) and Shipwright refusal (1); both now have accepted read-only UTF-8 candidate dispositions. See [TradeScreen audit](formatter-package-3-trade-fleet-full-audit.md) and [Shipwright audit](formatter-package-3-shipwright-refusal-audit.md). TradeScreen: 28 original = 17 migrated (#133) + 11 remaining =
+> **10 prize-ship panel (audited, not implemented) + 1 separate `Your fleet is full`**.
+> Remaining raw inventory total is still 325 − 55 = 270; audit acceptance is not implementation.
+> Package 3C analytical audits are accepted: TownLeaders (58) and TownGossip (10); neither is implemented. Detailed TownGossip findings and accepted test design: [formatter-package-3c-towngossip-audit.md](formatter-package-3c-towngossip-audit.md). Package 3D Tavern (84) is accepted as read-only analysis; the follow-up closes B1 for unmodified stock-game reachability because invasion creates a `Mission` in `g_missions`, not an active `DeliveryMission` in `g_deliveryMissions`. External edited/modded records remain outside the established contract; no OOB is confirmed. Full report: [formatter-package-3d-tavern-audit.md](formatter-package-3d-tavern-audit.md), with [provenance follow-up](deliverymission-provenance-audit.md). Package 3E Governor (83) is now accepted read-only; full report: [formatter-package-3e-governor-audit.md](formatter-package-3e-governor-audit.md), with B1 and helper ownership constraints retained for implementation. These acceptances do not close the project-wide analytical gate.
+> IntroScene Package 4A (6 captions, PR #132) is separate and NOT part of the 325-operation inventory.
+> Test commands and CI evidence: `docs/testing-baseline.md`, `docs/utf8-migration-audit.md` §23.
+> Provisional post-analysis implementation roadmap (not an authorization to start implementation):
+> `docs/formatter-migration-roadmap.md`.
+
+
 - Repository: knightofflamingsword-beep/pirates-archlinux
 - Exact audited baseline: d25baaae555ede05294f90f3c19cca7d2d2b918a
 - Branch: audit/formatter-package-3-inventory
@@ -116,7 +142,7 @@ Every lexical occurrence is listed. Format expressions and argument expressions 
 | src/town/TradeScreen.cpp | 936 | SetText | `TradeScreen::Draw` | "Hull Damage: @NUM%" | g_ships[m_prizeShip].hullDamage | @NUM | literal | candidate; consumer review |
 | src/town/TradeScreen.cpp | 939 | SetText | `TradeScreen::Draw` | "Sail Damage: @NUM%" | g_ships[m_prizeShip].sailDamage | @NUM | literal | candidate; consumer review |
 | src/town/TradeScreen.cpp | 953 | SetText | `TradeScreen::Draw` | "No Upgrades" |  | — | literal | candidate; consumer review |
-| src/town/TradeScreen.cpp | 972 | SetText | `TradeScreen::Draw` | "Your fleet is full." |  | — | literal | candidate; consumer review |
+| src/town/TradeScreen.cpp | 972 | SetText | `TradeScreen::Draw` | "Your fleet is full." |  | — | literal | UTF-8 candidate; consumer audit accepted ([report](formatter-package-3-trade-fleet-full-audit.md)) |
 | src/town/Tavern.cpp | 251 | SetText | `VisitTavern` | g_textPirateHunter |  | — | dynamic/conditional | candidate; consumer review |
 | src/town/Tavern.cpp | 292 | SetText | `VisitTavern` | "A motley collection of @CITYNAME's finest have gathered at the tavern this "
                                     "evening." | g_cityNames[cityIndex] | @CITYNAME | literal | candidate; consumer review |
@@ -401,7 +427,7 @@ Every lexical occurrence is listed. Format expressions and argument expressions 
 | src/town/Governor.cpp | 1255 | AppendText | `SpeakToLeader` | " Please insure that this vessel arrives safely at it's destination.\n" |  | — | literal | chain-only |
 | src/town/Governor.cpp | 1256 | AppendText | `SpeakToLeader` | " I will escort it personally.\n I doubt an escort is necessary.\n" |  | — | literal | chain-only |
 | src/town/Governor.cpp | 1284 | SetText | `SpeakToLeader` | format | RankWith(stats.nation), g_playerName | — | dynamic/conditional | candidate; consumer review |
-| src/town/Shipwright.cpp | 413 | SetText | `Shipwright::Run` | refusal |  | — | dynamic/conditional | candidate; consumer review |
+| src/town/Shipwright.cpp | 413 | SetText | `Shipwright::Run` | refusal |  | — | dynamic/conditional | UTF-8 candidate; consumer audit accepted ([report](formatter-package-3-shipwright-refusal-audit.md)); keep the current English fallback; translation is deferred outside UTF-8 migration |
 | src/town/Shipwright.cpp | 461 | SetText | `Shipwright::Run` | "@SHIPTYPE (@NUM tons)" | type, g_shipTypes[type].maxCargo | @SHIPTYPE, @NUM | literal | candidate; consumer review |
 | src/town/Shipwright.cpp | 464 | SetText | `Shipwright::Run` | "'@SHIPNAME'" | g_playerShipNames[s_shipwrightShip % FLEET_SIZE] | @SHIPNAME | literal | candidate; consumer review |
 | src/town/Shipwright.cpp | 469 | SetText | `Shipwright::Run` | "You will need to dispose of @NUM tons of cargo if you sell this ship.\n" | abs(space - g_shipTypes[g_ships[s_shipwrightShip].type].maxCargo) | @NUM | literal | candidate; consumer review |

@@ -97,3 +97,45 @@ There is also no focused regression suite yet for the resource system's contract
 ## Rule for the refactor
 
 Do not start a domain refactor until its baseline tests pass and its known limitations are written down. When adding a test, demonstrate that it detects a deliberate change to the contract where practical. Do not "fix" a failing baseline by changing game behaviour during the characterization pass; first determine whether the failure is an existing bug, a harness problem or an incorrect expectation, and record that distinction.
+
+## Formatter consumer-migration regression checks
+
+**Status baseline:** main `e5c2cc66c9fa67a8c6df719efb137b207a1d45a5` (2026-12-25). These are production-linked consumer tests added by PRs #131–#133.
+
+| Package | What it exercises | Command | Limits |
+|---|---|---|---|
+| Formatter Package 3A — TradeScreen + Shipwright | Production `TradeScreen::Run/Draw`, `Shipwright::Run`, formatter, StringTable, wrapping, file readers and relevant crew/commerce paths; real Russian catalogue fixtures; UTF-8 success and whole-chain legacy fallback. | `cmake --build build/linux --target formatter_package_3a_check && ctest --test-dir build/linux --output-on-failure -R '^game\.formatter_package_3a\.'` | 15 CTest scenarios. Headless compile-time boundaries isolate renderer, assets and engine services. Prize-ship panel (10 raw operations), separate `Your fleet is full` (1) and Shipwright refusal (1) remain unimplemented. Both residuals now have accepted read-only UTF-8 candidate audits; fleet-full uses the existing literal helper, while Shipwright needs a separate Headless=false helper target. See `docs/formatter-package-3-trade-fleet-full-audit.md`, `docs/formatter-package-3-shipwright-refusal-audit.md` and the Shipwright harness audit. |
+| Formatter Package 3B — TownMenu::VisitTown | Production `TownMenu::VisitTown` path; 12 town-card composition and 8 notification operations; deterministic UI boundaries and UTF-8/legacy fallback assertions. | `cmake --build build/linux --target townmenu_visit_utf8_check && ctest --test-dir build/linux --output-on-failure -R '^game\.formatter_package_3b\.visit_town\.'` | 15 CTest scenarios. Does not imply that other TownMenu functions are migrated: VisitMerchant (3) and DivideLoot (20) remain separate. |
+| IntroScene Package 4A | Six narrative captions through production shared caption/formatter helpers. | `ctest --test-dir build/linux --output-on-failure -R '^game\.formatter_package_4a\.intro_caption_formatter$'` | Does not compile the complete engine-heavy `IntroScene.cpp` translation unit or prove the full scene/rendering lifecycle. |
+
+### CI evidence for PRs #131–#133
+
+| PR | PR-level workflow | Post-merge workflow | Interpretation |
+|---|---|---|---|
+| #131 | [Run #622](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/51760791983) — success | #623 — cancelled | PR-level Python and Linux/native checks succeeded. |
+| #132 | [Run #617](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/51758890227) — success, Package build included | [Run #624](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/51763222533) — success, Package build skipped | The PR-level run is the one that exercised the Package build. |
+| #133 | [Run #625](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/51763720438) — success, Package build included | [Run #626](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/51764600008) — success, Package build and artifact upload skipped | The integrated main run passed tool tests, localization, Russian catalogue validation, Linux build and native CTest. Do not report skipped steps as passed. |
+
+The Package 3A and 3B groups each register 15 CTest scenarios. These tests improve production-path consumer coverage; they do not establish full visual parity or close every formatter-core compatibility gap. See `docs/formatter-compatibility-audit.md` for the remaining parity, `OnTextFormatted`, buffer-contract, literal-hashing and legacy-quirk gaps.
+
+
+## Accepted test design — Formatter Package 3C TownGossip (not implemented)
+
+**Audit status:** read-only analysis accepted at main baseline e5c2cc66c9fa67a8c6df719efb137b207a1d45a5. This section records a proposed test boundary; it does not claim that the target or CTest scenarios currently exist.
+
+Proposed native target: town_gossip_utf8_check. Proposed CTest namespace: game.formatter_package_3c.town_gossip.<case>.
+
+The base target compiles the production TownGossip.cpp and formatter / UTF-8 / text stack (String.cpp, Utf8.cpp, Utf8Text.cpp, Utf8FormatName.cpp, TextFormat.cpp, StringTable.cpp, IniFile.cpp, TextFile.cpp and TextWrap.cpp) against narrow engine-boundary stubs.
+
+The test harness may reproduce the caller buffer orchestration for DoShipBattle and the Tavern bartender path, but must not claim to compile the complete CityQueries.cpp or Tavern.cpp translation units unless a separate extended target actually does so. ShowMessageBox is outside the base target; its save / option-detection / restore behavior is a byte-level contract.
+
+Required scenarios include:
+- TG-01: real RU catalogue and source/translation parity, early return buffer invariants, and relevant global state effects.
+- TG-02: production FormatUtf8 resolution of the single benign reorder (306D04D1), plus D17701D0 as an order-preserving branch-B control. For D17701D0, FEMALE CITYNAME1 is the starting/observed city and MALE CITYNAME2 is the destination.
+- TG-03: goods, upgrade and daughter branches; SetText overwrite vs AppendText append; item/upgrade token mapping; price 1 vs greater-than-1; rand() evaluation-order preservation.
+- TG-04: caller composition, WordWrap ordering and message-buffer byte contract.
+- TG-05: indexed reordering, invalid index / wrong numeric-kind behavior, and static catalogue-contract validation.
+
+Important distinction for TG-05: production FormatUtf8 rejects malformed/out-of-range indices and wrong numeric kinds without publishing a new output value, but does not reject repeated valid placeholders or require every supplied argument to appear. The static Python source-contract test must detect duplicate/missing/out-of-range placeholder indices by comparing the translation multiset to the reconstructed source multiset. These are separate contracts.
+
+The audit found 87 catalogue keys: 86 preserve source placeholder order and exactly one benign reorder exists, 306D04D1. All 87 have matching placeholder multisets. The proposed source-contract test must compare multiset and ordered sequence separately.
