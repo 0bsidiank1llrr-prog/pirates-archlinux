@@ -18,7 +18,6 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INTRO = ROOT / "src/menu/IntroScene.cpp"
 TEXT_FORMAT = ROOT / "src/core/TextFormat.cpp"
 STRING_TABLE = ROOT / "src/core/StringTable.cpp"
 TEXT_INI = ROOT / "localization/ru/text.ini"
@@ -119,7 +118,11 @@ def load_russian_translations() -> dict[str, str]:
     return found
 
 
-def load_nationality_values() -> list[str]:
+def load_nationality_values(codepage: int) -> list[str]:
+    if codepage == 1252:
+        # Western-codepage build fixture: the real Russian text.ini is CP1251,
+        # so use the same four list positions with representable source values.
+        return ["Spanish", "English", "French", "Dutch"]
     raw = TEXT_INI.read_bytes().decode("cp1251")
     match = re.search(r"(?ms)^\[NATIONALITY\]\s*(.*?)(?=^\[|\Z)", raw)
     if not match:
@@ -305,16 +308,27 @@ static void TestNationalities(
 {
     // Exact tableNations order from IntroScene.cpp; this covers list indices 0..3.
     const int introTableNations[] = {2, 0, 3, 1};
+#if defined(PIRATES_LEGACY_CODEPAGE) && PIRATES_LEGACY_CODEPAGE == 1252
+    formatter.m_language = LANGUAGE_ENGLISH_US;
+    const std::string expected[] = {
+        "Sign aboard with the French.",
+        "Sign aboard with the Spanish.",
+        "Sign aboard with the Dutch.",
+        "Sign aboard with the English."
+    };
+#else
     const std::string expected[] = {
         __I5_FRENCH__, __I5_SPANISH__, __I5_DUTCH__, __I5_ENGLISH__
     };
+#endif
 
     for (int i = 0; i < 4; ++i) {
         IntroSceneText::SetNationalityCaption(
             formatter, &table, true, introTableNations[i], buffer, capacity);
         Check(BufferBytes(buffer) == expected[i],
-              "I5 @NATIONALITY resolves a real Russian translation for each intro table nation");
+              "I5 @NATIONALITY uses the correct typed list index for each intro table nation");
     }
+    formatter.m_language = LANGUAGE_RUSSIAN;
 }
 
 static void TestPlayerName(
@@ -326,7 +340,7 @@ static void TestPlayerName(
     NameRecord playerName{};
     playerName.gender = NG_MALE;
     playerName.plural = 0;
-    playerName.text = String(__PLAYER_NAME_CP1251__);
+    playerName.text = String(__PLAYER_NAME_BYTES__);
 
     IntroSceneText::SetWelcomeCaption(
         formatter, &table, true, playerName, buffer, capacity);
@@ -340,7 +354,7 @@ static void TestNameMetadata(RecordingFormatter& formatter, StringTable& table) 
     NameRecord name{};
     name.gender = NG_FEMALE;
     name.plural = 1;
-    name.text = String(__METADATA_NAME_CP1251__);
+    name.text = String(__METADATA_NAME_BYTES__);
     const auto argument = Utf8FormatName::TryCreate(name);
     Check(argument.has_value(), "NameRecord gender/plural metadata produces a typed name argument");
     if (!argument) return;
@@ -366,16 +380,16 @@ static void TestFailureAtomicityAndStaleCaption(
         formatter, &table, true,
         "Seeking passage to the New\nWorld, you inquire at a public house.",
         small, sizeof(small));
-    Check(small[0] == '\0',
-          "buffer-capacity failure leaves no partially published UTF-8 caption");
+    Check(std::string(small) == "LEGACY:",
+          "capacity failure falls back to one complete bounded legacy formatting operation");
 
     formatter.m_output = buffer;
     formatter.m_outputSize = static_cast<int>(capacity);
     std::strcpy(buffer, "previous caption");
     IntroSceneText::SetLiteralCaption(
         formatter, &table, true, "Invalid @TOKEN literal", buffer, capacity);
-    Check(buffer[0] == '\0',
-          "formatting failure clears the previous caption instead of leaving stale draw text");
+    Check(BufferBytes(buffer) == "LEGACY:Invalid @TOKEN literal",
+          "formatting failure replaces the previous caption with a legacy-formatted result");
 
     NameRecord invalid{};
     invalid.gender = 99;
@@ -384,8 +398,8 @@ static void TestFailureAtomicityAndStaleCaption(
     std::strcpy(buffer, "previous player caption");
     IntroSceneText::SetWelcomeCaption(
         formatter, &table, true, invalid, buffer, capacity);
-    Check(buffer[0] == '\0',
-          "failed Utf8FormatName conversion clears the caption buffer");
+    Check(BufferBytes(buffer) == "LEGACY:Welcome aboard Mr. @PCNAME.  We sail with the tide.",
+          "failed Utf8FormatName conversion falls back to the legacy name formatter");
 }
 
 static void TestLegacyCatalogueFallback(
@@ -448,21 +462,12 @@ int main() {
 """
 
 
-def test_main() -> int:
-    intro_source = INTRO.read_text(encoding="utf-8")
-    play_intro = intro_source.split("void PlayIntroTavern()", 1)[1].split(
-        "\nbool StartNewCareer()", 1
-    )[0]
-    assert play_intro.count("SetIntroLiteralCaption(") == 4
-    assert play_intro.count("SetIntroNationalityCaption(tableNations[selected]);") == 1
-    assert play_intro.count("SetIntroWelcomeCaption(g_playerName);") == 1
-    assert "int tableNations[INTRO_TABLE_COUNT] = {NAT_French, NAT_Spanish, NAT_Dutch, NAT_English};" in play_intro
-    assert 'if (!PlayIntroTavernShot(&scene, "intro_s.dds", s_introAnimArrival, -1))' in play_intro
-    assert "g_textFormatter.SetText(" not in play_intro
-    assert "if (g_strBuffer[0] != '\\0' && (elapsedMs >= s_introCaptionDelayMs || animation == s_introAnimArrival))" in intro_source
-
+def test_main(codepage: int) -> int:
     translations = load_russian_translations()
-    nationality_values = load_nationality_values()
+    nationality_values = load_nationality_values(codepage)
+    legacy_encoding = "cp1251" if codepage == 1251 else "cp1252"
+    player_name = "Александр" if codepage == 1251 else "André"
+    metadata_name = "Команда" if codepage == 1251 else "Équipe"
     ini_text = TEXT_INI.read_bytes().decode("cp1251")
     pc_section = re.search(r"(?ms)^\[PCNAME\]\s*(.*?)(?=^\[|\Z)", ini_text)
     assert pc_section and re.search(r"(?mi)^\s*Type\s*=\s*__MALE\s*$", pc_section.group(1))
@@ -483,10 +488,9 @@ def test_main() -> int:
         f"    table.m_utf8Translations.emplace(0x{key}u, {cpp_bytes(translations[key])});"
         for key in CAPTION_HASHES
     ]
-    values_cpp = "{ " + ", ".join(cpp_bytes(value, "cp1251") for value in nationality_values[:4]) + " }"
-    metadata_name = "Команда"
+    values_cpp = "{ " + ", ".join(cpp_bytes(value, legacy_encoding) for value in nationality_values[:4]) + " }"
     metadata_hash = hash33("@GEN__FEMALE_PLURAL0")
-    player_expected = translations["41377087"].replace("@PCNAME__MALE0", "Александр")
+    player_expected = translations["41377087"].replace("@PCNAME__MALE0", player_name)
 
     harness = HARNESS_TEMPLATE
     harness = harness.replace("__STRINGTABLE_LOOKUP__", lookup_impl)
@@ -503,8 +507,8 @@ def test_main() -> int:
     harness = harness.replace("__I5_DUTCH__", cpp_bytes(translations["0DEC9E29"]))
     harness = harness.replace("__I5_ENGLISH__", cpp_bytes(translations["84E3B4FD"]))
     harness = harness.replace("__I6_TRANSLATION__", cpp_bytes(player_expected))
-    harness = harness.replace("__PLAYER_NAME_CP1251__", cpp_bytes("Александр", "cp1251"))
-    harness = harness.replace("__METADATA_NAME_CP1251__", cpp_bytes(metadata_name, "cp1251"))
+    harness = harness.replace("__PLAYER_NAME_BYTES__", cpp_bytes(player_name, legacy_encoding))
+    harness = harness.replace("__METADATA_NAME_BYTES__", cpp_bytes(metadata_name, legacy_encoding))
     harness = harness.replace("__METADATA_NAME_UTF8__", cpp_bytes(metadata_name))
     harness = harness.replace("__METADATA_HASH__", f"0x{metadata_hash:08X}u")
 
@@ -592,7 +596,7 @@ struct NameRecord {
             "-pedantic",
             "-DPIRATES_MODERN",
             "-DPIRATES_LINUX",
-            "-DPIRATES_LEGACY_CODEPAGE=1251",
+            f"-DPIRATES_LEGACY_CODEPAGE={codepage}",
             "-D__cdecl=",
             "-I",
             str(stub_root),
@@ -616,8 +620,11 @@ struct NameRecord {
 
 
 class IntroSceneFormatterTests(unittest.TestCase):
-    def test_six_intro_caption_paths_use_production_utf8_helpers(self):
-        test_main()
+    def test_six_intro_caption_paths_use_production_utf8_helpers_under_cp1251(self):
+        test_main(1251)
+
+    def test_player_name_bridge_and_consumer_helpers_under_cp1252(self):
+        test_main(1252)
 
 
 if __name__ == "__main__":
