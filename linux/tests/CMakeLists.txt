@@ -76,3 +76,49 @@ add_test(NAME core.textformatter_utf8_tokens
   COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_textformatter_utf8_tokens.py)
 set_tests_properties(core.textformatter_utf8_tokens PROPERTIES
   LABELS "linux;unit" TIMEOUT 240)
+
+
+# Production-linked UTF-8 name lifecycle tests. Each case is a separate process,
+# so production globals and the static UTF-8 store start from a clean state.
+add_executable(utf8_name_lifecycle_check
+  utf8_name_lifecycle.cpp
+  utf8_name_lifecycle_support.cpp
+  utf8_name_lifecycle_stubs.cpp
+  ${ROOT}/src/core/String.cpp
+  ${ROOT}/src/core/Utf8.cpp
+  ${ROOT}/src/core/Utf8Text.cpp
+  ${ROOT}/src/core/Utf8NamesCodec.cpp
+  ${ROOT}/src/game/Utf8NamesStore.cpp
+  ${ROOT}/src/game/Utf8Names.cpp
+  ${ROOT}/src/game/P64XSaveExtension.cpp
+  ${ROOT}/src/game/GameState.cpp
+  ${ROOT}/src/game/NameTables.cpp
+  ${ROOT}/src/game/SaveGame.cpp
+  ${ROOT}/src/game/ShipSpawn.cpp)
+target_include_directories(utf8_name_lifecycle_check PRIVATE
+  ${ROOT}/src
+  ${CMAKE_BINARY_DIR}/generated
+  ${GAMEBRYO_INCLUDE_DIRS}
+  ${CMAKE_CURRENT_LIST_DIR}/../miles/include
+  ${CMAKE_CURRENT_LIST_DIR}/../bink/include)
+target_compile_definitions(utf8_name_lifecycle_check PRIVATE PIRATES_MODERN PIRATES_BUGFIX)
+target_compile_options(utf8_name_lifecycle_check PRIVATE
+  -ffunction-sections -fdata-sections -fno-rtti -fexceptions
+  -Wno-everything -Werror=non-pod-varargs)
+target_link_options(utf8_name_lifecycle_check PRIVATE -Wl,--gc-sections)
+target_link_libraries(utf8_name_lifecycle_check PRIVATE win_compat winshim SDL3::SDL3 pthread dl)
+
+foreach(case_name IN ITEMS
+    quick_start
+    signup_reconciliation
+    fleet_capture_remove
+    flagship_promotion
+    save_load_roundtrip
+    failed_save_preparation
+    failed_reset)
+  add_test(NAME game.utf8_name_lifecycle.${case_name}
+    COMMAND utf8_name_lifecycle_check ${case_name})
+  set_tests_properties(game.utf8_name_lifecycle.${case_name} PROPERTIES
+    LABELS "linux;unit;utf8;save"
+    TIMEOUT 60)
+endforeach()
