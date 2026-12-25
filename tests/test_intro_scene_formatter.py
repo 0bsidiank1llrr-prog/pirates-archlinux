@@ -380,8 +380,8 @@ static void TestFailureAtomicityAndStaleCaption(
         formatter, &table, true,
         "Seeking passage to the New\nWorld, you inquire at a public house.",
         small, sizeof(small));
-    Check(std::string(small) == "LEGACY:",
-          "capacity failure falls back to one complete bounded legacy formatting operation");
+    Check(small[0] == '\\0',
+          "capacity failure leaves no partially published caption and does not render stale text");
 
     formatter.m_output = buffer;
     formatter.m_outputSize = static_cast<int>(capacity);
