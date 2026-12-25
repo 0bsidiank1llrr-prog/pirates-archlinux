@@ -218,7 +218,15 @@ __CATALOGUE_ROWS__
 class RecordingFormatter : public TextFormatter {
 public:
     int hookCalls = 0;
-    void OnTextFormatted(String*) override { ++hookCalls; }
+    std::string hookSuffix;
+
+    void OnTextFormatted(String* text) override {
+        ++hookCalls;
+        if (!hookSuffix.empty() && text != nullptr) {
+            text->storage += hookSuffix;
+            text->m_chars = text->storage.c_str();
+        }
+    }
 };
 
 static void AddTokens(
@@ -350,6 +358,38 @@ static void TestPlayerName(
           "legacy OnTextFormatted hook runs for all six migrated operation families");
 }
 
+static void TestPostFormatHookMutationAndCapacity(
+    RecordingFormatter& formatter,
+    StringTable& table,
+    char* buffer,
+    std::size_t capacity)
+{
+    const int oldHookCalls = formatter.hookCalls;
+    formatter.m_language = LANGUAGE_ENGLISH_US;
+    formatter.hookSuffix = "!";
+
+    IntroSceneText::SetLiteralCaption(
+        formatter, &table, true, "Ahoy", buffer, capacity);
+    Check(BufferBytes(buffer) == "Ahoy!",
+          "post-format hook mutations are published in the UTF-8 caption");
+
+    char small[8] = "stale";
+    formatter.m_output = small;
+    formatter.m_outputSize = sizeof(small);
+    formatter.hookSuffix = "12345678";
+    IntroSceneText::SetLiteralCaption(
+        formatter, &table, true, "Hi", small, sizeof(small));
+    Check(small[0] == '\0',
+          "post-format hook expansion beyond capacity leaves no partial or stale caption");
+
+    formatter.hookSuffix.clear();
+    formatter.m_output = buffer;
+    formatter.m_outputSize = static_cast<int>(capacity);
+    formatter.m_language = LANGUAGE_RUSSIAN;
+    Check(formatter.hookCalls == oldHookCalls + 2,
+          "post-format hook is invoked exactly once for each UTF-8 caption");
+}
+
 static void TestNameMetadata(RecordingFormatter& formatter, StringTable& table) {
     NameRecord name{};
     name.gender = NG_FEMALE;
@@ -453,6 +493,7 @@ int main() {
     TestFourLiteralCaptions(formatter, table, buffer, sizeof(buffer));
     TestNationalities(formatter, table, buffer, sizeof(buffer));
     TestPlayerName(formatter, table, buffer, sizeof(buffer));
+    TestPostFormatHookMutationAndCapacity(formatter, table, buffer, sizeof(buffer));
     TestNameMetadata(formatter, table);
     TestFailureAtomicityAndStaleCaption(formatter, table, buffer, sizeof(buffer));
     TestLegacyCatalogueFallback(formatter, table, buffer, sizeof(buffer));
