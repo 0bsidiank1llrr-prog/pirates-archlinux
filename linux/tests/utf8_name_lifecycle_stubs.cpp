@@ -1,8 +1,14 @@
 #include "utf8_name_lifecycle_support.h"
 
-#if defined(PIRATES_TOWNMENU_REAL_FORMATTER)
+#if defined(PIRATES_TOWNMENU_REAL_FORMATTER) || defined(PIRATES_FORMATTER_PACKAGE_3A_TEST)
 #include <fstream>
+#endif
+#if defined(PIRATES_TOWNMENU_REAL_FORMATTER)
 #include <iterator>
+#include <string>
+#endif
+#ifdef PIRATES_FORMATTER_PACKAGE_3A_TEST
+#include "formatter_package_3a_test_support.h"
 #endif
 
 using namespace LifecycleTest;
@@ -13,7 +19,7 @@ NameRecord g_playerName, g_sTmpShipName;
 NameRecord g_topPirateNames[TOP_PIRATE_COUNT], g_evilNames[3], g_criminalNames[5];
 NameRecord g_shipNames[960], g_playerShipNames[FLEET_SIZE], g_cityNames[CITY_COUNT];
 NameRecord g_locationNames[7 * 20], g_nationalPirateNames[16][4];
-#ifndef PIRATES_TOWNMENU_REAL_FORMATTER
+#if !defined(PIRATES_FORMATTER_PACKAGE_3A_TEST) && !defined(PIRATES_TOWNMENU_REAL_FORMATTER)
 PiratesTextFormatter g_textFormatter;
 #endif
 Ship g_ships[SHIP_COUNT];
@@ -64,6 +70,7 @@ int g_bOutputRemarks;
 unsigned __int64 g_remarkLevels;
 const char* g_mainRemarkGroup = "MAIN";
 
+#ifndef PIRATES_FORMATTER_PACKAGE_3A_TEST
 // In-memory file boundary; real SaveGame and P64X code drive this stream.
 int FileStream::OpenWide(const wchar_t*, eFileMode, eFileFlags, int) { return FR_OpenFailed; }
 int FileStream::Open(const char* path, eFileMode mode, eFileFlags, int) {
@@ -113,10 +120,25 @@ DWORD FileStream::Write(const void* source, DWORD count) {
     return count;
 }
 
-// Asset/text streams are external byte-source boundaries; the Modern Russian reader uses the fixture callback.
-int AssetStream::OpenWide(const wchar_t*, eFileMode, eFileFlags, int) { return FR_OpenFailed; }
-int AssetStream::Open(const char* path, eFileMode mode, eFileFlags, int) {
-#if defined(PIRATES_TOWNMENU_REAL_FORMATTER) && defined(PIRATES_TEST_SOURCE_DIR)
+#endif  // !PIRATES_FORMATTER_PACKAGE_3A_TEST
+
+// Package 3A uses the production FileStream to read real localization files.
+// The TownMenu formatter target reads those assets from its explicit test source tree.
+int AssetStream::OpenWide(const wchar_t* path, eFileMode mode, eFileFlags flags, int bufferSize) {
+#ifdef PIRATES_FORMATTER_PACKAGE_3A_TEST
+    return FileStream::OpenWide(path, mode, flags, bufferSize);
+#else
+    (void)path;
+    (void)mode;
+    (void)flags;
+    (void)bufferSize;
+    return FR_OpenFailed;
+#endif
+}
+int AssetStream::Open(const char* path, eFileMode mode, eFileFlags flags, int bufferSize) {
+#ifdef PIRATES_FORMATTER_PACKAGE_3A_TEST
+    return FileStream::Open(path, mode, flags, bufferSize);
+#elif defined(PIRATES_TOWNMENU_REAL_FORMATTER) && defined(PIRATES_TEST_SOURCE_DIR)
     if (path == nullptr) return FR_OpenFailed;
     const std::string fullPath = std::string(PIRATES_TEST_SOURCE_DIR) + "/" + path;
     std::ifstream input(fullPath, std::ios::binary);
@@ -133,6 +155,8 @@ int AssetStream::Open(const char* path, eFileMode mode, eFileFlags, int) {
 #else
     (void)path;
     (void)mode;
+    (void)flags;
+    (void)bufferSize;
     return FR_OpenFailed;
 #endif
 }
@@ -141,7 +165,7 @@ DWORD AssetStream::GetLength() { return m_length; }
 bool AssetStream::IsOpen() { return FileStream::IsOpen(); }
 DWORD AssetStream::Seek(LONG d, DWORD m) { return FileStream::Seek(d, m); }
 DWORD AssetStream::Read(void* p, DWORD n) { return FileStream::Read(p, n); }
-#ifndef PIRATES_TOWNMENU_REAL_FORMATTER
+#if !defined(PIRATES_FORMATTER_PACKAGE_3A_TEST) && !defined(PIRATES_TOWNMENU_REAL_FORMATTER)
 TextFileStream::~TextFileStream() {}
 int TextFileStream::Close() { return AssetStream::Close(); }
 DWORD TextFileStream::GetLength() { return 0; }
@@ -160,7 +184,8 @@ bool TextFileStream::ReadCharNarrow(char*) { return false; }
 bool TextFileStream::ReadChar(char*) { return false; }
 bool TextFileStream::ReadWideChar(wchar_t*) { return false; }
 void TextFileStream::UnreadChar(char) {}
-#endif  // PIRATES_TOWNMENU_REAL_FORMATTER
+
+#endif  // !PIRATES_FORMATTER_PACKAGE_3A_TEST
 
 // The asset reader's disk/archive boundary; production UTF-8 validation and table parsing remain active.
 bool ReadUtf8TextAssetWithDiagnostics(const char* path, Utf8Text& output, const char** failureStage) {
@@ -175,9 +200,8 @@ bool ReadUtf8TextAsset(const char* path, Utf8Text& output) {
     return ReadUtf8TextAssetWithDiagnostics(path, output, nullptr);
 }
 
-#ifndef PIRATES_TOWNMENU_REAL_FORMATTER
-// The existing lifecycle test keeps its formatter UI stubs. The VisitTown
-// harness defines PIRATES_TOWNMENU_REAL_FORMATTER and links TextFormat.cpp.
+// Only formatter/UI presentation is stubbed. Lifecycle wrappers and game/save code are production-linked.
+#if !defined(PIRATES_FORMATTER_PACKAGE_3A_TEST) && !defined(PIRATES_TOWNMENU_REAL_FORMATTER)
 TextFormatter::TextFormatter() {
     m_language = LANGUAGE_ENGLISH_US;
     m_stringTable = nullptr;
@@ -228,23 +252,31 @@ char* TextFormatter::AppendTextArgs(const char* format, ...) {
     }
     return g_strBuffer;
 }
-#endif  // PIRATES_TOWNMENU_REAL_FORMATTER
-
-#ifndef PIRATES_TOWNMENU_REAL_FORMATTER
 void ParseNameRecord(const String* line, NameRecord* name) {
     if (line && name) name->text = line->m_chars;
 }
-#endif
+#endif  // !PIRATES_FORMATTER_PACKAGE_3A_TEST
 
 // Non-name UI/world queries are stub boundaries for the production save calls.
-bool DoesPathExist(const char*) { return fileExists; }
+// Package 3A links FileStream.cpp for its real loose-file localization readers,
+// which already provides these two filesystem functions.
+#ifndef PIRATES_FORMATTER_PACKAGE_3A_TEST
+bool DoesPathExist(const char* path) { return fileExists; }
 String GetUserGameDirectory() { return String(); }
+#endif
 int GetClosestCity(int, int, int, int, int) { return 0; }
 void ResetInputLogTime(double) {}
 void ShowTransientPopupMessage() {}
 int ShowMessageBox(int, int, const char*, unsigned int, unsigned int, MessageBoxSceneFn,
-                   MessageBoxFrameFn, int, bool, bool) { return 0; }
-#ifndef PIRATES_TOWNMENU_REAL_WORDWRAP
+                   MessageBoxFrameFn, int, bool, bool) {
+#ifdef PIRATES_FORMATTER_PACKAGE_3A_TEST
+    ++g_package3ATestMessageBoxCount;
+    return 1;
+#else
+    return 0;
+#endif
+}
+#if !defined(PIRATES_FORMATTER_PACKAGE_3A_TEST) && !defined(PIRATES_TOWNMENU_REAL_WORDWRAP)
 int WordWrap(int, int) { return 0; }
 #endif
 void InitializeMinDistFromCoastMap() {}
