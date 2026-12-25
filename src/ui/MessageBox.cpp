@@ -7,6 +7,7 @@
 #include "audio/GameAudio.h"
 #include "core/String.h"
 #include "core/TextFormat.h"
+#include "core/Utf8FormatBuffer.h"
 #include "core/TextWrap.h"
 #ifdef PIRATES_MODERN
 #include <string_view>
@@ -37,6 +38,8 @@
 #include "ui/PadGlyphs.h"
 #include "ui/PadLegend.h"
 #endif
+
+
 
 // Lines of a box's text.
 static const int s_messageBoxMaxLines = 64;
@@ -463,7 +466,9 @@ void DrawContinueButton(int y, bool noHover, int x, int regionId)
         ->SetAnimationTime(g_continueButtonAnimation, g_continueButtonAnimationMs);
     if (g_continueButtonAnimation == s_continueHoverAnimation) {
         memmove(g_savedStrBuffer, g_strBuffer, sizeof(g_strBuffer));
-        g_textFormatter.SetText("Continue");
+        if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "Continue", g_strBuffer, sizeof(g_strBuffer))) {
+            g_textFormatter.SetText("Continue");
+        }
         g_hudTextSize = s_continueTipTextSize;
         int width = (int)MeasureTextScaled(NULL, g_strBuffer);
         int height = (int)GetHudTextHeight(NULL, g_strBuffer);

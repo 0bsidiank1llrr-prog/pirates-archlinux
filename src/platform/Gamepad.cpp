@@ -8,6 +8,7 @@
 
 #include "core/Remarks.h"
 #include "core/TextFormat.h"
+#include "core/Utf8FormatBuffer.h"
 #include "game/GameGlobals.h"
 #include "input/Input.h"
 #include "platform/MovieAndGamepad.h"
@@ -33,6 +34,8 @@
 #include "platform/WinMain.h"
 #include "ui/MessageBox.h"
 #endif
+
+
 
 enum {
     GAMEPAD_PORT_COUNT = 4,
@@ -819,12 +822,24 @@ static void ShowGamepadReconnectScreen(DWORD* connectedPorts) {
                     DrawHudModel(flag, (int)(flag->m_width * 0.5f + (player1X - s_reconnectPlayer1X)),
                                  (int)(flag->m_height * 0.5f + s_reconnectFlagOffsetY), s_reconnectModelScale, 0.0f);
                 }
+#ifdef PIRATES_MODERN
+                if (!TryFormatUtf8TokensToBuffer(
+                        g_textFormatter, LANGUAGE_RUSSIAN,
+                        "Player 1,\nPlease reconnect the\ncontroller to port @NUM.",
+                        {Utf8FormatArgument::Number(g_playerGamepadPorts[0])}, g_strBuffer, sizeof(g_strBuffer))) {
+                    g_textFormatter.SetText("Player 1,\nPlease reconnect the\ncontroller to port @NUM.",
+                                            g_playerGamepadPorts[0]);
+                }
+#else
                 g_textFormatter.SetText("Player 1,\nPlease reconnect the\ncontroller to port @NUM.",
                                         g_playerGamepadPorts[0]);
+#endif
                 DrawHudText(NULL, g_strBuffer, player1X, s_reconnectTextY, s_reconnectTextSize,
                             s_reconnectWarningColour, HUD_ALIGN_CENTRED, -1, 0);
             } else {
-                g_textFormatter.SetText("Player 1,\nPress Start to continue");
+                if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "Player 1,\nPress Start to continue", g_strBuffer, sizeof(g_strBuffer))) {
+                    g_textFormatter.SetText("Player 1,\nPress Start to continue");
+                }
                 DrawHudText(NULL, g_strBuffer, player1X, s_reconnectStartTextY, s_reconnectTextSize,
                             s_reconnectTextColour, HUD_ALIGN_CENTRED, -1, 0);
                 UpdateGamepadChannels();
@@ -843,16 +858,38 @@ static void ShowGamepadReconnectScreen(DWORD* connectedPorts) {
                 }
 #ifdef PIRATES_BUGFIX
                 // The original shows player 1's port in player 2's message.
+#ifdef PIRATES_MODERN
+                if (!TryFormatUtf8TokensToBuffer(
+                        g_textFormatter, LANGUAGE_RUSSIAN,
+                        "Player 2,\nPlease reconnect the\ncontroller to port @NUM.",
+                        {Utf8FormatArgument::Number(g_playerGamepadPorts[1])}, g_strBuffer, sizeof(g_strBuffer))) {
+                    g_textFormatter.SetText("Player 2,\nPlease reconnect the\ncontroller to port @NUM.",
+                                            g_playerGamepadPorts[1]);
+                }
+#else
                 g_textFormatter.SetText("Player 2,\nPlease reconnect the\ncontroller to port @NUM.",
                                         g_playerGamepadPorts[1]);
+#endif
+#else
+#ifdef PIRATES_MODERN
+                if (!TryFormatUtf8TokensToBuffer(
+                        g_textFormatter, LANGUAGE_RUSSIAN,
+                        "Player 2,\nPlease reconnect the\ncontroller to port @NUM.",
+                        {Utf8FormatArgument::Number(g_playerGamepadPorts[0])}, g_strBuffer, sizeof(g_strBuffer))) {
+                    g_textFormatter.SetText("Player 2,\nPlease reconnect the\ncontroller to port @NUM.",
+                                            g_playerGamepadPorts[0]);
+                }
 #else
                 g_textFormatter.SetText("Player 2,\nPlease reconnect the\ncontroller to port @NUM.",
                                         g_playerGamepadPorts[0]);
 #endif
+#endif
                 DrawHudText(NULL, g_strBuffer, s_reconnectPlayer2X, s_reconnectTextY, s_reconnectTextSize,
                             s_reconnectWarningColour, HUD_ALIGN_CENTRED, -1, 0);
             } else {
-                g_textFormatter.SetText("Player 2,\nPress Start to continue");
+                if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "Player 2,\nPress Start to continue", g_strBuffer, sizeof(g_strBuffer))) {
+                    g_textFormatter.SetText("Player 2,\nPress Start to continue");
+                }
                 DrawHudText(NULL, g_strBuffer, s_reconnectPlayer2X, s_reconnectStartTextY, s_reconnectTextSize,
                             s_reconnectTextColour, HUD_ALIGN_CENTRED, -1, 0);
                 UpdateGamepadChannels();
@@ -1092,8 +1129,11 @@ void RunGamepadDisconnectPause() {
     if (pauseMenuOpen) {
         SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
     }
-    g_textFormatter.SetText("The controller has been disconnected.\n\nReconnect it and press <A> to carry on with the "
-                            "controller, or press Enter to carry on with the keyboard and mouse.\n");
+    const char* disconnectText = "The controller has been disconnected.\n\nReconnect it and press <A> to carry on with the "
+                                  "controller, or press Enter to carry on with the keyboard and mouse.\n";
+    if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, disconnectText, g_strBuffer, sizeof(g_strBuffer))) {
+        g_textFormatter.SetText(disconnectText);
+    }
     WordWrap(48, 0);
     g_hudTextSize = 100;
     g_clickRegionCount = 0;

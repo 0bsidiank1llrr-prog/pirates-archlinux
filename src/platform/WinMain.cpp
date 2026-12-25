@@ -16,6 +16,7 @@
 #include "core/Remarks.h"
 #include "core/String.h"
 #include "core/TextFormat.h"
+#include "core/Utf8FormatBuffer.h"
 #include "dance/Dance.h"
 #include "duel/Duel.h"
 #include "game/Challenge.h"
@@ -51,6 +52,8 @@
 #if defined(PIRATES_LINUX) || defined(PIRATES_MACOS)
 #include "platform/SdlHost.h"
 #endif
+
+
 
 PiratesApp g_app;
 char g_windowTitle[] = "Sid Meier's ~ Pirates!";
@@ -1196,9 +1199,17 @@ bool InitEngine(HWND hWnd, int width, int height, bool fullscreen, bool lockable
         GetDirectXVersion(&directXVersion);
         if (directXVersion < DIRECTX_VERSION_9_0C) {
 #if defined(PIRATES_LINUX) || defined(PIRATES_MACOS)
+#if defined(PIRATES_MODERN)
+            if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, 
+                    "Pirates! requires DirectX 9.0c.  Please Install and try again.", g_strBuffer, sizeof(g_strBuffer))) {
+                g_textFormatter.SetText("Pirates! requires DirectX 9.0c.  Please Install and try again.");
+            }
+            SdlMessageBox(g_strBuffer, NULL, MB_OK);
+#else
             SdlMessageBox(
                         g_textFormatter.SetText("Pirates! requires DirectX 9.0c.  Please Install and try again."), NULL,
                         MB_OK);
+#endif
 #else
             MessageBoxA(g_app.m_hWnd,
                         g_textFormatter.SetText("Pirates! requires DirectX 9.0c.  Please Install and try again."), NULL,
@@ -1214,7 +1225,9 @@ bool InitEngine(HWND hWnd, int width, int height, bool fullscreen, bool lockable
         {
             String caption;
             String text;
-            g_textFormatter.SetText("Initialization Error");
+            if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "Initialization Error", g_strBuffer, sizeof(g_strBuffer))) {
+                g_textFormatter.SetText("Initialization Error");
+            }
             caption = g_strBuffer;
 #ifdef PIRATES_MODERN
             // Direct3D 9 is DXVK (d3d9x64.dll beside the exe), which needs Vulkan; there is no fallback to Windows' own.

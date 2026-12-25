@@ -23,6 +23,7 @@
 #include "core/FileStream.h"
 #include "core/String.h"
 #include "core/TextFormat.h"
+#include "core/Utf8FormatBuffer.h"
 #include "game/GameState.h"
 #include "game/SaveGame.h"
 #include "platform/WinMain.h"
@@ -36,6 +37,8 @@
 #include "render/Sky.h"
 #include "render/Widescreen.h"
 #include "ui/PadGlyphs.h"
+
+
 
 // ---- World and screen
 
@@ -292,7 +295,9 @@ void DrawHudText(FFont* font, const char* text, int x, int y, int size, unsigned
 }
 
 void DrawPausedText(unsigned int colour) {
-    g_textFormatter.SetText("Paused");
+    if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "Paused", g_strBuffer, sizeof(g_strBuffer))) {
+        g_textFormatter.SetText("Paused");
+    }
     DrawHudText(NULL, g_strBuffer, g_hudWidth / 2, g_hudHeight / 2 - 12, g_hudTextSize, colour,
                 HUD_ALIGN_CENTRED, -1, 0);
 }

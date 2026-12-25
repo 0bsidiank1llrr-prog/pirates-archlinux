@@ -12,6 +12,7 @@
 #include "core/AssetIndex.h"
 #include "core/String.h"
 #include "core/TextFormat.h"
+#include "core/Utf8FormatBuffer.h"
 #include "dance/Dance.h"
 #include "duel/DuelSetup.h"
 #include "game/GameGlobals.h"
@@ -40,6 +41,8 @@
 #if defined(PIRATES_LINUX) || defined(PIRATES_MACOS)
 #include "platform/SdlHost.h"
 #endif
+
+
 
 enum {
     MAIN_MENU_CHOICE_COUNT = 16,  // choices past the table are ignored
@@ -93,7 +96,9 @@ void SetNavCursor()
 
 void DrawMainMenuTitle()
 {
-    g_textFormatter.SetText("Main Menu");
+    if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "Main Menu", g_strBuffer, sizeof(g_strBuffer))) {
+        g_textFormatter.SetText("Main Menu");
+    }
     g_hudTextSize = MENU_TEXT_SIZE;
     DrawHudText(g_fonts[MENU_FONT_TITLE], g_strBuffer, g_hudWidth / 2, MENU_TITLE_Y, MENU_TEXT_SIZE, 0xffffffff,
                 HUD_ALIGN_CENTRED, -1, 0);
@@ -141,8 +146,11 @@ void RunMainMenu()
         int choice;
         if (g_commandLineSaveFile.Length() == 0) {
             LoadMenuFonts();
-            g_textFormatter.SetText("\n Play Sid Meier's Pirates!\n Load A Game\n Change Your System Options\n Visit The "
-                              "Firaxis Website\n Visit The Hall Of Champions\n View Credits\n Quit\n");
+            if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "\n Play Sid Meier's Pirates!\n Load A Game\n Change Your System Options\n Visit The "
+                                                   "Firaxis Website\n Visit The Hall Of Champions\n View Credits\n Quit\n", g_strBuffer, sizeof(g_strBuffer))) {
+                g_textFormatter.SetText("\n Play Sid Meier's Pirates!\n Load A Game\n Change Your System Options\n Visit The "
+                                       "Firaxis Website\n Visit The Hall Of Champions\n View Credits\n Quit\n");
+            }
             int width = (int)MeasureTextScaled(NULL, g_strBuffer);
             g_bNoCopyrightNotice = false;
             choice = ShowMessageBox(g_hudWidth / 2 - width / 2, MENU_Y, "pauseMenuBG.dds", 0, g_msInMenu,
@@ -198,7 +206,9 @@ void RunMainMenu()
                 if (Dance(DANCE_TEST_BEAUTY, FALSE, 0) == -1) {
                     break;
                 }
-                g_textFormatter.SetText("Another dance?\n Sure.\n No, thanks.\n");
+                if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "Another dance?\n Sure.\n No, thanks.\n", g_strBuffer, sizeof(g_strBuffer))) {
+                    g_textFormatter.SetText("Another dance?\n Sure.\n No, thanks.\n");
+                }
             } while (ShowMessageBox(g_hudWidth / 2 + 28, g_hudHeight / 3, "daughter.pcx", 0,
                                     MESSAGE_BOX_NO_TIMEOUT, NULL, NULL, -1, false, false) == 0);
             break;
@@ -240,7 +250,9 @@ void RunMainMenu()
             break;
         case MMA_Quit:
             QueueStopSound2D(&g_menuMusicSound, S2D_Generic_MenuAmb, -1.0f);
-            g_textFormatter.SetText("Are you sure you want to quit?\n Yes \n No\n");
+            if (!TryFormatUtf8LiteralToBuffer(g_textFormatter, LANGUAGE_RUSSIAN, "Are you sure you want to quit?\n Yes \n No\n", g_strBuffer, sizeof(g_strBuffer))) {
+                g_textFormatter.SetText("Are you sure you want to quit?\n Yes \n No\n");
+            }
             if (ShowMessageBox(g_hudWidth / 4 + 16, g_hudHeight / 4 | 1, "pauseMenuBG.dds", 0,
                                MESSAGE_BOX_NO_TIMEOUT, NULL, NULL, -1, false, false) == 0) {
                 return;
