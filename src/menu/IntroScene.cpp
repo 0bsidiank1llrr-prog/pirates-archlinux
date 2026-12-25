@@ -397,9 +397,9 @@ struct IntroTable {
     int height;
 };
 
-// Keep legacy STR catalogues on TextFormatter::SetText. When the Modern UTF-8
-// route is selected, failures clear g_strBuffer so a previous caption is never
-// measured or drawn in place of the requested text.
+// Keep legacy STR catalogues on TextFormatter::SetText. A failed Modern UTF-8
+// attempt clears g_strBuffer before retrying the complete caption through SetText,
+// so a previous caption is never measured or drawn in place of the requested text.
 #ifdef PIRATES_MODERN
 static bool IntroHasUtf8Catalogue()
 {
