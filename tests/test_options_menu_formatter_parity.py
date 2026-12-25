@@ -1031,7 +1031,7 @@ class OptionsMenuFormatterParityTests(unittest.TestCase):
         text_wrap_source = (ROOT / "src/core/TextWrap.cpp").read_text(encoding="utf-8")
         winmain_source = (ROOT / "src/platform/WinMain.cpp").read_text(encoding="utf-8")
         gameplay_fix_labels = re.findall(
-            r'^\s*\{FIX_[A-Za-z0-9_]+,\s*"[^"]+",\s*"([^"]+)"\},\s*
+            r"^\s*\{FIX_[A-Za-z0-9_]+,\s*\"[^\"]+\",\s*\"([^\"]+)\"\},\s*$",
         formatter_source = (ROOT / "src/core/TextFormat.cpp").read_text(encoding="utf-8")
         table_source = (ROOT / "src/core/StringTable.cpp").read_text(encoding="utf-8")
         globals_cpp = (ROOT / "src/game/GameGlobals.cpp").read_text(encoding="utf-8")
