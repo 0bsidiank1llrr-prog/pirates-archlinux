@@ -380,7 +380,7 @@ static void TestFailureAtomicityAndStaleCaption(
         formatter, &table, true,
         "Seeking passage to the New\nWorld, you inquire at a public house.",
         small, sizeof(small));
-    Check(small[0] == '\\0',
+    Check(small[0] == '\0',
           "capacity failure leaves no partially published caption and does not render stale text");
 
     formatter.m_output = buffer;
