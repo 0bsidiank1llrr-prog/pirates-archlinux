@@ -432,13 +432,10 @@
   <ItemGroup Condition="'$(PiratesMatching)'=='true'">
     <ClCompile Include="src\platform\EvalTimelock.cpp" />
   </ItemGroup>
-  <!-- Modern only: UTF-8 helper translation units and the separate CPU gate (src/cpu_gate.cpp is not in unity). -->
+  <!-- Modern only: the entry point that checks the CPU. No /arch:AVX2, not in a unity file (src/cpu_gate.cpp). -->
   <ItemGroup Condition="'$(PiratesMatching)'!='true'">
     <ClCompile Include="src\core\Utf8.cpp" />
     <ClCompile Include="src\core\Utf8Text.cpp" />
-    <ClCompile Include="src\core\Utf8FormatName.cpp">
-      <PreprocessorDefinitions>PIRATES_LEGACY_CODEPAGE=$(PiratesLegacyCodePage);%(PreprocessorDefinitions)</PreprocessorDefinitions>
-    </ClCompile>
     <ClCompile Include="src\core\Utf8TextFile.cpp" />
     <ClCompile Include="src\platform\MovieSubtitleText.cpp" />
     <ClCompile Include="src\core\Utf8NamesCodec.cpp" />
