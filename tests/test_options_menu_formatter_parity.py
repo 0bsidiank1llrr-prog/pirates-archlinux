@@ -879,7 +879,7 @@ static void TestRussianGameplayFixListUtf8Chain() {
     const std::string combined(g_strBuffer);
     Check(Utf8::IsValid(combined),
           "Russian heading plus real GetFixLabel values stays valid UTF-8 after strcat");
-    const std::size_t tailStart = combined.find("\\n ");
+    const std::size_t tailStart = combined.find("\n ");
     Check(tailStart != std::string::npos,
           "the Russian heading is followed by the message-box option tail");
     const std::string optionTail = combined.substr(tailStart);
