@@ -8,6 +8,11 @@
 #include "core/String.h"
 #include "core/TextFormat.h"
 #include "core/TextWrap.h"
+#ifdef PIRATES_MODERN
+#include <string_view>
+#include "core/TextInput.h"
+#include "core/Utf8.h"
+#endif
 #include "game/GameGlobals.h"
 #include "game/ShipSpawn.h"
 #include "input/Input.h"
@@ -45,6 +50,64 @@ static const int s_messageBoxMargin = 16;    // the frame around the text
 static const int s_messageBoxPadding = 37;   // added to the text's width and height for the box
 static const int s_optionIndent = 16;
 static const int s_firstOptionGap = 5;       // above the options when text comes before them
+
+#ifdef PIRATES_MODERN
+// Match the case-insensitive first-letter shortcut against a Unicode option label.
+static char32_t FoldMessageBoxOptionCodePoint(char32_t codePoint)
+{
+    if (codePoint >= 'A' && codePoint <= 'Z') {
+        return codePoint + ('a' - 'A');
+    }
+    if ((codePoint >= 0x00c0 && codePoint <= 0x00d6) ||
+        (codePoint >= 0x00d8 && codePoint <= 0x00de)) {
+        return codePoint + 0x20;
+    }
+    if (codePoint == 0x0178) {
+        return 0x00ff;
+    }
+    if (codePoint >= 0x0400 && codePoint <= 0x040f) {
+        return codePoint + 0x50;
+    }
+    if (codePoint >= 0x0410 && codePoint <= 0x042f) {
+        return codePoint + 0x20;
+    }
+    return codePoint;
+}
+#endif
+
+static bool IsMessageBoxOptionKey(int key)
+{
+#ifdef PIRATES_MODERN
+    if (TextInput::IsEncodedKey(key)) {
+        return true;
+    }
+#endif
+    return key > 0 && key < INPUT_KEY_VIRTUAL;
+}
+
+static bool MessageBoxOptionStartsWithKey(const char* optionText, int key)
+{
+#ifdef PIRATES_MODERN
+    const char32_t typedCodePoint = TextInput::CodePoint(key);
+    if (typedCodePoint != 0) {
+        if (optionText == NULL) {
+            return false;
+        }
+        char32_t firstCodePoint = 0;
+        std::size_t nextByteOffset = 0;
+        if (Utf8::DecodeNext(std::string_view(optionText), 0, firstCodePoint, nextByteOffset) !=
+            Utf8::DecodeStatus::Success) {
+            return false;
+        }
+        return FoldMessageBoxOptionCodePoint(firstCodePoint) ==
+               FoldMessageBoxOptionCodePoint(typedCodePoint);
+    }
+#endif
+    // Keep the byte-wise legacy path for Matching builds and legacy byte input.
+    const char letter = static_cast<char>(key);
+    return _strnicmp(optionText, &letter, 1) == 0;
+}
+
 static const unsigned int s_copyrightColour = 0xffffff80;
 static const int s_copyrightTextSize = 50;
 // The main menu's notice and version, raised over the pad's legend bar while it shows (HUD units).
@@ -805,15 +868,14 @@ int ShowMessageBox(int x, int y, const char* image, unsigned int disabledOptions
             }
             goto keysDone;
         default:
-            if (optionCount != 0 && key > 0 && key < INPUT_KEY_VIRTUAL) {
+            if (optionCount != 0 && IsMessageBoxOptionKey(key)) {
                 // The next enabled option after the highlighted one that starts with the key's letter.
-                char letter = (char)key;
                 int option = highlighted < 0 || highlighted >= optionCount ? optionCount - 1 : highlighted;
                 for (int tries = 0; tries < optionCount; tries++) {
                     option++;
                     int candidate = option % optionCount;
-                    if (!(disabledOptions & 1 << candidate)
-                        && _strnicmp(lines[candidate + firstOption] + 1, &letter, 1) == 0) {
+                    if (!(disabledOptions & 1 << candidate) &&
+                        MessageBoxOptionStartsWithKey(lines[candidate + firstOption] + 1, key)) {
                         if (highlighted != candidate) {
                             PlayHighlightSound();
                             highlighted = candidate;

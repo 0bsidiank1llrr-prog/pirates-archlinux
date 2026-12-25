@@ -19,6 +19,10 @@
 #include "core/Angles.h"
 #include "core/String.h"
 #include "core/TextFormat.h"
+#ifdef PIRATES_MODERN
+#include "core/StringTable.h"
+#include "core/Utf8FormatBuffer.h"
+#endif
 #include "core/TextWrap.h"
 #include "game/Challenge.h"
 #include "game/GameGlobals.h"
@@ -432,255 +436,391 @@ int BuildModeList(DisplayMode** table)
 }
 #endif
 
+
+#ifdef PIRATES_MODERN
+// The additive UTF-8 API can read TSV catalogues, not the original STBL/.STR files.
+// Preserve the legacy lookup path whenever a non-US language still uses that format.
+static bool CanUseOptionUtf8Formatter()
+{
+    // FormatUtf8 adapters publish directly to the game's output buffer, so they
+    // are valid only when SetText would publish to that same complete buffer.
+    if (g_textFormatter.m_output != g_strBuffer ||
+        g_textFormatter.m_outputSize != static_cast<int>(sizeof(g_strBuffer))) {
+        return false;
+    }
+
+    // TextFormatter::TextTranslates uses g_pStringTable. Require both pointers to
+    // agree before FormatUtf8 uses m_stringTable, matching the legacy lookup rule.
+    if (g_textFormatter.m_language == LANGUAGE_ENGLISH_US) {
+        return true;
+    }
+    if (g_textFormatter.m_stringTable == NULL && g_pStringTable == NULL) {
+        return true;
+    }
+    return g_textFormatter.m_stringTable != NULL &&
+           g_textFormatter.m_stringTable == g_pStringTable &&
+           g_textFormatter.m_stringTable->IsUtf8Catalogue();
+}
+
+// Match FormatV's post-format contract: OnTextFormatted runs for every result,
+// not only ASCII text. String is byte-preserving, so the hook sees the exact
+// UTF-8 bytes; validate its result before any UTF-8 buffer publication.
+static bool PrepareOptionUtf8Text(Utf8Text& text)
+{
+    // Utf8Text's public factory currently rejects U+0000. Keep this boundary
+    // check defensive so a future producer cannot be truncated by String's C-string API.
+    if (text.Bytes().find('\0') != std::string_view::npos) {
+        return false;
+    }
+    String decorated(text.c_str());
+    g_textFormatter.OnTextFormatted(&decorated);
+    Utf8Text validated;
+    if (!Utf8Text::TryCreate(decorated.m_chars, validated)) {
+        return false;
+    }
+    text = validated;
+    return true;
+}
+
+// Source literals in this file are ASCII except where the explicit UTF-8 path
+// is needed. Literal formatting is safe only when the source has no @ token.
+static bool FormatOptionUtf8Text(const char* source, Utf8Text& output)
+{
+    if (source == NULL || !CanUseOptionUtf8Formatter()) {
+        return false;
+    }
+
+    const std::string_view view(source);
+    // Deliberately conservative: even a future literal '@' (not a token) takes
+    // the legacy path, so literal formatting can never swallow token syntax.
+    if (view.find('@') != std::string_view::npos) {
+        return false;
+    }
+
+    bool sourceIsAscii = true;
+    for (unsigned char byte : view) {
+        if (byte >= 0x80) {
+            sourceIsAscii = false;
+            break;
+        }
+    }
+
+    const bool formatted = sourceIsAscii
+        ? g_textFormatter.FormatUtf8Literal(view, &output)
+        : g_textFormatter.FormatUtf8(view, {}, &output);
+    return formatted && PrepareOptionUtf8Text(output);
+}
+#endif
+
+static void SetOptionText(const char* source)
+{
+#ifdef PIRATES_MODERN
+    Utf8Text formatted;
+    if (FormatOptionUtf8Text(source, formatted) &&
+        CopyUtf8TextToBuffer(formatted, g_strBuffer, sizeof(g_strBuffer))) {
+        return;
+    }
+#endif
+    // Explicit safe fallback for formatter errors or an undersized destination.
+    g_textFormatter.SetText(source);
+}
+
+static void SetOptionPauseMenuText(int page)
+{
+#ifdef PIRATES_MODERN
+    const std::vector<Utf8FormatArgument> arguments = {
+        Utf8FormatArgument::ListIndex(static_cast<std::size_t>(page)),
+    };
+    Utf8Text formatted;
+    if (CanUseOptionUtf8Formatter() &&
+        g_textFormatter.FormatUtf8("@PAUSEMENU", arguments, &formatted) &&
+        PrepareOptionUtf8Text(formatted) &&
+        CopyUtf8TextToBuffer(formatted, g_strBuffer, sizeof(g_strBuffer))) {
+        return;
+    }
+#endif
+    g_textFormatter.SetText("@PAUSEMENU", page);
+}
+
+static void SetResolutionSwitchPrompt()
+{
+    static const char* const heading =
+        "The game will now attempt to switch resolution. You will have 10 seconds to "
+        "confirm the new setting.";
+    static const char* const keyboardPrompt =
+        "\n\nPress Escape to reject the change.\n";
+#ifdef PIRATES_MODERN
+    static const char* const padPrompt =
+        "\n\nPress <B> to reject the change.\n";
+    const char* const prompt = ChoosePrompt(keyboardPrompt, padPrompt);
+
+    Utf8Text formattedHeading;
+    Utf8Text formattedPrompt;
+    if (FormatOptionUtf8Text(heading, formattedHeading) &&
+        FormatOptionUtf8Text(prompt, formattedPrompt) &&
+        CopyUtf8TextToBuffer(formattedHeading, g_strBuffer, sizeof(g_strBuffer)) &&
+        AppendUtf8TextToBuffer(formattedPrompt, g_strBuffer, sizeof(g_strBuffer))) {
+        return;
+    }
+#endif
+    // Restart the complete legacy SetText/AppendText sequence after any failure.
+    g_textFormatter.SetText(heading);
+#ifdef PIRATES_MODERN
+    g_textFormatter.AppendText(prompt);
+#else
+    g_textFormatter.AppendText(keyboardPrompt);
+#endif
+}
+
 void SetOptionLabel(int row)
 {
     switch (row) {
     case OPT_Gamma:
-        g_textFormatter.SetText("Picture Gamma");
+        SetOptionText("Picture Gamma");
         break;
     case OPT_WaterDetail:
-        g_textFormatter.SetText("Water Detail");
+        SetOptionText("Water Detail");
         break;
     case OPT_ObjectDetail:
-        g_textFormatter.SetText("Object Detail");
+        SetOptionText("Object Detail");
         break;
     case OPT_WorldDetail:
-        g_textFormatter.SetText("World Detail");
+        SetOptionText("World Detail");
         break;
     case OPT_Resolution:
-        g_textFormatter.SetText("Change Video Resolution");
+        SetOptionText("Change Video Resolution");
         break;
 #ifdef PIRATES_MODERN
     case OPT_WindowMode:
-        g_textFormatter.SetText("Display Mode");
+        SetOptionText("Display Mode");
         break;
     case OPT_Monitor:
-        g_textFormatter.SetText("Monitor");
+        SetOptionText("Monitor");
         break;
     case OPT_ClipCursor:
-        g_textFormatter.SetText("Confine Mouse to Window");
+        SetOptionText("Confine Mouse to Window");
         break;
 #endif
     case OPT_Shadows:
-        g_textFormatter.SetText("Enable Shadows");
+        SetOptionText("Enable Shadows");
         break;
     case OPT_AdvancedLighting:
-        g_textFormatter.SetText("Enable Advanced Lighting");
+        SetOptionText("Enable Advanced Lighting");
         break;
 #ifdef PIRATES_MODERN
     case OPT_TextureFiltering:
-        g_textFormatter.SetText("Texture Filtering");
+        SetOptionText("Texture Filtering");
         break;
     case OPT_Antialiasing:
-        g_textFormatter.SetText("Antialiasing");
+        SetOptionText("Antialiasing");
         break;
     case OPT_VSync:
-        g_textFormatter.SetText("Vertical Sync");
+        SetOptionText("Vertical Sync");
         break;
     case OPT_FrameRateLimit:
-        g_textFormatter.SetText("Frame Rate Limit");
+        SetOptionText("Frame Rate Limit");
         break;
     case OPT_FieldOfView:
-        g_textFormatter.SetText("Field of View");
+        SetOptionText("Field of View");
         break;
 #else
     case OPT_TrilinearFiltering:
-        g_textFormatter.SetText("Enable Trilinear Filtering");
+        SetOptionText("Enable Trilinear Filtering");
         break;
 #endif
     case OPT_DisableShaders:
-        g_textFormatter.SetText("Disable Shaders");
+        SetOptionText("Disable Shaders");
         break;
     case OPT_ExitVideoSettings:
-        g_textFormatter.SetText("Exit Video Settings");
+        SetOptionText("Exit Video Settings");
         break;
     case OPT_MasterVolume:
-        g_textFormatter.SetText("Master Volume");
+        SetOptionText("Master Volume");
         break;
     case OPT_MusicVolume:
-        g_textFormatter.SetText("Music Volume");
+        SetOptionText("Music Volume");
         break;
     case OPT_SoundVolume:
-        g_textFormatter.SetText("Sound FX Volume");
+        SetOptionText("Sound FX Volume");
         break;
     case OPT_DanceMusicVolume:
-        g_textFormatter.SetText("Dance Music Volume");
+        SetOptionText("Dance Music Volume");
         break;
     case OPT_3DSoundDriver:
-        g_textFormatter.SetText("3D Sound Driver");
+        SetOptionText("3D Sound Driver");
         break;
 #if defined(PIRATES_LINUX) || defined(PIRATES_MACOS)
     case OPT_HeadphoneAudio:
-        g_textFormatter.SetText("3D Headphone Audio");
+        SetOptionText("3D Headphone Audio");
         break;
 #endif
     case OPT_ExitAudioSettings:
-        g_textFormatter.SetText("Exit Audio Settings");
+        SetOptionText("Exit Audio Settings");
         break;
     case OPT_VideoSettings:
-        g_textFormatter.SetText("Video Settings");
+        SetOptionText("Video Settings");
         break;
     case OPT_AudioSettings:
-        g_textFormatter.SetText("Audio Settings");
+        SetOptionText("Audio Settings");
         break;
     case OPT_SailsAndFlags:
-        g_textFormatter.SetText("Modify Your Ship's Sails And Flags");
+        SetOptionText("Modify Your Ship's Sails And Flags");
         break;
 #ifdef PIRATES_MODERN
     case OPT_ControlScheme:
-        g_textFormatter.SetText(g_controlScheme == CTRL_SCHEME_Wasd ? "Controls: WASD" :
+        SetOptionText(g_controlScheme == CTRL_SCHEME_Wasd ? "Controls: WASD" :
                                 g_controlScheme == CTRL_SCHEME_Vim ? "Controls: Vim" : "Controls: Numpad");
         break;
     case OPT_ControllerLayout:
-        g_textFormatter.SetText("Controller Layout");
+        SetOptionText("Controller Layout");
         break;
     case OPT_ControllerSettings:
-        g_textFormatter.SetText("Controls and Timing");
+        SetOptionText("Controls and Timing");
         break;
     case OPT_ShipHails:
-        g_textFormatter.SetText(g_shipHailPercent <= 100   ? "Ship Hails: Normal"
+        SetOptionText(g_shipHailPercent <= 100   ? "Ship Hails: Normal"
                                 : g_shipHailPercent <= 150 ? "Ship Hails: Slow"
                                 : g_shipHailPercent <= 200 ? "Ship Hails: Slower"
                                                            : "Ship Hails: Slowest");
         break;
     case OPT_GameplayFixes:
-        g_textFormatter.SetText("Gameplay Fixes...");
+        SetOptionText("Gameplay Fixes...");
         break;
     case OPT_Challenge:
-        g_textFormatter.SetText("Challenge Settings");
+        SetOptionText("Challenge Settings");
         break;
     case OPT_ChallengeCareer:
-        g_textFormatter.SetText("Career");
+        SetOptionText("Career");
         break;
     case OPT_IronMan:
-        g_textFormatter.SetText("Iron-man (New Careers)");
+        SetOptionText("Iron-man (New Careers)");
         break;
     case OPT_Aging:
-        g_textFormatter.SetText("Aging");
+        SetOptionText("Aging");
         break;
     case OPT_ChallengeCrew:
-        g_textFormatter.SetText("Crew");
+        SetOptionText("Crew");
         break;
     case OPT_CrewHappiness:
-        g_textFormatter.SetText("Crew Wants Paying");
+        SetOptionText("Crew Wants Paying");
         break;
     case OPT_ChallengeBattle:
-        g_textFormatter.SetText("Battle");
+        SetOptionText("Battle");
         break;
     case OPT_TenaciousTopPirates:
-        g_textFormatter.SetText("Top Pirates Never Surrender");
+        SetOptionText("Top Pirates Never Surrender");
         break;
     case OPT_ShotSpeed:
-        g_textFormatter.SetText("Cannonball Speed");
+        SetOptionText("Cannonball Speed");
         break;
     case OPT_ChallengePromotions:
-        g_textFormatter.SetText("Promotions");
+        SetOptionText("Promotions");
         break;
     case OPT_PromotionDifficulty:
-        g_textFormatter.SetText("Favor Needed");
+        SetOptionText("Favor Needed");
         break;
     case OPT_ResetFavorOnPromotion:
-        g_textFormatter.SetText("Promotions Spend Favor");
+        SetOptionText("Promotions Spend Favor");
         break;
     case OPT_NoGovernorDiscount:
-        g_textFormatter.SetText("No Governor Discount");
+        SetOptionText("No Governor Discount");
         break;
     case OPT_RelationsSettings:
-        g_textFormatter.SetText("Relations Settings");
+        SetOptionText("Relations Settings");
         break;
     case OPT_ExitChallengeSettings:
-        g_textFormatter.SetText("Exit Challenge Settings");
+        SetOptionText("Exit Challenge Settings");
         break;
     case OPT_ChallengeRelations:
-        g_textFormatter.SetText("Relations");
+        SetOptionText("Relations");
         break;
     case OPT_IndianRelations:
-        g_textFormatter.SetText("Indian Relations");
+        SetOptionText("Indian Relations");
         break;
     case OPT_JesuitRelations:
-        g_textFormatter.SetText("Jesuit Relations");
+        SetOptionText("Jesuit Relations");
         break;
     case OPT_PirateHavenRelations:
-        g_textFormatter.SetText("Pirate Haven Relations");
+        SetOptionText("Pirate Haven Relations");
         break;
     case OPT_DisguisesOnFoot:
-        g_textFormatter.SetText("Disguises on Foot");
+        SetOptionText("Disguises on Foot");
         break;
     case OPT_AttackMakesWanted:
-        g_textFormatter.SetText("Attacks Make You Wanted");
+        SetOptionText("Attacks Make You Wanted");
         break;
     case OPT_AttackCostsRank:
-        g_textFormatter.SetText("Attacks Cost Rank");
+        SetOptionText("Attacks Cost Rank");
         break;
     case OPT_EndlessWars:
-        g_textFormatter.SetText("Endless Wars");
+        SetOptionText("Endless Wars");
         break;
     case OPT_EnemyMerchantsRefuse:
-        g_textFormatter.SetText("Enemy Merchants Refuse");
+        SetOptionText("Enemy Merchants Refuse");
         break;
     case OPT_ExitRelationsSettings:
-        g_textFormatter.SetText("Exit Relations Settings");
+        SetOptionText("Exit Relations Settings");
         break;
     case OPT_DeadZone:
-        g_textFormatter.SetText("Stick Dead Zone");
+        SetOptionText("Stick Dead Zone");
         break;
     case OPT_DeadZoneShape:
-        g_textFormatter.SetText("Dead Zone Shape");
+        SetOptionText("Dead Zone Shape");
         break;
     case OPT_Vibration:
-        g_textFormatter.SetText("Vibration");
+        SetOptionText("Vibration");
         break;
     case OPT_NintendoLayout:
-        g_textFormatter.SetText("Nintendo Button Layout");
+        SetOptionText("Nintendo Button Layout");
         break;
     case OPT_DuelChordTime:
-        g_textFormatter.SetText("Duel Button Chord Time");
+        SetOptionText("Duel Button Chord Time");
         break;
     case OPT_DanceTiming:
-        g_textFormatter.SetText("Dance Timing");
+        SetOptionText("Dance Timing");
         break;
     case OPT_DuelTiming:
-        g_textFormatter.SetText("Duel Timing");
+        SetOptionText("Duel Timing");
         break;
 #if defined(PIRATES_LINUX) || defined(PIRATES_MACOS)
     case OPT_SteamKeyboard:
-        g_textFormatter.SetText("Steam On-screen Keyboard");
+        SetOptionText("Steam On-screen Keyboard");
         break;
 #endif
     case OPT_ExitControllerSettings:
-        g_textFormatter.SetText("Exit Controls and Timing");
+        SetOptionText("Exit Controls and Timing");
         break;
 #endif
     case OPT_AbandonGame:
-        g_textFormatter.SetText("Abandon Game");
+        SetOptionText("Abandon Game");
         break;
     case OPT_QuitGame:
-        g_textFormatter.SetText("Quit Game");
+        SetOptionText("Quit Game");
         break;
     case OPT_Return:
         if (g_pPauseMenu->m_open) {
-            g_textFormatter.SetText("Return to Game");
+            SetOptionText("Return to Game");
         } else {
-            g_textFormatter.SetText("Return to Main Menu");
+            SetOptionText("Return to Main Menu");
         }
         break;
     case OPT_XboxLive:
-        g_textFormatter.SetText("Xbox Live Options");
+        SetOptionText("Xbox Live Options");
         break;
     case OPT_ShowFPS:
-        g_textFormatter.SetText("Enable FPS");
+        SetOptionText("Enable FPS");
         break;
     case OPT_ShowTextureInfo:
-        g_textFormatter.SetText("Enable Texture Info");
+        SetOptionText("Enable Texture Info");
         break;
     case OPT_DumpMemoryStats:
-        g_textFormatter.SetText("Dump Memory Stats");
+        SetOptionText("Dump Memory Stats");
         break;
     case OPT_Wireframe:
-        g_textFormatter.SetText("Enable Wireframe");
+        SetOptionText("Enable Wireframe");
         break;
     case OPT_DrawSafeArea:
-        g_textFormatter.SetText("Draw Safe Area");
+        SetOptionText("Draw Safe Area");
         break;
     }
 }
@@ -729,13 +869,13 @@ void DrawOptionValue(int row, NiPointer<FxWidget>* widgets, int x, int y)
         DrawHudText(NULL, text.m_chars, x + 198, y + 4, 85, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
     } else if (row == OPT_3DSoundDriver) {
         if (!s_has3DSound) {
-            g_textFormatter.SetText("Not Supported");
+            SetOptionText("Not Supported");
             g_hudTextSize = 100;
             DrawHudText(NULL, g_strBuffer, x, y, 100, MENU_DISABLED_COLOUR, HUD_ALIGN_LEFT, -1, 0);
             return;
         }
         String driver(g_audioManager.m_3dDriverName);
-        g_textFormatter.SetText("Default");
+        SetOptionText("Default");
         if (driver.Length() != 0 && _stricmp(driver.m_chars, "Miles Fast 2D Positional Audio") != 0) {
             strcpy(g_strBuffer, driver.m_chars);
             TruncateTextToWidth(g_hudWidth / 3, NULL);
@@ -745,7 +885,7 @@ void DrawOptionValue(int row, NiPointer<FxWidget>* widgets, int x, int y)
         DrawHudText(NULL, driver.m_chars, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
 #ifdef PIRATES_MODERN
     } else if (row == OPT_WindowMode) {
-        g_textFormatter.SetText(s_windowModeNames[g_windowModeSetting]);
+        SetOptionText(s_windowModeNames[g_windowModeSetting]);
         g_hudTextSize = 100;
         DrawHudText(NULL, g_strBuffer, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
     } else if (row == OPT_Monitor) {
@@ -756,20 +896,20 @@ void DrawOptionValue(int row, NiPointer<FxWidget>* widgets, int x, int y)
         g_hudTextSize = 100;
         DrawHudText(NULL, text.m_chars, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
     } else if (row == OPT_TextureFiltering) {
-        g_textFormatter.SetText(GetTextureFilteringName(g_textureFiltering));
+        SetOptionText(GetTextureFilteringName(g_textureFiltering));
         g_hudTextSize = 100;
         DrawHudText(NULL, g_strBuffer, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
     } else if (row == OPT_Antialiasing) {
-        g_textFormatter.SetText(GetAntialiasingName());
+        SetOptionText(GetAntialiasingName());
         g_hudTextSize = 100;
         DrawHudText(NULL, g_strBuffer, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
     } else if (row == OPT_FrameRateLimit) {
-        g_textFormatter.SetText(GetFrameRateLimitName(g_frameRateLimit));
+        SetOptionText(GetFrameRateLimitName(g_frameRateLimit));
         g_hudTextSize = 100;
         DrawHudText(NULL, g_strBuffer, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
 #if defined(PIRATES_LINUX) || defined(PIRATES_MACOS)
     } else if (row == OPT_HeadphoneAudio) {
-        g_textFormatter.SetText(GetHeadphoneAudioName(g_headphoneAudio));
+        SetOptionText(GetHeadphoneAudioName(g_headphoneAudio));
         g_hudTextSize = 100;
         DrawHudText(NULL, g_strBuffer, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
 #endif
@@ -797,7 +937,7 @@ void DrawOptionValue(int row, NiPointer<FxWidget>* widgets, int x, int y)
                     : g_promotionDifficulty >= PROMOTION_DIFFICULTY_HARD   ? "Twice"
                                                                            : "Normal";
         }
-        g_textFormatter.SetText(value);
+        SetOptionText(value);
         g_hudTextSize = 100;
         DrawHudText(NULL, g_strBuffer, x, y, 100, 0xffffffff, HUD_ALIGN_LEFT, -1, 0);
     } else if (row == OPT_DeadZone) {
@@ -1107,22 +1247,14 @@ void ApplyOptionRows(int first, int last, NiPointer<FxWidget>* widgets)
                 s_chosenDisplayMode = slider->GetStepX();
                 if (s_chosenDisplayMode != s_appliedDisplayMode) {
                     PlayMenuSound(MNS_MouseOver);
-                    g_textFormatter.SetText("The game will now attempt to switch resolution. You will have 10 seconds to "
-                                      "confirm the new setting.");
-#ifdef PIRATES_MODERN
-                    // With the pad, its button for Escape (B).
-                    g_textFormatter.AppendText(ChoosePrompt("\n\nPress Escape to reject the change.\n",
-                                                            "\n\nPress <B> to reject the change.\n"));
-#else
-                    g_textFormatter.AppendText("\n\nPress Escape to reject the change.\n");
-#endif
+                    SetResolutionSwitchPrompt();
                     WordWrap(48, 0);
                     g_hudTextSize = 100;
                     SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
                     ShowMessageBox(g_hudWidth / 5, g_hudHeight / 4 + 1, "pauseMenuBG.dds", 0,
                                           MESSAGE_BOX_NO_TIMEOUT, NULL, NULL, -1, 0, 0);
                     SetResolution(s_displayModes[s_chosenDisplayMode].width, s_displayModes[s_chosenDisplayMode].height);
-                    g_textFormatter.SetText("Do you wish to use these settings?\n Yes\n No\n");
+                    SetOptionText("Do you wish to use these settings?\n Yes\n No\n");
                     int answer = ShowMessageBox(g_hudWidth / 4 + 16, g_hudHeight / 4 + 1,
                                                        "pauseMenuBG.dds", 0, 10000, NULL, NULL, -1, 0, 0);
                     SetPauseMenuWidgetsHidden(g_pPauseMenu, false);
@@ -1332,7 +1464,7 @@ void RunOptionsPage(bool filesEnabled)
             // Widescreen: the 4:3 backdrop centred with black bars; vanilla's fills a 4:3 screen.
             PillarboxFrame();
 #endif
-            g_textFormatter.SetText("@PAUSEMENU", PMP_Options);
+            SetOptionPauseMenuText(PMP_Options);
             g_hudTextSize = 100;
             DrawHudText(g_fonts[MENU_FONT_TITLE], g_strBuffer, g_hudWidth / 2, 12, 100, 0xffffffff, HUD_ALIGN_CENTRED, -1, 0);
         } else {
@@ -1631,7 +1763,7 @@ void RunOptionsPage(bool filesEnabled)
             // The choices the device can draw (no anisotropic level above its maximum), one per line; the one taken
             // applies at once and is written to Config.ini when the page closes.
             PlayMenuSound(MNS_Select2);
-            g_textFormatter.SetText("Select the Texture Filtering\n");
+            SetOptionText("Select the Texture Filtering\n");
             unsigned int maxAnisotropy = GetDeviceMaxAnisotropy();
             eTextureFiltering offered[TEXTURE_FILTERING_CHOICES];
             int offeredCount = 0;
@@ -1664,7 +1796,7 @@ void RunOptionsPage(bool filesEnabled)
 #endif
         case INPUT_KEY_REGION + OPT_DisableShaders:
             PlayMenuSound(MNS_CheckBoxClick);
-            g_textFormatter.SetText("You must restart the game for this\nsetting to take full effect.\n");
+            SetOptionText("You must restart the game for this\nsetting to take full effect.\n");
             WordWrap(48, 0);
             SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
             g_clickRegionCount = 0;
@@ -1675,7 +1807,7 @@ void RunOptionsPage(bool filesEnabled)
             break;
         case INPUT_KEY_REGION + OPT_3DSoundDriver: {
             PlayMenuSound(MNS_Select2);
-            g_textFormatter.SetText("Select the 3D Sound Driver\n Default\n");
+            SetOptionText("Select the 3D Sound Driver\n Default\n");
             // The providers by the line they are offered on; line 0 ("Default") is Miles's fast 2D one.
             int choices[MAX_3D_PROVIDERS];
             memset(choices, 0xff, sizeof(choices));
@@ -1712,7 +1844,7 @@ void RunOptionsPage(bool filesEnabled)
             SetPauseMenuWidgetsHidden(g_pPauseMenu, false);
             if (choice >= 0) {
                 SetAudio3DDriver(Get3DProviderName(choices[choice]));
-                g_textFormatter.SetText("You must restart the game for this\nsetting to take full effect.\n");
+                SetOptionText("You must restart the game for this\nsetting to take full effect.\n");
                 WordWrap(48, 0);
                 SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
                 PlayMenuSound(MNS_Select2);
@@ -1727,7 +1859,7 @@ void RunOptionsPage(bool filesEnabled)
             // Offered by eWindowMode, so the line chosen is the mode. It is written to Config.ini when the page
             // closes and takes effect at the next start, like the shader and sound driver settings.
             PlayMenuSound(MNS_Select2);
-            g_textFormatter.SetText("Select the Display Mode\n");
+            SetOptionText("Select the Display Mode\n");
             for (int mode = 0; mode < WMODE_COUNT; mode++) {
                 strcat(g_strBuffer, " ");
                 strcat(g_strBuffer, s_windowModeNames[mode]);
@@ -1741,7 +1873,7 @@ void RunOptionsPage(bool filesEnabled)
             SetPauseMenuWidgetsHidden(g_pPauseMenu, false);
             if (choice >= 0 && choice < WMODE_COUNT && choice != g_windowModeSetting) {
                 g_windowModeSetting = (eWindowMode)choice;
-                g_textFormatter.SetText("You must restart the game for this\nsetting to take full effect.\n");
+                SetOptionText("You must restart the game for this\nsetting to take full effect.\n");
                 WordWrap(48, 0);
                 SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
                 PlayMenuSound(MNS_Select2);
@@ -1754,7 +1886,7 @@ void RunOptionsPage(bool filesEnabled)
         case INPUT_KEY_REGION + OPT_Monitor: {
             // Line n is monitor n + 1 of GetMonitorList's order; as the display mode, for the next start.
             PlayMenuSound(MNS_Select2);
-            g_textFormatter.SetText("Select the Monitor\n");
+            SetOptionText("Select the Monitor\n");
             for (int monitor = 1; monitor <= s_monitorCount; monitor++) {
                 char line[32];
                 sprintf(line, monitor == 1 ? " %d (Primary)\n" : " %d\n", monitor);
@@ -1769,7 +1901,7 @@ void RunOptionsPage(bool filesEnabled)
             int current = g_monitorSetting >= 1 && g_monitorSetting <= s_monitorCount ? g_monitorSetting : 1;
             if (choice >= 0 && choice < s_monitorCount && choice + 1 != current) {
                 g_monitorSetting = choice + 1;
-                g_textFormatter.SetText("You must restart the game for this\nsetting to take full effect.\n");
+                SetOptionText("You must restart the game for this\nsetting to take full effect.\n");
                 WordWrap(48, 0);
                 SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
                 PlayMenuSound(MNS_Select2);
@@ -1832,7 +1964,7 @@ void RunOptionsPage(bool filesEnabled)
             // The choices the device has, one per line; the samples apply at once (a device reset), supersampling from
             // the next start. Written to Config.ini when the page closes.
             PlayMenuSound(MNS_Select2);
-            g_textFormatter.SetText("Select the Antialiasing\n");
+            SetOptionText("Select the Antialiasing\n");
             const AntialiasingChoice* offered[ANTIALIASING_CHOICES];
             int offeredCount = 0;
             for (int i = 0; i < ANTIALIASING_CHOICES; i++) {
@@ -1850,7 +1982,7 @@ void RunOptionsPage(bool filesEnabled)
             int choice = ShowMessageBox(g_hudWidth / 4, g_hudHeight / 8 + 1, "pauseMenuBG.dds", 0,
                                         MESSAGE_BOX_NO_TIMEOUT, NULL, NULL, -1, 0, 0);
             if (choice >= 0 && choice < offeredCount && SetAntialiasing(*offered[choice])) {
-                g_textFormatter.SetText("You must restart the game for this\nsetting to take full effect.\n");
+                SetOptionText("You must restart the game for this\nsetting to take full effect.\n");
                 WordWrap(48, 0);
                 g_clickRegionCount = 0;
                 ShowMessageBox(g_hudWidth / 4 + 16, g_hudHeight / 4 + 1, "pauseMenuBG.dds", 0, MESSAGE_BOX_NO_TIMEOUT,
@@ -1869,7 +2001,7 @@ void RunOptionsPage(bool filesEnabled)
             // The next mode (Off and On; on the Mac Off, Apple Spatial and HRTF); the back end is chosen when the audio
             // driver opens, so the next start. Written to Config.ini when the page closes.
             PlayMenuSound(MNS_CheckBoxClick);
-            g_textFormatter.SetText("You must restart the game for this\nsetting to take full effect.\n");
+            SetOptionText("You must restart the game for this\nsetting to take full effect.\n");
             WordWrap(48, 0);
             SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
             g_clickRegionCount = 0;
@@ -1882,7 +2014,7 @@ void RunOptionsPage(bool filesEnabled)
         case INPUT_KEY_REGION + OPT_FrameRateLimit: {
             // One limit per line; the one taken applies at once and is written to Config.ini when the page closes.
             PlayMenuSound(MNS_Select2);
-            g_textFormatter.SetText("Select the Frame Rate Limit\n");
+            SetOptionText("Select the Frame Rate Limit\n");
             for (int i = 0; i < FRAME_RATE_LIMIT_CHOICES; i++) {
                 strcat(g_strBuffer, " ");
                 strcat(g_strBuffer, GetFrameRateLimitName(g_frameRateLimitChoices[i]));
@@ -1956,7 +2088,7 @@ void RunOptionsPage(bool filesEnabled)
             int choice = 0;
             SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
             for (;;) {
-                g_textFormatter.SetText("Gameplay Fixes (Off: as the original)\n");
+                SetOptionText("Gameplay Fixes (Off: as the original)\n");
                 for (int fix = 0; fix < FIX_COUNT; fix++) {
                     strcat(g_strBuffer, " ");
                     strcat(g_strBuffer, GetFixLabel((eGameplayFix)fix));
@@ -1980,7 +2112,7 @@ void RunOptionsPage(bool filesEnabled)
         case INPUT_KEY_REGION + OPT_AbandonGame: {
             PlayMenuSound(MNS_Select2);
             SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
-            g_textFormatter.SetText("Divide plunder in town and then retire to see the conclusion of your story, otherwise "
+            SetOptionText("Divide plunder in town and then retire to see the conclusion of your story, otherwise "
                               "you will lose all unsaved progress in the current game. Are you sure you want to "
                               "quit?\n Yes \n No\n");
             WordWrap(40, 0);
@@ -1996,7 +2128,7 @@ void RunOptionsPage(bool filesEnabled)
         }
         case INPUT_KEY_REGION + OPT_QuitGame: {
             PlayMenuSound(MNS_Select2);
-            g_textFormatter.SetText("Are you sure you want to quit?\n Yes \n No\n");
+            SetOptionText("Are you sure you want to quit?\n Yes \n No\n");
             SetPauseMenuWidgetsHidden(g_pPauseMenu, true);
             g_clickRegionCount = 0;
             int answer = ShowMessageBox(g_hudWidth / 4 + 16, g_hudHeight / 4 + 1, "pauseMenuBG.dds", 0,
@@ -2214,7 +2346,7 @@ bool RunSailsAndFlagsPage(bool standalone, int sailCount, NiTArray<String>* sail
         } else {
             DrawPauseMenuBackdrop(g_pPauseMenu, true);
         }
-        g_textFormatter.SetText("Change Sails and Flags");
+        SetOptionText("Change Sails and Flags");
         g_hudTextSize = 100;
         DrawHudText(g_fonts[MENU_FONT_TITLE], g_strBuffer, g_hudWidth / 2, 32, 100, 0xffffffff, HUD_ALIGN_CENTRED, -1, 0);
 
@@ -2222,7 +2354,7 @@ bool RunSailsAndFlagsPage(bool standalone, int sailCount, NiTArray<String>* sail
             DrawDialogFrame(420, 74, g_hudWidth / 2 - 210, g_hudHeight / 5 - 5);
         }
         if (sailCount == 0) {
-            g_textFormatter.SetText("You have no custom sails that can be used.");
+            SetOptionText("You have no custom sails that can be used.");
             g_hudTextSize = 80;
             DrawHudText(NULL, g_strBuffer, g_hudWidth / 2, g_hudHeight / 5 + 30, 80, 0xffffffff,
                         HUD_ALIGN_CENTRED, -1, 0);
@@ -2253,7 +2385,7 @@ bool RunSailsAndFlagsPage(bool standalone, int sailCount, NiTArray<String>* sail
             DrawDialogFrame(420, 74, g_hudWidth / 2 - 210, g_hudHeight / 5 + 75);
         }
         if (flagCount == 0) {
-            g_textFormatter.SetText("You have no custom flags that can be used.");
+            SetOptionText("You have no custom flags that can be used.");
             g_hudTextSize = 80;
             DrawHudText(NULL, g_strBuffer, g_hudWidth / 2, g_hudHeight / 5 + 110, 80, 0xffffffff,
                         HUD_ALIGN_CENTRED, -1, 0);
@@ -2319,38 +2451,38 @@ bool RunSailsAndFlagsPage(bool standalone, int sailCount, NiTArray<String>* sail
         }
         switch (hit) {
         case SFC_PreviousSail:
-            g_textFormatter.SetText("Select Previous Sail");
+            SetOptionText("Select Previous Sail");
             g_hudTextSize = 67;
             DrawHudText(NULL, g_strBuffer, g_hudWidth / 8 + 16, g_hudHeight / 5 + 54, 67, MENU_GOLD_COLOUR,
                         HUD_ALIGN_CENTRED, -1, 0);
             break;
         case SFC_NextSail:
-            g_textFormatter.SetText("Select Next Sail");
+            SetOptionText("Select Next Sail");
             g_hudTextSize = 67;
             DrawHudText(NULL, g_strBuffer, g_hudWidth - g_hudWidth / 8 - 4, g_hudHeight / 5 + 54, 67,
                         MENU_GOLD_COLOUR, HUD_ALIGN_CENTRED, -1, 0);
             break;
         case SFC_PreviousFlag:
-            g_textFormatter.SetText("Select Previous Flag");
+            SetOptionText("Select Previous Flag");
             g_hudTextSize = 67;
             DrawHudText(NULL, g_strBuffer, g_hudWidth / 8 + 16, g_hudHeight / 5 + 134, 67, MENU_GOLD_COLOUR,
                         HUD_ALIGN_CENTRED, -1, 0);
             break;
         case SFC_NextFlag:
-            g_textFormatter.SetText("Select Next Flag");
+            SetOptionText("Select Next Flag");
             g_hudTextSize = 67;
             DrawHudText(NULL, g_strBuffer, g_hudWidth - g_hudWidth / 8 - 4, g_hudHeight / 5 + 134, 67,
                         MENU_GOLD_COLOUR, HUD_ALIGN_CENTRED, -1, 0);
             break;
         case SFC_Cancel:
-            g_textFormatter.SetText("Cancel Selection And Return To System Options");
+            SetOptionText("Cancel Selection And Return To System Options");
             WordWrap(20, 0);
             g_hudTextSize = 67;
             DrawHudText(NULL, g_strBuffer, g_hudWidth / 3 - 16, g_hudHeight - g_hudHeight / 4, 67,
                         MENU_GOLD_COLOUR, HUD_ALIGN_RIGHT, -1, 0);
             break;
         case SFC_Accept:
-            g_textFormatter.SetText("Accept This Sail And Return To System Options");
+            SetOptionText("Accept This Sail And Return To System Options");
             WordWrap(20, 0);
             g_hudTextSize = 67;
             DrawHudText(NULL, g_strBuffer, g_hudWidth - g_hudWidth / 3 + 12,
