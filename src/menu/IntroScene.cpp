@@ -13,9 +13,9 @@
 #include "core/Angles.h"
 #include "core/String.h"
 #include "core/TextFormat.h"
+#include "menu/IntroSceneText.h"
 #ifdef PIRATES_MODERN
 #include "core/StringTable.h"
-#include "menu/IntroSceneText.h"
 #endif
 #include "core/TextWrap.h"
 #include "game/GameGlobals.h"
@@ -397,9 +397,9 @@ struct IntroTable {
     int height;
 };
 
-// Keep legacy STR catalogues on TextFormatter::SetText. A failed Modern UTF-8
-// attempt clears g_strBuffer before retrying the complete caption through SetText,
-// so a previous caption is never measured or drawn in place of the requested text.
+// Keep legacy STR catalogues on TextFormatter::SetText. Formatting and validation
+// failures retry the complete caption through SetText; capacity failures leave the
+// buffer empty rather than publishing a prefix or rendering a stale caption.
 #ifdef PIRATES_MODERN
 static bool IntroHasUtf8Catalogue()
 {
@@ -426,7 +426,7 @@ static void SetIntroNationalityCaption(int listIndex)
         g_textFormatter, g_pStringTable, IntroHasUtf8Catalogue(),
         listIndex, g_strBuffer, sizeof(g_strBuffer));
 #else
-    g_textFormatter.SetText("Sign aboard with the @NATIONALITY.", listIndex);
+    g_textFormatter.SetText(IntroSceneText::kNationalityCaptionSource, listIndex);
 #endif
 }
 
@@ -437,7 +437,7 @@ static void SetIntroWelcomeCaption(const NameRecord& playerName)
         g_textFormatter, g_pStringTable, IntroHasUtf8Catalogue(),
         playerName, g_strBuffer, sizeof(g_strBuffer));
 #else
-    g_textFormatter.SetText("Welcome aboard Mr. @PCNAME.  We sail with the tide.", playerName);
+    g_textFormatter.SetText(IntroSceneText::kWelcomeCaptionSource, playerName);
 #endif
 }
 
