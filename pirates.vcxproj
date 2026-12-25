@@ -436,6 +436,9 @@
   <ItemGroup Condition="'$(PiratesMatching)'!='true'">
     <ClCompile Include="src\core\Utf8.cpp" />
     <ClCompile Include="src\core\Utf8Text.cpp" />
+    <ClCompile Include="src\core\Utf8FormatName.cpp">
+      <PreprocessorDefinitions>PIRATES_LEGACY_CODEPAGE=$(PiratesLegacyCodePage);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
     <ClCompile Include="src\core\Utf8TextFile.cpp" />
     <ClCompile Include="src\platform\MovieSubtitleText.cpp" />
     <ClCompile Include="src\core\Utf8NamesCodec.cpp" />
