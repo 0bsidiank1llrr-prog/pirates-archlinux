@@ -83,7 +83,7 @@ inline void SetLiteralCaption(
 {
     if (!CanUseUtf8Formatter(formatter, activeTable, activeIsUtf8Catalogue,
                              destination, capacity)) {
-        destination[0] = '\\0';
+        destination[0] = '\0';
         formatter.SetText(source);
         return;
     }
@@ -117,7 +117,7 @@ inline void SetNationalityCaption(
     static constexpr const char* source = "Sign aboard with the @NATIONALITY.";
     if (!CanUseUtf8Formatter(formatter, activeTable, activeIsUtf8Catalogue,
                              destination, capacity)) {
-        destination[0] = '\\0';
+        destination[0] = '\0';
         formatter.SetText(source, listIndex);
         return;
     }
@@ -155,7 +155,7 @@ inline void SetWelcomeCaption(
         "Welcome aboard Mr. @PCNAME.  We sail with the tide.";
     if (!CanUseUtf8Formatter(formatter, activeTable, activeIsUtf8Catalogue,
                              destination, capacity)) {
-        destination[0] = '\\0';
+        destination[0] = '\0';
         formatter.SetText(source, playerName);
         return;
     }
