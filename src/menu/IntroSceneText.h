@@ -1,9 +1,19 @@
 #ifndef MENU_INTROSCENETEXT_H
 #define MENU_INTROSCENETEXT_H
 
+namespace IntroSceneText {
+
+// Shared by the Modern UTF-8 helpers and the legacy SetText call sites.
+static constexpr char kNationalityCaptionSource[] = "Sign aboard with the @NATIONALITY.";
+static constexpr char kWelcomeCaptionSource[] =
+    "Welcome aboard Mr. @PCNAME.  We sail with the tide.";
+
+} // namespace IntroSceneText
+
 #if defined(PIRATES_MODERN)
 
 #include <cstddef>
+#include <cstdio>
 #include <string_view>
 #include <vector>
 
@@ -28,9 +38,17 @@ inline bool CanUseUtf8Formatter(
     const char* destination,
     std::size_t capacity)
 {
-    if (destination == nullptr || capacity == 0 ||
-        formatter.m_output != destination ||
+    if (destination == nullptr || capacity == 0) {
+        return false;
+    }
+    if (formatter.m_output != destination ||
         formatter.m_outputSize != static_cast<int>(capacity)) {
+#ifndef NDEBUG
+        std::fputs(
+            "IntroSceneText: formatter output buffer is not configured for UTF-8 captions; "
+            "using legacy SetText\n",
+            stderr);
+#endif
         return false;
     }
     if (formatter.m_language == LANGUAGE_ENGLISH_US) {
@@ -57,6 +75,9 @@ inline eCaptionPublishResult PublishFormattedCaption(
     }
 
     String decorated(destination);
+    // OnTextFormatted is a transforming hook, not a notification: the production
+    // PiratesTextFormatter can rewrite pirate-day wording or append Canadian phrasing.
+    // Revalidate and bounded-copy the post-hook text because the hook may grow it.
     formatter.OnTextFormatted(&decorated);
     if (decorated.m_chars == nullptr) {
         return CPR_INVALID_TEXT;
@@ -114,11 +135,10 @@ inline void SetNationalityCaption(
     char* destination,
     std::size_t capacity)
 {
-    static constexpr const char* source = "Sign aboard with the @NATIONALITY.";
     if (!CanUseUtf8Formatter(formatter, activeTable, activeIsUtf8Catalogue,
                              destination, capacity)) {
         destination[0] = '\0';
-        formatter.SetText(source, listIndex);
+        formatter.SetText(kNationalityCaptionSource, listIndex);
         return;
     }
 
@@ -127,8 +147,8 @@ inline void SetNationalityCaption(
         Utf8FormatArgument::ListIndex(static_cast<std::size_t>(listIndex)),
     };
     Utf8Text formatted;
-    if (!formatter.FormatUtf8(source, arguments, &formatted)) {
-        formatter.SetText(source, listIndex);
+    if (!formatter.FormatUtf8(kNationalityCaptionSource, arguments, &formatted)) {
+        formatter.SetText(kNationalityCaptionSource, listIndex);
         return;
     }
 
@@ -137,7 +157,7 @@ inline void SetNationalityCaption(
     if (result != CPR_SUCCESS) {
         destination[0] = '\0';
         if (result == CPR_INVALID_TEXT) {
-            formatter.SetText(source, listIndex);
+            formatter.SetText(kNationalityCaptionSource, listIndex);
         }
     }
 }
@@ -151,26 +171,26 @@ inline void SetWelcomeCaption(
     char* destination,
     std::size_t capacity)
 {
-    static constexpr const char* source =
-        "Welcome aboard Mr. @PCNAME.  We sail with the tide.";
     if (!CanUseUtf8Formatter(formatter, activeTable, activeIsUtf8Catalogue,
                              destination, capacity)) {
         destination[0] = '\0';
-        formatter.SetText(source, playerName);
+        formatter.SetText(kWelcomeCaptionSource, playerName);
         return;
     }
 
     destination[0] = '\0';
+    // TryCreate accepts NG_MALE/NG_FEMALE/NG_NEUTER and plural 0 or 1.
+    // Invalid metadata deliberately falls back to the legacy NameRecord formatter.
     const auto nameArgument = Utf8FormatName::TryCreate(playerName);
     if (!nameArgument) {
-        formatter.SetText(source, playerName);
+        formatter.SetText(kWelcomeCaptionSource, playerName);
         return;
     }
 
     const std::vector<Utf8FormatArgument> arguments = {*nameArgument};
     Utf8Text formatted;
-    if (!formatter.FormatUtf8(source, arguments, &formatted)) {
-        formatter.SetText(source, playerName);
+    if (!formatter.FormatUtf8(kNationalityCaptionSource, arguments, &formatted)) {
+        formatter.SetText(kWelcomeCaptionSource, playerName);
         return;
     }
 
@@ -179,7 +199,7 @@ inline void SetWelcomeCaption(
     if (result != CPR_SUCCESS) {
         destination[0] = '\0';
         if (result == CPR_INVALID_TEXT) {
-            formatter.SetText(source, playerName);
+            formatter.SetText(kWelcomeCaptionSource, playerName);
         }
     }
 }
