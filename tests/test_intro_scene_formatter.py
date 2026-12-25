@@ -483,7 +483,7 @@ def test_main() -> int:
         f"    table.m_utf8Translations.emplace(0x{key}u, {cpp_bytes(translations[key])});"
         for key in CAPTION_HASHES
     ]
-    values_cpp = ", ".join(cpp_bytes(value, "cp1251") for value in nationality_values[:4])
+    values_cpp = "{ " + ", ".join(cpp_bytes(value, "cp1251") for value in nationality_values[:4]) + " }"
     metadata_name = "Команда"
     metadata_hash = hash33("@GEN__FEMALE_PLURAL0")
     player_expected = translations["41377087"].replace("@PCNAME__MALE0", "Александр")
