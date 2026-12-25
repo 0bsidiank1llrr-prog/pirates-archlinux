@@ -4,8 +4,8 @@
 #if defined(PIRATES_MODERN)
 
 #include <cstddef>
-#include <initializer_list>
 #include <string_view>
+#include <vector>
 
 #include "core/String.h"
 #include "core/TextFormat.h"
@@ -13,6 +13,12 @@
 #include "core/Utf8FormatName.h"
 
 namespace IntroSceneText {
+
+enum eCaptionPublishResult {
+    CPR_SUCCESS,
+    CPR_INVALID_TEXT,
+    CPR_INSUFFICIENT_CAPACITY,
+};
 
 template <typename Formatter>
 inline bool CanUseUtf8Formatter(
@@ -39,22 +45,31 @@ inline bool CanUseUtf8Formatter(
 }
 
 template <typename Formatter>
-inline bool ApplyLegacyFormattingHook(
+inline eCaptionPublishResult PublishFormattedCaption(
     Formatter& formatter,
+    const Utf8Text& formatted,
     char* destination,
     std::size_t capacity)
 {
+    // Do not publish a prefix if the complete formatted result does not fit.
+    if (!CopyUtf8TextToBuffer(formatted, destination, capacity)) {
+        return CPR_INSUFFICIENT_CAPACITY;
+    }
+
     String decorated(destination);
     formatter.OnTextFormatted(&decorated);
     if (decorated.m_chars == nullptr) {
-        return false;
+        return CPR_INVALID_TEXT;
     }
 
     Utf8Text validated;
     if (!Utf8Text::TryCreate(std::string_view(decorated.m_chars), validated)) {
-        return false;
+        return CPR_INVALID_TEXT;
     }
-    return CopyUtf8TextToBuffer(validated, destination, capacity);
+    if (!CopyUtf8TextToBuffer(validated, destination, capacity)) {
+        return CPR_INSUFFICIENT_CAPACITY;
+    }
+    return CPR_SUCCESS;
 }
 
 template <typename Formatter>
@@ -73,11 +88,19 @@ inline void SetLiteralCaption(
     }
 
     destination[0] = '\0';
-    if (!TryFormatUtf8LiteralToBuffer(
-            formatter, formatter.m_language, source, destination, capacity) ||
-        !ApplyLegacyFormattingHook(formatter, destination, capacity)) {
-        destination[0] = '\0';
+    Utf8Text formatted;
+    if (!formatter.FormatUtf8Literal(source, &formatted)) {
         formatter.SetText(source);
+        return;
+    }
+
+    const eCaptionPublishResult result =
+        PublishFormattedCaption(formatter, formatted, destination, capacity);
+    if (result != CPR_SUCCESS) {
+        destination[0] = '\0';
+        if (result == CPR_INVALID_TEXT) {
+            formatter.SetText(source);
+        }
     }
 }
 
@@ -98,13 +121,22 @@ inline void SetNationalityCaption(
     }
 
     destination[0] = '\0';
-    const bool formatted = TryFormatUtf8TokensToBuffer(
-        formatter, formatter.m_language, source,
-        {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(listIndex))},
-        destination, capacity);
-    if (!formatted || !ApplyLegacyFormattingHook(formatter, destination, capacity)) {
-        destination[0] = '\0';
+    const std::vector<Utf8FormatArgument> arguments = {
+        Utf8FormatArgument::ListIndex(static_cast<std::size_t>(listIndex)),
+    };
+    Utf8Text formatted;
+    if (!formatter.FormatUtf8(source, arguments, &formatted)) {
         formatter.SetText(source, listIndex);
+        return;
+    }
+
+    const eCaptionPublishResult result =
+        PublishFormattedCaption(formatter, formatted, destination, capacity);
+    if (result != CPR_SUCCESS) {
+        destination[0] = '\0';
+        if (result == CPR_INVALID_TEXT) {
+            formatter.SetText(source, listIndex);
+        }
     }
 }
 
@@ -127,13 +159,25 @@ inline void SetWelcomeCaption(
 
     destination[0] = '\0';
     const auto nameArgument = Utf8FormatName::TryCreate(playerName);
-    if (!nameArgument ||
-        !TryFormatUtf8TokensToBuffer(
-            formatter, formatter.m_language, source, {*nameArgument},
-            destination, capacity) ||
-        !ApplyLegacyFormattingHook(formatter, destination, capacity)) {
-        destination[0] = '\0';
+    if (!nameArgument) {
         formatter.SetText(source, playerName);
+        return;
+    }
+
+    const std::vector<Utf8FormatArgument> arguments = {*nameArgument};
+    Utf8Text formatted;
+    if (!formatter.FormatUtf8(source, arguments, &formatted)) {
+        formatter.SetText(source, playerName);
+        return;
+    }
+
+    const eCaptionPublishResult result =
+        PublishFormattedCaption(formatter, formatted, destination, capacity);
+    if (result != CPR_SUCCESS) {
+        destination[0] = '\0';
+        if (result == CPR_INVALID_TEXT) {
+            formatter.SetText(source, playerName);
+        }
     }
 }
 
