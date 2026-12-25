@@ -77,6 +77,7 @@ inline void SetLiteralCaption(
             formatter, formatter.m_language, source, destination, capacity) ||
         !ApplyLegacyFormattingHook(formatter, destination, capacity)) {
         destination[0] = '\0';
+        formatter.SetText(source);
     }
 }
 
@@ -103,6 +104,7 @@ inline void SetNationalityCaption(
         destination, capacity);
     if (!formatted || !ApplyLegacyFormattingHook(formatter, destination, capacity)) {
         destination[0] = '\0';
+        formatter.SetText(source, listIndex);
     }
 }
 
@@ -131,6 +133,7 @@ inline void SetWelcomeCaption(
             destination, capacity) ||
         !ApplyLegacyFormattingHook(formatter, destination, capacity)) {
         destination[0] = '\0';
+        formatter.SetText(source, playerName);
     }
 }
 
