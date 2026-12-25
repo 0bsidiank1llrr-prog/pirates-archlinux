@@ -64,7 +64,7 @@ Every lexical occurrence is listed. Format expressions and argument expressions 
 | src/town/TownMenu.cpp | 484 | SetText | `DivideLoot` | "Are you sure you want to retire and end your career?\n No, adventure awaits.\n Yes, it is "
                           "time.\n" |  | — | literal | candidate; consumer review |
 | src/town/TownMenu.cpp | 506 | SetText | `DivideLoot` | "@MONTH @NUM\n" | g_elapsedGameTicks / TICKS_PER_MONTH % s_monthsPerYear, g_eraStartYear + g_elapsedYears | @MONTH, @NUM | literal | candidate; consumer review |
-| src/town/TownMenu.cpp | 857 | SetText | `VisitTown` | description | (int)stats.nation, GetCityRank(cityIndex), g_cityNames[cityIndex], stats.populationLevel * s_townPeoplePerPopulationLevel | — | dynamic/conditional | candidate; consumer review |
+| src/town/TownMenu.cpp | 857 | SetText | `VisitTown` | description | (int)stats.nation, GetCityRank(cityIndex), g_cityNames[cityIndex], stats.populationLevel * s_townPeoplePerPopulationLevel | @NATIONALITY, @CITYTYPE, @CITYNAME, @NUM (dynamic `description`) | dynamic/conditional | candidate; consumer review |
 | src/town/TownMenu.cpp | 860 | AppendText | `VisitTown` | "@UNIQUES" | cityIndex | @UNIQUES | literal | chain-only |
 | src/town/TownMenu.cpp | 866 | AppendText | `VisitTown` | "\nDo you...\n" |  | — | literal | chain-only |
 | src/town/TownMenu.cpp | 868 | AppendText | `VisitTown` | " Talk to the Captain\n" |  | — | literal | chain-only |
@@ -597,7 +597,7 @@ The production eTextTokenKind enum distinguishes:
 
 - @NUM → Number(int), never a list index.
 - @CHAR → Character(char32_t); source sites often explicitly cast to char because mission letters are ASCII.
-- @CITYTYPE is __VAR → ListIndex. At TownMenu.cpp:857 it occupies the second placeholder and receives `GetCityRank(cityIndex)`; validate that producer's range and mapping against the `[CITYTYPE]` Value order.
+- @CITYTYPE is __VAR → ListIndex. The dynamic `description` alternatives at TownMenu.cpp:840–850 place it after @NATIONALITY; the SetText at line 857 supplies `GetCityRank(cityIndex)` in that second token position. Validate the producer's range and mapping against the `[CITYTYPE]` Value order.
 - @RELATIVE, @QUAYLE, @NATIONALITY, @ANATIONALITY and all other __VAR tokens → ListIndex(size_t), not String.
 - @TOP10, @NPCNAME, @EVILNAME and @PCNAME use configured fixed-gender semantics. In this RU resource they are __MALE: use fixed male singular Name metadata; do not infer gender from runtime character.
 - @CITYNAME and @SHIPNAME are __PER: Name with gender-sensitive singular metadata.
