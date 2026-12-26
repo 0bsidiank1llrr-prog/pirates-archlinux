@@ -576,9 +576,16 @@ void RunBarmaidPromotionCase(int promotion, unsigned seed, const char* expectedP
     Require(!g_tavernSceneMessageBoxes.empty(),
             "barmaid promotion rumour must be published through the real message-box boundary");
     const std::string rumour = NormalizeWhitespace(g_tavernSceneMessageBoxes[0]);
-    Require(rumour.find("Congratulations") != std::string::npos &&
-            rumour.find(expectedPhrase) != std::string::npos,
-            "barmaid must publish the correct promotion / Letter-of-Marque dialogue");
+    if (rumour.find("Congratulations") == std::string::npos ||
+        rumour.find(expectedPhrase) == std::string::npos) {
+        std::cerr << "Barmaid promotion seed=" << seed << " rank=" << promotion
+                  << " expected=[" << expectedPhrase << "] captured=[" << rumour << "]\\n";
+        for (std::size_t i = 0; i < g_tavernSceneMessageBoxes.size(); ++i) {
+            std::cerr << "  box[" << i << "]=[" << NormalizeWhitespace(g_tavernSceneMessageBoxes[i])
+                      << "]\\n";
+        }
+        throw std::runtime_error("barmaid must publish the correct promotion / Letter-of-Marque dialogue");
+    }
     if (expectLetterOfMarque) {
         Require(rumour.find("dripping in gold") != std::string::npos,
                 "Letter-of-Marque rumour must retain its distinct gold suffix");
