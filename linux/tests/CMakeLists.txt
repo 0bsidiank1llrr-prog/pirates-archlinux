@@ -427,6 +427,9 @@ foreach(case_name IN ITEMS
     bartender_city_remark_matrix
     bartender_annoying_captain_refusal
     barmaid_guard_apology
+    villain_duel_daughter_rescue
+    villain_duel_prison_loss
+    barmaid_guard_challenge_win_loss
     barmaid_promotion_and_empty_rumour_retry
     barmaid_rumour_specialist
     barmaid_rumour_notoriety

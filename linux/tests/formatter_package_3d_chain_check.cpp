@@ -13,6 +13,7 @@
 #include "core/TextWrap.h"
 #include "core/Utf8Text.h"
 #include "core/Utf8NamesCodec.h"
+#include "duel/Duel.h"
 #include "game/Challenge.h"
 #include "game/EventLog.h"
 #include "game/GameGlobals.h"
@@ -40,6 +41,19 @@ extern int g_tavernSceneRouteShip;
 extern int g_tavernSceneRouteKind;
 extern int g_tavernSceneInputFlushCalls;
 extern int g_tavernSceneQuestSummaryCalls;
+extern int g_tavernSceneDuelCalls;
+extern int g_tavernSceneDuelStage;
+extern int g_tavernSceneDuelOpponentLevel;
+extern int g_tavernSceneDuelOpponent;
+extern DuelOptions g_tavernSceneLastDuelOptions;
+extern int g_tavernSceneFoundPersonCalls;
+extern int g_tavernSceneFoundPersonKind;
+extern int g_tavernSceneFoundPersonCity;
+extern std::string g_tavernSceneFoundPersonText;
+extern int g_tavernScenePrisonCalls;
+extern int g_tavernScenePrisonCity;
+extern std::string g_tavernScenePrisonText;
+void SetTavernSceneDuelOutcome(int outcome);
 void ResetTavernSceneCapture();
 void SetTavernSceneCommandSequence(const int* commands, std::size_t count);
 void SetTavernSceneMessageBoxResults(const int* results, std::size_t count);
@@ -519,6 +533,136 @@ void TestBartenderAnnoyingCaptainRefusal() {
             "bartender refusal must return to the person menu and leave normally");
 }
 
+
+void ConfigureVillainDuelFixture() {
+    Initialize();
+    g_lastCityVisited = 4;
+    g_cityStats[4].nation = NAT_Spanish;
+    g_cityStats[4].type = CT_SpanishCity;
+    g_cityStats[4].flags = static_cast<eCityFlags>(0);
+    g_player.morale = 10;
+    g_player.promotions[NAT_Spanish] = R_Captain;
+    g_cities[4].romanceProgress = RP_None;
+    SetName(g_evilNames[0], "Colonel Mendoza", NG_MALE);
+    std::memset(g_missions, 0, sizeof(g_missions));
+    std::memset(g_villainQuests, 0, sizeof(g_villainQuests));
+    g_missions[1].basicType = BMT_HuntPerson;
+    g_missions[1].city = 4;
+    g_missions[1].ship = -1;
+    g_missions[1].detailedType = MT_DefeatMendoza;
+    g_missions[1].villainQuestIndex = 1;
+    g_villainQuests[1].villain = V_Mendoza;
+    g_talkedToInTavern = 0;
+    g_curRecruitableMen = 0;
+    g_tavernRecruitResult = -1;
+    g_textFormatter.m_language = LANGUAGE_RUSSIAN;
+    g_eventLog[0].type = LE_HealthySugarCrop;
+    g_eventLog[0].arg1 = 3;
+    g_eventLog[0].arg2 = 0;
+    g_eventLog[0].arg3 = 0;
+    g_logEventCount = 1;
+    g_strBuffer[0] = '\0';
+    ResetTavernSceneCapture();
+    const int commands[] = {TavernSceneBartenderCommand(), TavernSceneLeaveCommand()};
+    SetTavernSceneCommandSequence(commands, sizeof(commands) / sizeof(commands[0]));
+    const int results[] = {0}; // TAVERN_CHOICE_CONFRONT_VILLAIN
+    SetTavernSceneMessageBoxResults(results, sizeof(results) / sizeof(results[0]));
+}
+
+void TestVillainDuelDaughterRescue() {
+    ConfigureVillainDuelFixture();
+    SetTavernSceneDuelOutcome(DO_Won);
+    VisitTavern(4);
+
+    Require(g_tavernSceneDuelCalls == 1 && g_tavernSceneDuelStage == DST_Tavern,
+            "accepting the Mendoza lead must run the production tavern duel exactly once");
+    Require(g_tavernSceneDuelOpponent == V_Mendoza,
+            "the tavern duel must receive the quest's actual Mendoza opponent");
+    Require(std::string(g_tavernSceneLastDuelOptions.text0.m_chars).find("Капитан") != std::string::npos,
+            "DuelOptions.text0 must own the formatted UTF-8 player name");
+    Require(std::string(g_tavernSceneLastDuelOptions.text1.m_chars).find("дочь") != std::string::npos,
+            "Mendoza DuelOptions.text1 must retain the daughter-result dialogue");
+    Require(std::string(g_tavernSceneLastDuelOptions.text2.m_chars).find("тюрьму") != std::string::npos,
+            "DuelOptions.text2 must retain the loss/prison dialogue");
+    Require(g_tavernSceneFoundPersonCalls == 1 && g_tavernSceneFoundPersonCity == 4,
+            "winning against Mendoza must run the daughter-rescue scene update once in the quest city");
+    Require(g_tavernSceneFoundPersonText.find("Капитан") != std::string::npos &&
+            g_tavernSceneFoundPersonText.find("Медицинский город") != std::string::npos,
+            "the daughter-result publication must format the authoritative player and city names");
+    Require(g_cities[4].romanceProgress == RP_None + 1,
+            "rescuing the daughter must advance the city's romance progress exactly once");
+    Require(g_tavernScenePrisonCalls == 0 && g_player.morale == 10,
+            "a winning villain duel must not enter prison or reduce morale");
+    Require(std::string(g_tavernSceneLastDuelOptions.text0.m_chars).find("Капитан") != std::string::npos,
+            "the captured DuelOptions text must survive the later daughter-buffer publication");
+}
+
+void TestVillainDuelPrisonLoss() {
+    ConfigureVillainDuelFixture();
+    SetTavernSceneDuelOutcome(DO_Lost);
+    VisitTavern(4);
+
+    Require(g_tavernSceneDuelCalls == 1,
+            "declining no: the accepted Mendoza lead must enter one duel before its loss result");
+    Require(g_tavernScenePrisonCalls == 1 && g_tavernScenePrisonCity == 4,
+            "losing the villain duel must enter the prison scene in the visited city exactly once");
+    Require(g_tavernScenePrisonText.find("Медицинский город") != std::string::npos,
+            "the prison notice must format the authoritative UTF-8 city name");
+    Require(g_player.morale == 9 && g_bOutOfPrison == 0,
+            "the prison outcome must reduce morale and clear the out-of-prison state");
+    Require(g_tavernSceneFoundPersonCalls == 0 && g_cities[4].romanceProgress == RP_None,
+            "a lost villain duel must not publish the daughter rescue or advance romance");
+    Require(std::string(g_tavernSceneLastDuelOptions.text0.m_chars).find("Капитан") != std::string::npos,
+            "DuelOptions' owned introduction must survive the later prison-buffer publication");
+}
+
+void TestBarmaidGuardChallengeWinLoss() {
+    const auto run = [](int duelOutcome, bool expectWin) {
+        Initialize();
+        g_lastCityVisited = 4;
+        g_cityStats[4].nation = NAT_Spanish;
+        g_cityStats[4].type = CT_SpanishCity;
+        g_cityStats[4].flags = CF_HasAnnoyingCaptainInTavern;
+        g_player.crew = 10;
+        g_cities[4].baseRecruitableMen = 0;
+        g_curRecruitableMen = 0;
+        g_textFormatter.m_language = LANGUAGE_RUSSIAN;
+        g_logEventCount = 1;
+        g_eventLog[0].type = LE_HealthySugarCrop;
+        g_eventLog[0].arg1 = 3;
+        ResetTavernSceneCapture();
+        const int commands[] = {TavernSceneBarmaidCommand(), TavernSceneLeaveCommand()};
+        SetTavernSceneCommandSequence(commands, sizeof(commands) / sizeof(commands[0]));
+        const int results[] = {1, MBR_TIMED_OUT}; // challenge captain, then let its wait-box time out
+        SetTavernSceneMessageBoxResults(results, sizeof(results) / sizeof(results[0]));
+        SetTavernSceneDuelOutcome(duelOutcome);
+        VisitTavern(4);
+
+        Require(g_tavernSceneDuelCalls == 1 && g_tavernSceneDuelStage == DST_Tavern,
+                "challenging the captain must invoke exactly one production tavern duel");
+        Require(std::string(g_tavernSceneLastDuelOptions.text0.m_chars) == "Annoying Captain",
+                "the guard duel must receive its exact un-tokenized opponent label");
+        if (expectWin) {
+            Require((g_cityStats[4].flags & CF_HasAnnoyingCaptainInTavern) == 0,
+                    "winning the captain duel must clear the annoying-captain city flag");
+            Require(g_cities[4].baseRecruitableMen > 0 && g_curRecruitableMen > 0 &&
+                    g_tavernRecruitResult == TAVERN_RECRUITS_WAITING,
+                    "winning the captain duel must add the promised recruits after victory");
+            Require(g_tavernSceneMessageBoxes.size() >= 2,
+                    "the victory path must publish the barmaid's admiration message");
+        } else {
+            Require((g_cityStats[4].flags & CF_HasAnnoyingCaptainInTavern) != 0,
+                    "losing the captain duel must preserve the annoying-captain flag");
+            Require(g_cities[4].baseRecruitableMen == 0 && g_curRecruitableMen == 0,
+                    "losing the captain duel must not grant the victory recruit bonus");
+            Require(g_tavernRecruitResult != TAVERN_RECRUITS_WAITING,
+                    "losing the captain duel must not queue waiting recruits");
+        }
+    };
+    run(DO_Won, true);
+    run(DO_Lost, false);
+}
+
 void TestBarmaidGuardApology() {
     Initialize();
     g_lastCityVisited = 4;
@@ -973,6 +1117,9 @@ void Run(const std::string& scenario) {
     if (scenario == "bartender_city_remark_matrix") return TestBartenderCityRemarkMatrix();
     if (scenario == "bartender_annoying_captain_refusal") return TestBartenderAnnoyingCaptainRefusal();
     if (scenario == "barmaid_guard_apology") return TestBarmaidGuardApology();
+    if (scenario == "villain_duel_daughter_rescue") return TestVillainDuelDaughterRescue();
+    if (scenario == "villain_duel_prison_loss") return TestVillainDuelPrisonLoss();
+    if (scenario == "barmaid_guard_challenge_win_loss") return TestBarmaidGuardChallengeWinLoss();
     if (scenario == "barmaid_promotion_and_empty_rumour_retry") return TestBarmaidPromotionAndEmptyRumourRetry();
     if (scenario == "barmaid_rumour_specialist") return RunBarmaidRumourCase(1, 6);
     if (scenario == "barmaid_rumour_notoriety") return RunBarmaidRumourCase(2, 8);

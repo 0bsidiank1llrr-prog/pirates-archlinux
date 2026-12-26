@@ -44,6 +44,18 @@ int g_tavernSceneRouteShip = -1;
 int g_tavernSceneRouteKind = -1;
 int g_tavernSceneInputFlushCalls = 0;
 int g_tavernSceneQuestSummaryCalls = 0;
+int g_tavernSceneDuelCalls = 0;
+int g_tavernSceneDuelStage = -1;
+int g_tavernSceneDuelOpponentLevel = -1;
+int g_tavernSceneDuelOpponent = -1;
+DuelOptions g_tavernSceneLastDuelOptions;
+int g_tavernSceneFoundPersonCalls = 0;
+int g_tavernSceneFoundPersonKind = -1;
+int g_tavernSceneFoundPersonCity = -1;
+std::string g_tavernSceneFoundPersonText;
+int g_tavernScenePrisonCalls = 0;
+int g_tavernScenePrisonCity = -1;
+std::string g_tavernScenePrisonText;
 
 namespace {
 std::vector<int> s_tavernSceneCommands;
@@ -97,6 +109,18 @@ void ResetTavernSceneCapture() {
     g_tavernSceneRouteKind = -1;
     g_tavernSceneInputFlushCalls = 0;
     g_tavernSceneQuestSummaryCalls = 0;
+    g_tavernSceneDuelCalls = 0;
+    g_tavernSceneDuelStage = -1;
+    g_tavernSceneDuelOpponentLevel = -1;
+    g_tavernSceneDuelOpponent = -1;
+    g_tavernSceneLastDuelOptions = DuelOptions{};
+    g_tavernSceneFoundPersonCalls = 0;
+    g_tavernSceneFoundPersonKind = -1;
+    g_tavernSceneFoundPersonCity = -1;
+    g_tavernSceneFoundPersonText.clear();
+    g_tavernScenePrisonCalls = 0;
+    g_tavernScenePrisonCity = -1;
+    g_tavernScenePrisonText.clear();
     s_tavernSceneCommands.clear();
     s_tavernSceneCommandIndex = 0;
     s_tavernSceneMessageBoxResults.clear();
@@ -203,8 +227,17 @@ void StartSeaSounds(bool) {}
 void RemoveShipFromFleet(int) {}
 void SetGoodPrices(int) {}
 void EndShipGroupMission(int, int) {}
-void SpendTimeInPrison(int) {}
-void PlayFoundPersonAnimationAndUpdateState(int, int, bool) {}
+void SpendTimeInPrison(int city) {
+    ++g_tavernScenePrisonCalls;
+    g_tavernScenePrisonCity = city;
+    g_tavernScenePrisonText = g_strBuffer;
+}
+void PlayFoundPersonAnimationAndUpdateState(int kind, int city, bool) {
+    ++g_tavernSceneFoundPersonCalls;
+    g_tavernSceneFoundPersonKind = kind;
+    g_tavernSceneFoundPersonCity = city;
+    g_tavernSceneFoundPersonText = g_strBuffer;
+}
 void UpdateCrewAndCargoAllocation(int, int) {}
 void UpdateVillainQuestInfo(int) {}
 int GetClosestVillainQuestInfo(int, int) { return 0; }
@@ -213,6 +246,17 @@ void ShowVillainQuestSummary(int) { ++g_tavernSceneQuestSummaryCalls; }
 int AddVillainQuest(eVillainQuestType, int, int, eVillain) { return 1; }
 int CreateVillainShip(int, int) { return 30; }
 int GiveMapPiece(eMapQuestType, int, int, int, bool) { return 0; }
-DuelOutcome* Duel(int, DuelOutcome*, int, int, int, int, int, eVillain, int, SceneModel*, DuelOptions*) {
-    return NULL;
+static int s_tavernSceneDuelOutcome = DO_Lost;
+void SetTavernSceneDuelOutcome(int outcome) { s_tavernSceneDuelOutcome = outcome; }
+DuelOutcome* Duel(int stage, DuelOutcome* result, int, int, int, int opponentLevel,
+                  int, eVillain opponent, int, SceneModel*, DuelOptions* options) {
+    ++g_tavernSceneDuelCalls;
+    g_tavernSceneDuelStage = stage;
+    g_tavernSceneDuelOpponentLevel = opponentLevel;
+    g_tavernSceneDuelOpponent = opponent;
+    if (options != NULL) g_tavernSceneLastDuelOptions = *options;
+    result->wonLost = static_cast<eDuelOutcome>(s_tavernSceneDuelOutcome);
+    result->playerCrew = g_player.crew;
+    result->enemyCrew = 0;
+    return result;
 }
