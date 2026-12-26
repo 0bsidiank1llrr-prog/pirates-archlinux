@@ -174,7 +174,7 @@ ctest --test-dir build/linux --output-on-failure -R '^game\\.formatter_package_3
 The initial implementation migrates **79 of the 84 audited source formatter operations**:
 - 52 `SetText` calls and 27 `AppendText` calls use the new `TavernUtf8Chain` typed adapter.
 - Five original calls remain at their owner boundaries: the two event-intro SetText paths, two final intro-tail appends, and the bartender prefix that precedes side-effecting delivery/gossip helpers.
-- Two additional pure newline appends are staged through the typed chain; these are buffer operations rather than additional audited formatter calls.
+- Two additional raw newline appends use `TavernUtf8Chain::AppendRawLiteral`: Modern stages them as UTF-8 literals with raw-`strcat` fallback, while Matching performs the original `strcat` directly. They are buffer operations rather than additional audited formatter calls.
 - All 17 `WordWrap` and seven `WordWrapToThreeLines` consumption points publish atomically through the adapter. Explicit publication also occurs before the Duel opponent labels, the barmaid route-title consumer, the farewell box and the existing empty-rumour retry predicate.
 
 The five legacy calls are deliberate. `DescribeLogEvent`, `DescribeNearbyDeliveryMission`, `CommentAboutDaughterOrUpgradeOrGoods` and `CreateRaymondoQuest` retain their existing call sites and execution count; none is captured in a formatter fallback callback. This prevents a failed UTF-8 conversion from replaying event generation, delivery-ship creation, RNG, or quest/mission side effects. The accepted B1 stock-game provenance conclusion remains unchanged.
