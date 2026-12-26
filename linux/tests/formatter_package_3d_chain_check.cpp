@@ -1,6 +1,7 @@
 #include "formatter_package_3a_test_support.h"
 #include "utf8_name_lifecycle_support.h"
 
+#include <cctype>
 #include <cstring>
 #include <iostream>
 #include <stdexcept>
@@ -33,6 +34,24 @@ void ResetTavernSceneCapture();
 namespace {
 void Require(bool condition, const char* message) {
     if (!condition) throw std::runtime_error(message);
+}
+
+// VisitTavern wraps the intro at 56 columns. Normalize layout whitespace when
+// checking semantic text so a line break between UTF-8 name words is not
+// mistaken for a missing or stale name.
+std::string NormalizeWhitespace(const std::string& value) {
+    std::string normalized;
+    bool pendingSpace = false;
+    for (unsigned char byte : value) {
+        if (std::isspace(byte)) {
+            pendingSpace = !normalized.empty();
+            continue;
+        }
+        if (pendingSpace) normalized.push_back(' ');
+        normalized.push_back(static_cast<char>(byte));
+        pendingSpace = false;
+    }
+    return normalized;
 }
 
 void SetName(NameRecord& record, const std::string& value, int gender, int plural = 0) {
@@ -304,13 +323,12 @@ void TestVisitTavernLeave() {
             "leaving the tavern must start and stop tavern audio exactly once");
     Require(g_tavernSceneFadeCalls == 1, "Modern Leave path must capture the outgoing scene fade");
     Require(g_package3ATestMessageBoxCount == 1, "Leave path must display its farewell box exactly once");
-    if (g_tavernSceneIntro.find("Медицинский город") == std::string::npos) {
-        std::cerr << "VisitTavern intro capture: [" << g_tavernSceneIntro << "]\\n";
-        std::cerr << "Current city record legacy: [" << g_cityNames[4].text.m_chars << "]\\n";
-        std::cerr << "Current city 4 UTF-8 store: [" << GetUtf8Names().cityNames[4] << "]\\n";
-        throw std::runtime_error("real VisitTavern intro must format the visited city's authoritative UTF-8 name");
-    }
-    Require(g_tavernSceneIntro.find("Город Ё") != std::string::npos,
+    const std::string normalizedIntro = NormalizeWhitespace(g_tavernSceneIntro);
+    Require(normalizedIntro.find("Медицинский город") != std::string::npos,
+            "real VisitTavern intro must format the visited city's authoritative UTF-8 name across WordWrap boundaries");
+    Require(normalizedIntro.find("LegacyCity4") == std::string::npos,
+            "real VisitTavern intro must not fall back to the stale legacy city-name record");
+    Require(normalizedIntro.find("Город Ё") != std::string::npos,
             "real VisitTavern intro must append the EventLog city's authoritative UTF-8 name");
     Require(g_strBuffer[0] != '\0', "farewell message must be published before the exit returns");
     Require(std::string(g_townSceneDialogText).empty(),
