@@ -377,7 +377,7 @@ void RunTavernIntroVariant(int language, int eventType, const char* expectedHead
     g_eventLog[0].arg2 = 0;
     g_eventLog[0].arg3 = 0;
     g_talkedToInTavern = 0;
-    g_tavernRecruitResult = TAVERN_RECRUITS_ABSENT;
+    g_tavernRecruitResult = -1;
     g_bPirateHavenRelations = false;
     g_strBuffer[0] = '\\0';
     ResetTavernSceneCapture();
