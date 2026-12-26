@@ -2,6 +2,7 @@
 #include "utf8_name_lifecycle_support.h"
 
 #include <cctype>
+#include <cstdlib>
 #include <cstring>
 #include <iostream>
 #include <stdexcept>
@@ -434,7 +435,7 @@ void RunBartenderCityRemarkCase(int nation, int wealth, int population, int aver
     g_curRecruitableMen = 0;
     g_tavernRecruitResult = -1;
     g_bPirateHavenRelations = false;
-    g_strBuffer[0] = '\\0';
+    g_strBuffer[0] = '\0';
     ResetTavernSceneCapture();
     const int commands[] = {TavernSceneBartenderCommand(), TavernSceneLeaveCommand()};
     SetTavernSceneCommandSequence(commands, sizeof(commands) / sizeof(commands[0]));
