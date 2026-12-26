@@ -143,7 +143,7 @@ int TavernSceneNextMessageBoxResult() {
     return MBR_TIMED_OUT;
 }
 
-int GetRoomForMoreCrew() { return 0; }
+int GetRoomForMoreCrew() { return 1; }
 int CommentAboutDaughterOrUpgradeOrGoods(int) { return 0; }
 int CommentAboutNearbyVillainQuests(int) { return 0; }
 int GetRoughDistanceToCity(int, int) { return 0; }

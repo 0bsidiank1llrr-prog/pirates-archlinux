@@ -38,6 +38,7 @@ void SetTavernSceneCommandSequence(const int* commands, std::size_t count);
 void SetTavernSceneMessageBoxResults(const int* results, std::size_t count);
 int TavernSceneBartenderCommand();
 int TavernSceneBarmaidCommand();
+int TavernSceneRecruitCommand();
 int TavernSceneLeaveCommand();
 
 namespace {
@@ -543,6 +544,81 @@ void TestBarmaidGuardApology() {
             "barmaid apology must return to the person menu and leave normally");
 }
 
+void RunRecruitBandCase(int wealthLevel, const char* expectedPhrase, bool accept) {
+    Initialize();
+    g_lastCityVisited = 4;
+    g_cityStats[4].nation = NAT_Spanish;
+    g_cityStats[4].type = CT_SpanishCity;
+    g_cityStats[4].flags = static_cast<eCityFlags>(0);
+    g_cityStats[4].wealthLevel = wealthLevel;
+    g_curRecruitableMen = TAVERN_MIN_RECRUITS;
+    g_cities[4].baseRecruitableMen = TAVERN_MIN_RECRUITS;
+    g_player.crew = 10;
+    g_tavernRecruitResult = -1;
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    g_strBuffer[0] = '\0';
+    ResetTavernSceneCapture();
+    const int commands[] = {TavernSceneRecruitCommand(), TavernSceneLeaveCommand()};
+    SetTavernSceneCommandSequence(commands, sizeof(commands) / sizeof(commands[0]));
+    const int results[] = {accept ? 0 : 1}; // first option hires; second declines
+    SetTavernSceneMessageBoxResults(results, sizeof(results) / sizeof(results[0]));
+
+    VisitTavern(4);
+
+    Require(!g_tavernSceneMessageBoxes.empty(),
+            "a recruit offer must be shown at the message-box UI boundary");
+    const std::string offer = NormalizeWhitespace(g_tavernSceneMessageBoxes[0]);
+    Require(offer.find(expectedPhrase) != std::string::npos,
+            "recruit offer must choose the correct wealth-band template");
+    Require(offer.find("3 men") != std::string::npos &&
+            offer.find("current crew of 10") != std::string::npos,
+            "recruit offer must preserve the recruit count and current crew arguments");
+    if (accept) {
+        Require(g_player.crew == 13,
+                "accepting a recruit offer must add the offered men to the player's crew");
+        Require(g_cities[4].baseRecruitableMen == 0 && g_curRecruitableMen == 0,
+                "accepting a recruit offer must consume the city's and tavern's recruit pools");
+    } else {
+        Require(g_player.crew == 10,
+                "declining a recruit offer must not change the player's crew");
+        Require(g_cities[4].baseRecruitableMen == TAVERN_MIN_RECRUITS &&
+                g_curRecruitableMen == TAVERN_MIN_RECRUITS,
+                "declining a recruit offer must preserve the recruit pools");
+    }
+    Require(g_tavernSceneChooseCalls == 2 && g_tavernSceneEndCalls == 1,
+            "recruit offer response must return to the menu and then leave normally");
+}
+
+void TestRecruitOfferMatrix() {
+    // All four wealth bands: 0, 1, 2 and the default (3+).
+    RunRecruitBandCase(25, "Times are tough in LegacyCity4", true);
+    RunRecruitBandCase(75, "Jobs are scarce in LegacyCity4", true);
+    RunRecruitBandCase(125, "The locals are mostly content", true);
+    RunRecruitBandCase(175, "Despite the booming economy", true);
+
+    // Declining has no gameplay-state effect.
+    RunRecruitBandCase(75, "Jobs are scarce in LegacyCity4", false);
+
+    // Below the minimum three recruits, the hiring offer is not shown.
+    Initialize();
+    g_lastCityVisited = 4;
+    g_cityStats[4].nation = NAT_Spanish;
+    g_cityStats[4].type = CT_SpanishCity;
+    g_curRecruitableMen = TAVERN_MIN_RECRUITS - 1;
+    g_cities[4].baseRecruitableMen = TAVERN_MIN_RECRUITS - 1;
+    g_player.crew = 10;
+    ResetTavernSceneCapture();
+    const int commands[] = {TavernSceneRecruitCommand(), TavernSceneLeaveCommand()};
+    SetTavernSceneCommandSequence(commands, sizeof(commands) / sizeof(commands[0]));
+    VisitTavern(4);
+    Require(!g_tavernSceneMessageBoxes.empty(),
+            "leaving below the recruit threshold must still show the ordinary farewell box");
+    Require(NormalizeWhitespace(g_tavernSceneMessageBoxes[0]).find("men offers to join") == std::string::npos,
+            "fewer than three available recruits must skip the recruit offer");
+    Require(g_player.crew == 10 && g_curRecruitableMen == TAVERN_MIN_RECRUITS - 1,
+            "below-threshold recruit availability must leave gameplay state unchanged");
+}
+
 void Run(const std::string& scenario) {
     Initialize();
     if (scenario == "typed_names_and_raw_separators") return TestTypedNamesAndRawSeparators();
@@ -559,6 +635,7 @@ void Run(const std::string& scenario) {
     if (scenario == "bartender_city_remark_matrix") return TestBartenderCityRemarkMatrix();
     if (scenario == "bartender_annoying_captain_refusal") return TestBartenderAnnoyingCaptainRefusal();
     if (scenario == "barmaid_guard_apology") return TestBarmaidGuardApology();
+    if (scenario == "recruit_offer_matrix") return TestRecruitOfferMatrix();
     throw std::runtime_error("unknown Package 3D chain scenario: " + scenario);
 }
 } // namespace
