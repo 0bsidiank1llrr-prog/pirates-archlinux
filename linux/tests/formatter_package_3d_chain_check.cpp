@@ -106,6 +106,37 @@ void TestDeliveryMissionSink() {
             "delivery helper must format the target with the authoritative UTF-8 name");
 }
 
+void TestDeliverySideEffectsNotReplayed() {
+    extern int g_tavernChainSpawnCalls;
+    extern int g_tavernChainGetShipNameCalls;
+
+    g_deliveryMissions[1].type = MT_DeliverImmigrants;
+    g_deliveryMissions[1].targetCity = 4;
+    g_deliveryMissions[1].ship = -1;
+
+    TavernUtf8Chain chain;
+    chain.SetText("Bartender: ");
+    const int delivery = DescribeNearbyDeliveryMission(1, 1000, -1, &chain);
+    Require(delivery == 1, "immigrant delivery helper must select its mission");
+    Require(g_tavernChainSpawnCalls == 1,
+            "delivery ship producer must run once before formatter publication");
+    Require(g_tavernChainGetShipNameCalls == 1,
+            "ship-name producer must run once before formatter publication");
+    Require(g_deliveryMissions[1].ship == 30 && g_ships[30].nation == NAT_Spanish,
+            "delivery mission and launched ship must be assigned once");
+    Require((g_ships[30].flags & SF_Rumoured) != 0,
+            "the delivery postlude must still mark the ship rumoured");
+
+    // The deliberately undefined CP1251 byte in the scratch ship name makes
+    // typed argument conversion fail. Publish must replay text-only callbacks,
+    // not re-run SpawnDeliveryMission/GetShipName or other gameplay producers.
+    chain.Wrap(220, 0);
+    Require(g_tavernChainSpawnCalls == 1 && g_tavernChainGetShipNameCalls == 1,
+            "whole-chain legacy fallback must not replay delivery/ship side effects");
+    Require(std::string(g_strBuffer).find("Bartender:") != std::string::npos,
+            "legacy fallback must preserve the complete existing bartender prefix");
+}
+
 void TestLegacyLanguageReplay() {
     g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
     TavernUtf8Chain chain;
@@ -122,6 +153,7 @@ void Run(const std::string& scenario) {
     if (scenario == "typed_names_and_raw_separators") return TestTypedNamesAndRawSeparators();
     if (scenario == "event_log_sink") return TestEventLogSink();
     if (scenario == "delivery_mission_sink") return TestDeliveryMissionSink();
+    if (scenario == "delivery_side_effects_not_replayed") return TestDeliverySideEffectsNotReplayed();
     if (scenario == "legacy_language_replay") return TestLegacyLanguageReplay();
     throw std::runtime_error("unknown Package 3D chain scenario: " + scenario);
 }
