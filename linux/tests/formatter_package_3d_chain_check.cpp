@@ -222,7 +222,7 @@ void TestThreeLineWrapPublication() {
     const std::string output(g_strBuffer);
     Require(!output.empty(), "three-line wrapper must publish the staged message");
     int lines = 1;
-    for (char byte : output) if (byte == '\\n') ++lines;
+    for (char byte : output) if (byte == '\n') ++lines;
     Require(lines <= 3, "three-line wrapper must not publish more than three lines");
     Require(output.find("ending.") != std::string::npos,
             "three-line wrapper must preserve the end of the dialogue");
@@ -276,7 +276,7 @@ void TestLegacyLanguageReplay() {
 void TestVisitTavernLeave() {
     g_lastCityVisited = 4;
     g_cityStats[4].nation = NAT_Spanish;
-    g_cityStats[4].flags = 0;
+    g_cityStats[4].flags = static_cast<eCityFlags>(0);
     g_cityStats[4].xPosLo = 40;
     g_cityStats[4].yPosLo = 40;
     g_eventLog[0].type = LE_HealthySugarCrop;
