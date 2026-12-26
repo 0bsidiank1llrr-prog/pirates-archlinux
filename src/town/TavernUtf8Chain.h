@@ -101,6 +101,16 @@ public:
 #endif
     }
 
+    // Append bytes to the legacy output buffer without invoking the formatter
+    // hook. This preserves the semantics of the original raw strcat sites.
+    void AppendRawLiteral(const char* literal) {
+#ifdef PIRATES_MODERN
+        m_chain.AppendLiteral(literal, [literal] { strcat(g_strBuffer, literal); });
+#else
+        strcat(g_strBuffer, literal);
+#endif
+    }
+
     template <class A1>
     void AppendText(const char* format, const A1& a1) {
 #ifdef PIRATES_MODERN
