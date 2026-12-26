@@ -171,3 +171,15 @@ Chronological record of accepted, durable project knowledge. This is a milestone
 - Added a source-identifying remark when a Russian UTF-8 chain falls back to the complete legacy sequence; non-Russian legacy selection remains silent.
 - Kept the matching oracle supported: `TownUtf8Chain.h` gates C++11/17 facilities and modern-only chain calls behind `PIRATES_MODERN`; non-modern `ListNearbyColonies` retains its original signature and direct legacy formatter calls remain in source order. Registered the new header in `pirates.vcxproj`. `CLAUDE.md` already describes the matching oracle; `STYLE.md` now explicitly requires C++03 compatibility outside `PIRATES_MODERN`.
 - Matching compiler execution is not available in the Linux/Arch CI job; a static source contract checks that chain operations are immediately guarded and the matching helper branch is free of modern-only language/library facilities. This is not a substitute for actually running cl 13.10. Linux CI must still pass before merge.
+
+
+## 2026-12-26 — Formatter Package 3D Tavern implementation (initial)
+
+- Confirmed upstream PR #135 (Package 3C) was merged at `ff830672b1e2988d59877897e33fae28cdc47935`. Safely synchronized the user's fork `main` by merging upstream `main` through fork PR #3 (merge commit `ec15e0279dabf8720ac09e6dfc79330aa77548ab`); no force push and no fork-only history was dropped.
+- Created `feat/formatter-package3d-tavern` from the synchronized fork `main`.
+- Added `TavernUtf8Chain.h` with C++03-facing direct legacy overloads and a `PIRATES_MODERN` typed adapter. Token kinds/indices are validated; direct player/city/player-fleet names prefer the authoritative UTF-8 name store and preserve gender/plural metadata.
+- Extended `TownUtf8Chain` with vector token arguments, `WordWrapToThreeLines` staging/replay and explicit reset after publication.
+- Migrated 79/84 original Tavern formatter operations: 52 `SetText` + 27 `AppendText`. Five remain direct legacy at the event-intro and bartender/helper owner boundaries. Two additional pure newline appends are now owned by the typed staging chain. 17 `WordWrap` and seven `WordWrapToThreeLines` sites publish at their original boundaries.
+- Kept `DescribeLogEvent`, `DescribeNearbyDeliveryMission`, `CommentAboutDaughterOrUpgradeOrGoods` and `CreateRaymondoQuest` outside replay callbacks; source call counts remain 1, 1, 2 and 1 respectively. This keeps action/RNG helpers one-shot and preserves the original short-circuit behavior.
+- Added `tests/test_formatter_package_3d_source_contract.py` and registered `game.formatter_package_3d.source_contract`; registered `TavernUtf8Chain.h` in `pirates.vcxproj`. Updated the testing baseline, roadmap, project state and next steps.
+- The accepted 37-scenario production-linked Tavern runtime matrix is not yet implemented. The static source contract is supplementary. No local build, CTest, runtime or visual execution is claimed; current-branch Linux/Arch CI remains pending.
