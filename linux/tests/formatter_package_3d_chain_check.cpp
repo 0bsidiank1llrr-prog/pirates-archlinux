@@ -593,8 +593,8 @@ void TestVillainDuelDaughterRescue() {
 
     Require(g_tavernSceneDuelCalls == 1 && g_tavernSceneDuelStage == DST_Tavern,
             "accepting the Mendoza lead must run the production tavern duel exactly once");
-    Require(g_tavernScenePopScreenCalls == 2,
-            "losing the Mendoza duel must pop the tavern screen before the duel and again for the prison transition");
+    Require(g_tavernScenePopScreenCalls == 1,
+            "winning the Mendoza duel must pop the tavern screen once before entering the duel");
     Require(g_tavernSceneDuelOpponent == V_Mendoza,
             "the tavern duel must receive the quest's actual Mendoza opponent");
     Require(std::string(g_tavernSceneLastDuelOptions.text0.m_chars).find("Капитан") != std::string::npos,
@@ -623,8 +623,8 @@ void TestVillainDuelPrisonLoss() {
 
     Require(g_tavernSceneDuelCalls == 1,
             "declining no: the accepted Mendoza lead must enter one duel before its loss result");
-    Require(g_tavernScenePopScreenCalls == 1,
-            "the Mendoza duel transition must pop the tavern screen and request streaming once");
+    Require(g_tavernScenePopScreenCalls == 2,
+            "losing the Mendoza duel must pop the tavern screen before the duel and again for the prison transition");
     Require(g_tavernScenePrisonCalls == 1 && g_tavernScenePrisonCity == 4,
             "losing the villain duel must enter the prison scene in the visited city exactly once");
     Require(g_tavernScenePrisonText.find("Медицинский город") != std::string::npos,
@@ -663,8 +663,10 @@ void TestBarmaidGuardChallengeWinLoss() {
                 "challenging the captain must invoke exactly one production tavern duel");
         Require(g_tavernScenePopScreenCalls == 1,
                 "the guard challenge must pop the tavern screen and request streaming once");
-        Require(g_tavernSceneDuelOpponentLabel == "Annoying Captain",
-                "the guard duel must receive its exact un-tokenized opponent label in the production text buffer");
+        if (g_tavernSceneDuelOpponentLabel != "Annoying Captain") {
+            throw std::runtime_error("guard duel opponent label mismatch; actual=[" +
+                                     g_tavernSceneDuelOpponentLabel + "]");
+        }
         if (expectWin) {
             Require((g_cityStats[4].flags & CF_HasAnnoyingCaptainInTavern) == 0,
                     "winning the captain duel must clear the annoying-captain city flag");
