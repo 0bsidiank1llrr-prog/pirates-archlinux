@@ -411,6 +411,7 @@ foreach(case_name IN ITEMS
     event_log_sink
     delivery_mission_sink
     delivery_type_matrix
+    raw_token_like_literal
     three_line_wrap_publication
     delivery_side_effects_not_replayed
     legacy_language_replay)
