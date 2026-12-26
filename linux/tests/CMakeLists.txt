@@ -397,8 +397,8 @@ target_include_directories(formatter_package_3d_chain_check PRIVATE
 target_compile_definitions(formatter_package_3d_chain_check PRIVATE
   PIRATES_MODERN PIRATES_BUGFIX PIRATES_FORMATTER_PACKAGE_3A_TEST
   PIRATES_TAVERN_UTF8_TEST PIRATES_LEGACY_CODEPAGE=1251
-  PIRATES_PACKAGE3A_RU_TEXT_INI=\\\" ${ROOT}/localization/ru/text.ini \\\"
-  PIRATES_PACKAGE3A_RU_STRINGS_TSV=\\\" ${ROOT}/localization/ru/strings.tsv \\\")
+  PIRATES_PACKAGE3A_RU_TEXT_INI=\\\"${ROOT}/localization/ru/text.ini\\\"
+  PIRATES_PACKAGE3A_RU_STRINGS_TSV=\\\"${ROOT}/localization/ru/strings.tsv\\\")
 target_compile_options(formatter_package_3d_chain_check PRIVATE
   -ffunction-sections -fdata-sections -fno-rtti -fexceptions
   -Wno-everything -Werror=non-pod-varargs)
