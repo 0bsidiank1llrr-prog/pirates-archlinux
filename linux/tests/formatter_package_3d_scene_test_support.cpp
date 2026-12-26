@@ -131,12 +131,12 @@ int ChooseTavernPerson(int) {
     return TC_Leave;
 }
 
-// Replace only the UI boundary: the production VisitTavern still formats and
-// publishes every message into g_strBuffer before it reaches this function.
-int ShowMessageBox(int, int, const char*, unsigned int, unsigned int,
-                   MessageBoxSceneFn, MessageBoxFrameFn, int, bool, bool) {
+void TavernSceneCaptureMessageBox() {
     ++g_tavernSceneMessageBoxCalls;
     g_tavernSceneMessageBoxes.push_back(g_strBuffer);
+}
+
+int TavernSceneNextMessageBoxResult() {
     if (s_tavernSceneMessageBoxResultIndex < s_tavernSceneMessageBoxResults.size()) {
         return s_tavernSceneMessageBoxResults[s_tavernSceneMessageBoxResultIndex++];
     }
