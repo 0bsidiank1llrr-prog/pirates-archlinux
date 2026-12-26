@@ -8,6 +8,7 @@
 
 #include "core/TextFormat.h"
 #include "core/TextWrap.h"
+#include "core/Utf8Text.h"
 #include "core/Utf8NamesCodec.h"
 #include "game/EventLog.h"
 #include "game/GameGlobals.h"
@@ -17,6 +18,7 @@
 
 extern int g_tavernChainSpawnCalls;
 extern int g_tavernChainGetShipNameCalls;
+extern bool g_tavernChainUseInvalidShipName;
 
 namespace {
 void Require(bool condition, const char* message) {
@@ -52,6 +54,9 @@ void Initialize() {
     std::memset(g_eventLog, 0, sizeof(g_eventLog));
     std::memset(g_deliveryMissions, 0, sizeof(g_deliveryMissions));
     g_logEventCount = 0;
+    g_tavernChainSpawnCalls = 0;
+    g_tavernChainGetShipNameCalls = 0;
+    g_tavernChainUseInvalidShipName = false;
 }
 
 void TestTypedNamesAndRawSeparators() {
@@ -109,10 +114,91 @@ void TestDeliveryMissionSink() {
             "delivery helper must format the target with the authoritative UTF-8 name");
 }
 
+void RunDeliveryCase(eMissionType type, short ship, int expectedSpawns, int expectedNames,
+                      bool expectedRumoured, const char* caseName) {
+    std::memset(g_deliveryMissions, 0, sizeof(g_deliveryMissions));
+    std::memset(&g_ships[30], 0, sizeof(g_ships[30]));
+    std::memset(g_missions, 0, sizeof(g_missions));
+    g_tavernChainSpawnCalls = 0;
+    g_tavernChainGetShipNameCalls = 0;
+    g_tavernChainUseInvalidShipName = false;
+
+    g_deliveryMissions[1].type = type;
+    g_deliveryMissions[1].targetCity = 4;
+    g_deliveryMissions[1].ship = ship;
+
+    TavernUtf8Chain chain;
+    chain.SetText("Bartender: ");
+    const int selected = DescribeNearbyDeliveryMission(1, 1000, -1, &chain);
+    Require(selected == 1, caseName);
+    Require(g_tavernChainSpawnCalls == expectedSpawns,
+            "delivery branch must spawn only the expected number of ships");
+    Require(g_tavernChainGetShipNameCalls == expectedNames,
+            "delivery branch must request a ship name only when its source branch does");
+    if (ship == -1 && expectedSpawns == 1) {
+        Require(g_deliveryMissions[1].ship == 30,
+                "ship-spawn branch must assign the spawned ship to the delivery record");
+        Require(g_ships[30].nation == NAT_Spanish,
+                "spawned delivery ship must inherit the target city's nation");
+    }
+    const short expectedShip = ship == -1 && expectedSpawns == 1 ? 30 : ship;
+    if (expectedRumoured && expectedShip > 0) {
+        Require((g_ships[expectedShip].flags & SF_Rumoured) != 0,
+                "a referenced delivery ship must retain the rumoured flag postlude");
+    }
+
+    chain.Wrap(220, 0);
+    const std::string output(g_strBuffer);
+    Require(output.find("Bartender:") != std::string::npos,
+            "delivery branch must append to the caller's existing message prefix");
+    Require(output.find("Медицинский город") != std::string::npos,
+            "delivery branch must format the authoritative target-city name");
+    Require(output.size() > std::strlen("Bartender: "),
+            "delivery branch must append a non-empty dialogue fragment");
+    Require(Utf8Text::IsValid(output), "delivery branch must publish valid UTF-8");
+}
+
+void TestDeliveryTypeMatrix() {
+    // All stock-reachable cases in DescribeNearbyDeliveryMission are exercised.
+    // MT_NationAttacksTown is intentionally excluded: provenance review found no
+    // stock-game producer for an active DeliveryMission of that type, so inventing
+    // a fixture would assert an unverified external/modded record contract.
+    RunDeliveryCase(MT_DeliverMedicineMan, 0, 0, 0, false, "medicine delivery must be selected");
+    RunDeliveryCase(MT_DeliverSeedlings, 0, 0, 0, false, "seedlings delivery must be selected");
+    RunDeliveryCase(MT_DeliverImmigrants, -1, 1, 1, true, "immigrant ship-spawn branch must be selected");
+    RunDeliveryCase(MT_DeliverAmnestyProposal, -1, 1, 1, true, "amnesty ship-spawn branch must be selected");
+    RunDeliveryCase(MT_DeliverTroops, -1, 1, 1, true, "troop ship-spawn branch must be selected");
+    RunDeliveryCase(MT_DeliverNewGovernor, -1, 1, 0, true, "new-governor ship-spawn branch must be selected");
+    RunDeliveryCase(MT_PiratesAttackTown, 30, 0, 0, true, "pirate-attack rumour branch must be selected");
+    RunDeliveryCase(MT_IndiansAttackTown, 30, 0, 0, true, "Indian-attack rumour branch must be selected");
+    RunDeliveryCase(MT_DeliverImmigrants, 30, 0, 1, true,
+                    "existing immigrant ship branch must not respawn the ship");
+    RunDeliveryCase(MT_DeliverAmnestyProposal, 30, 0, 1, true,
+                    "existing amnesty ship branch must not respawn the ship");
+    RunDeliveryCase(MT_DeliverTroops, 30, 0, 1, true,
+                    "existing troop ship branch must not respawn the ship");
+    RunDeliveryCase(MT_DeliverNewGovernor, 30, 0, 0, true,
+                    "existing new-governor ship branch must not respawn the ship");
+}
+
+void TestThreeLineWrapPublication() {
+    TavernUtf8Chain chain;
+    chain.SetText("A long tavern dialogue line that must be fitted into no more than three wrapped lines without losing the ending.");
+    chain.WrapToThreeLines(42);
+    const std::string output(g_strBuffer);
+    Require(!output.empty(), "three-line wrapper must publish the staged message");
+    int lines = 1;
+    for (char byte : output) if (byte == '\\n') ++lines;
+    Require(lines <= 3, "three-line wrapper must not publish more than three lines");
+    Require(output.find("ending.") != std::string::npos,
+            "three-line wrapper must preserve the end of the dialogue");
+}
+
 void TestDeliverySideEffectsNotReplayed() {
     g_deliveryMissions[1].type = MT_DeliverImmigrants;
     g_deliveryMissions[1].targetCity = 4;
     g_deliveryMissions[1].ship = -1;
+    g_tavernChainUseInvalidShipName = true;
 
     TavernUtf8Chain chain;
     chain.SetText("Bartender: ");
@@ -153,6 +239,8 @@ void Run(const std::string& scenario) {
     if (scenario == "typed_names_and_raw_separators") return TestTypedNamesAndRawSeparators();
     if (scenario == "event_log_sink") return TestEventLogSink();
     if (scenario == "delivery_mission_sink") return TestDeliveryMissionSink();
+    if (scenario == "delivery_type_matrix") return TestDeliveryTypeMatrix();
+    if (scenario == "three_line_wrap_publication") return TestThreeLineWrapPublication();
     if (scenario == "delivery_side_effects_not_replayed") return TestDeliverySideEffectsNotReplayed();
     if (scenario == "legacy_language_replay") return TestLegacyLanguageReplay();
     throw std::runtime_error("unknown Package 3D chain scenario: " + scenario);
