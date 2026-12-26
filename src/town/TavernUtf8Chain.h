@@ -105,9 +105,9 @@ public:
     // hook. This preserves the semantics of the original raw strcat sites.
     void AppendRawLiteral(const char* literal) {
 #ifdef PIRATES_MODERN
-        m_chain.AppendLiteral(literal, [literal] { strcat(g_strBuffer, literal); });
+        m_chain.AppendLiteral(literal, [literal] { std::strcat(g_strBuffer, literal); });
 #else
-        strcat(g_strBuffer, literal);
+        std::strcat(g_strBuffer, literal);
 #endif
     }
 
