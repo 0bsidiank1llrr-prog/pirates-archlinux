@@ -786,8 +786,8 @@ void RunBarmaidRumourCase(int rumourKind, unsigned seed) {
             // The scene fixture loads the Russian text.ini catalogue but sets
             // LANGUAGE_ENGLISH_US, so this route title intentionally exercises
             // the legacy CP1251 token path rather than the Modern UTF-8 catalogue.
-            const std::string frenchNationality("\\xF4\\xF0\\xE0\\xED\\xF6\\xF3\\xE7\\xF1\\xEA\\xE8\\xE9", 11);
-            const std::string sloopType("\\xD8\\xEB\\xFE\\xEF", 4);
+            const std::string frenchNationality("\xF4\xF0\xE0\xED\xF6\xF3\xE7\xF1\xEA\xE8\xE9", 11);
+            const std::string sloopType("\xD8\xEB\xFE\xEF", 4);
             Require(routeTitle.find(frenchNationality) != std::string::npos &&
                     routeTitle.find(sloopType) != std::string::npos &&
                     routeTitle.find("LegacyCity3") != std::string::npos,
