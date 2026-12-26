@@ -19,6 +19,7 @@
 #include "game/GameGlobals.h"
 #include "game/Utf8Names.h"
 #include "quest/Missions.h"
+#include "scene/TownInterior.h"
 #include "town/TavernUtf8Chain.h"
 #include "town/Tavern.h"
 #include "ui/MapScreen.h"
