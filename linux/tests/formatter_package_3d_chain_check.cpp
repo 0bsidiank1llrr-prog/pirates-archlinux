@@ -619,6 +619,74 @@ void TestRecruitOfferMatrix() {
             "below-threshold recruit availability must leave gameplay state unchanged");
 }
 
+void RunBartenderVillainNameCase(int missionIndex, int villain, const char* expectedName,
+                                     char expectedLetter = '\0') {
+    // Reuse the production scene and formatter, but provide only the mission
+    // and quest records needed to route the real bartender branch.
+    std::memset(g_missions, 0, sizeof(g_missions));
+    std::memset(g_villainQuests, 0, sizeof(g_villainQuests));
+    g_lastCityVisited = 4;
+    g_cityStats[4].nation = NAT_Spanish;
+    g_cityStats[4].type = CT_SpanishCity;
+    g_cityStats[4].flags = static_cast<eCityFlags>(0);
+    g_missions[missionIndex].basicType = BMT_HuntPerson;
+    g_missions[missionIndex].city = 4;
+    g_missions[missionIndex].ship = -1;
+    g_missions[missionIndex].villainQuestIndex = 1;
+    g_villainQuests[1].villain = villain;
+    g_talkedToInTavern = 0;
+    g_curRecruitableMen = 0;
+    g_tavernRecruitResult = -1;
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    g_eventLog[0].type = LE_HealthySugarCrop;
+    g_eventLog[0].arg1 = 3;
+    g_eventLog[0].arg2 = 0;
+    g_eventLog[0].arg3 = 0;
+    g_logEventCount = 1;
+    g_strBuffer[0] = '\0';
+    ResetTavernSceneCapture();
+    const int commands[] = {TavernSceneBartenderCommand(), TavernSceneLeaveCommand()};
+    SetTavernSceneCommandSequence(commands, sizeof(commands) / sizeof(commands[0]));
+    PiratesSrand(1);
+
+    VisitTavern(4);
+
+    Require(!g_tavernSceneMessageBoxes.empty(),
+            "bartender must publish the villain's hideout lead to the message-box UI");
+    const std::string lead = NormalizeWhitespace(g_tavernSceneMessageBoxes[0]);
+    Require(lead.find(expectedName) != std::string::npos,
+            "bartender lead must format the selected villain name");
+    if (expectedLetter != '\0') {
+        std::string letterMarker;
+        letterMarker.push_back(expectedLetter);
+        letterMarker += ". Chatterly";
+        Require(lead.find(letterMarker) != std::string::npos,
+                "criminal lead must preserve the mission-derived A-Z initial");
+    }
+    Require((g_talkedToInTavern & TP_Bartender) != 0,
+            "showing a villain lead must mark the bartender as visited");
+    Require(g_tavernSceneChooseCalls == 2 && g_tavernSceneEndCalls == 1,
+            "declining a villain lead must return to the menu without starting a duel");
+}
+
+void TestBartenderVillainNameMatrix() {
+    SetName(g_topPirateNames[V_HenryMorgan], "Henry Morgan", NG_MALE);
+    SetName(g_criminalNames[0], "Chatterly", NG_MALE);
+    SetName(g_evilNames[0], "Colonel Mendoza", NG_MALE);
+
+    // All three VillainKind branches: named top pirate, criminal and evil captain.
+    RunBartenderVillainNameCase(1, V_HenryMorgan, "Henry Morgan");
+    RunBartenderVillainNameCase(1, V_Chatterly, "Chatterly", 'B');
+    RunBartenderVillainNameCase(1, V_Mendoza, "Colonel Mendoza");
+
+    // mission % 26 + 'A': mission 1 => B, mission 25 => Z, mission 26 => A.
+    // Exercise every initial, including the wraparound boundary.
+    for (int mission = 1; mission <= 26; ++mission) {
+        const char letter = static_cast<char>(mission % 26 + 'A');
+        RunBartenderVillainNameCase(mission, V_Chatterly, "Chatterly", letter);
+    }
+}
+
 void Run(const std::string& scenario) {
     Initialize();
     if (scenario == "typed_names_and_raw_separators") return TestTypedNamesAndRawSeparators();
@@ -636,6 +704,7 @@ void Run(const std::string& scenario) {
     if (scenario == "bartender_annoying_captain_refusal") return TestBartenderAnnoyingCaptainRefusal();
     if (scenario == "barmaid_guard_apology") return TestBarmaidGuardApology();
     if (scenario == "recruit_offer_matrix") return TestRecruitOfferMatrix();
+    if (scenario == "bartender_villain_name_matrix") return TestBartenderVillainNameMatrix();
     throw std::runtime_error("unknown Package 3D chain scenario: " + scenario);
 }
 } // namespace

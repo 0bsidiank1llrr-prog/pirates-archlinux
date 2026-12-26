@@ -427,7 +427,8 @@ foreach(case_name IN ITEMS
     bartender_city_remark_matrix
     bartender_annoying_captain_refusal
     barmaid_guard_apology
-    recruit_offer_matrix)
+    recruit_offer_matrix
+    bartender_villain_name_matrix)
   add_test(NAME game.formatter_package_3d.chain.${case_name}
     COMMAND formatter_package_3d_chain_check ${case_name})
   set_tests_properties(game.formatter_package_3d.chain.${case_name} PROPERTIES
