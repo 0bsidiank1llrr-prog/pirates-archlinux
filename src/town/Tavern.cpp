@@ -42,6 +42,18 @@
 #include "ui/MessageBox.h"
 #include "ui/StatusScreen.h"
 
+#ifdef PIRATES_TAVERN_UTF8_TEST
+void TavernSceneFlushInput();
+#endif
+
+static void FlushTavernInput() {
+#ifdef PIRATES_TAVERN_UTF8_TEST
+    TavernSceneFlushInput();
+#else
+    FlushInput();
+#endif
+}
+
 // The tavern's conversations (TownSceneAnimation's numbering: the hundreds are the person, the units the step),
 // named after their event codes in the .kfm files. Each conversation ends with the player's idle beside the person.
 enum eTavernAnimation {
@@ -1138,13 +1150,13 @@ void VisitTavern(int cityIndex)
                     text.PublishAndReset();
                     ShowShipRouteOnMap(g_strBuffer, shipToShow, SRK_ShipName);
                     waitedForKey = true;
-                    FlushInput();
+                    FlushTavernInput();
                     g_talkedToInTavern |= TP_Barmaid;
                 }
                 if (questToShow != 0) {
                     ShowVillainQuestSummary(questToShow);
                     waitedForKey = true;
-                    FlushInput();
+                    FlushTavernInput();
                     g_talkedToInTavern |= TP_Barmaid;
                 }
                 animation = TAVERN_ANIM_AFTER_BARMAID;
