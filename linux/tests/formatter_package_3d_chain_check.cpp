@@ -336,6 +336,34 @@ void TestVisitTavernLeave() {
     Require(g_clickRegionCount == 0, "leaving the tavern must clear its click regions");
 }
 
+void TestHostilePirateHavenRefusal() {
+    g_lastCityVisited = 4;
+    g_cityStats[4].nation = NAT_Pirate;
+    g_bPirateHavenRelations = true;
+    g_player.favorWithNations[NAT_Pirate] = HAVEN_HOSTILE_FAVOR_BELOW - 1;
+    g_talkedToInTavern = 0;
+    g_strBuffer[0] = '\\0';
+    ResetTavernSceneCapture();
+
+    // The hostile-haven branch exits before the regular tavern menu/input loop.
+    VisitTavern(4);
+
+    Require(g_tavernSceneBeginCalls == 1 && g_tavernSceneEndCalls == 1,
+            "hostile pirate-haven refusal must enter and close the scene exactly once");
+    Require(g_tavernSceneStartAudioCalls == 1 && g_tavernSceneStopAudioCalls == 1,
+            "hostile pirate-haven refusal must pair tavern audio start/stop");
+    Require(g_tavernSceneChooseCalls == 0,
+            "hostile pirate-haven refusal must exit before the person-selection loop");
+    Require(std::string(g_strBuffer) == g_textPirateHunter,
+            "hostile pirate-haven refusal must publish the exact refusal text");
+    Require(g_clickRegionCount == 0,
+            "hostile pirate-haven refusal must not leave interactive scene regions");
+    Require(g_talkedToInTavern == 0,
+            "hostile pirate-haven refusal must not mark any tavern person as visited");
+    Require(g_tavernSceneFadeCalls == 0,
+            "hostile pirate-haven refusal must not run the ordinary leave fade");
+}
+
 void Run(const std::string& scenario) {
     Initialize();
     if (scenario == "typed_names_and_raw_separators") return TestTypedNamesAndRawSeparators();
@@ -347,6 +375,7 @@ void Run(const std::string& scenario) {
     if (scenario == "delivery_side_effects_not_replayed") return TestDeliverySideEffectsNotReplayed();
     if (scenario == "legacy_language_replay") return TestLegacyLanguageReplay();
     if (scenario == "visit_tavern_leave") return TestVisitTavernLeave();
+    if (scenario == "hostile_pirate_haven_refusal") return TestHostilePirateHavenRefusal();
     throw std::runtime_error("unknown Package 3D chain scenario: " + scenario);
 }
 } // namespace
