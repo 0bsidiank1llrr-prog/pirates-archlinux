@@ -10,6 +10,8 @@
 // MedicineMan fixture uses no ship producer; the immigrant fallback fixture
 // records the producer calls and creates one deterministic mission/ship.
 int g_tavernChainSpawnCalls = 0;
+int g_hudWidth = 640;
+int g_hudHeight = 480;
 int g_tavernChainGetShipNameCalls = 0;
 bool g_tavernChainUseInvalidShipName = false;
 
