@@ -342,7 +342,7 @@ void TestHostilePirateHavenRefusal() {
     g_bPirateHavenRelations = true;
     g_player.favorWithNations[NAT_Pirate] = HAVEN_HOSTILE_FAVOR_BELOW - 1;
     g_talkedToInTavern = 0;
-    g_strBuffer[0] = '\\0';
+    g_strBuffer[0] = '\0';
     ResetTavernSceneCapture();
 
     // The hostile-haven branch exits before the regular tavern menu/input loop.
@@ -379,7 +379,7 @@ void RunTavernIntroVariant(int language, int eventType, const char* expectedHead
     g_talkedToInTavern = 0;
     g_tavernRecruitResult = -1;
     g_bPirateHavenRelations = false;
-    g_strBuffer[0] = '\\0';
+    g_strBuffer[0] = '\0';
     ResetTavernSceneCapture();
 
     VisitTavern(4);
