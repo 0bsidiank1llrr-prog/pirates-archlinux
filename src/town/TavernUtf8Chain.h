@@ -219,7 +219,8 @@ private:
                  token == "PROP3" || token == "RAREPROP1" || token == "RAREPROP2") length = 17;
         else if (token == "ITEM") length = 7;
         else if (token == "NATION" || token == "NPCADJECTIVE") length = 5;
-        else if (token == "ORDINAL") length = 12;
+        else if (token == "BEAUTY") length = 3;
+        else if (token == "MONTH" || token == "ORDINAL") length = 12;
         else if (token == "RANK") length = 10;
         else if (token == "RELATIVE" || token == "ARELATIVE") length = 4;
         else if (token == "SHIPTYPE") length = 27;
