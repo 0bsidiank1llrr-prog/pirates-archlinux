@@ -65,9 +65,9 @@ for helper in ("DescribeLogEvent", "DescribeNearbyDeliveryMission",
 # The two formerly raw newline appends are now owned by the formatter chain.
 require(TAVERN.count('strcat(g_strBuffer, "\\n");') == 0,
         "raw newline strcat remains in Tavern")
-require(count(r'text\.AppendText\s*\(\s*"\\\\n"\s*\)', TAVERN) == 2,
+require(TAVERN.count('text.AppendText("\\n");') == 2,
         "expected two pure newline appends in the staged buffer")
-require(TAVERN.count('strcat(g_strBuffer, "\\n");') == 0,
+require(count(r'strcat\s*\(\s*g_strBuffer\s*,\s*"! "\s*\)', TAVERN) == 1,
         "the legacy English EventLog terminator must remain unchanged")
 
 # The empty-rumour retry checks the published buffer, not a stale staging buffer.
