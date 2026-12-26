@@ -33,7 +33,7 @@ Historical inventory: 325 raw formatter operations across seven src/town/ files.
 
 Package 3C implementation scope contains 68 operations and is complete in merged upstream PR #135. The current Package 3D implementation migrates all 84 original source operations; no direct legacy calls remain in `VisitTavern`. The two additional raw newline appends use `AppendRawLiteral` (typed staging in Modern, original `strcat` in Matching) and are not counted as original formatter operations. `game.formatter_package_3d.source_contract` is registered; production-linked Tavern runtime scenarios remain unimplemented and Python/tool/localization/catalogue CI passed; Linux build and native CTest are pending current-head CI.
 
-**Consolidated Package 3 analysis:** [docs/formatter-analytical-closure.md](../docs/formatter-analytical-closure.md) reconciles the full 325-operation inventory, the 123 operations still unmigrated on the current Package 3D branch (after 55 merged in #131/#133, 68 merged in #135 and 79 migrated on the Package 3D branch). It records shared migration invariants, test evidence/limits, and the remaining owner decisions. It is a read-only closeout; no implementation or new tests are authorized by it.
+**Consolidated Package 3 analysis:** [docs/formatter-analytical-closure.md](../docs/formatter-analytical-closure.md) reconciles the full 325-operation inventory, the 118 original operations still unmigrated after 55 merged in #131/#133, 68 merged in #135 and all 84 Package 3D Tavern calls migrated on the current branch. It records shared migration invariants, test evidence/limits, and the remaining owner decisions. It is a read-only closeout; no implementation or new tests are authorized by it.
 
 ### Accepted Tavern Package 3D findings
 
