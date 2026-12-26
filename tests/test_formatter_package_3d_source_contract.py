@@ -125,8 +125,8 @@ require("return CreateRaymondoQuest(NULL);" in MISSIONS and
         "return DescribeNearbyDeliveryMission(cityIndex, maxDistance, missionTypeFilter, NULL);" in MISSIONS,
         "existing helper APIs must preserve the no-sink legacy entry points")
 
-# Both helper owner boundaries are explicitly reset when their output replaces
-# the prior chain; the false-return path keeps the original bartender prefix.
+# The original gossip helper owns its overwrite. The caller drops its prefix chain
+# before continuing with a raw newline, but retains it on both false-return paths.
 require("if (CommentAboutDaughterOrUpgradeOrGoods(cityIndex) ||" in TAVERN and
         "text.Reset();" in TAVERN,
         "successful gossip overwrite must discard the previous bartender prefix")
@@ -140,15 +140,14 @@ used_tokens = set(re.findall(r"@([A-Z][A-Z0-9_]*)", token_source))
 mapped_tokens = {
     "ANATIONALITY", "APROP1", "APROP2", "BEAUTY", "CHAR", "CITYNAME",
     "EVILNAME", "ITEM", "MONTH", "NATIONALITY", "NATION", "NPCADJECTIVE",
-    "NPCNAME", "NUM", "ORDINAL", "PCNAME", "PROP1", "PROP2", "PROP3",
-    "RANK", "RAREPROP1", "RAREPROP2", "RELATIVE", "ARELATIVE", "SHIPNAME",
-    "SHIPTYPE", "SPEC", "TOP10", "UPGRADE", "UPGRADED",
+    "NPCNAME", "NUM", "ORDINAL", "PCNAME", "PROP3", "RANK", "RAREPROP1",
+    "RAREPROP2", "RELATIVE", "ARELATIVE", "SHIPNAME", "SHIPTYPE", "SPEC",
+    "TOP10", "UPGRADE", "UPGRADED",
 }
 require(used_tokens <= mapped_tokens,
         f"unmapped token family in migrated sources: {sorted(used_tokens - mapped_tokens)}")
 for token in sorted(used_tokens):
-    require(f'token == "{token}"' in ADAPTER or
-            token in ("ARELATIVE",),
+    require(f'token == "{token}"' in ADAPTER,
             f"missing explicit typed argument handling for @{token}")
 
 # UTF-8 names must preserve the authoritative player/city/fleet stores and
