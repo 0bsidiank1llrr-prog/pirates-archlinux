@@ -613,6 +613,171 @@ void TestBarmaidPromotionAndEmptyRumourRetry() {
     RunBarmaidPromotionCase(R_Captain, 18, "promoted to");
 }
 
+
+void RunBarmaidRumourCase(int rumourKind, unsigned seed) {
+    Initialize();
+    g_lastCityVisited = 4;
+    g_cityStats[4].nation = NAT_Spanish;
+    g_cityStats[4].type = CT_SpanishCity;
+    g_cityStats[4].flags = static_cast<eCityFlags>(0);
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    g_logEventCount = 1;
+    g_eventLog[0].type = LE_HealthySugarCrop;
+    g_eventLog[0].arg1 = 3;
+    g_eventLog[0].arg2 = 0;
+    g_eventLog[0].arg3 = 0;
+    g_talkedToInTavern = 0;
+    g_curRecruitableMen = 0;
+    g_tavernRecruitResult = -1;
+    g_treasureShipCity = -1;
+    g_ships[30].type = ST_None;
+    g_ships[30].flags = static_cast<eShipFlags>(0);
+    g_ships[30].speed = 40;
+
+    // The first two RNG draws are the barmaid's 1-in-3 quest gate and 1-in-8 rumour choice.
+    // The bounty and quiet cases consume one additional draw inside their selected branch.
+    switch (rumourKind) {
+        case 1: // Specialist smuggler, seed 6: draws 58, 6673 => 1, 1.
+            g_ships[30].type = ST_Sloop;
+            g_ships[30].career = CAR_Smuggler;
+            g_ships[30].nation = NAT_French;
+            g_ships[30].destinationCity = 3;
+            break;
+        case 2: // Notoriety, seed 8: draws 64, 28170 => 1, 2.
+            g_topPirates[0].ordinal = 2;
+            g_player.topPirateOrdinalNoticed = 3;
+            break;
+        case 3: // Treasure fleet, seed 1: draws 41, 18467 => 2, 3.
+            g_treasureShipCity = 5;
+            g_ships[30].type = ST_Sloop;
+            g_ships[30].flags = SF_TreasureFleet;
+            break;
+        case 4: // Top pirate, seed 12: draws 77, 5628 => 2, 4.
+            g_topPirates[1].goldPlundered = 1000;
+            g_topPirates[1].baseCity = 5;
+            g_topPirates[1].shipType = ST_Sloop;
+            g_topPirates[1].shipIndex = 30; // use an existing ship; avoid a synthetic spawn fixture
+            g_topPirates[1].ordinal = 2;
+            g_ships[30].type = ST_Sloop;
+            g_ships[30].nation = NAT_Pirate;
+            SetName(g_topPirateNames[1], "Henry Morgan", NG_MALE);
+            break;
+        case 5: // Bounty, seed 290: 985, 11797, 24504 => 1, 5, 0.
+            g_player.favorWithNations[NAT_Spanish] = -20;
+            break;
+        case 6: // Quiet, seed 7: 61, 17422, 15215 => 1, 6, 0.
+            break;
+        case 7: // Rich ship, seed 9: draws 68, 6151 => 2, 7.
+            g_ships[30].type = ST_Sloop;
+            g_ships[30].career = CAR_NothingSpecial;
+            g_ships[30].nation = NAT_French;
+            g_ships[30].destinationCity = 3;
+            g_ships[30].stock.normal.gold = 5000;
+            break;
+        default:
+            throw std::runtime_error("unknown barmaid rumour kind");
+    }
+
+    ResetTavernSceneCapture();
+    const int commands[] = {TavernSceneBarmaidCommand(), TavernSceneLeaveCommand()};
+    SetTavernSceneCommandSequence(commands, sizeof(commands) / sizeof(commands[0]));
+    PiratesSrand(seed);
+    VisitTavern(4);
+
+    Require(!g_tavernSceneMessageBoxes.empty(),
+            "a valid barmaid rumour must publish through the production message-box boundary");
+    const std::string rumour = NormalizeWhitespace(g_tavernSceneMessageBoxes[0]);
+
+    switch (rumourKind) {
+        case 1:
+            Require(rumour.find("skilled") != std::string::npos &&
+                    rumour.find("bound for") != std::string::npos,
+                    "specialist rumour must retain both ship/specialist and destination clauses");
+            Require((g_ships[30].flags & (SF_HasSpecialist | SF_Rumoured | SF_TippedOff)) ==
+                        (SF_HasSpecialist | SF_Rumoured | SF_TippedOff),
+                    "specialist rumour must mark the smuggler as specialist, rumoured and tipped off");
+            Require(g_ships[30].speed == 0,
+                    "specialist rumour must stop the smuggler ship as the legacy path does");
+            Require(g_logEventCount == 2 && g_eventLog[1].type == LE_SmugglerGoingToCity &&
+                    g_eventLog[1].arg1 == NAT_French && g_eventLog[1].arg2 == 3,
+                    "specialist rumour must append the matching smuggler event exactly once");
+            Require((g_talkedToInTavern & TP_Barmaid) != 0,
+                    "specialist rumour must mark the barmaid conversation complete");
+            break;
+        case 2:
+            Require(rumour.find("most notorious pirate") != std::string::npos,
+                    "notoriety rumour must publish the notoriety dialogue");
+            Require(g_player.topPirateOrdinalNoticed == 2,
+                    "notoriety rumour must advance the remembered top-pirate ordinal");
+            break;
+        case 3:
+            Require(rumour.find("Spanish Treasure Fleet") != std::string::npos &&
+                    rumour.find("fortune in gold bullion") != std::string::npos,
+                    "treasure-fleet rumour must retain the fleet and gold-bullion message");
+            Require(g_logEventCount == 2 &&
+                    g_eventLog[1].type == LE_SpanishTreasureFleetGoingToCity &&
+                    g_eventLog[1].arg1 == 5,
+                    "treasure-fleet rumour must append one event for the destination city");
+            Require((g_ships[30].flags & (SF_TreasureFleet | SF_Rumoured)) ==
+                        (SF_TreasureFleet | SF_Rumoured),
+                    "treasure-fleet rumour must mark every fleet ship rumoured");
+            Require((g_talkedToInTavern & TP_Barmaid) != 0,
+                    "treasure-fleet rumour must mark the barmaid conversation complete");
+            break;
+        case 4:
+            Require(rumour.find("sails out of the pirate haven") != std::string::npos &&
+                    rumour.find("near the city of") != std::string::npos,
+                    "top-pirate rumour must publish the haven and nearby-city details");
+            Require((g_topPirates[1].flags & TPF_HasVillainQuest) != 0 &&
+                    g_topPirates[1].villainQuestIndex == 1,
+                    "top-pirate rumour must create and attach the villain quest");
+            Require(g_villainQuests[1].baseCity == 5,
+                    "top-pirate rumour must set the quest's base city");
+            Require((g_cityStats[5].flags & (CF_DetailsKnown | CF_LocationKnown)) ==
+                        (CF_DetailsKnown | CF_LocationKnown),
+                    "top-pirate rumour must reveal the pirate haven and its location");
+            Require((g_talkedToInTavern & TP_Barmaid) != 0,
+                    "top-pirate rumour must mark the barmaid conversation complete");
+            break;
+        case 5:
+            Require(rumour.find("put a price on your head") != std::string::npos,
+                    "bounty rumour must publish the price-on-player dialogue");
+            Require((g_talkedToInTavern & TP_Barmaid) != 0,
+                    "bounty rumour must mark the barmaid conversation complete");
+            break;
+        case 6:
+            Require(rumour.find("pretty quiet around here") != std::string::npos,
+                    "quiet rumour must publish its one-in-five dialogue");
+            Require((g_talkedToInTavern & TP_Barmaid) != 0,
+                    "quiet rumour must mark the barmaid conversation complete");
+            break;
+        case 7:
+            Require(rumour.find("rumored") != std::string::npos &&
+                    rumour.find("carrying over") != std::string::npos,
+                    "rich-ship rumour must publish the gold and destination report");
+            Require((g_ships[30].flags & (SF_Rumoured | SF_TippedOff)) ==
+                        (SF_Rumoured | SF_TippedOff),
+                    "rich-ship rumour must mark the vessel rumoured and tipped off");
+            Require(g_ships[30].speed == 0 && g_ships[30].stock.normal.gold >= 5000,
+                    "rich-ship rumour must stop the ship and preserve its reported gold");
+            Require((g_talkedToInTavern & TP_Barmaid) != 0,
+                    "rich-ship rumour must mark the barmaid conversation complete");
+            break;
+    }
+    Require(g_tavernSceneChooseCalls == 2 && g_tavernSceneEndCalls == 1,
+            "barmaid rumour must return to the menu and finish the tavern visit normally");
+}
+
+void TestBarmaidRumourMatrix() {
+    RunBarmaidRumourCase(1, 6);
+    RunBarmaidRumourCase(2, 8);
+    RunBarmaidRumourCase(3, 1);
+    RunBarmaidRumourCase(4, 12);
+    RunBarmaidRumourCase(5, 290);
+    RunBarmaidRumourCase(6, 7);
+    RunBarmaidRumourCase(7, 9);
+}
+
 void RunRecruitBandCase(int wealthLevel, const char* expectedPhrase, bool accept) {
     Initialize();
     g_lastCityVisited = 4;
@@ -773,6 +938,7 @@ void Run(const std::string& scenario) {
     if (scenario == "bartender_annoying_captain_refusal") return TestBartenderAnnoyingCaptainRefusal();
     if (scenario == "barmaid_guard_apology") return TestBarmaidGuardApology();
     if (scenario == "barmaid_promotion_and_empty_rumour_retry") return TestBarmaidPromotionAndEmptyRumourRetry();
+    if (scenario == "barmaid_rumour_matrix") return TestBarmaidRumourMatrix();
     if (scenario == "recruit_offer_matrix") return TestRecruitOfferMatrix();
     if (scenario == "bartender_villain_name_matrix") return TestBartenderVillainNameMatrix();
     throw std::runtime_error("unknown Package 3D chain scenario: " + scenario);

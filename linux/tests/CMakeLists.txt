@@ -428,6 +428,7 @@ foreach(case_name IN ITEMS
     bartender_annoying_captain_refusal
     barmaid_guard_apology
     barmaid_promotion_and_empty_rumour_retry
+    barmaid_rumour_matrix
     recruit_offer_matrix
     bartender_villain_name_matrix)
   add_test(NAME game.formatter_package_3d.chain.${case_name}
