@@ -158,3 +158,14 @@ Each entry should answer: what changed in durable project knowledge, what baseli
 - Added static 87-key catalogue contract and source-scope contract as distinct CTest entries. The static contract explicitly checks 306D04D1 as the sole allowed reorder, D17701D0 as order-preserving, token index domains and exact eight-entry UPGRADE/UPGRADED alignment.
 - Updated the UTF-8 migration ledger, Package 3 inventory addendum, testing baseline, project state, next steps, roadmap, audit index and session/work logs. No Russian translation, asset, font, save/P64X, String/WideString semantic or unrelated consumer change is part of the task.
 - Validation is not yet claimed: no local checkout/Arch build was available in the execution environment. The feature PR's Linux/Arch workflow must run \`./build.sh\`, the new CTest target, and the relevant native CTest suite. Any workflow skips must be reported separately. PR remains unmerged.
+
+
+## 2026-12-26 — Formatter Package 3D Tavern implementation (initial)
+
+- User authorized implementation after upstream PR #135 merged. Upstream main is `ff830672b1e2988d59877897e33fae28cdc47935`.
+- Followed the fork workflow: merged upstream main into `0bsidiank1llrr-prog/pirates-archlinux` main through fork PR #3 (ordinary merge `ec15e0279dabf8720ac09e6dfc79330aa77548ab`); retained fork-only history, no force push. Created `feat/formatter-package3d-tavern`.
+- Added a typed `TavernUtf8Chain` adapter and vector-token/wrap-to-three-lines/reset support in `TownUtf8Chain`.
+- Migrated 79/84 original formatter calls (52 SetText + 27 AppendText); preserved five direct legacy calls around event-intro and bartender/helper owner boundaries. Added two typed newline appends, 17 regular-wrap boundaries and seven three-line-wrap boundaries.
+- Kept event/delivery/quest/gameplay helpers outside fallback callbacks and preserved their call multiplicity, including the original two-call short-circuit to `CommentAboutDaughterOrUpgradeOrGoods`.
+- Registered the Python source contract in CTest and the new header in `pirates.vcxproj`; updated project/test planning records.
+- Runtime coverage limitation: the accepted 37-scenario production-linked Tavern matrix is still proposed and not implemented. No local build, CTest, runtime or visual check is claimed. Wait for current feature-branch CI before assessing compiler and source-contract results; do not merge until review and all required checks are green.
