@@ -18,12 +18,12 @@ Package 3 starts from the historical inventory of **325 raw formatter operations
 | Package 3B — TownMenu::VisitTown | 20 | Complete, PR #131 |
 | Package 3C — TownLeaders | 58 | Accepted | Complete, merged in PR #135 |
 | Package 3C — TownGossip | 10 | Accepted | Complete, merged in PR #135 |
-| Package 3D — Tavern | 84 | Accepted | In progress: 79 migrated; 5 owner-boundary calls remain legacy |
+| Package 3D — Tavern | 84 | Accepted | In progress: all 84 migrated; CI and runtime validation pending |
 | Package 3E — Governor | 83 | Read-only audit accepted; implementation not authorized |
 | Package 3F — VisitMerchant + DivideLoot + prize-ship panel | 33 | Read-only audit accepted; not implemented |
 | **Separately scoped residuals** | **2** | Both read-only dispositions accepted as UTF-8 candidates; not implemented |
 
-The remaining raw count is **270** (325 − 55). This is an inventory count, not a claim that all 270 calls must be migrated.
+The remaining raw count is **270** (325 − 55). This is an inventory count, not a claim that all 118 remaining calls must be migrated.
 
 Package 3F has an accepted read-only audit for 33 operations: TownMenu::VisitMerchant (3), TownMenu::DivideLoot (20), and the TradeScreen prize-ship panel (10). See [the full Package 3F audit](formatter-package-3f-exceptional-dialogues-audit.md).
 The two separately scoped residual operations in the raw inventory both have accepted read-only UTF-8 candidate dispositions:
@@ -34,11 +34,11 @@ The Shipwright non-Headless helper-test design is also documented separately; ne
 
 ## 2. Read-only analytical closure and owner review
 
-The Package 3 read-only analysis is now complete and reconciled in [docs/formatter-analytical-closure.md](formatter-analytical-closure.md). That closeout links the canonical reports and reconciles the original 325-operation inventory. PRs #131/#133 merged 55 operations, PR #135 merged 68 Package 3C operations, and the current Package 3D branch migrates 79 more; 123 original operations remain unmigrated on this branch. The closeout also records shared migration invariants, test designs and evidence limits.
+The Package 3 read-only analysis is now complete and reconciled in [docs/formatter-analytical-closure.md](formatter-analytical-closure.md). That closeout links the canonical reports and reconciles the original 325-operation inventory. PRs #131/#133 merged 55 operations, PR #135 merged 68 Package 3C operations, and the current Package 3D branch migrates all 84 Tavern operations; 118 original operations remain unmigrated on this branch. The closeout also records shared migration invariants, test designs and evidence limits.
 
 Accepted analytical inputs include:
 - **Package 3C — TownLeaders (58) and TownGossip (10):** implementation complete and merged in PR #135; required Linux CI checks were green at merge. The `@TOP10` producer bounds, upgrade-list alignment and test scene boundaries are documented.
-- **Package 3D — Tavern (84):** implementation is in progress on `feat/formatter-package3d-tavern`. 79 original operations are migrated through typed staging; five helper-owner boundary operations remain direct legacy. Two raw newline appends join typed staging through `AppendRawLiteral`, preserving raw-`strcat` fallback and avoiding formatter-hook changes. The 37-scenario production-linked test design remains proposed; a static source contract is registered, but it does not replace runtime integration coverage.
+- **Package 3D — Tavern (84):** implementation is in progress on `feat/formatter-package3d-tavern`. All 84 original operations (55 `SetText`, 29 `AppendText`) are migrated through typed staging. EventLog, delivery and Raymondo helpers accept an optional text sink; their gameplay/state/RNG work remains in the single producer invocation, while only formatter operations participate in fallback. Two raw newline appends and the English event suffix use `AppendRawLiteral`, preserving raw-`strcat` fallback and avoiding formatter-hook changes. The 37-scenario production-linked test design remains proposed; a static source contract is registered, but it does not replace runtime integration coverage.
 - **Package 3E — Governor (83):** audit accepted; B14 buffer carry-forward and side-effecting helper ownership remain implementation constraints. G3E-01–G3E-35 are proposed only.
 - **Package 3F — VisitMerchant (3), DivideLoot (20), prize panel (10):** exceptional-chain audit accepted; not implemented.
 - **Separate residuals (2):** TradeScreen fleet-full and Shipwright PirateHunter/CaptainGrudge refusal are accepted as UTF-8 candidates. Their specific helper/test boundaries are documented; no implementation or tests exist.
@@ -71,8 +71,8 @@ Detailed TownGossip audit: [formatter-package-3c-towngossip-audit.md](formatter-
 - Full evidence: [formatter-package-3d-tavern-audit.md](formatter-package-3d-tavern-audit.md).
 - B1 is closed for unmodified stock-game reachability; no active `MT_NationAttacksTown` `DeliveryMission` producer is established. External edited/modded record semantics remain unknown; OOB is not confirmed.
 - The user explicitly authorized implementation. Current branch: `feat/formatter-package3d-tavern`, based on the fork main safely synchronized with upstream after merged PR #135.
-- 79/84 original formatter operations are migrated (52 `SetText`, 27 `AppendText`); five calls remain direct legacy at the event-intro and bartender/helper owner boundaries. Two additional raw newline appends use `AppendRawLiteral` (typed staging in Modern, original `strcat` in Matching). All 17 `WordWrap` and seven `WordWrapToThreeLines` sites publish atomically through the adapter.
-- `DescribeLogEvent`, `DescribeNearbyDeliveryMission`, `CommentAboutDaughterOrUpgradeOrGoods` and `CreateRaymondoQuest` retain their source call counts and are not captured by fallback callbacks. This preserves RNG and gameplay side effects.
+- 84/84 original formatter operations are migrated (55 `SetText`, 29 `AppendText`); no direct legacy formatter calls remain in `VisitTavern`. Two additional raw newline appends use `AppendRawLiteral` (typed staging in Modern, original `strcat` in Matching). All 17 `WordWrap` and seven `WordWrapToThreeLines` sites publish atomically through the adapter.
+- `DescribeLogEvent`, `DescribeNearbyDeliveryMission` and `CreateRaymondoQuest` use optional text sinks; only their formatter operations are replayable. Event selection, delivery launch/name/rumour mutations, Raymondo ship/quest creation, RNG and log mutations stay outside fallback callbacks. `CommentAboutDaughterOrUpgradeOrGoods` retains its original one-or-two call short-circuit and independent buffer ownership.
 - A static source contract is registered in CTest, and the Linux game target compiles the real `Tavern.cpp`. The accepted 37-scenario production-linked runtime matrix remains unimplemented; no Tavern runtime scenario, visual check or local build is claimed.
 - Do not invent a stock DeliveryMission fixture or infer a modded field contract. Do not declare the stage complete until CI build/source test are green and the remaining production-linked test gap is either completed or explicitly dispositioned.
 
