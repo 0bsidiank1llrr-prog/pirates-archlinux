@@ -359,8 +359,8 @@ set_tests_properties(game.formatter_package_3c.source_scope_contract PROPERTIES
 # compiles and executes real Tavern.cpp with real formatter/RU resources and narrow
 # headless seams. Fourteen focused scenarios cover the typed chains, delivery paths,
 # scene leave, hostile-haven refusal, intro variants, bartender remarks/refusal and
-# barmaid apology. The broader 37-category audit matrix remains partial; these focused
-# cases do not establish exhaustive gameplay/RNG or visual parity.
+# barmaid apology and promotion/retry flow, recruit and villain-name matrices. The broader
+# 37-category audit matrix remains partial; focused cases do not establish exhaustive gameplay/RNG or visual parity.
 add_test(NAME game.formatter_package_3d.source_contract
   COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3d_source_contract.py)
 set_tests_properties(game.formatter_package_3d.source_contract PROPERTIES
@@ -427,6 +427,7 @@ foreach(case_name IN ITEMS
     bartender_city_remark_matrix
     bartender_annoying_captain_refusal
     barmaid_guard_apology
+    barmaid_promotion_and_empty_rumour_retry
     recruit_offer_matrix
     bartender_villain_name_matrix)
   add_test(NAME game.formatter_package_3d.chain.${case_name}

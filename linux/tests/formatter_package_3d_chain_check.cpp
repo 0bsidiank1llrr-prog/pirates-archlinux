@@ -544,6 +544,68 @@ void TestBarmaidGuardApology() {
             "barmaid apology must return to the person menu and leave normally");
 }
 
+
+void RunBarmaidPromotionCase(int promotion, unsigned seed, const char* expectedPhrase,
+                             bool expectLetterOfMarque = false) {
+    Initialize();
+    g_lastCityVisited = 4;
+    g_cityStats[4].nation = NAT_Spanish;
+    g_cityStats[4].type = CT_SpanishCity;
+    g_cityStats[4].flags = CF_PromotedThisVisit;
+    g_player.promotions[NAT_Spanish] = static_cast<unsigned char>(promotion);
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    g_logEventCount = 1;
+    g_eventLog[0].type = LE_HealthySugarCrop;
+    g_eventLog[0].arg1 = 3;
+    g_eventLog[0].arg2 = 0;
+    g_eventLog[0].arg3 = 0;
+    g_talkedToInTavern = 0;
+    g_curRecruitableMen = 0;
+    g_tavernRecruitResult = -1;
+    g_strBuffer[0] = '\0';
+    ResetTavernSceneCapture();
+    const int commands[] = {TavernSceneBarmaidCommand(), TavernSceneLeaveCommand()};
+    SetTavernSceneCommandSequence(commands, sizeof(commands) / sizeof(commands[0]));
+
+    // Seed 11 selects PROMOTION directly after the outer 1-in-3 gate.
+    // Seed 18 selects QUIET first, fails its 1-in-5 text roll, then retries
+    // and selects PROMOTION. No other production RNG consumer runs first here.
+    PiratesSrand(seed);
+    VisitTavern(4);
+
+    Require(!g_tavernSceneMessageBoxes.empty(),
+            "barmaid promotion rumour must be published through the real message-box boundary");
+    const std::string rumour = NormalizeWhitespace(g_tavernSceneMessageBoxes[0]);
+    Require(rumour.find("Congratulations") != std::string::npos &&
+            rumour.find(expectedPhrase) != std::string::npos,
+            "barmaid must publish the correct promotion / Letter-of-Marque dialogue");
+    if (expectLetterOfMarque) {
+        Require(rumour.find("dripping in gold") != std::string::npos,
+                "Letter-of-Marque rumour must retain its distinct gold suffix");
+    }
+    Require((g_cityStats[4].flags & CF_PromotedThisVisit) == 0,
+            "a delivered promotion rumour must consume CF_PromotedThisVisit");
+    int promotionBoxes = 0;
+    for (const std::string& box : g_tavernSceneMessageBoxes) {
+        if (NormalizeWhitespace(box).find("Congratulations") != std::string::npos) {
+            ++promotionBoxes;
+        }
+    }
+    Require(promotionBoxes == 1,
+            "a silent first rumour roll must retry without duplicating the promotion message");
+    Require(g_tavernSceneChooseCalls == 2 && g_tavernSceneEndCalls == 1,
+            "barmaid promotion dialogue must return to the menu and leave normally");
+}
+
+void TestBarmaidPromotionAndEmptyRumourRetry() {
+    // The rank-promotion and Letter-of-Marque branches have distinct text.
+    RunBarmaidPromotionCase(R_Captain, 11, "promoted to Captain");
+    RunBarmaidPromotionCase(R_LetterOfMarque, 11, "Letter of Marque", true);
+
+    // Empty QUIET result (seed 18) must retry and then publish the promotion.
+    RunBarmaidPromotionCase(R_Captain, 18, "promoted to Captain");
+}
+
 void RunRecruitBandCase(int wealthLevel, const char* expectedPhrase, bool accept) {
     Initialize();
     g_lastCityVisited = 4;
@@ -703,6 +765,7 @@ void Run(const std::string& scenario) {
     if (scenario == "bartender_city_remark_matrix") return TestBartenderCityRemarkMatrix();
     if (scenario == "bartender_annoying_captain_refusal") return TestBartenderAnnoyingCaptainRefusal();
     if (scenario == "barmaid_guard_apology") return TestBarmaidGuardApology();
+    if (scenario == "barmaid_promotion_and_empty_rumour_retry") return TestBarmaidPromotionAndEmptyRumourRetry();
     if (scenario == "recruit_offer_matrix") return TestRecruitOfferMatrix();
     if (scenario == "bartender_villain_name_matrix") return TestBartenderVillainNameMatrix();
     throw std::runtime_error("unknown Package 3D chain scenario: " + scenario);
