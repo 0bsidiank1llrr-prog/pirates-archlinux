@@ -65,6 +65,9 @@ extern int g_tavernSceneShowMapZoom;
 extern int g_tavernSceneShowMapMode;
 extern int g_tavernScenePictureCalls;
 extern int g_tavernScenePictureId;
+extern int g_tavernScenePopScreenCalls;
+extern int g_tavernSceneCreateVillainShipCalls;
+extern int g_tavernSceneAddVillainQuestCalls;
 void SetTavernSceneDuelOutcome(int outcome);
 void ResetTavernSceneCapture();
 void SetTavernSceneCommandSequence(const int* commands, std::size_t count);
@@ -589,6 +592,8 @@ void TestVillainDuelDaughterRescue() {
 
     Require(g_tavernSceneDuelCalls == 1 && g_tavernSceneDuelStage == DST_Tavern,
             "accepting the Mendoza lead must run the production tavern duel exactly once");
+    Require(g_tavernScenePopScreenCalls == 1,
+            "the Mendoza duel transition must pop the tavern screen and request streaming once");
     Require(g_tavernSceneDuelOpponent == V_Mendoza,
             "the tavern duel must receive the quest's actual Mendoza opponent");
     Require(std::string(g_tavernSceneLastDuelOptions.text0.m_chars).find("Капитан") != std::string::npos,
@@ -617,6 +622,8 @@ void TestVillainDuelPrisonLoss() {
 
     Require(g_tavernSceneDuelCalls == 1,
             "declining no: the accepted Mendoza lead must enter one duel before its loss result");
+    Require(g_tavernScenePopScreenCalls == 1,
+            "the Mendoza duel transition must pop the tavern screen and request streaming once");
     Require(g_tavernScenePrisonCalls == 1 && g_tavernScenePrisonCity == 4,
             "losing the villain duel must enter the prison scene in the visited city exactly once");
     Require(g_tavernScenePrisonText.find("Медицинский город") != std::string::npos,
@@ -653,6 +660,8 @@ void TestBarmaidGuardChallengeWinLoss() {
 
         Require(g_tavernSceneDuelCalls == 1 && g_tavernSceneDuelStage == DST_Tavern,
                 "challenging the captain must invoke exactly one production tavern duel");
+        Require(g_tavernScenePopScreenCalls == 1,
+                "the guard challenge must pop the tavern screen and request streaming once");
         Require(std::string(g_tavernSceneLastDuelOptions.text0.m_chars) == "Annoying Captain",
                 "the guard duel must receive its exact un-tokenized opponent label");
         if (expectWin) {
@@ -949,8 +958,10 @@ void TestTravelerFamilyOfferDecline() {
     Require(g_player.stock[GT_Gold] == goldBefore && g_player.nRelativesFound == 0 &&
             g_talkedToInTavern & TP_MysteriousTraveler,
             "declining family news must preserve gold and relative progress and complete the conversation");
-    Require(g_missions[1].basicType == BMT_Invalid && g_tavernSceneQuestSummaryCalls == 0,
-            "declining family news must not create a Raymondo mission or open its quest summary");
+    Require(g_tavernSceneCreateVillainShipCalls == 0 &&
+            g_tavernSceneAddVillainQuestCalls == 0 &&
+            g_tavernSceneQuestSummaryCalls == 0,
+            "declining family news must not create a Raymondo ship/quest or open its summary");
 }
 
 void TestBarmaidGuardApology() {

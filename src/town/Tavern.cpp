@@ -43,6 +43,10 @@
 #include "ui/StatusScreen.h"
 
 #ifdef PIRATES_TAVERN_UTF8_TEST
+void TavernScenePopScreen();
+#endif
+
+#ifdef PIRATES_TAVERN_UTF8_TEST
 void TavernSceneFlushInput();
 #endif
 
@@ -213,7 +217,11 @@ static SceneModel* DuelSceneModel()
 static void TavernPopScreen()
 {
     PopScreenState();
+#ifdef PIRATES_TAVERN_UTF8_TEST
+    TavernScenePopScreen();
+#else
     g_pLandscapeManager->m_framesSinceStreaming = s_tavernStreamAtOnce;
+#endif
 }
 
 static void StopDialogSounds()
