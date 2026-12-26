@@ -842,7 +842,7 @@ The Package 3C implementation did not modify the Russian catalogue, fonts, asset
 **Branch base:** fork main synchronized with upstream after merged PR #135; fork sync merge `ec15e0279dabf8720ac09e6dfc79330aa77548ab`.  
 **Audit baseline:** `e5c2cc66c9fa67a8c6df719efb137b207a1d45a5`.
 
-The initial implementation migrates 79 of the 84 original `VisitTavern` formatter calls (52 `SetText` + 27 `AppendText`). Five calls remain direct legacy at the event-intro / bartender prefix owner boundaries. Two additional pure newline appends are staged through `TavernUtf8Chain`. All 17 `WordWrap` and seven `WordWrapToThreeLines` sites publish atomically through the adapter.
+The initial implementation migrates 79 of the 84 original `VisitTavern` formatter calls (52 `SetText` + 27 `AppendText`). Five calls remain direct legacy at the event-intro / bartender prefix owner boundaries. Two additional raw newline appends use `TavernUtf8Chain::AppendRawLiteral` (typed staging in Modern, raw `strcat` in Matching). All 17 `WordWrap` and seven `WordWrapToThreeLines` sites publish atomically through the adapter.
 
 The implementation adds `TavernUtf8Chain.h`, extends `TownUtf8Chain.h` with vector token arguments and three-line wrapping/reset, adds a static source-scope contract in CTest, and registers the new header in `pirates.vcxproj`. The real Linux game target compiles `Tavern.cpp`.
 
