@@ -14,7 +14,7 @@ The current active task is **Formatter Package 3D — Tavern** on `feat/formatte
 
 ## PR and branch workflow
 
-Upstream PR #135 (Package 3C) is merged. Fork `main` was synchronized with the upstream post-#135 `main` through fork PR #3 using an ordinary merge (no force push, no fork-only history dropped). The Package 3D implementation branch is `feat/formatter-package3d-tavern`; the upstream implementation PR has not yet been opened. Do not commit directly to main or merge the Package 3D PR until Linux/Arch CI and review are green. Refresh the live branch SHA before every update.
+Upstream PR #135 (Package 3C) is merged. Fork `main` was synchronized with the upstream post-#135 `main` through fork PR #3 using an ordinary merge (no force push, no fork-only history dropped). The Package 3D implementation branch is `feat/formatter-package3d-tavern`; upstream draft PR #136 is open for review and CI. Do not commit directly to main or merge the Package 3D PR until Linux/Arch CI and review are green. Refresh the live branch SHA before every update.
 
 ## Formatter Package 3 status
 
