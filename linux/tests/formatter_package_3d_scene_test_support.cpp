@@ -49,6 +49,7 @@ int g_tavernSceneDuelStage = -1;
 int g_tavernSceneDuelOpponentLevel = -1;
 int g_tavernSceneDuelOpponent = -1;
 DuelOptions g_tavernSceneLastDuelOptions;
+std::string g_tavernSceneDuelOpponentLabel;
 int g_tavernSceneFoundPersonCalls = 0;
 int g_tavernSceneFoundPersonKind = -1;
 int g_tavernSceneFoundPersonCity = -1;
@@ -127,6 +128,7 @@ void ResetTavernSceneCapture() {
     g_tavernSceneDuelOpponentLevel = -1;
     g_tavernSceneDuelOpponent = -1;
     g_tavernSceneLastDuelOptions = DuelOptions{};
+    g_tavernSceneDuelOpponentLabel.clear();
     g_tavernSceneFoundPersonCalls = 0;
     g_tavernSceneFoundPersonKind = -1;
     g_tavernSceneFoundPersonCity = -1;
@@ -305,6 +307,7 @@ DuelOutcome* Duel(int stage, DuelOutcome* result, int, int, int, int opponentLev
     g_tavernSceneDuelStage = stage;
     g_tavernSceneDuelOpponentLevel = opponentLevel;
     g_tavernSceneDuelOpponent = opponent;
+    g_tavernSceneDuelOpponentLabel = g_strBuffer;
     if (options != NULL) g_tavernSceneLastDuelOptions = *options;
     result->wonLost = static_cast<eDuelOutcome>(s_tavernSceneDuelOutcome);
     result->playerCrew = g_player.crew;

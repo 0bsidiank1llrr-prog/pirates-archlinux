@@ -48,6 +48,7 @@ extern int g_tavernSceneDuelStage;
 extern int g_tavernSceneDuelOpponentLevel;
 extern int g_tavernSceneDuelOpponent;
 extern DuelOptions g_tavernSceneLastDuelOptions;
+extern std::string g_tavernSceneDuelOpponentLabel;
 extern int g_tavernSceneFoundPersonCalls;
 extern int g_tavernSceneFoundPersonKind;
 extern int g_tavernSceneFoundPersonCity;
@@ -592,14 +593,14 @@ void TestVillainDuelDaughterRescue() {
 
     Require(g_tavernSceneDuelCalls == 1 && g_tavernSceneDuelStage == DST_Tavern,
             "accepting the Mendoza lead must run the production tavern duel exactly once");
-    Require(g_tavernScenePopScreenCalls == 1,
-            "the Mendoza duel transition must pop the tavern screen and request streaming once");
+    Require(g_tavernScenePopScreenCalls == 2,
+            "losing the Mendoza duel must pop the tavern screen before the duel and again for the prison transition");
     Require(g_tavernSceneDuelOpponent == V_Mendoza,
             "the tavern duel must receive the quest's actual Mendoza opponent");
     Require(std::string(g_tavernSceneLastDuelOptions.text0.m_chars).find("Капитан") != std::string::npos,
             "DuelOptions.text0 must own the formatted UTF-8 player name");
-    Require(std::string(g_tavernSceneLastDuelOptions.text1.m_chars).find("дочь") != std::string::npos,
-            "Mendoza DuelOptions.text1 must retain the daughter-result dialogue");
+    Require(std::string(g_tavernSceneLastDuelOptions.text1.m_chars).empty(),
+            "Mendoza uses the separate daughter scene after victory, not DuelOptions.text1");
     Require(std::string(g_tavernSceneLastDuelOptions.text2.m_chars).find("тюрьму") != std::string::npos,
             "DuelOptions.text2 must retain the loss/prison dialogue");
     Require(g_tavernSceneFoundPersonCalls == 1 && g_tavernSceneFoundPersonCity == 4,
@@ -662,8 +663,8 @@ void TestBarmaidGuardChallengeWinLoss() {
                 "challenging the captain must invoke exactly one production tavern duel");
         Require(g_tavernScenePopScreenCalls == 1,
                 "the guard challenge must pop the tavern screen and request streaming once");
-        Require(std::string(g_tavernSceneLastDuelOptions.text0.m_chars) == "Annoying Captain",
-                "the guard duel must receive its exact un-tokenized opponent label");
+        Require(g_tavernSceneDuelOpponentLabel == "Annoying Captain",
+                "the guard duel must receive its exact un-tokenized opponent label in the production text buffer");
         if (expectWin) {
             Require((g_cityStats[4].flags & CF_HasAnnoyingCaptainInTavern) == 0,
                     "winning the captain duel must clear the annoying-captain city flag");
