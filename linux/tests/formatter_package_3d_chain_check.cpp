@@ -767,8 +767,13 @@ void RunTravelerMapCase(bool initialMap, int topPirate, bool buy) {
             "map offer must expand the top-pirate name and map price before publication");
     Require(offer.find('\x01') != std::string::npos,
             "map offer must preserve the currency control marker");
-    Require(g_tavernSceneMapPieceQuest == MQ_BuriedTreasure,
-            "map offer must act on the buried-treasure quest");
+    if (buy || initialMap) {
+        Require(g_tavernSceneMapPieceQuest == MQ_BuriedTreasure,
+                "map offer must act on the buried-treasure quest");
+    } else {
+        Require(g_tavernSceneMapPieceCalls == 0,
+                "declining an additional piece must not invoke the map-piece producer");
+    }
     if (buy) {
         Require(g_player.stock[GT_Gold] == goldBefore - mapPrice,
                 "buying a map piece must debit its exact difficulty/rank-adjusted price");
@@ -811,13 +816,19 @@ void RunTravelerItemCase(int item, int existingLevel, bool buy, bool enoughGold)
     g_player.specialItems[item] = existingLevel;
     g_player.specialItems[IT_Jewelry] = item == IT_Jewelry ? existingLevel : IL_Advanced;
     g_cities[4].romanceProgress = RP_None;
-    const int basePrice = (GetCityProsperity(4) / 10 + 5) * (g_difficulty + 2) * 50;
+    const int basePrice = (100 / 10 + 5) * (g_difficulty + 2) * 50;
     const int cost = existingLevel == IL_None ? basePrice : basePrice * 3;
     const int goldBefore = enoughGold ? cost + 2000 : cost - 1;
     g_player.stock[GT_Gold] = goldBefore;
     const TravelerSeed seed = FindTravelerItemSeed();
+    int expectedNextRandom = seed.nextRandom;
+    if (item == IT_Jewelry && existingLevel == IL_None) {
+        PiratesSrand(seed.seed);
+        (void)rand(); (void)rand(); (void)rand();
+        expectedNextRandom = rand();
+    }
     const int results[] = {buy ? 0 : 1}; // the timeout result is used when the price is unaffordable
-    if (enoughGold) SetTavernSceneMessageBoxResults(results, 1);
+    SetTavernSceneMessageBoxResults(results, 1);
     PiratesSrand(seed.seed);
 
     VisitTavern(4);
@@ -832,8 +843,8 @@ void RunTravelerItemCase(int item, int existingLevel, bool buy, bool enoughGold)
             "item offer must expand both linked item/property names, captain name and price tokens");
     Require(g_tavernScenePictureCalls == 1,
             "the traveler item offer must select one matching item picture");
-    Require(nextRandom == seed.nextRandom,
-            "traveler item selection must consume exactly the two expected branch RNG draws");
+    Require(nextRandom == expectedNextRandom,
+            "traveler item selection must consume only the expected branch and Jewelry-preference RNG draws");
     if (!enoughGold) {
         Require(offer.find("Unfortunately you only") != std::string::npos,
                 "an unaffordable item offer must publish the insufficient-gold continuation");
