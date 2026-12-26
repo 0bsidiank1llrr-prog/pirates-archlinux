@@ -71,6 +71,7 @@ void SetTavernSceneCommandSequence(const int* commands, std::size_t count);
 void SetTavernSceneMessageBoxResults(const int* results, std::size_t count);
 int TavernSceneBartenderCommand();
 int TavernSceneBarmaidCommand();
+int TavernSceneTravelerCommand();
 int TavernSceneRecruitCommand();
 int TavernSceneLeaveCommand();
 
