@@ -163,3 +163,33 @@ ctest --test-dir build/linux --output-on-failure -R '^game\\.formatter_package_3
 \`\`\`
 
 **Execution status:** these tests and the build are pending CI validation. No local execution is claimed. The PR must report exact workflow commands/results and distinguish any skipped coverage. The static catalogue test does not substitute for the production resolver tests, and source-scope counts do not substitute for runtime caller assertions.
+
+
+## Initial implementation coverage — Formatter Package 3D Tavern
+
+**Implementation branch:** `feat/formatter-package3d-tavern` in the user's fork.  
+**Audit baseline:** `e5c2cc66c9fa67a8c6df719efb137b207a1d45a5`.  
+**Merged dependency:** upstream PR #135 (Package 3C), merge commit `ff830672b1e2988d59877897e33fae28cdc47935`.
+
+The initial implementation migrates **79 of the 84 audited source formatter operations**:
+- 52 `SetText` calls and 27 `AppendText` calls use the new `TavernUtf8Chain` typed adapter.
+- Five original calls remain at their owner boundaries: the two event-intro SetText paths, two final intro-tail appends, and the bartender prefix that precedes side-effecting delivery/gossip helpers.
+- Two additional pure newline appends are staged through the typed chain; these are buffer operations rather than additional audited formatter calls.
+- All 17 `WordWrap` and seven `WordWrapToThreeLines` consumption points publish atomically through the adapter. Explicit publication also occurs before the Duel opponent labels, the barmaid route-title consumer, the farewell box and the existing empty-rumour retry predicate.
+
+The five legacy calls are deliberate. `DescribeLogEvent`, `DescribeNearbyDeliveryMission`, `CommentAboutDaughterOrUpgradeOrGoods` and `CreateRaymondoQuest` retain their existing call sites and execution count; none is captured in a formatter fallback callback. This prevents a failed UTF-8 conversion from replaying event generation, delivery-ship creation, RNG, or quest/mission side effects. The accepted B1 stock-game provenance conclusion remains unchanged.
+
+### Registered check
+
+`game.formatter_package_3d.source_contract` is a Python/CTest source-scope guard. It reconciles the 84-call audit with migrated and retained calls, checks wrapper/wrap/publication counts, verifies helper call cardinality and token-family mappings, and asserts the key no-wrap consumer boundaries.
+
+This source test is supplementary. It does **not** exercise the real Tavern conversation state machine, UI choice timing, RNG parity, ship/mission mutations or visual output. The accepted 37-scenario production-linked test matrix remains unimplemented; do not report those scenarios as executed. The Linux game target compiles the real `Tavern.cpp`, so CI's normal `./build.sh` remains the immediate compile gate.
+
+### Commands
+
+```sh
+./build.sh
+ctest --test-dir build/linux --output-on-failure -R '^game\\.formatter_package_3d\\.'
+```
+
+**Execution status:** no local checkout/build was available in this run. Report the exact CI build and CTest results after the feature branch has been pushed and the PR workflow completes. The implementation is not complete until compiler diagnostics and the registered source-contract CTest are green; production-linked Tavern runtime coverage remains a follow-up validation gap.
