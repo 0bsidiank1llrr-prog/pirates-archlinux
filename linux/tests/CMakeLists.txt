@@ -418,7 +418,8 @@ foreach(case_name IN ITEMS
     delivery_side_effects_not_replayed
     legacy_language_replay
     visit_tavern_leave
-    hostile_pirate_haven_refusal)
+    hostile_pirate_haven_refusal
+    visit_tavern_intro_matrix)
   add_test(NAME game.formatter_package_3d.chain.${case_name}
     COMMAND formatter_package_3d_chain_check ${case_name})
   set_tests_properties(game.formatter_package_3d.chain.${case_name} PROPERTIES
