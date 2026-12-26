@@ -16,11 +16,11 @@ Package 3C no longer has a pending implementation gate. Preserve its merged sour
 The read-only audit and follow-up are recorded in [the full Tavern report](../docs/formatter-package-3d-tavern-audit.md), [the provenance supplement](../docs/deliverymission-provenance-audit.md) and [digest](audits/formatter-package-3d-tavern.md). B1 is closed for unmodified stock gameplay: invasion creates a `Mission`, not a `DeliveryMission`. Do not fabricate a vanilla fixture or repeat the accepted 84-call inventory. External edited/modded records remain outside the established field contract.
 
 Implementation branch: `feat/formatter-package3d-tavern`, based on fork main after safe sync with upstream main following merged PR #135.
-- 79/84 original formatter operations migrated: 52 `SetText` + 27 `AppendText`; five owner-boundary calls remain direct legacy.
+- 84/84 original formatter operations migrated: 55 `SetText` + 29 `AppendText`; no direct legacy formatter calls remain in `VisitTavern`.
 - Two additional raw newline appends use `AppendRawLiteral` (typed staging in Modern; raw `strcat` in Matching). All 17 `WordWrap` and seven `WordWrapToThreeLines` sites publish atomically.
-- `DescribeLogEvent`, `DescribeNearbyDeliveryMission`, `CommentAboutDaughterOrUpgradeOrGoods` and `CreateRaymondoQuest` retain their source call counts and are outside fallback callbacks.
+- `DescribeLogEvent`, `DescribeNearbyDeliveryMission` and `CreateRaymondoQuest` now write through optional sinks; their gameplay/RNG/state side effects stay in the one-shot producer. Gossip helper short-circuit and owner-buffer semantics remain unchanged.
 - Added `TavernUtf8Chain.h`, registered it in `pirates.vcxproj`, and registered `game.formatter_package_3d.source_contract`. The real `Tavern.cpp` is part of the Linux game build.
-- The accepted 37-scenario production-linked runtime matrix remains unimplemented. No Tavern runtime scenario, visual check or local build is claimed.
+- The accepted 37-scenario production-linked runtime matrix remains unimplemented. Python/tool/localization/catalogue CI passed on current head; Linux build/native CTest remain pending. No local build or Tavern runtime scenario/visual check is claimed.
 - Next: verify current branch source and run CI `./build.sh` plus `ctest --test-dir build/linux --output-on-failure -R '^game\\.formatter_package_3d\\.'`. Do not mark complete until green.
 
 
