@@ -94,6 +94,21 @@ void TestEventLogSink() {
             "EventLog must append to the caller's existing text chain");
     Require(output.find("Город Ё") != std::string::npos,
             "EventLog NameRecord fragments must use authoritative UTF-8 names");
+    Require(output.find("Event: - ") == 0,
+            "Russian EventLog entries must retain the raw dashed prefix");
+
+    // English log lines are not dashed by the existing EventLog policy. Exercise
+    // the same production helper through the legacy-language formatter path.
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    TavernUtf8Chain englishChain;
+    englishChain.SetText("English event: ");
+    DescribeLogEvent(0, &englishChain);
+    englishChain.Wrap(180, 0);
+    const std::string englishOutput(g_strBuffer);
+    Require(englishOutput.find("English event: ") == 0,
+            "English EventLog must append to the caller's existing prefix");
+    Require(englishOutput.find("English event: - ") == std::string::npos,
+            "English EventLog entries must not gain the Russian raw dashed prefix");
 }
 
 void TestDeliveryMissionSink() {
