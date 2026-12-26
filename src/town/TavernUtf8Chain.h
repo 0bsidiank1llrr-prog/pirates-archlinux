@@ -9,6 +9,7 @@
 #ifdef PIRATES_MODERN
 #include <climits>
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <tuple>
