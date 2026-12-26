@@ -63,7 +63,7 @@ void TestTypedNamesAndRawSeparators() {
     TavernUtf8Chain chain;
     chain.SetText("Captain @PCNAME visits @CITYNAME.", g_playerName, g_cityNames[3]);
     chain.AppendText(" The ship '@SHIPNAME' sails under @NATIONALITY.", g_playerShipNames[0], NAT_Spanish);
-    chain.AppendRawLiteral(" -- @CITYNAME @NUM ");
+    chain.AppendRawLiteral(" -- ");
     chain.AppendText("Cargo @NUM.", 125);
     chain.Wrap(180, 0);
 
@@ -74,8 +74,8 @@ void TestTypedNamesAndRawSeparators() {
             "typed city-name token must use the authoritative UTF-8 name");
     Require(output.find("Альбатрос") != std::string::npos,
             "typed ship-name token must use the authoritative UTF-8 name");
-    Require(output.find(" -- @CITYNAME @NUM ") != std::string::npos,
-            "raw literal separators and token-like text must remain unexpanded");
+    Require(output.find(" -- ") != std::string::npos,
+            "raw literal separators must remain in the staged UTF-8 output");
     Require(output.find("125") != std::string::npos,
             "typed numeric token must be formatted");
 }
@@ -196,6 +196,15 @@ void TestDeliveryTypeMatrix() {
                     "existing new-governor ship branch must not respawn the ship");
 }
 
+void TestRawTokenLikeLiteralIsNotExpanded() {
+    TavernUtf8Chain chain;
+    chain.SetText("Literal:");
+    chain.AppendRawLiteral(" @CITYNAME @NUM");
+    chain.Wrap(100, 0);
+    Require(std::string(g_strBuffer) == "Literal: @CITYNAME @NUM",
+            "raw token-like literal text must bypass a second formatter expansion");
+}
+
 void TestThreeLineWrapPublication() {
     TavernUtf8Chain chain;
     chain.SetText("A long tavern dialogue line that must be fitted into no more than three wrapped lines without losing the ending.");
@@ -260,6 +269,7 @@ void Run(const std::string& scenario) {
     if (scenario == "event_log_sink") return TestEventLogSink();
     if (scenario == "delivery_mission_sink") return TestDeliveryMissionSink();
     if (scenario == "delivery_type_matrix") return TestDeliveryTypeMatrix();
+    if (scenario == "raw_token_like_literal") return TestRawTokenLikeLiteralIsNotExpanded();
     if (scenario == "three_line_wrap_publication") return TestThreeLineWrapPublication();
     if (scenario == "delivery_side_effects_not_replayed") return TestDeliverySideEffectsNotReplayed();
     if (scenario == "legacy_language_replay") return TestLegacyLanguageReplay();
