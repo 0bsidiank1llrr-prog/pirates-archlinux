@@ -42,6 +42,8 @@ int g_tavernSceneRouteCalls = 0;
 std::string g_tavernSceneRouteTitle;
 int g_tavernSceneRouteShip = -1;
 int g_tavernSceneRouteKind = -1;
+int g_tavernSceneInputFlushCalls = 0;
+int g_tavernSceneQuestSummaryCalls = 0;
 
 namespace {
 std::vector<int> s_tavernSceneCommands;
@@ -93,6 +95,8 @@ void ResetTavernSceneCapture() {
     g_tavernSceneRouteTitle.clear();
     g_tavernSceneRouteShip = -1;
     g_tavernSceneRouteKind = -1;
+    g_tavernSceneInputFlushCalls = 0;
+    g_tavernSceneQuestSummaryCalls = 0;
     s_tavernSceneCommands.clear();
     s_tavernSceneCommandIndex = 0;
     s_tavernSceneMessageBoxResults.clear();
@@ -188,6 +192,7 @@ void ForgetSound2D(Sound2D** sound) {
 }
 
 void SetInputFlushing(bool) {}
+void TavernSceneFlushInput() { ++g_tavernSceneInputFlushCalls; }
 eDuelingSkill GetRandomDuelingSkill(bool) { return static_cast<eDuelingSkill>(0); }
 eDuelingSkill g_enemySpecialMove = static_cast<eDuelingSkill>(0);
 void StopSailingSounds() {}
@@ -204,7 +209,7 @@ void UpdateCrewAndCargoAllocation(int, int) {}
 void UpdateVillainQuestInfo(int) {}
 int GetClosestVillainQuestInfo(int, int) { return 0; }
 int GetVillainQuestInfo(int, int) { return 0; }
-void ShowVillainQuestSummary(int) {}
+void ShowVillainQuestSummary(int) { ++g_tavernSceneQuestSummaryCalls; }
 int AddVillainQuest(eVillainQuestType, int, int, eVillain) { return 1; }
 int CreateVillainShip(int, int) { return 30; }
 int GiveMapPiece(eMapQuestType, int, int, int, bool) { return 0; }
