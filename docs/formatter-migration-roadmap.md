@@ -1,11 +1,12 @@
 # Formatter migration roadmap — plan after analytical closure
 
-**Status:** provisional implementation roadmap; implementation is **not authorized yet**.  
-**Current planning baseline:** e5c2cc66c9fa67a8c6df719efb137b207a1d45a5  
+**Status:** Package 3D implementation in progress on `feat/formatter-package3d-tavern`; runtime validation is incomplete.  
+**Audit baseline:** e5c2cc66c9fa67a8c6df719efb137b207a1d45a5  
+**Current implementation base:** fork `main` synced with upstream after merged PR #135 (`ff830672b1e2988d59877897e33fae28cdc47935`); fork sync merge `ec15e0279dabf8720ac09e6dfc79330aa77548ab`.  
 **Resources submodule:** 9670b872380232611887a65837e1841314b07fe7  
 **Platform:** Linux/Arch only.
 
-This document records the intended implementation approach so the decisions and sequencing are not lost. It does not replace the read-only audits, does not declare the remaining consumers ready for migration, and does not authorize code changes. The analytical stage must be completed and explicitly accepted by the project owner before implementation tasks or implementation PRs begin.
+This document records the intended implementation approach and current task-scoped progress. It does not replace the read-only audits or authorize work outside the explicit Package 3D task. Package 3D implementation is now user-authorized; Package 3E/3F and the residual groups remain outside that authorization.
 
 ## 1. Current inventory and status
 
@@ -15,9 +16,9 @@ Package 3 starts from the historical inventory of **325 raw formatter operations
 |---|---:|---|
 | Package 3A — TradeScreen + Shipwright labels/prompts | 35 | Complete, PR #133 |
 | Package 3B — TownMenu::VisitTown | 20 | Complete, PR #131 |
-| Package 3C — TownLeaders | 58 | Read-only audit accepted; not implemented |
-| Package 3C — TownGossip | 10 | Read-only audit accepted; not implemented |
-| Package 3D — Tavern | 84 | Read-only audit accepted; B1 resolved for stock-game path; external edited/modded records unknown |
+| Package 3C — TownLeaders | 58 | Accepted | Complete, merged in PR #135 |
+| Package 3C — TownGossip | 10 | Accepted | Complete, merged in PR #135 |
+| Package 3D — Tavern | 84 | Accepted | In progress: 79 migrated; 5 owner-boundary calls remain legacy |
 | Package 3E — Governor | 83 | Read-only audit accepted; implementation not authorized |
 | Package 3F — VisitMerchant + DivideLoot + prize-ship panel | 33 | Read-only audit accepted; not implemented |
 | **Separately scoped residuals** | **2** | Both read-only dispositions accepted as UTF-8 candidates; not implemented |
@@ -36,8 +37,8 @@ The Shipwright non-Headless helper-test design is also documented separately; ne
 The Package 3 read-only analysis is now complete and reconciled in [docs/formatter-analytical-closure.md](formatter-analytical-closure.md). That closeout links the canonical reports, reconciles the 325-operation inventory, 55 merged migrations and all 270 remaining raw dispositions, and records the shared migration invariants, test designs and evidence limits.
 
 Accepted analytical inputs include:
-- **Package 3C — TownLeaders (58) and TownGossip (10):** both read-only audits accepted; `@TOP10` producer bounds, upgrade-list alignment and test scene boundaries are documented.
-- **Package 3D — Tavern (84):** audit accepted; B1 closed for unmodified stock-game reachability. External edited/modded record semantics remain unknown. The 37-scenario test design is proposed only.
+- **Package 3C — TownLeaders (58) and TownGossip (10):** implementation complete and merged in PR #135; required Linux CI checks were green at merge. The `@TOP10` producer bounds, upgrade-list alignment and test scene boundaries are documented.
+- **Package 3D — Tavern (84):** implementation is in progress on `feat/formatter-package3d-tavern`. 79 original operations are migrated through typed staging; five helper-owner boundary operations remain direct legacy. Two pure newline appends join the same typed chains. The 37-scenario production-linked test design remains proposed; a static source contract is registered, but it does not replace runtime integration coverage.
 - **Package 3E — Governor (83):** audit accepted; B14 buffer carry-forward and side-effecting helper ownership remain implementation constraints. G3E-01–G3E-35 are proposed only.
 - **Package 3F — VisitMerchant (3), DivideLoot (20), prize panel (10):** exceptional-chain audit accepted; not implemented.
 - **Separate residuals (2):** TradeScreen fleet-full and Shipwright PirateHunter/CaptainGrudge refusal are accepted as UTF-8 candidates. Their specific helper/test boundaries are documented; no implementation or tests exist.
@@ -48,9 +49,9 @@ Do not repeat these accepted audits without a concrete source discrepancy. Prese
 
 1. **Refusal translations are deferred.** They are not part of the UTF-8 migration. Do not add Russian rows for the nine shared refusal literals in these formatter PRs; preserve the current English-source fallback unchanged. A later localization task may revisit wording and coverage.
 2. **The six formatter-core questions have dispositions.** See [the canonical gap-disposition report](formatter-core-six-gap-disposition.md). A generic legacy/new parity suite and broad hook/legacy-quirk characterization are deferred until language expansion or legacy retirement. Buffer publication is a mandatory test requirement for every migrated consumer. FormatUtf8Literal is restricted to ASCII/no-@ sources; use FormatUtf8(source, {}, output) for non-ASCII source text. A negative invalid-CP1251 list fixture is defensive hardening, not a blocker for the currently checked-in clean text.ini.
-3. **Package test evidence is still absent for unimplemented groups.** Package 3C–3F and both residual harnesses remain designs only. Their production-linked tests must be built and run with each implementation PR; no proposed scenario is claimed as existing evidence.
+3. **Package test evidence is incomplete for Package 3D and absent for unimplemented groups.** Package 3D currently has a Python source-scope contract, not the accepted production-linked Tavern runtime harness. Its 37-scenario matrix remains proposed. Package 3E/3F and both residual harnesses remain designs only; no proposed scenario is claimed as existing evidence.
 
-The analytical material is now reconciled. The remaining project gate is the owner's explicit acceptance of the consolidated analysis and authorization to begin implementation. No source/test change is authorized merely by this roadmap.
+The analytical material is reconciled. The owner has authorized Package 3D only. Package 3E/3F and residuals remain unauthorised; no source/test change for those groups is implied by this roadmap.
 
 ## 3. Provisional implementation sequence after approval
 
@@ -62,14 +63,18 @@ The provisional order follows the accepted Package 3 inventory. Once the owner a
 - TownGossip: 10 operations; all operations migrated with independent typed lookups and preserved helper return/buffer semantics.
 - Combined inventory: 68 operations; one coherent implementation PR with production-linked native CTest and static catalogue/source-scope contracts. Linux/Arch CI validation pending.
 
-Detailed TownGossip audit: [formatter-package-3c-towngossip-audit.md](formatter-package-3c-towngossip-audit.md). The user explicitly authorized this implementation task. The source, native tests and directly related docs are delivered as one PR; TownLeaders TL-A / TL-B / TL-C remain internal coverage groupings, not separate PRs. The target compiles the real two production TUs with narrow scene/UI/gameplay seams; TownScene and PirateCaptainEncounter renderers remain outside the test. Do not declare the stage complete until the Linux/Arch build and Package 3C CTest suite pass.
+Detailed TownGossip audit: [formatter-package-3c-towngossip-audit.md](formatter-package-3c-towngossip-audit.md). The implementation was completed and merged in upstream PR #135 after its Linux CI jobs passed. TownLeaders TL-A / TL-B / TL-C remain internal coverage groupings, not separate PRs. The target compiles the real two production TUs with narrow scene/UI/gameplay seams; TownScene and PirateCaptainEncounter renderers remain outside the test.
 
 ### Stage 3D — Tavern
 
-- Inventory: 84 operations; read-only audit accepted at baseline `e5c2cc66c9fa67a8c6df719efb137b207a1d45a5`.
+- Inventory: 84 original operations; read-only audit accepted at baseline `e5c2cc66c9fa67a8c6df719efb137b207a1d45a5`.
 - Full evidence: [formatter-package-3d-tavern-audit.md](formatter-package-3d-tavern-audit.md).
 - B1 is closed for unmodified stock-game reachability; no active `MT_NationAttacksTown` `DeliveryMission` producer is established. External edited/modded record semantics remain unknown; OOB is not confirmed.
-- 37-scenario production-linked test matrix is proposed, not executed. No implementation task is authorized. B1 is already resolved for unmodified stock-game reachability; a later migration must preserve defensive behavior without inventing a field contract for external edited/modded records, and must pass the project-wide owner-approval gate.
+- The user explicitly authorized implementation. Current branch: `feat/formatter-package3d-tavern`, based on the fork main safely synchronized with upstream after merged PR #135.
+- 79/84 original formatter operations are migrated (52 `SetText`, 27 `AppendText`); five calls remain direct legacy at the event-intro and bartender/helper owner boundaries. Two additional pure newline appends use the staged chain. All 17 `WordWrap` and seven `WordWrapToThreeLines` sites publish atomically through the adapter.
+- `DescribeLogEvent`, `DescribeNearbyDeliveryMission`, `CommentAboutDaughterOrUpgradeOrGoods` and `CreateRaymondoQuest` retain their source call counts and are not captured by fallback callbacks. This preserves RNG and gameplay side effects.
+- A static source contract is registered in CTest, and the Linux game target compiles the real `Tavern.cpp`. The accepted 37-scenario production-linked runtime matrix remains unimplemented; no Tavern runtime scenario, visual check or local build is claimed.
+- Do not invent a stock DeliveryMission fixture or infer a modded field contract. Do not declare the stage complete until CI build/source test are green and the remaining production-linked test gap is either completed or explicitly dispositioned.
 
 ### Stage 3E — Governor
 
@@ -110,7 +115,7 @@ For each approved coherent migration group:
 
 ## 6. Explicit project guardrail
 
-**Implementation authorization is task-scoped.** Package 3C is authorized and implemented on a feature branch; this does not authorize implementation of Package 3D/3E/3F or residual groups. Refusal translations remain deferred; preserve the English-source fallback. The six formatter-core gaps retain their individual dispositions. Keep the PR unmerged until review and required Linux/Arch checks are green.
+**Implementation authorization is task-scoped.** Package 3C is complete and merged in PR #135. Package 3D is explicitly authorized and is in progress on `feat/formatter-package3d-tavern`; this does not authorize Package 3E/3F or residual groups. Refusal translations remain deferred; preserve the English-source fallback. The six formatter-core gaps retain their individual dispositions. Keep the Package 3D PR unmerged until review and required Linux/Arch checks are green.
 
 ## 7. Related records
 
