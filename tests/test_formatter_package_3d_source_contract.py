@@ -7,7 +7,6 @@ from docs/formatter-package-3d-tavern-audit.md remains a separate validation tas
 """
 from pathlib import Path
 import re
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 TAVERN = (ROOT / "src/town/Tavern.cpp").read_text(encoding="utf-8")
