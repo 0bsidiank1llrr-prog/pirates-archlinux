@@ -6,6 +6,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 #include "core/TextFormat.h"
 #include "core/TextWrap.h"
@@ -29,7 +30,14 @@ extern int g_tavernSceneStopAudioCalls;
 extern int g_tavernSceneFadeCalls;
 extern int g_tavernSceneChooseCalls;
 extern std::string g_tavernSceneIntro;
+extern int g_tavernSceneMessageBoxCalls;
+extern std::vector<std::string> g_tavernSceneMessageBoxes;
 void ResetTavernSceneCapture();
+void SetTavernSceneCommandSequence(const int* commands, std::size_t count);
+void SetTavernSceneMessageBoxResults(const int* results, std::size_t count);
+int TavernSceneBartenderCommand();
+int TavernSceneBarmaidCommand();
+int TavernSceneLeaveCommand();
 
 namespace {
 void Require(bool condition, const char* message) {
@@ -407,6 +415,102 @@ void TestVisitTavernIntroMatrix() {
                           "включая то, что");
 }
 
+void RunBartenderCityRemarkCase(int nation, int wealth, int population, int averagePopulation,
+                                  const char* expectedText) {
+    g_lastCityVisited = 4;
+    g_cityStats[4].nation = static_cast<char>(nation);
+    g_cityStats[4].type = nation == NAT_Pirate ? CT_PirateHaven : CT_SpanishCity;
+    g_cityStats[4].flags = static_cast<eCityFlags>(0);
+    g_cityStats[4].wealthLevel = wealth;
+    g_cityStats[4].populationLevel = static_cast<decltype(g_cityStats[4].populationLevel)>(population);
+    g_avgMajorCityPopulationLevel = averagePopulation;
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    g_logEventCount = 1;
+    g_eventLog[0].type = LE_HealthySugarCrop;
+    g_eventLog[0].arg1 = 3;
+    g_eventLog[0].arg2 = 0;
+    g_eventLog[0].arg3 = 0;
+    g_talkedToInTavern = 0;
+    g_curRecruitableMen = 0;
+    g_tavernRecruitResult = -1;
+    g_bPirateHavenRelations = false;
+    g_strBuffer[0] = '\\0';
+    ResetTavernSceneCapture();
+    const int commands[] = {TavernSceneBartenderCommand(), TavernSceneLeaveCommand()};
+    SetTavernSceneCommandSequence(commands, sizeof(commands) / sizeof(commands[0]));
+    std::srand(1);
+
+    VisitTavern(4);
+
+    Require(g_tavernSceneMessageBoxCalls >= 1 && !g_tavernSceneMessageBoxes.empty(),
+            "bartender city remark must be shown through the message-box UI boundary");
+    Require(g_tavernSceneMessageBoxes[0].find(expectedText) != std::string::npos,
+            "bartender must select the correct city-state remark");
+    Require((g_talkedToInTavern & TP_Bartender) != 0,
+            "a normal bartender conversation must mark the bartender as visited");
+    Require(g_tavernSceneChooseCalls == 2 && g_tavernSceneEndCalls == 1,
+            "bartender remark must return to the menu and then leave normally");
+}
+
+void TestBartenderCityRemarkMatrix() {
+    // All five deterministic city-state remarks. The fixed seed keeps the initial
+    // delivery roll on the no-delivery path; the rich case is above every possible
+    // threshold (140..189), so it is deterministic too.
+    RunBartenderCityRemarkCase(NAT_Pirate, 100, 100, 100, "Where's your parrot?");
+    RunBartenderCityRemarkCase(NAT_Spanish, 59, 100, 100, "economy here stinks");
+    RunBartenderCityRemarkCase(NAT_Spanish, 199, 100, 100, "stinkin' rich folks");
+    RunBartenderCityRemarkCase(NAT_Spanish, 100, 0, 100, "European immigrants");
+    RunBartenderCityRemarkCase(NAT_Spanish, 100, 200, 100, "indian attack");
+}
+
+void TestBartenderAnnoyingCaptainRefusal() {
+    g_lastCityVisited = 4;
+    g_cityStats[4].flags = CF_HasAnnoyingCaptainInTavern;
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    g_logEventCount = 1;
+    g_eventLog[0].type = LE_HealthySugarCrop;
+    g_eventLog[0].arg1 = 3;
+    g_talkedToInTavern = 0;
+    ResetTavernSceneCapture();
+    const int commands[] = {TavernSceneBartenderCommand(), TavernSceneLeaveCommand()};
+    SetTavernSceneCommandSequence(commands, sizeof(commands) / sizeof(commands[0]));
+
+    VisitTavern(4);
+
+    Require(!g_tavernSceneMessageBoxes.empty() &&
+            g_tavernSceneMessageBoxes[0].find("captain of the guard") != std::string::npos,
+            "bartender must show the annoying-captain refusal line");
+    Require((g_talkedToInTavern & TP_Bartender) == 0,
+            "the bartender must remain unvisited after refusing to talk");
+    Require(g_tavernSceneChooseCalls == 2 && g_tavernSceneEndCalls == 1,
+            "bartender refusal must return to the person menu and leave normally");
+}
+
+void TestBarmaidGuardApology() {
+    g_lastCityVisited = 4;
+    g_cityStats[4].flags = CF_HasAnnoyingCaptainInTavern;
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    g_logEventCount = 1;
+    g_eventLog[0].type = LE_HealthySugarCrop;
+    g_eventLog[0].arg1 = 3;
+    g_talkedToInTavern = 0;
+    ResetTavernSceneCapture();
+    const int commands[] = {TavernSceneBarmaidCommand(), TavernSceneLeaveCommand()};
+    SetTavernSceneCommandSequence(commands, sizeof(commands) / sizeof(commands[0]));
+    const int results[] = {0}; // TAVERN_CHOICE_APOLOGISE
+    SetTavernSceneMessageBoxResults(results, sizeof(results) / sizeof(results[0]));
+
+    VisitTavern(4);
+
+    Require(!g_tavernSceneMessageBoxes.empty() &&
+            g_tavernSceneMessageBoxes[0].find("pushy captain of the guard") != std::string::npos,
+            "barmaid must show the captain's challenge and the player's two choices");
+    Require((g_talkedToInTavern & TP_Barmaid) == 0,
+            "apologising to the captain must not mark the barmaid rumour conversation as completed");
+    Require(g_tavernSceneChooseCalls == 2 && g_tavernSceneEndCalls == 1,
+            "barmaid apology must return to the person menu and leave normally");
+}
+
 void Run(const std::string& scenario) {
     Initialize();
     if (scenario == "typed_names_and_raw_separators") return TestTypedNamesAndRawSeparators();
@@ -420,6 +524,9 @@ void Run(const std::string& scenario) {
     if (scenario == "visit_tavern_leave") return TestVisitTavernLeave();
     if (scenario == "hostile_pirate_haven_refusal") return TestHostilePirateHavenRefusal();
     if (scenario == "visit_tavern_intro_matrix") return TestVisitTavernIntroMatrix();
+    if (scenario == "bartender_city_remark_matrix") return TestBartenderCityRemarkMatrix();
+    if (scenario == "bartender_annoying_captain_refusal") return TestBartenderAnnoyingCaptainRefusal();
+    if (scenario == "barmaid_guard_apology") return TestBarmaidGuardApology();
     throw std::runtime_error("unknown Package 3D chain scenario: " + scenario);
 }
 } // namespace
