@@ -355,8 +355,10 @@ set_tests_properties(game.formatter_package_3c.source_scope_contract PROPERTIES
   LABELS "linux;unit;utf8;formatter;package3c;catalogue"
   TIMEOUT 60)
 
-# Static scope guard for the Tavern migration. The main Linux target also compiles
-# the real Tavern.cpp; the 37-scenario runtime dialogue matrix remains future work.
+# Static scope guard for the Tavern migration. The native integration target below
+# compiles real Tavern.cpp and covers the intro language/event matrix, hostile-haven
+# early exit, and the typed chain producers. The broader 37-case audit matrix is
+# tracked separately; do not treat these focused cases as full visual/gameplay parity.
 add_test(NAME game.formatter_package_3d.source_contract
   COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3d_source_contract.py)
 set_tests_properties(game.formatter_package_3d.source_contract PROPERTIES
