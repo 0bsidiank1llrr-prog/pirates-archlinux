@@ -439,7 +439,7 @@ void RunBartenderCityRemarkCase(int nation, int wealth, int population, int aver
     ResetTavernSceneCapture();
     const int commands[] = {TavernSceneBartenderCommand(), TavernSceneLeaveCommand()};
     SetTavernSceneCommandSequence(commands, sizeof(commands) / sizeof(commands[0]));
-    std::srand(1);
+    PiratesSrand(1);
 
     VisitTavern(4);
 
