@@ -647,6 +647,7 @@ void TestBarmaidGuardChallengeWinLoss() {
         g_player.crew = 10;
         g_cities[4].baseRecruitableMen = 0;
         g_curRecruitableMen = 0;
+        g_tavernRecruitResult = TAVERN_RECRUITS_ABSENT;
         g_textFormatter.m_language = LANGUAGE_RUSSIAN;
         g_logEventCount = 1;
         g_eventLog[0].type = LE_HealthySugarCrop;
