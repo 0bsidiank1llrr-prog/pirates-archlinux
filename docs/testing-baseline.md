@@ -97,3 +97,69 @@ There is also no focused regression suite yet for the resource system's contract
 ## Rule for the refactor
 
 Do not start a domain refactor until its baseline tests pass and its known limitations are written down. When adding a test, demonstrate that it detects a deliberate change to the contract where practical. Do not "fix" a failing baseline by changing game behaviour during the characterization pass; first determine whether the failure is an existing bug, a harness problem or an incorrect expectation, and record that distinction.
+
+## Formatter consumer-migration regression checks
+
+**Status baseline:** main `e5c2cc66c9fa67a8c6df719efb137b207a1d45a5` (2026-12-25). These are production-linked consumer tests added by PRs #131–#133.
+
+| Package | What it exercises | Command | Limits |
+|---|---|---|---|
+| Formatter Package 3A — TradeScreen + Shipwright | Production `TradeScreen::Run/Draw`, `Shipwright::Run`, formatter, StringTable, wrapping, file readers and relevant crew/commerce paths; real Russian catalogue fixtures; UTF-8 success and whole-chain legacy fallback. | `cmake --build build/linux --target formatter_package_3a_check && ctest --test-dir build/linux --output-on-failure -R '^game\.formatter_package_3a\.'` | 15 CTest scenarios. Headless compile-time boundaries isolate renderer, assets and engine services. Prize-ship panel (10 raw operations), separate `Your fleet is full` (1) and Shipwright refusal (1) remain unimplemented. Both residuals now have accepted read-only UTF-8 candidate audits; fleet-full uses the existing literal helper, while Shipwright needs a separate Headless=false helper target. See `docs/formatter-package-3-trade-fleet-full-audit.md`, `docs/formatter-package-3-shipwright-refusal-audit.md` and the Shipwright harness audit. |
+| Formatter Package 3B — TownMenu::VisitTown | Production `TownMenu::VisitTown` path; 12 town-card composition and 8 notification operations; deterministic UI boundaries and UTF-8/legacy fallback assertions. | `cmake --build build/linux --target townmenu_visit_utf8_check && ctest --test-dir build/linux --output-on-failure -R '^game\.formatter_package_3b\.visit_town\.'` | 15 CTest scenarios. Does not imply that other TownMenu functions are migrated: VisitMerchant (3) and DivideLoot (20) remain separate. |
+| IntroScene Package 4A | Six narrative captions through production shared caption/formatter helpers. | `ctest --test-dir build/linux --output-on-failure -R '^game\.formatter_package_4a\.intro_caption_formatter$'` | Does not compile the complete engine-heavy `IntroScene.cpp` translation unit or prove the full scene/rendering lifecycle. |
+
+### CI evidence for PRs #131–#133
+
+| PR | PR-level workflow | Post-merge workflow | Interpretation |
+|---|---|---|---|
+| #131 | [Run #622](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/51760791983) — success | #623 — cancelled | PR-level Python and Linux/native checks succeeded. |
+| #132 | [Run #617](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/51758890227) — success, Package build included | [Run #624](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/51763222533) — success, Package build skipped | The PR-level run is the one that exercised the Package build. |
+| #133 | [Run #625](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/51763720438) — success, Package build included | [Run #626](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/51764600008) — success, Package build and artifact upload skipped | The integrated main run passed tool tests, localization, Russian catalogue validation, Linux build and native CTest. Do not report skipped steps as passed. |
+
+The Package 3A and 3B groups each register 15 CTest scenarios. These tests improve production-path consumer coverage; they do not establish full visual parity or close every formatter-core compatibility gap. See `docs/formatter-compatibility-audit.md` for the remaining parity, `OnTextFormatted`, buffer-contract, literal-hashing and legacy-quirk gaps.
+
+
+## Implemented test design — Formatter Package 3C (validation pending)
+
+**Implementation base:** upstream main after PR #134, \`db945a6713508994d1a7ddaccb57c8e2bacd58e5\`.  
+**Audit baseline:** \`e5c2cc66c9fa67a8c6df719efb137b207a1d45a5\`.
+
+The feature branch adds the production-linked target \`formatter_package_3c_check\`. It compiles the **real** \`src/town/TownLeaders.cpp\` and \`src/town/TownGossip.cpp\`, the production formatter, StringTable, INI/text readers, UTF-8 helpers, typed-name conversion and WordWrap. The target loads the real Russian \`localization/ru/text.ini\` and \`localization/ru/strings.tsv\`.
+
+Narrow test seams cover:
+- TownScene Begin/Update/End and PirateCaptainEncounter Begin/Draw/End/globals.
+- A non-null fake SceneModel for L4/L5/L6; \`GetAnimation()\` returns null so the caller's inline duration read is deterministic before MessageBox.
+- MessageBox entry capture, scripted choices, audio handles, city lookup, mission creation, event-log mutation and RNG sequence.
+
+The real \`TownScene.cpp\` and \`PirateCaptainEncounter.cpp\` renderer/scene translation units are deliberately not compiled. Tests capture text at MessageBox entry, after the caller's production WordWrap. They do not claim camera, animation fidelity, lighting, renderer, real UI input, audio playback or visual parity.
+
+### Native CTest coverage
+
+The target registers 18 native scenarios. The real consumer source keeps the typed UTF-8 implementation behind `PIRATES_MODERN`; the non-modern matching-oracle path retains direct legacy `SetText`/`AppendText` calls at the original call sites. The shared `TownUtf8Chain` header exposes only `WordWrap` and a no-op `Publish` in that configuration, so `std::function`, `std::optional`, `std::string_view` and `std::vector` are not required by the matching compile.
+
+| Group | CTest case(s) | Contract |
+|---|---|---|
+| Shared formatter | \`typed_catalogue_keys\`, \`chain_whole_fallback\` | 306D04D1 distinct-argument reorder, D17701D0 order control, invalid indices/wrong numeric kinds, output/buffer atomicity, source-identifying fallback diagnostic, whole-chain legacy replay including overflow |
+| TownGossip villain | \`gossip_villain_a\`, \`gossip_villain_b\`, \`gossip_no_match_buffer\` | Both producer branches, argument order, exact log/update side effects, prefix preservation and return-zero buffer invariants |
+| TownGossip goods | \`gossip_goods_prices\` | Four goods, local and remote market wording, literal price 1 versus indexed number greater than 1, and preservation of the 0x01 currency control byte in all 32 catalogue rows |
+| TownGossip upgrade | \`gossip_upgrade_set_append\` | All eight UPGRADE/UPGRADED pairs, SetText/AppendText composition, candidate global mutation, return-zero path |
+| TownGossip daughter | \`gossip_daughter_branches\` | Dynamic/current-city introduced and not-introduced paths, overwrite semantics and the audited synthetic unreachable state |
+| TownLeaders L1–L3 | \`L1_indian_no_help\`, \`L2_indian_no_risk\`, \`L3_indian_cruel\` | Indian chief refusal variants, exact WordWrap(32,0), cooldown, no mission/RNG |
+| TownLeaders L4–L5 | \`L4_pirate_hunter_refusal\`, \`L5_haven_plunder_refusal\` | Exact WordWrap(48,0) English-source fallback, no cooldown, non-null fake captain at MessageBox |
+| TownLeaders L6 | \`L6_active_pirate_captain_control\` | Active-captain branch bypasses no-captain refusals; separate treasure-grudge literal; balanced scene helper |
+| TownLeaders L7 | \`L7_abbot_no_help\` | Exact WordWrap(48,0) AbbotNoHelp fallback, cooldown, no mission |
+| Additional leader paths | \`pirate_captain_cooldown\`, \`mayor_governor_delivery\`, \`abbot_amnesty\` | Cooldown text, governor mission/ship side effects, amnesty token chain and accepted choice follow-up |
+
+The two Python contracts are separate from runtime formatter behavior:
+- \`game.formatter_package_3c.catalogue_contract\` reconstructs and validates the 87 exact keys, duplicate/missing/unexpected family rows, token kinds/indices, placeholder multisets/order, the one allowed 306D04D1 reorder, D17701D0 order-preserving control, and eight UPGRADE/UPGRADED enum/value mappings.
+- \`game.formatter_package_3c.source_scope_contract\` asserts 58 + 10 chain operations and one modern replay callback and one matching direct legacy call per original operation.
+
+### Commands
+
+\`\`\`sh
+cmake --build build/linux --target formatter_package_3c_check
+ctest --test-dir build/linux --output-on-failure -R '^game\\.formatter_package_3c\\.'
+./build.sh
+\`\`\`
+
+**Execution status:** these tests and the build are pending CI validation. No local execution is claimed. The PR must report exact workflow commands/results and distinguish any skipped coverage. The static catalogue test does not substitute for the production resolver tests, and source-scope counts do not substitute for runtime caller assertions.
