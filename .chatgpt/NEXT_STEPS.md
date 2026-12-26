@@ -17,7 +17,7 @@ The read-only audit and follow-up are recorded in [the full Tavern report](../do
 
 Implementation branch: `feat/formatter-package3d-tavern`, based on fork main after safe sync with upstream main following merged PR #135.
 - 79/84 original formatter operations migrated: 52 `SetText` + 27 `AppendText`; five owner-boundary calls remain direct legacy.
-- Two additional newline appends are staged through the typed adapter. All 17 `WordWrap` and seven `WordWrapToThreeLines` sites publish atomically.
+- Two additional raw newline appends use `AppendRawLiteral` (typed staging in Modern; raw `strcat` in Matching). All 17 `WordWrap` and seven `WordWrapToThreeLines` sites publish atomically.
 - `DescribeLogEvent`, `DescribeNearbyDeliveryMission`, `CommentAboutDaughterOrUpgradeOrGoods` and `CreateRaymondoQuest` retain their source call counts and are outside fallback callbacks.
 - Added `TavernUtf8Chain.h`, registered it in `pirates.vcxproj`, and registered `game.formatter_package_3d.source_contract`. The real `Tavern.cpp` is part of the Linux game build.
 - The accepted 37-scenario production-linked runtime matrix remains unimplemented. No Tavern runtime scenario, visual check or local build is claimed.
