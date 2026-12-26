@@ -11,6 +11,7 @@
 // records the producer calls and creates one deterministic mission/ship.
 int g_tavernChainSpawnCalls = 0;
 int g_tavernChainGetShipNameCalls = 0;
+bool g_tavernChainUseInvalidShipName = false;
 
 int GetClosestCityEx(int, int, int, int, int, int) {
     return 2;
@@ -19,9 +20,11 @@ int GetClosestCityEx(int, int, int, int, int, int) {
 void GetShipName(int shipIndex) {
     ++g_tavernChainGetShipNameCalls;
     if (shipIndex != 30) return;
-    std::string invalidCp1251Name("Vessel");
-    invalidCp1251Name.push_back(static_cast<char>(0x98)); // CP1251 undefined byte forces typed fallback.
-    LifecycleTest::SetRecord(g_sTmpShipName, invalidCp1251Name, NG_MALE, 0);
+    std::string shipName("Vessel");
+    if (g_tavernChainUseInvalidShipName) {
+        shipName.push_back(static_cast<char>(0x98)); // CP1251 undefined byte forces typed fallback.
+    }
+    LifecycleTest::SetRecord(g_sTmpShipName, shipName, NG_MALE, 0);
 }
 
 int SpawnDeliveryMission(int, int targetCity, eShipType shipType, eNation, eMissionType missionType) {
