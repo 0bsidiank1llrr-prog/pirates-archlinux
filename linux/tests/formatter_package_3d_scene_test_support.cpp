@@ -1,6 +1,8 @@
+#include "audio/AudioControl.h"
 #include "audio/GameAudio.h"
 #include "audio/TownSounds.h"
 #include "duel/Duel.h"
+#include "duel/DuelSetup.h"
 #include "game/Challenge.h"
 #include "game/CityEconomy.h"
 #include "game/CityQueries.h"
@@ -123,6 +125,18 @@ void ReleaseSound2D(Sound2D** sound) {
 void ForgetSound2D(Sound2D** sound) {
     if (sound != NULL) *sound = NULL;
 }
+
+void SetInputFlushing(bool) {}
+eDuelingSkill GetRandomDuelingSkill(bool) { return static_cast<eDuelingSkill>(0); }
+eDuelingSkill g_enemySpecialMove = static_cast<eDuelingSkill>(0);
+void StopSailingSounds() {}
+void ReturnToSailingScreen(bool) {}
+void StartLandSounds(bool) {}
+void MaroonOnDesertIsland(int) {}
+void StartSeaSounds(bool) {}
+void RemoveShipFromFleet(int) {}
+void SetGoodPrices(int) {}
+void EndShipGroupMission(int, int) {}
 void SpendTimeInPrison(int) {}
 void PlayFoundPersonAnimationAndUpdateState(int, int, bool) {}
 void UpdateCrewAndCargoAllocation(int, int) {}
