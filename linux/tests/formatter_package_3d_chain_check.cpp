@@ -1409,6 +1409,9 @@ void ConfigureBartenderTravelFixture(int villain, int travelState) {
     g_cityStats[4].type = CT_SpanishCity;
     g_cityStats[4].flags = static_cast<eCityFlags>(0);
     g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    g_talkedToInTavern = 0;
+    g_curRecruitableMen = 0;
+    g_tavernRecruitResult = TAVERN_RECRUITS_ABSENT;
     SetName(g_evilNames[0], "Colonel Mendoza", NG_MALE);
     SetName(g_criminalNames[0], "Chatterly", NG_MALE);
     SetName(g_topPirateNames[V_HenryMorgan], "Henry Morgan", NG_MALE);
