@@ -356,9 +356,11 @@ set_tests_properties(game.formatter_package_3c.source_scope_contract PROPERTIES
   TIMEOUT 60)
 
 # Static scope guard for the Tavern migration. The native integration target below
-# compiles real Tavern.cpp and covers the intro language/event matrix, hostile-haven
-# early exit, and the typed chain producers. The broader 37-case audit matrix is
-# tracked separately; do not treat these focused cases as full visual/gameplay parity.
+# compiles and executes real Tavern.cpp with real formatter/RU resources and narrow
+# headless seams. Fourteen focused scenarios cover the typed chains, delivery paths,
+# scene leave, hostile-haven refusal, intro variants, bartender remarks/refusal and
+# barmaid apology. The broader 37-category audit matrix remains partial; these focused
+# cases do not establish exhaustive gameplay/RNG or visual parity.
 add_test(NAME game.formatter_package_3d.source_contract
   COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3d_source_contract.py)
 set_tests_properties(game.formatter_package_3d.source_contract PROPERTIES

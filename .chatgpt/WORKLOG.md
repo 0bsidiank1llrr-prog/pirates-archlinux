@@ -183,3 +183,12 @@ Chronological record of accepted, durable project knowledge. This is a milestone
 - Added optional text-sink overloads for `DescribeLogEvent` (73 text fragments), `DescribeNearbyDeliveryMission` (9 branches) and `CreateRaymondoQuest` (1 Set + 4 Append). The helper operations that mutate event/mission/ship/quest/RNG state remain in their one-shot producer calls, not fallback callbacks. `CommentAboutDaughterOrUpgradeOrGoods` preserves the original one-or-two short-circuit calls and its independent output ownership.
 - Added `tests/test_formatter_package_3d_source_contract.py` and registered `game.formatter_package_3d.source_contract`; registered `TavernUtf8Chain.h` in `pirates.vcxproj`. Updated the testing baseline, roadmap, project state and next steps.
 - The accepted 37-scenario production-linked Tavern runtime matrix remains unimplemented; the static source contract is supplementary. Current-head Python/tool/localization/catalogue CI passed; Linux build/native CTest are pending. No local build, runtime or visual execution is claimed.
+
+
+## 2026-12-26 — Formatter Package 3D Tavern: production-linked tests green
+
+- Fixed wrapped-text assertions to normalize layout whitespace while preserving semantic phrase checks; fixed the English intro expectation to retain the legacy city-name path and the farewell assertion to use the Tavern UI capture seam.
+- Expanded the production-linked native target to compile and execute the real `Tavern.cpp`, real formatter/WordWrap/EventLog/Missions code and RU resources through narrow headless seams. Added actual scene-level checks for leave, hostile pirate-haven refusal, four intro variants, five bartender city remarks, bartender captain refusal and barmaid apology.
+- Registered 14 focused Package 3D native scenarios plus the static source contract. CI #777 at code/test commit `5376e21d373841d26494d94367f7b275d1e9c3b1` passed Python/tool, localization, Russian catalogue, Linux/Arch build, 88/88 native CTest tests and package build.
+- Review check: PR #136 has no current issue comments, inline review threads or submitted reviews. It remains Draft while its body/docs record the exact coverage limits.
+- The full 37-category audit matrix is not complete: villain/quest/reward/daughter, all barmaid rumour/retry, traveller/recruit/map/item/news/family branches, gameplay-state snapshots, broad RNG parity and visual sign-off remain outside current tests. Do not claim these as covered; do not fabricate the stock-unreachable edited DeliveryMission fixture.

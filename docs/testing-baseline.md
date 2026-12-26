@@ -165,31 +165,48 @@ ctest --test-dir build/linux --output-on-failure -R '^game\\.formatter_package_3
 **Execution status:** these tests and the build are pending CI validation. No local execution is claimed. The PR must report exact workflow commands/results and distinguish any skipped coverage. The static catalogue test does not substitute for the production resolver tests, and source-scope counts do not substitute for runtime caller assertions.
 
 
-## Initial implementation coverage — Formatter Package 3D Tavern
+## Current implementation and runtime coverage — Formatter Package 3D Tavern
 
 **Implementation branch:** `feat/formatter-package3d-tavern` in the user's fork.  
+**Upstream PR:** [#136 — Agent A: Migrate Formatter Package 3D Tavern](https://github.com/knightofflamingsword-beep/pirates-archlinux/pull/136) (Draft; awaiting review).  
+**Validated code/test commit:** `5376e21d373841d26494d94367f7b275d1e9c3b1` (CI run #777).  
 **Audit baseline:** `e5c2cc66c9fa67a8c6df719efb137b207a1d45a5`.  
 **Merged dependency:** upstream PR #135 (Package 3C), merge commit `ff830672b1e2988d59877897e33fae28cdc47935`.
 
-The current implementation migrates **all 84 audited source formatter operations**:
-- All 55 `SetText` calls and all 29 `AppendText` calls use the new `TavernUtf8Chain` typed adapter.
-- No original `VisitTavern` formatter calls remain direct legacy. `DescribeLogEvent`, `DescribeNearbyDeliveryMission` and `CreateRaymondoQuest` now accept an optional `TavernUtf8Chain` sink; existing no-sink APIs remain as legacy-compatible wrappers. `CommentAboutDaughterOrUpgradeOrGoods` retains its existing call interface and owns its independent output chain.
-- Two additional raw newline appends use `TavernUtf8Chain::AppendRawLiteral`: Modern stages them as UTF-8 literals with raw-`strcat` fallback, while Matching performs the original `strcat` directly. They are buffer operations rather than additional audited formatter calls.
-- All 17 `WordWrap` and seven `WordWrapToThreeLines` consumption points publish atomically through the adapter. Explicit publication also occurs before the Duel opponent labels, the barmaid route-title consumer, the farewell box and the existing empty-rumour retry predicate.
+The implementation migrates **all 84 audited source formatter operations** (55 `SetText` + 29 `AppendText`) to `TavernUtf8Chain`. No direct legacy formatter calls remain in `VisitTavern`. The two raw newline appends and English event suffix preserve their original raw-buffer semantics through `AppendRawLiteral`. All 17 `WordWrap` and seven `WordWrapToThreeLines` publication points preserve their original boundaries. EventLog, delivery and Raymondo helper sink overloads keep gameplay, ship, quest, logging and RNG side effects in their one-shot producers.
 
-`DescribeLogEvent` contributes 73 text fragments, the delivery helper contributes nine branches, and `CreateRaymondoQuest` contributes one Set plus four Append fragments to the caller's chain. Their event lookup, ship creation/launch, quest mutations, RNG, logging and flag changes execute once in the helper; only pure formatting callbacks participate in whole-chain fallback. `CommentAboutDaughterOrUpgradeOrGoods` retains its original short-circuit call count (one or two) and publishes its own completed message. The accepted B1 stock-game provenance conclusion remains unchanged.
+### Production-linked target
 
-### Registered check
+`formatter_package_3d_chain_check` compiles the real production `Tavern.cpp`, `EventLog.cpp`, `Missions.cpp`, `TextFormatter`, string table, UTF-8 name store and WordWrap implementation. It loads the real Russian `text.ini` and `strings.tsv`; only narrow scene/UI/audio/input/gameplay boundaries are stubbed. The `ShowMessageBox` hook captures the actual published `g_strBuffer`; `ChooseTavernPerson` accepts scripted production commands.
 
-`game.formatter_package_3d.source_contract` is a Python/CTest source-scope guard. It reconciles all 84 migrated calls, checks wrapper/wrap/publication counts, verifies helper-sink call cardinality, raw separator fallback semantics and token-family mappings, and asserts the key no-wrap consumer boundaries.
+The target registers 14 native production-linked scenarios:
 
-This source test is supplementary. It does **not** exercise the real Tavern conversation state machine, UI choice timing, RNG parity, ship/mission mutations or visual output. The accepted 37-scenario production-linked test matrix remains unimplemented; do not report those scenarios as executed. The Linux game target compiles the real `Tavern.cpp`, so CI's normal `./build.sh` remains the immediate compile gate.
+1. `typed_names_and_raw_separators`
+2. `event_log_sink`
+3. `delivery_mission_sink`
+4. `delivery_type_matrix`
+5. `raw_token_like_literal`
+6. `three_line_wrap_publication`
+7. `delivery_side_effects_not_replayed`
+8. `legacy_language_replay`
+9. `visit_tavern_leave`
+10. `hostile_pirate_haven_refusal`
+11. `visit_tavern_intro_matrix` (English/Russian × world/player event)
+12. `bartender_city_remark_matrix` (all five city-state remarks)
+13. `bartender_annoying_captain_refusal`
+14. `barmaid_guard_apology`
 
-### Commands
+The supplementary `game.formatter_package_3d.source_contract` checks all 84 callsite counts, chain/wrap/publication structure, helper sink cardinality, raw separator fallback and token mappings. It does not substitute for the production-linked target.
+
+### Commands and verified CI evidence
 
 ```sh
 ./build.sh
-ctest --test-dir build/linux --output-on-failure -R '^game\\.formatter_package_3d\\.'
+ctest --test-dir build/linux --output-on-failure
 ```
 
-**Execution status:** the current PR head's Python/tool/localization/catalogue job has passed. Linux build and native CTest are still pending in CI; no local checkout/build is claimed. The accepted 37-scenario production-linked Tavern runtime matrix remains unimplemented and is a separate validation gap.
+CI run **#777** passed the Python/tool tests, localization tests, Russian catalogue validation, Linux/Arch build, all **88/88 native CTest tests** (including the 14 Package 3D scenarios above), and package build. This is GitHub Actions evidence; no local checkout/build is claimed.
+
+### Explicit remaining coverage
+
+The accepted 37-category audit matrix is **not fully implemented**. Current tests give focused coverage of typed chains, event/delivery helpers, intro variants, the hostile-haven gate and selected bartender/barmaid paths. The following broader categories remain outside the current fixture: villain-name and criminal-letter matrices; all quest/reward/daughter/prison outcomes; both-gossip-helper fallback combinations; villain travel-state permutations; the full captain challenge/win/loss flow; all eight barmaid rumours and empty-rumour retry order; recruit/map/item/news/family traveller offer matrices and purchase state; exhaustive per-consumer buffer/window timing; DuelOptions ownership stress; full name-codepage/metadata matrix; gameplay-state snapshots; broad RNG parity; and visual sign-off. The stock-unreachable edited `DeliveryMission` scenario is intentionally not fabricated. Do not claim full 37-case or visual/gameplay parity from the 14 focused scenarios.
