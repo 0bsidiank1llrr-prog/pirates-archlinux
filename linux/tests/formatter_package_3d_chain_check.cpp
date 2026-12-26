@@ -1389,6 +1389,12 @@ void RunBartenderVillainNameCase(int missionIndex, int villain, const char* expe
 }
 
 
+enum eTestVillainKind {
+    TEST_TEST_VILLAIN_KIND_TOP_PIRATE = 0,
+    TEST_TEST_VILLAIN_KIND_CRIMINAL = 1,
+    TEST_TEST_VILLAIN_KIND_EVIL = 2,
+};
+
 enum eBartenderTravelState {
     BTS_OnTheWayHere = 0,
     BTS_LeftThisCity = 1,
@@ -1454,11 +1460,11 @@ void RunBartenderVillainTravelCase(int villainKind, int travelState) {
     int villain = V_Mendoza;
     const char* expectedName = "Colonel Mendoza";
     const char* expectedKind = "evil";
-    if (villainKind == VILLAIN_KIND_CRIMINAL) {
+    if (villainKind == TEST_VILLAIN_KIND_CRIMINAL) {
         villain = V_Chatterly;
         expectedName = "Chatterly";
         expectedKind = "criminal";
-    } else if (villainKind == VILLAIN_KIND_TOP_PIRATE) {
+    } else if (villainKind == TEST_VILLAIN_KIND_TOP_PIRATE) {
         villain = V_HenryMorgan;
         expectedName = "Henry Morgan";
         expectedKind = "top pirate";
@@ -1503,7 +1509,7 @@ void RunBartenderVillainTravelCase(int villainKind, int travelState) {
                 "nearby undocked report must include both the departure and destination cities");
     }
 
-    if (villainKind == VILLAIN_KIND_CRIMINAL) {
+    if (villainKind == TEST_VILLAIN_KIND_CRIMINAL) {
         Require(report.find("B.") != std::string::npos,
                 "criminal travel report must preserve the mission-derived initial");
     }
@@ -1536,7 +1542,7 @@ void RunBartenderVillainTravelCase(int villainKind, int travelState) {
 }
 
 void TestBartenderVillainTravelMatrix() {
-    for (int kind : {VILLAIN_KIND_EVIL, VILLAIN_KIND_CRIMINAL, VILLAIN_KIND_TOP_PIRATE}) {
+    for (int kind : {TEST_VILLAIN_KIND_EVIL, TEST_VILLAIN_KIND_CRIMINAL, TEST_VILLAIN_KIND_TOP_PIRATE}) {
         for (int state = BTS_OnTheWayHere; state <= BTS_NearbyDocked; ++state) {
             RunBartenderVillainTravelCase(kind, state);
         }
