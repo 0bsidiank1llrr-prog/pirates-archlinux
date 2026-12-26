@@ -291,9 +291,9 @@ void VisitTavern(int cityIndex)
             eventIndex = g_logEventCount - 2;
         }
         if (eventIndex == -1) {
-            g_textFormatter.SetText("A motley collection of @CITYNAME's finest have gathered at the tavern this "
-                                    "evening.",
-                                    g_cityNames[cityIndex]);
+            text.SetText("A motley collection of @CITYNAME's finest have gathered at the tavern this "
+                          "evening.",
+                          g_cityNames[cityIndex]);
         } else {
             const char* format;
             int language = g_textFormatter.m_language;
@@ -314,19 +314,19 @@ void VisitTavern(int cityIndex)
                 format = "A motley collection of @CITYNAME's finest have gathered at the tavern this evening to "
                          "discuss the latest happenings - apparently:\n";
             }
-            g_textFormatter.SetText(format, g_cityNames[cityIndex]);
-            DescribeLogEvent(eventIndex);
+            text.SetText(format, g_cityNames[cityIndex]);
+            DescribeLogEvent(eventIndex, &text);
             if (g_textFormatter.m_language >= LANGUAGE_ENGLISH_US &&
                 g_textFormatter.m_language <= LANGUAGE_ENGLISH_LAST) {
-                strcat(g_strBuffer, "! ");
+                text.AppendRawLiteral("! ");
             }
         }
         if ((g_talkedToInTavern & (TP_Bartender | TP_Barmaid | TP_MysteriousTraveler)) ==
                 (TP_Bartender | TP_Barmaid | TP_MysteriousTraveler) &&
             g_curRecruitableMen == 0) {
-            g_textFormatter.AppendText(" Your inquiries here are completed.\n");
+            text.AppendText(" Your inquiries here are completed.\n");
         } else {
-            g_textFormatter.AppendText(" Who would you like to talk to?\n");
+            text.AppendText(" Who would you like to talk to?\n");
         }
         text.Wrap(56, 0);
         command = ChooseTavernPerson(command);
@@ -351,14 +351,15 @@ void VisitTavern(int cityIndex)
                     StopDialogSounds();
                 } else {
                     g_talkedToInTavern |= TP_Bartender;
-                    g_textFormatter.SetText("The bartender motions you over, ");
+                    text.SetText("The bartender motions you over, ");
                     int deliveryShip = 0;
                     int delivery;
                     if (rand() % 3 != 0 ||
-                        (delivery = DescribeNearbyDeliveryMission(cityIndex, s_tavernNearbyDistance, -1)) <= 0 ||
+                        (delivery = DescribeNearbyDeliveryMission(cityIndex, s_tavernNearbyDistance, -1, &text)) <= 0 ||
                         (deliveryShip = g_deliveryMissions[delivery].ship) == 0) {
                         if (CommentAboutDaughterOrUpgradeOrGoods(cityIndex) ||
                             CommentAboutDaughterOrUpgradeOrGoods(cityIndex)) {
+                            text.Reset();
                             if (rand() % 2) {
                                 PlayTownSceneAnimation(TAVERN_ANIM_BARTENDER_SECRET);
                             }
@@ -1377,7 +1378,7 @@ void VisitTavern(int cityIndex)
                         goto travelerAnimate;
                     }
                     StopDialogSounds();
-                    int raymondoShip = CreateRaymondoQuest();
+                    int raymondoShip = CreateRaymondoQuest(&text);
                     text.Wrap(56, 0);
                     SetMessagePicture(g_player.nRelativesFound + PIC_RELATIVE, s_tavernPictureNoFlag);
                     ShowTavernBox(g_hudWidth / 5, 8, MESSAGE_BOX_NO_TIMEOUT);
