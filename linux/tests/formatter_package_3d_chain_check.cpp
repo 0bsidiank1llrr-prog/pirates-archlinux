@@ -38,6 +38,8 @@ extern int g_tavernSceneRouteCalls;
 extern std::string g_tavernSceneRouteTitle;
 extern int g_tavernSceneRouteShip;
 extern int g_tavernSceneRouteKind;
+extern int g_tavernSceneInputFlushCalls;
+extern int g_tavernSceneQuestSummaryCalls;
 void ResetTavernSceneCapture();
 void SetTavernSceneCommandSequence(const int* commands, std::size_t count);
 void SetTavernSceneMessageBoxResults(const int* results, std::size_t count);
@@ -689,12 +691,21 @@ void RunBarmaidRumourCase(int rumourKind, unsigned seed) {
     PiratesSrand(seed);
     VisitTavern(4);
 
+    const bool opensFollowupUi = rumourKind == 1 || rumourKind == 4 || rumourKind == 7;
+    Require(g_tavernSceneInputFlushCalls == (opensFollowupUi ? 1 : 0),
+            "barmaid route/quest follow-up must flush input exactly once at its UI boundary");
+    Require(g_tavernSceneQuestSummaryCalls == (rumourKind == 4 ? 1 : 0),
+            "only the top-pirate rumour must open the villain quest summary");
+
     Require(!g_tavernSceneMessageBoxes.empty(),
             "a valid barmaid rumour must publish through the production message-box boundary");
     const std::string rumour = NormalizeWhitespace(g_tavernSceneMessageBoxes[0]);
 
     switch (rumourKind) {
         case 1:
+            Require(g_tavernSceneRouteCalls == 1 && g_tavernSceneRouteShip == 30 &&
+                    g_tavernSceneRouteKind == SRK_ShipName,
+                    "specialist rumour must publish the selected ship route exactly once");
             Require(rumour.find("skilled") != std::string::npos &&
                     rumour.find("bound for") != std::string::npos,
                     "specialist rumour must retain both ship/specialist and destination clauses");
@@ -730,6 +741,8 @@ void RunBarmaidRumourCase(int rumourKind, unsigned seed) {
                     "treasure-fleet rumour must mark the barmaid conversation complete");
             break;
         case 4:
+            Require(g_tavernSceneQuestSummaryCalls == 1,
+                    "top-pirate rumour must present its created quest through the summary UI");
             Require(rumour.find("sails out of the pirate haven") != std::string::npos &&
                     rumour.find("near the city of") != std::string::npos,
                     "top-pirate rumour must publish the haven and nearby-city details");
