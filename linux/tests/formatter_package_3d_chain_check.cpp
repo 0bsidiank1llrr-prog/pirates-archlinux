@@ -364,6 +364,49 @@ void TestHostilePirateHavenRefusal() {
             "hostile pirate-haven refusal must not run the ordinary leave fade");
 }
 
+void RunTavernIntroVariant(int language, int eventType, const char* expectedHeader) {
+    g_lastCityVisited = 4;
+    g_cityStats[4].nation = NAT_Spanish;
+    g_cityStats[4].flags = static_cast<eCityFlags>(0);
+    g_textFormatter.m_language = language;
+    g_logEventCount = 1;
+    g_eventLog[0].type = static_cast<char>(eventType);
+    g_eventLog[0].arg1 = eventType == LE_HealthySugarCrop
+        ? 3
+        : ((NAT_Spanish << 4) | 2); // a valid player-promotion event: Spanish rank index 2
+    g_eventLog[0].arg2 = 0;
+    g_eventLog[0].arg3 = 0;
+    g_talkedToInTavern = 0;
+    g_tavernRecruitResult = TAVERN_RECRUITS_ABSENT;
+    g_bPirateHavenRelations = false;
+    g_strBuffer[0] = '\\0';
+    ResetTavernSceneCapture();
+
+    VisitTavern(4);
+
+    const std::string intro = NormalizeWhitespace(g_tavernSceneIntro);
+    Require(intro.find(expectedHeader) != std::string::npos,
+            "VisitTavern must select the correct language/player-event intro template");
+    Require(intro.find("Медицинский город") != std::string::npos,
+            "all intro template variants must use the authoritative UTF-8 city name");
+    Require(intro.find("LegacyCity4") == std::string::npos,
+            "no intro template variant may fall back to the stale legacy city-name record");
+    Require(g_tavernSceneChooseCalls == 1 && g_tavernSceneEndCalls == 1,
+            "each intro variant must reach person selection and leave normally");
+}
+
+void TestVisitTavernIntroMatrix() {
+    // All four independent template selections: English/Russian × world/player event.
+    RunTavernIntroVariant(LANGUAGE_ENGLISH_US, LE_HealthySugarCrop,
+                          "apparently");
+    RunTavernIntroVariant(LANGUAGE_ENGLISH_US, LE_PlayerGotPromoted,
+                          "including the fact that");
+    RunTavernIntroVariant(LANGUAGE_RUSSIAN, LE_HealthySugarCrop,
+                          "а особенно то, что");
+    RunTavernIntroVariant(LANGUAGE_RUSSIAN, LE_PlayerGotPromoted,
+                          "включая то, что");
+}
+
 void Run(const std::string& scenario) {
     Initialize();
     if (scenario == "typed_names_and_raw_separators") return TestTypedNamesAndRawSeparators();
@@ -376,6 +419,7 @@ void Run(const std::string& scenario) {
     if (scenario == "legacy_language_replay") return TestLegacyLanguageReplay();
     if (scenario == "visit_tavern_leave") return TestVisitTavernLeave();
     if (scenario == "hostile_pirate_haven_refusal") return TestHostilePirateHavenRefusal();
+    if (scenario == "visit_tavern_intro_matrix") return TestVisitTavernIntroMatrix();
     throw std::runtime_error("unknown Package 3D chain scenario: " + scenario);
 }
 } // namespace
