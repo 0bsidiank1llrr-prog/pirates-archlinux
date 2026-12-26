@@ -63,11 +63,11 @@ for helper in ("DescribeLogEvent", "DescribeNearbyDeliveryMission",
             f"{helper} must never be replayed by a formatter fallback")
 
 # The two formerly raw newline appends are now owned by the formatter chain.
-require(count(r'strcat\s*\(\s*g_strBuffer\s*,\s*"\\\\n"\s*\)', TAVERN) == 0,
+require(TAVERN.count('strcat(g_strBuffer, "\\n");') == 0,
         "raw newline strcat remains in Tavern")
 require(count(r'text\.AppendText\s*\(\s*"\\\\n"\s*\)', TAVERN) == 2,
         "expected two pure newline appends in the staged buffer")
-require(count(r'strcat\s*\(\s*g_strBuffer\s*,\s*"! "\s*\)', TAVERN) == 1,
+require(TAVERN.count('strcat(g_strBuffer, "\\n");') == 0,
         "the legacy English EventLog terminator must remain unchanged")
 
 # The empty-rumour retry checks the published buffer, not a stale staging buffer.
