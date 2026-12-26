@@ -34,7 +34,7 @@ The Shipwright non-Headless helper-test design is also documented separately; ne
 
 ## 2. Read-only analytical closure and owner review
 
-The Package 3 read-only analysis is now complete and reconciled in [docs/formatter-analytical-closure.md](formatter-analytical-closure.md). That closeout links the canonical reports, reconciles the 325-operation inventory, 55 merged migrations and all 270 remaining raw dispositions, and records the shared migration invariants, test designs and evidence limits.
+The Package 3 read-only analysis is now complete and reconciled in [docs/formatter-analytical-closure.md](formatter-analytical-closure.md). That closeout links the canonical reports and reconciles the original 325-operation inventory. PRs #131/#133 merged 55 operations, PR #135 merged 68 Package 3C operations, and the current Package 3D branch migrates 79 more; 123 original operations remain unmigrated on this branch. The closeout also records shared migration invariants, test designs and evidence limits.
 
 Accepted analytical inputs include:
 - **Package 3C — TownLeaders (58) and TownGossip (10):** implementation complete and merged in PR #135; required Linux CI checks were green at merge. The `@TOP10` producer bounds, upgrade-list alignment and test scene boundaries are documented.
