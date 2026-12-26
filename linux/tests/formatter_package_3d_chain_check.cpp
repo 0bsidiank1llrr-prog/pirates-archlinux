@@ -961,7 +961,13 @@ void Run(const std::string& scenario) {
     if (scenario == "bartender_annoying_captain_refusal") return TestBartenderAnnoyingCaptainRefusal();
     if (scenario == "barmaid_guard_apology") return TestBarmaidGuardApology();
     if (scenario == "barmaid_promotion_and_empty_rumour_retry") return TestBarmaidPromotionAndEmptyRumourRetry();
-    if (scenario == "barmaid_rumour_matrix") return TestBarmaidRumourMatrix();
+    if (scenario == "barmaid_rumour_specialist") return RunBarmaidRumourCase(1, 6);
+    if (scenario == "barmaid_rumour_notoriety") return RunBarmaidRumourCase(2, 8);
+    if (scenario == "barmaid_rumour_treasure_fleet") return RunBarmaidRumourCase(3, 1);
+    if (scenario == "barmaid_rumour_top_pirate") return RunBarmaidRumourCase(4, 12);
+    if (scenario == "barmaid_rumour_bounty") return RunBarmaidRumourCase(5, 290);
+    if (scenario == "barmaid_rumour_quiet") return RunBarmaidRumourCase(6, 7);
+    if (scenario == "barmaid_rumour_rich_ship") return RunBarmaidRumourCase(7, 9);
     if (scenario == "recruit_offer_matrix") return TestRecruitOfferMatrix();
     if (scenario == "bartender_villain_name_matrix") return TestBartenderVillainNameMatrix();
     throw std::runtime_error("unknown Package 3D chain scenario: " + scenario);
