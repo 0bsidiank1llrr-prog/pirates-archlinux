@@ -663,10 +663,8 @@ void TestBarmaidGuardChallengeWinLoss() {
                 "challenging the captain must invoke exactly one production tavern duel");
         Require(g_tavernScenePopScreenCalls == 1,
                 "the guard challenge must pop the tavern screen and request streaming once");
-        if (g_tavernSceneDuelOpponentLabel != "Annoying Captain") {
-            throw std::runtime_error("guard duel opponent label mismatch; actual=[" +
-                                     g_tavernSceneDuelOpponentLabel + "]");
-        }
+        Require(g_tavernSceneDuelOpponentLabel == "Назойливый капитан",
+                "the guard duel must use the authoritative Russian catalogue translation for its opponent label");
         if (expectWin) {
             Require((g_cityStats[4].flags & CF_HasAnnoyingCaptainInTavern) == 0,
                     "winning the captain duel must clear the annoying-captain city flag");
