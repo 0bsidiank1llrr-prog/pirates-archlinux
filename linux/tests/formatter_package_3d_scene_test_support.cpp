@@ -25,7 +25,9 @@
 #include "ui/MapScreen.h"
 #include "ui/MessageBox.h"
 
+#include <cstddef>
 #include <string>
+#include <vector>
 
 int g_tavernSceneBeginCalls = 0;
 int g_tavernSceneEndCalls = 0;
@@ -34,6 +36,15 @@ int g_tavernSceneStopAudioCalls = 0;
 int g_tavernSceneFadeCalls = 0;
 int g_tavernSceneChooseCalls = 0;
 std::string g_tavernSceneIntro;
+int g_tavernSceneMessageBoxCalls = 0;
+std::vector<std::string> g_tavernSceneMessageBoxes;
+
+namespace {
+std::vector<int> s_tavernSceneCommands;
+std::size_t s_tavernSceneCommandIndex = 0;
+std::vector<int> s_tavernSceneMessageBoxResults;
+std::size_t s_tavernSceneMessageBoxResultIndex = 0;
+}
 
 int g_talkedToInTavern = 0;
 int g_curSpecialItemOffered = 0;
@@ -72,7 +83,29 @@ void ResetTavernSceneCapture() {
     g_tavernSceneFadeCalls = 0;
     g_tavernSceneChooseCalls = 0;
     g_tavernSceneIntro.clear();
+    g_tavernSceneMessageBoxCalls = 0;
+    g_tavernSceneMessageBoxes.clear();
+    s_tavernSceneCommands.clear();
+    s_tavernSceneCommandIndex = 0;
+    s_tavernSceneMessageBoxResults.clear();
+    s_tavernSceneMessageBoxResultIndex = 0;
 }
+
+void SetTavernSceneCommandSequence(const int* commands, std::size_t count) {
+    s_tavernSceneCommands.assign(commands, commands + count);
+    s_tavernSceneCommandIndex = 0;
+}
+
+void SetTavernSceneMessageBoxResults(const int* results, std::size_t count) {
+    s_tavernSceneMessageBoxResults.assign(results, results + count);
+    s_tavernSceneMessageBoxResultIndex = 0;
+}
+
+int TavernSceneBartenderCommand() { return TC_Person + TS_Bartender; }
+int TavernSceneBarmaidCommand() { return TC_Person + TS_Barmaid; }
+int TavernSceneRecruitCommand() { return TC_Person + TS_Recruits; }
+int TavernSceneTravelerCommand() { return TC_Person + TS_MysteriousTraveler; }
+int TavernSceneLeaveCommand() { return TC_Leave; }
 
 void BeginTownScene(int, int) {
     ++g_tavernSceneBeginCalls;
@@ -92,7 +125,22 @@ unsigned int DrawTownScene() { return 0; }
 int ChooseTavernPerson(int) {
     ++g_tavernSceneChooseCalls;
     g_tavernSceneIntro = g_strBuffer;
+    if (s_tavernSceneCommandIndex < s_tavernSceneCommands.size()) {
+        return s_tavernSceneCommands[s_tavernSceneCommandIndex++];
+    }
     return TC_Leave;
+}
+
+// Replace only the UI boundary: the production VisitTavern still formats and
+// publishes every message into g_strBuffer before it reaches this function.
+int ShowMessageBox(int, int, const char*, unsigned int, unsigned int,
+                   MessageBoxSceneFn, MessageBoxFrameFn, int, bool, bool) {
+    ++g_tavernSceneMessageBoxCalls;
+    g_tavernSceneMessageBoxes.push_back(g_strBuffer);
+    if (s_tavernSceneMessageBoxResultIndex < s_tavernSceneMessageBoxResults.size()) {
+        return s_tavernSceneMessageBoxResults[s_tavernSceneMessageBoxResultIndex++];
+    }
+    return MBR_TIMED_OUT;
 }
 
 int GetRoomForMoreCrew() { return 0; }
