@@ -454,7 +454,7 @@ void RunBartenderCityRemarkCase(int nation, int wealth, int population, int aver
 
     Require(g_tavernSceneMessageBoxCalls >= 1 && !g_tavernSceneMessageBoxes.empty(),
             "bartender city remark must be shown through the message-box UI boundary");
-    if (g_tavernSceneMessageBoxes[0].find(expectedText) == std::string::npos) {
+    if (NormalizeWhitespace(g_tavernSceneMessageBoxes[0]).find(expectedText) == std::string::npos) {
         std::cerr << "Bartender captured message: [" << g_tavernSceneMessageBoxes[0] << "]\\n";
         std::cerr << "Expected phrase: [" << expectedText << "]\\n";
         std::cerr << "City nation/type/wealth/population: "
@@ -499,7 +499,7 @@ void TestBartenderAnnoyingCaptainRefusal() {
     VisitTavern(4);
 
     if (g_tavernSceneMessageBoxes.empty() ||
-        g_tavernSceneMessageBoxes[0].find("captain of the guard") == std::string::npos) {
+        NormalizeWhitespace(g_tavernSceneMessageBoxes[0]).find("captain of the guard") == std::string::npos) {
         std::cerr << "Bartender refusal captured " << g_tavernSceneMessageBoxes.size() << " boxes\\n";
         for (std::size_t i = 0; i < g_tavernSceneMessageBoxes.size(); ++i)
             std::cerr << "  [" << i << "] [" << g_tavernSceneMessageBoxes[i] << "]\\n";
@@ -531,7 +531,7 @@ void TestBarmaidGuardApology() {
     VisitTavern(4);
 
     if (g_tavernSceneMessageBoxes.empty() ||
-        g_tavernSceneMessageBoxes[0].find("pushy captain of the guard") == std::string::npos) {
+        NormalizeWhitespace(g_tavernSceneMessageBoxes[0]).find("pushy captain of the guard") == std::string::npos) {
         std::cerr << "Barmaid guard captured " << g_tavernSceneMessageBoxes.size() << " boxes\\n";
         for (std::size_t i = 0; i < g_tavernSceneMessageBoxes.size(); ++i)
             std::cerr << "  [" << i << "] [" << g_tavernSceneMessageBoxes[i] << "]\\n";
