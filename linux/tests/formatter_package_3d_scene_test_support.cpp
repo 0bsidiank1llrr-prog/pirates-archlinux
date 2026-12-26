@@ -38,6 +38,10 @@ int g_tavernSceneChooseCalls = 0;
 std::string g_tavernSceneIntro;
 int g_tavernSceneMessageBoxCalls = 0;
 std::vector<std::string> g_tavernSceneMessageBoxes;
+int g_tavernSceneRouteCalls = 0;
+std::string g_tavernSceneRouteTitle;
+int g_tavernSceneRouteShip = -1;
+int g_tavernSceneRouteKind = -1;
 
 namespace {
 std::vector<int> s_tavernSceneCommands;
@@ -85,6 +89,10 @@ void ResetTavernSceneCapture() {
     g_tavernSceneIntro.clear();
     g_tavernSceneMessageBoxCalls = 0;
     g_tavernSceneMessageBoxes.clear();
+    g_tavernSceneRouteCalls = 0;
+    g_tavernSceneRouteTitle.clear();
+    g_tavernSceneRouteShip = -1;
+    g_tavernSceneRouteKind = -1;
     s_tavernSceneCommands.clear();
     s_tavernSceneCommandIndex = 0;
     s_tavernSceneMessageBoxResults.clear();
@@ -154,7 +162,12 @@ int GetCityProsperity(int) { return 100; }
 void PushTownScreenState() {}
 void SetMessagePicture(int, int) {}
 void ShowMap(int, int, int, int, MapOverlayFn, bool, int) {}
-void ShowShipRouteOnMap(const char*, int, int) {}
+void ShowShipRouteOnMap(const char* title, int shipIndex, int routeKind) {
+    ++g_tavernSceneRouteCalls;
+    g_tavernSceneRouteTitle = title != NULL ? title : "";
+    g_tavernSceneRouteShip = shipIndex;
+    g_tavernSceneRouteKind = routeKind;
+}
 void PushCamera(NiCameraPtr) {}
 void PopCamera() {}
 void PushModelCamera(SceneModel*, const char*) {}
