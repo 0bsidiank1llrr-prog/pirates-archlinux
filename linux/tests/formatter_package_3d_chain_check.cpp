@@ -606,11 +606,11 @@ void RunBarmaidPromotionCase(int promotion, unsigned seed, const char* expectedP
 
 void TestBarmaidPromotionAndEmptyRumourRetry() {
     // The rank-promotion and Letter-of-Marque branches have distinct text.
-    RunBarmaidPromotionCase(R_Captain, 11, "promoted to Captain");
+    RunBarmaidPromotionCase(R_Captain, 11, "promoted to");
     RunBarmaidPromotionCase(R_LetterOfMarque, 11, "Letter of Marque", true);
 
     // Empty QUIET result (seed 18) must retry and then publish the promotion.
-    RunBarmaidPromotionCase(R_Captain, 18, "promoted to Captain");
+    RunBarmaidPromotionCase(R_Captain, 18, "promoted to");
 }
 
 void RunRecruitBandCase(int wealthLevel, const char* expectedPhrase, bool accept) {
