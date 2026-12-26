@@ -10,6 +10,7 @@
 #include "core/TextWrap.h"
 #include "core/Utf8Text.h"
 #include "core/Utf8NamesCodec.h"
+#include "game/Challenge.h"
 #include "game/EventLog.h"
 #include "game/GameGlobals.h"
 #include "game/Utf8Names.h"
@@ -288,7 +289,7 @@ void TestVisitTavernLeave() {
     g_tavernRecruitResult = -1;
     g_bPirateHavenRelations = false;
     g_gameFlags = 0;
-    g_strBuffer[0] = '\\0';
+    g_strBuffer[0] = '\0';
     ResetTavernSceneCapture();
 
     // This calls the real VisitTavern production function. Only scene rendering,
@@ -307,7 +308,7 @@ void TestVisitTavernLeave() {
             "real VisitTavern intro must format the visited city's authoritative UTF-8 name");
     Require(g_tavernSceneIntro.find("Город Ё") != std::string::npos,
             "real VisitTavern intro must append the EventLog city's authoritative UTF-8 name");
-    Require(!g_strBuffer[0] == false, "farewell message must be published before the exit returns");
+    Require(g_strBuffer[0] != '\0', "farewell message must be published before the exit returns");
     Require(std::string(g_townSceneDialogText).empty(),
             "leaving the tavern must clear the pending town-scene dialog");
     Require(g_clickRegionCount == 0, "leaving the tavern must clear its click regions");
