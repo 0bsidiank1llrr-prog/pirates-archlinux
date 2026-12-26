@@ -27,13 +27,13 @@ def count(pattern: str, source: str) -> int:
 # 29 AppendText). 79 are migrated; five owner chains remain direct legacy.
 require(count(r"\btext\.SetText\s*\(", TAVERN) == 52,
         "expected 52 typed Tavern SetText operations")
-require(count(r"\btext\.AppendText\s*\(", TAVERN) == 29,
-        "expected 27 migrated AppendText operations plus two pure newline appends")
+require(count(r"\btext\.AppendText\s*\(", TAVERN) == 27,
+        "expected 27 migrated AppendText operations (raw newline appends are asserted separately)")
 require(count(r"\bg_textFormatter\.SetText\s*\(", TAVERN) == 3,
         "expected three retained legacy SetText calls (event intro x2 and bartender prefix)")
 require(count(r"\bg_textFormatter\.AppendText\s*\(", TAVERN) == 2,
         "expected two retained legacy intro-tail AppendText calls")
-require(52 + (29 - 2) + 3 + 2 == 84,
+require(52 + 27 + 3 + 2 == 84,
         "the migrated and retained operations must reconcile to the 84-call audit")
 
 # Wrapping remains at the original 24 consumption boundaries.
@@ -61,10 +61,11 @@ for helper in ("DescribeLogEvent", "DescribeNearbyDeliveryMission",
     require(helper not in ADAPTER,
             f"{helper} must never be replayed by a formatter fallback")
 
-# The two formerly raw newline appends are now owned by the formatter chain.
+# The two formerly raw newline appends use the raw-buffer chain operation, not
+# TextFormatter::AppendText, so no additional OnTextFormatted hook is introduced.
 require(TAVERN.count('strcat(g_strBuffer, "\\n");') == 0,
         "raw newline strcat remains in Tavern")
-require(TAVERN.count('text.AppendText("\\n");') == 2,
+require(TAVERN.count('text.AppendRawLiteral("\\n");') == 2,
         "expected two pure newline appends in the staged buffer")
 require(count(r'strcat\s*\(\s*g_strBuffer\s*,\s*"! "\s*\)', TAVERN) == 1,
         "the legacy English EventLog terminator must remain unchanged")
