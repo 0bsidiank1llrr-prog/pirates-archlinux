@@ -2438,7 +2438,7 @@ This addendum records the formatter consumer work merged after the earlier statu
 | 3F — VisitMerchant + DivideLoot + prize panel | 33 | Accepted exceptional-chain audit | Not implemented |
 | Separate residuals | 2 | TradeScreen fleet-full and Shipwright refusal accepted as UTF-8 candidates | Not implemented |
 
-After #131/#133, 270 raw operations remained. PR #135 merged 68 Package 3C operations; the current Package 3D branch migrates all 84 Tavern calls, leaving 118 original operations unmigrated. The two residual reports are [TradeScreen fleet-full](formatter-package-3-trade-fleet-full-audit.md) and [Shipwright refusal](formatter-package-3-shipwright-refusal-audit.md). The [consolidated analytical closeout](formatter-analytical-closure.md) records the shared migration contract, evidence limits and owner decisions. This is not implementation authorization.
+After #131/#133, 270 raw operations remained. PR #135 merged 68 Package 3C operations; the current Package 3D branch migrates all 84 Tavern calls, leaving 118 original operations unmigrated. The two residual reports are [TradeScreen fleet-full](formatter-package-3-trade-fleet-full-audit.md) and [Shipwright refusal](formatter-package-3-shipwright-refusal-audit.md). The [consolidated analytical closeout](formatter-analytical-closure.md) records the shared migration contract, evidence limits and owner decisions. This is a current implementation ledger; Package 3E/3F and the residuals remain unauthorised.
 
 Package-specific production-linked test commands:
 
@@ -2467,7 +2467,7 @@ The 3A and 3B groups each register 15 CTest scenarios. Package 3A links the real
 | TownGossip.cpp | 10 | 10 (PR #135) | 0 |
 | Tavern.cpp | 84 | 84 (feature branch) | 0 direct legacy formatter calls |
 | Governor.cpp | 83 | 0 | 83 |
-| **Total Package 3** | **325** | **202 (55 in PRs #131/#133, 68 in PR #135, 79 on the 3D branch)** | **123** |
+| **Total Package 3** | **325** | **207 (55 in PRs #131/#133, 68 in PR #135, 84 on the 3D branch)** | **118** |
 
 The 35 remaining exception-chain operations are not part of 3C–3E and must remain independently scoped. Do not recount the original 325 sites unless a source change makes the pinned inventory obsolete.
 
