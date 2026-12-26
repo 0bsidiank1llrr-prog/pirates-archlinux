@@ -369,9 +369,11 @@ set_tests_properties(game.formatter_package_3d.source_contract PROPERTIES
 add_executable(formatter_package_3d_chain_check
   formatter_package_3d_chain_check.cpp
   formatter_package_3d_chain_test_support.cpp
+  formatter_package_3d_scene_test_support.cpp
   formatter_package_3a_test_support.cpp
   utf8_name_lifecycle_support.cpp
   utf8_name_lifecycle_stubs.cpp
+  ${ROOT}/src/town/Tavern.cpp
   ${ROOT}/src/game/EventLog.cpp
   ${ROOT}/src/quest/Missions.cpp
   ${ROOT}/src/core/FileStream.cpp
@@ -414,7 +416,8 @@ foreach(case_name IN ITEMS
     raw_token_like_literal
     three_line_wrap_publication
     delivery_side_effects_not_replayed
-    legacy_language_replay)
+    legacy_language_replay
+    visit_tavern_leave)
   add_test(NAME game.formatter_package_3d.chain.${case_name}
     COMMAND formatter_package_3d_chain_check ${case_name})
   set_tests_properties(game.formatter_package_3d.chain.${case_name} PROPERTIES
