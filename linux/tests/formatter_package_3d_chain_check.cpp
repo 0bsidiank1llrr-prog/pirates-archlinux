@@ -15,6 +15,9 @@
 #include "quest/Missions.h"
 #include "town/TavernUtf8Chain.h"
 
+extern int g_tavernChainSpawnCalls;
+extern int g_tavernChainGetShipNameCalls;
+
 namespace {
 void Require(bool condition, const char* message) {
     if (!condition) throw std::runtime_error(message);
@@ -107,9 +110,6 @@ void TestDeliveryMissionSink() {
 }
 
 void TestDeliverySideEffectsNotReplayed() {
-    extern int g_tavernChainSpawnCalls;
-    extern int g_tavernChainGetShipNameCalls;
-
     g_deliveryMissions[1].type = MT_DeliverImmigrants;
     g_deliveryMissions[1].targetCity = 4;
     g_deliveryMissions[1].ship = -1;
