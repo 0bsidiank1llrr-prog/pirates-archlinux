@@ -15,10 +15,19 @@
 #include "game/Utf8Names.h"
 #include "quest/Missions.h"
 #include "town/TavernUtf8Chain.h"
+#include "town/Tavern.h"
 
 extern int g_tavernChainSpawnCalls;
 extern int g_tavernChainGetShipNameCalls;
 extern bool g_tavernChainUseInvalidShipName;
+extern int g_tavernSceneBeginCalls;
+extern int g_tavernSceneEndCalls;
+extern int g_tavernSceneStartAudioCalls;
+extern int g_tavernSceneStopAudioCalls;
+extern int g_tavernSceneFadeCalls;
+extern int g_tavernSceneChooseCalls;
+extern std::string g_tavernSceneIntro;
+void ResetTavernSceneCapture();
 
 namespace {
 void Require(bool condition, const char* message) {
@@ -263,6 +272,47 @@ void TestLegacyLanguageReplay() {
             "non-Russian language must replay the complete legacy formatter/raw-buffer chain");
 }
 
+void TestVisitTavernLeave() {
+    g_lastCityVisited = 4;
+    g_cityStats[4].nation = NAT_Spanish;
+    g_cityStats[4].flags = 0;
+    g_cityStats[4].xPosLo = 40;
+    g_cityStats[4].yPosLo = 40;
+    g_eventLog[0].type = LE_HealthySugarCrop;
+    g_eventLog[0].arg1 = 3;
+    g_eventLog[0].arg2 = 0;
+    g_eventLog[0].arg3 = 0;
+    g_logEventCount = 1;
+    g_talkedToInTavern = 0;
+    g_curRecruitableMen = 0;
+    g_tavernRecruitResult = -1;
+    g_bPirateHavenRelations = false;
+    g_gameFlags = 0;
+    g_strBuffer[0] = '\\0';
+    ResetTavernSceneCapture();
+
+    // This calls the real VisitTavern production function. Only scene rendering,
+    // input selection and audio are headless stubs; the text, EventLog and
+    // formatter/wrap path are production code.
+    VisitTavern(4);
+
+    Require(g_tavernSceneBeginCalls == 1, "VisitTavern must enter the real tavern scene once");
+    Require(g_tavernSceneChooseCalls == 1, "VisitTavern must show one intro choice surface");
+    Require(g_tavernSceneEndCalls == 1, "leaving the tavern must tear down the scene exactly once");
+    Require(g_tavernSceneStartAudioCalls == 1 && g_tavernSceneStopAudioCalls == 1,
+            "leaving the tavern must start and stop tavern audio exactly once");
+    Require(g_tavernSceneFadeCalls == 1, "Modern Leave path must capture the outgoing scene fade");
+    Require(g_package3ATestMessageBoxCount == 1, "Leave path must display its farewell box exactly once");
+    Require(g_tavernSceneIntro.find("Медицинский город") != std::string::npos,
+            "real VisitTavern intro must format the visited city's authoritative UTF-8 name");
+    Require(g_tavernSceneIntro.find("Город Ё") != std::string::npos,
+            "real VisitTavern intro must append the EventLog city's authoritative UTF-8 name");
+    Require(!g_strBuffer[0] == false, "farewell message must be published before the exit returns");
+    Require(std::string(g_townSceneDialogText).empty(),
+            "leaving the tavern must clear the pending town-scene dialog");
+    Require(g_clickRegionCount == 0, "leaving the tavern must clear its click regions");
+}
+
 void Run(const std::string& scenario) {
     Initialize();
     if (scenario == "typed_names_and_raw_separators") return TestTypedNamesAndRawSeparators();
@@ -273,6 +323,7 @@ void Run(const std::string& scenario) {
     if (scenario == "three_line_wrap_publication") return TestThreeLineWrapPublication();
     if (scenario == "delivery_side_effects_not_replayed") return TestDeliverySideEffectsNotReplayed();
     if (scenario == "legacy_language_replay") return TestLegacyLanguageReplay();
+    if (scenario == "visit_tavern_leave") return TestVisitTavernLeave();
     throw std::runtime_error("unknown Package 3D chain scenario: " + scenario);
 }
 } // namespace
