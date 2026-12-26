@@ -20,6 +20,7 @@
 #include "quest/Missions.h"
 #include "town/TavernUtf8Chain.h"
 #include "town/Tavern.h"
+#include "ui/MapScreen.h"
 
 extern int g_tavernChainSpawnCalls;
 extern int g_tavernChainGetShipNameCalls;
@@ -769,10 +770,19 @@ void RunBarmaidRumourCase(int rumourKind, unsigned seed) {
                     "rich-ship rumour must publish its route title through ShowShipRouteOnMap exactly once");
             Require(g_tavernSceneRouteShip == 30 && g_tavernSceneRouteKind == SRK_ShipName,
                     "rich-ship route publication must identify the selected ship and ship-name route kind");
-            Require(routeTitle.find("French") != std::string::npos &&
-                    routeTitle.find("Sloop") != std::string::npos &&
+            // The scene fixture loads the Russian text.ini catalogue but sets
+            // LANGUAGE_ENGLISH_US, so this route title intentionally exercises
+            // the legacy CP1251 token path rather than the Modern UTF-8 catalogue.
+            const std::string frenchNationality("\\xF4\\xF0\\xE0\\xED\\xF6\\xF3\\xE7\\xF1\\xEA\\xE8\\xE9", 11);
+            const std::string sloopType("\\xD8\\xEB\\xFE\\xEF", 4);
+            Require(routeTitle.find(frenchNationality) != std::string::npos &&
+                    routeTitle.find(sloopType) != std::string::npos &&
                     routeTitle.find("LegacyCity3") != std::string::npos,
-                    "rich-ship route title must format nationality, ship type and destination city");
+                    "rich-ship route title must format legacy nationality, ship type and destination tokens");
+            Require(routeTitle.find("@NATIONALITY") == std::string::npos &&
+                    routeTitle.find("@SHIPTYPE") == std::string::npos &&
+                    routeTitle.find("@CITYNAME") == std::string::npos,
+                    "rich-ship route title must not retain unexpanded token placeholders");
             Require((g_talkedToInTavern & TP_Barmaid) != 0,
                     "rich-ship rumour must mark the barmaid conversation complete");
             break;
