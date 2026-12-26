@@ -19,6 +19,7 @@
 #include "game/GameGlobals.h"
 #include "game/Utf8Names.h"
 #include "quest/Missions.h"
+#include "quest/TreasureMaps.h"
 #include "scene/TownInterior.h"
 #include "town/TavernUtf8Chain.h"
 #include "town/Tavern.h"
@@ -54,6 +55,16 @@ extern std::string g_tavernSceneFoundPersonText;
 extern int g_tavernScenePrisonCalls;
 extern int g_tavernScenePrisonCity;
 extern std::string g_tavernScenePrisonText;
+extern int g_tavernSceneMapPieceCalls;
+extern int g_tavernSceneMapPieceQuest;
+extern int g_tavernSceneMapPieceKind;
+extern int g_tavernSceneShowMapCalls;
+extern int g_tavernSceneShowMapCity;
+extern int g_tavernSceneShowMapCityFlags;
+extern int g_tavernSceneShowMapZoom;
+extern int g_tavernSceneShowMapMode;
+extern int g_tavernScenePictureCalls;
+extern int g_tavernScenePictureId;
 void SetTavernSceneDuelOutcome(int outcome);
 void ResetTavernSceneCapture();
 void SetTavernSceneCommandSequence(const int* commands, std::size_t count);
@@ -664,6 +675,272 @@ void TestBarmaidGuardChallengeWinLoss() {
     run(DO_Lost, false);
 }
 
+
+void ConfigureTravelerFixture() {
+    Initialize();
+    g_lastCityVisited = 4;
+    g_cityStats[4].nation = NAT_Spanish;
+    g_cityStats[4].type = CT_SpanishCity;
+    g_cityStats[4].flags = static_cast<eCityFlags>(0);
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    g_player.stock[GT_Gold] = 100000;
+    g_player.nRelativesFound = 0;
+    std::memset(g_missions, 0, sizeof(g_missions));
+    std::memset(g_mapQuests, 0, sizeof(g_mapQuests));
+    // Keep the treasure-map offer disabled unless a scenario explicitly enables it.
+    g_mapQuests[MQ_BuriedTreasure].xPosLo = 1;
+    g_mapQuests[MQ_BuriedTreasure].flags = 0;
+    g_mapQuests[MQ_LostRelative].xPosLo = 0;
+    g_mapQuests[MQ_LostRelative].flags = 0;
+    g_talkedToInTavern = 0;
+    g_curSpecialItemOffered = IT_Swords;
+    g_strBuffer[0] = '\0';
+    g_eventLog[0].type = LE_HealthySugarCrop;
+    g_eventLog[0].arg1 = 3;
+    g_eventLog[0].arg2 = 0;
+    g_eventLog[0].arg3 = 0;
+    g_logEventCount = 1;
+    ResetTavernSceneCapture();
+    const int commands[] = {TavernSceneTravelerCommand(), TavernSceneLeaveCommand()};
+    SetTavernSceneCommandSequence(commands, sizeof(commands) / sizeof(commands[0]));
+}
+
+struct TravelerSeed {
+    unsigned seed;
+    int city;
+    int nextRandom;
+};
+
+TravelerSeed FindTravelerNewsSeed() {
+    for (unsigned seed = 1; seed < 100000; ++seed) {
+        PiratesSrand(seed);
+        if (rand() % 3 != 0) continue;
+        const int city = rand() % MAJOR_CITY_COUNT;
+        const int next = rand();
+        return TravelerSeed{seed, city, next};
+    }
+    throw std::runtime_error("could not find a deterministic traveler news seed");
+}
+
+TravelerSeed FindTravelerFamilySeed() {
+    for (unsigned seed = 1; seed < 100000; ++seed) {
+        PiratesSrand(seed);
+        if (rand() % 3 == 0) continue;
+        if (rand() % 3 != 0) continue;
+        const int next = rand();
+        return TravelerSeed{seed, -1, next};
+    }
+    throw std::runtime_error("could not find a deterministic traveler family-news seed");
+}
+
+TravelerSeed FindTravelerItemSeed() {
+    for (unsigned seed = 1; seed < 100000; ++seed) {
+        PiratesSrand(seed);
+        if (rand() % 3 == 0) continue;
+        if (rand() % 3 == 0) continue;
+        const int next = rand();
+        return TravelerSeed{seed, -1, next};
+    }
+    throw std::runtime_error("could not find a deterministic traveler item-offer seed");
+}
+
+void RunTravelerMapCase(bool initialMap, int topPirate, bool buy) {
+    ConfigureTravelerFixture();
+    SetName(g_topPirateNames[topPirate], "Henry Morgan", NG_MALE);
+    MapQuest& map = g_mapQuests[MQ_BuriedTreasure];
+    map.xPosLo = initialMap ? 0 : 1;
+    map.topPirate = topPirate;
+    map.flags = initialMap ? 0 : MAP_QUEST_MISSING_PIECES;
+    const int goldBefore = g_player.stock[GT_Gold];
+    const int mapPrice = (g_difficulty + 2) * 100 / (topPirate > 5 ? 2 : 1);
+    const int results[] = {buy ? 0 : 1}; // TAVERN_CHOICE_BUY, otherwise decline.
+    SetTavernSceneMessageBoxResults(results, 1);
+    PiratesSrand(1); // The first MAP offer roll is deterministic for this seed.
+
+    VisitTavern(4);
+
+    Require(!g_tavernSceneMessageBoxes.empty(),
+            "a qualifying traveler map must be published through the real Tavern message-box boundary");
+    const std::string offer = NormalizeWhitespace(g_tavernSceneMessageBoxes[0]);
+    Require(offer.find("Henry Morgan") != std::string::npos && offer.find("@TOP10") == std::string::npos &&
+            offer.find("@NUM") == std::string::npos,
+            "map offer must expand the top-pirate name and map price before publication");
+    Require(offer.find('\x01') != std::string::npos,
+            "map offer must preserve the currency control marker");
+    Require(g_tavernSceneMapPieceQuest == MQ_BuriedTreasure,
+            "map offer must act on the buried-treasure quest");
+    if (buy) {
+        Require(g_player.stock[GT_Gold] == goldBefore - mapPrice,
+                "buying a map piece must debit its exact difficulty/rank-adjusted price");
+        Require((g_cityStats[4].flags & CF_TravelerSoldMap) != 0,
+                "buying a map piece must mark the current city as having sold it");
+        Require(g_tavernSceneMapPieceKind == MAP_PIECE_GIVE &&
+                g_tavernSceneMapPieceCalls == (initialMap ? 2 : 1),
+                "buying an initial/additional map must start the quest when needed and give one piece");
+    } else {
+        Require(g_player.stock[GT_Gold] == goldBefore,
+                "declining a map offer must not debit gold");
+        Require((g_cityStats[4].flags & CF_TravelerSoldMap) == 0,
+                "declining a map offer must not mark the city as having sold it");
+        if (!initialMap) {
+            Require(map.xPosLo == 0,
+                    "declining an additional piece when only missing pieces remain must roll back the map quest");
+        } else {
+            Require(map.xPosLo != 0,
+                    "declining the initial map offer must leave the newly discovered map site active");
+        }
+        Require(g_tavernSceneMapPieceKind == (initialMap ? MAP_PIECE_START : 0),
+                "declining a map must not issue MAP_PIECE_GIVE");
+    }
+    Require((g_talkedToInTavern & TP_MysteriousTraveler) != 0,
+            "visiting the traveler must mark the conversation complete after the map decision");
+}
+
+void TestTravelerMapOfferMatrix() {
+    // Additional map, decline/rollback; additional map buy at ordinary and discounted pirate ranks;
+    // initial map discovery and purchase.
+    RunTravelerMapCase(false, 1, false);
+    RunTravelerMapCase(false, 1, true);
+    RunTravelerMapCase(false, 6, true);
+    RunTravelerMapCase(true, 2, true);
+}
+
+void RunTravelerItemCase(int item, int existingLevel, bool buy, bool enoughGold) {
+    ConfigureTravelerFixture();
+    g_curSpecialItemOffered = item;
+    g_player.specialItems[item] = existingLevel;
+    g_player.specialItems[IT_Jewelry] = item == IT_Jewelry ? existingLevel : IL_Advanced;
+    g_cities[4].romanceProgress = RP_None;
+    const int basePrice = (GetCityProsperity(4) / 10 + 5) * (g_difficulty + 2) * 50;
+    const int cost = existingLevel == IL_None ? basePrice : basePrice * 3;
+    const int goldBefore = enoughGold ? cost + 2000 : cost - 1;
+    g_player.stock[GT_Gold] = goldBefore;
+    const TravelerSeed seed = FindTravelerItemSeed();
+    const int results[] = {buy ? 0 : 1}; // the timeout result is used when the price is unaffordable
+    if (enoughGold) SetTavernSceneMessageBoxResults(results, 1);
+    PiratesSrand(seed.seed);
+
+    VisitTavern(4);
+    const int nextRandom = rand();
+
+    Require(!g_tavernSceneMessageBoxes.empty(),
+            "a traveler item offer must be shown through the production message-box boundary");
+    const std::string offer = NormalizeWhitespace(g_tavernSceneMessageBoxes[0]);
+    Require(offer.find("@APROP1") == std::string::npos && offer.find("@APROP2") == std::string::npos &&
+            offer.find("@PCNAME") == std::string::npos && offer.find("@PROP3") == std::string::npos &&
+            offer.find("@NUM") == std::string::npos,
+            "item offer must expand both linked item/property names, captain name and price tokens");
+    Require(g_tavernScenePictureCalls == 1,
+            "the traveler item offer must select one matching item picture");
+    Require(nextRandom == seed.nextRandom,
+            "traveler item selection must consume exactly the two expected branch RNG draws");
+    if (!enoughGold) {
+        Require(offer.find("Unfortunately you only") != std::string::npos,
+                "an unaffordable item offer must publish the insufficient-gold continuation");
+        Require(offer.find("I'll take it") == std::string::npos &&
+                offer.find("That's too much for me") == std::string::npos,
+                "an unaffordable item offer must not expose buy/decline choices");
+        Require(g_player.stock[GT_Gold] == goldBefore && g_player.specialItems[item] == existingLevel,
+                "an unaffordable item must not mutate gold or inventory");
+        Require(g_logEventCount == 1 && g_topPirates[0].uniqueItems == 0,
+                "an unaffordable item offer must not add its acquisition event or unique-item count");
+        return;
+    }
+    if (buy) {
+        Require(g_player.stock[GT_Gold] == goldBefore - cost &&
+                g_player.specialItems[item] == existingLevel + 1,
+                "buying a traveler item must debit its exact price and increment the selected item level");
+        Require(g_topPirates[0].uniqueItems == 1,
+                "buying a traveler item must increment the unique-item count exactly once");
+        Require(g_logEventCount == 2 && g_eventLog[1].type == LE_PlayerGotItem &&
+                g_eventLog[1].arg1 == item && g_eventLog[1].arg2 == existingLevel,
+                "buying a traveler item must publish one acquisition event with the prior item level");
+    } else {
+        Require(g_player.stock[GT_Gold] == goldBefore && g_player.specialItems[item] == existingLevel,
+                "declining a traveler item must preserve gold and inventory");
+        Require(g_topPirates[0].uniqueItems == 0 && g_logEventCount == 1,
+                "declining a traveler item must not publish the purchase event or unique-item increment");
+    }
+    Require((g_talkedToInTavern & TP_MysteriousTraveler) != 0,
+            "the item offer must retain the traveler conversation gate");
+}
+
+void TestTravelerItemOfferMatrix() {
+    // All 17 item ListIndex values on the APROP1 path; a previously owned item on APROP2;
+    // and both choice outcomes plus the insufficient-gold no-choice branch.
+    for (int item = 0; item < SPECIAL_ITEM_COUNT; ++item) {
+        RunTravelerItemCase(item, IL_None, true, true);
+    }
+    RunTravelerItemCase(IT_Swords, IL_Basic, false, true);
+    RunTravelerItemCase(IT_Swords, IL_None, false, false);
+}
+
+void RunTravelerNewsCase(bool accept) {
+    ConfigureTravelerFixture();
+    const TravelerSeed seed = FindTravelerNewsSeed();
+    const int results[] = {accept ? 0 : 1}; // TAVERN_CHOICE_HEAR_NEWS, otherwise decline.
+    SetTavernSceneMessageBoxResults(results, 1);
+    PiratesSrand(seed.seed);
+
+    VisitTavern(4);
+    const int nextRandom = rand();
+
+    Require(!g_tavernSceneMessageBoxes.empty(),
+            "a traveler city-news offer must publish before its choice is processed");
+    const std::string offer = NormalizeWhitespace(g_tavernSceneMessageBoxes[0]);
+    const std::string cityName = "LegacyCity" + std::to_string(seed.city);
+    Require(offer.find(cityName) != std::string::npos && offer.find("@CITYNAME") == std::string::npos,
+            "city-news offer must format the exact randomly selected eligible city");
+    Require(nextRandom == seed.nextRandom,
+            "city-news selection must consume exactly one branch roll and one city-selection draw");
+    if (accept) {
+        Require(g_tavernSceneShowMapCalls == 1 && g_tavernSceneShowMapCity == seed.city,
+                "accepting city news must open the map on the city whose information was offered");
+        Require((g_tavernSceneShowMapCityFlags & CF_DetailsKnown) != 0 &&
+                (g_cityStats[seed.city].flags & CF_DetailsKnown) != 0,
+                "accepting city news must mark details known before invoking the map consumer");
+    } else {
+        Require(g_tavernSceneShowMapCalls == 0 &&
+                (g_cityStats[seed.city].flags & CF_DetailsKnown) == 0,
+                "declining city news must not open the map or reveal city details");
+    }
+    Require((g_talkedToInTavern & TP_MysteriousTraveler) != 0,
+            "accepting or declining city news must complete the traveler conversation");
+}
+
+void TestTravelerNewsOfferMatrix() {
+    RunTravelerNewsCase(true);
+    RunTravelerNewsCase(false);
+}
+
+void TestTravelerFamilyOfferDecline() {
+    ConfigureTravelerFixture();
+    const TravelerSeed seed = FindTravelerFamilySeed();
+    const int goldBefore = g_player.stock[GT_Gold];
+    const int results[] = {1}; // decline "Tell me more".
+    SetTavernSceneMessageBoxResults(results, 1);
+    PiratesSrand(seed.seed);
+
+    VisitTavern(4);
+    const int nextRandom = rand();
+
+    Require(!g_tavernSceneMessageBoxes.empty(),
+            "the family-news path must publish its offer before the player declines");
+    const std::string offer = NormalizeWhitespace(g_tavernSceneMessageBoxes[0]);
+    Require(offer.find("1000") != std::string::npos && offer.find('\x01') != std::string::npos,
+            "family-news offer must preserve its fixed currency marker and price");
+    Require(offer.find("Tell me more") != std::string::npos &&
+            offer.find("I'm not interested") != std::string::npos,
+            "family-news offer must preserve its ordered accept/decline options");
+    Require(nextRandom == seed.nextRandom,
+            "family-news selection must consume exactly the item/news and family-offer rolls");
+    Require(g_player.stock[GT_Gold] == goldBefore && g_player.nRelativesFound == 0 &&
+            g_talkedToInTavern & TP_MysteriousTraveler,
+            "declining family news must preserve gold and relative progress and complete the conversation");
+    Require(g_missions[1].basicType == BMT_Invalid && g_tavernSceneQuestSummaryCalls == 0,
+            "declining family news must not create a Raymondo mission or open its quest summary");
+}
+
 void TestBarmaidGuardApology() {
     Initialize();
     g_lastCityVisited = 4;
@@ -1121,6 +1398,10 @@ void Run(const std::string& scenario) {
     if (scenario == "villain_duel_daughter_rescue") return TestVillainDuelDaughterRescue();
     if (scenario == "villain_duel_prison_loss") return TestVillainDuelPrisonLoss();
     if (scenario == "barmaid_guard_challenge_win_loss") return TestBarmaidGuardChallengeWinLoss();
+    if (scenario == "traveler_map_offer_matrix") return TestTravelerMapOfferMatrix();
+    if (scenario == "traveler_item_offer_matrix") return TestTravelerItemOfferMatrix();
+    if (scenario == "traveler_news_offer_matrix") return TestTravelerNewsOfferMatrix();
+    if (scenario == "traveler_family_offer_decline") return TestTravelerFamilyOfferDecline();
     if (scenario == "barmaid_promotion_and_empty_rumour_retry") return TestBarmaidPromotionAndEmptyRumourRetry();
     if (scenario == "barmaid_rumour_specialist") return RunBarmaidRumourCase(1, 6);
     if (scenario == "barmaid_rumour_notoriety") return RunBarmaidRumourCase(2, 8);

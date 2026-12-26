@@ -430,6 +430,10 @@ foreach(case_name IN ITEMS
     villain_duel_daughter_rescue
     villain_duel_prison_loss
     barmaid_guard_challenge_win_loss
+    traveler_map_offer_matrix
+    traveler_item_offer_matrix
+    traveler_news_offer_matrix
+    traveler_family_offer_decline
     barmaid_promotion_and_empty_rumour_retry
     barmaid_rumour_specialist
     barmaid_rumour_notoriety

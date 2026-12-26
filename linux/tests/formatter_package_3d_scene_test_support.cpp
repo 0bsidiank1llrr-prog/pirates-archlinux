@@ -56,6 +56,16 @@ std::string g_tavernSceneFoundPersonText;
 int g_tavernScenePrisonCalls = 0;
 int g_tavernScenePrisonCity = -1;
 std::string g_tavernScenePrisonText;
+int g_tavernSceneMapPieceCalls = 0;
+int g_tavernSceneMapPieceQuest = -1;
+int g_tavernSceneMapPieceKind = 0;
+int g_tavernSceneShowMapCalls = 0;
+int g_tavernSceneShowMapCity = -1;
+int g_tavernSceneShowMapCityFlags = -1;
+int g_tavernSceneShowMapZoom = -1;
+int g_tavernSceneShowMapMode = -1;
+int g_tavernScenePictureCalls = 0;
+int g_tavernScenePictureId = -1;
 
 namespace {
 std::vector<int> s_tavernSceneCommands;
@@ -121,6 +131,16 @@ void ResetTavernSceneCapture() {
     g_tavernScenePrisonCalls = 0;
     g_tavernScenePrisonCity = -1;
     g_tavernScenePrisonText.clear();
+    g_tavernSceneMapPieceCalls = 0;
+    g_tavernSceneMapPieceQuest = -1;
+    g_tavernSceneMapPieceKind = 0;
+    g_tavernSceneShowMapCalls = 0;
+    g_tavernSceneShowMapCity = -1;
+    g_tavernSceneShowMapCityFlags = -1;
+    g_tavernSceneShowMapZoom = -1;
+    g_tavernSceneShowMapMode = -1;
+    g_tavernScenePictureCalls = 0;
+    g_tavernScenePictureId = -1;
     s_tavernSceneCommands.clear();
     s_tavernSceneCommandIndex = 0;
     s_tavernSceneMessageBoxResults.clear();
@@ -188,8 +208,17 @@ void SortTopPirates() {}
 void AddCityFavorAndUpdateLog(int, int) {}
 int GetCityProsperity(int) { return 100; }
 void PushTownScreenState() {}
-void SetMessagePicture(int, int) {}
-void ShowMap(int, int, int, int, MapOverlayFn, bool, int) {}
+void SetMessagePicture(int picture, int) {
+    ++g_tavernScenePictureCalls;
+    g_tavernScenePictureId = picture;
+}
+void ShowMap(int, int, int zoom, int mode, MapOverlayFn, bool, int city) {
+    ++g_tavernSceneShowMapCalls;
+    g_tavernSceneShowMapCity = city;
+    g_tavernSceneShowMapCityFlags = city >= 0 && city < CITY_COUNT ? g_cityStats[city].flags : -1;
+    g_tavernSceneShowMapZoom = zoom;
+    g_tavernSceneShowMapMode = mode;
+}
 void ShowShipRouteOnMap(const char* title, int shipIndex, int routeKind) {
     ++g_tavernSceneRouteCalls;
     g_tavernSceneRouteTitle = title != NULL ? title : "";
@@ -245,7 +274,16 @@ int GetVillainQuestInfo(int, int) { return 0; }
 void ShowVillainQuestSummary(int) { ++g_tavernSceneQuestSummaryCalls; }
 int AddVillainQuest(eVillainQuestType, int, int, eVillain) { return 1; }
 int CreateVillainShip(int, int) { return 30; }
-int GiveMapPiece(eMapQuestType, int, int, int, bool) { return 0; }
+int GiveMapPiece(eMapQuestType quest, int x, int, int piece, bool) {
+    ++g_tavernSceneMapPieceCalls;
+    g_tavernSceneMapPieceQuest = quest;
+    g_tavernSceneMapPieceKind = piece;
+    // This seam owns only deterministic map-site setup; the real VisitTavern caller and choice handling remain live.
+    if (quest == MQ_BuriedTreasure && piece == MAP_PIECE_START && g_mapQuests[quest].xPosLo == 0) {
+        g_mapQuests[quest].xPosLo = x + 1;
+    }
+    return 0;
+}
 static int s_tavernSceneDuelOutcome = DO_Lost;
 void SetTavernSceneDuelOutcome(int outcome) { s_tavernSceneDuelOutcome = outcome; }
 DuelOutcome* Duel(int stage, DuelOutcome* result, int, int, int, int opponentLevel,
