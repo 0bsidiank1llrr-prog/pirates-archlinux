@@ -23,7 +23,7 @@ Package 3 starts from the historical inventory of **325 raw formatter operations
 | Package 3F — VisitMerchant + DivideLoot + prize-ship panel | 33 | Read-only audit accepted; not implemented |
 | **Separately scoped residuals** | **2** | Both read-only dispositions accepted as UTF-8 candidates; not implemented |
 
-The remaining raw count is **270** (325 − 55). This is an inventory count, not a claim that all 118 remaining calls must be migrated.
+The remaining raw count after PRs #131/#133, #135 and the current Package 3D branch is **118** (325 − 55 − 68 − 84). This is an inventory count, not a claim that all 118 calls must be migrated.
 
 Package 3F has an accepted read-only audit for 33 operations: TownMenu::VisitMerchant (3), TownMenu::DivideLoot (20), and the TradeScreen prize-ship panel (10). See [the full Package 3F audit](formatter-package-3f-exceptional-dialogues-audit.md).
 The two separately scoped residual operations in the raw inventory both have accepted read-only UTF-8 candidate dispositions:
