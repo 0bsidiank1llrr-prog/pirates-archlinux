@@ -2,8 +2,8 @@
 """Static source contract for the Tavern formatter migration.
 
 This supplements, but does not replace, production-linked dialogue/gameplay tests.
-The Linux game target compiles the real Tavern.cpp; the 37-scenario runtime matrix
-from docs/formatter-package-3d-tavern-audit.md remains a separate validation task.
+The Linux game target compiles the real Tavern.cpp. Helper-sink checks guard the
+once-only side-effect boundary; the 37-scenario runtime matrix remains separate.
 """
 from pathlib import Path
 import re
@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 TAVERN = (ROOT / "src/town/Tavern.cpp").read_text(encoding="utf-8")
 ADAPTER = (ROOT / "src/town/TavernUtf8Chain.h").read_text(encoding="utf-8")
 CHAIN = (ROOT / "src/town/TownUtf8Chain.h").read_text(encoding="utf-8")
+EVENT_LOG = (ROOT / "src/game/EventLog.cpp").read_text(encoding="utf-8")
+MISSIONS = (ROOT / "src/quest/Missions.cpp").read_text(encoding="utf-8")
 
 
 def require(condition: bool, message: str) -> None:
@@ -23,18 +25,47 @@ def count(pattern: str, source: str) -> int:
     return len(re.findall(pattern, source))
 
 
-# The accepted baseline has 84 original formatter operations (55 SetText,
-# 29 AppendText). 79 original formatter operations are migrated; five owner chains remain direct legacy.
-require(count(r"\btext\.SetText\s*\(", TAVERN) == 52,
-        "expected 52 typed Tavern SetText operations")
-require(count(r"\btext\.AppendText\s*\(", TAVERN) == 27,
-        "expected 27 migrated AppendText operations (raw newline appends are asserted separately)")
-require(count(r"\bg_textFormatter\.SetText\s*\(", TAVERN) == 3,
-        "expected three retained legacy SetText calls (event intro x2 and bartender prefix)")
-require(count(r"\bg_textFormatter\.AppendText\s*\(", TAVERN) == 2,
-        "expected two retained legacy intro-tail AppendText calls")
-require(52 + 27 + 3 + 2 == 84,
-        "the migrated and retained operations must reconcile to the 84-call audit")
+def section(source: str, begin: str, end: str) -> str:
+    start = source.index(begin)
+    finish = source.index(end, start)
+    return source[start:finish]
+
+
+EVENT_DESCRIPTION = section(
+    EVENT_LOG,
+    "void DescribeLogEvent(int eventIndex, TavernUtf8Chain* textChain)",
+    "void FormatLogbookEntry",
+)
+RAYMONDO = section(
+    MISSIONS,
+    "int CreateRaymondoQuest(TavernUtf8Chain* textChain)",
+    "int GiveMontalbanMission",
+)
+DELIVERY = section(
+    MISSIONS,
+    "int DescribeNearbyDeliveryMission(int cityIndex, int maxDistance, int missionTypeFilter,",
+    "void AppendShipMissionDescription",
+)
+
+# The 84 audited VisitTavern source operations now all use the typed adapter.
+require(count(r"\btext\.SetText\s*\(", TAVERN) == 55,
+        "expected all 55 original Tavern SetText operations to use the typed adapter")
+require(count(r"\btext\.AppendText\s*\(", TAVERN) == 29,
+        "expected all 29 original Tavern AppendText operations to use the typed adapter")
+require(55 + 29 == 84, "the typed source-operation count must reconcile to the audit")
+require(count(r"\bg_textFormatter\.(?:SetText|AppendText)\s*\(", TAVERN) == 0,
+        "a direct legacy formatter call remains in VisitTavern")
+
+# Raw separators preserve the old non-formatter append contract, including matching.
+require(TAVERN.count('text.AppendRawLiteral("\\n");') == 2,
+        "expected the two original raw newline appends")
+require(TAVERN.count('text.AppendRawLiteral("! ");') == 1,
+        "the English event-intro terminator must remain a raw append")
+require('strcat(g_strBuffer, "\\n");' not in TAVERN and
+        'strcat(g_strBuffer, "! ");' not in TAVERN,
+        "a migrated raw separator still bypasses the staging chain")
+require("std::strcat(g_strBuffer, literal)" in ADAPTER,
+        "raw append fallback must retain raw-strcat semantics without formatter hooks")
 
 # Wrapping remains at the original 24 consumption boundaries.
 require(count(r"\btext\.Wrap\s*\(", TAVERN) == 17,
@@ -46,52 +77,78 @@ require(count(r"\b(?<![\w.])WordWrap(?:ToThreeLines)?\s*\(", TAVERN) == 0,
 require(count(r"\btext\.PublishAndReset\s*\(", TAVERN) == 5,
         "expected five no-wrap/retry publication points")
 
-# Side-effecting producers are deliberately not part of fallback callbacks.
-compact = re.sub(r"\s+", " ", TAVERN)
-require(compact.count("DescribeLogEvent(eventIndex)") == 1,
-        "event-log helper must execute exactly once")
-require(compact.count("DescribeNearbyDeliveryMission(cityIndex, s_tavernNearbyDistance, -1)") == 1,
-        "delivery helper must execute exactly once")
-require(compact.count("CommentAboutDaughterOrUpgradeOrGoods(cityIndex)") == 2,
-        "preserve the original short-circuit helper call count")
-require(compact.count("CreateRaymondoQuest()") == 1,
-        "Raymondo quest producer must execute exactly once")
+# Side-effecting producers are invoked once by the caller and never captured in formatter callbacks.
+compact_tavern = re.sub(r"\s+", " ", TAVERN)
+require(compact_tavern.count("DescribeLogEvent(eventIndex, &text)") == 1,
+        "event-log helper must execute exactly once through the shared chain")
+require(compact_tavern.count(
+    "DescribeNearbyDeliveryMission(cityIndex, s_tavernNearbyDistance, -1, &text)") == 1,
+        "delivery helper must execute exactly once through the shared chain")
+require(compact_tavern.count("CommentAboutDaughterOrUpgradeOrGoods(cityIndex)") == 2,
+        "preserve the original short-circuit gossip helper call count")
+require(compact_tavern.count("CreateRaymondoQuest(&text)") == 1,
+        "Raymondo quest producer must execute exactly once through the shared chain")
 for helper in ("DescribeLogEvent", "DescribeNearbyDeliveryMission",
                "CommentAboutDaughterOrUpgradeOrGoods", "CreateRaymondoQuest"):
     require(helper not in ADAPTER,
             f"{helper} must never be replayed by a formatter fallback")
 
-# The two formerly raw newline appends use the raw-buffer chain operation, not
-# TextFormatter::AppendText, so no additional OnTextFormatted hook is introduced.
-require(TAVERN.count('strcat(g_strBuffer, "\\n");') == 0,
-        "raw newline strcat remains in Tavern")
-require(TAVERN.count('text.AppendRawLiteral("\\n");') == 2,
-        "expected two pure newline appends in the staged buffer")
-require("m_chain.AppendLiteral(literal, [literal] { std::strcat(g_strBuffer, literal); })" in ADAPTER,
-        "Modern raw newline append must use typed staging and raw-strcat fallback")
-require("std::strcat(g_strBuffer, literal);" in ADAPTER,
-        "Matching raw newline append must not call TextFormatter::AppendText")
-require(count(r'strcat\s*\(\s*g_strBuffer\s*,\s*"! "\s*\)', TAVERN) == 1,
-        "the legacy English EventLog terminator must remain unchanged")
+# EventLog is an append-only sink. Its 73 formatter fragments and both raw
+# separators are staged; no event selection, city lookup or state change is replayed.
+require(count(r"AppendEventLogText\(textChain,", EVENT_DESCRIPTION) == 73,
+        "all 73 EventLog append fragments must use the optional chain sink")
+require(count(r"g_textFormatter\.AppendText\s*\(", EVENT_DESCRIPTION) == 0,
+        "EventLog helper must not call the legacy formatter directly in its chain-aware overload")
+require('textChain->AppendRawLiteral("- ")' in EVENT_DESCRIPTION and
+        'textChain->AppendRawLiteral("\\n")' in EVENT_DESCRIPTION,
+        "EventLog dashed-line separators must join the staged chain")
+require("DescribeLogEvent(eventIndex, NULL);" in EVENT_LOG,
+        "the original no-sink API must retain its legacy behavior")
 
-# The empty-rumour retry checks the published buffer, not a stale staging buffer.
-require("while ((text.PublishAndReset(), g_strBuffer[0] == '\\0'));" in compact,
-        "rumour retry must publish before testing for an empty message")
+# Delivery and Raymondo helpers retain one-shot gameplay work outside replay
+# callbacks while their formatter fragments are appended to the caller's chain.
+require(count(r"AppendTavernText\(textChain,", DELIVERY) == 9,
+        "all nine delivery-mission text branches must append through the sink")
+require(count(r"g_textFormatter\.AppendText\s*\(", DELIVERY) == 0,
+        "chain-aware delivery helper contains a direct legacy formatter call")
+require("LaunchDeliveryShip(" in DELIVERY and "GetShipName(delivery.ship)" in DELIVERY,
+        "delivery ship side effects must remain in the producer, outside formatter callbacks")
+require(count(r"SetTavernText\(textChain,", RAYMONDO) == 1 and
+        count(r"AppendTavernText\(textChain,", RAYMONDO) == 4,
+        "Raymondo helper must use one Set and four append fragments")
+require("CreateVillainShip(" in RAYMONDO and "AddVillainQuest(" in RAYMONDO and
+        "GetRandomDuelingSkill(" in RAYMONDO and "AddLogEvent(" in RAYMONDO,
+        "Raymondo's ship/quest/RNG/log side effects must remain in the one-shot producer")
+require(count(r"g_textFormatter\.(?:SetText|AppendText)\s*\(", RAYMONDO) == 0,
+        "chain-aware Raymondo helper must not call the legacy formatter directly")
+require("return CreateRaymondoQuest(NULL);" in MISSIONS and
+        "return DescribeNearbyDeliveryMission(cityIndex, maxDistance, missionTypeFilter, NULL);" in MISSIONS,
+        "existing helper APIs must preserve the no-sink legacy entry points")
 
-# Every token family used by the source must have an explicit typed mapping.
-used_tokens = set(re.findall(r"@([A-Z][A-Z0-9_]*)", TAVERN))
+# Both helper owner boundaries are explicitly reset when their output replaces
+# the prior chain; the false-return path keeps the original bartender prefix.
+require("if (CommentAboutDaughterOrUpgradeOrGoods(cityIndex) ||" in TAVERN and
+        "text.Reset();" in TAVERN,
+        "successful gossip overwrite must discard the previous bartender prefix")
+require("int raymondoShip = CreateRaymondoQuest(&text);" in TAVERN,
+        "Raymondo's separate message must start a fresh chain after the family prompt")
+
+# Every token family in the migrated Tavern and its three append-only producers
+# has an explicit typed kind/domain mapping.
+token_source = TAVERN + EVENT_DESCRIPTION + DELIVERY + RAYMONDO
+used_tokens = set(re.findall(r"@([A-Z][A-Z0-9_]*)", token_source))
 mapped_tokens = {
-    "ANATIONALITY", "APROP1", "APROP2", "CHAR", "CITYNAME", "EVILNAME",
-    "ITEM", "NATIONALITY", "NATION", "NPCADJECTIVE", "NPCNAME", "NUM",
-    "ORDINAL", "PCNAME", "PROP1", "PROP2", "PROP3", "RANK", "RAREPROP1",
-    "RAREPROP2", "RELATIVE", "SHIPNAME", "SHIPTYPE", "SPEC", "TOP10",
-    "UPGRADE", "UPGRADED", "ARELATIVE", "SPECED",
+    "ANATIONALITY", "APROP1", "APROP2", "BEAUTY", "CHAR", "CITYNAME",
+    "EVILNAME", "ITEM", "MONTH", "NATIONALITY", "NATION", "NPCADJECTIVE",
+    "NPCNAME", "NUM", "ORDINAL", "PCNAME", "PROP1", "PROP2", "PROP3",
+    "RANK", "RAREPROP1", "RAREPROP2", "RELATIVE", "ARELATIVE", "SHIPNAME",
+    "SHIPTYPE", "SPEC", "TOP10", "UPGRADE", "UPGRADED",
 }
 require(used_tokens <= mapped_tokens,
-        f"unmapped token family in Tavern: {sorted(used_tokens - mapped_tokens)}")
+        f"unmapped token family in migrated sources: {sorted(used_tokens - mapped_tokens)}")
 for token in sorted(used_tokens):
     require(f'token == "{token}"' in ADAPTER or
-            token in ("ARELATIVE", "SPECED"),
+            token in ("ARELATIVE",),
             f"missing explicit typed argument handling for @{token}")
 
 # UTF-8 names must preserve the authoritative player/city/fleet stores and
@@ -103,9 +160,9 @@ require("Utf8FormatName::TryCreate(record)" in ADAPTER,
 require("record.gender" in ADAPTER and "record.plural" in ADAPTER,
         "NameRecord grammatical metadata is not validated/preserved")
 
-# Chain API needed by Tavern: vector arguments, atomic wrapping, whole-chain
-# fallback, and an explicit reset after each publication.
-for symbol in ("SetTokenVector", "AppendTokenVector", "WrapToThreeLines", "Reset"):
+# Chain API needed by Tavern: vector arguments, both wrappers, whole-chain
+# fallback, raw literal support and explicit reset after publication.
+for symbol in ("SetTokenVector", "AppendTokenVector", "WrapToThreeLines", "Reset", "AppendLiteral"):
     require(symbol in CHAIN, f"TownUtf8Chain is missing {symbol}")
 require("Format(source, arguments, false)" in CHAIN and
         "Format(source, arguments, true)" in CHAIN,
@@ -114,13 +171,15 @@ require("m_legacyOperations" in CHAIN and "operation();" in CHAIN,
         "whole-chain legacy replay support is missing")
 
 # Duel text snapshots, route title and farewell are published before consumers.
-require("text.PublishAndReset(); DuelOutcome result;" in compact,
+require("text.PublishAndReset(); DuelOutcome result;" in compact_tavern,
         "villain opponent label must be published before Duel")
-require("text.PublishAndReset(); DuelOptions options;" in compact,
+require("text.PublishAndReset(); DuelOptions options;" in compact_tavern,
         "guard-captain label must be published before Duel")
-require("text.PublishAndReset(); ShowShipRouteOnMap(g_strBuffer, shipToShow" in compact,
+require("text.PublishAndReset(); ShowShipRouteOnMap(g_strBuffer, shipToShow" in compact_tavern,
         "barmaid route title must be published before route UI")
-require("text.PublishAndReset(); ShowTavernBox(g_hudWidth / 3" in compact,
+require("text.PublishAndReset(); ShowTavernBox(g_hudWidth / 3" in compact_tavern,
         "farewell message must be published before its no-wrap UI consumer")
+require("while ((text.PublishAndReset(), g_strBuffer[0] == '\\0'));" in compact_tavern,
+        "rumour retry must publish before testing for an empty message")
 
 print("Package 3D Tavern source contract passed")
