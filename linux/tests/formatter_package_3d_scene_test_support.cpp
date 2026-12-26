@@ -70,6 +70,8 @@ int g_tavernScenePictureId = -1;
 int g_tavernScenePopScreenCalls = 0;
 int g_tavernSceneCreateVillainShipCalls = 0;
 int g_tavernSceneAddVillainQuestCalls = 0;
+int g_tavernSceneVillainUpdateCalls = 0;
+int g_tavernSceneVillainUpdateQuest = -1;
 
 namespace {
 std::vector<int> s_tavernSceneCommands;
@@ -149,6 +151,8 @@ void ResetTavernSceneCapture() {
     g_tavernScenePopScreenCalls = 0;
     g_tavernSceneCreateVillainShipCalls = 0;
     g_tavernSceneAddVillainQuestCalls = 0;
+    g_tavernSceneVillainUpdateCalls = 0;
+    g_tavernSceneVillainUpdateQuest = -1;
     s_tavernSceneCommands.clear();
     s_tavernSceneCommandIndex = 0;
     s_tavernSceneMessageBoxResults.clear();
@@ -277,7 +281,10 @@ void PlayFoundPersonAnimationAndUpdateState(int kind, int city, bool) {
     g_tavernSceneFoundPersonText = g_strBuffer;
 }
 void UpdateCrewAndCargoAllocation(int, int) {}
-void UpdateVillainQuestInfo(int) {}
+void UpdateVillainQuestInfo(int quest) {
+    ++g_tavernSceneVillainUpdateCalls;
+    g_tavernSceneVillainUpdateQuest = quest;
+}
 int GetClosestVillainQuestInfo(int, int) { return 0; }
 int GetVillainQuestInfo(int, int) { return 0; }
 void ShowVillainQuestSummary(int) { ++g_tavernSceneQuestSummaryCalls; }

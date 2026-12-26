@@ -69,6 +69,8 @@ extern int g_tavernScenePictureId;
 extern int g_tavernScenePopScreenCalls;
 extern int g_tavernSceneCreateVillainShipCalls;
 extern int g_tavernSceneAddVillainQuestCalls;
+extern int g_tavernSceneVillainUpdateCalls;
+extern int g_tavernSceneVillainUpdateQuest;
 void SetTavernSceneDuelOutcome(int outcome);
 void ResetTavernSceneCapture();
 void SetTavernSceneCommandSequence(const int* commands, std::size_t count);
@@ -1386,6 +1388,161 @@ void RunBartenderVillainNameCase(int missionIndex, int villain, const char* expe
             "declining a villain lead must return to the menu without starting a duel");
 }
 
+
+enum eBartenderTravelState {
+    BTS_OnTheWayHere = 0,
+    BTS_LeftThisCity = 1,
+    BTS_NearbyUndocked = 2,
+    BTS_NearbyDocked = 3,
+};
+
+void ConfigureBartenderTravelFixture(int villain, int travelState) {
+    Initialize();
+    g_lastCityVisited = 4;
+    g_cityStats[4].nation = NAT_Spanish;
+    g_cityStats[4].type = CT_SpanishCity;
+    g_cityStats[4].flags = static_cast<eCityFlags>(0);
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    SetName(g_evilNames[0], "Colonel Mendoza", NG_MALE);
+    SetName(g_criminalNames[0], "Chatterly", NG_MALE);
+    SetName(g_topPirateNames[V_HenryMorgan], "Henry Morgan", NG_MALE);
+
+    std::memset(g_missions, 0, sizeof(g_missions));
+    std::memset(g_villainQuests, 0, sizeof(g_villainQuests));
+    g_missions[1].basicType = BMT_VillainRoaming;
+    g_missions[1].city = 4;
+    g_missions[1].issuingCity = 4;
+    g_missions[1].ship = 30;
+    g_missions[1].startTime = 0;
+    g_missions[1].detailedType = MT_DefeatRaymondo;
+    g_missions[1].villainQuestIndex = 1;
+    g_villainQuests[1].villain = villain;
+
+    g_ships[30] = Ship{};
+    g_ships[30].type = ST_Sloop;
+    g_ships[30].nation = NAT_Pirate;
+    g_ships[30].startingCity = 2;
+    g_ships[30].destinationCity = 5;
+    g_ships[30].xPosHi = g_cityStats[4].xPosLo * HI_PER_LO;
+    g_ships[30].yPosHi = g_cityStats[4].yPosLo * HI_PER_LO;
+    g_ships[30].createdTime = TICKS_PER_MONTH;
+    g_ships[30].flags = travelState == BTS_NearbyDocked ? SF_Docked : SF_None;
+    g_elapsedGameTicks = 2 * TICKS_PER_MONTH;
+
+    if (travelState == BTS_OnTheWayHere) {
+        g_ships[30].startingCity = 2;
+        g_ships[30].destinationCity = 4;
+    } else if (travelState == BTS_LeftThisCity) {
+        g_ships[30].startingCity = 4;
+        g_ships[30].destinationCity = 5;
+    } else {
+        g_ships[30].startingCity = 2;
+        g_ships[30].destinationCity = 5;
+    }
+
+    g_eventLog[0].type = LE_HealthySugarCrop;
+    g_eventLog[0].arg1 = 3;
+    g_eventLog[0].arg2 = 0;
+    g_eventLog[0].arg3 = 0;
+    g_logEventCount = 1;
+    ResetTavernSceneCapture();
+    const int commands[] = {TavernSceneBartenderCommand(), TavernSceneLeaveCommand()};
+    SetTavernSceneCommandSequence(commands, sizeof(commands) / sizeof(commands[0]));
+}
+
+void RunBartenderVillainTravelCase(int villainKind, int travelState) {
+    int villain = V_Mendoza;
+    const char* expectedName = "Colonel Mendoza";
+    const char* expectedKind = "evil";
+    if (villainKind == VILLAIN_KIND_CRIMINAL) {
+        villain = V_Chatterly;
+        expectedName = "Chatterly";
+        expectedKind = "criminal";
+    } else if (villainKind == VILLAIN_KIND_TOP_PIRATE) {
+        villain = V_HenryMorgan;
+        expectedName = "Henry Morgan";
+        expectedKind = "top pirate";
+    }
+
+    ConfigureBartenderTravelFixture(villain, travelState);
+    VisitTavern(4);
+
+    Require(!g_tavernSceneMessageBoxes.empty(),
+            "a bartender villain travel report must publish through the production message-box boundary");
+    const std::string report = NormalizeWhitespace(g_tavernSceneMessageBoxes[0]);
+    Require(report.find(expectedName) != std::string::npos,
+            "the travel report must format the selected villain kind and authoritative name");
+    Require(report.find("@EVILNAME") == std::string::npos &&
+            report.find("@NPCADJECTIVE") == std::string::npos &&
+            report.find("@CHAR") == std::string::npos &&
+            report.find("@NPCNAME") == std::string::npos &&
+            report.find("@TOP10") == std::string::npos &&
+            report.find("@CITYNAME") == std::string::npos &&
+            report.find("@NUM") == std::string::npos,
+            "the travel report must expand all villain, city and day-count tokens");
+
+    const bool enRoute = travelState == BTS_OnTheWayHere;
+    const bool departed = travelState == BTS_LeftThisCity;
+    const bool docked = travelState == BTS_NearbyDocked;
+    if (enRoute) {
+        Require(report.find("on his way here") != std::string::npos &&
+                report.find("LegacyCity2") != std::string::npos &&
+                report.find("32 days ago") != std::string::npos,
+                "en-route report must name the origin city and the computed 32-day interval");
+    } else if (departed) {
+        Require(report.find("was seen in town") != std::string::npos &&
+                report.find("LegacyCity5") != std::string::npos &&
+                report.find("32 days ago") != std::string::npos,
+                "departed report must name the destination city and the computed 32-day interval");
+    } else if (docked) {
+        Require(report.find("holed up in LegacyCity5") != std::string::npos,
+                "nearby docked report must say the villain is holed up in the destination city");
+    } else {
+        Require(report.find("left LegacyCity2") != std::string::npos &&
+                report.find("headed in the direction of LegacyCity5") != std::string::npos,
+                "nearby undocked report must include both the departure and destination cities");
+    }
+
+    if (villainKind == VILLAIN_KIND_CRIMINAL) {
+        Require(report.find("B.") != std::string::npos,
+                "criminal travel report must preserve the mission-derived initial");
+    }
+    Require(g_tavernScenePictureCalls == 1,
+            "each bartender villain travel report must select its villain portrait exactly once");
+    Require(g_tavernScenePictureId == villain + PIC_VILLAIN,
+            "the bartender must select the portrait matching the reported villain");
+    Require(g_tavernSceneQuestSummaryCalls == 1 &&
+            g_tavernSceneVillainUpdateCalls == 1 &&
+            g_tavernSceneVillainUpdateQuest == 1,
+            "each villain travel report must update and show the actual quest summary once");
+    Require(g_tavernSceneRouteCalls == 0,
+            "a live villain quest travel report must open its quest summary, not the index-zero route fallback");
+    Require(g_tavernSceneMessageBoxCalls >= 1,
+            "the bartender must actually show the travel report to the player");
+    Require(g_logEventCount == 2 && g_eventLog[1].type == LE_VillainSeenInCity,
+            "each travel report must record one LE_VillainSeenInCity event");
+
+    const int expectedArg1 = enRoute ? 2 : 5;
+    const int expectedArg2 = villain;
+    const int expectedArg3 = enRoute ? (30 % CRIMINAL_LETTER_COUNT + 'A') : 0;
+    Require(g_eventLog[1].arg1 == expectedArg1 &&
+            g_eventLog[1].arg2 == expectedArg2 &&
+            g_eventLog[1].arg3 == expectedArg3,
+            "LE_VillainSeenInCity must preserve the original state-specific event arguments");
+    Require((g_talkedToInTavern & TP_Bartender) != 0,
+            "the completed travel report must keep the bartender visit state");
+    Require(g_tavernSceneEndCalls == 1,
+            "the bartender travel report must return to the menu and finish the scene normally");
+}
+
+void TestBartenderVillainTravelMatrix() {
+    for (int kind : {VILLAIN_KIND_EVIL, VILLAIN_KIND_CRIMINAL, VILLAIN_KIND_TOP_PIRATE}) {
+        for (int state = BTS_OnTheWayHere; state <= BTS_NearbyDocked; ++state) {
+            RunBartenderVillainTravelCase(kind, state);
+        }
+    }
+}
+
 void TestBartenderVillainNameMatrix() {
     SetName(g_topPirateNames[V_HenryMorgan], "Henry Morgan", NG_MALE);
     SetName(g_criminalNames[0], "Chatterly", NG_MALE);
@@ -1437,6 +1594,7 @@ void Run(const std::string& scenario) {
     if (scenario == "barmaid_rumour_rich_ship") return RunBarmaidRumourCase(7, 9);
     if (scenario == "recruit_offer_matrix") return TestRecruitOfferMatrix();
     if (scenario == "bartender_villain_name_matrix") return TestBartenderVillainNameMatrix();
+    if (scenario == "bartender_villain_travel_matrix") return TestBartenderVillainTravelMatrix();
     throw std::runtime_error("unknown Package 3D chain scenario: " + scenario);
 }
 } // namespace
