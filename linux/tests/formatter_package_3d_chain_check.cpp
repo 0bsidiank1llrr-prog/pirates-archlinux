@@ -33,6 +33,10 @@ extern int g_tavernSceneChooseCalls;
 extern std::string g_tavernSceneIntro;
 extern int g_tavernSceneMessageBoxCalls;
 extern std::vector<std::string> g_tavernSceneMessageBoxes;
+extern int g_tavernSceneRouteCalls;
+extern std::string g_tavernSceneRouteTitle;
+extern int g_tavernSceneRouteShip;
+extern int g_tavernSceneRouteKind;
 void ResetTavernSceneCapture();
 void SetTavernSceneCommandSequence(const int* commands, std::size_t count);
 void SetTavernSceneMessageBoxResults(const int* results, std::size_t count);
@@ -760,6 +764,15 @@ void RunBarmaidRumourCase(int rumourKind, unsigned seed) {
                     "rich-ship rumour must mark the vessel rumoured and tipped off");
             Require(g_ships[30].speed == 0 && g_ships[30].stock.normal.gold >= 5000,
                     "rich-ship rumour must stop the ship and preserve its reported gold");
+            const std::string routeTitle = NormalizeWhitespace(g_tavernSceneRouteTitle);
+            Require(g_tavernSceneRouteCalls == 1,
+                    "rich-ship rumour must publish its route title through ShowShipRouteOnMap exactly once");
+            Require(g_tavernSceneRouteShip == 30 && g_tavernSceneRouteKind == SRK_ShipName,
+                    "rich-ship route publication must identify the selected ship and ship-name route kind");
+            Require(routeTitle.find("French") != std::string::npos &&
+                    routeTitle.find("Sloop") != std::string::npos &&
+                    routeTitle.find("LegacyCity3") != std::string::npos,
+                    "rich-ship route title must format nationality, ship type and destination city");
             Require((g_talkedToInTavern & TP_Barmaid) != 0,
                     "rich-ship rumour must mark the barmaid conversation complete");
             break;
