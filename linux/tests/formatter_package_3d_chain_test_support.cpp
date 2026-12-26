@@ -15,6 +15,11 @@ void GetShipName(int) {
     // The MedicineMan and HealthySugarCrop fixtures do not request ship names.
 }
 
+int SpawnDeliveryMission(int, int, eShipType, eNation, eMissionType) {
+    // The exercised MedicineMan branch does not launch a delivery ship.
+    return -1;
+}
+
 void OutputRemarkStringF(const char*, ...) {
     // Diagnostics are asserted through output/state rather than a debugger sink.
 }
