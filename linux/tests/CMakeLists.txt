@@ -410,6 +410,8 @@ foreach(case_name IN ITEMS
     typed_names_and_raw_separators
     event_log_sink
     delivery_mission_sink
+    delivery_type_matrix
+    three_line_wrap_publication
     delivery_side_effects_not_replayed
     legacy_language_replay)
   add_test(NAME game.formatter_package_3d.chain.${case_name}
