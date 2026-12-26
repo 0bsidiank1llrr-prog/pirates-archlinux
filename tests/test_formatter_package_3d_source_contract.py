@@ -24,7 +24,7 @@ def count(pattern: str, source: str) -> int:
 
 
 # The accepted baseline has 84 original formatter operations (55 SetText,
-# 29 AppendText). 79 are migrated; five owner chains remain direct legacy.
+# 29 AppendText). 79 original formatter operations are migrated; five owner chains remain direct legacy.
 require(count(r"\btext\.SetText\s*\(", TAVERN) == 52,
         "expected 52 typed Tavern SetText operations")
 require(count(r"\btext\.AppendText\s*\(", TAVERN) == 27,
@@ -67,6 +67,10 @@ require(TAVERN.count('strcat(g_strBuffer, "\\n");') == 0,
         "raw newline strcat remains in Tavern")
 require(TAVERN.count('text.AppendRawLiteral("\\n");') == 2,
         "expected two pure newline appends in the staged buffer")
+require("m_chain.AppendLiteral(literal, [literal] { strcat(g_strBuffer, literal); })" in ADAPTER,
+        "Modern raw newline append must use typed staging and raw-strcat fallback")
+require("strcat(g_strBuffer, literal);" in ADAPTER,
+        "Matching raw newline append must not call TextFormatter::AppendText")
 require(count(r'strcat\s*\(\s*g_strBuffer\s*,\s*"! "\s*\)', TAVERN) == 1,
         "the legacy English EventLog terminator must remain unchanged")
 
