@@ -304,8 +304,12 @@ void TestVisitTavernLeave() {
             "leaving the tavern must start and stop tavern audio exactly once");
     Require(g_tavernSceneFadeCalls == 1, "Modern Leave path must capture the outgoing scene fade");
     Require(g_package3ATestMessageBoxCount == 1, "Leave path must display its farewell box exactly once");
-    Require(g_tavernSceneIntro.find("Медицинский город") != std::string::npos,
-            "real VisitTavern intro must format the visited city's authoritative UTF-8 name");
+    if (g_tavernSceneIntro.find("Медицинский город") == std::string::npos) {
+        std::cerr << "VisitTavern intro capture: [" << g_tavernSceneIntro << "]\\n";
+        std::cerr << "Current city record legacy: [" << g_cityNames[4].text.m_chars << "]\\n";
+        std::cerr << "Current city 4 UTF-8 store: [" << GetUtf8Names().cityNames[4] << "]\\n";
+        throw std::runtime_error("real VisitTavern intro must format the visited city's authoritative UTF-8 name");
+    }
     Require(g_tavernSceneIntro.find("Город Ё") != std::string::npos,
             "real VisitTavern intro must append the EventLog city's authoritative UTF-8 name");
     Require(g_strBuffer[0] != '\0', "farewell message must be published before the exit returns");
