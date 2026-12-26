@@ -63,7 +63,7 @@ void TestTypedNamesAndRawSeparators() {
     TavernUtf8Chain chain;
     chain.SetText("Captain @PCNAME visits @CITYNAME.", g_playerName, g_cityNames[3]);
     chain.AppendText(" The ship '@SHIPNAME' sails under @NATIONALITY.", g_playerShipNames[0], NAT_Spanish);
-    chain.AppendRawLiteral(" -- ");
+    chain.AppendRawLiteral(" -- @CITYNAME @NUM ");
     chain.AppendText("Cargo @NUM.", 125);
     chain.Wrap(180, 0);
 
@@ -74,8 +74,8 @@ void TestTypedNamesAndRawSeparators() {
             "typed city-name token must use the authoritative UTF-8 name");
     Require(output.find("Альбатрос") != std::string::npos,
             "typed ship-name token must use the authoritative UTF-8 name");
-    Require(output.find(" -- ") != std::string::npos,
-            "raw literal separators must remain in the staged UTF-8 output");
+    Require(output.find(" -- @CITYNAME @NUM ") != std::string::npos,
+            "raw literal separators and token-like text must remain unexpanded");
     Require(output.find("125") != std::string::npos,
             "typed numeric token must be formatted");
 }
@@ -223,6 +223,8 @@ void TestDeliverySideEffectsNotReplayed() {
             "delivery ship producer must run once before formatter publication");
     Require(g_tavernChainGetShipNameCalls == 1,
             "ship-name producer must run once before formatter publication");
+    Require(g_strBuffer[0] == '\0',
+            "failed UTF-8 chain must not publish a partial prefix before whole-chain fallback");
     Require(g_deliveryMissions[1].ship == 30 && g_ships[30].nation == NAT_Spanish,
             "delivery mission and launched ship must be assigned once");
     Require((g_ships[30].flags & SF_Rumoured) != 0,
@@ -234,8 +236,11 @@ void TestDeliverySideEffectsNotReplayed() {
     chain.Wrap(220, 0);
     Require(g_tavernChainSpawnCalls == 1 && g_tavernChainGetShipNameCalls == 1,
             "whole-chain legacy fallback must not replay delivery/ship side effects");
-    Require(std::string(g_strBuffer).find("Bartender:") != std::string::npos,
+    const std::string fallbackOutput(g_strBuffer);
+    Require(fallbackOutput.find("Bartender:") == 0,
             "legacy fallback must preserve the complete existing bartender prefix");
+    Require(fallbackOutput.find(static_cast<char>(0x98)) != std::string::npos,
+            "legacy fallback must preserve the original CP1251 scratch-name byte");
 }
 
 void TestLegacyLanguageReplay() {
