@@ -47,7 +47,7 @@ Both residuals now have technical candidate dispositions, not implementation aut
 
 ## 4. UTF-8 migration preparation and implementation gate
 
-The read-only Package 3 work is consolidated in [docs/formatter-analytical-closure.md](../docs/formatter-analytical-closure.md). The 325-operation inventory, 55 merged operations and all 270 remaining raw dispositions are reconciled.
+The read-only Package 3 work is consolidated in [docs/formatter-analytical-closure.md](../docs/formatter-analytical-closure.md). The original 325-operation inventory is reconciled. PRs #131/#133 merged 55, PR #135 merged 68, and the active Package 3D branch migrates 79 more; 123 original operations remain unmigrated on this branch.
 
 The six historical formatter-core gaps now have individual dispositions in [docs/formatter-core-six-gap-disposition.md](../docs/formatter-core-six-gap-disposition.md):
 - Require complete UTF-8 buffer publication, SetText/AppendText semantics, wrapping order and atomic whole-chain fallback in each migrated consumer's production-linked tests.
