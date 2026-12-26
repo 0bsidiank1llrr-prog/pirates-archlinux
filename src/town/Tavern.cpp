@@ -362,7 +362,7 @@ void VisitTavern(int cityIndex)
                             if (rand() % 2) {
                                 PlayTownSceneAnimation(TAVERN_ANIM_BARTENDER_SECRET);
                             }
-                            text.AppendText("\n");
+                            text.AppendRawLiteral("\n");
                         } else {
                             const CityStats& stats = g_cityStats[cityIndex];
                             const char* remark;
@@ -470,7 +470,7 @@ void VisitTavern(int cityIndex)
                                             text.AppendText("You have certainly earned your reward.' (@NUM "
                                                                        "\x01)",
                                                                        g_missions[mission].reward);
-                                            text.AppendText("\n");
+                                            text.AppendRawLiteral("\n");
                                         }
                                         text.WrapToThreeLines(72);
                                         options.text1 = g_strBuffer;
