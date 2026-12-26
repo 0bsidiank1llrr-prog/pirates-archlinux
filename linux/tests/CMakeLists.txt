@@ -362,3 +362,59 @@ add_test(NAME game.formatter_package_3d.source_contract
 set_tests_properties(game.formatter_package_3d.source_contract PROPERTIES
   LABELS "linux;unit;utf8;formatter;package3d;source"
   TIMEOUT 30)
+
+# Production-linked helper/chain checks for the Tavern migration. This target
+# exercises the real TavernUtf8Chain, TextFormatter, WordWrap, EventLog and
+# delivery-mission producer with loose RU resources and only narrow headless seams.
+add_executable(formatter_package_3d_chain_check
+  formatter_package_3d_chain_check.cpp
+  formatter_package_3d_chain_test_support.cpp
+  formatter_package_3a_test_support.cpp
+  utf8_name_lifecycle_support.cpp
+  utf8_name_lifecycle_stubs.cpp
+  ${ROOT}/src/game/EventLog.cpp
+  ${ROOT}/src/quest/Missions.cpp
+  ${ROOT}/src/core/FileStream.cpp
+  ${ROOT}/src/core/IniFile.cpp
+  ${ROOT}/src/core/TextFile.cpp
+  ${ROOT}/src/core/String.cpp
+  ${ROOT}/src/core/Utf8.cpp
+  ${ROOT}/src/core/Utf8Text.cpp
+  ${ROOT}/src/core/TextFormat.cpp
+  ${ROOT}/src/core/StringTable.cpp
+  ${ROOT}/src/core/Utf8FormatName.cpp
+  ${ROOT}/src/core/Utf8NamesCodec.cpp
+  ${ROOT}/src/core/TextWrap.cpp
+  ${ROOT}/src/game/Utf8NamesStore.cpp
+  ${ROOT}/src/game/Utf8Names.cpp)
+target_include_directories(formatter_package_3d_chain_check PRIVATE
+  ${ROOT}/src
+  ${CMAKE_BINARY_DIR}/generated
+  ${GAMEBRYO_INCLUDE_DIRS}
+  ${CMAKE_CURRENT_LIST_DIR}
+  ${CMAKE_CURRENT_LIST_DIR}/../miles/include
+  ${CMAKE_CURRENT_LIST_DIR}/../bink/include)
+target_compile_definitions(formatter_package_3d_chain_check PRIVATE
+  PIRATES_MODERN PIRATES_BUGFIX PIRATES_FORMATTER_PACKAGE_3A_TEST
+  PIRATES_TAVERN_UTF8_TEST PIRATES_LEGACY_CODEPAGE=1251
+  PIRATES_PACKAGE3A_RU_TEXT_INI=\\\" ${ROOT}/localization/ru/text.ini \\\"
+  PIRATES_PACKAGE3A_RU_STRINGS_TSV=\\\" ${ROOT}/localization/ru/strings.tsv \\\")
+target_compile_options(formatter_package_3d_chain_check PRIVATE
+  -ffunction-sections -fdata-sections -fno-rtti -fexceptions
+  -Wno-everything -Werror=non-pod-varargs)
+target_link_options(formatter_package_3d_chain_check PRIVATE -Wl,--gc-sections)
+target_link_libraries(formatter_package_3d_chain_check PRIVATE
+  win_compat winshim SDL3::SDL3 pthread dl)
+
+foreach(case_name IN ITEMS
+    typed_names_and_raw_separators
+    event_log_sink
+    delivery_mission_sink
+    legacy_language_replay)
+  add_test(NAME game.formatter_package_3d.chain.${case_name}
+    COMMAND formatter_package_3d_chain_check ${case_name})
+  set_tests_properties(game.formatter_package_3d.chain.${case_name} PROPERTIES
+    LABELS "linux;unit;utf8;formatter;package3d;production"
+    TIMEOUT 60)
+endforeach()
+
