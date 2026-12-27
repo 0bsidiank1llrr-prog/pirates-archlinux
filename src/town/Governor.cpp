@@ -320,6 +320,57 @@ static void AppendGovernorPromotionRankBonus(TownUtf8Chain& text, bool useUtf8,
 
 #endif
 
+// Governor fencing-master offer, C07 (O42-O43). Keep these as two distinct source operations:
+// the invitation is translated in the Russian catalogue; the choice text retains its source fallback.
+static const char s_governorFencingMasterInvitation[] =
+    "I see by the scar on your cheek that you have been wounded in battle. Perhaps a brief "
+    "session with my fencing master will sharpen your skills.";
+static const char s_governorFencingMasterChoices[] =
+    "\n No, it is but a scratch.\n Well, practice makes perfect.\n";
+
+#ifdef PIRATES_MODERN
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+static int s_governorFencingMasterTestFailure = 0;
+static int s_governorFencingMasterTestChoice = 0;
+#endif
+
+static void SetGovernorFencingMasterInvitation(TownUtf8Chain& text, bool useUtf8)
+{
+    if (!useUtf8) {
+        g_textFormatter.SetText(s_governorFencingMasterInvitation);
+        return;
+    }
+
+    const char* source = s_governorFencingMasterInvitation;
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    if (s_governorFencingMasterTestFailure == 1) {
+        source = "\\xC0"; // Deliberately invalid UTF-8; the replay callback still uses the original O42 literal.
+    }
+#endif
+    text.SetLiteral(source, [] {
+        g_textFormatter.SetText(s_governorFencingMasterInvitation);
+    });
+}
+
+static void AppendGovernorFencingMasterChoices(TownUtf8Chain& text, bool useUtf8)
+{
+    if (!useUtf8) {
+        g_textFormatter.AppendText(s_governorFencingMasterChoices);
+        return;
+    }
+
+    const char* source = s_governorFencingMasterChoices;
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    if (s_governorFencingMasterTestFailure == 2) {
+        source = "\\xC0"; // Fail O43 after O42 has already been staged.
+    }
+#endif
+    text.AppendLiteral(source, [] {
+        g_textFormatter.AppendText(s_governorFencingMasterChoices);
+    });
+}
+#endif
+
 // g_warPeace is by nation, then the other nation, eight of each.
 static __forceinline eWarPeace RelationOf(int nation, int other)
 {
@@ -457,6 +508,107 @@ static __forceinline void RestoreTownCamera()
         PushModelCamera(g_townSceneModels[TSC_CAMERA], "Camera All");
     }
 }
+
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+int GovernorPackage3ECaptureFencingMasterBox(int x, int y, unsigned int timeoutMs,
+                                             const char* text, int choice);
+void GovernorPackage3ERecordFencingStopMansionSounds(bool stopMusic);
+void GovernorPackage3ERecordFencingPopCamera();
+void GovernorPackage3ERecordFencingRestoreTownCamera();
+void GovernorPackage3ERecordFencingStartGovernorSounds();
+void GovernorPackage3ERecordFencingMusic();
+#endif
+
+static bool IsGovernorFencingMasterOfferRequired()
+{
+    return (g_gameFlags & GF_LostDuel) && g_difficulty < DIF_Adventurer;
+}
+
+static void ShowGovernorFencingMasterOffer(CityStats& stats)
+{
+#ifdef PIRATES_MODERN
+    TownUtf8Chain fencingMasterText;
+    const bool useUtf8 = g_textFormatter.m_language == LANGUAGE_RUSSIAN;
+    SetGovernorFencingMasterInvitation(fencingMasterText, useUtf8);
+    AppendGovernorFencingMasterChoices(fencingMasterText, useUtf8);
+#else
+    g_textFormatter.SetText(s_governorFencingMasterInvitation);
+    g_textFormatter.AppendText(s_governorFencingMasterChoices);
+#endif
+
+    PlayTownSceneAnimation(GOVERNOR_ANIM_PLUCK_PRIZES);
+    g_pendingScreenFlash = s_governorBoxAnchor;
+#ifdef PIRATES_MODERN
+    if (useUtf8) {
+        fencingMasterText.Wrap(48, 0);
+        fencingMasterText.Publish();
+    } else {
+        WordWrap(48, 0);
+    }
+#else
+    WordWrap(48, 0);
+#endif
+
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    const int choice = GovernorPackage3ECaptureFencingMasterBox(
+        g_hudWidth / 12, g_hudHeight / 16, MESSAGE_BOX_NO_TIMEOUT, g_strBuffer,
+        s_governorFencingMasterTestChoice);
+#else
+    const int choice = ShowGovernorBox(g_hudWidth / 12, g_hudHeight / 16, MESSAGE_BOX_NO_TIMEOUT);
+#endif
+    StopTownDialogSounds();
+
+    if (choice == FENCING_CHOICE_PRACTICE) {
+        g_gameFlags |= GF_Practice;
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+        GovernorPackage3ERecordFencingStopMansionSounds(true);
+        GovernorPackage3ERecordFencingPopCamera();
+#else
+        StopMansionSounds(true);
+        PopCamera();
+#endif
+        g_textFormatter.SetText("Instructor");
+        DuelOutcome result;
+        DuelOutcome outcome =
+            *Duel(DST_GardenPool, &result, s_governorDuelNoCrew, s_governorDuelPlayerLevel, s_governorDuelNoCrew,
+                  s_fencingMasterLevel, stats.nation, V_None, s_governorDuelNoPirateCaptain, NULL, NULL);
+        if (outcome.wonLost == DO_Won) {
+            g_gameFlags &= ~GF_LostDuel;
+        }
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+        GovernorPackage3ERecordFencingRestoreTownCamera();
+        GovernorPackage3ERecordFencingStartGovernorSounds();
+        GovernorPackage3ERecordFencingMusic();
+#else
+        RestoreTownCamera();
+        StartGovernorSceneSounds(true);
+        QueuePlayMusic(S2D_Carib_Town_GovMansion_Music, true, s_governorMusicFade, true, -1, -1, -1, NULL, g_townMusicVariant);
+#endif
+        g_gameFlags &= ~GF_Practice;
+    }
+    g_gameFlags &= ~GF_LostDuel;
+}
+
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+bool GovernorTestRunFencingMasterOffer(int cityIndex, unsigned int gameFlags,
+                                       int difficulty, int choice, int failOperation)
+{
+    g_gameFlags = gameFlags;
+    g_difficulty = difficulty;
+    s_governorFencingMasterTestChoice = choice;
+    s_governorFencingMasterTestFailure = failOperation;
+    if (!IsGovernorFencingMasterOfferRequired()) {
+        s_governorFencingMasterTestChoice = 0;
+        s_governorFencingMasterTestFailure = 0;
+        return false;
+    }
+
+    ShowGovernorFencingMasterOffer(g_cityStats[cityIndex]);
+    s_governorFencingMasterTestChoice = 0;
+    s_governorFencingMasterTestFailure = 0;
+    return true;
+}
+#endif
 
 void SpeakToLeader(int cityIndex)
 {
@@ -997,33 +1149,8 @@ nearestEnemy:
     }
 
 fencingMaster:
-    if ((g_gameFlags & GF_LostDuel) && g_difficulty < DIF_Adventurer) {
-        g_textFormatter.SetText("I see by the scar on your cheek that you have been wounded in battle. Perhaps a brief "
-                          "session with my fencing master will sharpen your skills.");
-        g_textFormatter.AppendText("\n No, it is but a scratch.\n Well, practice makes perfect.\n");
-        PlayTownSceneAnimation(GOVERNOR_ANIM_PLUCK_PRIZES);
-        g_pendingScreenFlash = s_governorBoxAnchor;
-        WordWrap(48, 0);
-        int choice = ShowGovernorBox(g_hudWidth / 12, g_hudHeight / 16, MESSAGE_BOX_NO_TIMEOUT);
-        StopTownDialogSounds();
-        if (choice == FENCING_CHOICE_PRACTICE) {
-            g_gameFlags |= GF_Practice;
-            StopMansionSounds(true);
-            PopCamera();
-            g_textFormatter.SetText("Instructor");
-            DuelOutcome result;
-            DuelOutcome outcome =
-                *Duel(DST_GardenPool, &result, s_governorDuelNoCrew, s_governorDuelPlayerLevel, s_governorDuelNoCrew,
-                      s_fencingMasterLevel, stats.nation, V_None, s_governorDuelNoPirateCaptain, NULL, NULL);
-            if (outcome.wonLost == DO_Won) {
-                g_gameFlags &= ~GF_LostDuel;
-            }
-            RestoreTownCamera();
-            StartGovernorSceneSounds(true);
-            QueuePlayMusic(S2D_Carib_Town_GovMansion_Music, true, s_governorMusicFade, true, -1, -1, -1, NULL, g_townMusicVariant);
-            g_gameFlags &= ~GF_Practice;
-        }
-        g_gameFlags &= ~GF_LostDuel;
+    if (IsGovernorFencingMasterOfferRequired()) {
+        ShowGovernorFencingMasterOffer(stats);
     }
 
     // The governor's daughter: she comes in once a visit, to a player of rank enough for her beauty (less for a
