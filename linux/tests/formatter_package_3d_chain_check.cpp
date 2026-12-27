@@ -1074,13 +1074,12 @@ void TestTravelerFamilyOfferDecline() {
 }
 
 
-void RunTravelerFamilyAcceptCase(int relativesFound, bool existingMission, bool docked) {
+void RunTravelerFamilyAcceptCase(int relativesFound) {
     ConfigureTravelerFixture();
     g_player.nRelativesFound = relativesFound;
 
     // Make the real production PickVillainHomePort() deterministic: every major
-    // city is a visible Spanish port, so a newly created Raymondo quest needs
-    // exactly one home-port RNG draw.
+    // city is a visible Spanish port, so a new Raymondo quest needs one home-port draw.
     for (int city = 0; city < MAJOR_CITY_COUNT; ++city) {
         g_cityStats[city].nation = NAT_Spanish;
         g_cityStats[city].flags = CF_HasPort;
@@ -1089,29 +1088,17 @@ void RunTravelerFamilyAcceptCase(int relativesFound, bool existingMission, bool 
     g_ships[30] = Ship{};
     g_ships[30].type = ST_WarGalleon;
     g_ships[30].destinationCity = 2;
-    g_ships[30].flags = docked ? SF_Docked : static_cast<eShipFlags>(0);
-    if (existingMission) {
-        g_missions[1] = Mission{};
-        g_missions[1].basicType = BMT_VillainRoaming;
-        g_missions[1].detailedType = MT_DefeatRaymondo;
-        g_missions[1].ship = 30;
-        g_missions[1].villainQuestIndex = 1;
-        g_ships[30].missionIndex = 1;
-        g_villainQuests[1].villain = V_Raymondo;
-    }
+    g_ships[30].flags = static_cast<eShipFlags>(0);
 
     const TravelerSeed seed = FindTravelerFamilySeed();
-    int expectedNextRandom = seed.nextRandom;
-    if (!existingMission) {
-        PiratesSrand(seed.seed);
-        (void)rand();
-        (void)rand();
-        (void)rand(); // PickVillainHomePort(): one draw because every major city is eligible.
-        expectedNextRandom = rand();
-    }
+    PiratesSrand(seed.seed);
+    (void)rand();
+    (void)rand();
+    (void)rand(); // PickVillainHomePort(): one draw because every major city is eligible.
+    const int expectedNextRandom = rand();
 
-    const int results[] = {0, 0}; // TAVERN_CHOICE_HEAR_NEWS in the production Tavern translation unit.
-    SetTavernSceneMessageBoxResults(results, 2);
+    const int results[] = {0}; // TAVERN_CHOICE_HEAR_NEWS.
+    SetTavernSceneMessageBoxResults(results, 1);
     PiratesSrand(seed.seed);
     const int goldBefore = g_player.stock[GT_Gold];
 
@@ -1122,42 +1109,21 @@ void RunTravelerFamilyAcceptCase(int relativesFound, bool existingMission, bool 
             "accepting family news must show both the offer and the generated Raymondo report");
     const std::string offer = NormalizeWhitespace(g_tavernSceneMessageBoxes[0]);
     const std::string report = NormalizeWhitespace(g_tavernSceneMessageBoxes[1]);
-    const bool hasFamilyPrice = offer.find("1000") != std::string::npos;
-    const bool hasCurrencyMarker = offer.find(static_cast<char>(1)) != std::string::npos;
-    const bool hasAcceptChoice = offer.find("Tell me more") != std::string::npos;
-    if (!hasFamilyPrice || !hasCurrencyMarker || !hasAcceptChoice) {
-        const char hex[] = "0123456789ABCDEF";
-        std::string escapedOffer;
-        for (unsigned char byte : offer) {
-            if (byte < 0x20 || byte == 0x7f) {
-                escapedOffer += "\\x";
-                escapedOffer.push_back(hex[(byte >> 4) & 0x0f]);
-                escapedOffer.push_back(hex[byte & 0x0f]);
-            } else {
-                escapedOffer.push_back(static_cast<char>(byte));
-            }
-        }
-        throw std::runtime_error("family-news offer mismatch: price=" +
-                                 std::to_string(hasFamilyPrice) +
-                                 ", currencyByte01=" + std::to_string(hasCurrencyMarker) +
-                                 ", acceptChoice=" + std::to_string(hasAcceptChoice) +
-                                 ", captured=[" + escapedOffer + "]");
-    }
+    Require(offer.find("1000") != std::string::npos &&
+            offer.find(static_cast<char>(1)) != std::string::npos,
+            "family-news offer must preserve its fixed currency marker and price");
+    Require(offer.find("Tell me more") != std::string::npos &&
+            offer.find("I'm not interested") != std::string::npos,
+            "family-news offer must preserve its ordered accept/decline options");
     Require(report.find("@ARELATIVE") == std::string::npos &&
             report.find("@CITYNAME") == std::string::npos &&
             report.find("@SHIPNAME") == std::string::npos,
             "the Raymondo helper must publish a fully formatted family/route report");
     Require(report.find("Baron Raymondo") != std::string::npos,
             "the accepted family offer must publish the Raymondo quest information");
-
-    if (docked) {
-        Require(report.find("hiding in the city of LegacyCity2") != std::string::npos,
-                "a docked Raymondo must use the existing-city report variant");
-    } else {
-        Require(report.find("traveling to LegacyCity2") != std::string::npos &&
-                report.find("Vessel") != std::string::npos,
-                "an en-route Raymondo must publish the destination and ship name");
-    }
+    Require(report.find("traveling to LegacyCity2") != std::string::npos &&
+            report.find("Vessel") != std::string::npos,
+            "a newly created en-route Raymondo must publish the destination and ship name");
 
     Require(g_player.stock[GT_Gold] == goldBefore - 1000,
             "accepting family news must debit the fixed 1000-gold price exactly once");
@@ -1173,36 +1139,28 @@ void RunTravelerFamilyAcceptCase(int relativesFound, bool existingMission, bool 
             g_eventLog[1].arg1 == 2 && g_eventLog[1].arg2 == V_Raymondo &&
             g_eventLog[1].arg3 == 0,
             "accepting family news must add exactly one Raymondo sighting with the ship destination");
-    if (existingMission) {
-        Require(g_tavernSceneCreateVillainShipCalls == 0 &&
-                g_tavernSceneAddVillainQuestCalls == 0,
-                "an existing Raymondo mission must be reused without creating another ship or quest");
-        Require(g_missions[1].ship == 30 &&
-                ((g_ships[30].flags & SF_Docked) != 0) == docked,
-                "reusing Raymondo's mission must preserve the existing ship and docked/en-route state");
-    } else {
-        int raymondoMissions = 0;
-        int raymondoMissionIndex = -1;
-        for (int mission = 0; mission < MISSION_COUNT; ++mission) {
-            if (g_missions[mission].basicType == BMT_VillainRoaming &&
-                g_missions[mission].detailedType == MT_DefeatRaymondo) {
-                ++raymondoMissions;
-                raymondoMissionIndex = mission;
-            }
+
+    int raymondoMissions = 0;
+    int raymondoMissionIndex = -1;
+    for (int mission = 0; mission < MISSION_COUNT; ++mission) {
+        if (g_missions[mission].basicType == BMT_VillainRoaming &&
+            g_missions[mission].detailedType == MT_DefeatRaymondo) {
+            ++raymondoMissions;
+            raymondoMissionIndex = mission;
         }
-        if (g_tavernSceneCreateVillainShipCalls != 1 ||
-            g_tavernSceneAddVillainQuestCalls != 1 ||
-            raymondoMissions != 1 ||
-            raymondoMissionIndex < 0 ||
-            g_missions[raymondoMissionIndex].ship != 30 ||
-            g_missions[raymondoMissionIndex].villainQuestIndex <= 0 ||
-            g_villainQuests[g_missions[raymondoMissionIndex].villainQuestIndex].villain != V_Raymondo) {
-            throw std::runtime_error("new Raymondo quest mismatch: createShip=" +
-                                     std::to_string(g_tavernSceneCreateVillainShipCalls) +
-                                     ", addQuest=" + std::to_string(g_tavernSceneAddVillainQuestCalls) +
-                                     ", missions=" + std::to_string(raymondoMissions) +
-                                     ", missionIndex=" + std::to_string(raymondoMissionIndex));
-        }
+    }
+    if (g_tavernSceneCreateVillainShipCalls != 1 ||
+        g_tavernSceneAddVillainQuestCalls != 1 ||
+        raymondoMissions != 1 ||
+        raymondoMissionIndex < 0 ||
+        g_missions[raymondoMissionIndex].ship != 30 ||
+        g_missions[raymondoMissionIndex].villainQuestIndex <= 0 ||
+        g_villainQuests[g_missions[raymondoMissionIndex].villainQuestIndex].villain != V_Raymondo) {
+        throw std::runtime_error("new Raymondo quest mismatch: createShip=" +
+                                 std::to_string(g_tavernSceneCreateVillainShipCalls) +
+                                 ", addQuest=" + std::to_string(g_tavernSceneAddVillainQuestCalls) +
+                                 ", missions=" + std::to_string(raymondoMissions) +
+                                 ", missionIndex=" + std::to_string(raymondoMissionIndex));
     }
     Require(nextRandom == expectedNextRandom,
             "family-news acceptance must preserve the expected quest-selection/home-port RNG consumption");
@@ -1210,10 +1168,63 @@ void RunTravelerFamilyAcceptCase(int relativesFound, bool existingMission, bool 
 
 void TestTravelerFamilyOfferAccept() {
     for (int relativesFound = 0; relativesFound < RELATIVE_LIST_COUNT; ++relativesFound) {
-        RunTravelerFamilyAcceptCase(relativesFound, false, false);
-        RunTravelerFamilyAcceptCase(relativesFound, true, false);
-        RunTravelerFamilyAcceptCase(relativesFound, true, true);
+        RunTravelerFamilyAcceptCase(relativesFound);
     }
+}
+
+// An already-active Raymondo mission makes the family-news offer ineligible.
+// Exercise that guard explicitly instead of incorrectly expecting the branch to
+// accept the offer and reuse a mission that the caller has already filtered out.
+void TestTravelerFamilyActiveMissionSuppressesOffer() {
+    ConfigureTravelerFixture();
+    g_ships[30] = Ship{};
+    g_ships[30].type = ST_WarGalleon;
+    g_ships[30].destinationCity = 2;
+    g_ships[30].flags = static_cast<eShipFlags>(0);
+    g_ships[30].missionIndex = 1;
+    g_missions[1] = Mission{};
+    g_missions[1].basicType = BMT_VillainRoaming;
+    g_missions[1].detailedType = MT_DefeatRaymondo;
+    g_missions[1].city = -1;
+    g_missions[1].ship = 30;
+    g_missions[1].villainQuestIndex = 1;
+    g_villainQuests[1].villain = V_Raymondo;
+
+    const TravelerSeed seed = FindTravelerFamilySeed();
+    const int results[] = {1}; // Decline the ordinary item offer reached after the guard.
+    SetTavernSceneMessageBoxResults(results, 1);
+    PiratesSrand(seed.seed);
+    const int goldBefore = g_player.stock[GT_Gold];
+    const int swordsBefore = g_player.specialItems[IT_Swords];
+
+    VisitTavern(4);
+
+    Require(!g_tavernSceneMessageBoxes.empty(),
+            "an active Raymondo mission must fall through to the ordinary traveler offer");
+    const std::string offer = NormalizeWhitespace(g_tavernSceneMessageBoxes[0]);
+    Require(offer.find("gold pieces") != std::string::npos &&
+            offer.find("I'll take it") != std::string::npos &&
+            offer.find("That's too much for me") != std::string::npos,
+            "the active-mission fallback must show the ordinary item offer and its choices");
+    Require(offer.find("I have heard amazing news of your family") == std::string::npos &&
+            offer.find("Tell me more") == std::string::npos,
+            "an active Raymondo mission must suppress the family-news offer");
+    Require(g_player.stock[GT_Gold] == goldBefore &&
+            g_player.specialItems[IT_Swords] == swordsBefore,
+            "declining the fallback item offer must preserve gold and inventory");
+    Require((g_talkedToInTavern & TP_MysteriousTraveler) != 0,
+            "the suppressed family-news path must still complete the traveler conversation");
+    Require(g_tavernSceneCreateVillainShipCalls == 0 &&
+            g_tavernSceneAddVillainQuestCalls == 0 &&
+            g_tavernSceneVillainUpdateCalls == 0 &&
+            g_tavernSceneQuestSummaryCalls == 0,
+            "suppressing family news must not create/update a second Raymondo quest");
+    Require(g_missions[1].basicType == BMT_VillainRoaming &&
+            g_missions[1].detailedType == MT_DefeatRaymondo &&
+            g_missions[1].ship == 30 &&
+            g_missions[1].villainQuestIndex == 1 &&
+            g_villainQuests[1].villain == V_Raymondo,
+            "the existing Raymondo mission and quest must remain unchanged");
 }
 
 void TestBarmaidGuardApology() {
@@ -1846,6 +1857,7 @@ void Run(const std::string& scenario) {
     if (scenario == "traveler_news_offer_matrix") return TestTravelerNewsOfferMatrix();
     if (scenario == "traveler_family_offer_decline") return TestTravelerFamilyOfferDecline();
     if (scenario == "traveler_family_offer_accept") return TestTravelerFamilyOfferAccept();
+    if (scenario == "traveler_family_active_quest_suppresses_offer") return TestTravelerFamilyActiveMissionSuppressesOffer();
     if (scenario == "barmaid_promotion_and_empty_rumour_retry") return TestBarmaidPromotionAndEmptyRumourRetry();
     if (scenario == "barmaid_rumour_specialist") return RunBarmaidRumourCase(1, 6);
     if (scenario == "barmaid_rumour_notoriety") return RunBarmaidRumourCase(2, 8);
