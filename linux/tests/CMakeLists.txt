@@ -437,6 +437,7 @@ foreach(case_name IN ITEMS
     traveler_news_offer_matrix
     traveler_family_offer_decline
     traveler_family_offer_accept
+    traveler_family_active_quest_suppresses_offer
     barmaid_promotion_and_empty_rumour_retry
     barmaid_rumour_specialist
     barmaid_rumour_notoriety
