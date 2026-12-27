@@ -292,7 +292,8 @@ std::string RussianFencingMasterWrappedExpected()
 {
     const std::string raw =
         "Судя по шраму на твоей щеке, ты был ранен в бою. Возможно, несколько уроков у моего мастера "
-        "фехтования помогут тебе отточить мастерство.\n No, it is but a scratch.\n Well, practice makes perfect.\n";
+        "фехтования помогут тебе отточить мастерство.\n Нет, это просто царапина.\n "
+        "Что ж, чем больше практики, чем лучше.\n";
     return WrappedExpected(raw);
 }
 
