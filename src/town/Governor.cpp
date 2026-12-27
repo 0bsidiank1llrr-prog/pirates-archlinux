@@ -344,7 +344,7 @@ static void SetGovernorFencingMasterInvitation(TownUtf8Chain& text, bool useUtf8
     const char* source = s_governorFencingMasterInvitation;
 #ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
     if (s_governorFencingMasterTestFailure == 1) {
-        source = "\\xC0"; // Deliberately invalid UTF-8; the replay callback still uses the original O42 literal.
+        source = "\xC0"; // Deliberately invalid UTF-8; the replay callback still uses the original O42 literal.
     }
 #endif
     text.SetLiteral(source, [] {
@@ -362,7 +362,7 @@ static void AppendGovernorFencingMasterChoices(TownUtf8Chain& text, bool useUtf8
     const char* source = s_governorFencingMasterChoices;
 #ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
     if (s_governorFencingMasterTestFailure == 2) {
-        source = "\\xC0"; // Fail O43 after O42 has already been staged.
+        source = "\xC0"; // Fail O43 after O42 has already been staged.
     }
 #endif
     text.AppendLiteral(source, [] {
