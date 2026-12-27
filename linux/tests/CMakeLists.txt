@@ -275,8 +275,8 @@ foreach(case_name IN ITEMS
 endforeach()
 
 
-# Production-linked UTF-8 formatter coverage for the real TownLeaders and
-# TownGossip translation units. Scene/render TUs stay outside this target:
+# Production-linked UTF-8 formatter coverage for the real TownLeaders,
+# TownGossip, and Governor translation units. Scene/render TUs stay outside:
 # only the narrow Package 3C scene, MessageBox, audio and mission seams are stubbed.
 add_executable(formatter_package_3c_check
   formatter_package_3c.cpp
@@ -286,6 +286,7 @@ add_executable(formatter_package_3c_check
   utf8_name_lifecycle_stubs.cpp
   ${ROOT}/src/town/TownLeaders.cpp
   ${ROOT}/src/town/TownGossip.cpp
+  ${ROOT}/src/town/Governor.cpp
   ${ROOT}/src/core/FileStream.cpp
   ${ROOT}/src/core/IniFile.cpp
   ${ROOT}/src/core/TextFile.cpp
@@ -307,7 +308,7 @@ target_include_directories(formatter_package_3c_check PRIVATE
   ${CMAKE_CURRENT_LIST_DIR}/../bink/include)
 target_compile_definitions(formatter_package_3c_check PRIVATE
   PIRATES_MODERN PIRATES_BUGFIX PIRATES_FORMATTER_PACKAGE_3A_TEST
-  PIRATES_FORMATTER_PACKAGE_3C_TEST PIRATES_LEGACY_CODEPAGE=1251
+  PIRATES_FORMATTER_PACKAGE_3C_TEST PIRATES_GOVERNOR_LETTER_TESTING PIRATES_LEGACY_CODEPAGE=1251
   PIRATES_PACKAGE3A_RU_TEXT_INI=\"${ROOT}/localization/ru/text.ini\"
   PIRATES_PACKAGE3A_RU_STRINGS_TSV=\"${ROOT}/localization/ru/strings.tsv\")
 target_compile_options(formatter_package_3c_check PRIVATE
@@ -343,6 +344,22 @@ foreach(case_name IN ITEMS
     TIMEOUT 60)
 endforeach()
 
+# Package 3E-A: run the real Governor.cpp Letter of Marque chain with the
+# production UTF-8 formatter and the repository's Russian localization files.
+foreach(case_name IN ITEMS
+    governor_letter_negative_favor
+    governor_letter_positive_favor
+    governor_letter_zero_cost
+    governor_letter_cost_clamp
+    governor_letter_whole_legacy_fallback
+    governor_letter_non_russian_legacy_path)
+  add_test(NAME game.formatter_package_3e.${case_name}
+    COMMAND formatter_package_3c_check ${case_name})
+  set_tests_properties(game.formatter_package_3e.${case_name} PROPERTIES
+    LABELS "linux;unit;utf8;formatter;package3e"
+    TIMEOUT 60)
+endforeach()
+
 add_test(NAME game.formatter_package_3c.catalogue_contract
   COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3c_catalogue.py)
 set_tests_properties(game.formatter_package_3c.catalogue_contract PROPERTIES
@@ -353,4 +370,165 @@ add_test(NAME game.formatter_package_3c.source_scope_contract
   COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3c_source_contract.py)
 set_tests_properties(game.formatter_package_3c.source_scope_contract PROPERTIES
   LABELS "linux;unit;utf8;formatter;package3c;catalogue"
+  TIMEOUT 60)
+
+# Static scope guard for the Tavern migration. The native integration target below
+# compiles and executes real Tavern.cpp with real formatter/RU resources and narrow
+# headless seams. Thirty-six focused scenarios cover the typed chains, delivery paths,
+# scene leave, hostile-haven refusal, intro variants, bartender remarks/refusal, villain outcomes,
+# traveler offers, all barmaid rumour types, recruit bands and villain travel cases. The broader
+# 37-category audit matrix remains partial; focused cases do not establish exhaustive gameplay/RNG or visual parity.
+add_test(NAME game.formatter_package_3d.source_contract
+  COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3d_source_contract.py)
+set_tests_properties(game.formatter_package_3d.source_contract PROPERTIES
+  LABELS "linux;unit;utf8;formatter;package3d;source"
+  TIMEOUT 30)
+
+# Production-linked helper/chain checks for the Tavern migration. This target
+# exercises the real TavernUtf8Chain, TextFormatter, WordWrap, EventLog and
+# delivery-mission producer with loose RU resources and only narrow headless seams.
+add_executable(formatter_package_3d_chain_check
+  formatter_package_3d_chain_check.cpp
+  formatter_package_3d_chain_test_support.cpp
+  formatter_package_3d_scene_test_support.cpp
+  formatter_package_3a_test_support.cpp
+  utf8_name_lifecycle_support.cpp
+  utf8_name_lifecycle_stubs.cpp
+  ${ROOT}/src/town/Tavern.cpp
+  ${ROOT}/src/game/EventLog.cpp
+  ${ROOT}/src/quest/Missions.cpp
+  ${ROOT}/src/core/FileStream.cpp
+  ${ROOT}/src/core/IniFile.cpp
+  ${ROOT}/src/core/TextFile.cpp
+  ${ROOT}/src/core/String.cpp
+  ${ROOT}/src/core/Utf8.cpp
+  ${ROOT}/src/core/Utf8Text.cpp
+  ${ROOT}/src/core/TextFormat.cpp
+  ${ROOT}/src/core/StringTable.cpp
+  ${ROOT}/src/core/Utf8FormatName.cpp
+  ${ROOT}/src/core/Utf8NamesCodec.cpp
+  ${ROOT}/src/core/TextWrap.cpp
+  ${ROOT}/src/game/Utf8NamesStore.cpp
+  ${ROOT}/src/game/Utf8Names.cpp)
+target_include_directories(formatter_package_3d_chain_check PRIVATE
+  ${ROOT}/src
+  ${CMAKE_BINARY_DIR}/generated
+  ${GAMEBRYO_INCLUDE_DIRS}
+  ${CMAKE_CURRENT_LIST_DIR}
+  ${CMAKE_CURRENT_LIST_DIR}/../miles/include
+  ${CMAKE_CURRENT_LIST_DIR}/../bink/include)
+target_compile_definitions(formatter_package_3d_chain_check PRIVATE
+  PIRATES_MODERN PIRATES_BUGFIX PIRATES_FORMATTER_PACKAGE_3A_TEST
+  PIRATES_TAVERN_UTF8_TEST PIRATES_LEGACY_CODEPAGE=1251
+  PIRATES_PACKAGE3A_RU_TEXT_INI=\"${ROOT}/localization/ru/text.ini\"
+  PIRATES_PACKAGE3A_RU_STRINGS_TSV=\"${ROOT}/localization/ru/strings.tsv\")
+target_compile_options(formatter_package_3d_chain_check PRIVATE
+  -ffunction-sections -fdata-sections -fno-rtti -fexceptions
+  -Wno-everything -Werror=non-pod-varargs)
+target_link_options(formatter_package_3d_chain_check PRIVATE -Wl,--gc-sections)
+target_link_libraries(formatter_package_3d_chain_check PRIVATE
+  win_compat winshim SDL3::SDL3 pthread dl)
+
+foreach(case_name IN ITEMS
+    typed_names_and_raw_separators
+    event_log_sink
+    delivery_mission_sink
+    delivery_type_matrix
+    raw_token_like_literal
+    three_line_wrap_publication
+    delivery_side_effects_not_replayed
+    legacy_language_replay
+    visit_tavern_leave
+    hostile_pirate_haven_refusal
+    visit_tavern_intro_matrix
+    bartender_city_remark_matrix
+    bartender_annoying_captain_refusal
+    bartender_gossip_helper_short_circuit_matrix
+    barmaid_guard_apology
+    villain_duel_daughter_rescue
+    villain_duel_prison_loss
+    barmaid_guard_challenge_win_loss
+    traveler_map_offer_matrix
+    traveler_map_insufficient_gold
+    traveler_item_offer_matrix
+    traveler_news_offer_matrix
+    traveler_family_offer_decline
+    traveler_family_offer_accept
+    traveler_family_active_quest_suppresses_offer
+    barmaid_promotion_and_empty_rumour_retry
+    barmaid_rumour_specialist
+    barmaid_rumour_notoriety
+    barmaid_rumour_treasure_fleet
+    barmaid_rumour_top_pirate
+    barmaid_rumour_bounty
+    barmaid_rumour_quiet
+    barmaid_rumour_rich_ship
+    recruit_offer_matrix
+    bartender_villain_name_matrix
+    bartender_villain_travel_matrix)
+  add_test(NAME game.formatter_package_3d.chain.${case_name}
+    COMMAND formatter_package_3d_chain_check ${case_name})
+  set_tests_properties(game.formatter_package_3d.chain.${case_name} PROPERTIES
+    LABELS "linux;unit;utf8;formatter;package3d;production"
+    TIMEOUT 60)
+endforeach()
+
+
+
+# Focused production-linked coverage for Governor promotion chain C06 (O32-O33).
+# The real Governor promotion owner is linked; unrelated Governor dialogue paths are discarded
+# by section GC while the formatter, StringTable, EventLog and wrapping remain production code.
+add_executable(formatter_package_3e_governor_check
+  formatter_package_3e_governor.cpp
+  formatter_package_3a_test_support.cpp
+  utf8_name_lifecycle_support.cpp
+  utf8_name_lifecycle_stubs.cpp
+  ${ROOT}/src/town/Governor.cpp
+  ${ROOT}/src/core/FileStream.cpp
+  ${ROOT}/src/core/IniFile.cpp
+  ${ROOT}/src/core/TextFile.cpp
+  ${ROOT}/src/core/String.cpp
+  ${ROOT}/src/core/Utf8.cpp
+  ${ROOT}/src/core/Utf8Text.cpp
+  ${ROOT}/src/core/TextFormat.cpp
+  ${ROOT}/src/core/StringTable.cpp
+  ${ROOT}/src/core/Utf8FormatName.cpp
+  ${ROOT}/src/core/TextWrap.cpp
+  ${ROOT}/src/game/EventLog.cpp)
+target_include_directories(formatter_package_3e_governor_check PRIVATE
+  ${ROOT}/src
+  ${CMAKE_BINARY_DIR}/generated
+  ${GAMEBRYO_INCLUDE_DIRS}
+  ${CMAKE_CURRENT_LIST_DIR}
+  ${CMAKE_CURRENT_LIST_DIR}/../miles/include
+  ${CMAKE_CURRENT_LIST_DIR}/../bink/include)
+target_compile_definitions(formatter_package_3e_governor_check PRIVATE
+  PIRATES_MODERN PIRATES_BUGFIX PIRATES_FORMATTER_PACKAGE_3A_TEST
+  PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING PIRATES_LEGACY_CODEPAGE=1251
+  PIRATES_PACKAGE3A_RU_TEXT_INI=\"${ROOT}/localization/ru/text.ini\"
+  PIRATES_PACKAGE3A_RU_STRINGS_TSV=\"${ROOT}/localization/ru/strings.tsv\")
+target_compile_options(formatter_package_3e_governor_check PRIVATE
+  -ffunction-sections -fdata-sections -fno-rtti -fexceptions
+  -Wno-everything -Werror=non-pod-varargs)
+target_link_options(formatter_package_3e_governor_check PRIVATE -Wl,--gc-sections)
+target_link_libraries(formatter_package_3e_governor_check PRIVATE
+  win_compat winshim SDL3::SDL3 pthread dl)
+
+foreach(case_name IN ITEMS
+    russian_raw_chain
+    russian_chain_output
+    typed_token_domains
+    first_fragment_fallback
+    second_fragment_fallback)
+  add_test(NAME game.formatter_package_3e.governor.${case_name}
+    COMMAND formatter_package_3e_governor_check ${case_name})
+  set_tests_properties(game.formatter_package_3e.governor.${case_name} PROPERTIES
+    LABELS "linux;unit;utf8;formatter;package3e;governor"
+    TIMEOUT 60)
+endforeach()
+
+add_test(NAME game.formatter_package_3e.governor.source_contract
+  COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3e_governor_promotion.py)
+set_tests_properties(game.formatter_package_3e.governor.source_contract PROPERTIES
+  LABELS "linux;unit;utf8;formatter;package3e;governor"
   TIMEOUT 60)

@@ -163,3 +163,116 @@ ctest --test-dir build/linux --output-on-failure -R '^game\\.formatter_package_3
 \`\`\`
 
 **Execution status:** these tests and the build are pending CI validation. No local execution is claimed. The PR must report exact workflow commands/results and distinguish any skipped coverage. The static catalogue test does not substitute for the production resolver tests, and source-scope counts do not substitute for runtime caller assertions.
+
+
+## Current implementation and runtime coverage — Formatter Package 3D Tavern
+
+**Implementation:** merged in upstream PR #136, merge commit `a6b592a3cb53844fd5ad6ebd97779789758912b2`.  
+**Upstream PR:** [#136 — Agent A: Migrate Formatter Package 3D Tavern](https://github.com/knightofflamingsword-beep/pirates-archlinux/pull/136) (merged 2026-12-27).  
+**Audit baseline:** `e5c2cc66c9fa67a8c6df719efb137b207a1d45a5`.  
+**Merged dependency:** upstream PR #135 (Package 3C), merge commit `ff830672b1e2988d59877897e33fae28cdc47935`.
+
+The implementation migrates **all 84 audited original formatter operations** in `VisitTavern` (55 `SetText` + 29 `AppendText`); no direct legacy formatter calls remain there. Two original raw newline appends and the English event suffix use `AppendRawLiteral`. All 17 `WordWrap` and seven `WordWrapToThreeLines` publication points remain at their original boundaries.
+
+`TavernUtf8Chain` stages the complete logical dialogue in Modern for every language: Russian uses typed UTF-8 formatting, while non-Russian locales replay the recorded legacy formatter operations at the same publication boundary. Matching retains synchronous legacy calls. EventLog, delivery and Raymondo helpers have optional text sinks; gameplay, mission, ship, quest, log and RNG side effects remain in one-shot producers and are not part of formatter fallback.
+
+### Production-linked test target
+
+`formatter_package_3d_chain_check` compiles and executes the real production `Tavern.cpp`, `EventLog.cpp`, `Missions.cpp`, TextFormatter, StringTable, UTF-8 name store and WordWrap implementation with the real Russian `text.ini` and `strings.tsv`. Only narrow scene/UI/audio/gameplay seams are stubbed. The test captures actual published `g_strBuffer` contents at the UI boundary and scripts production choices.
+
+**36 production-linked CTest scenarios** are registered, plus the supplementary static `game.formatter_package_3d.source_contract` test:
+
+1. Chain/publication: `typed_names_and_raw_separators`, `raw_token_like_literal`, `three_line_wrap_publication`, `legacy_language_replay`.
+2. Producers/fallback: `event_log_sink`, `delivery_mission_sink`, `delivery_type_matrix`, `delivery_side_effects_not_replayed`.
+3. Tavern entry/bartender: `visit_tavern_leave`, `hostile_pirate_haven_refusal`, `visit_tavern_intro_matrix`, `bartender_city_remark_matrix`, `bartender_annoying_captain_refusal`, `bartender_gossip_helper_short_circuit_matrix`.
+4. Villain/challenge: `barmaid_guard_apology`, `villain_duel_daughter_rescue`, `villain_duel_prison_loss`, `barmaid_guard_challenge_win_loss`, `bartender_villain_name_matrix`, `bartender_villain_travel_matrix`.
+5. Traveler: `traveler_map_offer_matrix`, `traveler_map_insufficient_gold`, `traveler_item_offer_matrix`, `traveler_news_offer_matrix`, `traveler_family_offer_decline`, `traveler_family_offer_accept`, `traveler_family_active_quest_suppresses_offer`.
+6. Barmaid/recruit: `barmaid_promotion_and_empty_rumour_retry`, `barmaid_rumour_specialist`, `barmaid_rumour_notoriety`, `barmaid_rumour_treasure_fleet`, `barmaid_rumour_top_pirate`, `barmaid_rumour_bounty`, `barmaid_rumour_quiet`, `barmaid_rumour_rich_ship`, `recruit_offer_matrix`.
+
+### 37-category audit matrix: evidence and remaining gaps
+
+| Audit ID | Current production-linked evidence | Disposition / remaining gap |
+|---|---|---|
+| 3D-01 | Static 84-callsite contract + 36 scene/chain scenarios | **Partial:** not every original callsite is dynamically exercised in every possible state. |
+| 3D-02 | English/Russian × player/world intro-event matrix | **Covered** for the four audited combinations. |
+| 3D-03 | EventLog sink and intro path against the real event formatter | **Partial:** representative event variants; not every event type/dashed-log setting. |
+| 3D-04 | All five bartender city remarks | **Covered** for all five remark branches. |
+| 3D-05 | Hostile pirate-haven gate/refusal | **Covered** for refusal and normal-entry paths. |
+| 3D-06 | Villain-name matrix and three-kind travel matrix | **Partial:** all three name kinds represented; not every location/quest/caller combination. |
+| 3D-07 | Criminal letter matrix covers mission indices 1–26 | **Covered** for A–Z and modulo wraparound. |
+| 3D-08 | Mendoza daughter/prison branches and Raymondo family quest creation/reuse | **Partial:** complete ApprehendCriminal reward/rare-property and Montalban outcome matrices remain. |
+| 3D-09 | Currency marker in map/family/item dialogue samples | **Partial:** byte-exact marker coverage is not exhaustive for every reward route. |
+| 3D-10 | Mendoza victory/daughter rescue and villain-duel loss/prison | **Covered** for the selected production result paths; other quest-specific result permutations remain under 3D-08. |
+| 3D-11 | Delivery type matrix exercises all established stock-reachable delivery types | **Covered** for the stock-game type matrix. |
+| 3D-12 | Immigrant/amnesty/troop/new-governor spawn and existing-ship cases; side-effect fallback test | **Partial:** producer/RNG parity is not asserted across every spawned-delivery seed. |
+| 3D-13 | No active stock-game `DeliveryMission` producer is established for `MT_NationAttacksTown` | **Deferred:** no synthetic edited/modded record is fabricated; external record compatibility is outside the established contract. |
+| 3D-14 | Bartender helper caller replacement/short-circuit seam; Package 3C separately tests production TownGossip helpers | **Partial:** caller replacement is covered through a narrow seam, not every helper-owned goods/upgrade/daughter output end-to-end. |
+| 3D-15 | Both bartender gossip helpers declining preserves caller prefix and city remark | **Covered** for the caller fallback branch. |
+| 3D-16 | Three villain kinds × four travel states (12 combinations) | **Covered** for the report/name/state matrix; Russian catalogue translations and English fallbacks are distinguished by actual source rows. |
+| 3D-17 | Barmaid apology plus captain challenge win/loss | **Covered** for choice mapping and selected outcome effects. |
+| 3D-18 | Promotion plus all seven rumor types | **Covered** for all eight rumor categories; not every RNG/state permutation. |
+| 3D-19 | Deterministic empty-QUIET retry to a later message | **Partial:** all possible empty-rumor/retry-order permutations are not exercised. |
+| 3D-20 | Specialist/rich-ship follow-up route consumers | **Partial:** selected route labels/ship references are tested; all route-consumer lifetime/window boundaries are not. |
+| 3D-21 | Recruit wealth-band and accept/decline matrix | **Covered** for the four dialogue bands and primary choices. |
+| 3D-22 | Initial/additional map, discounted rank, decline rollback and insufficient-gold paths | **Partial:** not every eligibility flag/coordinate/RNG boundary combination. |
+| 3D-23 | All 17 APROP1 indices, existing-item APROP2, buy/decline and unaffordable branch | **Covered** for the audited item-format/purchase branches. |
+| 3D-24 | Item purchase/decline asserts gold, inventory, unique-item and event effects | **Covered** for selected purchase and decline cases. |
+| 3D-25 | Traveler city-news accept/decline and details-known/map publication | **Partial:** full eligible-city retry/boundary and 100-attempt exhaustion matrix remains. |
+| 3D-26 | Family-news accept/decline; relatives 0–3; new/existing Raymondo; docked/en-route | **Covered** for the listed family-offer/helper branches. |
+| 3D-27 | Invalid delivery ship-name forces full legacy replay without repeating ship side effects | **Partial:** invalid token/name/list/missing-argument failure at every chain stage is not exhaustively injected. |
+| 3D-28 | Raw token-like literal and helper-produced text checked at publication | **Partial:** all already-formatted producer/consumer combinations are not covered. |
+| 3D-29 | Source contract counts wrap/publication sites; real UI seam captures selected outputs | **Partial:** not every MessageBox/route/window consumer and clear boundary has a dedicated runtime assertion. |
+| 3D-30 | Intro, duel, traveler family and follow-up UI order samples | **Partial:** exhaustive prefix/timing parity for every window boundary remains. |
+| 3D-31 | `DuelOptions` owns intro/prison text through later global-buffer rewrites | **Covered** for tested daughter-win and prison-loss ownership paths. |
+| 3D-32 | Real Russian resources and selected typed token/name arguments in production target | **Partial:** complete token-kind, linked-list, placeholder reorder/repeat and bounds matrix remains. |
+| 3D-33 | Authoritative UTF-8 player/city/player-ship names and representative NPC names | **Partial:** invalid byte, all gender/plural metadata and complete name/codepage matrix remain. |
+| 3D-34 | English US exercises legacy replay path | **Partial:** English UK/Canada and translated non-Russian locale/hook matrix remain. |
+| 3D-35 | Assertions cover selected ships, missions, logs, gold, flags, inventory, maps and crew | **Partial:** broad before/after whole-game state snapshots are not implemented. |
+| 3D-36 | Deterministic seeds and next-RNG observation in selected family/traveler cases | **Partial:** broad per-helper and whole-flow RNG parity is not proven. |
+| 3D-37 | Production WordWrap and captured UI bytes are exercised | **Partial:** no in-game visual sign-off, screenshot/layout review or rendered Russian-glyph/currency proof is claimed. |
+
+### Validation and merge evidence
+
+Pre-merge CI failures below are historical triage records, not the current result. The final merged heads have complete green Linux/Arch CI:
+
+- **PR #136 / CI #844**, head `a3fb10d7b370bcd5568af83aed0def2bff69cd8a`: Python/tool and localization/catalogue validation passed; Linux/Arch build passed; native CTest **110/110 passed**; package build passed. This validates the final 36-scenario Tavern implementation plus its static source contract.
+- **PR #137 / CI #846**, head `8645704c85aaabe1b3679c69b69648de5179e1a2`: Python/tool and localization/catalogue validation passed; Linux/Arch build passed; native CTest **116/116 passed**; package build passed.
+- **PR #138 / CI #849**, head `9025c8149b5f650c59b2aa025f567148b2a32d0d`: Python/tool and localization/catalogue validation passed; Linux/Arch build passed; native CTest **122/122 passed**; package build passed.
+
+Earlier CI #837 exposed the Tavern rumour-loop brace error; subsequent commits fixed the production block and added a lexical brace-depth assertion to its source contract. CI #839–#842 exposed test-fixture issues; the final active-quest suppression scenario distinguishes the valid family-news acceptance path from the production guard that correctly suppresses it when a Raymondo mission is already active. CI #844 is the verified green result after those corrections.
+
+The wider 37-category Tavern audit matrix is still partial. No local build or in-game visual-parity run is claimed. The stock-unreachable edited `DeliveryMission` scenario is intentionally not fabricated.
+
+```sh
+./build.sh
+ctest --test-dir build/linux --output-on-failure
+```
+
+This is GitHub Actions evidence only; no local checkout/build is claimed. No in-game visual-parity run is claimed. The stock-unreachable edited `DeliveryMission` scenario is intentionally not fabricated.
+
+
+## Current implementation and runtime coverage — Formatter Package 3E Governor
+
+The accepted read-only Governor inventory contains 83 original operations (45 `SetText`, 38 `AppendText`). Two local chains have now been migrated; this does not mean the remaining Governor chains are implemented.
+
+### C05 — Letter of Marque (PR #137)
+
+**Operations:** O29–O31 (3 operations). The base statement uses `SetLiteral`; the negative-favor pardon offer uses typed `Number` and `NATIONALITY` list index; the positive-favor purchase offer uses typed `Number`. The original cost calculation, favor reduction, clamping, apprentice handling, zero-cost behavior, raw trailing newline, animation selection, affordability check, choices and gameplay effects remain in their original order.
+
+Six CTest scenarios are registered:
+`governor_letter_negative_favor`, `governor_letter_positive_favor`, `governor_letter_zero_cost`, `governor_letter_cost_clamp`, `governor_letter_whole_legacy_fallback`, and `governor_letter_non_russian_legacy_path`.
+
+CI #846 validated this work in the integrated suite: **116/116 CTest passed**, Linux/Arch build and package build passed.
+
+### C06 — Governor promotion (PR #138)
+
+**Operations:** O32–O33 (2 operations). O32 stages typed `NATIONALITY`, `RANK`; O33 stages `RANKBONUS`, `NATIONALITY`. The production `CompleteGovernorPromotion` owner retains promotion, favor, allegiance, animation, sound, event-log and morale side effects; formatting fallback cannot repeat them.
+
+Five production-linked scenarios are registered:
+`russian_raw_chain`, `russian_chain_output`, `typed_token_domains`, `first_fragment_fallback`, and `second_fragment_fallback`, plus `game.formatter_package_3e.governor.source_contract`.
+
+CI #849 validated this work in the integrated suite: **122/122 CTest passed**, Linux/Arch build and package build passed.
+
+### Remaining Governor scope
+
+O01–O28 and O34–O83 remain legacy-retained (78 operations), except O29–O33 which are now migrated by C05 and C06. The accepted Governor audit constraints remain binding: preserve B14's conditional overwrite/unconditional consumer behavior, and do not move side-effecting helper chains into replayable formatter callbacks. No further Governor implementation is implied or authorized by these two bounded migrations.

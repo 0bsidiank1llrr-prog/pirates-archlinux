@@ -33,6 +33,7 @@
 #include "town/TownMenu.h"
 #include "town/Tavern.h"
 #include "town/TownGossip.h"
+#include "town/TownUtf8Chain.h"
 #include "town/TownLeaders.h"
 #include "ui/MapScreen.h"
 #include "ui/MessageBox.h"
@@ -118,6 +119,68 @@ static const int s_governorLetterCostPerFavor = 250;
 static const int s_governorLetterMaxCost = 5000;
 static const int s_governorPardonCostPerDisfavor = 1000;
 static const int s_governorFavorForLetter = 3;  // the letter is given unasked
+#ifdef PIRATES_MODERN
+static const char s_governorLetterBaseText[] =
+    "I am pleased to offer a Letter of Marque which authorizes you to plunder and sink the ships "
+    "of our enemies!";
+static const char s_governorLetterPardonText[] =
+    " A discreet payment of @NUM gold pieces will allow us to forgive your previous "
+    "offenses against the @NATIONALITY crown.\n 'That seems reasonable.'\n 'I'll pass.'\n";
+static const char s_governorLetterPurchaseText[] =
+    " The cost of this valuable document is a mere @NUM gold pieces.\n 'That seems "
+    "reasonable.'\n 'I'll pass.'";
+
+static void BuildLetterOfMarqueText(TownUtf8Chain& text, short favor, int* cost, int nation) {
+    text.SetLiteral(s_governorLetterBaseText,
+                    [] { g_textFormatter.SetText(s_governorLetterBaseText); });
+    if (favor < 0) {
+        *cost = favor * -s_governorPardonCostPerDisfavor;
+        const int pardonCost = *cost;
+        text.AppendTokens(s_governorLetterPardonText,
+                          {TownUtf8Chain::Argument::Number(pardonCost),
+                           TownUtf8Chain::Argument::ListIndex(static_cast<std::size_t>(nation))},
+                          [pardonCost, nation] {
+                              g_textFormatter.AppendText(s_governorLetterPardonText, pardonCost, nation);
+                          });
+    } else {
+        *cost -= favor * s_governorLetterCostPerFavor;
+        if (*cost < 0) {
+            *cost = 0;
+        } else if (*cost > s_governorLetterMaxCost) {
+            *cost = s_governorLetterMaxCost;
+        }
+        if (*cost != 0) {
+            const int purchaseCost = *cost;
+            text.AppendTokens(s_governorLetterPurchaseText,
+                              {TownUtf8Chain::Argument::Number(purchaseCost)},
+                              [purchaseCost] {
+                                  g_textFormatter.AppendText(s_governorLetterPurchaseText, purchaseCost);
+                              });
+        }
+        // This was an explicit raw buffer append in the legacy chain, even at zero cost.
+        text.AppendLiteral("\n", [] { strcat(g_strBuffer, "\n"); });
+    }
+}
+#ifdef PIRATES_GOVERNOR_LETTER_TESTING
+int GovernorTestFormatLetterOfMarque(int initialCost, short favor, int nation, bool* utf8Published,
+                                         bool forceUtf8Failure) {
+    int cost = initialCost;
+    TownUtf8Chain text;
+    const char savedTokenPrefix = g_textFormatter.m_tokenPrefix;
+    if (forceUtf8Failure) {
+        g_textFormatter.m_tokenPrefix = 'I';
+    }
+    BuildLetterOfMarqueText(text, favor, &cost, nation);
+    g_textFormatter.m_tokenPrefix = savedTokenPrefix;
+    const bool published = text.Publish();
+    WordWrap(48, 0);
+    if (utf8Published != nullptr) {
+        *utf8Published = published;
+    }
+    return cost;
+}
+#endif
+#endif
 static const int s_governorAcresPerFavor = 50;
 // Above these the governor's hopes for the player's promotion are less vague (standing is negative until then).
 static const int s_promotionSomedayBelow = -5;
@@ -172,6 +235,91 @@ static __forceinline unsigned char RankWith(int nation)
     return (unsigned char)g_player.promotions[nation];
 }
 
+#ifdef PIRATES_MODERN
+// Token-specific list domains from localization/ru/text.ini: NATIONALITY has eight
+// entries; RANK and RANKBONUS each have ten. Validate signed indexes before
+// converting them to the typed unsigned ListIndex representation.
+static TownUtf8Chain::Argument GovernorNationalityArgument(int index)
+{
+    if (index < 0 || index >= 8) {
+        return {};
+    }
+    return TownUtf8Chain::Argument::ListIndex(static_cast<std::size_t>(index));
+}
+
+static TownUtf8Chain::Argument GovernorRankArgument(int index)
+{
+    if (index < R_None || index > R_Duke) {
+        return {};
+    }
+    return TownUtf8Chain::Argument::ListIndex(static_cast<std::size_t>(index));
+}
+
+static TownUtf8Chain::Argument GovernorRankBonusArgument(int index)
+{
+    if (index < R_None || index > R_Duke) {
+        return {};
+    }
+    return TownUtf8Chain::Argument::ListIndex(static_cast<std::size_t>(index));
+}
+
+static const char s_governorPromotionAnnouncement[] =
+    "In recognition of your service to the @NATIONALITY crown, I am pleased to promote you "
+    "to the rank of @RANK, Congratulations! ";
+static const char s_governorPromotionRankBonus[] =
+    "(@RANKBONUS in @NATIONALITY ports)\n";
+
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+// Test-only fault injection changes an argument kind, not the legacy replay inputs.
+static int s_governorPromotionTestFailure = 0;
+#endif
+
+static void SetGovernorPromotionAnnouncement(TownUtf8Chain& text, bool useUtf8,
+                                             int nationalityIndex, int rankIndex)
+{
+    if (!useUtf8) {
+        g_textFormatter.SetText(s_governorPromotionAnnouncement, nationalityIndex, rankIndex);
+        return;
+    }
+
+    TownUtf8Chain::Argument nationality = GovernorNationalityArgument(nationalityIndex);
+    const TownUtf8Chain::Argument rank = GovernorRankArgument(rankIndex);
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    if (s_governorPromotionTestFailure == 1) {
+        nationality = TownUtf8Chain::Argument::Number(nationalityIndex);
+    }
+#endif
+    text.SetTokens(s_governorPromotionAnnouncement, {nationality, rank},
+                   [nationalityIndex, rankIndex] {
+                       g_textFormatter.SetText(s_governorPromotionAnnouncement,
+                                               nationalityIndex, rankIndex);
+                   });
+}
+
+static void AppendGovernorPromotionRankBonus(TownUtf8Chain& text, bool useUtf8,
+                                             int rankBonusIndex, int nationalityIndex)
+{
+    if (!useUtf8) {
+        g_textFormatter.AppendText(s_governorPromotionRankBonus, rankBonusIndex, nationalityIndex);
+        return;
+    }
+
+    TownUtf8Chain::Argument rankBonus = GovernorRankBonusArgument(rankBonusIndex);
+    const TownUtf8Chain::Argument nationality = GovernorNationalityArgument(nationalityIndex);
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    if (s_governorPromotionTestFailure == 2) {
+        rankBonus = TownUtf8Chain::Argument::Number(rankBonusIndex);
+    }
+#endif
+    text.AppendTokens(s_governorPromotionRankBonus, {rankBonus, nationality},
+                      [rankBonusIndex, nationalityIndex] {
+                          g_textFormatter.AppendText(s_governorPromotionRankBonus,
+                                                     rankBonusIndex, nationalityIndex);
+                      });
+}
+
+#endif
+
 // g_warPeace is by nation, then the other nation, eight of each.
 static __forceinline eWarPeace RelationOf(int nation, int other)
 {
@@ -205,6 +353,95 @@ static __forceinline int ShowGovernorBox(int x, int y, unsigned int timeoutMs)
 {
     return ShowMessageBox(x, y, "", 0, timeoutMs, (MessageBoxSceneFn)DrawTownScene, NULL, -1, false, false);
 }
+
+static bool CompleteGovernorPromotion(CityStats& stats, City& town, int cityIndex)
+{
+#ifdef PIRATES_MODERN
+    TownUtf8Chain promotionText;
+    const bool useUtf8Promotion = g_textFormatter.m_language == LANGUAGE_RUSSIAN;
+#endif
+    bool promoted = false;
+    if (g_player.promotions[stats.nation] < R_Duke) {
+        g_player.promotions[stats.nation]++;
+        const int promotionNationIndex = (int)stats.nation;
+        const int promotedRankIndex = (int)g_player.promotions[stats.nation];
+#ifdef PIRATES_MODERN
+        SetGovernorPromotionAnnouncement(promotionText, useUtf8Promotion,
+                                         promotionNationIndex, promotedRankIndex);
+#else
+        g_textFormatter.SetText("In recognition of your service to the @NATIONALITY crown, I am pleased to promote you "
+                          "to the rank of @RANK, Congratulations! ",
+                          promotionNationIndex, promotedRankIndex);
+#endif
+        g_player.promotionCities[stats.nation] = (short)cityIndex;
+        const int rankBonusIndex = (int)RankWith(stats.nation);
+#ifdef PIRATES_MODERN
+        AppendGovernorPromotionRankBonus(promotionText, useUtf8Promotion,
+                                         rankBonusIndex, promotionNationIndex);
+#else
+        g_textFormatter.AppendText("(@RANKBONUS in @NATIONALITY ports)\n",
+                                   rankBonusIndex, promotionNationIndex);
+#endif
+        town.playerFavor++;
+        RedressTownScenePlayer(cityIndex, -1);
+        QueuePlaySound2D(S2D_Generic_FameSting, -1, -1, -1, NULL, -1.0f, -1);
+        g_topPirates[0].promotionsEarned++;
+#ifdef PIRATES_MODERN
+        promoted = true;
+#endif
+    }
+    bool highest = true;
+    for (int other = 0; other <= NAT_Dutch; ++other) {
+        if (other != stats.nation && RankWith(other) >= RankWith(stats.nation)) {
+            highest = false;
+        }
+    }
+    if (highest) {
+        g_player.allegiance = stats.nation;
+    }
+    stats.flags = (eCityFlags)(stats.flags | CF_PromotedThisVisit);
+    PlayTownSceneAnimation(RankWith(stats.nation) > R_LetterOfMarque ? GOVERNOR_ANIM_PROMOTE : GOVERNOR_ANIM_LETTER);
+#ifdef PIRATES_MODERN
+    if (useUtf8Promotion) {
+        promotionText.Wrap(48, 0);
+        promotionText.Publish();
+    } else {
+        WordWrap(48, 0);
+    }
+#else
+    WordWrap(48, 0);
+#endif
+    if (g_player.stock[GT_Gold] >= 0) {
+        g_pendingScreenFlash = s_governorBoxAnchor;
+        ShowGovernorBox(g_hudWidth / 12, g_hudHeight / 16, MESSAGE_BOX_NO_TIMEOUT);
+        StopTownDialogSounds();
+    }
+    AddLogEvent(LE_PlayerGotPromoted, RankWith(stats.nation) | stats.nation << 4, 0, 0);
+    g_player.morale++;
+    return promoted;
+}
+
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+bool GovernorTestFormatPromotionText(int nationalityIndex, int rankIndex, int rankBonusIndex,
+                                     int failOperation)
+{
+    s_governorPromotionTestFailure = failOperation;
+    TownUtf8Chain text;
+    SetGovernorPromotionAnnouncement(text, true, nationalityIndex, rankIndex);
+    AppendGovernorPromotionRankBonus(text, true, rankBonusIndex, nationalityIndex);
+    const bool formattedAsUtf8 = text.Publish();
+    s_governorPromotionTestFailure = 0;
+    return formattedAsUtf8;
+}
+
+bool GovernorTestRunPromotion(int cityIndex, int failOperation)
+{
+    s_governorPromotionTestFailure = failOperation;
+    const bool promoted = CompleteGovernorPromotion(g_cityStats[cityIndex], g_cities[cityIndex], cityIndex);
+    s_governorPromotionTestFailure = 0;
+    return promoted;
+}
+#endif
 
 // The town scene's sounds for the city last visited, by its nation and its daughter's beauty.
 static __forceinline void StartGovernorSceneSounds(bool newMusic)
@@ -565,9 +802,14 @@ void SpeakToLeader(int cityIndex)
         if (g_difficulty == DIF_Apprentice) {
             cost = 0;
         }
+        short favor = g_player.favorWithNations[stats.nation];
+#ifdef PIRATES_MODERN
+        TownUtf8Chain text;
+        BuildLetterOfMarqueText(text, favor, &cost, static_cast<int>(stats.nation));
+        text.Publish();
+#else
         g_textFormatter.SetText("I am pleased to offer a Letter of Marque which authorizes you to plunder and sink the ships "
                           "of our enemies!");
-        short favor = g_player.favorWithNations[stats.nation];
         if (favor < 0) {
             cost = favor * -s_governorPardonCostPerDisfavor;
             g_textFormatter.AppendText(" A discreet payment of @NUM gold pieces will allow us to forgive your previous "
@@ -587,6 +829,7 @@ void SpeakToLeader(int cityIndex)
             }
             strcat(g_strBuffer, "\n");
         }
+#endif
         if (cost != 0) {
             PlayTownSceneAnimation(GOVERNOR_ANIM_AT_PEACE);
         } else {
@@ -613,40 +856,11 @@ void SpeakToLeader(int cityIndex)
         goto nearestEnemy;
     }
     {
-        if (g_player.promotions[stats.nation] < R_Duke) {
-            g_player.promotions[stats.nation]++;
-            g_textFormatter.SetText("In recognition of your service to the @NATIONALITY crown, I am pleased to promote you "
-                              "to the rank of @RANK, Congratulations! ",
-                              (int)stats.nation, (int)g_player.promotions[stats.nation]);
-            g_player.promotionCities[stats.nation] = (short)cityIndex;
-            g_textFormatter.AppendText("(@RANKBONUS in @NATIONALITY ports)\n", RankWith(stats.nation), (int)stats.nation);
-            town.playerFavor++;
-            RedressTownScenePlayer(cityIndex, -1);
-            QueuePlaySound2D(S2D_Generic_FameSting, -1, -1, -1, NULL, -1.0f, -1);
-            g_topPirates[0].promotionsEarned++;
 #ifdef PIRATES_MODERN
-            promoted = true;
+        promoted = CompleteGovernorPromotion(stats, town, cityIndex);
+#else
+        CompleteGovernorPromotion(stats, town, cityIndex);
 #endif
-        }
-        bool highest = true;
-        for (int other = 0; other <= NAT_Dutch; ++other) {
-            if (other != stats.nation && RankWith(other) >= RankWith(stats.nation)) {
-                highest = false;
-            }
-        }
-        if (highest) {
-            g_player.allegiance = stats.nation;
-        }
-        stats.flags = (eCityFlags)(stats.flags | CF_PromotedThisVisit);
-        PlayTownSceneAnimation(RankWith(stats.nation) > R_LetterOfMarque ? GOVERNOR_ANIM_PROMOTE : GOVERNOR_ANIM_LETTER);
-        WordWrap(48, 0);
-        if (g_player.stock[GT_Gold] >= 0) {
-            g_pendingScreenFlash = s_governorBoxAnchor;
-            ShowGovernorBox(g_hudWidth / 12, g_hudHeight / 16, MESSAGE_BOX_NO_TIMEOUT);
-            StopTownDialogSounds();
-        }
-        AddLogEvent(LE_PlayerGotPromoted, RankWith(stats.nation) | stats.nation << 4, 0, 0);
-        g_player.morale++;
     }
 grantEstate:
     if (standing > 0) {
