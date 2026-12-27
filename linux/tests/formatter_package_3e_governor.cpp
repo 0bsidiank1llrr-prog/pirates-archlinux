@@ -6,6 +6,7 @@
 #include "audio/GameAudio.h"
 #include "core/TextFormat.h"
 #include "core/TextWrap.h"
+#include "duel/Duel.h"
 #include "formatter_package_3a_test_support.h"
 #include "game/EventLog.h"
 #include "game/GameGlobals.h"
@@ -15,6 +16,8 @@
 bool GovernorTestFormatPromotionText(int nationalityIndex, int rankIndex, int rankBonusIndex,
                                      int failOperation);
 bool GovernorTestRunPromotion(int cityIndex, int failOperation);
+bool GovernorTestRunFencingMasterOffer(int cityIndex, unsigned int gameFlags,
+                                       int difficulty, int choice, int failOperation);
 
 float g_pendingScreenFlash = 0.0f;
 Sound2D* g_sceneSpeech = nullptr;
@@ -39,6 +42,21 @@ float s_lastSoundFadeIn = 0.0f;
 int s_lastSoundVariant = 0;
 int s_lastAnimation = -1;
 std::string s_messageBoxText;
+int s_fencingBoxCalls = 0;
+int s_fencingBoxX = 0;
+int s_fencingBoxY = 0;
+unsigned int s_fencingBoxTimeout = 0;
+int s_fencingStopMansionCalls = 0;
+bool s_fencingStopMansionArgument = false;
+int s_fencingPopCameraCalls = 0;
+int s_fencingRestoreCameraCalls = 0;
+int s_fencingStartGovernorSoundsCalls = 0;
+int s_fencingMusicCalls = 0;
+int s_fencingDuelCalls = 0;
+unsigned int s_fencingFlagsAtDuel = 0;
+std::string s_fencingTextAtDuel;
+int s_fencingDuelStage = -1;
+int s_fencingDuelNation = -1;
 
 void Require(bool condition, const std::string& message)
 {
@@ -66,6 +84,21 @@ void ResetEffects()
     s_lastSoundVariant = 0;
     s_lastAnimation = -1;
     s_messageBoxText.clear();
+    s_fencingBoxCalls = 0;
+    s_fencingBoxX = 0;
+    s_fencingBoxY = 0;
+    s_fencingBoxTimeout = 0;
+    s_fencingStopMansionCalls = 0;
+    s_fencingStopMansionArgument = false;
+    s_fencingPopCameraCalls = 0;
+    s_fencingRestoreCameraCalls = 0;
+    s_fencingStartGovernorSoundsCalls = 0;
+    s_fencingMusicCalls = 0;
+    s_fencingDuelCalls = 0;
+    s_fencingFlagsAtDuel = 0;
+    s_fencingTextAtDuel.clear();
+    s_fencingDuelStage = -1;
+    s_fencingDuelNation = -1;
 }
 
 void Initialize(int nation, int rankBeforePromotion)
@@ -227,6 +260,156 @@ void TestAtomicFallback(int failOperation)
             "one failed Russian C06 chain must emit exactly one fallback diagnostic");
     VerifyPromotionSideEffects(NAT_Spanish, R_Captain);
 }
+
+void InitializeFencingMaster(int language = LANGUAGE_RUSSIAN)
+{
+    Package3AResetGameState();
+    Initialize(NAT_Spanish, R_Captain);
+    g_textFormatter.m_language = language;
+    g_cityStats[0].nation = NAT_Spanish;
+    g_difficulty = DIF_Journeyman;
+    g_gameFlags = 0;
+    g_hudWidth = 640;
+    g_hudHeight = 480;
+    g_cities[0].daughterBeauty = 0;
+}
+
+std::string LegacyFencingMasterWrappedExpected()
+{
+    char saved[sizeof(g_strBuffer)];
+    std::memcpy(saved, g_strBuffer, sizeof(saved));
+    g_textFormatter.SetText(
+        "I see by the scar on your cheek that you have been wounded in battle. Perhaps a brief "
+        "session with my fencing master will sharpen your skills.");
+    g_textFormatter.AppendText("\\n No, it is but a scratch.\\n Well, practice makes perfect.\\n");
+    WordWrap(48, 0);
+    const std::string wrapped(g_strBuffer);
+    std::memcpy(g_strBuffer, saved, sizeof(saved));
+    return wrapped;
+}
+
+std::string RussianFencingMasterWrappedExpected()
+{
+    const std::string raw =
+        "Судя по шраму на твоей щеке, ты был ранен в бою. Возможно, несколько уроков у моего мастера "
+        "фехтования помогут тебе отточить мастерство.\\n No, it is but a scratch.\\n Well, practice makes perfect.\\n";
+    return WrappedExpected(raw);
+}
+
+void VerifyFencingMasterPromptEffects()
+{
+    Require(s_animationCalls == 1 && s_lastAnimation != -1,
+            "the fencing-master animation must run exactly once");
+    Require(s_fencingBoxCalls == 1,
+            "the original fencing-master message box must be shown exactly once");
+    Require(s_fencingBoxX == g_hudWidth / 12 && s_fencingBoxY == g_hudHeight / 16 &&
+            s_fencingBoxTimeout == MESSAGE_BOX_NO_TIMEOUT,
+            "the fencing-master message-box coordinates and timeout must remain unchanged");
+    Require(s_releaseSpeechCalls == 3,
+            "StopTownDialogSounds must release each of the three speech handles exactly once");
+    Require(g_pendingScreenFlash != 0.0f,
+            "the original fencing-master screen flash must remain present");
+}
+
+void TestRussianFencingMasterOutput()
+{
+    InitializeFencingMaster();
+    const std::string expectedWrapped = RussianFencingMasterWrappedExpected();
+
+    Require(GovernorTestRunFencingMasterOffer(0, GF_LostDuel | GF_InTownScene,
+                                               DIF_Journeyman, 0, 0),
+            "the original lost-duel/easy-difficulty condition must enter C07");
+    Require(s_messageBoxText == expectedWrapped,
+            "C07 Russian output must match O42 translation plus the untranslated O43 source after WordWrap(48, 0)");
+    Require(std::string(g_strBuffer) == expectedWrapped,
+            "the complete UTF-8 C07 chain must be published before the message box");
+    VerifyFencingMasterPromptEffects();
+    Require(s_fallbackDiagnostics == 0,
+            "a valid Russian C07 chain must not invoke the legacy fallback");
+    Require(s_fencingDuelCalls == 0,
+            "the scratch choice must not start a duel");
+    Require((g_gameFlags & GF_LostDuel) == 0 && (g_gameFlags & GF_InTownScene) != 0,
+            "C07 must clear only the lost-duel flag and preserve unrelated game flags");
+}
+
+void TestNonRussianFencingMasterOutput()
+{
+    InitializeFencingMaster(LANGUAGE_ENGLISH_US);
+    const std::string expectedWrapped = WrappedExpected(
+        "I see by the scar on your cheek that you have been wounded in battle. Perhaps a brief "
+        "session with my fencing master will sharpen your skills."
+        "\\n No, it is but a scratch.\\n Well, practice makes perfect.\\n");
+
+    Require(GovernorTestRunFencingMasterOffer(0, GF_LostDuel, DIF_Apprentice, 0, 0),
+            "the non-Russian lost-duel branch must remain active");
+    Require(s_messageBoxText == expectedWrapped,
+            "non-Russian locales must retain the original legacy C07 formatting output");
+    VerifyFencingMasterPromptEffects();
+    Require(s_fallbackDiagnostics == 0,
+            "the non-Russian legacy path is not a UTF-8 failure");
+    Require(s_fencingDuelCalls == 0,
+            "the scratch choice must not start a duel");
+}
+
+void TestFencingMasterAtomicFallback(int failOperation)
+{
+    InitializeFencingMaster();
+    const std::string expectedLegacyWrapped = LegacyFencingMasterWrappedExpected();
+
+    Require(GovernorTestRunFencingMasterOffer(0, GF_LostDuel, DIF_Journeyman, 0, failOperation),
+            "a failed UTF-8 C07 chain must not suppress the original offer");
+    Require(s_messageBoxText == expectedLegacyWrapped,
+            "failure at either C07 operation must replay both legacy formatter operations and WordWrap");
+    Require(std::string(g_strBuffer) == expectedLegacyWrapped,
+            "complete C07 legacy replay must publish the same output shown by the message box");
+    VerifyFencingMasterPromptEffects();
+    Require(s_fallbackDiagnostics == 1,
+            "one failed C07 chain must emit exactly one fallback diagnostic");
+    Require(s_fencingDuelCalls == 0,
+            "formatter fallback must not change the scratch choice into a duel");
+}
+
+void TestFencingMasterConditionAndPracticeChoice()
+{
+    InitializeFencingMaster();
+    Require(!GovernorTestRunFencingMasterOffer(0, GF_InTownScene, DIF_Journeyman, 1, 0),
+            "C07 must not run without GF_LostDuel");
+    Require(s_animationCalls == 0 && s_fencingBoxCalls == 0 && s_releaseSpeechCalls == 0 &&
+            g_gameFlags == GF_InTownScene,
+            "the absent-lost-duel path must not run scene, sound or game-state actions");
+
+    InitializeFencingMaster();
+    Require(!GovernorTestRunFencingMasterOffer(0, GF_LostDuel, DIF_Adventurer, 1, 0),
+            "C07 must not run at or above DIF_Adventurer");
+    Require(s_animationCalls == 0 && s_fencingBoxCalls == 0 && s_releaseSpeechCalls == 0 &&
+            g_gameFlags == GF_LostDuel,
+            "the high-difficulty path must leave the lost-duel state untouched");
+
+    InitializeFencingMaster();
+    Require(GovernorTestRunFencingMasterOffer(0, GF_LostDuel | GF_InTownScene,
+                                               DIF_Apprentice, 1, 0),
+            "the practice choice must run inside the original C07 condition");
+    VerifyFencingMasterPromptEffects();
+    Require(s_fencingDuelCalls == 1 && s_fencingDuelStage == DST_GardenPool &&
+            s_fencingDuelNation == NAT_Spanish,
+            "the practice choice must call the original fencing-master duel exactly once");
+    Require((s_fencingFlagsAtDuel & GF_LostDuel) != 0 &&
+            (s_fencingFlagsAtDuel & GF_Practice) != 0,
+            "GF_LostDuel and GF_Practice must retain their original state when Duel starts");
+    Require(s_fencingTextAtDuel == "Instructor",
+            "the separate legacy Instructor duel label must remain unchanged");
+    Require(s_fencingStopMansionCalls == 1 && s_fencingStopMansionArgument,
+            "the mansion sound cleanup must run exactly once with stopMusic=true");
+    Require(s_fencingPopCameraCalls == 1 && s_fencingRestoreCameraCalls == 1,
+            "the camera must be popped and restored exactly once around the duel");
+    Require(s_fencingStartGovernorSoundsCalls == 1 && s_fencingMusicCalls == 1,
+            "the governor scene sounds and music must each restart exactly once");
+    Require((g_gameFlags & GF_Practice) == 0 && (g_gameFlags & GF_LostDuel) == 0 &&
+            (g_gameFlags & GF_InTownScene) != 0,
+            "the practice and lost-duel flags must be cleared without disturbing unrelated flags");
+    Require(s_fallbackDiagnostics == 0,
+            "the valid Russian C07 chain must not fall back while handling the practice choice");
+}
 } // namespace
 
 void OutputRemarkStringF(const char*, ...)
@@ -259,6 +442,64 @@ void ReleaseSound2D(Sound2D** handle)
     if (handle != nullptr) {
         *handle = nullptr;
     }
+}
+
+int GovernorPackage3ECaptureFencingMasterBox(int x, int y, unsigned int timeoutMs,
+                                             const char* text, int choice)
+{
+    ++s_fencingBoxCalls;
+    s_fencingBoxX = x;
+    s_fencingBoxY = y;
+    s_fencingBoxTimeout = timeoutMs;
+    s_messageBoxText = text != nullptr ? text : "";
+    return choice;
+}
+
+void GovernorPackage3ERecordFencingStopMansionSounds(bool stopMusic)
+{
+    ++s_fencingStopMansionCalls;
+    s_fencingStopMansionArgument = stopMusic;
+}
+
+void GovernorPackage3ERecordFencingPopCamera()
+{
+    ++s_fencingPopCameraCalls;
+}
+
+void GovernorPackage3ERecordFencingRestoreTownCamera()
+{
+    ++s_fencingRestoreCameraCalls;
+}
+
+void GovernorPackage3ERecordFencingStartGovernorSounds()
+{
+    ++s_fencingStartGovernorSoundsCalls;
+}
+
+void GovernorPackage3ERecordFencingMusic()
+{
+    ++s_fencingMusicCalls;
+}
+
+DuelOutcome* Duel(int stage, DuelOutcome* pOutcome, int playerCrew, int playerLevel, int opponentCrew,
+                  int opponentLevel, int nation, eVillain villain, int pirateCaptain, SceneModel* tavernInterface,
+                  DuelOptions* options)
+{
+    (void)playerCrew;
+    (void)playerLevel;
+    (void)opponentCrew;
+    (void)opponentLevel;
+    (void)villain;
+    (void)pirateCaptain;
+    (void)tavernInterface;
+    (void)options;
+    ++s_fencingDuelCalls;
+    s_fencingFlagsAtDuel = g_gameFlags;
+    s_fencingTextAtDuel = g_strBuffer;
+    s_fencingDuelStage = stage;
+    s_fencingDuelNation = nation;
+    pOutcome->wonLost = DO_Won;
+    return pOutcome;
 }
 
 int GovernorPackage3ECaptureMessageBox(const char* text)
@@ -296,8 +537,18 @@ int main(int argc, char** argv)
             TestAtomicFallback(1);
         } else if (scenario == "second_fragment_fallback") {
             TestAtomicFallback(2);
+        } else if (scenario == "c07_russian_output") {
+            TestRussianFencingMasterOutput();
+        } else if (scenario == "c07_non_russian_legacy") {
+            TestNonRussianFencingMasterOutput();
+        } else if (scenario == "c07_first_fragment_fallback") {
+            TestFencingMasterAtomicFallback(1);
+        } else if (scenario == "c07_second_fragment_fallback") {
+            TestFencingMasterAtomicFallback(2);
+        } else if (scenario == "c07_condition_and_choice") {
+            TestFencingMasterConditionAndPracticeChoice();
         } else {
-            throw std::runtime_error("unknown C06 scenario: " + scenario);
+            throw std::runtime_error("unknown Governor formatter scenario: " + scenario);
         }
         return 0;
     } catch (const std::exception& error) {
