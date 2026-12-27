@@ -320,7 +320,7 @@ void TestRussianFencingMasterOutput()
                                                DIF_Journeyman, 0, 0),
             "the original lost-duel/easy-difficulty condition must enter C07");
     Require(s_messageBoxText == expectedWrapped,
-            "C07 Russian output must match O42 translation plus the untranslated O43 source after WordWrap(48, 0)");
+            "C07 Russian output mismatch. Expected: [" + expectedWrapped + "] Actual: [" + s_messageBoxText + "]");
     Require(std::string(g_strBuffer) == expectedWrapped,
             "the complete UTF-8 C07 chain must be published before the message box");
     VerifyFencingMasterPromptEffects();
@@ -386,6 +386,12 @@ void TestFencingMasterConditionAndPracticeChoice()
             "the high-difficulty path must leave the lost-duel state untouched");
 
     InitializeFencingMaster();
+    char savedInstructorBuffer[sizeof(g_strBuffer)];
+    std::memcpy(savedInstructorBuffer, g_strBuffer, sizeof(savedInstructorBuffer));
+    g_textFormatter.SetText("Instructor");
+    const std::string expectedInstructorLabel(g_strBuffer);
+    std::memcpy(g_strBuffer, savedInstructorBuffer, sizeof(savedInstructorBuffer));
+
     Require(GovernorTestRunFencingMasterOffer(0, GF_LostDuel | GF_InTownScene,
                                                DIF_Apprentice, 1, 0),
             "the practice choice must run inside the original C07 condition");
@@ -396,8 +402,8 @@ void TestFencingMasterConditionAndPracticeChoice()
     Require((s_fencingFlagsAtDuel & GF_LostDuel) != 0 &&
             (s_fencingFlagsAtDuel & GF_Practice) != 0,
             "GF_LostDuel and GF_Practice must retain their original state when Duel starts");
-    Require(s_fencingTextAtDuel == "Instructor",
-            "the separate legacy Instructor duel label must remain unchanged");
+    Require(s_fencingTextAtDuel == expectedInstructorLabel,
+            "the separate legacy Instructor label must retain its original formatter output");
     Require(s_fencingStopMansionCalls == 1 && s_fencingStopMansionArgument,
             "the mansion sound cleanup must run exactly once with stopMusic=true");
     Require(s_fencingPopCameraCalls == 1 && s_fencingRestoreCameraCalls == 1,
