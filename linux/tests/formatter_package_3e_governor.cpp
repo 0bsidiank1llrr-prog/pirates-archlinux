@@ -281,7 +281,7 @@ std::string LegacyFencingMasterWrappedExpected()
     g_textFormatter.SetText(
         "I see by the scar on your cheek that you have been wounded in battle. Perhaps a brief "
         "session with my fencing master will sharpen your skills.");
-    g_textFormatter.AppendText("\\n No, it is but a scratch.\\n Well, practice makes perfect.\\n");
+    g_textFormatter.AppendText("\n No, it is but a scratch.\n Well, practice makes perfect.\n");
     WordWrap(48, 0);
     const std::string wrapped(g_strBuffer);
     std::memcpy(g_strBuffer, saved, sizeof(saved));
@@ -292,7 +292,7 @@ std::string RussianFencingMasterWrappedExpected()
 {
     const std::string raw =
         "Судя по шраму на твоей щеке, ты был ранен в бою. Возможно, несколько уроков у моего мастера "
-        "фехтования помогут тебе отточить мастерство.\\n No, it is but a scratch.\\n Well, practice makes perfect.\\n";
+        "фехтования помогут тебе отточить мастерство.\n No, it is but a scratch.\n Well, practice makes perfect.\n";
     return WrappedExpected(raw);
 }
 
@@ -338,7 +338,7 @@ void TestNonRussianFencingMasterOutput()
     const std::string expectedWrapped = WrappedExpected(
         "I see by the scar on your cheek that you have been wounded in battle. Perhaps a brief "
         "session with my fencing master will sharpen your skills."
-        "\\n No, it is but a scratch.\\n Well, practice makes perfect.\\n");
+        "\n No, it is but a scratch.\n Well, practice makes perfect.\n");
 
     Require(GovernorTestRunFencingMasterOffer(0, GF_LostDuel, DIF_Apprentice, 0, 0),
             "the non-Russian lost-duel branch must remain active");
