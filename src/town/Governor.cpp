@@ -321,7 +321,7 @@ static void AppendGovernorPromotionRankBonus(TownUtf8Chain& text, bool useUtf8,
 #endif
 
 // Governor fencing-master offer, C07 (O42-O43). Keep these as two distinct source operations:
-// the invitation is translated in the Russian catalogue; the choice text retains its source fallback.
+// both literals are independently translated by the Russian catalogue in their original order.
 static const char s_governorFencingMasterInvitation[] =
     "I see by the scar on your cheek that you have been wounded in battle. Perhaps a brief "
     "session with my fencing master will sharpen your skills.";
