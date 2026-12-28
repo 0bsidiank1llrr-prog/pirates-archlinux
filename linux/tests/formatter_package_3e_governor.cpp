@@ -12,11 +12,13 @@
 #include "core/Utf8Text.h"
 #include "duel/Duel.h"
 #include "formatter_package_3a_test_support.h"
+#include "game/CityQueries.h"
 #include "game/EventLog.h"
 #include "game/GameGlobals.h"
 #include "scene/TownInterior.h"
 #include "town/TownLeaders.h"
 #include "ui/MessageBox.h"
+#include "utf8_name_lifecycle_support.h"
 
 bool GovernorTestFormatPromotionText(int nationalityIndex, int rankIndex, int rankBonusIndex,
                                      int failOperation);
@@ -29,6 +31,9 @@ bool GovernorTestRunDiplomacySummary(int cityIndex, int failOperation, bool forc
 bool GovernorTestRunFianceChallenge(int cityIndex, int failOperation);
 bool GovernorTestRunSuitorDuel(int cityIndex, int choice, int duelResult,
                                 int invitationFailure, int lossFailure);
+bool GovernorTestRunNearestEnemyMap(int cityIndex, const int* distances,
+                                    const unsigned char* atWarByNation, int failOperation,
+                                    int* selectedCity, int* selectedDistance);
 
 float g_pendingScreenFlash = 0.0f;
 Sound2D* g_sceneSpeech = nullptr;
@@ -99,6 +104,19 @@ bool s_captureFianceEvents = false;
 std::vector<std::string> s_fianceEvents;
 std::vector<FianceBoxCall> s_fianceBoxes;
 
+struct NearestEnemyBoxCall { int x; int y; unsigned int timeout; std::string text; };
+struct NearestEnemyRouteCall { std::string label; int fromCity; int toCity; };
+bool s_captureNearestEnemyEvents = false;
+std::vector<std::string> s_nearestEnemyEvents;
+std::vector<NearestEnemyBoxCall> s_nearestEnemyBoxes;
+std::vector<NearestEnemyRouteCall> s_nearestEnemyRoutes;
+int s_nearestEnemySleepCalls = 0;
+int s_nearestEnemySleepMilliseconds = 0;
+int s_nearestEnemyFlushCalls = 0;
+int s_nearestEnemyDirection = 2;
+int s_nearestEnemyDirectionX = 0;
+int s_nearestEnemyDirectionY = 0;
+
 void Require(bool condition, const std::string& message)
 {
     if (!condition) {
@@ -152,6 +170,16 @@ void ResetEffects()
     s_captureFianceEvents = false;
     s_fianceEvents.clear();
     s_fianceBoxes.clear();
+    s_captureNearestEnemyEvents = false;
+    s_nearestEnemyEvents.clear();
+    s_nearestEnemyBoxes.clear();
+    s_nearestEnemyRoutes.clear();
+    s_nearestEnemySleepCalls = 0;
+    s_nearestEnemySleepMilliseconds = 0;
+    s_nearestEnemyFlushCalls = 0;
+    s_nearestEnemyDirection = 2;
+    s_nearestEnemyDirectionX = 0;
+    s_nearestEnemyDirectionY = 0;
 }
 
 void Initialize(int nation, int rankBeforePromotion)
@@ -1450,6 +1478,340 @@ void TestFianceChallengeAtomicFallback(int failOperation)
     Require(s_fallbackDiagnostics == 1, "one C09 failure must report one complete legacy fallback");
 }
 
+
+void InitializeNearestEnemy(int language = LANGUAGE_RUSSIAN, bool pirateDay = false,
+                            int playerRank = R_LetterOfMarque)
+{
+    Initialize(NAT_Spanish, playerRank);
+    g_textFormatter.m_language = language;
+    g_bTalkLikeAPirateDay = pirateDay;
+
+    for (int city = 0; city < MAJOR_CITY_COUNT; ++city) {
+        g_cityStats[city].flags = CF_None;
+        g_cityStats[city].nation = NAT_Spanish;
+        g_cityStats[city].xPosLo = 0;
+        g_cityStats[city].yPosLo = 0;
+    }
+
+    g_cityStats[0].nation = NAT_Spanish;
+    g_cityStats[0].xPosLo = 100;
+    g_cityStats[0].yPosLo = 100;
+    g_cityStats[1].nation = NAT_English;
+    g_cityStats[1].flags = CF_HasPort;
+    g_cityStats[1].xPosLo = 135;
+    g_cityStats[1].yPosLo = 100;
+    const std::string cityName("\xCC\xE0\xE4\xF0\xE8\xE4", 6); // Мадрид, CP1251 NameRecord.
+    LifecycleTest::SetRecord(g_cityNames[1], cityName, NG_MALE, 0);
+
+    s_captureNearestEnemyEvents = true;
+}
+
+void FillNearestEnemyInputs(int distances[MAJOR_CITY_COUNT],
+                            unsigned char atWarByNation[NATION_SLOTS])
+{
+    for (int city = 0; city < MAJOR_CITY_COUNT; ++city) {
+        distances[city] = 500;
+    }
+    for (int nation = 0; nation < NATION_SLOTS; ++nation) {
+        atWarByNation[nation] = 0;
+    }
+}
+
+std::string ExpectedNearestEnemyNotice(bool shortDistance, int direction = 2)
+{
+    static const char shortSource[] =
+        "As this map will show, the nearest enemy city is the @NATIONALITY city of @CITYNAME, "
+        "which lies a short distance to the @DIRECTION.\n";
+    static const char longSource[] =
+        "As this map will show, the nearest enemy city is the @NATIONALITY city of @CITYNAME, "
+        "which lies a long distance to the @DIRECTION.\n";
+    const auto name = Utf8FormatName::TryCreate(g_cityNames[1]);
+    Require(name.has_value(), "G3E-14 CITYNAME fixture must convert through validated NameRecord metadata");
+    const std::vector<Utf8FormatArgument> arguments = {
+        Utf8FormatArgument::ListIndex(NAT_English),
+        *name,
+        Utf8FormatArgument::ListIndex(static_cast<std::size_t>(direction))
+    };
+    const std::string raw = ExpectedUtf8Fragment(shortDistance ? shortSource : longSource, arguments);
+    return WrappedExpectedAtWidth(raw, 48);
+}
+
+std::string ExpectedNearestEnemyRouteLabel()
+{
+    static const char source[] = "Nearest Enemy City: @CITYNAME";
+    const auto name = Utf8FormatName::TryCreate(g_cityNames[1]);
+    Require(name.has_value(), "G3E-14 O39 CITYNAME fixture must convert through validated NameRecord metadata");
+    const std::vector<Utf8FormatArgument> arguments = {*name};
+    return ExpectedUtf8Fragment(source, arguments);
+}
+
+std::string LegacyNearestEnemyNotice(bool shortDistance)
+{
+    static const char shortSource[] =
+        "As this map will show, the nearest enemy city is the @NATIONALITY city of @CITYNAME, "
+        "which lies a short distance to the @DIRECTION.\n";
+    static const char longSource[] =
+        "As this map will show, the nearest enemy city is the @NATIONALITY city of @CITYNAME, "
+        "which lies a long distance to the @DIRECTION.\n";
+    char saved[sizeof(g_strBuffer)];
+    std::memcpy(saved, g_strBuffer, sizeof(saved));
+    g_textFormatter.SetText(shortDistance ? shortSource : longSource,
+                            NAT_English, g_cityNames[1], s_nearestEnemyDirection);
+    WordWrap(48, 0);
+    const std::string result(g_strBuffer);
+    std::memcpy(g_strBuffer, saved, sizeof(saved));
+    return result;
+}
+
+std::string LegacyNearestEnemyRouteLabel()
+{
+    static const char source[] = "Nearest Enemy City: @CITYNAME";
+    char saved[sizeof(g_strBuffer)];
+    std::memcpy(saved, g_strBuffer, sizeof(saved));
+    g_textFormatter.SetText(source, g_cityNames[1]);
+    const std::string result(g_strBuffer);
+    std::memcpy(g_strBuffer, saved, sizeof(saved));
+    return result;
+}
+
+void VerifyNearestEnemyEffects(const std::string& expectedNotice, const std::string& expectedRoute)
+{
+    Require(s_nearestEnemyBoxes.size() == 1,
+            "G3E-14 must show exactly one nearest-enemy governor notice box");
+    Require(s_nearestEnemyBoxes[0].x == g_hudWidth / 12 &&
+                s_nearestEnemyBoxes[0].y == g_hudHeight / 16 &&
+                s_nearestEnemyBoxes[0].timeout == MESSAGE_BOX_NO_TIMEOUT &&
+                s_nearestEnemyBoxes[0].text == expectedNotice,
+            "O37/O38 notice must reach the original governor box at the original geometry and timeout");
+    Require(s_animationCalls == 1 && s_lastAnimation == 1030,
+            "the nearest-enemy map animation must play exactly once");
+    Require(s_releaseSpeechCalls == 3,
+            "the nearest-enemy notice must stop all three original governor dialog sounds exactly once");
+    Require(s_nearestEnemyRoutes.size() == 1 &&
+                s_nearestEnemyRoutes[0].fromCity == 0 &&
+                s_nearestEnemyRoutes[0].toCity == 1 &&
+                s_nearestEnemyRoutes[0].label == expectedRoute,
+            "O39 must be passed as the exact unwrapped route label to the ShowCityRouteOnMap seam");
+    Require(std::string(g_strBuffer) == expectedRoute,
+            "the published O39 route label must be the final global buffer contents");
+    Require(s_nearestEnemySleepCalls == 1 &&
+                s_nearestEnemySleepMilliseconds == 500 &&
+                s_nearestEnemyFlushCalls == 1,
+            "the route overlay must retain its original wait and input flush exactly once");
+    const std::vector<std::string> expectedEvents = {
+        "map-animation", "box", "sound-release", "sound-release", "sound-release",
+        "route", "sleep", "flush"
+    };
+    Require(s_nearestEnemyEvents == expectedEvents,
+            "the map animation, notice box, sound cleanup, route label, wait and flush order changed");
+    Require(s_nearestEnemyDirectionX == 35 && s_nearestEnemyDirectionY == 0,
+            "O37/O38 direction must still come from the selected enemy city's original coordinate delta");
+}
+
+void TestNearestEnemyRussianBoundary(int distance, bool shortDistance)
+{
+    InitializeNearestEnemy();
+    int distances[MAJOR_CITY_COUNT];
+    unsigned char atWarByNation[NATION_SLOTS] = {};
+    FillNearestEnemyInputs(distances, atWarByNation);
+    distances[1] = distance;
+    atWarByNation[NAT_English] = 1;
+
+    const std::string notice = ExpectedNearestEnemyNotice(shortDistance);
+    const std::string route = ExpectedNearestEnemyRouteLabel();
+    int selectedCity = -2;
+    int selectedDistance = -2;
+    Require(GovernorTestRunNearestEnemyMap(0, distances, atWarByNation, 0,
+                                           &selectedCity, &selectedDistance),
+            "valid Russian G3E-14 candidate inside map reach must display the map notice");
+    Require(selectedCity == 1 && selectedDistance == distance,
+            "nearest-enemy selector must retain the selected enemy city and exact candidate distance");
+    VerifyNearestEnemyEffects(notice, route);
+    Require(notice.find("Мадрид") != std::string::npos &&
+                notice.find("Восток") != std::string::npos &&
+                notice.find("англий") != std::string::npos,
+            "O37/O38 must substitute the validated city name, English nationality and east direction");
+    Require(s_fallbackDiagnostics == 0,
+            "valid Russian O37/O38/O39 chains must publish without legacy fallback");
+}
+
+void TestNearestEnemyNoEnemy()
+{
+    InitializeNearestEnemy();
+    int distances[MAJOR_CITY_COUNT];
+    unsigned char atWarByNation[NATION_SLOTS] = {};
+    FillNearestEnemyInputs(distances, atWarByNation);
+    for (int city = 1; city < MAJOR_CITY_COUNT; ++city) distances[city] = 29;
+
+    int selectedCity = -2;
+    int selectedDistance = -2;
+    Require(!GovernorTestRunNearestEnemyMap(0, distances, atWarByNation, 0,
+                                            &selectedCity, &selectedDistance),
+            "no enemy at war must not enter the nearest-enemy map display");
+    Require(selectedCity == -1 && selectedDistance == ANY_DISTANCE,
+            "no enemy must preserve the original -1 / ANY_DISTANCE selection result");
+    Require(s_nearestEnemyEvents.empty() && s_nearestEnemyBoxes.empty() &&
+                s_nearestEnemyRoutes.empty() && s_animationCalls == 0 && s_releaseSpeechCalls == 0,
+            "no enemy must not play map animation, show a box, route, or stop dialog audio");
+}
+
+void TestNearestEnemyEqualDistanceTie()
+{
+    InitializeNearestEnemy();
+    int distances[MAJOR_CITY_COUNT];
+    unsigned char atWarByNation[NATION_SLOTS] = {};
+    FillNearestEnemyInputs(distances, atWarByNation);
+    distances[1] = 29;
+    distances[2] = 29;
+    atWarByNation[NAT_English] = 1;
+    atWarByNation[NAT_French] = 1;
+    g_cityStats[2].nation = NAT_French;
+    g_cityStats[2].flags = CF_HasPort;
+    g_cityStats[2].xPosLo = 100;
+    g_cityStats[2].yPosLo = 135;
+    const std::string notice = ExpectedNearestEnemyNotice(true);
+    const std::string route = ExpectedNearestEnemyRouteLabel();
+
+    int selectedCity = -2;
+    int selectedDistance = -2;
+    Require(GovernorTestRunNearestEnemyMap(0, distances, atWarByNation, 0,
+                                           &selectedCity, &selectedDistance),
+            "an eligible tied nearest enemy must display the map notice");
+    Require(selectedCity == 1 && selectedDistance == 29,
+            "equal-distance candidates must keep the first city in ascending source order");
+    VerifyNearestEnemyEffects(notice, route);
+    Require(s_nearestEnemyDirectionX == 35 && s_nearestEnemyDirectionY == 0,
+            "the tie must retain the first city's direction as well as its index");
+}
+
+void TestNearestEnemyPortFlags()
+{
+    InitializeNearestEnemy();
+    int distances[MAJOR_CITY_COUNT];
+    unsigned char atWarByNation[NATION_SLOTS] = {};
+    FillNearestEnemyInputs(distances, atWarByNation);
+    for (int city = 1; city <= 3; ++city) distances[city] = 29;
+    atWarByNation[NAT_English] = 1;
+    atWarByNation[NAT_French] = 1;
+    atWarByNation[NAT_Dutch] = 1;
+    g_cityStats[1].flags = (eCityFlags)(CF_Invisible | CF_HasPort);
+    g_cityStats[2].nation = NAT_French;
+    g_cityStats[2].flags = (eCityFlags)(CF_NoHarbour | CF_HasPort);
+    g_cityStats[3].nation = NAT_Dutch;
+    g_cityStats[3].flags = CF_None; // A city with no harbour/port must not qualify.
+
+    int selectedCity = -2;
+    int selectedDistance = -2;
+    Require(!GovernorTestRunNearestEnemyMap(0, distances, atWarByNation, 0,
+                                            &selectedCity, &selectedDistance),
+            "invisible, no-harbour and no-port cities must all be excluded");
+    Require(selectedCity == -1 && selectedDistance == ANY_DISTANCE,
+            "the audited city-visibility and harbour flags must still gate nearest-enemy selection");
+    Require(s_nearestEnemyEvents.empty() && s_nearestEnemyRoutes.empty(),
+            "filtered port candidates must not trigger route display side effects");
+}
+
+void TestNearestEnemyRankAndReachGates()
+{
+    InitializeNearestEnemy(LANGUAGE_RUSSIAN, false, R_Captain);
+    int distances[MAJOR_CITY_COUNT];
+    unsigned char atWarByNation[NATION_SLOTS] = {};
+    FillNearestEnemyInputs(distances, atWarByNation);
+    distances[1] = 29;
+    atWarByNation[NAT_English] = 1;
+    int selectedCity = -2;
+    int selectedDistance = -2;
+    Require(!GovernorTestRunNearestEnemyMap(0, distances, atWarByNation, 0,
+                                            &selectedCity, &selectedDistance) &&
+                selectedCity == 1 && selectedDistance == 29,
+            "the nearest enemy selection must still be computed, but the original rank gate must suppress display");
+    Require(s_nearestEnemyEvents.empty(),
+            "rank below Letter of Marque must not play the map animation or display text");
+
+    InitializeNearestEnemy();
+    FillNearestEnemyInputs(distances, atWarByNation);
+    distances[1] = 250;
+    atWarByNation[NAT_English] = 1;
+    selectedCity = -2;
+    selectedDistance = -2;
+    Require(!GovernorTestRunNearestEnemyMap(0, distances, atWarByNation, 0,
+                                            &selectedCity, &selectedDistance) &&
+                selectedCity == 1 && selectedDistance == 250,
+            "a selected enemy exactly at map reach must remain excluded by the strict original boundary");
+    Require(s_nearestEnemyEvents.empty(),
+            "distance == map reach must not play the animation or display a route");
+}
+
+void TestNearestEnemyLegacy(int language, bool pirateDay)
+{
+    InitializeNearestEnemy(language, pirateDay);
+    int distances[MAJOR_CITY_COUNT];
+    unsigned char atWarByNation[NATION_SLOTS] = {};
+    FillNearestEnemyInputs(distances, atWarByNation);
+    distances[1] = 30;
+    atWarByNation[NAT_English] = 1;
+    const std::string expectedNotice = LegacyNearestEnemyNotice(false);
+    const std::string expectedRoute = LegacyNearestEnemyRouteLabel();
+
+    int selectedCity = -2;
+    int selectedDistance = -2;
+    Require(GovernorTestRunNearestEnemyMap(0, distances, atWarByNation, 0,
+                                           &selectedCity, &selectedDistance),
+            "legacy G3E-14 path must retain the existing nearest-enemy map display");
+    Require(selectedCity == 1 && selectedDistance == 30,
+            "legacy path must not alter nearest-enemy selection");
+    VerifyNearestEnemyEffects(expectedNotice, expectedRoute);
+    Require(s_fallbackDiagnostics == 0,
+            "intentional non-Russian/Pirate-Day O37/O38/O39 legacy path must not report UTF-8 fallback");
+}
+
+void TestNearestEnemyNoticeFallback()
+{
+    InitializeNearestEnemy();
+    int distances[MAJOR_CITY_COUNT];
+    unsigned char atWarByNation[NATION_SLOTS] = {};
+    FillNearestEnemyInputs(distances, atWarByNation);
+    distances[1] = 29;
+    atWarByNation[NAT_English] = 1;
+    const std::string expectedNotice = LegacyNearestEnemyNotice(true);
+    const std::string expectedRoute = ExpectedNearestEnemyRouteLabel();
+
+    int selectedCity = -2;
+    int selectedDistance = -2;
+    Require(GovernorTestRunNearestEnemyMap(0, distances, atWarByNation, 1,
+                                           &selectedCity, &selectedDistance),
+            "O37/O38 format failure must not suppress the map route");
+    Require(selectedCity == 1 && selectedDistance == 29,
+            "notice formatting fallback must not change nearest-enemy selection");
+    VerifyNearestEnemyEffects(expectedNotice, expectedRoute);
+    Require(s_fallbackDiagnostics == 1,
+            "notice failure must replay only its complete SetText/WordWrap chain exactly once");
+}
+
+void TestNearestEnemyRouteLabelFallback()
+{
+    InitializeNearestEnemy();
+    int distances[MAJOR_CITY_COUNT];
+    unsigned char atWarByNation[NATION_SLOTS] = {};
+    FillNearestEnemyInputs(distances, atWarByNation);
+    distances[1] = 30;
+    atWarByNation[NAT_English] = 1;
+    const std::string expectedNotice = ExpectedNearestEnemyNotice(false);
+    const std::string expectedRoute = LegacyNearestEnemyRouteLabel();
+
+    int selectedCity = -2;
+    int selectedDistance = -2;
+    Require(GovernorTestRunNearestEnemyMap(0, distances, atWarByNation, 2,
+                                           &selectedCity, &selectedDistance),
+            "O39 format failure must still pass a complete legacy route label to the map");
+    Require(selectedCity == 1 && selectedDistance == 30,
+            "route-label fallback must not alter nearest-enemy selection");
+    VerifyNearestEnemyEffects(expectedNotice, expectedRoute);
+    Require(s_fallbackDiagnostics == 1,
+            "O39 failure must replay only its own single SetText operation");
+}
+
+
 } // namespace
 
 int GovernorPackage3ECaptureFianceBox(int x, int y, unsigned int timeoutMs, const char* text)
@@ -1464,6 +1826,32 @@ int GovernorPackage3ECaptureSuitorBox(int x, int y, unsigned int timeoutMs, cons
     if (s_captureFianceEvents) s_fianceEvents.emplace_back("box");
     s_fianceBoxes.push_back({x, y, timeoutMs, text != nullptr ? text : ""});
     return choice;
+}
+
+int GovernorPackage3ECaptureNearestEnemyBox(int x, int y, unsigned int timeoutMs, const char* text)
+{
+    s_nearestEnemyBoxes.push_back({x, y, timeoutMs, text != nullptr ? text : ""});
+    s_nearestEnemyEvents.emplace_back("box");
+    return 0;
+}
+
+void GovernorPackage3ECaptureCityRoute(const char* label, int fromCity, int toCity)
+{
+    s_nearestEnemyRoutes.push_back({label != nullptr ? label : "", fromCity, toCity});
+    s_nearestEnemyEvents.emplace_back("route");
+}
+
+void GovernorPackage3ERecordNearestEnemySleep(int milliseconds)
+{
+    ++s_nearestEnemySleepCalls;
+    s_nearestEnemySleepMilliseconds = milliseconds;
+    s_nearestEnemyEvents.emplace_back("sleep");
+}
+
+void GovernorPackage3ERecordNearestEnemyFlushInput()
+{
+    ++s_nearestEnemyFlushCalls;
+    s_nearestEnemyEvents.emplace_back("flush");
 }
 
 void OutputRemarkStringF(const char*, ...)
@@ -1482,6 +1870,9 @@ void PlayTownSceneAnimation(int animation)
 {
     ++s_animationCalls;
     s_lastAnimation = animation;
+    if (s_captureNearestEnemyEvents && animation == 1030) {
+        s_nearestEnemyEvents.emplace_back("map-animation");
+    }
     if (s_captureFianceEvents) {
         s_fianceEvents.emplace_back(std::string("animation:") + std::to_string(animation));
     }
@@ -1507,6 +1898,7 @@ void ReleaseSound2D(Sound2D** handle)
 {
     ++s_releaseSpeechCalls;
     if (s_captureFianceEvents) s_fianceEvents.emplace_back("release");
+    if (s_captureNearestEnemyEvents) s_nearestEnemyEvents.emplace_back("sound-release");
     if (s_captureJewelryEvents) s_jewelryEvents.push_back("release");
     if (handle != nullptr) {
         *handle = nullptr;
@@ -1635,6 +2027,13 @@ void GovernorPackage3ERecordQueuedSound(int script, int volume, int pan, int pit
     s_lastSoundVariant = variant;
 }
 
+int GetDirectionFromVector(int x, int y)
+{
+    s_nearestEnemyDirectionX = x;
+    s_nearestEnemyDirectionY = y;
+    return s_nearestEnemyDirection;
+}
+
 int main(int argc, char** argv)
 {
     try {
@@ -1724,6 +2123,26 @@ int main(int argc, char** argv)
             TestC11AtomicFallback(1);
         } else if (scenario == "c11_last_fragment_fallback") {
             TestC11AtomicFallback(2);
+        } else if (scenario == "g3e14_russian_short_29") {
+            TestNearestEnemyRussianBoundary(29, true);
+        } else if (scenario == "g3e14_russian_long_30") {
+            TestNearestEnemyRussianBoundary(30, false);
+        } else if (scenario == "g3e14_no_enemy") {
+            TestNearestEnemyNoEnemy();
+        } else if (scenario == "g3e14_equal_distance_tie") {
+            TestNearestEnemyEqualDistanceTie();
+        } else if (scenario == "g3e14_port_flags") {
+            TestNearestEnemyPortFlags();
+        } else if (scenario == "g3e14_rank_map_reach_gates") {
+            TestNearestEnemyRankAndReachGates();
+        } else if (scenario == "g3e14_non_russian_legacy") {
+            TestNearestEnemyLegacy(LANGUAGE_ENGLISH_US, false);
+        } else if (scenario == "g3e14_pirate_day_legacy") {
+            TestNearestEnemyLegacy(LANGUAGE_RUSSIAN, true);
+        } else if (scenario == "g3e14_notice_fallback") {
+            TestNearestEnemyNoticeFallback();
+        } else if (scenario == "g3e14_route_label_fallback") {
+            TestNearestEnemyRouteLabelFallback();
         } else {
             throw std::runtime_error("unknown Governor formatter scenario: " + scenario);
         }
