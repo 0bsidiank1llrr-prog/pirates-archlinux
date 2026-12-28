@@ -78,4 +78,34 @@ for name, literal in (
     require(name in visit, f"VisitMerchant no longer selects {name}")
     require(literal in CHALLENGE, f"the original source literal for {name} changed")
 
+
+generic_helper = TOWN_MENU[TOWN_MENU.index("static bool PublishMerchantNationalityRefusal("):
+                            TOWN_MENU.index("#ifndef PIRATES_TOWNMENU_VISIT_TESTING",
+                                            TOWN_MENU.index("static bool PublishMerchantNationalityRefusal("))]
+require("g_textFormatter.m_language == LANGUAGE_RUSSIAN" in generic_helper,
+        "generic NATIONALITY UTF-8 formatting must remain Russian-only")
+require("!g_bTalkLikeAPirateDay" in generic_helper,
+        "generic NATIONALITY must retain Pirate-Day legacy formatting")
+require("TryFormatUtf8TokensToBuffer(" in generic_helper and
+        "Utf8FormatArgument::ListIndex(static_cast<size_t>(allegiance))" in generic_helper,
+        "generic NATIONALITY must use the typed LIST_INDEX UTF-8 token API")
+require("FormatUtf8Literal" not in generic_helper,
+        "the tokenized generic refusal must not use the literal-only formatter")
+require("g_textFormatter.SetText(s_merchantGenericNationalityRefusal, allegiance);" in generic_helper,
+        "generic UTF-8 failure must replay the original SetText with the same allegiance")
+require(TOWN_MENU.count("PublishMerchantNationalityRefusal((int)g_player.allegiance, sizeof(g_strBuffer));") == 2,
+        "both original generic NATIONALITY call sites must use the shared typed helper")
+require(visit.index("if (refusal != NULL)") < visit.index("PublishMerchantRefusalText(refusal, sizeof(g_strBuffer));") <
+        visit.index("} else {") < visit.index("PublishMerchantNationalityRefusal((int)g_player.allegiance"),
+        "selected-refusal failure must stay in its selected branch; generic fallback is only the refusal == NULL branch")
+require("PublishMerchantNationalityRefusal((int)g_player.allegiance, sizeof(g_strBuffer));" in visit,
+        "Modern generic fallback must use the typed helper")
+legacy_start = visit.index("#else", visit.index("if (refusal != NULL)"))
+require("PublishMerchantNationalityRefusal((int)g_player.allegiance, sizeof(g_strBuffer));" in visit[legacy_start:],
+        "non-Modern generic fallback must use the helper's legacy-only implementation")
+for scenario in ("merchant_nationality_russian", "merchant_nationality_utf8_failure",
+                 "merchant_nationality_non_russian", "merchant_nationality_pirate_day"):
+    require(scenario in HARNESS, f"missing generic NATIONALITY production-helper test: {scenario}")
+
+
 print("VisitMerchant refusal source contract passed")
