@@ -56,13 +56,14 @@ Fallback не должен повторно запускать игровые д
 При отказе UTF-8 форматирования или публикации helper выполняет исходный `SetText(source, allegiance)` целиком. Для non-Russian, Pirate Day и non-Modern сборки выполняется тот же legacy SetText. Generic helper вызывается только из исходной ветки `refusal == NULL`; шесть выбранных refusal остаются в отдельном `PublishMerchantRefusalText`, и их отказ UTF-8 не может переключить текст на NATIONALITY.
 
 Production-linked helper scenarios:
-- Russian typed NATIONALITY substitution с русским значением списка, выбранным по allegiance игрока; fixture задаёт испанскую нацию города и английскую allegiance игрока, чтобы различие было проверяемым;
+- Russian typed NATIONALITY substitution с русским значением списка, выбранным по allegiance игрока; fixture задаёт английскую allegiance игрока и проверяет подстановку соответствующего значения списка;
 - принудительный отказ UTF-8 с точным legacy replay и тем же индексом allegiance;
 - non-Russian legacy output;
 - Russian + Pirate Day legacy output с сохранением OnTextFormatted;
 - существующие сценарии шести selected refusal, включая fallback на тот же выбранный literal.
 
 **Граница доказательств:** конфигурация `PIRATES_TOWNMENU_VISIT_TESTING` исключает целиком интерактивную функцию `VisitMerchant`. Тесты вызывают production formatter helper через узкую тестовую обёртку; они не исполняют полную сцену, не доказывают фактический runtime выбор ветки в интерактивном VisitMerchant и не измеряют окно/scene callbacks. Геометрия, испанское условие, два call sites, порядок сцены и изоляция selected refusal от generic fallback проверяются source-contract assertion. Полный runtime scene test не заявляется.
+
 ## 4. TownMenu::DivideLoot — 20 операций и игровые переходы
 
 ### 4.1 Расчёт долей
