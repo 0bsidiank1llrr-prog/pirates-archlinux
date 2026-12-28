@@ -1519,31 +1519,54 @@ void GovernorPackage3ERecordFencingStopMansionSounds(bool stopMusic)
 {
     ++s_fencingStopMansionCalls;
     s_fencingStopMansionArgument = stopMusic;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("stop-mansion");
 }
 
 void GovernorPackage3ERecordFencingPopCamera()
 {
     ++s_fencingPopCameraCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("pop-camera");
 }
 
 void GovernorPackage3ERecordFencingRestoreTownCamera()
 {
     ++s_fencingRestoreCameraCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("restore-camera");
 }
 
 void GovernorPackage3ERecordFencingStartGovernorSounds()
 {
     ++s_fencingStartGovernorSoundsCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("start-sounds");
 }
 
 void GovernorPackage3ERecordFencingMusic()
 {
     ++s_fencingMusicCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("music");
 }
 
 void GovernorPackage3ERecordSuitorPushTownScreenState()
 {
     ++s_suitorPushScreenCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("push-screen");
+}
+
+void GovernorPackage3ERecordSuitorPopScreenState()
+{
+    ++s_suitorPopScreenCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("pop-screen");
+}
+
+void GovernorPackage3ERecordSuitorLandscapeStreaming()
+{
+    ++s_suitorStreamingResetCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("landscape-stream");
+}
+
+void GovernorPackage3ESetSuitorDuelResult(int result)
+{
+    s_suitorDuelResult = result;
 }
 
 DuelOutcome* Duel(int stage, DuelOutcome* pOutcome, int playerCrew, int playerLevel, int opponentCrew,
@@ -1559,11 +1582,12 @@ DuelOutcome* Duel(int stage, DuelOutcome* pOutcome, int playerCrew, int playerLe
     (void)tavernInterface;
     (void)options;
     ++s_fencingDuelCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("duel");
     s_fencingFlagsAtDuel = g_gameFlags;
     s_fencingTextAtDuel = g_strBuffer;
     s_fencingDuelStage = stage;
     s_fencingDuelNation = nation;
-    pOutcome->wonLost = DO_Won;
+    pOutcome->wonLost = static_cast<decltype(pOutcome->wonLost)>(s_suitorDuelResult);
     return pOutcome;
 }
 
