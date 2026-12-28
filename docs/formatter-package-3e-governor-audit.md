@@ -640,3 +640,14 @@ All three chains are registered in the single `formatter_package_3e_governor_che
 - C11/O70–O71: lost-duel response (2 operations).
 
 These seven operations remain part of the 55-operation Governor remainder and must not be counted as migrated. The other 48 remaining operations also remain legacy. Preserve the audit's B14 buffer/side-effect constraints. No interactive game runtime or visual parity is claimed.
+
+## C10/C11 implementation record — validation pending
+
+**Scope:** C10/O64–O68 and C11/O70–O71 only. The implementation is prepared in the current task branch; the seven operations remain excluded from migrated totals until all production-linked CTest scenarios and required Linux/Arch CI pass.
+
+- **C10/O64–O68:** typed RANK (ListIndex) and validated PCNAME (NameRecord) in O64; O65–O68 remain four individual literal appends. The five-operation chain uses WordWrap(56, 0), publishes before the original duel animation and choice box, and falls back by replaying the complete five legacy formatter operations exactly once. Original fight/refusal choice behavior and accepted duel transition remain outside formatter replay.
+- **C11/O70–O71:** typed RANK and validated PCNAME in O70, with the younger-sister/farewell sentence as a separate append. The two-operation chain uses WordWrap(48, 0), publishes before the daughter animation/box, and falls back through both original legacy calls. Duel logging, camera/screen restore, Governor audio/music, romance/score reset and farewell transition remain outside formatter replay.
+- **Production-linked scenarios:** C10 Russian fight/refusal, non-Russian legacy, Pirate-Day legacy, and first/middle/final fragment fallback; C11 actual lost-duel path, non-Russian legacy, Pirate-Day legacy, and first/final fragment fallback. These run through the production `RunGovernorSuitorDuel` state machine in the existing `formatter_package_3e_governor_check` target. Source contract checks are supplementary.
+- **Exclusions:** O69 remains a legacy formatter call. O72–O74, C09, neighboring dialogue chains, Russian refusal translations, catalogue/resource/save changes, and interactive visual verification remain out of scope.
+
+**Validation gate:** pending. The current baseline after PR #156/#160 is 270/325 overall and 28/83 Governor operations; C10/C11 must not be added to the migrated totals until the complete PR-head CI passes. No interactive in-game visual sign-off is claimed.
