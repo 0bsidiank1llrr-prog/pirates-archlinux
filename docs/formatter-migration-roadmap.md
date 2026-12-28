@@ -82,7 +82,7 @@ Detailed TownGossip audit: [formatter-package-3c-towngossip-audit.md](formatter-
 - Inventory: 83 operations; immutable read-only audit baseline `e5c2cc66c9fa67a8c6df719efb137b207a1d45a5`.
 - PR #156 migrated C02/O07–O18 (12), C08/O53–O58 (6), and C09/O60–O62 (3), completing the earlier C05/O29–O31 (3), C06/O32–O33 (2), and C07/O42–O43 (2): **28/83 migrated, 55 remaining**.
 - PR #156's merge commit is `ef193d43b0308e8baaab542df0ec6d007a8ceba5`; CI #958 passed all jobs, including 186/186 native CTest and the Arch package build.
-- The remaining 55 operations all belong to Governor Package 3E. C10/O64–O68 (suitor duel invitation and choices) and C11/O70–O71 (lost-duel response) are the next bounded implementation candidate, not completed work.
+- The remaining 55 operations all belong to Governor Package 3E. C10/O64–O68 (suitor duel invitation and choices) and C11/O70–O71 (lost-duel response) are now implemented in a bounded task branch with production-linked scenarios; they remain excluded from the migrated count until the final PR-head Linux/Arch CI passes.
 - Preserve B14's conditional overwrite/unconditional consumer behavior and buffer carry-forward. Side-effecting helper ownership remains outside formatter fallback/replay. Do not infer interactive game or visual parity from the production-linked tests.
 
 ### Stage 3F — Exceptional dialogues (complete: 33/33 operations migrated)
