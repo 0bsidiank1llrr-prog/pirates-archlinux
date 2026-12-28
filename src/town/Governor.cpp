@@ -1615,7 +1615,7 @@ bool GovernorTestRunNearestEnemyMap(int cityIndex, const int* distances,
     int enemyCity = -1;
     int enemyDistance = ANY_DISTANCE;
     SelectGovernorNearestEnemy(
-        cityIndex, stats.nation, enemyCity, enemyDistance,
+        cityIndex, static_cast<eNation>(stats.nation), enemyCity, enemyDistance,
         [distances](int, int other) { return distances[other]; },
         [atWarByNation](eNation, eNation other) {
             return atWarByNation[static_cast<int>(other)] ? WP_War : WP_Neutral;
@@ -1741,7 +1741,7 @@ void SpeakToLeader(int cityIndex)
 
     // The nearest enemy port among the major cities. The shared helper retains the original scan verbatim.
     SelectGovernorNearestEnemy(
-        cityIndex, stats.nation, enemyCity, enemyDistance,
+        cityIndex, static_cast<eNation>(stats.nation), enemyCity, enemyDistance,
         [](int fromCity, int toCity) { return GetRoughDistanceBetweenCities(fromCity, toCity); },
         [](eNation nation, eNation other) { return RelationOf(nation, other); });
 
