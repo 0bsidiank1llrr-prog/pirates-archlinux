@@ -165,3 +165,12 @@ For each approved coherent migration group:
 ## 8. Current integration evidence — 2026-12-28
 
 All six individual PR workflows passed before merge. The post-merge workflow [#52245308801](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/52245308801), attempt 2 on code head `53d5bc68fcda1315fe76ee6397f0d6e02f8fd8b1`, completed successfully: Python/tool tests, localization tests, Russian-catalogue validation, Linux/Arch production build, and native CTest **199/199** all passed. The Arch package-build step was intentionally skipped because this run was triggered by `push` to `main`; `.github/workflows/ci.yml` runs that packaging step only for `pull_request` or `workflow_dispatch`. This is a successful integrated build/test run, but it does not claim a package artifact was produced.
+
+
+## 9. Pending branch — Governor G3E-14 nearest-enemy messages O37/O38/O39
+
+The focused branch `feat/governor-nearest-enemy-utf8` is based on the upstream tree after PR #167 (`cb563b2c593667aa80db4e2a948ce153990b9ac3`). It migrates only three operations in `SpeakToLeader`: O37/O38 short/long nearest-enemy notices and O39's separate map-route label.
+
+The implementation retains the production city scan and all filters, rank/map-reach gates, 29/30 threshold, first-match tie handling, direction lookup, message-box and route display ordering. O37/O38 use typed NATIONALITY/CITYNAME/DIRECTION arguments with an atomic notice fallback; O39 uses a separate validated NameRecord chain and independent fallback. Non-Russian, Pirate-Day and Matching paths remain legacy. The production-linked G3E-14 matrix is registered in the existing Governor target.
+
+**Pending validation:** the merged-main ledger remains 277/325 (85.2%), Governor 35/83 with 48 remaining. The expected count after a fully green PR workflow is 280/325 (86.2%), Governor 38/83 with 45 remaining. No migrated-count update is made until the final PR head passes Linux/Arch build, native CTest, Python/localization/catalogue checks and package build. No visual parity is claimed.

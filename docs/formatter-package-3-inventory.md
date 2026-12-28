@@ -968,3 +968,18 @@ PR #164's initial Python run exposed one TOP10 fixture mismatch. The fixture was
 The final code tree for this addendum is `53d5bc68fcda1315fe76ee6397f0d6e02f8fd8b1`. The post-merge integrated workflow [#52245308801](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/52245308801), attempt 2, completed with conclusion `success`: Python/tool tests, localization tests, Russian-catalogue validation, Linux/Arch build and native CTest **199/199** passed. The Arch package-build step was skipped by its explicit workflow condition because the event was `push` to `main`; it runs for pull requests and manual dispatches. No package artifact is claimed from this push run.
 
 The original 325-operation census remains the Package 3 denominator. The additional 102 operations are real migrations but are not retroactively counted as Package 3 work. Production-linked tests and CI do not establish complete interactive gameplay or visual parity; the Tavern 37-category matrix and in-game visual sign-off remain partial.
+
+
+## 17. Pending Governor G3E-14 nearest-enemy migration — O37/O38/O39
+
+**Working branch:** `feat/governor-nearest-enemy-utf8`.  
+**Base:** upstream `main` after PR #167, `cb563b2c593667aa80db4e2a948ce153990b9ac3`.  
+**Scope:** exactly three standalone formatter operations in `src/town/Governor.cpp`.
+
+O37/O38 are the alternative short/long distance notices and retain the argument order NATIONALITY, CITYNAME, DIRECTION. CITYNAME is converted from the existing NameRecord through `TownUtf8Chain::Argument::Name`; legacy bytes are not treated as UTF-8. O39 remains a separate unwrapped route label and is the exact buffer passed to `ShowCityRouteOnMap`.
+
+The original nearest-enemy selection scan is exercised through the same production helper used by `SpeakToLeader`. Its scan bounds/order, excluded flags, strict distance comparison, relation/port filters, tie behavior, rank gate and strict map-reach gate are not changed. The display path preserves map animation, O37/O38 wrap and box, sound cleanup, O39 publication, route call, wait and input flush. O37/O38 and O39 fail/replay independently; no route or gameplay side effect is inside formatter fallback callbacks.
+
+The existing `formatter_package_3e_governor_check` target now has eleven G3E-14 runtime cases plus a source contract, including distance 29/30, no enemy, tie, port flags, gates, Russian output, non-Russian/Pirate-Day legacy, exact route label, and separate notice/route fallback. The source contract and production-linked tests are supplementary to final Linux/Arch CI; they do not prove interactive visual parity.
+
+**Validation pending:** merged upstream main remains at 277/325 (85.2%), Governor 35/83 with 48 remaining. Expected validated branch count after green CI: 280/325 (86.2%), Governor 38/83 with 45 remaining. This pending branch is not included in the current migrated total.

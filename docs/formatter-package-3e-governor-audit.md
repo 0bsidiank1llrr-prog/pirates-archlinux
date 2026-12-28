@@ -651,3 +651,19 @@ At the PR #156 snapshot, these seven operations were part of the 55-operation Go
 - **Exclusions:** O69 remains a legacy formatter call. O72–O74, C09, neighboring dialogue chains, Russian refusal translations, catalogue/resource/save changes, and interactive visual verification remain out of scope.
 
 **Validation:** passed in [PR workflow run #52238489718](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/52238489718) on code head `9ef8f35ddbbf0b3f20967dbc7fdf0d8959592f36`. The Python job passed tool tests, localization tests and Russian catalogue validation. The Linux/Arch job passed the production build, native CTest **199/199**, and Arch package build. The Governor Package 3E group reports 54 passing CTest cases, including all C10/C11 runtime and source-contract scenarios. The validated PR branch ledger is **277/325 overall (85.2%)**, with **35/83 Governor operations migrated and 48 remaining**; the last merged mainline ledger remains 270/325 until PR #162 is merged. No interactive in-game visual sign-off is claimed.
+
+## G3E-14 implementation record — Governor nearest-enemy O37/O38/O39 (validation pending)
+
+**Branch:** `feat/governor-nearest-enemy-utf8`.  
+**Base:** upstream `main` after PR #167, `cb563b2c593667aa80db4e2a948ce153990b9ac3`.  
+**Scope:** O37 short-distance notice, O38 long-distance notice, and O39 route label only.
+
+- The original nearest-enemy scan is factored into `SelectGovernorNearestEnemy` and called by production `SpeakToLeader`. The loop order, `ANY_DISTANCE` / `-1` initialization, invisibility/no-harbour filter, distance-before-war-before-`CF_HasPort` predicate order, strict closer-than comparison, and first-city tie behavior are retained. The test seam calls this same production selector with fixture distance/relation providers.
+- O37/O38 use typed arguments in the exact order `NATIONALITY` list index, validated `CITYNAME` `NameRecord`, `DIRECTION` list index. The Russian Modern chain includes `WordWrap(48, 0)` before publish; a failure replays only the complete original `SetText` + `WordWrap` chain.
+- O39 is a second, independent `SetTokens` / `Publish` operation using only the validated `CITYNAME` record. It is not wrapped and remains the title passed to `ShowCityRouteOnMap`, after the notice box and sound cleanup. Failure of O39 replays only its original single route-label `SetText`; it cannot replay the notice, animation, route, wait, or flush.
+- The production map display retains the original map animation, notice box geometry/timeout, dialog-sound cleanup, route-label publication, `ShowCityRouteOnMap`, 500 ms wait and input flush. O40/O41 and blockade/trader actions remain outside scope.
+- Non-Russian, Pirate-Day and Matching configurations retain the legacy formatter path.
+
+**Production-linked G3E-14 matrix added to `formatter_package_3e_governor_check`:** Russian distance 29/30; no enemy; equal-distance tie; invisible/no-harbour/no-port flags; rank and map-reach gates; exact O39 route-label capture; non-Russian legacy; Pirate-Day legacy; independent O37/O38 short and long failure fallback; independent O39 fallback. A supplementary Python source contract verifies argument/selection/action order.
+
+**Validation gate:** pending. The merged upstream Package 3 ledger remains **277/325 (85.2%)**, Governor **35/83 migrated / 48 remaining**. If the full PR-head Linux/Arch CI passes, this bounded three-operation scope will bring the branch to **280/325 (86.2%)**, Governor **38/83 / 45 remaining**. Do not count the operations before validation. No interactive in-game visual sign-off is claimed.
