@@ -3,6 +3,11 @@
 
 #include <NiKFMTool.h>
 #include <string.h>
+#ifdef PIRATES_MODERN
+#include <initializer_list>
+#include <string>
+#include <vector>
+#endif
 
 #include "audio/AudioControl.h"
 #include "audio/AudioManager.h"
@@ -418,6 +423,278 @@ static void SetDivisionMorale()
 }
 #endif
 
+#ifdef PIRATES_MODERN
+// Each source fragment is formatted independently, matching the legacy SetText / AppendText
+// lookup boundary. The complete logical message is staged before it is published.
+#ifdef PIRATES_TOWNMENU_VISIT_TESTING
+static bool s_forceDivideLootUtf8Failure = false;
+#endif
+
+static bool AppendDivideLootUtf8Fragment(
+    std::string& staged, bool append, const char* source,
+    std::initializer_list<Utf8FormatArgument> arguments)
+{
+    Utf8Text fragment;
+    const std::vector<Utf8FormatArgument> values(arguments);
+    if (!g_textFormatter.FormatUtf8(source, values, &fragment)) {
+        return false;
+    }
+    const std::string_view bytes = fragment.Bytes();
+    if (append) {
+        staged.append(bytes.data(), bytes.size());
+    } else {
+        staged.assign(bytes.data(), bytes.size());
+    }
+    return true;
+}
+
+static bool PublishDivideLootUtf8(const std::string& staged)
+{
+    if (g_textFormatter.m_output != g_strBuffer ||
+        g_textFormatter.m_outputSize < static_cast<int>(sizeof(g_strBuffer))) {
+        return false;
+    }
+    Utf8Text complete;
+    return Utf8Text::TryCreate(staged, complete) &&
+           CopyUtf8TextToBuffer(complete, g_strBuffer, sizeof(g_strBuffer));
+}
+
+static bool CanUseDivideLootUtf8()
+{
+#ifdef PIRATES_TOWNMENU_VISIT_TESTING
+    if (s_forceDivideLootUtf8Failure) {
+        return false;
+    }
+#endif
+    return g_textFormatter.m_language == LANGUAGE_RUSSIAN && !g_bTalkLikeAPirateDay;
+}
+#endif
+
+static const char* DivideLootShareText(int shareStep)
+{
+    switch (shareStep) {
+    case 0:
+        return "Each man angrily takes a paltry @NUM \x01 as his share. ";
+    case 1:
+        return "Each man grudgingly takes a modest @NUM \x01 as his share. ";
+    case 2:
+        return "Each man willingly takes @NUM \x01 as his share. ";
+    case 3:
+        return "Each man gladly takes a pile of @NUM \x01 as his share. ";
+    default:
+        return "Each man eagerly takes a small fortune of @NUM \x01 as his share. ";
+    }
+}
+
+static bool PublishDivideLootOffer(const char* shareText, int crewShare, int difficulty, int playerShare)
+{
+#ifdef PIRATES_MODERN
+    if (CanUseDivideLootUtf8()) {
+        const auto flagshipName = Utf8FormatName::TryCreate(g_playerShipNames[0]);
+        if (flagshipName) {
+            std::string staged;
+            const bool formatted =
+                AppendDivideLootUtf8Fragment(
+                    staged, false,
+                    "With great anticipation, the loot is divided among the crew. ", {}) &&
+                AppendDivideLootUtf8Fragment(staged, true, shareText,
+                    {Utf8FormatArgument::Number(crewShare)}) &&
+                AppendDivideLootUtf8Fragment(staged, true,
+                    "You'll be able to keep your flagship @SHIPNAME. ", {*flagshipName}) &&
+                AppendDivideLootUtf8Fragment(staged, true,
+                    "As @DIFFICULTY captain, your @SHARE percent share of the loot comes to @NUM \x01.\n",
+                    {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty)),
+                     Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty)),
+                     Utf8FormatArgument::Number(playerShare)}) &&
+                AppendDivideLootUtf8Fragment(staged, true,
+                    " OK, sounds good.\n Never mind, we'll divide later.\n", {});
+            if (formatted && PublishDivideLootUtf8(staged)) {
+                return true;
+            }
+        }
+    }
+#endif
+    g_textFormatter.SetText("With great anticipation, the loot is divided among the crew. ");
+    g_textFormatter.AppendText(shareText, crewShare);
+    g_textFormatter.AppendText("You'll be able to keep your flagship @SHIPNAME. ", g_playerShipNames[0]);
+    g_textFormatter.AppendText("As @DIFFICULTY captain, your @SHARE percent share of the loot comes to @NUM \x01.\n",
+                                difficulty, difficulty, playerShare);
+    g_textFormatter.AppendText(" OK, sounds good.\n Never mind, we'll divide later.\n");
+    return false;
+}
+
+enum eDivideLootChoiceText {
+    DLCT_ADVANCE,
+    DLCT_REVERT,
+    DLCT_TWO_CHOICES,
+};
+
+static bool PublishDivideLootCareer(
+    int age, int difficulty, int elapsedYears, eDivideLootChoiceText choiceText, bool retired)
+{
+#ifdef PIRATES_MODERN
+    if (CanUseDivideLootUtf8()) {
+        std::string staged;
+        const char* healthText = age <= s_plunderHealthyAgeLevel
+            ? "Your health is @HEALTH and as the months pass you quickly become bored with life on land. "
+            : "Though your health is @HEALTH, still as the months pass you quickly become bored with life on land. ";
+        bool formatted =
+            AppendDivideLootUtf8Fragment(staged, false, healthText,
+                {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(age))}) &&
+            AppendDivideLootUtf8Fragment(staged, true,
+                "And so your flagship is refit and a bold crew assembled as you prepare to set sail for further adventures!\n",
+                {});
+        if (formatted && choiceText == DLCT_ADVANCE) {
+            formatted =
+                AppendDivideLootUtf8Fragment(staged, true, " Continue as @DIFFICULTY captain.\n",
+                    {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty))}) &&
+                AppendDivideLootUtf8Fragment(staged, true, " Advance to @DIFFICULTY captain.\n",
+                    {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty + 1))}) &&
+                AppendDivideLootUtf8Fragment(staged, true, " Retire from pirating.\n", {});
+        } else if (formatted && choiceText == DLCT_REVERT) {
+            formatted =
+                AppendDivideLootUtf8Fragment(staged, true, " Continue as @DIFFICULTY captain.\n",
+                    {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty))}) &&
+                AppendDivideLootUtf8Fragment(staged, true, " Revert to @DIFFICULTY captain.\n",
+                    {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty - 1))}) &&
+                AppendDivideLootUtf8Fragment(staged, true, " Retire from pirating.\n", {});
+        } else if (formatted) {
+            formatted =
+                AppendDivideLootUtf8Fragment(staged, true, " Continue as @DIFFICULTY captain.\n",
+                    {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty))}) &&
+                AppendDivideLootUtf8Fragment(staged, true, " Retire from pirating.\n", {});
+        }
+        if (formatted && retired) {
+            // The original performs the preceding fragment lookups, then replaces the visible
+            // message with this retirement text. Preserve both operations and their order.
+            formatted =
+                AppendDivideLootUtf8Fragment(staged, false,
+                    "Time and the ravages of the sea have taken their toll on your health. ", {}) &&
+                AppendDivideLootUtf8Fragment(staged, true,
+                    "After @NUM years of action and adventure, it is finally time to retire.\n",
+                    {Utf8FormatArgument::Number(elapsedYears)});
+        }
+        if (formatted && PublishDivideLootUtf8(staged)) {
+            return true;
+        }
+    }
+#endif
+    if (age <= s_plunderHealthyAgeLevel) {
+        g_textFormatter.SetText("Your health is @HEALTH and as the months pass you quickly become bored with life on "
+                                "land. ", age);
+    } else {
+        g_textFormatter.SetText("Though your health is @HEALTH, still as the months pass you quickly become bored with "
+                                "life on land. ", age);
+    }
+    g_textFormatter.AppendText("And so your flagship is refit and a bold crew assembled as you prepare to set sail for "
+                               "further adventures!\n");
+    if (choiceText == DLCT_ADVANCE) {
+        g_textFormatter.AppendText(" Continue as @DIFFICULTY captain.\n", difficulty);
+        g_textFormatter.AppendText(" Advance to @DIFFICULTY captain.\n", difficulty + 1);
+        g_textFormatter.AppendText(" Retire from pirating.\n");
+    } else if (choiceText == DLCT_REVERT) {
+        g_textFormatter.AppendText(" Continue as @DIFFICULTY captain.\n", difficulty);
+        g_textFormatter.AppendText(" Revert to @DIFFICULTY captain.\n", difficulty - 1);
+        g_textFormatter.AppendText(" Retire from pirating.\n");
+    } else {
+        g_textFormatter.AppendText(" Continue as @DIFFICULTY captain.\n", difficulty);
+        g_textFormatter.AppendText(" Retire from pirating.\n");
+    }
+    if (retired) {
+        g_textFormatter.SetText("Time and the ravages of the sea have taken their toll on your health. ");
+        g_textFormatter.AppendText("After @NUM years of action and adventure, it is finally time to retire.\n",
+                                    elapsedYears);
+    }
+    return false;
+}
+
+static bool PublishDivideLootRetirementConfirmation()
+{
+#ifdef PIRATES_MODERN
+    if (CanUseDivideLootUtf8()) {
+        std::string staged;
+        if (AppendDivideLootUtf8Fragment(staged, false,
+                "Are you sure you want to retire and end your career?\n No, adventure awaits.\n Yes, it is time.\n", {}) &&
+            PublishDivideLootUtf8(staged)) {
+            return true;
+        }
+    }
+#endif
+    g_textFormatter.SetText("Are you sure you want to retire and end your career?\n No, adventure awaits.\n Yes, it is "
+                            "time.\n");
+    return false;
+}
+
+static bool PublishDivideLootMonth(int month, int year)
+{
+#ifdef PIRATES_MODERN
+    if (CanUseDivideLootUtf8()) {
+        std::string staged;
+        if (AppendDivideLootUtf8Fragment(staged, false, "@MONTH @NUM\n",
+                {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(month)),
+                 Utf8FormatArgument::Number(year)}) &&
+            PublishDivideLootUtf8(staged)) {
+            return true;
+        }
+    }
+#endif
+    g_textFormatter.SetText("@MONTH @NUM\n", month, year);
+    return false;
+}
+
+#ifdef PIRATES_TOWNMENU_VISIT_TESTING
+bool TownMenuTestPublishDivideLootOffer(int shareStep, int crewShare, int difficulty, int playerShare,
+                                        bool forceUtf8Failure)
+{
+#ifdef PIRATES_MODERN
+    s_forceDivideLootUtf8Failure = forceUtf8Failure;
+#endif
+    const bool published = PublishDivideLootOffer(DivideLootShareText(shareStep), crewShare, difficulty, playerShare);
+#ifdef PIRATES_MODERN
+    s_forceDivideLootUtf8Failure = false;
+#endif
+    return published;
+}
+
+bool TownMenuTestPublishDivideLootCareer(int age, int difficulty, int elapsedYears, int choiceText,
+                                         bool retired, bool forceUtf8Failure)
+{
+#ifdef PIRATES_MODERN
+    s_forceDivideLootUtf8Failure = forceUtf8Failure;
+#endif
+    const bool published = PublishDivideLootCareer(age, difficulty, elapsedYears,
+        static_cast<eDivideLootChoiceText>(choiceText), retired);
+#ifdef PIRATES_MODERN
+    s_forceDivideLootUtf8Failure = false;
+#endif
+    return published;
+}
+
+bool TownMenuTestPublishDivideLootRetirement(bool forceUtf8Failure)
+{
+#ifdef PIRATES_MODERN
+    s_forceDivideLootUtf8Failure = forceUtf8Failure;
+#endif
+    const bool published = PublishDivideLootRetirementConfirmation();
+#ifdef PIRATES_MODERN
+    s_forceDivideLootUtf8Failure = false;
+#endif
+    return published;
+}
+
+bool TownMenuTestPublishDivideLootMonth(int month, int year, bool forceUtf8Failure)
+{
+#ifdef PIRATES_MODERN
+    s_forceDivideLootUtf8Failure = forceUtf8Failure;
+#endif
+    const bool published = PublishDivideLootMonth(month, year);
+#ifdef PIRATES_MODERN
+    s_forceDivideLootUtf8Failure = false;
+#endif
+    return published;
+}
+#endif
+
 #ifndef PIRATES_TOWNMENU_VISIT_TESTING
 bool DivideLoot()
 {
@@ -441,32 +718,14 @@ bool DivideLoot()
     bool moraleDivided = false;
 #endif
     for (;;) {
-        g_textFormatter.SetText("With great anticipation, the loot is divided among the crew. ");
-        const char* shareText;
 #ifdef PIRATES_MODERN
         int shareStep = g_bReformedCrewHappiness ? GetReformedShareStep()
                                                  : g_player.stock[GT_Gold] / (g_player.crew + 1) / s_plunderGoldPerShareText;
-        switch (shareStep) {
 #else
-        switch (g_player.stock[GT_Gold] / (g_player.crew + 1) / s_plunderGoldPerShareText) {
+        int shareStep = g_player.stock[GT_Gold] / (g_player.crew + 1) / s_plunderGoldPerShareText;
 #endif
-            case 0:
-                shareText = "Each man angrily takes a paltry @NUM \x01 as his share. ";
-                break;
-            case 1:
-                shareText = "Each man grudgingly takes a modest @NUM \x01 as his share. ";
-                break;
-            case 2:
-                shareText = "Each man willingly takes @NUM \x01 as his share. ";
-                break;
-            case 3:
-                shareText = "Each man gladly takes a pile of @NUM \x01 as his share. ";
-                break;
-            default:
-                shareText = "Each man eagerly takes a small fortune of @NUM \x01 as his share. ";
-                break;
-        }
-        g_textFormatter.AppendText(shareText, crewShare);
+        const char* shareText = DivideLootShareText(shareStep);
+
 #ifdef PIRATES_MODERN
         // Gameplay fix: the original sets the crew's morale from the division here, as the offer is shown, so merely
         // looking at it (and saying "divide later") moves the morale, usually down; the fix sets it once, when the
@@ -479,10 +738,7 @@ bool DivideLoot()
             g_player.morale = (short)((g_player.stock[GT_Gold] / g_player.crew / 4 + g_player.morale) / 2);
         }
 #endif
-        g_textFormatter.AppendText("You'll be able to keep your flagship @SHIPNAME. ", g_playerShipNames[0]);
-        g_textFormatter.AppendText("As @DIFFICULTY captain, your @SHARE percent share of the loot comes to @NUM \x01.\n",
-                             g_difficulty, g_difficulty, playerShare);
-        g_textFormatter.AppendText(" OK, sounds good.\n Never mind, we'll divide later.\n");
+        PublishDivideLootOffer(shareText, crewShare, g_difficulty, playerShare);
         WordWrap(32, 0);
         BeginPlunderScene(PS_DIVIDE_PLUNDER_ASK, -1, false);
         g_pendingScreenFlash = s_townPlunderAnchor;
@@ -500,35 +756,16 @@ bool DivideLoot()
         BeginPlunderScene(PS_DIVIDE_PLUNDER, -1, false);
         twoChoices = false;
         age = GetAgeLevel();
-        if (age <= s_plunderHealthyAgeLevel) {
-            g_textFormatter.SetText("Your health is @HEALTH and as the months pass you quickly become bored with life on "
-                              "land. ",
-                              age);
-        } else {
-            g_textFormatter.SetText("Though your health is @HEALTH, still as the months pass you quickly become bored with "
-                              "life on land. ",
-                              age);
-        }
-        g_textFormatter.AppendText("And so your flagship is refit and a bold crew assembled as you prepare to set sail for "
-                             "further adventures!\n");
+        eDivideLootChoiceText choiceText;
         if (g_difficulty < DIF_Swashbuckler && g_player.stock[GT_Gold] >= s_plunderLevelUpGold) {
-            g_textFormatter.AppendText(" Continue as @DIFFICULTY captain.\n", g_difficulty);
-            g_textFormatter.AppendText(" Advance to @DIFFICULTY captain.\n", g_difficulty + 1);
-            g_textFormatter.AppendText(" Retire from pirating.\n");
+            choiceText = DLCT_ADVANCE;
         } else if (g_difficulty > DIF_Apprentice && g_player.stock[GT_Gold] < s_plunderLevelUpGold) {
-            g_textFormatter.AppendText(" Continue as @DIFFICULTY captain.\n", g_difficulty);
-            g_textFormatter.AppendText(" Revert to @DIFFICULTY captain.\n", g_difficulty - 1);
-            g_textFormatter.AppendText(" Retire from pirating.\n");
+            choiceText = DLCT_REVERT;
         } else {
-            g_textFormatter.AppendText(" Continue as @DIFFICULTY captain.\n", g_difficulty);
-            g_textFormatter.AppendText(" Retire from pirating.\n");
+            choiceText = DLCT_TWO_CHOICES;
             twoChoices = true;
         }
-        if (age == s_plunderAgeRetired) {
-            g_textFormatter.SetText("Time and the ravages of the sea have taken their toll on your health. ");
-            g_textFormatter.AppendText("After @NUM years of action and adventure, it is finally time to retire.\n",
-                                 g_elapsedYears);
-        }
+        PublishDivideLootCareer(age, g_difficulty, g_elapsedYears, choiceText, age == s_plunderAgeRetired);
         WordWrap(30, 0);
         choice = ShowPlunderBox(MESSAGE_BOX_NO_TIMEOUT);
         if (age == s_plunderAgeRetired) {
@@ -545,8 +782,7 @@ bool DivideLoot()
         if (age == s_plunderAgeRetired) {
             goto retire;
         }
-        g_textFormatter.SetText("Are you sure you want to retire and end your career?\n No, adventure awaits.\n Yes, it is "
-                          "time.\n");
+        PublishDivideLootRetirementConfirmation();
         WordWrap(30, 0);
         if (ShowPlunderBox(MESSAGE_BOX_NO_TIMEOUT) == RETIRE_CHOICE_YES) {
             goto retire;
@@ -567,7 +803,8 @@ bool DivideLoot()
         g_elapsedGameTicks += TICKS_PER_MONTH;
         OnNewMonth();
         QueuePlaySound2D(S2D_Generic_ShipBell, -1, -1, -1, NULL, -1.0f, -1);
-        g_textFormatter.SetText("@MONTH @NUM\n", g_elapsedGameTicks / TICKS_PER_MONTH % s_monthsPerYear, g_eraStartYear + g_elapsedYears);
+        PublishDivideLootMonth(g_elapsedGameTicks / TICKS_PER_MONTH % s_monthsPerYear,
+                               g_eraStartYear + g_elapsedYears);
         ShowPlunderBox(s_plunderMonthTimeout);
     }
     EndPlunderScene();
