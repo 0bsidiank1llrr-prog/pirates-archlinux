@@ -1191,7 +1191,8 @@ static void ShowGovernorFianceChallenge(CityStats& stats, City& town)
     g_pendingScreenFlash = s_governorBoxAnchor;
 #ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
     GovernorPackage3ECaptureFianceBox(
-        g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT, g_strBuffer);
+        g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT, g_strBuffer,
+        s_governorSuitorInvitationTestChoice);
 #else
     ShowGovernorBox(g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT);
 #endif
@@ -1223,7 +1224,6 @@ bool GovernorTestRunFianceChallenge(int cityIndex, int failOperation)
 #endif
 
 
-#ifdef PIRATES_MODERN
 // Governor suitor duel invitation, C10 (O64–O68). Keep each translated fragment
 // separate so the complete dialogue, including both choices, publishes atomically.
 static const char s_governorSuitorOpening[] =
@@ -1236,7 +1236,12 @@ static const char s_governorSuitorFight[] =
     " Have no fear madam, I will deal with him quickly.\n";
 static const char s_governorSuitorForgotSword[] =
     " Oh darn, I forgot my sword.\n";
+static const char s_governorSuitorLossOpening[] =
+    "'My my, @RANK @PCNAME, I trust you are not seriously injured. ";
+static const char s_governorSuitorLossFarewell[] =
+    "Perhaps you would do well to meet my younger sister. Good bye.'\n";
 
+#ifdef PIRATES_MODERN
 #ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
 static int s_governorSuitorInvitationTestFailure = 0;
 static int s_governorSuitorInvitationTestChoice = 0;
@@ -1266,11 +1271,6 @@ static void BuildGovernorSuitorInvitationText(TownUtf8Chain& text, int rankIndex
     text.AppendLiteral(sword, [] { g_textFormatter.AppendText(s_governorSuitorForgotSword); });
 }
 
-static const char s_governorSuitorLossOpening[] =
-    "'My my, @RANK @PCNAME, I trust you are not seriously injured. ";
-static const char s_governorSuitorLossFarewell[] =
-    "Perhaps you would do well to meet my younger sister. Good bye.'\n";
-
 static void BuildGovernorSuitorLossText(TownUtf8Chain& text, int rankIndex)
 {
     const char* opening = s_governorSuitorLossOpening;
@@ -1287,7 +1287,7 @@ static void BuildGovernorSuitorLossText(TownUtf8Chain& text, int rankIndex)
 #endif
 
 #ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
-int GovernorPackage3ECaptureSuitorBox(int x, int y, unsigned int timeoutMs, const char* text);
+int GovernorPackage3ECaptureSuitorBox(int x, int y, unsigned int timeoutMs, const char* text, int choice);
 #endif
 
 static int ShowGovernorSuitorInvitation(CityStats& stats)
