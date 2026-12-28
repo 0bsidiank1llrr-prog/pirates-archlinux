@@ -5,7 +5,7 @@
 #include <string.h>
 #include <string>
 #ifdef PIRATES_MODERN
-#include <initializer_list>
+#include <utility>
 #include <vector>
 #endif
 
@@ -430,13 +430,43 @@ static void SetDivisionMorale()
 static bool s_forceDivideLootUtf8Failure = false;
 #endif
 
+static std::vector<Utf8FormatArgument> MakeDivideLootArguments()
+{
+    return MakeDivideLootArguments();
+}
+
+static std::vector<Utf8FormatArgument> MakeDivideLootArguments(Utf8FormatArgument first)
+{
+    std::vector<Utf8FormatArgument> values;
+    values.emplace_back(std::move(first));
+    return values;
+}
+
+static std::vector<Utf8FormatArgument> MakeDivideLootArguments(
+    Utf8FormatArgument first, Utf8FormatArgument second)
+{
+    std::vector<Utf8FormatArgument> values;
+    values.emplace_back(std::move(first));
+    values.emplace_back(std::move(second));
+    return values;
+}
+
+static std::vector<Utf8FormatArgument> MakeDivideLootArguments(
+    Utf8FormatArgument first, Utf8FormatArgument second, Utf8FormatArgument third)
+{
+    std::vector<Utf8FormatArgument> values;
+    values.emplace_back(std::move(first));
+    values.emplace_back(std::move(second));
+    values.emplace_back(std::move(third));
+    return values;
+}
+
 static bool AppendDivideLootUtf8Fragment(
     std::string& staged, bool append, const char* source,
-    std::initializer_list<Utf8FormatArgument> arguments)
+    std::vector<Utf8FormatArgument> arguments)
 {
     Utf8Text fragment;
-    const std::vector<Utf8FormatArgument> values(arguments);
-    if (!g_textFormatter.FormatUtf8(source, values, &fragment)) {
+    if (!g_textFormatter.FormatUtf8(source, arguments, &fragment)) {
         return false;
     }
     const std::string_view bytes = fragment.Bytes();
@@ -501,7 +531,7 @@ static void BeginDivideLootOffer(DivideLootOfferStaging& staging, bool forceLega
 #ifdef PIRATES_MODERN
     if (!forceLegacy && CanUseDivideLootUtf8()) {
         staging.utf8 = AppendDivideLootUtf8Fragment(
-            staging.text, false, "With great anticipation, the loot is divided among the crew. ", {});
+            staging.text, false, "With great anticipation, the loot is divided among the crew. ", MakeDivideLootArguments());
         return;
     }
 #endif
@@ -515,7 +545,7 @@ static void AppendDivideLootOfferShare(
 #ifdef PIRATES_MODERN
     if (staging.utf8) {
         staging.utf8 = AppendDivideLootUtf8Fragment(
-            staging.text, true, shareText, {Utf8FormatArgument::Number(crewShare)});
+            staging.text, true, shareText, MakeDivideLootArguments(Utf8FormatArgument::Number(crewShare)));
         return;
     }
 #endif
@@ -542,14 +572,12 @@ static bool FinishDivideLootOffer(
         if (flagshipName) {
             const bool formatted =
                 AppendDivideLootUtf8Fragment(staging.text, true,
-                    "You'll be able to keep your flagship @SHIPNAME. ", {*flagshipName}) &&
+                    "You'll be able to keep your flagship @SHIPNAME. ", MakeDivideLootArguments(std::move(*flagshipName))) &&
                 AppendDivideLootUtf8Fragment(staging.text, true,
                     "As @DIFFICULTY captain, your @SHARE percent share of the loot comes to @NUM \x01.\n",
-                    {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty)),
-                     Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty)),
-                     Utf8FormatArgument::Number(playerShare)}) &&
+                    MakeDivideLootArguments(Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty)), Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty)), Utf8FormatArgument::Number(playerShare))) &&
                 AppendDivideLootUtf8Fragment(staging.text, true,
-                    " OK, sounds good.\n Never mind, we'll divide later.\n", {});
+                    " OK, sounds good.\n Never mind, we'll divide later.\n", MakeDivideLootArguments());
             if (formatted && PublishDivideLootUtf8(staging.text)) {
                 return true;
             }
@@ -583,45 +611,45 @@ static bool PublishDivideLootCareer(
         if (age <= s_plunderHealthyAgeLevel) {
             formatted = AppendDivideLootUtf8Fragment(staged, false,
                 "Your health is @HEALTH and as the months pass you quickly become bored with life on land. ",
-                {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(age))});
+                MakeDivideLootArguments(Utf8FormatArgument::ListIndex(static_cast<std::size_t>(age))));
         } else {
             formatted = AppendDivideLootUtf8Fragment(staged, false,
                 "Though your health is @HEALTH, still as the months pass you quickly become bored with life on land. ",
-                {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(age))});
+                MakeDivideLootArguments(Utf8FormatArgument::ListIndex(static_cast<std::size_t>(age))));
         }
         formatted = formatted &&
             AppendDivideLootUtf8Fragment(staged, true,
                 "And so your flagship is refit and a bold crew assembled as you prepare to set sail for further adventures!\n",
-                {});
+                MakeDivideLootArguments());
         if (formatted && choiceText == DLCT_ADVANCE) {
             formatted =
                 AppendDivideLootUtf8Fragment(staged, true, " Continue as @DIFFICULTY captain.\n",
-                    {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty))}) &&
+                    MakeDivideLootArguments(Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty)))) &&
                 AppendDivideLootUtf8Fragment(staged, true, " Advance to @DIFFICULTY captain.\n",
-                    {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty + 1))}) &&
-                AppendDivideLootUtf8Fragment(staged, true, " Retire from pirating.\n", {});
+                    MakeDivideLootArguments(Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty + 1)))) &&
+                AppendDivideLootUtf8Fragment(staged, true, " Retire from pirating.\n", MakeDivideLootArguments());
         } else if (formatted && choiceText == DLCT_REVERT) {
             formatted =
                 AppendDivideLootUtf8Fragment(staged, true, " Continue as @DIFFICULTY captain.\n",
-                    {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty))}) &&
+                    MakeDivideLootArguments(Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty)))) &&
                 AppendDivideLootUtf8Fragment(staged, true, " Revert to @DIFFICULTY captain.\n",
-                    {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty - 1))}) &&
-                AppendDivideLootUtf8Fragment(staged, true, " Retire from pirating.\n", {});
+                    MakeDivideLootArguments(Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty - 1)))) &&
+                AppendDivideLootUtf8Fragment(staged, true, " Retire from pirating.\n", MakeDivideLootArguments());
         } else if (formatted) {
             formatted =
                 AppendDivideLootUtf8Fragment(staged, true, " Continue as @DIFFICULTY captain.\n",
-                    {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty))}) &&
-                AppendDivideLootUtf8Fragment(staged, true, " Retire from pirating.\n", {});
+                    MakeDivideLootArguments(Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty)))) &&
+                AppendDivideLootUtf8Fragment(staged, true, " Retire from pirating.\n", MakeDivideLootArguments());
         }
         if (formatted && retired) {
             // The original performs the preceding fragment lookups, then replaces the visible
             // message with this retirement text. Preserve both operations and their order.
             formatted =
                 AppendDivideLootUtf8Fragment(staged, false,
-                    "Time and the ravages of the sea have taken their toll on your health. ", {}) &&
+                    "Time and the ravages of the sea have taken their toll on your health. ", MakeDivideLootArguments()) &&
                 AppendDivideLootUtf8Fragment(staged, true,
                     "After @NUM years of action and adventure, it is finally time to retire.\n",
-                    {Utf8FormatArgument::Number(elapsedYears)});
+                    MakeDivideLootArguments(Utf8FormatArgument::Number(elapsedYears)));
         }
         if (formatted && PublishDivideLootUtf8(staged)) {
             return true;
@@ -663,7 +691,7 @@ static bool PublishDivideLootRetirementConfirmation()
     if (CanUseDivideLootUtf8() && !ForceDivideLootUtf8Failure()) {
         std::string staged;
         if (AppendDivideLootUtf8Fragment(staged, false,
-                "Are you sure you want to retire and end your career?\n No, adventure awaits.\n Yes, it is time.\n", {}) &&
+                "Are you sure you want to retire and end your career?\n No, adventure awaits.\n Yes, it is time.\n", MakeDivideLootArguments()) &&
             PublishDivideLootUtf8(staged)) {
             return true;
         }
@@ -680,8 +708,7 @@ static bool PublishDivideLootMonth(int month, int year)
     if (CanUseDivideLootUtf8() && !ForceDivideLootUtf8Failure()) {
         std::string staged;
         if (AppendDivideLootUtf8Fragment(staged, false, "@MONTH @NUM\n",
-                {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(month)),
-                 Utf8FormatArgument::Number(year)}) &&
+                MakeDivideLootArguments(Utf8FormatArgument::ListIndex(static_cast<std::size_t>(month)), Utf8FormatArgument::Number(year))) &&
             PublishDivideLootUtf8(staged)) {
             return true;
         }
