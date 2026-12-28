@@ -247,6 +247,14 @@ static TownUtf8Chain::Argument GovernorNationalityArgument(int index)
     return TownUtf8Chain::Argument::ListIndex(static_cast<std::size_t>(index));
 }
 
+static TownUtf8Chain::Argument GovernorDirectionArgument(int index)
+{
+    if (index < 0 || index >= 8) {
+        return {};
+    }
+    return TownUtf8Chain::Argument::ListIndex(static_cast<std::size_t>(index));
+}
+
 static TownUtf8Chain::Argument GovernorRankArgument(int index)
 {
     if (index < R_None || index > R_Duke) {
@@ -1471,6 +1479,166 @@ bool GovernorTestRunSuitorDuel(int cityIndex, int choice, int duelResult,
 #endif
 
 
+// Governor's nearest-enemy notice and the separate map-route label (O37/O38/O39).
+static const char s_governorNearestEnemyShortNotice[] =
+    "As this map will show, the nearest enemy city is the @NATIONALITY city of @CITYNAME, "
+    "which lies a short distance to the @DIRECTION.\n";
+static const char s_governorNearestEnemyLongNotice[] =
+    "As this map will show, the nearest enemy city is the @NATIONALITY city of @CITYNAME, "
+    "which lies a long distance to the @DIRECTION.\n";
+static const char s_governorNearestEnemyRouteLabel[] = "Nearest Enemy City: @CITYNAME";
+
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+static int s_governorNearestEnemyTestFailure = 0;
+int GovernorPackage3ECaptureNearestEnemyBox(int x, int y, unsigned int timeoutMs, const char* text);
+void GovernorPackage3ECaptureCityRoute(const char* label, int fromCity, int toCity);
+void GovernorPackage3ERecordNearestEnemySleep(int milliseconds);
+void GovernorPackage3ERecordNearestEnemyFlushInput();
+#endif
+
+static void FormatGovernorNearestEnemyNotice(bool shortDistance, int nationalityIndex,
+                                             const NameRecord& cityName, int direction)
+{
+    const char* source = shortDistance
+        ? s_governorNearestEnemyShortNotice
+        : s_governorNearestEnemyLongNotice;
+
+#ifdef PIRATES_MODERN
+    if (g_textFormatter.m_language == LANGUAGE_RUSSIAN && !g_bTalkLikeAPirateDay) {
+        TownUtf8Chain::Argument nationality = GovernorNationalityArgument(nationalityIndex);
+        const TownUtf8Chain::Argument name = TownUtf8Chain::Argument::Name(cityName);
+        TownUtf8Chain::Argument directionArgument = GovernorDirectionArgument(direction);
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+        if (s_governorNearestEnemyTestFailure == 1) {
+            // Fail only O37/O38 staging; its legacy replay inputs remain untouched.
+            nationality = TownUtf8Chain::Argument::Number(nationalityIndex);
+        }
+#endif
+        TownUtf8Chain notice;
+        notice.SetTokens(source, {nationality, name, directionArgument},
+                         [source, nationalityIndex, &cityName, direction] {
+                             g_textFormatter.SetText(source, nationalityIndex, cityName, direction);
+                         });
+        notice.Wrap(48, 0);
+        notice.Publish();
+        return;
+    }
+#endif
+
+    // Non-Russian, Pirate-Day and Matching builds retain the original SetText / WordWrap path.
+    g_textFormatter.SetText(source, nationalityIndex, cityName, direction);
+    WordWrap(48, 0);
+}
+
+static void FormatGovernorNearestEnemyRouteLabel(const NameRecord& cityName)
+{
+#ifdef PIRATES_MODERN
+    if (g_textFormatter.m_language == LANGUAGE_RUSSIAN && !g_bTalkLikeAPirateDay) {
+        TownUtf8Chain::Argument name = TownUtf8Chain::Argument::Name(cityName);
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+        if (s_governorNearestEnemyTestFailure == 2) {
+            // Fail only O39 staging; the notice above is already published and is not replayed.
+            name = TownUtf8Chain::Argument::Number(0);
+        }
+#endif
+        TownUtf8Chain routeLabel;
+        routeLabel.SetTokens(s_governorNearestEnemyRouteLabel, {name}, [&cityName] {
+            g_textFormatter.SetText(s_governorNearestEnemyRouteLabel, cityName);
+        });
+        routeLabel.Publish();
+        return;
+    }
+#endif
+
+    g_textFormatter.SetText(s_governorNearestEnemyRouteLabel, cityName);
+}
+
+template <typename GetDistance, typename GetRelation>
+static void SelectGovernorNearestEnemy(int cityIndex, eNation nation,
+                                       int& enemyCity, int& enemyDistance,
+                                       GetDistance getDistance, GetRelation getRelation)
+{
+    // Preserve the original scan, strict closer-than comparison, and predicate order exactly.
+    enemyCity = -1;
+    enemyDistance = ANY_DISTANCE;
+    for (int other = 0; other < MAJOR_CITY_COUNT; ++other) {
+        if (!(g_cityStats[other].flags & (CF_Invisible | CF_NoHarbour))) {
+            int distance = getDistance(cityIndex, other);
+            if (distance < enemyDistance && getRelation(nation, g_cityStats[other].nation) == WP_War &&
+                (g_cityStats[other].flags & CF_HasPort)) {
+                enemyCity = other;
+                enemyDistance = distance;
+            }
+        }
+    }
+}
+
+static void ShowGovernorNearestEnemyMapNotice(int cityIndex, int enemyCity, int enemyDistance)
+{
+    PlayTownSceneAnimation(GOVERNOR_ANIM_MAP);
+    const CityStats& town = g_cityStats[cityIndex];
+    const CityStats& enemy = g_cityStats[enemyCity];
+    const int direction = GetDirectionFromVector(enemy.xPosLo - town.xPosLo, enemy.yPosLo - town.yPosLo);
+
+    FormatGovernorNearestEnemyNotice(
+        enemyDistance < s_governorShortDistance, static_cast<int>(enemy.nation),
+        g_cityNames[enemyCity], direction);
+
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    GovernorPackage3ECaptureNearestEnemyBox(
+        g_hudWidth / 12, g_hudHeight / 16, MESSAGE_BOX_NO_TIMEOUT, g_strBuffer);
+#else
+    ShowGovernorBox(g_hudWidth / 12, g_hudHeight / 16, MESSAGE_BOX_NO_TIMEOUT);
+#endif
+    StopTownDialogSounds();
+
+    // O39 is a route title, not a governor message box. Publish it only after the notice box is closed.
+    FormatGovernorNearestEnemyRouteLabel(g_cityNames[enemyCity]);
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    GovernorPackage3ECaptureCityRoute(g_strBuffer, cityIndex, enemyCity);
+    GovernorPackage3ERecordNearestEnemySleep(s_governorMapWaitMs);
+    GovernorPackage3ERecordNearestEnemyFlushInput();
+#else
+    ShowCityRouteOnMap(g_strBuffer, cityIndex, enemyCity);
+    Sleep(s_governorMapWaitMs);
+    FlushInput();
+#endif
+}
+
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+bool GovernorTestRunNearestEnemyMap(int cityIndex, const int* distances,
+                                    const unsigned char* atWarByNation, int failOperation,
+                                    int* selectedCity, int* selectedDistance)
+{
+    s_governorNearestEnemyTestFailure = failOperation;
+    CityStats& stats = g_cityStats[cityIndex];
+    int enemyCity = -1;
+    int enemyDistance = ANY_DISTANCE;
+    SelectGovernorNearestEnemy(
+        cityIndex, stats.nation, enemyCity, enemyDistance,
+        [distances](int, int other) { return distances[other]; },
+        [atWarByNation](eNation, eNation other) {
+            return atWarByNation[static_cast<int>(other)] ? WP_War : WP_Neutral;
+        });
+    if (selectedCity != nullptr) {
+        *selectedCity = enemyCity;
+    }
+    if (selectedDistance != nullptr) {
+        *selectedDistance = enemyDistance;
+    }
+
+    const bool showMap = enemyCity != -1 &&
+                         RankWith(stats.nation) == R_LetterOfMarque &&
+                         enemyDistance < s_governorMapReach;
+    if (showMap) {
+        ShowGovernorNearestEnemyMapNotice(cityIndex, enemyCity, enemyDistance);
+    }
+    s_governorNearestEnemyTestFailure = 0;
+    return showMap;
+}
+#endif
+
+
 void SpeakToLeader(int cityIndex)
 {
     ForgetSound2D(&g_governorSpeech);
@@ -1571,19 +1739,11 @@ void SpeakToLeader(int cityIndex)
         StopTownDialogSounds();
     }
 
-    // The nearest enemy port among the major cities.
-    enemyCity = -1;
-    enemyDistance = ANY_DISTANCE;
-    for (int other = 0; other < MAJOR_CITY_COUNT; ++other) {
-        if (!(g_cityStats[other].flags & (CF_Invisible | CF_NoHarbour))) {
-            int distance = GetRoughDistanceBetweenCities(cityIndex, other);
-            if (distance < enemyDistance && RelationOf(stats.nation, g_cityStats[other].nation) == WP_War &&
-                (g_cityStats[other].flags & CF_HasPort)) {
-                enemyCity = other;
-                enemyDistance = distance;
-            }
-        }
-    }
+    // The nearest enemy port among the major cities. The shared helper retains the original scan verbatim.
+    SelectGovernorNearestEnemy(
+        cityIndex, stats.nation, enemyCity, enemyDistance,
+        [](int fromCity, int toCity) { return GetRoughDistanceBetweenCities(fromCity, toCity); },
+        [](eNation nation, eNation other) { return RelationOf(nation, other); });
 
     // What the player did lately that pleased the nation, and what offended it.
     {
@@ -1831,25 +1991,8 @@ nearestEnemy:
 #endif
     // A new privateer is shown the nearest enemy port and, sailing for his first nation, a ship to follow there.
     if (enemyCity != -1 && RankWith(stats.nation) == R_LetterOfMarque && enemyDistance < s_governorMapReach) {
-        PlayTownSceneAnimation(GOVERNOR_ANIM_MAP);
+        ShowGovernorNearestEnemyMapNotice(cityIndex, enemyCity, enemyDistance);
         const CityStats& enemy = g_cityStats[enemyCity];
-        int direction = GetDirectionFromVector(enemy.xPosLo - stats.xPosLo, enemy.yPosLo - stats.yPosLo);
-        if (enemyDistance < s_governorShortDistance) {
-            g_textFormatter.SetText("As this map will show, the nearest enemy city is the @NATIONALITY city of @CITYNAME, "
-                              "which lies a short distance to the @DIRECTION.\n",
-                              (int)enemy.nation, g_cityNames[enemyCity], direction);
-        } else {
-            g_textFormatter.SetText("As this map will show, the nearest enemy city is the @NATIONALITY city of @CITYNAME, "
-                              "which lies a long distance to the @DIRECTION.\n",
-                              (int)enemy.nation, g_cityNames[enemyCity], direction);
-        }
-        WordWrap(48, 0);
-        ShowGovernorBox(g_hudWidth / 12, g_hudHeight / 16, MESSAGE_BOX_NO_TIMEOUT);
-        StopTownDialogSounds();
-        g_textFormatter.SetText("Nearest Enemy City: @CITYNAME", g_cityNames[enemyCity]);
-        ShowCityRouteOnMap(g_strBuffer, cityIndex, enemyCity);
-        Sleep(s_governorMapWaitMs);
-        FlushInput();
         if (g_player.allegiance == stats.nation &&
             GetRoughDistanceBetweenCities(enemyCity, cityIndex) > s_governorBlockadeMinDistance &&
             (stats.flags & CF_HasPort)) {
