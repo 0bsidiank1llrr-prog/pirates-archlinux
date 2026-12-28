@@ -116,6 +116,20 @@ foreach(case_name IN ITEMS
     TIMEOUT 60)
 endforeach()
 
+foreach(case_name IN ITEMS
+    merchant_refusal_russian_literals
+    merchant_refusal_utf8_failure
+    merchant_refusal_copy_failure
+    merchant_refusal_non_russian
+    merchant_refusal_pirate_day
+    merchant_refusal_wrapped_boundary)
+  add_test(NAME game.formatter_package_3f.visit_merchant.${case_name}
+    COMMAND townmenu_visit_utf8_check ${case_name})
+  set_tests_properties(game.formatter_package_3f.visit_merchant.${case_name} PROPERTIES
+    LABELS "linux;unit;utf8;formatter;package3f;merchant;production"
+    TIMEOUT 60)
+endforeach()
+
 
 # Compile the production VisitTown translation unit without PIRATES_MODERN.
 # The test wrapper supplies Miles 6 type aliases for the legacy header branch; the
@@ -148,8 +162,16 @@ target_compile_definitions(utf8_format_buffer_check PRIVATE PIRATES_MODERN)
 add_test(NAME core.utf8_format_buffer COMMAND utf8_format_buffer_check)
 set_tests_properties(core.utf8_format_buffer PROPERTIES LABELS "linux;unit" TIMEOUT 30)
 
-# Production-linked typed UTF-8 token formatter regression test.
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
+
+# Source contract for the narrowly scoped VisitMerchant refusal migration.
+add_test(NAME game.formatter_package_3f.visit_merchant.source_contract
+  COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3f_merchant_refusal.py)
+set_tests_properties(game.formatter_package_3f.visit_merchant.source_contract PROPERTIES
+  LABELS "linux;unit;utf8;formatter;package3f;merchant;source"
+  TIMEOUT 30)
+
+# Production-linked typed UTF-8 token formatter regression test.
 add_test(NAME core.textformatter_utf8_tokens
   COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_textformatter_utf8_tokens.py)
 set_tests_properties(core.textformatter_utf8_tokens PROPERTIES
@@ -254,6 +276,12 @@ target_link_libraries(formatter_package_3a_check PRIVATE
 foreach(case_name IN ITEMS
     trade_merchant_draw
     trade_loot_draw
+    trade_fleet_full_warning_russian
+    trade_fleet_full_warning_nonfull
+    trade_fleet_full_warning_prize_offered
+    trade_fleet_full_warning_merchant
+    trade_fleet_full_warning_non_russian
+    trade_fleet_full_warning_pirate_day
     trade_tooltips
     shipwright_standard
     shipwright_owned_upgrade
@@ -527,8 +555,87 @@ foreach(case_name IN ITEMS
     TIMEOUT 60)
 endforeach()
 
+foreach(case_name IN ITEMS
+    c07_russian_output
+    c07_non_russian_legacy
+    c07_pirate_day_legacy
+    c07_first_fragment_fallback
+    c07_second_fragment_fallback
+    c07_condition_and_choice)
+  add_test(NAME game.formatter_package_3e.governor.${case_name}
+    COMMAND formatter_package_3e_governor_check ${case_name})
+  set_tests_properties(game.formatter_package_3e.governor.${case_name} PROPERTIES
+    LABELS "linux;unit;utf8;formatter;package3e;governor"
+    TIMEOUT 60)
+endforeach()
+
 add_test(NAME game.formatter_package_3e.governor.source_contract
   COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3e_governor_promotion.py)
 set_tests_properties(game.formatter_package_3e.governor.source_contract PROPERTIES
   LABELS "linux;unit;utf8;formatter;package3e;governor"
   TIMEOUT 60)
+
+add_test(NAME game.formatter_package_3e.governor.c07_source_contract
+  COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3e_governor_fencing.py)
+set_tests_properties(game.formatter_package_3e.governor.c07_source_contract PROPERTIES
+  LABELS "linux;unit;utf8;formatter;package3e;governor"
+  TIMEOUT 60)
+
+
+# Dedicated non-Headless production-linked coverage for Shipwright's pirate-haven refusal.
+# Do not define PIRATES_FORMATTER_PACKAGE_3A_TEST here: the target must compile the real Run() guard.
+add_executable(formatter_package_3c_shipwright_refusal_check
+  shipwright_refusal.cpp
+  shipwright_refusal_test_support.cpp
+  utf8_name_lifecycle_stubs.cpp
+  ${ROOT}/src/town/Shipwright.cpp
+  ${ROOT}/src/game/Challenge.cpp
+  ${ROOT}/src/core/IniFile.cpp
+  ${ROOT}/src/core/TextFile.cpp
+  ${ROOT}/src/core/String.cpp
+  ${ROOT}/src/core/Utf8.cpp
+  ${ROOT}/src/core/Utf8Text.cpp
+  ${ROOT}/src/core/TextFormat.cpp
+  ${ROOT}/src/core/StringTable.cpp
+  ${ROOT}/src/core/TextWrap.cpp)
+target_include_directories(formatter_package_3c_shipwright_refusal_check PRIVATE
+  ${ROOT}/src
+  ${CMAKE_BINARY_DIR}/generated
+  ${GAMEBRYO_INCLUDE_DIRS}
+  ${CMAKE_CURRENT_LIST_DIR}
+  ${CMAKE_CURRENT_LIST_DIR}/../miles/include
+  ${CMAKE_CURRENT_LIST_DIR}/../bink/include)
+target_compile_definitions(formatter_package_3c_shipwright_refusal_check PRIVATE
+  PIRATES_MODERN PIRATES_BUGFIX PIRATES_SHIPWRIGHT_REFUSAL_TESTING
+  PIRATES_TOWNMENU_REAL_FORMATTER PIRATES_TOWNMENU_REAL_WORDWRAP
+  PIRATES_LEGACY_CODEPAGE=1251 PIRATES_TEST_SOURCE_DIR="${ROOT}")
+target_compile_options(formatter_package_3c_shipwright_refusal_check PRIVATE
+  -ffunction-sections -fdata-sections -fno-rtti -fexceptions
+  -Wno-everything -Werror=non-pod-varargs)
+target_link_options(formatter_package_3c_shipwright_refusal_check PRIVATE -Wl,--gc-sections)
+target_link_libraries(formatter_package_3c_shipwright_refusal_check PRIVATE
+  win_compat winshim SDL3::SDL3 pthread dl)
+
+foreach(case_name IN ITEMS
+    pirate_hunter_priority
+    captain_grudge
+    no_refusal
+    relations_disabled
+    wrong_city_nation
+    russian_utf8_fallback
+    legacy_pirate_day
+    legacy_non_russian
+    utf8_format_failure
+    utf8_buffer_copy_failure)
+  add_test(NAME game.formatter_package_3c.shipwright_refusal.${case_name}
+    COMMAND formatter_package_3c_shipwright_refusal_check ${case_name})
+  set_tests_properties(game.formatter_package_3c.shipwright_refusal.${case_name} PROPERTIES
+    LABELS "linux;unit;utf8;formatter;package3c;shipwright"
+    TIMEOUT 60)
+endforeach()
+
+add_test(NAME game.formatter_package_3c.shipwright_refusal.source_contract
+  COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_shipwright_pirate_haven_refusal.py)
+set_tests_properties(game.formatter_package_3c.shipwright_refusal.source_contract PROPERTIES
+  LABELS "linux;unit;utf8;formatter;package3c;shipwright;source"
+  TIMEOUT 30)
