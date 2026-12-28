@@ -1292,7 +1292,7 @@ void VerifySuitorLossState(const std::string& expected)
     Require(s_fencingRestoreCameraCalls == 1 && s_suitorPushScreenCalls == 1 &&
                 s_fencingStartGovernorSoundsCalls == 1 && s_fencingMusicCalls == 1,
             "C11 must restore the camera, push screen state, restart Governor sounds and music exactly once");
-    RequireSuitorBox(expected, 48);
+    VerifySuitorBox(expected);
 }
 
 void TestC11RussianLoss()
