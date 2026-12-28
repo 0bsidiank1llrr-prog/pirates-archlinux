@@ -124,7 +124,7 @@ require("PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL_ACCEPTED);" in RUN_SUITOR and
         "StopMansionSounds(true);" in RUN_SUITOR and
         "PopCamera();" in RUN_SUITOR,
         "C10 accepted path must retain its original scene, streaming, sound and camera operations")
-require(RUN_SUITOR.count("Duel(") == 1 and
+require(RUN_SUITOR.count("*Duel(") == 1 and
         "HandleGovernorSuitorDuelResult(cityIndex, stats, town, outcome)" in RUN_SUITOR,
         "C10 must enter exactly one production duel and hand its result to C11")
 require("town.romanceProgress++;" in RUN_SUITOR and
