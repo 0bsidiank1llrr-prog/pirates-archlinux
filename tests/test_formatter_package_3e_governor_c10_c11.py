@@ -35,6 +35,10 @@ C11_BUILD = body_after(
     "#endif\n\n#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING\nint GovernorPackage3ECaptureSuitorBox",
 )
 C11_OWNER = SOURCE[SOURCE.index("static bool HandleGovernorSuitorDuelResult"):]
+RUN_SUITOR = body_after(
+    "static bool RunGovernorSuitorDuel",
+    "#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING\nbool GovernorTestRunSuitorDuel",
+)
 
 for fragment in (
     "s_governorSuitorOpening",
@@ -113,5 +117,18 @@ require("town.romanceProgress = RP_None;" in C11_OWNER and
         "C11 must preserve the original romance and score reset")
 require("return true;" in C11_OWNER,
         "C11 loss path must signal the original GOVERNOR_FAREWELL_NONE transition to its caller")
+
+require("PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL_ACCEPTED);" in RUN_SUITOR and
+        "PopScreenState();" in RUN_SUITOR and
+        "s_governorLandscapeStreamingInterval" in RUN_SUITOR and
+        "StopMansionSounds(true);" in RUN_SUITOR and
+        "PopCamera();" in RUN_SUITOR,
+        "C10 accepted path must retain its original scene, streaming, sound and camera operations")
+require(RUN_SUITOR.count("Duel(") == 1 and
+        "HandleGovernorSuitorDuelResult(cityIndex, stats, town, outcome)" in RUN_SUITOR,
+        "C10 must enter exactly one production duel and hand its result to C11")
+require("town.romanceProgress++;" in RUN_SUITOR and
+        "town.playerFavor++;" in RUN_SUITOR,
+        "a won C10 duel must preserve the original romance and favor increments")
 
 print("Governor C10/C11 source contract passed")
