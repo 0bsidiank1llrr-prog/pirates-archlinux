@@ -1329,6 +1329,25 @@ static int ShowGovernorSuitorInvitation(CityStats& stats)
     return choice;
 }
 
+static bool HandleGovernorSuitorInvitationChoice(int choice)
+{
+    if (choice == SUITOR_CHOICE_FIGHT) {
+        return false;
+    }
+    PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL_REFUSED);
+    g_strBuffer[0] = '\\0';
+    g_sceneEndsBoxWait = 1;
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    GovernorPackage3ECaptureSuitorBox(
+        g_hudWidth / 4, 16, s_governorWaitTimeout, g_strBuffer, 0);
+#else
+    ShowGovernorBox(g_hudWidth / 4, 16, s_governorWaitTimeout);
+#endif
+    StopTownDialogSounds();
+    g_sceneEndsBoxWait = 0;
+    return true;
+}
+
 #ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
 void GovernorPackage3ERecordSuitorPushTownScreenState();
 #endif
@@ -1389,6 +1408,7 @@ int GovernorTestRunSuitorInvitation(int cityIndex, int choice, int failOperation
     s_governorSuitorInvitationTestChoice = choice;
     s_governorSuitorInvitationTestFailure = failOperation;
     const int result = ShowGovernorSuitorInvitation(g_cityStats[cityIndex]);
+    HandleGovernorSuitorInvitationChoice(result);
     s_governorSuitorInvitationTestFailure = 0;
     return result;
 }
@@ -2022,13 +2042,7 @@ fencingMaster:
     } else if (romance == RP_WonDuel) {
         // C10 (O64–O68) publishes the complete invitation and both choices before its animation.
         const int choice = ShowGovernorSuitorInvitation(stats);
-        if (choice != SUITOR_CHOICE_FIGHT) {
-            PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL_REFUSED);
-            g_strBuffer[0] = '\0';
-            g_sceneEndsBoxWait = 1;
-            ShowGovernorBox(g_hudWidth / 4, 16, s_governorWaitTimeout);
-            StopTownDialogSounds();
-            g_sceneEndsBoxWait = 0;
+        if (HandleGovernorSuitorInvitationChoice(choice)) {
             farewell = GOVERNOR_FAREWELL_NONE;
             goto sayFarewell;
         }
