@@ -888,3 +888,6 @@ Package 3F is complete: VisitMerchant 3/3, DivideLoot 20/20, and TradeScreen pri
 PR #156 was squash-merged at `ef193d43b0308e8baaab542df0ec6d007a8ceba5`. CI #958 ran on PR head `233500473dec95d93f848f7a6d7e8d6044f604cd` and passed all jobs: Python/tool tests, localization tests, Russian catalogue validation, Linux/Arch build, native CTest **186/186**, and Arch package build.
 
 Earlier addenda and immutable source-audit records remain historical. Their earlier totals are retained only as dated snapshots; this section is the current ledger. The 37-category Tavern matrix remains partial, and no exhaustive gameplay/RNG or interactive visual-parity result is claimed.
+
+
+> **Pending implementation branch:** Governor C10/O64–O68 and C11/O70–O71 have implementation and production-linked tests prepared. They are intentionally not included in the 270/325 migrated total until all required checks pass. See `docs/formatter-package-3e-governor-audit.md` for the scoped record. The current expected total after successful validation is 277/325 migrated, with 48 Governor operations remaining.
