@@ -266,6 +266,7 @@ void InitializeFencingMaster(int language = LANGUAGE_RUSSIAN)
     Package3AResetGameState();
     Initialize(NAT_Spanish, R_Captain);
     g_textFormatter.m_language = language;
+    g_bTalkLikeAPirateDay = false;
     g_cityStats[0].nation = NAT_Spanish;
     g_difficulty = DIF_Journeyman;
     g_gameFlags = 0;
@@ -350,6 +351,23 @@ void TestNonRussianFencingMasterOutput()
             "the non-Russian legacy path is not a UTF-8 failure");
     Require(s_fencingDuelCalls == 0,
             "the scratch choice must not start a duel");
+}
+
+void TestPirateDayKeepsLegacyFencingMasterPath()
+{
+    InitializeFencingMaster(LANGUAGE_RUSSIAN);
+    g_bTalkLikeAPirateDay = true;
+    const std::string expectedWrapped = LegacyFencingMasterWrappedExpected();
+
+    Require(GovernorTestRunFencingMasterOffer(0, GF_LostDuel, DIF_Journeyman, 0, 0),
+            "C07 must remain available when Pirate Day is active");
+    Require(s_messageBoxText == expectedWrapped,
+            "Russian Pirate Day must use the original OnTextFormatted legacy chain");
+    VerifyFencingMasterPromptEffects();
+    Require(s_fallbackDiagnostics == 0,
+            "the intentional Pirate Day legacy path is not a UTF-8 formatting failure");
+    Require(s_fencingDuelCalls == 0,
+            "the Pirate Day scratch choice must not start a duel");
 }
 
 void TestFencingMasterAtomicFallback(int failOperation)
@@ -548,6 +566,8 @@ int main(int argc, char** argv)
             TestRussianFencingMasterOutput();
         } else if (scenario == "c07_non_russian_legacy") {
             TestNonRussianFencingMasterOutput();
+        } else if (scenario == "c07_pirate_day_legacy") {
+            TestPirateDayKeepsLegacyFencingMasterPath();
         } else if (scenario == "c07_first_fragment_fallback") {
             TestFencingMasterAtomicFallback(1);
         } else if (scenario == "c07_second_fragment_fallback") {
