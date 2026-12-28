@@ -1304,6 +1304,9 @@ void VerifySuitorAcceptedWin(const std::string& expected)
                 s_suitorPushScreenCalls == 1 && s_fencingStartGovernorSoundsCalls == 1 &&
                 s_fencingMusicCalls == 1,
             "each C10 accepted-duel scene/gameplay operation must execute exactly once");
+    Require(s_fencingTextAtDuel == "Fiance" && s_fencingDuelStage == DST_GardenFountain &&
+                s_fencingDuelNation == NAT_Spanish,
+            "the separate O69 legacy label and original garden-fountain duel arguments must remain unchanged");
     Require(g_logEventCount == 1 && g_eventLog[0].type == LE_PlayerDueledSuitor,
             "the accepted suitor duel must publish exactly one duel-result event");
     Require(g_cities[0].romanceProgress == static_cast<int>(RP_WonDuel) + 1 &&
