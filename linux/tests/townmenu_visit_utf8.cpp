@@ -783,6 +783,22 @@ void TestDivideLootFormatterChains() {
                 "the selected crew-share description changed");
     }
 
+    // A translation of the first source fragment must be looked up independently of later appends.
+    StringTable translatedTable;
+    translatedTable.m_isUtf8Catalogue = true;
+    const std::string introKey = "With great anticipation, the loot is divided among the crew. ";
+    unsigned int introHash = 0;
+    for (unsigned char byte : introKey) introHash = introHash * 33 + byte;
+    translatedTable.m_utf8Translations[introHash] = "Экипаж делит добычу с нетерпением. ";
+    g_textFormatter.m_stringTable = &translatedTable;
+    utf8 = TownMenuTestPublishDivideLootOffer(0, 42, 2, 1234, false);
+    g_textFormatter.m_stringTable = nullptr;
+    Require(utf8, "a translated DivideLoot source fragment must publish successfully");
+    Require(std::string(g_strBuffer).find("Экипаж делит добычу с нетерпением. ") == 0,
+            "the initial SetText fragment must perform its own catalogue lookup");
+    Require(std::string(g_strBuffer).find("paltry 42") != std::string::npos,
+            "a translated SetText fragment must not suppress later AppendText fragments");
+
     // A failure after staging starts must replay the entire original offer chain.
     g_textFormatter.SetText("With great anticipation, the loot is divided among the crew. ");
     g_textFormatter.AppendText("Each man angrily takes a paltry @NUM \x01 as his share. ", 1);
