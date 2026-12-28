@@ -622,3 +622,14 @@ PR #156 gathers the C08 jewelry request, C02 diplomatic summary and C09 fiancé 
 The C08 production-linked scenarios cover inventory 0/1/2, APROP1/APROP2 selection, GIVE/keep, legacy locale/Pirate-Day paths, early/final fragment failure and bounded-copy failure. C02 scenarios cover Russian parity, English run-on punctuation, atomic fallback and output capacity. C09 scenarios cover Russian output, legacy paths, each fragment failure and original animation/box/sound/romance effects.
 
 All three are registered in the single formatter_package_3e_governor_check target. The latest test-integrated source head is 3935ce518ff4085188c3c2122a47c87e26b02449; a fresh full CI run is pending on that exact head. Interactive game runtime and visual parity are not claimed.
+
+## C10/C11 implementation record — pending validation
+
+**Scope:** C10/O64–O68 and C11/O70–O71 only. The implementation is prepared in the current task branch; these seven operations are not counted as complete until the production-linked CTest scenarios and required Linux/Arch CI pass.
+
+- **C10/O64–O68:** the opening uses typed RANK (ListIndex) followed by validated PCNAME (NameRecord); O65–O68 remain four separate literal append operations. The complete chain is wrapped at width 56 and published before the daughter duel animation and choice box. A failed stage replays the five original formatter calls once. The existing fight choice index, refusal animation/wait box, accepted-duel transition, screen flash, and sound cleanup remain outside the formatter fallback.
+- **C11/O70–O71:** the opening uses typed RANK and validated PCNAME; the younger-sister/farewell sentence remains a separate append. The complete chain is wrapped at width 48 and published before the daughter animation and box. The duel event, camera/screen restoration, Governor sounds/music, romance reset, dance-score reset and farewell transition are outside formatter replay.
+- **Production-linked scenarios added:** C10 Russian fight/refusal choice, non-Russian legacy, Pirate-Day legacy, first/middle/final fragment fallback; C11 Russian loss, non-Russian legacy, Pirate-Day legacy, first/final fragment fallback. The source contract is supplementary and the real Governor TU, formatter, StringTable, EventLog and WordWrap remain in the existing formatter_package_3e_governor_check target.
+- **Explicit exclusions:** O69, O72–O74, C09, neighboring dialogue chains, Russian refusal translations, catalogue/resource/save changes, and interactive visual verification.
+
+**Validation gate:** pending. Do not update the migrated-operation ledger or mark C10/C11 complete until the complete Linux/Arch workflow and all registered production-linked scenarios pass on the final PR head. Interactive in-game visual verification remains a separate outstanding check.
