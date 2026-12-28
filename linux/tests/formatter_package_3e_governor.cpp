@@ -1765,15 +1765,15 @@ void TestNearestEnemyLegacy(int language, bool pirateDay)
             "intentional non-Russian/Pirate-Day O37/O38/O39 legacy path must not report UTF-8 fallback");
 }
 
-void TestNearestEnemyNoticeFallback()
+void TestNearestEnemyNoticeFallback(int distance, bool shortDistance)
 {
     InitializeNearestEnemy();
     int distances[MAJOR_CITY_COUNT];
     unsigned char atWarByNation[NATION_SLOTS] = {};
     FillNearestEnemyInputs(distances, atWarByNation);
-    distances[1] = 29;
+    distances[1] = distance;
     atWarByNation[NAT_English] = 1;
-    const std::string expectedNotice = LegacyNearestEnemyNotice(true);
+    const std::string expectedNotice = LegacyNearestEnemyNotice(shortDistance);
     const std::string expectedRoute = ExpectedNearestEnemyRouteLabel();
 
     int selectedCity = -2;
@@ -1781,7 +1781,7 @@ void TestNearestEnemyNoticeFallback()
     Require(GovernorTestRunNearestEnemyMap(0, distances, atWarByNation, 1,
                                            &selectedCity, &selectedDistance),
             "O37/O38 format failure must not suppress the map route");
-    Require(selectedCity == 1 && selectedDistance == 29,
+    Require(selectedCity == 1 && selectedDistance == distance,
             "notice formatting fallback must not change nearest-enemy selection");
     VerifyNearestEnemyEffects(expectedNotice, expectedRoute);
     Require(s_fallbackDiagnostics == 1,
@@ -2139,8 +2139,10 @@ int main(int argc, char** argv)
             TestNearestEnemyLegacy(LANGUAGE_ENGLISH_US, false);
         } else if (scenario == "g3e14_pirate_day_legacy") {
             TestNearestEnemyLegacy(LANGUAGE_RUSSIAN, true);
-        } else if (scenario == "g3e14_notice_fallback") {
-            TestNearestEnemyNoticeFallback();
+        } else if (scenario == "g3e14_short_notice_fallback") {
+            TestNearestEnemyNoticeFallback(29, true);
+        } else if (scenario == "g3e14_long_notice_fallback") {
+            TestNearestEnemyNoticeFallback(30, false);
         } else if (scenario == "g3e14_route_label_fallback") {
             TestNearestEnemyRouteLabelFallback();
         } else {
