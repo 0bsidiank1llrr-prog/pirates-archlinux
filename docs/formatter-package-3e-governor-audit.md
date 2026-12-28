@@ -1,6 +1,6 @@
 # Governor Package 3E — accepted read-only audit
 
-**Status:** accepted by the project owner as a complete READ-ONLY audit on 2026-12-25. No implementation is authorized.  
+**Audit status:** the source audit was accepted by the project owner as a complete READ-ONLY audit on 2026-12-25. Its pinned source inventory remains immutable; bounded implementation has since been merged through PR #156. Current implementation accounting is recorded in the final section.  
 **Repository:** knightofflamingsword-beep/pirates-archlinux  
 **Pinned baseline:** `e5c2cc66c9fa67a8c6df719efb137b207a1d45a5`  
 **Primary file:** `src/town/Governor.cpp`  
@@ -615,21 +615,39 @@ The C02 implementation and all four focused scenarios plus its source-contract t
 Consolidated from the separate C09 implementation: the O60–O62 opening, attention and duel fragments are staged as one UTF-8 chain with atomic fallback. O63 remains the separate legacy message box. The production-linked tests verify Russian output, non-Russian and Pirate Day legacy paths, failure at each of the three fragments, box coordinates/timeouts, animation, sound-release order, screen flash and the original romance/flag side effects.
 
 
-## Current consolidated implementation status — PR #156
+## Current consolidated implementation status — PR #156 (merged)
 
-PR #156 gathers the C08 jewelry request, C02 diplomatic summary and C09 fiancé challenge into one production source/test integration. C08 and C02 share the cumulative #150 implementation base; C09 is added from #151. The C08 duplicate #154 is not required.
+PR #156 was squash-merged into upstream `main` at `ef193d43b0308e8baaab542df0ec6d007a8ceba5`. It consolidates the C08 jewelry request, C02 diplomatic summary, and C09 fiancé challenge into one production source/test integration. The earlier C05, C06 and C07 migrations remain separately evidenced by PRs #137, #138 and #144.
+
+| Chain | Operations | Migrated |
+|---|---|---:|
+| C02 | O07–O18 | 12 |
+| C05 | O29–O31 | 3 |
+| C06 | O32–O33 | 2 |
+| C07 | O42–O43 | 2 |
+| C08 | O53–O58 | 6 |
+| C09 | O60–O62 | 3 |
+| **Total migrated** | | **28/83** |
+| **Remaining** | | **55/83** |
 
 The C08 production-linked scenarios cover inventory 0/1/2, APROP1/APROP2 selection, GIVE/keep, legacy locale/Pirate-Day paths, early/final fragment failure and bounded-copy failure. C02 scenarios cover Russian parity, English run-on punctuation, atomic fallback and output capacity. C09 scenarios cover Russian output, legacy paths, each fragment failure and original animation/box/sound/romance effects.
 
-All three are registered in the single formatter_package_3e_governor_check target. The latest test-integrated source head is 3935ce518ff4085188c3c2122a47c87e26b02449; a fresh full CI run is pending on that exact head. Interactive game runtime and visual parity are not claimed.
+All three chains are registered in the single `formatter_package_3e_governor_check` target. PR-level CI [#958](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/52232507050) passed Python/tool tests, localization, Russian catalogue validation, Linux/Arch build, native CTest **186/186**, and package build.
+
+### Next bounded implementation candidate — not implemented
+
+- C10/O64–O68: suitor duel invitation and choices (5 operations).
+- C11/O70–O71: lost-duel response (2 operations).
+
+These seven operations remain part of the 55-operation Governor remainder and must not be counted as migrated. The other 48 remaining operations also remain legacy. Preserve the audit's B14 buffer/side-effect constraints. No interactive game runtime or visual parity is claimed.
 
 ## C10/C11 implementation record — pending validation
 
-**Scope:** C10/O64–O68 and C11/O70–O71 only. The implementation is prepared in the current task branch; these seven operations are not counted as complete until the production-linked CTest scenarios and required Linux/Arch CI pass.
+**Scope:** C10/O64–O68 and C11/O70–O71 only. The implementation is prepared in PR #158; these seven operations are not counted as complete until the production-linked CTest scenarios and required Linux/Arch CI pass.
 
-- **C10/O64–O68:** the opening uses typed RANK (ListIndex) followed by validated PCNAME (NameRecord); O65–O68 remain four separate literal append operations. The complete chain is wrapped at width 56 and published before the daughter duel animation and choice box. A failed stage replays the five original formatter calls once. The existing fight choice index, refusal animation/wait box, accepted-duel transition, screen flash, and sound cleanup remain outside the formatter fallback.
-- **C11/O70–O71:** the opening uses typed RANK and validated PCNAME; the younger-sister/farewell sentence remains a separate append. The complete chain is wrapped at width 48 and published before the daughter animation and box. The duel event, camera/screen restoration, Governor sounds/music, romance reset, dance-score reset and farewell transition are outside formatter replay.
-- **Production-linked scenarios added:** C10 Russian fight/refusal choice, non-Russian legacy, Pirate-Day legacy, first/middle/final fragment fallback; C11 Russian loss, non-Russian legacy, Pirate-Day legacy, first/final fragment fallback. The source contract is supplementary and the real Governor TU, formatter, StringTable, EventLog and WordWrap remain in the existing formatter_package_3e_governor_check target.
+- **C10/O64–O68:** typed RANK (ListIndex) followed by validated PCNAME (NameRecord); O65–O68 remain four separate literal append operations. The full chain is wrapped at width 56 and published before the original duel animation and choice box. A failed stage replays the five original formatter calls once. The fight/refusal choice mapping, refusal animation/wait box, accepted-duel transition, screen flash and sound cleanup remain outside formatter replay.
+- **C11/O70–O71:** typed RANK and validated PCNAME; the younger-sister/farewell sentence remains a separate append. The full chain is wrapped at width 48 and published before the daughter animation and box. Duel-result logging, camera/screen restoration, Governor sounds/music, romance reset, dance-score reset and farewell transition remain outside formatter replay.
+- **Production-linked scenarios:** C10 Russian fight/refusal choice, non-Russian legacy, Pirate-Day legacy, first/middle/final fragment fallback; C11 Russian loss, non-Russian legacy, Pirate-Day legacy, first/final fragment fallback. The source contract is supplementary; the real Governor TU, formatter, StringTable, EventLog and WordWrap remain in the existing test target.
 - **Explicit exclusions:** O69, O72–O74, C09, neighboring dialogue chains, Russian refusal translations, catalogue/resource/save changes, and interactive visual verification.
 
-**Validation gate:** pending. Do not update the migrated-operation ledger or mark C10/C11 complete until the complete Linux/Arch workflow and all registered production-linked scenarios pass on the final PR head. Interactive in-game visual verification remains a separate outstanding check.
+**Validation gate:** pending. Do not mark C10/C11 complete until all required checks pass on the final PR head. Interactive in-game visual verification remains a separate outstanding check.
