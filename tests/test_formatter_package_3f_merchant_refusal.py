@@ -78,4 +78,80 @@ for name, literal in (
     require(name in visit, f"VisitMerchant no longer selects {name}")
     require(literal in CHALLENGE, f"the original source literal for {name} changed")
 
-print("VisitMerchant refusal source contract passed")
+
+# Package 3F DivideLoot migration contract. The production function remains excluded from
+# the VisitTown headless harness; its narrow formatting helpers are production-linked.
+divide_helpers_start = TOWN_MENU.index("static bool AppendDivideLootUtf8Fragment(")
+divide_helpers_end = TOWN_MENU.index("#ifndef PIRATES_TOWNMENU_VISIT_TESTING\nbool DivideLoot()", divide_helpers_start)
+divide_helpers = TOWN_MENU[divide_helpers_start:divide_helpers_end]
+
+require(divide_helpers.count("g_textFormatter.SetText(") == 6,
+        "DivideLoot must retain all six exact legacy SetText fallback operations")
+require(divide_helpers.count("g_textFormatter.AppendText(") == 14,
+        "DivideLoot must retain all fourteen exact legacy AppendText fallback operations")
+require(divide_helpers.count("AppendDivideLootUtf8Fragment(") == 21,
+        "all twenty original DivideLoot formatter call sites must have independent UTF-8 fragment operations")
+require("Your health is @HEALTH" in divide_helpers
+        and "Though your health is @HEALTH" in divide_helpers,
+        "both original health SetText branches must remain separately formatted")
+require("g_textFormatter.m_language == LANGUAGE_RUSSIAN" in divide_helpers,
+        "DivideLoot UTF-8 formatting must remain Russian-only")
+require("!g_bTalkLikeAPirateDay" in divide_helpers,
+        "Pirate-Day DivideLoot formatting must retain legacy OnTextFormatted behavior")
+require("g_textFormatter.m_output != g_strBuffer" in divide_helpers
+        and "g_textFormatter.m_outputSize != static_cast<int>(sizeof(g_strBuffer))" in divide_helpers,
+        "DivideLoot UTF-8 publication must require the exact legacy output-buffer mirror and capacity")
+require("Utf8FormatName::TryCreate(g_playerShipNames[0])" in divide_helpers,
+        "the flagship name must be converted through the typed UTF-8 name adapter")
+require("Utf8FormatArgument::Number(crewShare)" in divide_helpers
+        and "Utf8FormatArgument::Number(playerShare)" in divide_helpers
+        and "Utf8FormatArgument::Number(elapsedYears)" in divide_helpers,
+        "all DivideLoot numeric tokens must use typed number arguments")
+require("Utf8FormatArgument::ListIndex(static_cast<std::size_t>(age))" in divide_helpers
+        and "Utf8FormatArgument::ListIndex(static_cast<std::size_t>(month))" in divide_helpers,
+        "HEALTH and MONTH must use typed list-index arguments")
+require("FormatUtf8Literal" not in divide_helpers,
+        "tokenized DivideLoot messages must not use the literal-only formatter")
+require("rand(" not in divide_helpers and "GetAgeLevel(" not in divide_helpers
+        and "SetDivisionMorale(" not in divide_helpers,
+        "formatter helpers must not repeat gameplay, age, morale or RNG side effects")
+
+divide_start = TOWN_MENU.index("bool DivideLoot()")
+divide_end = TOWN_MENU.index("void BuildTownCardScene", divide_start)
+divide = TOWN_MENU[divide_start:divide_end]
+require("BeginDivideLootOffer(offerStaging);" in divide
+        and "AppendDivideLootOfferShare(offerStaging, shareText, crewShare);" in divide
+        and "FinishDivideLootOffer(offerStaging, shareText, crewShare, g_difficulty, playerShare);" in divide,
+        "the offer must preserve the original SetText/share/morale/append ordering")
+require(divide.index("BeginDivideLootOffer(offerStaging);")
+        < divide.index("GetReformedShareStep()")
+        < divide.index("AppendDivideLootOfferShare(offerStaging, shareText, crewShare);")
+        < divide.index("SetDivisionMorale();")
+        < divide.index("FinishDivideLootOffer(offerStaging, shareText, crewShare, g_difficulty, playerShare);"),
+        "the offer's fragment order and morale side-effect boundary changed")
+require(divide.count("GetAgeLevel()") == 1,
+        "DivideLoot must compute age exactly once")
+require("playerShare = sharePercents[g_difficulty] * g_player.stock[GT_Gold] / 100;" in divide
+        and "crewShare = (g_player.stock[GT_Gold] - playerShare) / g_player.crew;" in divide
+        and "crewShare = 0;" in divide,
+        "the original player/crew share arithmetic and zero-crew branch must remain unchanged")
+require("IsFixEnabled(FIX_DivideLootMorale)" in divide
+        and "bool moraleDivided = false;" in divide
+        and "moraleDivided = true;" in divide,
+        "both DivideLoot morale-fix branches and their once-only guard must remain unchanged")
+require("choice = !twoChoices + 1;" in divide,
+        "forced retirement choice remapping must remain unchanged")
+require("if (age == s_plunderAgeRetired)" in divide,
+        "the age-based forced-retirement branch must remain unchanged")
+require("for (int month = 0; month < rand() % s_plunderMonthsSpread + s_plunderMinMonths; ++month)" in divide,
+        "the original RNG-in-loop condition and final condition draw must remain unchanged")
+require("PublishDivideLootCareer(age, g_difficulty, g_elapsedYears, choiceText, age == s_plunderAgeRetired);" in divide
+        and "PublishDivideLootRetirementConfirmation();" in divide
+        and "PublishDivideLootMonth(g_elapsedGameTicks / TICKS_PER_MONTH % s_monthsPerYear," in divide,
+        "career, confirmation and monthly messages must route through the migrated helpers")
+require("TownMenuTestPublishDivideLootOffer" in TOWN_MENU
+        and "TownMenuTestPublishDivideLootCareer" in TOWN_MENU
+        and "TownMenuTestPublishDivideLootMonth" in TOWN_MENU,
+        "production formatting helpers must be exposed only through narrow test wrappers")
+
+print("Package 3F TownMenu refusal/DivideLoot source contract passed")
