@@ -530,6 +530,7 @@ endforeach()
 foreach(case_name IN ITEMS
     c07_russian_output
     c07_non_russian_legacy
+    c07_pirate_day_legacy
     c07_first_fragment_fallback
     c07_second_fragment_fallback
     c07_condition_and_choice)
