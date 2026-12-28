@@ -89,6 +89,11 @@ require(divide_helpers.count("g_textFormatter.SetText(") == 6,
         "DivideLoot must retain all six exact legacy SetText fallback operations")
 require(divide_helpers.count("g_textFormatter.AppendText(") == 14,
         "DivideLoot must retain all fourteen exact legacy AppendText fallback operations")
+require(divide_helpers.count("AppendDivideLootUtf8Fragment(") == 21,
+        "all twenty original DivideLoot formatter call sites must have independent UTF-8 fragment operations")
+require("Your health is @HEALTH" in divide_helpers
+        and "Though your health is @HEALTH" in divide_helpers,
+        "both original health SetText branches must remain separately formatted")
 require("g_textFormatter.m_language == LANGUAGE_RUSSIAN" in divide_helpers,
         "DivideLoot UTF-8 formatting must remain Russian-only")
 require("!g_bTalkLikeAPirateDay" in divide_helpers,
