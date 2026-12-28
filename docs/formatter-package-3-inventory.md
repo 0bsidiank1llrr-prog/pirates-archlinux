@@ -2,7 +2,7 @@
 
 **Status:** historical 325-operation source census with current implementation addenda below. The original audit and pinned source inventory are preserved; the merged implementation and validation state are summarized here.
 
-> **Current implementation status — PR #156 merged at `ef193d43b0308e8baaab542df0ec6d007a8ceba5`:**
+> **Last merged implementation status — PR #156 (historical snapshot, merged at `ef193d43b0308e8baaab542df0ec6d007a8ceba5`):**
 >
 > | Group | Total | Migrated | Remaining |
 > |---|---:|---:|---:|
@@ -22,6 +22,10 @@
 > C10/O64–O68 and C11/O70–O71 are the next bounded Governor implementation candidate; neither is migrated. The 55 remaining operations are all Governor Package 3E.
 >
 > The accepted Tavern 37-category matrix remains partially covered. CI and production-linked test results do not establish exhaustive gameplay/RNG parity or interactive visual sign-off. The source census and immutable audit baselines in §§1–11 remain historical evidence and are not rewritten.
+
+> **Validated but unmerged implementation branch — PR #162:** C10/O64–O68 and C11/O70–O71 are implemented and passed CI on code head `9ef8f35ddbbf0b3f20967dbc7fdf0d8959592f36`. The validated branch ledger is **277/325 (85.2%)**, with Governor **35/83 migrated / 48 remaining**. Merged upstream `main` remains **270/325** until PR #162 is merged. [PR #162](https://github.com/knightofflamingsword-beep/pirates-archlinux/pull/162) · [CI #52238489718](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/52238489718) — all jobs passed, including native CTest **199/199** and Arch package build.
+>
+> The PR #162 test record covers the production C10 fight/refusal paths, non-Russian/Pirate-Day legacy behavior, injected first/middle/final fragment failures, the C11 lost-duel path and first/final fragment failures. Interactive in-game visual parity is not claimed.
 
 - Repository: knightofflamingsword-beep/pirates-archlinux
 - Exact audited baseline: d25baaae555ede05294f90f3c19cca7d2d2b918a
@@ -846,7 +850,7 @@ The implementation adds `TavernUtf8Chain.h`, extends `TownUtf8Chain.h` with vect
 This is the historical implementation record for PR #136. The PR was subsequently merged after CI #844 passed 110/110 native CTest cases, Linux/Arch build and package build. The 37-category matrix remains partial; no exhaustive gameplay/RNG/UI/visual parity is claimed.
 
 
-## 14. Current implementation ledger — PR #156 merged 2026-12-28
+## 14. Historical merged implementation ledger — PR #156 (2026-12-28)
 
 **Verified upstream main / PR #156 merge commit:** `ef193d43b0308e8baaab542df0ec6d007a8ceba5`.  
 **PR:** [#156 — Integrate pending UTF-8 formatter migrations](https://github.com/knightofflamingsword-beep/pirates-archlinux/pull/156).  
@@ -888,3 +892,26 @@ Package 3F is complete: VisitMerchant 3/3, DivideLoot 20/20, and TradeScreen pri
 PR #156 was squash-merged at `ef193d43b0308e8baaab542df0ec6d007a8ceba5`. CI #958 ran on PR head `233500473dec95d93f848f7a6d7e8d6044f604cd` and passed all jobs: Python/tool tests, localization tests, Russian catalogue validation, Linux/Arch build, native CTest **186/186**, and Arch package build.
 
 Earlier addenda and immutable source-audit records remain historical. Their earlier totals are retained only as dated snapshots; this section is the current ledger. The 37-category Tavern matrix remains partial, and no exhaustive gameplay/RNG or interactive visual-parity result is claimed.
+
+
+## 15. Validated but unmerged Governor implementation — PR #162
+
+**PR:** [#162 — Governor C10/C11 UTF-8 migration](https://github.com/knightofflamingsword-beep/pirates-archlinux/pull/162) (open, not merged).  
+**Base:** `8b63dd835eea1230d0a736b86328392fbcb0ccf4`.  
+**Validated implementation code head:** `9ef8f35ddbbf0b3f20967dbc7fdf0d8959592f36`.  
+**CI:** [#52238489718](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/52238489718) — Python/tool tests, localization, Russian catalogue validation, Linux/Arch build, native CTest **199/199**, and Arch package build all passed.
+
+| Group | Total | Migrated on PR #162 branch | Remaining |
+|---|---:|---:|---:|
+| 3A | 35 | 35 | 0 |
+| 3B | 20 | 20 | 0 |
+| 3C | 68 | 68 | 0 |
+| 3D | 84 | 84 | 0 |
+| 3E Governor | 83 | 35 | 48 |
+| 3F Exceptional dialogues | 33 | 33 | 0 |
+| Separate residuals | 2 | 2 | 0 |
+| **Total** | **325** | **277** | **48** |
+
+Governor's 35 migrated operations are C02/O07–O18 (12), C05/O29–O31 (3), C06/O32–O33 (2), C07/O42–O43 (2), C08/O53–O58 (6), C09/O60–O62 (3), C10/O64–O68 (5), and C11/O70–O71 (2). The seven newly validated operations use the existing `formatter_package_3e_governor_check` production-linked target. The CI run reports **199/199** native tests, including 54 Package 3E cases. The new tests cover C10 fight/refusal, non-Russian and Pirate-Day legacy paths, complete-chain fallback at first/middle/final fragment points, C11 lost-duel behavior, and its failure fallback points.
+
+The 277/325 figure is the validated PR-branch ledger, not the merged-main count. Until PR #162 is merged, upstream `main` remains at PR #156/#160's 270/325. The accepted read-only 83-operation source census remains unchanged. The broader Tavern 37-category matrix and interactive visual parity remain partial and are not implied by this CI result.

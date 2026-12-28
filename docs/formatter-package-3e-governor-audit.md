@@ -634,9 +634,20 @@ The C08 production-linked scenarios cover inventory 0/1/2, APROP1/APROP2 selecti
 
 All three chains are registered in the single `formatter_package_3e_governor_check` target. PR-level CI [#958](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/52232507050) passed Python/tool tests, localization, Russian catalogue validation, Linux/Arch build, native CTest **186/186**, and package build.
 
-### Next bounded implementation candidate — not implemented
+### Next bounded implementation candidate after PR #156 (historical snapshot)
 
 - C10/O64–O68: suitor duel invitation and choices (5 operations).
 - C11/O70–O71: lost-duel response (2 operations).
 
-These seven operations remain part of the 55-operation Governor remainder and must not be counted as migrated. The other 48 remaining operations also remain legacy. Preserve the audit's B14 buffer/side-effect constraints. No interactive game runtime or visual parity is claimed.
+At the PR #156 snapshot, these seven operations were part of the 55-operation Governor remainder; the other 48 operations also remained legacy. PR #162 below records the later implementation and validation of C10/C11. Preserve the audit's B14 buffer/side-effect constraints. No interactive game runtime or visual parity is claimed.
+
+## C10/C11 implementation record — CI validation passed
+
+**Scope:** C10/O64–O68 and C11/O70–O71 only. The seven operations are implemented and validated on PR #162's code head `9ef8f35ddbbf0b3f20967dbc7fdf0d8959592f36`. They count in the validated PR branch ledger below; upstream `main` remains at the prior merged count until PR #162 is merged.
+
+- **C10/O64–O68:** typed RANK (ListIndex) and validated PCNAME (NameRecord) in O64; O65–O68 remain four individual literal appends. The five-operation chain uses WordWrap(56, 0), publishes before the original duel animation and choice box, and falls back by replaying the complete five legacy formatter operations exactly once. Original fight/refusal choice behavior and accepted duel transition remain outside formatter replay.
+- **C11/O70–O71:** typed RANK and validated PCNAME in O70, with the younger-sister/farewell sentence as a separate append. The two-operation chain uses WordWrap(48, 0), publishes before the daughter animation/box, and falls back through both original legacy calls. Duel logging, camera/screen restore, Governor audio/music, romance/score reset and farewell transition remain outside formatter replay.
+- **Production-linked scenarios:** C10 Russian fight/refusal, non-Russian legacy, Pirate-Day legacy, and first/middle/final fragment fallback; C11 actual lost-duel path, non-Russian legacy, Pirate-Day legacy, and first/final fragment fallback. These run through the production `RunGovernorSuitorDuel` state machine in the existing `formatter_package_3e_governor_check` target. Source contract checks are supplementary.
+- **Exclusions:** O69 remains a legacy formatter call. O72–O74, C09, neighboring dialogue chains, Russian refusal translations, catalogue/resource/save changes, and interactive visual verification remain out of scope.
+
+**Validation:** passed in [PR workflow run #52238489718](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/52238489718) on code head `9ef8f35ddbbf0b3f20967dbc7fdf0d8959592f36`. The Python job passed tool tests, localization tests and Russian catalogue validation. The Linux/Arch job passed the production build, native CTest **199/199**, and Arch package build. The Governor Package 3E group reports 54 passing CTest cases, including all C10/C11 runtime and source-contract scenarios. The validated PR branch ledger is **277/325 overall (85.2%)**, with **35/83 Governor operations migrated and 48 remaining**; the last merged mainline ledger remains 270/325 until PR #162 is merged. No interactive in-game visual sign-off is claimed.

@@ -1,12 +1,12 @@
 # Formatter migration roadmap — plan after analytical closure
 
-**Status:** Formatter Package 3 has **270/325 operations migrated** on upstream `main` (83.1%) at PR #156's merge commit. PR #156 completed the bounded Governor C02/C08/C09 migrations and all Package 3F migrations; PRs #140/#141 had already completed both separate residuals. CI #958 passed completely, including 186/186 native CTest. The broader Tavern 37-category audit matrix and full interactive game/visual parity remain partial.  
+**Status:** PR #162's Governor C10/C11 implementation has passed its complete PR workflow. The validated PR branch contains **277/325 operations (85.2%)**, including **35/83 Governor operations** with 48 remaining. The current merged upstream `main` remains at **270/325 (83.1%)** until PR #162 is reviewed and merged. CI #52238489718 passed Python/tool tests, localization, Russian catalogue validation, Linux/Arch build, native CTest **199/199**, and Arch package build. The broader Tavern 37-category audit matrix and full interactive game/visual parity remain partial.  
 **Historical audit baseline:** e5c2cc66c9fa67a8c6df719efb137b207a1d45a5  
-**Current upstream main:** `ef193d43b0308e8baaab542df0ec6d007a8ceba5`  
+**Current upstream main / PR #162 base:** `8b63dd835eea1230d0a736b86328392fbcb0ccf4`  
 **PR #156 merge commit:** `ef193d43b0308e8baaab542df0ec6d007a8ceba5`  
 **Resources submodule:** 9670b872380232611887a65837e1841314b07fe7  
 **Platform:** Linux/Arch only.  
-**Remaining Package 3 inventory:** 55 operations, all in Governor Package 3E.  
+**Remaining Package 3 inventory:** 48 operations on the validated PR #162 branch; upstream `main` retains 55 until that PR merges.  
 
 ## 1. Current inventory and status
 
@@ -18,12 +18,12 @@ Package 3 retains its historical census of 325 raw formatter operations across s
 | 3B | 20 | 20 | 0 |
 | 3C | 68 | 68 | 0 |
 | 3D | 84 | 84 | 0 |
-| 3E Governor | 83 | 28 | 55 |
+| 3E Governor | 83 | 35 | 48 |
 | 3F Exceptional dialogues | 33 | 33 | 0 |
 | Separate residuals | 2 | 2 | 0 |
-| **Total** | **325** | **270** | **55** |
+| **Total** | **325** | **277** | **48** |
 
-**Overall Package 3 migration: 270/325 (83.1%).** The 28 migrated Governor operations are C02/O07–O18 (12), C05/O29–O31 (3), C06/O32–O33 (2), C07/O42–O43 (2), C08/O53–O58 (6), and C09/O60–O62 (3). All 55 remaining operations belong to Governor Package 3E.
+**Validated PR #162 branch: 277/325 (85.2%).** The 35 migrated Governor operations are C02/O07–O18 (12), C05/O29–O31 (3), C06/O32–O33 (2), C07/O42–O43 (2), C08/O53–O58 (6), C09/O60–O62 (3), C10/O64–O68 (5), and C11/O70–O71 (2). The branch has 48 remaining Governor operations. The merged upstream base remains at 270/325 (83.1%) until PR #162 is merged.
 
 Package 3F is complete: VisitMerchant 3/3, DivideLoot 20/20, and the TradeScreen prize panel 10/10. The two separately scoped residuals are also complete: TradeScreen fleet-full warning (1) and Shipwright refusal (1). See [the full Package 3F audit](formatter-package-3f-exceptional-dialogues-audit.md).
 
@@ -35,13 +35,13 @@ PR #156's Governor implementation comprises:
 - C08/O53–O58: jewelry request/response, 6 operations.
 - C09/O60–O62: fiancé challenge, 3 operations.
 
-The remaining 55 operations all belong to Governor Package 3E. C10/O64–O68 (suitor duel invitation and choices) and C11/O70–O71 (lost-duel response) are the next bounded implementation candidate; neither is implemented or included in the migrated count.
+The 48 operations remaining on the validated PR #162 branch all belong to Governor Package 3E. C10/O64–O68 and C11/O70–O71 are implemented and CI-validated in PR #162; they are not yet part of merged `main`.
 
 The original 325-operation source census and accepted read-only audits remain immutable. The current count is an implementation ledger, not blanket authorization for any further migration.
 
 ## 2. Read-only analytical closure and owner review
 
-The accepted Package 3 analysis remains reconciled in [docs/formatter-analytical-closure.md](formatter-analytical-closure.md). Its original audit baselines are historical and remain unchanged; current implementation accounting is 270/325 (83.1%) at `ef193d43b0308e8baaab542df0ec6d007a8ceba5`.
+The accepted Package 3 analysis remains reconciled in [docs/formatter-analytical-closure.md](formatter-analytical-closure.md). Its original audit baselines are historical and remain unchanged. The merged upstream base at `8b63dd835eea1230d0a736b86328392fbcb0ccf4` is 270/325; PR #162 adds seven validated Governor operations on its branch, bringing that branch to 277/325 until merge.
 
 PR #156 is merged. Its final PR-level CI run [#958](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/52232507050) completed successfully:
 - Python/tool tests passed.
@@ -77,12 +77,12 @@ Detailed TownGossip audit: [formatter-package-3c-towngossip-audit.md](formatter-
 - The Linux production-linked target compiles and executes the real `Tavern.cpp`, `TextFormatter`, `WordWrap`, EventLog/delivery producers and real Russian resources through narrow headless seams. Thirty-six production-linked Package 3D CTest scenarios cover typed names/raw separators, event and delivery chains, delivery-type/side-effect behavior, non-Russian replay, actual scene leave, hostile-haven refusal, the four intro variants, five bartender remarks, captain refusal and barmaid apology. CI #844 passed 110/110 native tests, Linux/Arch build and package build. No visual parity check or full 37-category matrix is claimed.
 - Do not invent a stock `DeliveryMission` fixture or infer a modded field contract. The 37-category matrix remains partial; `docs/testing-baseline.md` maps every audit ID to existing evidence and remaining gaps. PR #136 is merged; no complete visual/gameplay parity is claimed.
 
-### Stage 3E — Governor (partial: 28/83 operations migrated)
+### Stage 3E — Governor (partial: 35/83 on validated PR #162 branch; 28/83 on merged main)
 
 - Inventory: 83 operations; immutable read-only audit baseline `e5c2cc66c9fa67a8c6df719efb137b207a1d45a5`.
 - PR #156 migrated C02/O07–O18 (12), C08/O53–O58 (6), and C09/O60–O62 (3), completing the earlier C05/O29–O31 (3), C06/O32–O33 (2), and C07/O42–O43 (2): **28/83 migrated, 55 remaining**.
 - PR #156's merge commit is `ef193d43b0308e8baaab542df0ec6d007a8ceba5`; CI #958 passed all jobs, including 186/186 native CTest and the Arch package build.
-- The remaining 55 operations all belong to Governor Package 3E. C10/O64–O68 (suitor duel invitation and choices) and C11/O70–O71 (lost-duel response) are the next bounded implementation candidate, not completed work.
+- PR #162 implements C10/O64–O68 (5) and C11/O70–O71 (2), bringing the validated branch to **35/83 migrated, 48 remaining**. Its CI [#52238489718](https://github.com/knightofflamingsword-beep/pirates-archlinux/actions/runs/52238489718) passed Python/tool and localization checks, Russian catalogue validation, Linux/Arch build, native CTest **199/199**, and Arch package build. PR #162 remains open and unmerged, so merged `main` stays at 28/83 until merge.
 - Preserve B14's conditional overwrite/unconditional consumer behavior and buffer carry-forward. Side-effecting helper ownership remains outside formatter fallback/replay. Do not infer interactive game or visual parity from the production-linked tests.
 
 ### Stage 3F — Exceptional dialogues (complete: 33/33 operations migrated)
@@ -125,7 +125,7 @@ For each approved coherent migration group:
 
 ## 6. Explicit project guardrail
 
-**Implementation authorization is task-scoped.** Package 3A–3D, Governor C02/C05/C06/C07/C08/C09 (28 operations), all 33 Package 3F operations, and both separate residuals are merged. Only 55 Governor operations remain; C10/C11 are the next bounded candidate and are not implemented. Refusal translations remain deferred; preserve the English-source fallback. The six formatter-core gaps retain their individual dispositions. The broader 37-category Tavern matrix and in-game visual sign-off remain outstanding.
+**Implementation authorization is task-scoped.** Package 3A–3D, Governor C02/C05/C06/C07/C08/C09 (28 operations), all 33 Package 3F operations, and both separate residuals are merged. C10/C11 add seven validated operations on the open PR #162 branch; 48 Governor operations remain on that branch, while merged `main` remains at 55 until PR #162 merges. Refusal translations remain deferred; preserve the English-source fallback. The six formatter-core gaps retain their individual dispositions. The broader 37-category Tavern matrix and in-game visual sign-off remain outstanding.
 
 The six formatter-core gaps retain their individual dispositions. The broader 37-category Tavern matrix and in-game visual sign-off remain outstanding.
 

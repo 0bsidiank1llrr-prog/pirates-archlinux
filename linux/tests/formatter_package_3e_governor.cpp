@@ -27,6 +27,8 @@ bool GovernorTestRunJewelryRequest(int cityIndex, int inventory, int choice, int
 bool GovernorTestRunDiplomacySummary(int cityIndex, int failOperation, bool forceLegacy,
                                       int expectedAtWarMask, int expectedEnemies);
 bool GovernorTestRunFianceChallenge(int cityIndex, int failOperation);
+bool GovernorTestRunSuitorDuel(int cityIndex, int choice, int duelResult,
+                                int invitationFailure, int lossFailure);
 
 float g_pendingScreenFlash = 0.0f;
 Sound2D* g_sceneSpeech = nullptr;
@@ -67,6 +69,10 @@ unsigned int s_fencingFlagsAtDuel = 0;
 std::string s_fencingTextAtDuel;
 int s_fencingDuelStage = -1;
 int s_fencingDuelNation = -1;
+int s_suitorPushScreenCalls = 0;
+int s_suitorPopScreenCalls = 0;
+int s_suitorStreamingResetCalls = 0;
+int s_suitorDuelResult = 0;
 
 struct JewelryBoxCall {
     int x;
@@ -134,6 +140,10 @@ void ResetEffects()
     s_fencingTextAtDuel.clear();
     s_fencingDuelStage = -1;
     s_fencingDuelNation = -1;
+    s_suitorPushScreenCalls = 0;
+    s_suitorPopScreenCalls = 0;
+    s_suitorStreamingResetCalls = 0;
+    s_suitorDuelResult = DO_Won;
     s_captureJewelryEvents = false;
     s_jewelryEvents.clear();
     s_jewelryBoxes.clear();
@@ -1128,6 +1138,307 @@ void TestLegacyFianceChallenge(int language, bool pirateDay)
             "intentional non-Russian / Pirate-Day legacy path must not report UTF-8 fallback");
 }
 
+const char kSuitorOpening[] =
+    "'@RANK @PCNAME, I knew that your courage would not desert you. ";
+const char kSuitorFountain[] = "My jealous fiance awaits you by the fountain. ";
+const char kSuitorInjury[] = "I pray no harm will come to you.'\n";
+const char kSuitorFight[] = " Have no fear madam, I will deal with him quickly.\n";
+const char kSuitorSword[] = " Oh darn, I forgot my sword.\n";
+const char kSuitorLossOpening[] =
+    "'My my, @RANK @PCNAME, I trust you are not seriously injured. ";
+const char kSuitorLossFarewell[] =
+    "Perhaps you would do well to meet my younger sister. Good bye.'\n";
+
+void InitializeSuitor(int language = LANGUAGE_RUSSIAN, bool pirateDay = false)
+{
+    Package3AResetGameState();
+    Initialize(NAT_Spanish, R_Captain);
+    Package3ASetPlayerNames();
+    g_textFormatter.m_language = language;
+    g_bTalkLikeAPirateDay = pirateDay;
+    g_cityStats[0].nation = NAT_Spanish;
+    g_cityStats[0].flags = (eCityFlags)(CF_DaughterCameThisVisit | CF_MetDaughter);
+    g_cities[0].romanceProgress = RP_WonDuel;
+    g_cities[0].totalDanceScore = 777;
+    g_cities[0].playerFavor = 5;
+    g_hudWidth = 640;
+    g_hudHeight = 480;
+    g_pendingScreenFlash = 0.0f;
+    g_sceneEndsBoxWait = 0;
+    s_captureFianceEvents = true;
+    s_fianceEvents.clear();
+    s_fianceBoxes.clear();
+}
+
+std::string RussianSuitorInvitationWrappedExpected()
+{
+    const auto playerName = Utf8FormatName::TryCreate(g_playerName);
+    Require(playerName.has_value(), "C10 PCNAME must have valid UTF-8 NameRecord metadata");
+    std::string raw;
+    raw += ExpectedFianceUtf8Fragment(
+        kSuitorOpening, {Utf8FormatArgument::ListIndex(R_Captain), *playerName});
+    raw += ExpectedFianceUtf8Fragment(kSuitorFountain, {});
+    raw += ExpectedFianceUtf8Fragment(kSuitorInjury, {});
+    raw += ExpectedFianceUtf8Fragment(kSuitorFight, {});
+    raw += ExpectedFianceUtf8Fragment(kSuitorSword, {});
+    return WrappedExpectedAtWidth(raw, 56);
+}
+
+std::string LegacySuitorInvitationWrappedExpected()
+{
+    char saved[sizeof(g_strBuffer)];
+    std::memcpy(saved, g_strBuffer, sizeof(saved));
+    g_textFormatter.SetText(kSuitorOpening, R_Captain, g_playerName);
+    g_textFormatter.AppendText(kSuitorFountain);
+    g_textFormatter.AppendText(kSuitorInjury);
+    g_textFormatter.AppendText(kSuitorFight);
+    g_textFormatter.AppendText(kSuitorSword);
+    WordWrap(56, 0);
+    const std::string wrapped(g_strBuffer);
+    std::memcpy(g_strBuffer, saved, sizeof(saved));
+    return wrapped;
+}
+
+std::string RussianSuitorLossWrappedExpected()
+{
+    const auto playerName = Utf8FormatName::TryCreate(g_playerName);
+    Require(playerName.has_value(), "C11 PCNAME must have valid UTF-8 NameRecord metadata");
+    std::string raw;
+    raw += ExpectedFianceUtf8Fragment(
+        kSuitorLossOpening, {Utf8FormatArgument::ListIndex(R_Captain), *playerName});
+    raw += ExpectedFianceUtf8Fragment(kSuitorLossFarewell, {});
+    return WrappedExpectedAtWidth(raw, 48);
+}
+
+std::string LegacySuitorLossWrappedExpected()
+{
+    char saved[sizeof(g_strBuffer)];
+    std::memcpy(saved, g_strBuffer, sizeof(saved));
+    g_textFormatter.SetText(kSuitorLossOpening, R_Captain, g_playerName);
+    g_textFormatter.AppendText(kSuitorLossFarewell);
+    WordWrap(48, 0);
+    const std::string wrapped(g_strBuffer);
+    std::memcpy(g_strBuffer, saved, sizeof(saved));
+    return wrapped;
+}
+
+void VerifySuitorBox(const std::string& expected, bool refusal = false)
+{
+    Require(s_fianceBoxes.size() == (refusal ? 2u : 1u),
+            "the suitor invitation must show its choice box and only the original refusal wait box when declined");
+    Require(s_fianceBoxes[0].text == expected,
+            "suitor dialogue output differs at the real Governor box boundary");
+    Require(s_fianceBoxes[0].x == g_hudWidth / 8 && s_fianceBoxes[0].y == 8 &&
+                s_fianceBoxes[0].timeout == MESSAGE_BOX_NO_TIMEOUT,
+            "suitor dialogue box coordinates and timeout must remain unchanged");
+    Require(std::string(g_strBuffer) == (refusal ? "" : expected),
+            "the final suitor buffer must reflect the original choice / refusal clear");
+    std::vector<std::string> events = {
+        std::string("animation:") + std::to_string(DAUGHTER_ANIM_DUEL),
+        "box", "release", "release", "release"
+    };
+    if (refusal) {
+        Require(s_fianceBoxes[1].text.empty() &&
+                    s_fianceBoxes[1].x == g_hudWidth / 4 && s_fianceBoxes[1].y == 16 &&
+                    s_fianceBoxes[1].timeout == 9999,
+                "the refusal wait box must retain its empty text, geometry and timeout");
+        events.push_back(std::string("animation:") + std::to_string(DAUGHTER_ANIM_DUEL_REFUSED));
+        events.push_back("box");
+        events.push_back("release");
+        events.push_back("release");
+        events.push_back("release");
+        Require(g_sceneEndsBoxWait == 0,
+                "the refusal wait must clear g_sceneEndsBoxWait after the box");
+    }
+    Require(s_fianceEvents == events,
+            "suitor choice must preserve duel animation, choice box, refusal animation/wait and sound cleanup order");
+    Require(s_releaseSpeechCalls == (refusal ? 6 : 3) &&
+                s_animationCalls == (refusal ? 2 : 1),
+            "suitor choice must execute only the original animations and sound cleanups");
+}
+
+std::vector<std::string> SuitorAcceptedWinEvents()
+{
+    return {
+        std::string("animation:") + std::to_string(DAUGHTER_ANIM_DUEL),
+        "box", "release", "release", "release",
+        std::string("animation:") + std::to_string(DAUGHTER_ANIM_DUEL_ACCEPTED),
+        "box", "release", "release", "release",
+        "pop-screen", "landscape-stream", "stop-mansion", "pop-camera", "duel",
+        "restore-camera", "push-screen", "start-sounds", "music"
+    };
+}
+
+std::vector<std::string> SuitorLossEvents()
+{
+    std::vector<std::string> events = SuitorAcceptedWinEvents();
+    events.push_back(std::string("animation:") + std::to_string(DAUGHTER_ANIM_DUEL));
+    events.push_back("box");
+    events.push_back("release");
+    events.push_back("release");
+    events.push_back("release");
+    return events;
+}
+
+void VerifySuitorInvitationBox(const std::string& expected)
+{
+    Require(!s_fianceBoxes.empty() && s_fianceBoxes[0].text == expected,
+            "C10 invitation must be complete and wrapped before the first daughter box");
+    Require(s_fianceBoxes[0].x == g_hudWidth / 8 && s_fianceBoxes[0].y == 8 &&
+                s_fianceBoxes[0].timeout == MESSAGE_BOX_NO_TIMEOUT,
+            "C10 invitation box coordinates and timeout must remain unchanged");
+    Require(g_pendingScreenFlash != 0.0f,
+            "C10 must preserve the original screen-flash anchor");
+}
+
+void VerifySuitorAcceptedWin(const std::string& expected)
+{
+    VerifySuitorInvitationBox(expected);
+    Require(s_fianceBoxes.size() == 2 && s_fianceBoxes[1].text.empty() &&
+                s_fianceBoxes[1].x == g_hudWidth / 4 && s_fianceBoxes[1].y == 16 &&
+                s_fianceBoxes[1].timeout == 9999,
+            "the accepted-duel wait box must preserve its empty text, geometry and timeout");
+    Require(s_fianceEvents == SuitorAcceptedWinEvents(),
+            "C10 accepted path must preserve animation, wait, screen, streaming, audio, camera and duel order");
+    Require(s_fencingDuelCalls == 1 && s_suitorPopScreenCalls == 1 &&
+                s_suitorStreamingResetCalls == 1 && s_fencingStopMansionCalls == 1 &&
+                s_fencingPopCameraCalls == 1 && s_fencingRestoreCameraCalls == 1 &&
+                s_suitorPushScreenCalls == 1 && s_fencingStartGovernorSoundsCalls == 1 &&
+                s_fencingMusicCalls == 1 && s_fencingStopMansionArgument,
+            "each C10 accepted-duel scene/gameplay operation must execute exactly once with stopMusic=true");
+    Require(s_fencingDuelStage == DST_GardenFountain,
+            "the suitor duel must retain DST_GardenFountain; captured stage was " +
+                std::to_string(s_fencingDuelStage));
+    Require(s_fencingDuelNation == NAT_Spanish,
+            "the suitor duel must retain the governor's nation; captured nation was " +
+                std::to_string(s_fencingDuelNation));
+    Require(g_logEventCount == 1 && g_eventLog[0].type == LE_PlayerDueledSuitor,
+            "the accepted suitor duel must publish exactly one duel-result event");
+    Require(g_cities[0].romanceProgress == static_cast<int>(RP_WonDuel) + 1 &&
+                g_cities[0].playerFavor == 6,
+            "a won suitor duel must advance romance and daughter favor exactly once");
+    Require(g_sceneEndsBoxWait == 0 && s_releaseSpeechCalls == 6 && s_animationCalls == 2,
+            "C10 accepted path must restore wait state and release both dialog sound groups");
+}
+
+void TestC10RussianChoice(int choice)
+{
+    InitializeSuitor();
+    const std::string expected = RussianSuitorInvitationWrappedExpected();
+    const bool shouldLeave = GovernorTestRunSuitorDuel(0, choice, DO_Won, 0, 0);
+    if (choice == 0) {
+        Require(!shouldLeave, "SUITOR_CHOICE_FIGHT must continue into the accepted duel");
+        VerifySuitorAcceptedWin(expected);
+    } else {
+        Require(shouldLeave, "every non-fight choice must take the original refusal/farewell branch");
+        VerifySuitorInvitationBox(expected);
+        Require(s_fianceBoxes.size() == 2 && s_fianceBoxes[1].text.empty() &&
+                    s_fianceBoxes[1].x == g_hudWidth / 4 && s_fianceBoxes[1].y == 16 &&
+                    s_fianceBoxes[1].timeout == 9999,
+                "the refusal wait box must retain its original geometry and timeout");
+        const std::vector<std::string> expectedEvents = {
+            std::string("animation:") + std::to_string(DAUGHTER_ANIM_DUEL),
+            "box", "release", "release", "release",
+            std::string("animation:") + std::to_string(DAUGHTER_ANIM_DUEL_REFUSED),
+            "box", "release", "release", "release"
+        };
+        Require(s_fianceEvents == expectedEvents && s_fencingDuelCalls == 0 &&
+                    s_suitorPopScreenCalls == 0 && g_logEventCount == 0,
+                "C10 refusal must not enter the duel or replay accepted-path side effects");
+        Require(g_sceneEndsBoxWait == 0 && s_releaseSpeechCalls == 6 && s_animationCalls == 2,
+                "C10 refusal must restore wait state and clean up each dialog sound group once");
+    }
+    Require(s_fallbackDiagnostics == 0, "valid Russian C10 must not use legacy fallback");
+}
+
+void TestC10Legacy(int language, bool pirateDay)
+{
+    InitializeSuitor(language, pirateDay);
+    const std::string expected = LegacySuitorInvitationWrappedExpected();
+    Require(!GovernorTestRunSuitorDuel(0, 0, DO_Won, 0, 0),
+            "the legacy C10 path must preserve the fight choice and accepted duel");
+    VerifySuitorAcceptedWin(expected);
+    Require(s_fallbackDiagnostics == 0,
+            "intentional non-Russian / Pirate-Day C10 path must not report UTF-8 fallback");
+}
+
+void TestC10AtomicFallback(int failOperation)
+{
+    InitializeSuitor();
+    const std::string expected = LegacySuitorInvitationWrappedExpected();
+    Require(!GovernorTestRunSuitorDuel(0, 0, DO_Won, failOperation, 0),
+            "C10 fallback must preserve the original accepted-duel transition");
+    VerifySuitorAcceptedWin(expected);
+    Require(s_fallbackDiagnostics == 1,
+            "one failed C10 fragment must replay all five original operations exactly once");
+}
+
+void VerifySuitorLossState(const std::string& invitationExpected, const std::string& lossExpected)
+{
+    VerifySuitorInvitationBox(invitationExpected);
+    Require(s_fianceBoxes.size() == 3 && s_fianceBoxes[1].text.empty() &&
+                s_fianceBoxes[1].x == g_hudWidth / 4 && s_fianceBoxes[1].y == 16 &&
+                s_fianceBoxes[1].timeout == 9999,
+            "the accepted-duel wait box must remain between C10 and C11");
+    Require(s_fianceBoxes[2].text == lossExpected &&
+                s_fianceBoxes[2].x == g_hudWidth / 8 && s_fianceBoxes[2].y == 8 &&
+                s_fianceBoxes[2].timeout == MESSAGE_BOX_NO_TIMEOUT,
+            "C11 loss response must be wrapped and shown in the original daughter box");
+    Require(g_logEventCount == 1 && g_eventLog[0].type == LE_PlayerDueledSuitor &&
+                g_eventLog[0].arg1 == 0 && g_eventLog[0].arg2 == 0 && g_eventLog[0].arg3 == 0,
+            "the production C11 loss handler must publish exactly one original suitor-duel event");
+    Require(g_cities[0].romanceProgress == RP_None && g_cities[0].totalDanceScore == 0,
+            "C11 loss must reset romance progress and dance score exactly as before");
+    Require(s_fencingRestoreCameraCalls == 1 && s_suitorPushScreenCalls == 1 &&
+                s_fencingStartGovernorSoundsCalls == 1 && s_fencingMusicCalls == 1 &&
+                s_suitorPopScreenCalls == 1 && s_suitorStreamingResetCalls == 1 &&
+                s_fencingStopMansionCalls == 1 && s_fencingStopMansionArgument &&
+                s_fencingPopCameraCalls == 1 && s_fencingDuelCalls == 1,
+            "C11 must preserve exactly-once camera, screen, streaming, sound, music and duel operations");
+    Require(s_fianceEvents == SuitorLossEvents(),
+            "C11 loss must preserve the complete C10/duel/C11 animation, box and cleanup order");
+    Require(g_sceneEndsBoxWait == 0 && s_releaseSpeechCalls == 9 && s_animationCalls == 3,
+            "C11 loss must release all three dialog sound groups and restore wait state");
+}
+
+void TestC11RussianLoss()
+{
+    InitializeSuitor();
+    const std::string invitation = RussianSuitorInvitationWrappedExpected();
+    const std::string loss = RussianSuitorLossWrappedExpected();
+    const int losingResult = (DO_Won == 0 ? 1 : 0);
+    Require(GovernorTestRunSuitorDuel(0, 0, losingResult, 0, 0),
+            "the production C11 loss handler must select the farewell path");
+    VerifySuitorLossState(invitation, loss);
+    Require(s_fallbackDiagnostics == 0, "valid Russian C11 must not use legacy fallback");
+}
+
+void TestC11LegacyLoss(int language, bool pirateDay)
+{
+    InitializeSuitor(language, pirateDay);
+    const std::string invitation = LegacySuitorInvitationWrappedExpected();
+    const std::string loss = LegacySuitorLossWrappedExpected();
+    const int losingResult = (DO_Won == 0 ? 1 : 0);
+    Require(GovernorTestRunSuitorDuel(0, 0, losingResult, 0, 0),
+            "the C11 loss handler must retain the original non-winning result path");
+    VerifySuitorLossState(invitation, loss);
+    Require(s_fallbackDiagnostics == 0,
+            "intentional non-Russian / Pirate-Day C11 path must not report UTF-8 fallback");
+}
+
+void TestC11AtomicFallback(int failOperation)
+{
+    InitializeSuitor();
+    const std::string invitation = RussianSuitorInvitationWrappedExpected();
+    const std::string loss = LegacySuitorLossWrappedExpected();
+    const int losingResult = (DO_Won == 0 ? 1 : 0);
+    Require(GovernorTestRunSuitorDuel(0, 0, losingResult, 0, failOperation),
+            "C11 fallback must retain the lost-duel farewell path");
+    VerifySuitorLossState(invitation, loss);
+    Require(s_fallbackDiagnostics == 1,
+            "one failed C11 fragment must replay the complete two-operation legacy chain");
+}
+
 void TestFianceChallengeAtomicFallback(int failOperation)
 {
     InitializeFianceChallenge();
@@ -1146,6 +1457,13 @@ int GovernorPackage3ECaptureFianceBox(int x, int y, unsigned int timeoutMs, cons
     if (s_captureFianceEvents) s_fianceEvents.emplace_back("box");
     s_fianceBoxes.push_back({x, y, timeoutMs, text != nullptr ? text : ""});
     return 0;
+}
+
+int GovernorPackage3ECaptureSuitorBox(int x, int y, unsigned int timeoutMs, const char* text, int choice)
+{
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("box");
+    s_fianceBoxes.push_back({x, y, timeoutMs, text != nullptr ? text : ""});
+    return choice;
 }
 
 void OutputRemarkStringF(const char*, ...)
@@ -1210,26 +1528,54 @@ void GovernorPackage3ERecordFencingStopMansionSounds(bool stopMusic)
 {
     ++s_fencingStopMansionCalls;
     s_fencingStopMansionArgument = stopMusic;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("stop-mansion");
 }
 
 void GovernorPackage3ERecordFencingPopCamera()
 {
     ++s_fencingPopCameraCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("pop-camera");
 }
 
 void GovernorPackage3ERecordFencingRestoreTownCamera()
 {
     ++s_fencingRestoreCameraCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("restore-camera");
 }
 
 void GovernorPackage3ERecordFencingStartGovernorSounds()
 {
     ++s_fencingStartGovernorSoundsCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("start-sounds");
 }
 
 void GovernorPackage3ERecordFencingMusic()
 {
     ++s_fencingMusicCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("music");
+}
+
+void GovernorPackage3ERecordSuitorPushTownScreenState()
+{
+    ++s_suitorPushScreenCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("push-screen");
+}
+
+void GovernorPackage3ERecordSuitorPopScreenState()
+{
+    ++s_suitorPopScreenCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("pop-screen");
+}
+
+void GovernorPackage3ERecordSuitorLandscapeStreaming()
+{
+    ++s_suitorStreamingResetCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("landscape-stream");
+}
+
+void GovernorPackage3ESetSuitorDuelResult(int result)
+{
+    s_suitorDuelResult = result;
 }
 
 DuelOutcome* Duel(int stage, DuelOutcome* pOutcome, int playerCrew, int playerLevel, int opponentCrew,
@@ -1245,11 +1591,12 @@ DuelOutcome* Duel(int stage, DuelOutcome* pOutcome, int playerCrew, int playerLe
     (void)tavernInterface;
     (void)options;
     ++s_fencingDuelCalls;
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("duel");
     s_fencingFlagsAtDuel = g_gameFlags;
     s_fencingTextAtDuel = g_strBuffer;
     s_fencingDuelStage = stage;
     s_fencingDuelNation = nation;
-    pOutcome->wonLost = DO_Won;
+    pOutcome->wonLost = static_cast<decltype(pOutcome->wonLost)>(s_suitorDuelResult);
     return pOutcome;
 }
 
@@ -1353,6 +1700,30 @@ int main(int argc, char** argv)
             TestFianceChallengeAtomicFallback(2);
         } else if (scenario == "c09_last_fragment_fallback") {
             TestFianceChallengeAtomicFallback(3);
+        } else if (scenario == "c10_russian_fight_choice") {
+            TestC10RussianChoice(0);
+        } else if (scenario == "c10_russian_refusal_choice") {
+            TestC10RussianChoice(1);
+        } else if (scenario == "c10_non_russian_legacy") {
+            TestC10Legacy(LANGUAGE_ENGLISH_US, false);
+        } else if (scenario == "c10_pirate_day_legacy") {
+            TestC10Legacy(LANGUAGE_RUSSIAN, true);
+        } else if (scenario == "c10_first_fragment_fallback") {
+            TestC10AtomicFallback(1);
+        } else if (scenario == "c10_middle_fragment_fallback") {
+            TestC10AtomicFallback(3);
+        } else if (scenario == "c10_last_fragment_fallback") {
+            TestC10AtomicFallback(5);
+        } else if (scenario == "c11_russian_loss") {
+            TestC11RussianLoss();
+        } else if (scenario == "c11_non_russian_legacy") {
+            TestC11LegacyLoss(LANGUAGE_ENGLISH_US, false);
+        } else if (scenario == "c11_pirate_day_legacy") {
+            TestC11LegacyLoss(LANGUAGE_RUSSIAN, true);
+        } else if (scenario == "c11_first_fragment_fallback") {
+            TestC11AtomicFallback(1);
+        } else if (scenario == "c11_last_fragment_fallback") {
+            TestC11AtomicFallback(2);
         } else {
             throw std::runtime_error("unknown Governor formatter scenario: " + scenario);
         }

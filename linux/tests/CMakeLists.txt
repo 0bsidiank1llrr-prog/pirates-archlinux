@@ -656,6 +656,32 @@ set_tests_properties(game.formatter_package_3e.governor.c09_source_contract PROP
   LABELS "linux;unit;utf8;formatter;package3e;governor"
   TIMEOUT 60)
 
+foreach(case_name IN ITEMS
+    c10_russian_fight_choice
+    c10_russian_refusal_choice
+    c10_non_russian_legacy
+    c10_pirate_day_legacy
+    c10_first_fragment_fallback
+    c10_middle_fragment_fallback
+    c10_last_fragment_fallback
+    c11_russian_loss
+    c11_non_russian_legacy
+    c11_pirate_day_legacy
+    c11_first_fragment_fallback
+    c11_last_fragment_fallback)
+  add_test(NAME game.formatter_package_3e.governor.${case_name}
+    COMMAND formatter_package_3e_governor_check ${case_name})
+  set_tests_properties(game.formatter_package_3e.governor.${case_name} PROPERTIES
+    LABELS "linux;unit;utf8;formatter;package3e;governor;production"
+    TIMEOUT 60)
+endforeach()
+
+add_test(NAME game.formatter_package_3e.governor.c10_c11_source_contract
+  COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3e_governor_c10_c11.py)
+set_tests_properties(game.formatter_package_3e.governor.c10_c11_source_contract PROPERTIES
+  LABELS "linux;unit;utf8;formatter;package3e;governor;source"
+  TIMEOUT 60)
+
 # Dedicated non-Headless production-linked coverage for Shipwright's pirate-haven refusal.
 # Do not define PIRATES_FORMATTER_PACKAGE_3A_TEST here: the target must compile the real Run() guard.
 add_executable(formatter_package_3c_shipwright_refusal_check
