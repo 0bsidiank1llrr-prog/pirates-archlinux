@@ -111,6 +111,8 @@ for scenario in ("merchant_nationality_russian", "merchant_nationality_utf8_fail
 
 require('else if (name == "merchant_refusal_russian_literals") { TestRussianMerchantRefusalLiterals(); TestRussianMerchantNationalitySubstitution(); }' in HARNESS,
         "Russian NATIONALITY coverage must extend the existing CTest scenario")
+require('else if (name == "merchant_refusal_copy_failure") { TestRussianMerchantRefusalBufferCopyFallback(); TestMerchantNationalityPublicationFailure(); }' in HARNESS,
+        "generic NATIONALITY publication failure must extend the existing CTest scenario")
 require('else if (name == "merchant_refusal_utf8_failure") { TestRussianMerchantRefusalFormattingFallback(); TestRussianMerchantNationalityFormattingFallback(); }' in HARNESS,
         "generic formatting fallback must extend the existing CTest scenario")
 require('else if (name == "merchant_refusal_non_russian") { TestNonRussianMerchantRefusalLegacyPath(); TestNonRussianMerchantNationalityLegacy(); }' in HARNESS,
