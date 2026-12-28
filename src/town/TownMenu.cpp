@@ -277,7 +277,7 @@ bool CanCityBuyPlayerGoods(int cityIndex)
 
 #ifdef PIRATES_MODERN
 #ifdef PIRATES_TOWNMENU_VISIT_TESTING
-static bool s_forceMerchantRefusalUtf8Failure = false;
+static bool s_forceVisitMerchantUtf8Failure = false;
 #endif
 
 // Publish one selected merchant refusal. UTF-8 is used only where its literal-only
@@ -289,7 +289,7 @@ static bool PublishMerchantRefusalText(const char* refusal, size_t outputCapacit
     }
     bool allowUtf8 = true;
 #ifdef PIRATES_TOWNMENU_VISIT_TESTING
-    allowUtf8 = !s_forceMerchantRefusalUtf8Failure;
+    allowUtf8 = !s_forceVisitMerchantUtf8Failure;
 #endif
     if (allowUtf8 && g_textFormatter.m_language == LANGUAGE_RUSSIAN &&
         !g_bTalkLikeAPirateDay &&
@@ -303,9 +303,9 @@ static bool PublishMerchantRefusalText(const char* refusal, size_t outputCapacit
 #ifdef PIRATES_TOWNMENU_VISIT_TESTING
 bool TownMenuTestPublishMerchantRefusal(const char* refusal, size_t outputCapacity, bool forceUtf8Failure)
 {
-    s_forceMerchantRefusalUtf8Failure = forceUtf8Failure;
+    s_forceVisitMerchantUtf8Failure = forceUtf8Failure;
     const bool utf8Published = PublishMerchantRefusalText(refusal, outputCapacity);
-    s_forceMerchantRefusalUtf8Failure = false;
+    s_forceVisitMerchantUtf8Failure = false;
     return utf8Published;
 }
 #endif
@@ -322,7 +322,7 @@ static bool PublishMerchantNationalityRefusal(int allegiance, size_t outputCapac
 #ifdef PIRATES_MODERN
     bool allowUtf8 = true;
 #ifdef PIRATES_TOWNMENU_VISIT_TESTING
-    allowUtf8 = !s_forceMerchantRefusalUtf8Failure;
+    allowUtf8 = !s_forceVisitMerchantUtf8Failure;
 #endif
     if (allowUtf8 && g_textFormatter.m_language == LANGUAGE_RUSSIAN &&
         !g_bTalkLikeAPirateDay &&
@@ -342,9 +342,9 @@ static bool PublishMerchantNationalityRefusal(int allegiance, size_t outputCapac
 bool TownMenuTestPublishMerchantNationalityRefusal(int allegiance, size_t outputCapacity,
                                                     bool forceUtf8Failure)
 {
-    s_forceMerchantRefusalUtf8Failure = forceUtf8Failure;
+    s_forceVisitMerchantUtf8Failure = forceUtf8Failure;
     const bool utf8Published = PublishMerchantNationalityRefusal(allegiance, outputCapacity);
-    s_forceMerchantRefusalUtf8Failure = false;
+    s_forceVisitMerchantUtf8Failure = false;
     return utf8Published;
 }
 #endif
