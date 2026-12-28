@@ -428,6 +428,8 @@ static void SetDivisionMorale()
 // lookup boundary. The complete logical message is staged before it is published.
 #ifdef PIRATES_TOWNMENU_VISIT_TESTING
 static bool s_forceDivideLootUtf8Failure = false;
+static int s_failDivideLootUtf8Fragment = 0;
+static int s_divideLootUtf8Fragment = 0;
 #endif
 
 static std::vector<Utf8FormatArgument> MakeDivideLootArguments()
@@ -465,6 +467,13 @@ static bool AppendDivideLootUtf8Fragment(
     std::string& staged, bool append, const char* source,
     std::vector<Utf8FormatArgument> arguments)
 {
+#ifdef PIRATES_TOWNMENU_VISIT_TESTING
+    ++s_divideLootUtf8Fragment;
+    if (s_failDivideLootUtf8Fragment > 0 &&
+        s_divideLootUtf8Fragment == s_failDivideLootUtf8Fragment) {
+        return false;
+    }
+#endif
     Utf8Text fragment;
     if (!g_textFormatter.FormatUtf8(source, arguments, &fragment)) {
         return false;
@@ -720,10 +729,12 @@ static bool PublishDivideLootMonth(int month, int year)
 
 #ifdef PIRATES_TOWNMENU_VISIT_TESTING
 bool TownMenuTestPublishDivideLootOffer(int shareStep, int crewShare, int difficulty, int playerShare,
-                                        bool forceUtf8Failure)
+                                        bool forceUtf8Failure, int failFragment)
 {
 #ifdef PIRATES_MODERN
     s_forceDivideLootUtf8Failure = forceUtf8Failure;
+    s_failDivideLootUtf8Fragment = failFragment;
+    s_divideLootUtf8Fragment = 0;
 #endif
     DivideLootOfferStaging staging;
     BeginDivideLootOffer(staging);
@@ -732,20 +743,26 @@ bool TownMenuTestPublishDivideLootOffer(int shareStep, int crewShare, int diffic
     const bool published = FinishDivideLootOffer(staging, shareText, crewShare, difficulty, playerShare);
 #ifdef PIRATES_MODERN
     s_forceDivideLootUtf8Failure = false;
+    s_failDivideLootUtf8Fragment = 0;
+    s_divideLootUtf8Fragment = 0;
 #endif
     return published;
 }
 
 bool TownMenuTestPublishDivideLootCareer(int age, int difficulty, int elapsedYears, int choiceText,
-                                         bool retired, bool forceUtf8Failure)
+                                         bool retired, bool forceUtf8Failure, int failFragment)
 {
 #ifdef PIRATES_MODERN
     s_forceDivideLootUtf8Failure = forceUtf8Failure;
+    s_failDivideLootUtf8Fragment = failFragment;
+    s_divideLootUtf8Fragment = 0;
 #endif
     const bool published = PublishDivideLootCareer(age, difficulty, elapsedYears,
         static_cast<eDivideLootChoiceText>(choiceText), retired);
 #ifdef PIRATES_MODERN
     s_forceDivideLootUtf8Failure = false;
+    s_failDivideLootUtf8Fragment = 0;
+    s_divideLootUtf8Fragment = 0;
 #endif
     return published;
 }
@@ -812,6 +829,7 @@ bool DivideLoot()
         // Gameplay fix: the original sets the crew's morale from the division here, as the offer is shown, so merely
         // looking at it (and saying "divide later") moves the morale, usually down; the fix sets it once, when the
         // player agrees to divide.
+#ifdef PIRATES_MODERN
         if (!IsFixEnabled(FIX_DivideLootMorale)) {
             SetDivisionMorale();
         }
