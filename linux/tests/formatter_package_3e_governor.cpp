@@ -1287,6 +1287,8 @@ void VerifySuitorInvitationBox(const std::string& expected)
     Require(s_fianceBoxes[0].x == g_hudWidth / 8 && s_fianceBoxes[0].y == 8 &&
                 s_fianceBoxes[0].timeout == MESSAGE_BOX_NO_TIMEOUT,
             "C10 invitation box coordinates and timeout must remain unchanged");
+    Require(g_pendingScreenFlash != 0.0f,
+            "C10 must preserve the original screen-flash anchor");
 }
 
 void VerifySuitorAcceptedWin(const std::string& expected)
