@@ -153,9 +153,12 @@ class FormatterPackage3BTownMenuTests(unittest.TestCase):
         loot_start = SOURCE.index("bool DivideLoot()")
         loot_end = SOURCE.index("bool VisitTown(int cityIndex)", loot_start)
         loot = SOURCE[loot_start:loot_end]
-        # VisitMerchant's six refusal literals now use the separately tested UTF-8
-        # publication helper; its independent NATIONALITY fallback remains legacy.
-        self.assertEqual(len(re.findall(r"\bg_textFormatter\.(?:SetText|AppendText)\s*\(", merchant)), 2)
+        # VisitMerchant's six refusal literals and generic NATIONALITY fallback
+        # are routed through their separately tested publication helpers. No direct
+        # formatter operation remains in the interactive scene body.
+        self.assertEqual(len(re.findall(r"\bg_textFormatter\.(?:SetText|AppendText)\s*\(", merchant)), 0)
+        self.assertIn("PublishMerchantRefusalText(refusal, sizeof(g_strBuffer));", merchant)
+        self.assertEqual(merchant.count("PublishMerchantNationalityRefusal((int)g_player.allegiance, sizeof(g_strBuffer));"), 2)
         self.assertEqual(len(re.findall(r"\bg_textFormatter\.(?:SetText|AppendText)\s*\(", loot)), 20)
 
 
