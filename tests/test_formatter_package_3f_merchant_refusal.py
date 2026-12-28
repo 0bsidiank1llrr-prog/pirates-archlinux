@@ -98,8 +98,9 @@ require("g_textFormatter.m_language == LANGUAGE_RUSSIAN" in divide_helpers,
         "DivideLoot UTF-8 formatting must remain Russian-only")
 require("!g_bTalkLikeAPirateDay" in divide_helpers,
         "Pirate-Day DivideLoot formatting must retain legacy OnTextFormatted behavior")
-require("g_textFormatter.m_output != g_strBuffer" in divide_helpers,
-        "DivideLoot UTF-8 publication must guard the legacy output-buffer mirror")
+require("g_textFormatter.m_output != g_strBuffer" in divide_helpers
+        and "g_textFormatter.m_outputSize != static_cast<int>(sizeof(g_strBuffer))" in divide_helpers,
+        "DivideLoot UTF-8 publication must require the exact legacy output-buffer mirror and capacity")
 require("Utf8FormatName::TryCreate(g_playerShipNames[0])" in divide_helpers,
         "the flagship name must be converted through the typed UTF-8 name adapter")
 require("Utf8FormatArgument::Number(crewShare)" in divide_helpers
