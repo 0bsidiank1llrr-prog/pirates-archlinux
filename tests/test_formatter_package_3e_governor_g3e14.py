@@ -40,18 +40,16 @@ TEST_SEAM = body_after(
 )
 SPEAK = SOURCE[SOURCE.index("void SpeakToLeader(int cityIndex)") :]
 
-SHORT = (
-    "As this map will show, the nearest enemy city is the @NATIONALITY city of @CITYNAME, "
-    "which lies a short distance to the @DIRECTION.\\n"
-)
-LONG = (
-    "As this map will show, the nearest enemy city is the @NATIONALITY city of @CITYNAME, "
-    "which lies a long distance to the @DIRECTION.\\n"
-)
+SHORT_PREFIX = '"As this map will show, the nearest enemy city is the @NATIONALITY city of @CITYNAME, "'
+SHORT_SUFFIX = '"which lies a short distance to the @DIRECTION.\\n";'
+LONG_SUFFIX = '"which lies a long distance to the @DIRECTION.\\n";'
 
-# Exact source literals and separate consumer roles.
-require(SHORT in SOURCE, "O37 short-distance source text must remain exact")
-require(LONG in SOURCE, "O38 long-distance source text must remain exact")
+# Exact adjacent C++ literals and separate consumer roles. Each source string is split
+# across two C++ string literals, so check both pieces rather than a synthetic joined line.
+require("s_governorNearestEnemyShortNotice[]" in SOURCE and SHORT_PREFIX in SOURCE and SHORT_SUFFIX in SOURCE,
+        "O37 short-distance source text must remain exact")
+require("s_governorNearestEnemyLongNotice[]" in SOURCE and SHORT_PREFIX in SOURCE and LONG_SUFFIX in SOURCE,
+        "O38 long-distance source text must remain exact")
 require('static const char s_governorNearestEnemyRouteLabel[] = "Nearest Enemy City: @CITYNAME";' in SOURCE,
         "O39 route-label source must remain a separate CITYNAME format")
 require("O37/O38/O39" in SOURCE and "O39 is a route title, not a dialog box" in DISPLAY,
