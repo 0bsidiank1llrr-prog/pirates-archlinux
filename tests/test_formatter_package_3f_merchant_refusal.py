@@ -81,7 +81,7 @@ for name, literal in (
 
 # Package 3F DivideLoot migration contract. The production function remains excluded from
 # the VisitTown headless harness; its narrow formatting helpers are production-linked.
-divide_helpers_start = TOWN_MENU.index("static const char* DivideLootShareText(")
+divide_helpers_start = TOWN_MENU.index("static bool AppendDivideLootUtf8Fragment(")
 divide_helpers_end = TOWN_MENU.index("#ifndef PIRATES_TOWNMENU_VISIT_TESTING\nbool DivideLoot()", divide_helpers_start)
 divide_helpers = TOWN_MENU[divide_helpers_start:divide_helpers_end]
 
