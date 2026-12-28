@@ -496,10 +496,10 @@ struct DivideLootOfferStaging {
     bool legacyStarted = false;
 };
 
-static void BeginDivideLootOffer(DivideLootOfferStaging& staging)
+static void BeginDivideLootOffer(DivideLootOfferStaging& staging, bool forceLegacy = false)
 {
 #ifdef PIRATES_MODERN
-    if (CanUseDivideLootUtf8()) {
+    if (!forceLegacy && CanUseDivideLootUtf8()) {
         staging.utf8 = AppendDivideLootUtf8Fragment(
             staging.text, false, "With great anticipation, the loot is divided among the crew. ", {});
         return;
@@ -522,6 +522,14 @@ static void AppendDivideLootOfferShare(
     if (staging.legacyStarted) {
         g_textFormatter.AppendText(shareText, crewShare);
     }
+}
+
+static void AppendDivideLootOfferLegacyTail(int difficulty, int playerShare)
+{
+    g_textFormatter.AppendText("You'll be able to keep your flagship @SHIPNAME. ", g_playerShipNames[0]);
+    g_textFormatter.AppendText("As @DIFFICULTY captain, your @SHARE percent share of the loot comes to @NUM \x01.\n",
+                                difficulty, difficulty, playerShare);
+    g_textFormatter.AppendText(" OK, sounds good.\n Never mind, we'll divide later.\n");
 }
 
 static bool FinishDivideLootOffer(
@@ -548,24 +556,14 @@ static bool FinishDivideLootOffer(
         }
     }
 #endif
-    if (staging.legacyStarted) {
-        // Non-Russian and Pirate-Day paths have already executed the original
-        // SetText + first AppendText before the morale operation, as before.
-        g_textFormatter.AppendText("You'll be able to keep your flagship @SHIPNAME. ", g_playerShipNames[0]);
-        g_textFormatter.AppendText("As @DIFFICULTY captain, your @SHARE percent share of the loot comes to @NUM \x01.\n",
-                                    difficulty, difficulty, playerShare);
-        g_textFormatter.AppendText(" OK, sounds good.\n Never mind, we'll divide later.\n");
-        return false;
+    if (!staging.legacyStarted) {
+        // A Russian UTF-8 failure replays the complete original chain, without
+        // repeating the morale operation that originally sat between its fragments.
+        DivideLootOfferStaging fallback;
+        BeginDivideLootOffer(fallback, true);
+        AppendDivideLootOfferShare(fallback, shareText, crewShare);
     }
-
-    // A Russian UTF-8 failure replays the complete original chain, without
-    // repeating the morale operation that originally sat between its fragments.
-    g_textFormatter.SetText("With great anticipation, the loot is divided among the crew. ");
-    g_textFormatter.AppendText(shareText, crewShare);
-    g_textFormatter.AppendText("You'll be able to keep your flagship @SHIPNAME. ", g_playerShipNames[0]);
-    g_textFormatter.AppendText("As @DIFFICULTY captain, your @SHARE percent share of the loot comes to @NUM \x01.\n",
-                                difficulty, difficulty, playerShare);
-    g_textFormatter.AppendText(" OK, sounds good.\n Never mind, we'll divide later.\n");
+    AppendDivideLootOfferLegacyTail(difficulty, playerShare);
     return false;
 }
 
