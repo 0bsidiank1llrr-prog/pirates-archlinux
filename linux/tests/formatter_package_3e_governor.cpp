@@ -1160,6 +1160,7 @@ void InitializeSuitor(int language = LANGUAGE_RUSSIAN, bool pirateDay = false)
     g_cityStats[0].flags = (eCityFlags)(CF_DaughterCameThisVisit | CF_MetDaughter);
     g_cities[0].romanceProgress = RP_WonDuel;
     g_cities[0].totalDanceScore = 777;
+    g_cities[0].playerFavor = 5;
     g_hudWidth = 640;
     g_hudHeight = 480;
     g_pendingScreenFlash = 0.0f;
