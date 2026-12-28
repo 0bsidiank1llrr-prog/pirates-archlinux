@@ -829,16 +829,12 @@ int main(int argc, char** argv) {
         else if (name == "notification_failure_fallback") TestNotificationFailureFallsBack();
         else if (name == "real_russian_catalogue") TestRealRussianCatalogueTownDescription();
         else if (name == "non_russian_legacy_path") TestNonRussianLegacyPath();
-        else if (name == "merchant_refusal_russian_literals") TestRussianMerchantRefusalLiterals();
-        else if (name == "merchant_refusal_utf8_failure") TestRussianMerchantRefusalFormattingFallback();
+        else if (name == "merchant_refusal_russian_literals") { TestRussianMerchantRefusalLiterals(); TestRussianMerchantNationalitySubstitution(); }
+        else if (name == "merchant_refusal_utf8_failure") { TestRussianMerchantRefusalFormattingFallback(); TestRussianMerchantNationalityFormattingFallback(); }
         else if (name == "merchant_refusal_copy_failure") TestRussianMerchantRefusalBufferCopyFallback();
-        else if (name == "merchant_refusal_non_russian") TestNonRussianMerchantRefusalLegacyPath();
-        else if (name == "merchant_refusal_pirate_day") TestRussianMerchantRefusalPirateDayLegacyPath();
+        else if (name == "merchant_refusal_non_russian") { TestNonRussianMerchantRefusalLegacyPath(); TestNonRussianMerchantNationalityLegacy(); }
+        else if (name == "merchant_refusal_pirate_day") { TestRussianMerchantRefusalPirateDayLegacyPath(); TestPirateDayMerchantNationalityLegacy(); }
         else if (name == "merchant_refusal_wrapped_boundary") TestRussianMerchantRefusalWrappedBoundary();
-        else if (name == "merchant_nationality_russian") TestRussianMerchantNationalitySubstitution();
-        else if (name == "merchant_nationality_utf8_failure") TestRussianMerchantNationalityFormattingFallback();
-        else if (name == "merchant_nationality_non_russian") TestNonRussianMerchantNationalityLegacy();
-        else if (name == "merchant_nationality_pirate_day") TestPirateDayMerchantNationalityLegacy();
         else if (name == "at_sea_side_effects") TestAtSeaSideEffectsAndControlFlow();
         else throw std::runtime_error("unknown VisitTown test scenario");
 
