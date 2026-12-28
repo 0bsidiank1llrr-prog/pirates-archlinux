@@ -1335,7 +1335,7 @@ static bool HandleGovernorSuitorInvitationChoice(int choice)
         return false;
     }
     PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL_REFUSED);
-    g_strBuffer[0] = '\\0';
+    g_strBuffer[0] = '\0';
     g_sceneEndsBoxWait = 1;
 #ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
     GovernorPackage3ECaptureSuitorBox(
@@ -1416,7 +1416,7 @@ static bool RunGovernorSuitorDuel(int cityIndex, CityStats& stats, City& town, i
     }
 
     PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL_ACCEPTED);
-    g_strBuffer[0] = '\\0';
+    g_strBuffer[0] = '\0';
     g_sceneEndsBoxWait = 1;
 #ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
     GovernorPackage3ECaptureSuitorBox(
