@@ -1617,7 +1617,7 @@ bool GovernorTestRunNearestEnemyMap(int cityIndex, const int* distances,
     SelectGovernorNearestEnemy(
         cityIndex, static_cast<eNation>(stats.nation), enemyCity, enemyDistance,
         [distances](int, int other) { return distances[other]; },
-        [atWarByNation](eNation, eNation other) {
+        [atWarByNation](eNation, char other) {
             return atWarByNation[static_cast<int>(other)] ? WP_War : WP_Neutral;
         });
     if (selectedCity != nullptr) {
@@ -1743,7 +1743,7 @@ void SpeakToLeader(int cityIndex)
     SelectGovernorNearestEnemy(
         cityIndex, static_cast<eNation>(stats.nation), enemyCity, enemyDistance,
         [](int fromCity, int toCity) { return GetRoughDistanceBetweenCities(fromCity, toCity); },
-        [](eNation nation, eNation other) { return RelationOf(nation, other); });
+        [](eNation nation, char other) { return RelationOf(nation, other); });
 
     // What the player did lately that pleased the nation, and what offended it.
     {
