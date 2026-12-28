@@ -27,8 +27,8 @@ bool GovernorTestRunJewelryRequest(int cityIndex, int inventory, int choice, int
 bool GovernorTestRunDiplomacySummary(int cityIndex, int failOperation, bool forceLegacy,
                                       int expectedAtWarMask, int expectedEnemies);
 bool GovernorTestRunFianceChallenge(int cityIndex, int failOperation);
-int GovernorTestRunSuitorInvitation(int cityIndex, int choice, int failOperation);
-bool GovernorTestRunSuitorLossResponse(int cityIndex, int failOperation);
+bool GovernorTestRunSuitorDuel(int cityIndex, int choice, int duelResult,
+                                int invitationFailure, int lossFailure);
 
 float g_pendingScreenFlash = 0.0f;
 Sound2D* g_sceneSpeech = nullptr;
