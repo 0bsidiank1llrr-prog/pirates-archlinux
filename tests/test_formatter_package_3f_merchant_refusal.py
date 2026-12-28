@@ -106,6 +106,8 @@ require("PublishMerchantNationalityRefusal((int)g_player.allegiance, sizeof(g_st
 
 
 
+require("g_cityStats[0].nation = NAT_Spanish;" in HARNESS and "g_player.allegiance = NAT_English;" in HARNESS,
+        "Russian NATIONALITY test must distinguish the player allegiance from the current city nation")
 require('else if (name == "merchant_refusal_russian_literals") { TestRussianMerchantRefusalLiterals(); TestRussianMerchantNationalitySubstitution(); }' in HARNESS,
         "Russian NATIONALITY coverage must extend the existing CTest scenario")
 require('else if (name == "merchant_refusal_copy_failure") { TestRussianMerchantRefusalBufferCopyFallback(); TestMerchantNationalityPublicationFailure(); }' in HARNESS,
