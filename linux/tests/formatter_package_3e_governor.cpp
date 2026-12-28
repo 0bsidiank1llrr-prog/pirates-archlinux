@@ -27,6 +27,8 @@ bool GovernorTestRunJewelryRequest(int cityIndex, int inventory, int choice, int
 bool GovernorTestRunDiplomacySummary(int cityIndex, int failOperation, bool forceLegacy,
                                       int expectedAtWarMask, int expectedEnemies);
 bool GovernorTestRunFianceChallenge(int cityIndex, int failOperation);
+int GovernorTestRunSuitorInvitation(int cityIndex, int choice, int failOperation);
+bool GovernorTestRunSuitorLossResponse(int cityIndex, int failOperation);
 
 float g_pendingScreenFlash = 0.0f;
 Sound2D* g_sceneSpeech = nullptr;
@@ -1128,6 +1130,185 @@ void TestLegacyFianceChallenge(int language, bool pirateDay)
             "intentional non-Russian / Pirate-Day legacy path must not report UTF-8 fallback");
 }
 
+const char kSuitorOpening[] =
+    "'@RANK @PCNAME, I knew that your courage would not desert you. ";
+const char kSuitorFountain[] = "My jealous fiance awaits you by the fountain. ";
+const char kSuitorInjury[] = "I pray no harm will come to you.'\n";
+const char kSuitorFight[] = " Have no fear madam, I will deal with him quickly.\n";
+const char kSuitorSword[] = " Oh darn, I forgot my sword.\n";
+const char kSuitorLossOpening[] =
+    "'My my, @RANK @PCNAME, I trust you are not seriously injured. ";
+const char kSuitorLossFarewell[] =
+    "Perhaps you would do well to meet my younger sister. Good bye.'\n";
+
+void InitializeSuitor(int language = LANGUAGE_RUSSIAN, bool pirateDay = false)
+{
+    Package3AResetGameState();
+    Initialize(NAT_Spanish, R_Captain);
+    Package3ASetPlayerNames();
+    g_textFormatter.m_language = language;
+    g_bTalkLikeAPirateDay = pirateDay;
+    g_cityStats[0].nation = NAT_Spanish;
+    g_cityStats[0].flags = (eCityFlags)(CF_DaughterCameThisVisit | CF_MetDaughter);
+    g_cities[0].romanceProgress = RP_WonDuel;
+    g_cities[0].totalDanceScore = 777;
+    g_hudWidth = 640;
+    g_hudHeight = 480;
+    g_pendingScreenFlash = 0.0f;
+    g_sceneEndsBoxWait = 0;
+    s_captureFianceEvents = true;
+    s_fianceEvents.clear();
+    s_fianceBoxes.clear();
+}
+
+std::string RussianSuitorInvitationWrappedExpected()
+{
+    const auto playerName = Utf8FormatName::TryCreate(g_playerName);
+    Require(playerName.has_value(), "C10 PCNAME must have valid UTF-8 NameRecord metadata");
+    std::string raw;
+    raw += ExpectedFianceUtf8Fragment(
+        kSuitorOpening, {Utf8FormatArgument::ListIndex(R_Captain), *playerName});
+    raw += ExpectedFianceUtf8Fragment(kSuitorFountain, {});
+    raw += ExpectedFianceUtf8Fragment(kSuitorInjury, {});
+    raw += ExpectedFianceUtf8Fragment(kSuitorFight, {});
+    raw += ExpectedFianceUtf8Fragment(kSuitorSword, {});
+    return WrappedExpectedAtWidth(raw, 56);
+}
+
+std::string LegacySuitorInvitationWrappedExpected()
+{
+    char saved[sizeof(g_strBuffer)];
+    std::memcpy(saved, g_strBuffer, sizeof(saved));
+    g_textFormatter.SetText(kSuitorOpening, R_Captain, g_playerName);
+    g_textFormatter.AppendText(kSuitorFountain);
+    g_textFormatter.AppendText(kSuitorInjury);
+    g_textFormatter.AppendText(kSuitorFight);
+    g_textFormatter.AppendText(kSuitorSword);
+    WordWrap(56, 0);
+    const std::string wrapped(g_strBuffer);
+    std::memcpy(g_strBuffer, saved, sizeof(saved));
+    return wrapped;
+}
+
+std::string RussianSuitorLossWrappedExpected()
+{
+    const auto playerName = Utf8FormatName::TryCreate(g_playerName);
+    Require(playerName.has_value(), "C11 PCNAME must have valid UTF-8 NameRecord metadata");
+    std::string raw;
+    raw += ExpectedFianceUtf8Fragment(
+        kSuitorLossOpening, {Utf8FormatArgument::ListIndex(R_Captain), *playerName});
+    raw += ExpectedFianceUtf8Fragment(kSuitorLossFarewell, {});
+    return WrappedExpectedAtWidth(raw, 48);
+}
+
+std::string LegacySuitorLossWrappedExpected()
+{
+    char saved[sizeof(g_strBuffer)];
+    std::memcpy(saved, g_strBuffer, sizeof(saved));
+    g_textFormatter.SetText(kSuitorLossOpening, R_Captain, g_playerName);
+    g_textFormatter.AppendText(kSuitorLossFarewell);
+    WordWrap(48, 0);
+    const std::string wrapped(g_strBuffer);
+    std::memcpy(g_strBuffer, saved, sizeof(saved));
+    return wrapped;
+}
+
+void VerifySuitorBox(const std::string& expected, int width)
+{
+    Require(s_fianceBoxes.size() == 1, "the suitor response must show exactly one daughter box");
+    Require(s_fianceBoxes[0].text == expected,
+            "suitor dialogue output differs at the real Governor box boundary");
+    Require(s_fianceBoxes[0].x == g_hudWidth / 8 && s_fianceBoxes[0].y == 8 &&
+                s_fianceBoxes[0].timeout == MESSAGE_BOX_NO_TIMEOUT,
+            "suitor dialogue box coordinates and timeout must remain unchanged");
+    Require(std::string(g_strBuffer) == expected,
+            "the final published suitor buffer must match the captured box text");
+    const int expectedAnimation = DAUGHTER_ANIM_DUEL;
+    const std::vector<std::string> events = {
+        std::string("animation:") + std::to_string(expectedAnimation),
+        "box", "release", "release", "release"
+    };
+    Require(s_fianceEvents == events,
+            "suitor dialogue must publish before exactly one duel animation, box and sound cleanup");
+    Require(s_releaseSpeechCalls == 3 && s_animationCalls == 1,
+            "the suitor response must release three speech handles and animate exactly once");
+    (void)width;
+}
+
+void TestC10RussianChoice(int choice)
+{
+    InitializeSuitor();
+    const std::string expected = RussianSuitorInvitationWrappedExpected();
+    const int result = GovernorTestRunSuitorInvitation(0, choice, 0);
+    Require(result == choice, "the production C10 choice index must be returned unchanged");
+    VerifySuitorBox(expected, 56);
+    Require(s_fallbackDiagnostics == 0, "valid Russian C10 must not use legacy fallback");
+}
+
+void TestC10Legacy(int language, bool pirateDay)
+{
+    InitializeSuitor(language, pirateDay);
+    const std::string expected = LegacySuitorInvitationWrappedExpected();
+    const int result = GovernorTestRunSuitorInvitation(0, 0, 0);
+    Require(result == 0, "the legacy C10 path must preserve the fight choice index");
+    VerifySuitorBox(expected, 56);
+    Require(s_fallbackDiagnostics == 0,
+            "intentional non-Russian / Pirate-Day C10 path must not report UTF-8 fallback");
+}
+
+void TestC10AtomicFallback(int failOperation)
+{
+    InitializeSuitor();
+    const std::string expected = LegacySuitorInvitationWrappedExpected();
+    const int result = GovernorTestRunSuitorInvitation(0, 0, failOperation);
+    Require(result == 0, "C10 fallback must preserve the original choice index");
+    VerifySuitorBox(expected, 56);
+    Require(s_fallbackDiagnostics == 1,
+            "one failed C10 fragment must replay all five original operations exactly once");
+}
+
+void VerifySuitorLossState(const std::string& expected)
+{
+    Require(g_logEventCount == 1 && g_eventLog[0].type == LE_PlayerDueledSuitor &&
+                g_eventLog[0].arg1 == 0 && g_eventLog[0].arg2 == 0 && g_eventLog[0].arg3 == 0,
+            "the production C11 loss handler must publish exactly one original suitor-duel event");
+    Require(g_cities[0].romanceProgress == RP_None && g_cities[0].totalDanceScore == 0,
+            "C11 loss must reset romance progress and dance score exactly as before");
+    RequireSuitorBox(expected, 48);
+}
+
+void TestC11RussianLoss()
+{
+    InitializeSuitor();
+    const std::string expected = RussianSuitorLossWrappedExpected();
+    Require(GovernorTestRunSuitorLossResponse(0, 0),
+            "the production C11 handler must select the farewell path for a lost duel");
+    VerifySuitorLossState(expected);
+    Require(s_fallbackDiagnostics == 0, "valid Russian C11 must not use legacy fallback");
+}
+
+void TestC11LegacyLoss(int language, bool pirateDay)
+{
+    InitializeSuitor(language, pirateDay);
+    const std::string expected = LegacySuitorLossWrappedExpected();
+    Require(GovernorTestRunSuitorLossResponse(0, 0),
+            "the C11 loss handler must retain the original non-winning result path");
+    VerifySuitorLossState(expected);
+    Require(s_fallbackDiagnostics == 0,
+            "intentional non-Russian / Pirate-Day C11 path must not report UTF-8 fallback");
+}
+
+void TestC11AtomicFallback(int failOperation)
+{
+    InitializeSuitor();
+    const std::string expected = LegacySuitorLossWrappedExpected();
+    Require(GovernorTestRunSuitorLossResponse(0, failOperation),
+            "C11 fallback must retain the lost-duel farewell path");
+    VerifySuitorLossState(expected);
+    Require(s_fallbackDiagnostics == 1,
+            "one failed C11 fragment must replay the complete two-operation legacy chain");
+}
+
 void TestFianceChallengeAtomicFallback(int failOperation)
 {
     InitializeFianceChallenge();
@@ -1146,6 +1327,13 @@ int GovernorPackage3ECaptureFianceBox(int x, int y, unsigned int timeoutMs, cons
     if (s_captureFianceEvents) s_fianceEvents.emplace_back("box");
     s_fianceBoxes.push_back({x, y, timeoutMs, text != nullptr ? text : ""});
     return 0;
+}
+
+int GovernorPackage3ECaptureSuitorBox(int x, int y, unsigned int timeoutMs, const char* text, int choice)
+{
+    if (s_captureFianceEvents) s_fianceEvents.emplace_back("box");
+    s_fianceBoxes.push_back({x, y, timeoutMs, text != nullptr ? text : ""});
+    return choice;
 }
 
 void OutputRemarkStringF(const char*, ...)
@@ -1353,6 +1541,30 @@ int main(int argc, char** argv)
             TestFianceChallengeAtomicFallback(2);
         } else if (scenario == "c09_last_fragment_fallback") {
             TestFianceChallengeAtomicFallback(3);
+        } else if (scenario == "c10_russian_fight_choice") {
+            TestC10RussianChoice(0);
+        } else if (scenario == "c10_russian_refusal_choice") {
+            TestC10RussianChoice(1);
+        } else if (scenario == "c10_non_russian_legacy") {
+            TestC10Legacy(LANGUAGE_ENGLISH_US, false);
+        } else if (scenario == "c10_pirate_day_legacy") {
+            TestC10Legacy(LANGUAGE_RUSSIAN, true);
+        } else if (scenario == "c10_first_fragment_fallback") {
+            TestC10AtomicFallback(1);
+        } else if (scenario == "c10_middle_fragment_fallback") {
+            TestC10AtomicFallback(3);
+        } else if (scenario == "c10_last_fragment_fallback") {
+            TestC10AtomicFallback(5);
+        } else if (scenario == "c11_russian_loss") {
+            TestC11RussianLoss();
+        } else if (scenario == "c11_non_russian_legacy") {
+            TestC11LegacyLoss(LANGUAGE_ENGLISH_US, false);
+        } else if (scenario == "c11_pirate_day_legacy") {
+            TestC11LegacyLoss(LANGUAGE_RUSSIAN, true);
+        } else if (scenario == "c11_first_fragment_fallback") {
+            TestC11AtomicFallback(1);
+        } else if (scenario == "c11_last_fragment_fallback") {
+            TestC11AtomicFallback(2);
         } else {
             throw std::runtime_error("unknown Governor formatter scenario: " + scenario);
         }
