@@ -39,6 +39,10 @@ RUN_SUITOR = body_after(
     "static bool RunGovernorSuitorDuel",
     "#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING\nbool GovernorTestRunSuitorDuel",
 )
+C10_BRANCH = body_after(
+    "} else if (romance == RP_WonDuel) {",
+    "} else if (romance == RP_Kidnapped) {",
+)
 
 for fragment in (
     "s_governorSuitorOpening",
@@ -133,5 +137,9 @@ require('g_textFormatter.SetText("Fiance");' in RUN_SUITOR and
 require("town.romanceProgress++;" in RUN_SUITOR and
         "town.playerFavor++;" in RUN_SUITOR,
         "a won C10 duel must preserve the original romance and favor increments")
+
+require("RunGovernorSuitorDuel(cityIndex, stats, town, beauty)" in C10_BRANCH and
+        "HandleGovernorSuitorInvitationChoice" not in C10_BRANCH,
+        "SpeakToLeader must route the original RP_WonDuel branch through the tested production state machine")
 
 print("Governor C10/C11 source contract passed")
