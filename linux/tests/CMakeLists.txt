@@ -682,6 +682,32 @@ set_tests_properties(game.formatter_package_3e.governor.c10_c11_source_contract 
   LABELS "linux;unit;utf8;formatter;package3e;governor;source"
   TIMEOUT 60)
 
+# G3E-14: real Governor formatter, NameRecord bridge, and route consumer boundary.
+foreach(case_name IN ITEMS
+    g3e14_russian_short_29
+    g3e14_russian_long_30
+    g3e14_no_enemy
+    g3e14_equal_distance_tie
+    g3e14_port_flags
+    g3e14_rank_map_reach_gates
+    g3e14_non_russian_legacy
+    g3e14_pirate_day_legacy
+    g3e14_short_notice_fallback
+    g3e14_long_notice_fallback
+    g3e14_route_label_fallback)
+  add_test(NAME game.formatter_package_3e.governor.${case_name}
+    COMMAND formatter_package_3e_governor_check ${case_name})
+  set_tests_properties(game.formatter_package_3e.governor.${case_name} PROPERTIES
+    LABELS "linux;unit;utf8;formatter;package3e;governor;production;g3e14"
+    TIMEOUT 60)
+endforeach()
+
+add_test(NAME game.formatter_package_3e.governor.g3e14_source_contract
+  COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3e_governor_g3e14.py)
+set_tests_properties(game.formatter_package_3e.governor.g3e14_source_contract PROPERTIES
+  LABELS "linux;unit;utf8;formatter;package3e;governor;source;g3e14"
+  TIMEOUT 60)
+
 # Dedicated non-Headless production-linked coverage for Shipwright's pirate-haven refusal.
 # Do not define PIRATES_FORMATTER_PACKAGE_3A_TEST here: the target must compile the real Run() guard.
 add_executable(formatter_package_3c_shipwright_refusal_check
