@@ -432,7 +432,7 @@ static bool s_forceDivideLootUtf8Failure = false;
 
 static std::vector<Utf8FormatArgument> MakeDivideLootArguments()
 {
-    return MakeDivideLootArguments();
+    return std::vector<Utf8FormatArgument>();
 }
 
 static std::vector<Utf8FormatArgument> MakeDivideLootArguments(Utf8FormatArgument first)
