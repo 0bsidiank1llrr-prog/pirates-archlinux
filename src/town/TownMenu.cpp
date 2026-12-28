@@ -579,12 +579,17 @@ static bool PublishDivideLootCareer(
 #ifdef PIRATES_MODERN
     if (CanUseDivideLootUtf8() && !ForceDivideLootUtf8Failure()) {
         std::string staged;
-        const char* healthText = age <= s_plunderHealthyAgeLevel
-            ? "Your health is @HEALTH and as the months pass you quickly become bored with life on land. "
-            : "Though your health is @HEALTH, still as the months pass you quickly become bored with life on land. ";
-        bool formatted =
-            AppendDivideLootUtf8Fragment(staged, false, healthText,
-                {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(age))}) &&
+        bool formatted;
+        if (age <= s_plunderHealthyAgeLevel) {
+            formatted = AppendDivideLootUtf8Fragment(staged, false,
+                "Your health is @HEALTH and as the months pass you quickly become bored with life on land. ",
+                {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(age))});
+        } else {
+            formatted = AppendDivideLootUtf8Fragment(staged, false,
+                "Though your health is @HEALTH, still as the months pass you quickly become bored with life on land. ",
+                {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(age))});
+        }
+        formatted = formatted &&
             AppendDivideLootUtf8Fragment(staged, true,
                 "And so your flagship is refit and a bold crew assembled as you prepare to set sail for further adventures!\n",
                 {});
