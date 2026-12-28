@@ -127,6 +127,9 @@ require("PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL_ACCEPTED);" in RUN_SUITOR and
 require(RUN_SUITOR.count("*Duel(") == 1 and
         "HandleGovernorSuitorDuelResult(cityIndex, stats, town, outcome)" in RUN_SUITOR,
         "C10 must enter exactly one production duel and hand its result to C11")
+require('g_textFormatter.SetText("Fiance");' in RUN_SUITOR and
+        RUN_SUITOR.index('g_textFormatter.SetText("Fiance");') < RUN_SUITOR.index("*Duel("),
+        "out-of-scope O69 must remain the original legacy formatter call immediately before the suitor duel")
 require("town.romanceProgress++;" in RUN_SUITOR and
         "town.playerFavor++;" in RUN_SUITOR,
         "a won C10 duel must preserve the original romance and favor increments")
