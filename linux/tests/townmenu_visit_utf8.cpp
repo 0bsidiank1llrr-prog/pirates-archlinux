@@ -21,6 +21,7 @@
 #include "town/TownMenu.h"
 
 bool TownMenuTestPublishMerchantRefusal(const char* refusal, std::size_t outputCapacity, bool forceUtf8Failure);
+bool TownMenuTestPublishMerchantNationalityRefusal(int allegiance, std::size_t outputCapacity, bool forceUtf8Failure);
 
 namespace {
 
@@ -704,6 +705,88 @@ void TestRussianMerchantRefusalWrappedBoundary()
             "the long refusal fixture must exercise the existing 48-column wrap");
 }
 
+
+void AddUtf8NationalityToken()
+{
+    TextVariable* variable = new TextVariable;
+    variable->name = "NATIONALITY";
+    variable->kind = TTK_LIST;
+    variable->valuesAreUtf8 = true;
+    for (const char* value : {"Испания", "Англия", "Франция", "Голландия", "Пираты", "Индейцы", "Иезуиты"}) {
+        String item;
+        item = value;
+        TextVariable_AddValue(variable, &item);
+    }
+    g_textFormatter.m_variables.Add(variable);
+}
+
+void InitializeGenericNationalityFormatter(bool russianTokenValues)
+{
+    InitializeMerchantRefusalFormatter();
+    g_textFormatter.ClearVariables();
+    if (russianTokenValues) {
+        AddUtf8NationalityToken();
+    } else {
+        AddToken("NATIONALITY", TTK_LIST,
+                 {"Spanish", "English", "French", "Dutch", "Pirate", "Indian", "Jesuit"});
+    }
+    g_textFormatter.m_stringTable = nullptr;
+    g_textFormatter.m_output = g_strBuffer;
+    g_textFormatter.m_outputSize = sizeof(g_strBuffer);
+}
+
+void TestRussianMerchantNationalitySubstitution()
+{
+    InitializeGenericNationalityFormatter(true);
+    const bool utf8Published =
+        TownMenuTestPublishMerchantNationalityRefusal(NAT_English, sizeof(g_strBuffer), false);
+    Require(utf8Published, "Russian generic NATIONALITY refusal must use typed UTF-8 formatting");
+    Require(std::string(g_strBuffer) == "We do not trade with Англия heretics.\n",
+            "typed NATIONALITY must substitute the player's English allegiance, not the city's nation");
+    Require(Utf8Text::IsValid(g_strBuffer),
+            "Russian generic NATIONALITY output must be valid UTF-8");
+}
+
+void TestRussianMerchantNationalityFormattingFallback()
+{
+    InitializeGenericNationalityFormatter(false);
+    g_textFormatter.SetText("We do not trade with @NATIONALITY heretics.\n", NAT_French);
+    const std::string expectedLegacy(g_strBuffer);
+    g_strBuffer[0] = '\0';
+    const bool utf8Published =
+        TownMenuTestPublishMerchantNationalityRefusal(NAT_French, sizeof(g_strBuffer), true);
+    Require(!utf8Published, "forced generic NATIONALITY UTF-8 failure must take the legacy route");
+    Require(std::string(g_strBuffer) == expectedLegacy,
+            "generic fallback must replay the exact SetText with the same allegiance token");
+    Require(ContainsWrappedText(g_strBuffer, "French"),
+            "generic fallback must retain the player's French allegiance token");
+}
+
+void TestNonRussianMerchantNationalityLegacy()
+{
+    InitializeGenericNationalityFormatter(false);
+    g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
+    const bool utf8Published =
+        TownMenuTestPublishMerchantNationalityRefusal(NAT_Spanish, sizeof(g_strBuffer), false);
+    Require(!utf8Published, "non-Russian generic NATIONALITY must remain legacy");
+    Require(std::string(g_strBuffer) == "We do not trade with Spanish heretics.\n",
+            "non-Russian generic fallback must preserve the legacy token and source");
+}
+
+void TestPirateDayMerchantNationalityLegacy()
+{
+    InitializeGenericNationalityFormatter(false);
+    g_bTalkLikeAPirateDay = true;
+    g_textFormatter.SetText("We do not trade with @NATIONALITY heretics.\n", NAT_English);
+    const std::string expectedLegacy(g_strBuffer);
+    g_strBuffer[0] = '\0';
+    const bool utf8Published =
+        TownMenuTestPublishMerchantNationalityRefusal(NAT_English, sizeof(g_strBuffer), false);
+    Require(!utf8Published, "Pirate Day generic NATIONALITY must remain legacy");
+    Require(std::string(g_strBuffer) == expectedLegacy,
+            "Pirate Day generic NATIONALITY must preserve legacy OnTextFormatted behavior");
+}
+
 void TestNonRussianLegacyPath() {
     ResetWorld();
     g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
@@ -752,6 +835,10 @@ int main(int argc, char** argv) {
         else if (name == "merchant_refusal_non_russian") TestNonRussianMerchantRefusalLegacyPath();
         else if (name == "merchant_refusal_pirate_day") TestRussianMerchantRefusalPirateDayLegacyPath();
         else if (name == "merchant_refusal_wrapped_boundary") TestRussianMerchantRefusalWrappedBoundary();
+        else if (name == "merchant_nationality_russian") TestRussianMerchantNationalitySubstitution();
+        else if (name == "merchant_nationality_utf8_failure") TestRussianMerchantNationalityFormattingFallback();
+        else if (name == "merchant_nationality_non_russian") TestNonRussianMerchantNationalityLegacy();
+        else if (name == "merchant_nationality_pirate_day") TestPirateDayMerchantNationalityLegacy();
         else if (name == "at_sea_side_effects") TestAtSeaSideEffectsAndControlFlow();
         else throw std::runtime_error("unknown VisitTown test scenario");
 
