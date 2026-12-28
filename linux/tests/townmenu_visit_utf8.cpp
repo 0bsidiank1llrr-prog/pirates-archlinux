@@ -772,6 +772,17 @@ void TestDivideLootFormatterChains() {
     Require(offer.find("20 percent share") != std::string::npos,
             "SHARE must use the same linked difficulty index");
 
+    const char* sharePhrases[] = {
+        "paltry 42", "modest 42", "willingly takes 42",
+        "gladly takes a pile of 42", "small fortune of 42"
+    };
+    for (int shareStep = 0; shareStep < 5; ++shareStep) {
+        utf8 = TownMenuTestPublishDivideLootOffer(shareStep, 42, 2, 1234, false);
+        Require(utf8, "each of the five crew-share descriptions must use the UTF-8 formatter");
+        Require(std::string(g_strBuffer).find(sharePhrases[shareStep]) != std::string::npos,
+                "the selected crew-share description changed");
+    }
+
     // A failure after staging starts must replay the entire original offer chain.
     g_textFormatter.SetText("With great anticipation, the loot is divided among the crew. ");
     g_textFormatter.AppendText("Each man angrily takes a paltry @NUM \x01 as his share. ", 1);
@@ -800,6 +811,17 @@ void TestDivideLootFormatterChains() {
     const std::string revert(g_strBuffer);
     Require(revert.find("Искатель приключений") != std::string::npos,
             "revert option must use the previous difficulty index");
+
+    utf8 = TownMenuTestPublishDivideLootCareer(3, 2, 7, 2, false, false);
+    Require(utf8, "the two-choice career branch must use typed UTF-8 formatting");
+    const std::string twoChoices(g_strBuffer);
+    Require(twoChoices.find("Continue as Искатель приключений") != std::string::npos
+            && twoChoices.find("Retire from pirating.") != std::string::npos
+            && twoChoices.find("Advance to") == std::string::npos
+            && twoChoices.find("Revert to") == std::string::npos,
+            "the two-choice career branch must not acquire a third option");
+    Require(twoChoices.find("удовлетворительное") != std::string::npos,
+            "the alternate health sentence must retain the higher-age text");
 
     // A career-chain failure must replay every original fragment, not only the failed append.
     g_textFormatter.SetText("Your health is @HEALTH and as the months pass you quickly become bored with life on land. ", 0);
@@ -841,6 +863,13 @@ void TestDivideLootFormatterChains() {
     Require(g_strBuffer[0] == '\0',
             "publication failure must preserve the legacy formatter's one-byte output-capacity behavior");
     g_textFormatter.m_outputSize = savedOutputSize;
+
+    g_bTalkLikeAPirateDay = true;
+    utf8 = TownMenuTestPublishDivideLootMonth(0, 1620, false);
+    Require(!utf8, "Pirate Day must keep DivideLoot on the legacy formatter");
+    Require(std::string(g_strBuffer) == "Январь 1620\n",
+            "Pirate Day month fallback must preserve the legacy token output");
+    g_bTalkLikeAPirateDay = false;
 
     g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
     utf8 = TownMenuTestPublishDivideLootMonth(0, 1620, false);
