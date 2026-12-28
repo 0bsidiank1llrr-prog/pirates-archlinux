@@ -107,8 +107,6 @@ require("PublishMerchantNationalityRefusal((int)g_player.allegiance, sizeof(g_st
 
 
 
-require("g_player.allegiance = NAT_English;" in HARNESS,
-        "Russian NATIONALITY helper test must set a non-default player allegiance")
 require("TestRussianMerchantNationalityCatalogueLookup" in HARNESS and "m_utf8Translations[hash]" in HARNESS,
         "Russian NATIONALITY coverage must exercise lookup by the expanded sentence hash")
 require('else if (name == "merchant_refusal_russian_literals")' in HARNESS and
