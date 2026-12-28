@@ -1191,8 +1191,7 @@ static void ShowGovernorFianceChallenge(CityStats& stats, City& town)
     g_pendingScreenFlash = s_governorBoxAnchor;
 #ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
     GovernorPackage3ECaptureFianceBox(
-        g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT, g_strBuffer,
-        s_governorSuitorInvitationTestChoice);
+        g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT, g_strBuffer);
 #else
     ShowGovernorBox(g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT);
 #endif
@@ -1321,7 +1320,8 @@ static int ShowGovernorSuitorInvitation(CityStats& stats)
     g_pendingScreenFlash = s_governorBoxAnchor;
 #ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
     const int choice = GovernorPackage3ECaptureSuitorBox(
-        g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT, g_strBuffer);
+        g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT, g_strBuffer,
+        s_governorSuitorInvitationTestChoice);
 #else
     const int choice = ShowGovernorBox(g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT);
 #endif
@@ -1355,7 +1355,7 @@ static bool HandleGovernorSuitorDuelResult(int cityIndex, CityStats& stats, City
         PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL);
 #ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
         GovernorPackage3ECaptureSuitorBox(
-            g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT, g_strBuffer);
+            g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT, g_strBuffer, 0);
 #else
         ShowGovernorBox(g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT);
 #endif
