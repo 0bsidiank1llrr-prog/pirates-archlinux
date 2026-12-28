@@ -1381,7 +1381,7 @@ bool GovernorTestRunSuitorLossResponse(int cityIndex, int failOperation)
 {
     s_governorSuitorLossTestFailure = failOperation;
     DuelOutcome outcome = {};
-    outcome.wonLost = static_cast<decltype(outcome.wonLost)>(-1);
+    outcome.wonLost = static_cast<decltype(outcome.wonLost)>(DO_Won == 0 ? 1 : 0);
     const bool shouldLeave = HandleGovernorSuitorDuelResult(
         cityIndex, g_cityStats[cityIndex], g_cities[cityIndex], outcome);
     s_governorSuitorLossTestFailure = 0;
