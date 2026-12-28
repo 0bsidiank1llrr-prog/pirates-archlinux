@@ -528,7 +528,7 @@ static void ShowGovernorFencingMasterOffer(CityStats& stats)
 {
 #ifdef PIRATES_MODERN
     TownUtf8Chain fencingMasterText;
-    const bool useUtf8 = g_textFormatter.m_language == LANGUAGE_RUSSIAN;
+    const bool useUtf8 = g_textFormatter.m_language == LANGUAGE_RUSSIAN && !g_bTalkLikeAPirateDay;
     SetGovernorFencingMasterInvitation(fencingMasterText, useUtf8);
     AppendGovernorFencingMasterChoices(fencingMasterText, useUtf8);
 #else
