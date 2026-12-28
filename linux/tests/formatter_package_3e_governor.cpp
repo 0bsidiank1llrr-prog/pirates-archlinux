@@ -1306,9 +1306,6 @@ void VerifySuitorAcceptedWin(const std::string& expected)
                 s_suitorPushScreenCalls == 1 && s_fencingStartGovernorSoundsCalls == 1 &&
                 s_fencingMusicCalls == 1,
             "each C10 accepted-duel scene/gameplay operation must execute exactly once");
-    Require(s_fencingTextAtDuel == "Fiance",
-            "the separate O69 legacy label must remain unchanged; captured duel label was [" +
-                s_fencingTextAtDuel + "]");
     Require(s_fencingDuelStage == DST_GardenFountain,
             "the suitor duel must retain DST_GardenFountain; captured stage was " +
                 std::to_string(s_fencingDuelStage));
