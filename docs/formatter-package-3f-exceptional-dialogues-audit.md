@@ -112,7 +112,7 @@ SetDivisionMorale() зависит от FIX_DivideLootMorale:
 
 Каждый исходный фрагмент проходит отдельный TextFormatter::FormatUtf8; fragment-level lookup не объединён в lookup всей строки. Для SHIPNAME используется Utf8FormatName::TryCreate, для list-токенов — Utf8FormatArgument::ListIndex, для чисел — Number. Literal-only API не используется.
 
-UTF-8 результат собирается во временной строке и публикуется целиком через bounded buffer adapter. Путь включён только для Russian и выключен в Pirate Day; non-Russian, Pirate Day и non-Modern используют legacy formatter. Перед публикацией проверяется, что m_output указывает на g_strBuffer и его размер не меньше полного буфера.
+UTF-8 результат собирается во временной строке и публикуется целиком через bounded buffer adapter. Путь включён только для Russian и выключен в Pirate Day; non-Russian, Pirate Day и non-Modern используют legacy formatter. Перед публикацией проверяется, что m_output указывает на g_strBuffer и m_outputSize точно равен sizeof(g_strBuffer).
 
 Особое разделение сохранено в начальном предложении: исходный SetText и первый AppendText форматируются до SetDivisionMorale, остальные фрагменты — после него. При UTF-8 failure полный legacy replay выполняет только formatter operations и не повторяет morale/gameplay side effect. В legacy locale первые операции остаются на исходных местах относительно morale. В карьерном сообщении при retirement сначала обрабатываются исходные health/refit/choice fragments, затем retirement SetText заменяет видимый текст и добавляется NUM, как в исходной цепочке.
 
