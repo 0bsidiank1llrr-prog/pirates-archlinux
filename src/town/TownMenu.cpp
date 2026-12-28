@@ -311,6 +311,45 @@ bool TownMenuTestPublishMerchantRefusal(const char* refusal, size_t outputCapaci
 #endif
 #endif
 
+
+static const char s_merchantGenericNationalityRefusal[] =
+    "We do not trade with @NATIONALITY heretics.\n";
+
+// The generic refusal is a tokenized formatter operation, unlike the six selected
+// literal refusals above. Keep the player's allegiance as the NATIONALITY list index.
+static bool PublishMerchantNationalityRefusal(int allegiance, size_t outputCapacity)
+{
+#ifdef PIRATES_MODERN
+    bool allowUtf8 = true;
+#ifdef PIRATES_TOWNMENU_VISIT_TESTING
+    allowUtf8 = !s_forceMerchantRefusalUtf8Failure;
+#endif
+    if (allowUtf8 && g_textFormatter.m_language == LANGUAGE_RUSSIAN &&
+        !g_bTalkLikeAPirateDay &&
+        TryFormatUtf8TokensToBuffer(
+            g_textFormatter, LANGUAGE_RUSSIAN, s_merchantGenericNationalityRefusal,
+            {Utf8FormatArgument::ListIndex(static_cast<size_t>(allegiance))},
+            g_strBuffer, outputCapacity)) {
+        return true;
+    }
+#endif
+    g_textFormatter.SetText(s_merchantGenericNationalityRefusal, allegiance);
+    return false;
+}
+
+#ifdef PIRATES_MODERN
+#ifdef PIRATES_TOWNMENU_VISIT_TESTING
+bool TownMenuTestPublishMerchantNationalityRefusal(int allegiance, size_t outputCapacity,
+                                                    bool forceUtf8Failure)
+{
+    s_forceMerchantRefusalUtf8Failure = forceUtf8Failure;
+    const bool utf8Published = PublishMerchantNationalityRefusal(allegiance, outputCapacity);
+    s_forceMerchantRefusalUtf8Failure = false;
+    return utf8Published;
+}
+#endif
+#endif
+
 #ifndef PIRATES_TOWNMENU_VISIT_TESTING
 void VisitMerchant(int cityIndex)
 {
@@ -343,12 +382,12 @@ void VisitMerchant(int cityIndex)
             ShowMessageBox(g_hudWidth / 16, g_hudHeight / 16, "", 0, MESSAGE_BOX_NO_TIMEOUT, NULL, UpdateLeaderScene,
                            -1, false, false);
         } else {
-            g_textFormatter.SetText("We do not trade with @NATIONALITY heretics.\n", (int)g_player.allegiance);
+            PublishMerchantNationalityRefusal((int)g_player.allegiance, sizeof(g_strBuffer));
             ShowMessageBox(g_hudWidth / 4, g_hudHeight / 12, "", 0, MESSAGE_BOX_NO_TIMEOUT, NULL, UpdateLeaderScene,
                            -1, false, false);
         }
 #else
-        g_textFormatter.SetText("We do not trade with @NATIONALITY heretics.\n", (int)g_player.allegiance);
+        PublishMerchantNationalityRefusal((int)g_player.allegiance, sizeof(g_strBuffer));
         ShowMessageBox(g_hudWidth / 4, g_hudHeight / 12, "", 0, MESSAGE_BOX_NO_TIMEOUT, NULL, UpdateLeaderScene, -1,
                        false, false);
 #endif
