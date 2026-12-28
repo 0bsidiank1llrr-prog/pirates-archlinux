@@ -451,7 +451,7 @@ static bool AppendDivideLootUtf8Fragment(
 static bool PublishDivideLootUtf8(const std::string& staged)
 {
     if (g_textFormatter.m_output != g_strBuffer ||
-        g_textFormatter.m_outputSize < static_cast<int>(sizeof(g_strBuffer))) {
+        g_textFormatter.m_outputSize != static_cast<int>(sizeof(g_strBuffer))) {
         return false;
     }
     Utf8Text complete;
