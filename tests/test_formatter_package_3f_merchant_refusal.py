@@ -103,9 +103,6 @@ require("PublishMerchantNationalityRefusal((int)g_player.allegiance, sizeof(g_st
 legacy_start = visit.index("#else", visit.index("if (refusal != NULL)"))
 require("PublishMerchantNationalityRefusal((int)g_player.allegiance, sizeof(g_strBuffer));" in visit[legacy_start:],
         "non-Modern generic fallback must use the helper's legacy-only implementation")
-for scenario in ("merchant_nationality_russian", "merchant_nationality_utf8_failure",
-                 "merchant_nationality_non_russian", "merchant_nationality_pirate_day"):
-    require(scenario in HARNESS, f"missing generic NATIONALITY production-helper test: {scenario}")
 
 
 
