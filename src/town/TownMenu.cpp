@@ -3,9 +3,9 @@
 
 #include <NiKFMTool.h>
 #include <string.h>
+#include <string>
 #ifdef PIRATES_MODERN
 #include <initializer_list>
-#include <string>
 #include <vector>
 #endif
 
@@ -502,9 +502,7 @@ static void BeginDivideLootOffer(DivideLootOfferStaging& staging)
     if (CanUseDivideLootUtf8()) {
         staging.utf8 = AppendDivideLootUtf8Fragment(
             staging.text, false, "With great anticipation, the loot is divided among the crew. ", {});
-        if (staging.utf8) {
-            return;
-        }
+        return;
     }
 #endif
     g_textFormatter.SetText("With great anticipation, the loot is divided among the crew. ");
@@ -770,6 +768,8 @@ bool DivideLoot()
     bool moraleDivided = false;
 #endif
     for (;;) {
+        DivideLootOfferStaging offerStaging;
+        BeginDivideLootOffer(offerStaging);
 #ifdef PIRATES_MODERN
         int shareStep = g_bReformedCrewHappiness ? GetReformedShareStep()
                                                  : g_player.stock[GT_Gold] / (g_player.crew + 1) / s_plunderGoldPerShareText;
@@ -777,8 +777,6 @@ bool DivideLoot()
         int shareStep = g_player.stock[GT_Gold] / (g_player.crew + 1) / s_plunderGoldPerShareText;
 #endif
         const char* shareText = DivideLootShareText(shareStep);
-        DivideLootOfferStaging offerStaging;
-        BeginDivideLootOffer(offerStaging);
         AppendDivideLootOfferShare(offerStaging, shareText, crewShare);
 
         // Gameplay fix: the original sets the crew's morale from the division here, as the offer is shown, so merely
