@@ -1425,7 +1425,11 @@ static bool RunGovernorSuitorDuel(int cityIndex, CityStats& stats, City& town, i
     ShowGovernorBox(g_hudWidth / 4, 16, s_governorWaitTimeout);
 #endif
     StopTownDialogSounds();
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    GovernorPackage3ERecordSuitorPopScreenState();
+#else
     PopScreenState();
+#endif
     g_sceneEndsBoxWait = 0;
 #ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
     GovernorPackage3ERecordSuitorLandscapeStreaming();
