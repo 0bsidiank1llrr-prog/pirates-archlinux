@@ -69,6 +69,7 @@ unsigned int s_fencingFlagsAtDuel = 0;
 std::string s_fencingTextAtDuel;
 int s_fencingDuelStage = -1;
 int s_fencingDuelNation = -1;
+int s_suitorPushScreenCalls = 0;
 
 struct JewelryBoxCall {
     int x;
@@ -136,6 +137,7 @@ void ResetEffects()
     s_fencingTextAtDuel.clear();
     s_fencingDuelStage = -1;
     s_fencingDuelNation = -1;
+    s_suitorPushScreenCalls = 0;
     s_captureJewelryEvents = false;
     s_jewelryEvents.clear();
     s_jewelryBoxes.clear();
@@ -1274,6 +1276,9 @@ void VerifySuitorLossState(const std::string& expected)
             "the production C11 loss handler must publish exactly one original suitor-duel event");
     Require(g_cities[0].romanceProgress == RP_None && g_cities[0].totalDanceScore == 0,
             "C11 loss must reset romance progress and dance score exactly as before");
+    Require(s_fencingRestoreCameraCalls == 1 && s_suitorPushScreenCalls == 1 &&
+                s_fencingStartGovernorSoundsCalls == 1 && s_fencingMusicCalls == 1,
+            "C11 must restore the camera, push screen state, restart Governor sounds and music exactly once");
     RequireSuitorBox(expected, 48);
 }
 
@@ -1418,6 +1423,11 @@ void GovernorPackage3ERecordFencingStartGovernorSounds()
 void GovernorPackage3ERecordFencingMusic()
 {
     ++s_fencingMusicCalls;
+}
+
+void GovernorPackage3ERecordSuitorPushTownScreenState()
+{
+    ++s_suitorPushScreenCalls;
 }
 
 DuelOutcome* Duel(int stage, DuelOutcome* pOutcome, int playerCrew, int playerLevel, int opponentCrew,
