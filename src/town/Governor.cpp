@@ -1223,6 +1223,173 @@ bool GovernorTestRunFianceChallenge(int cityIndex, int failOperation)
 #endif
 
 
+#ifdef PIRATES_MODERN
+// Governor suitor duel invitation, C10 (O64–O68). Keep each translated fragment
+// separate so the complete dialogue, including both choices, publishes atomically.
+static const char s_governorSuitorOpening[] =
+    "'@RANK @PCNAME, I knew that your courage would not desert you. ";
+static const char s_governorSuitorFountain[] =
+    "My jealous fiance awaits you by the fountain. ";
+static const char s_governorSuitorInjury[] =
+    "I pray no harm will come to you.'\n";
+static const char s_governorSuitorFight[] =
+    " Have no fear madam, I will deal with him quickly.\n";
+static const char s_governorSuitorForgotSword[] =
+    " Oh darn, I forgot my sword.\n";
+
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+static int s_governorSuitorInvitationTestFailure = 0;
+static int s_governorSuitorInvitationTestChoice = 0;
+static int s_governorSuitorLossTestFailure = 0;
+#endif
+
+static void BuildGovernorSuitorInvitationText(TownUtf8Chain& text, int rankIndex)
+{
+    const char* opening = s_governorSuitorOpening;
+    const char* fountain = s_governorSuitorFountain;
+    const char* injury = s_governorSuitorInjury;
+    const char* fight = s_governorSuitorFight;
+    const char* sword = s_governorSuitorForgotSword;
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    if (s_governorSuitorInvitationTestFailure == 1) opening = "\xC0";
+    if (s_governorSuitorInvitationTestFailure == 2) fountain = "\xC0";
+    if (s_governorSuitorInvitationTestFailure == 3) injury = "\xC0";
+    if (s_governorSuitorInvitationTestFailure == 4) fight = "\xC0";
+    if (s_governorSuitorInvitationTestFailure == 5) sword = "\xC0";
+#endif
+    text.SetTokens(opening,
+                   {GovernorRankArgument(rankIndex), TownUtf8Chain::Argument::Name(g_playerName)},
+                   [rankIndex] { g_textFormatter.SetText(s_governorSuitorOpening, rankIndex, g_playerName); });
+    text.AppendLiteral(fountain, [] { g_textFormatter.AppendText(s_governorSuitorFountain); });
+    text.AppendLiteral(injury, [] { g_textFormatter.AppendText(s_governorSuitorInjury); });
+    text.AppendLiteral(fight, [] { g_textFormatter.AppendText(s_governorSuitorFight); });
+    text.AppendLiteral(sword, [] { g_textFormatter.AppendText(s_governorSuitorForgotSword); });
+}
+
+static const char s_governorSuitorLossOpening[] =
+    "'My my, @RANK @PCNAME, I trust you are not seriously injured. ";
+static const char s_governorSuitorLossFarewell[] =
+    "Perhaps you would do well to meet my younger sister. Good bye.'\n";
+
+static void BuildGovernorSuitorLossText(TownUtf8Chain& text, int rankIndex)
+{
+    const char* opening = s_governorSuitorLossOpening;
+    const char* farewell = s_governorSuitorLossFarewell;
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    if (s_governorSuitorLossTestFailure == 1) opening = "\xC0";
+    if (s_governorSuitorLossTestFailure == 2) farewell = "\xC0";
+#endif
+    text.SetTokens(opening,
+                   {GovernorRankArgument(rankIndex), TownUtf8Chain::Argument::Name(g_playerName)},
+                   [rankIndex] { g_textFormatter.SetText(s_governorSuitorLossOpening, rankIndex, g_playerName); });
+    text.AppendLiteral(farewell, [] { g_textFormatter.AppendText(s_governorSuitorLossFarewell); });
+}
+#endif
+
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+int GovernorPackage3ECaptureSuitorBox(int x, int y, unsigned int timeoutMs, const char* text);
+#endif
+
+static int ShowGovernorSuitorInvitation(CityStats& stats)
+{
+    const int rankIndex = RankWith(stats.nation);
+#ifdef PIRATES_MODERN
+    TownUtf8Chain suitorText;
+    const bool useUtf8 = g_textFormatter.m_language == LANGUAGE_RUSSIAN && !g_bTalkLikeAPirateDay;
+    if (useUtf8) {
+        BuildGovernorSuitorInvitationText(suitorText, rankIndex);
+        suitorText.Wrap(56, 0);
+        suitorText.Publish();
+    } else {
+        g_textFormatter.SetText(s_governorSuitorOpening, rankIndex, g_playerName);
+        g_textFormatter.AppendText(s_governorSuitorFountain);
+        g_textFormatter.AppendText(s_governorSuitorInjury);
+        g_textFormatter.AppendText(s_governorSuitorFight);
+        g_textFormatter.AppendText(s_governorSuitorForgotSword);
+        WordWrap(56, 0);
+    }
+#else
+    g_textFormatter.SetText("'@RANK @PCNAME, I knew that your courage would not desert you. ",
+                            rankIndex, g_playerName);
+    g_textFormatter.AppendText("My jealous fiance awaits you by the fountain. ");
+    g_textFormatter.AppendText("I pray no harm will come to you.'\n");
+    g_textFormatter.AppendText(" Have no fear madam, I will deal with him quickly.\n");
+    g_textFormatter.AppendText(" Oh darn, I forgot my sword.\n");
+    WordWrap(56, 0);
+#endif
+    PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL);
+    g_pendingScreenFlash = s_governorBoxAnchor;
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    const int choice = GovernorPackage3ECaptureSuitorBox(
+        g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT, g_strBuffer);
+#else
+    const int choice = ShowGovernorBox(g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT);
+#endif
+    StopTownDialogSounds();
+    return choice;
+}
+
+static bool HandleGovernorSuitorDuelResult(int cityIndex, CityStats& stats, City& town,
+                                           const DuelOutcome& outcome)
+{
+    AddLogEvent(LE_PlayerDueledSuitor, cityIndex, 0, 0);
+    if (outcome.wonLost != DO_Won) {
+#ifdef PIRATES_MODERN
+        TownUtf8Chain suitorLossText;
+        const bool useUtf8 = g_textFormatter.m_language == LANGUAGE_RUSSIAN && !g_bTalkLikeAPirateDay;
+        if (useUtf8) {
+            BuildGovernorSuitorLossText(suitorLossText, RankWith(stats.nation));
+            suitorLossText.Wrap(48, 0);
+            suitorLossText.Publish();
+        } else {
+            g_textFormatter.SetText(s_governorSuitorLossOpening, RankWith(stats.nation), g_playerName);
+            g_textFormatter.AppendText(s_governorSuitorLossFarewell);
+            WordWrap(48, 0);
+        }
+#else
+        g_textFormatter.SetText("'My my, @RANK @PCNAME, I trust you are not seriously injured. ",
+                                RankWith(stats.nation), g_playerName);
+        g_textFormatter.AppendText("Perhaps you would do well to meet my younger sister. Good bye.'\n");
+        WordWrap(48, 0);
+#endif
+        PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL);
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+        GovernorPackage3ECaptureSuitorBox(
+            g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT, g_strBuffer);
+#else
+        ShowGovernorBox(g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT);
+#endif
+        StopTownDialogSounds();
+        town.romanceProgress = RP_None;
+        town.totalDanceScore = 0;
+        return true;
+    }
+    return false;
+}
+
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+int GovernorTestRunSuitorInvitation(int cityIndex, int choice, int failOperation)
+{
+    s_governorSuitorInvitationTestChoice = choice;
+    s_governorSuitorInvitationTestFailure = failOperation;
+    const int result = ShowGovernorSuitorInvitation(g_cityStats[cityIndex]);
+    s_governorSuitorInvitationTestFailure = 0;
+    return result;
+}
+
+bool GovernorTestRunSuitorLossResponse(int cityIndex, int failOperation)
+{
+    s_governorSuitorLossTestFailure = failOperation;
+    DuelOutcome outcome = {};
+    outcome.wonLost = static_cast<decltype(outcome.wonLost)>(-1);
+    const bool shouldLeave = HandleGovernorSuitorDuelResult(
+        cityIndex, g_cityStats[cityIndex], g_cities[cityIndex], outcome);
+    s_governorSuitorLossTestFailure = 0;
+    return shouldLeave;
+}
+#endif
+
+
 void SpeakToLeader(int cityIndex)
 {
     ForgetSound2D(&g_governorSpeech);
@@ -1837,18 +2004,8 @@ fencingMaster:
     } else if (romance == RP_GaveJewelry) {
         ShowGovernorFianceChallenge(stats, town);
     } else if (romance == RP_WonDuel) {
-        // The duel with the fiance.
-        g_textFormatter.SetText("'@RANK @PCNAME, I knew that your courage would not desert you. ", RankWith(stats.nation),
-                          g_playerName);
-        g_textFormatter.AppendText("My jealous fiance awaits you by the fountain. ");
-        g_textFormatter.AppendText("I pray no harm will come to you.'\n");
-        g_textFormatter.AppendText(" Have no fear madam, I will deal with him quickly.\n");
-        g_textFormatter.AppendText(" Oh darn, I forgot my sword.\n");
-        WordWrap(56, 0);
-        PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL);
-        g_pendingScreenFlash = s_governorBoxAnchor;
-        int choice = ShowGovernorBox(g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT);
-        StopTownDialogSounds();
+        // C10 (O64–O68) publishes the complete invitation and both choices before its animation.
+        const int choice = ShowGovernorSuitorInvitation(stats);
         if (choice != SUITOR_CHOICE_FIGHT) {
             PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL_REFUSED);
             g_strBuffer[0] = '\0';
@@ -1878,17 +2035,7 @@ fencingMaster:
         PushTownScreenState();
         StartGovernorSceneSounds(true);
         QueuePlayMusic(S2D_Carib_Town_GovMansion_Music, true, s_governorMusicFade, true, -1, -1, -1, NULL, g_townMusicVariant);
-        AddLogEvent(LE_PlayerDueledSuitor, cityIndex, 0, 0);
-        if (outcome.wonLost != DO_Won) {
-            g_textFormatter.SetText("'My my, @RANK @PCNAME, I trust you are not seriously injured. ", RankWith(stats.nation),
-                              g_playerName);
-            g_textFormatter.AppendText("Perhaps you would do well to meet my younger sister. Good bye.'\n");
-            WordWrap(48, 0);
-            PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL);
-            ShowGovernorBox(g_hudWidth / 8, s_governorDaughterTop, MESSAGE_BOX_NO_TIMEOUT);
-            StopTownDialogSounds();
-            town.romanceProgress = RP_None;
-            town.totalDanceScore = 0;
+        if (HandleGovernorSuitorDuelResult(cityIndex, stats, town, outcome)) {
             farewell = GOVERNOR_FAREWELL_NONE;
             goto sayFarewell;
         }
