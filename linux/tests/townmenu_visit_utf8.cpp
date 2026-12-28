@@ -22,9 +22,9 @@
 
 bool TownMenuTestPublishMerchantRefusal(const char* refusal, std::size_t outputCapacity, bool forceUtf8Failure);
 bool TownMenuTestPublishDivideLootOffer(int shareStep, int crewShare, int difficulty, int playerShare,
-                                        bool forceUtf8Failure);
+                                        bool forceUtf8Failure, int failFragment = 0);
 bool TownMenuTestPublishDivideLootCareer(int age, int difficulty, int elapsedYears, int choiceText,
-                                         bool retired, bool forceUtf8Failure);
+                                         bool retired, bool forceUtf8Failure, int failFragment = 0);
 bool TownMenuTestPublishDivideLootRetirement(bool forceUtf8Failure);
 bool TownMenuTestPublishDivideLootMonth(int month, int year, bool forceUtf8Failure);
 
@@ -813,6 +813,14 @@ void TestDivideLootFormatterChains() {
     Require(std::string(g_strBuffer) == expectedLegacyOffer,
             "offer failure must replay all five original SetText/AppendText operations");
 
+    // Fail on the fourth fragment, after intro, share and flagship have already
+    // been staged. The fallback must rebuild the complete original chain.
+    g_strBuffer[0] = '\0';
+    utf8 = TownMenuTestPublishDivideLootOffer(0, 1, 2, 1, false, 4);
+    Require(!utf8, "a late offer-fragment failure must reject partial UTF-8 staging");
+    Require(std::string(g_strBuffer) == expectedLegacyOffer,
+            "late offer failure must replay the complete legacy chain without a partial prefix");
+
     utf8 = TownMenuTestPublishDivideLootCareer(0, 2, 7, 0, false, false);
     Require(utf8, "Russian career advance message must use typed UTF-8 formatting");
     const std::string advance(g_strBuffer);
@@ -851,6 +859,14 @@ void TestDivideLootFormatterChains() {
     Require(!utf8, "forced career UTF-8 failure must use the legacy chain");
     Require(std::string(g_strBuffer) == expectedLegacyCareer,
             "career fallback must replay the complete original SetText/AppendText chain");
+
+    // Fail after health and refit have been staged, part-way through the career
+    // choices. The legacy replay must replace, not append to, that partial text.
+    g_strBuffer[0] = '\0';
+    utf8 = TownMenuTestPublishDivideLootCareer(0, 2, 7, 0, false, false, 3);
+    Require(!utf8, "a mid-career fragment failure must reject partial UTF-8 staging");
+    Require(std::string(g_strBuffer) == expectedLegacyCareer,
+            "mid-career failure must replay the complete legacy chain without duplicated staged text");
 
     utf8 = TownMenuTestPublishDivideLootCareer(0, 2, 7, 2, true, false);
     Require(utf8, "forced-retirement message must use typed UTF-8 formatting");
