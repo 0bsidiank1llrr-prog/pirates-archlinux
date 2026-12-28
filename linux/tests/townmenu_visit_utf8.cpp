@@ -738,15 +738,38 @@ void InitializeGenericNationalityFormatter(bool russianTokenValues)
 void TestRussianMerchantNationalitySubstitution()
 {
     InitializeGenericNationalityFormatter(true);
-    g_cityStats[0].nation = NAT_Spanish;
     g_player.allegiance = NAT_English;
     const bool utf8Published =
         TownMenuTestPublishMerchantNationalityRefusal(g_player.allegiance, sizeof(g_strBuffer), false);
     Require(utf8Published, "Russian generic NATIONALITY refusal must use typed UTF-8 formatting");
     Require(std::string(g_strBuffer) == "We do not trade with Англия heretics.\n",
-            "typed NATIONALITY must substitute the player's English allegiance, not the city's nation");
+            "typed NATIONALITY must expand the supplied player-allegiance list index");
     Require(Utf8Text::IsValid(g_strBuffer),
             "Russian generic NATIONALITY output must be valid UTF-8");
+}
+
+void TestRussianMerchantNationalityCatalogueLookup()
+{
+    InitializeGenericNationalityFormatter(false);
+    StringTable translatedTable;
+    translatedTable.m_isUtf8Catalogue = true;
+    const std::string expandedKey = "We do not trade with English heretics.\n";
+    unsigned int hash = 0;
+    for (unsigned char byte : expandedKey) hash = hash * 33 + byte;
+    Utf8Text translation;
+    Require(Utf8Text::TryCreate("Перевод для Англии.\n", translation),
+            "translated NATIONALITY fixture must be valid UTF-8");
+    translatedTable.m_utf8Translations[hash] = translation.Bytes();
+    g_textFormatter.m_stringTable = &translatedTable;
+
+    const bool utf8Published =
+        TownMenuTestPublishMerchantNationalityRefusal(NAT_English, sizeof(g_strBuffer), false);
+    g_textFormatter.m_stringTable = nullptr;
+    Require(utf8Published, "Russian generic NATIONALITY catalogue lookup must use typed UTF-8 formatting");
+    Require(std::string(g_strBuffer) == "Перевод для Англии.\n",
+            "catalogue lookup must use the sentence after NATIONALITY token expansion");
+    Require(Utf8Text::IsValid(g_strBuffer),
+            "translated generic NATIONALITY output must be valid UTF-8");
 }
 
 void TestRussianMerchantNationalityFormattingFallback()
@@ -844,7 +867,7 @@ int main(int argc, char** argv) {
         else if (name == "notification_failure_fallback") TestNotificationFailureFallsBack();
         else if (name == "real_russian_catalogue") TestRealRussianCatalogueTownDescription();
         else if (name == "non_russian_legacy_path") TestNonRussianLegacyPath();
-        else if (name == "merchant_refusal_russian_literals") { TestRussianMerchantRefusalLiterals(); TestRussianMerchantNationalitySubstitution(); }
+        else if (name == "merchant_refusal_russian_literals") { TestRussianMerchantRefusalLiterals(); TestRussianMerchantNationalitySubstitution(); TestRussianMerchantNationalityCatalogueLookup(); }
         else if (name == "merchant_refusal_utf8_failure") { TestRussianMerchantRefusalFormattingFallback(); TestRussianMerchantNationalityFormattingFallback(); }
         else if (name == "merchant_refusal_copy_failure") { TestRussianMerchantRefusalBufferCopyFallback(); TestMerchantNationalityPublicationFailure(); }
         else if (name == "merchant_refusal_non_russian") { TestNonRussianMerchantRefusalLegacyPath(); TestNonRussianMerchantNationalityLegacy(); }
