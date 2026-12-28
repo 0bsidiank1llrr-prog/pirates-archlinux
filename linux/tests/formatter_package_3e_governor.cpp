@@ -1215,26 +1215,39 @@ std::string LegacySuitorLossWrappedExpected()
     return wrapped;
 }
 
-void VerifySuitorBox(const std::string& expected, int width)
+void VerifySuitorBox(const std::string& expected, bool refusal = false)
 {
-    Require(s_fianceBoxes.size() == 1, "the suitor response must show exactly one daughter box");
+    Require(s_fianceBoxes.size() == (refusal ? 2u : 1u),
+            "the suitor invitation must show its choice box and only the original refusal wait box when declined");
     Require(s_fianceBoxes[0].text == expected,
             "suitor dialogue output differs at the real Governor box boundary");
     Require(s_fianceBoxes[0].x == g_hudWidth / 8 && s_fianceBoxes[0].y == 8 &&
                 s_fianceBoxes[0].timeout == MESSAGE_BOX_NO_TIMEOUT,
             "suitor dialogue box coordinates and timeout must remain unchanged");
-    Require(std::string(g_strBuffer) == expected,
-            "the final published suitor buffer must match the captured box text");
-    const int expectedAnimation = DAUGHTER_ANIM_DUEL;
-    const std::vector<std::string> events = {
-        std::string("animation:") + std::to_string(expectedAnimation),
+    Require(std::string(g_strBuffer) == (refusal ? "" : expected),
+            "the final suitor buffer must reflect the original choice / refusal clear");
+    std::vector<std::string> events = {
+        std::string("animation:") + std::to_string(DAUGHTER_ANIM_DUEL),
         "box", "release", "release", "release"
     };
+    if (refusal) {
+        Require(s_fianceBoxes[1].text.empty() &&
+                    s_fianceBoxes[1].x == g_hudWidth / 4 && s_fianceBoxes[1].y == 16 &&
+                    s_fianceBoxes[1].timeout == 9999,
+                "the refusal wait box must retain its empty text, geometry and timeout");
+        events.push_back(std::string("animation:") + std::to_string(DAUGHTER_ANIM_DUEL_REFUSED));
+        events.push_back("box");
+        events.push_back("release");
+        events.push_back("release");
+        events.push_back("release");
+        Require(g_sceneEndsBoxWait == 0,
+                "the refusal wait must clear g_sceneEndsBoxWait after the box");
+    }
     Require(s_fianceEvents == events,
-            "suitor dialogue must publish before exactly one duel animation, box and sound cleanup");
-    Require(s_releaseSpeechCalls == 3 && s_animationCalls == 1,
-            "the suitor response must release three speech handles and animate exactly once");
-    (void)width;
+            "suitor choice must preserve duel animation, choice box, refusal animation/wait and sound cleanup order");
+    Require(s_releaseSpeechCalls == (refusal ? 6 : 3) &&
+                s_animationCalls == (refusal ? 2 : 1),
+            "suitor choice must execute only the original animations and sound cleanups");
 }
 
 void TestC10RussianChoice(int choice)
@@ -1243,7 +1256,7 @@ void TestC10RussianChoice(int choice)
     const std::string expected = RussianSuitorInvitationWrappedExpected();
     const int result = GovernorTestRunSuitorInvitation(0, choice, 0);
     Require(result == choice, "the production C10 choice index must be returned unchanged");
-    VerifySuitorBox(expected, 56);
+    VerifySuitorBox(expected, choice != 0);
     Require(s_fallbackDiagnostics == 0, "valid Russian C10 must not use legacy fallback");
 }
 
@@ -1253,7 +1266,7 @@ void TestC10Legacy(int language, bool pirateDay)
     const std::string expected = LegacySuitorInvitationWrappedExpected();
     const int result = GovernorTestRunSuitorInvitation(0, 0, 0);
     Require(result == 0, "the legacy C10 path must preserve the fight choice index");
-    VerifySuitorBox(expected, 56);
+    VerifySuitorBox(expected);
     Require(s_fallbackDiagnostics == 0,
             "intentional non-Russian / Pirate-Day C10 path must not report UTF-8 fallback");
 }
@@ -1264,7 +1277,7 @@ void TestC10AtomicFallback(int failOperation)
     const std::string expected = LegacySuitorInvitationWrappedExpected();
     const int result = GovernorTestRunSuitorInvitation(0, 0, failOperation);
     Require(result == 0, "C10 fallback must preserve the original choice index");
-    VerifySuitorBox(expected, 56);
+    VerifySuitorBox(expected);
     Require(s_fallbackDiagnostics == 1,
             "one failed C10 fragment must replay all five original operations exactly once");
 }
