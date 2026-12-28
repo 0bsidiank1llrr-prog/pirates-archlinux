@@ -58,9 +58,9 @@ require(publish in visit, "the selected refusal must use the new production publ
 require(visit.index(publish) < visit.index(wrap) < visit.index(box),
         "refusal publication, wrapping and MessageBox order must remain unchanged")
 
-generic = 'g_textFormatter.SetText("We do not trade with @NATIONALITY heretics.\\n", (int)g_player.allegiance);'
-require(generic in visit,
-        "the independent NATIONALITY fallback must preserve the player's allegiance argument")
+generic = "PublishMerchantNationalityRefusal((int)g_player.allegiance, sizeof(g_strBuffer));"
+require(visit.count(generic) == 2,
+        "both original generic NATIONALITY call sites must preserve the player's allegiance argument through the helper")
 require("ShowMessageBox(g_hudWidth / 4, g_hudHeight / 12" in visit,
         "the generic NATIONALITY fallback must retain its original geometry")
 require(visit.index("BeginLeaderScene(cityIndex, true);") < visit.index("TownMenuFadeOutScene();")
