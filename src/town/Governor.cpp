@@ -1329,9 +1329,25 @@ static int ShowGovernorSuitorInvitation(CityStats& stats)
     return choice;
 }
 
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+void GovernorPackage3ERecordSuitorPushTownScreenState();
+#endif
+
 static bool HandleGovernorSuitorDuelResult(int cityIndex, CityStats& stats, City& town,
                                            const DuelOutcome& outcome)
 {
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    GovernorPackage3ERecordFencingRestoreTownCamera();
+    GovernorPackage3ERecordSuitorPushTownScreenState();
+    GovernorPackage3ERecordFencingStartGovernorSounds();
+    GovernorPackage3ERecordFencingMusic();
+#else
+    RestoreTownCamera();
+    PushTownScreenState();
+    StartGovernorSceneSounds(true);
+    QueuePlayMusic(S2D_Carib_Town_GovMansion_Music, true, s_governorMusicFade, true, -1, -1, -1, NULL,
+                   g_townMusicVariant);
+#endif
     AddLogEvent(LE_PlayerDueledSuitor, cityIndex, 0, 0);
     if (outcome.wonLost != DO_Won) {
 #ifdef PIRATES_MODERN
@@ -2031,10 +2047,6 @@ fencingMaster:
         DuelOutcome outcome =
             *Duel(DST_GardenFountain, &result, s_governorDuelNoCrew, s_governorDuelPlayerLevel, s_governorDuelNoCrew,
                   s_fianceBaseLevel + beauty, stats.nation, V_None, s_governorDuelNoPirateCaptain, NULL, NULL);
-        RestoreTownCamera();
-        PushTownScreenState();
-        StartGovernorSceneSounds(true);
-        QueuePlayMusic(S2D_Carib_Town_GovMansion_Music, true, s_governorMusicFade, true, -1, -1, -1, NULL, g_townMusicVariant);
         if (HandleGovernorSuitorDuelResult(cityIndex, stats, town, outcome)) {
             farewell = GOVERNOR_FAREWELL_NONE;
             goto sayFarewell;
