@@ -528,4 +528,97 @@ Open technical constraints remain:
 - no pure replay API exists for side-effecting helpers; retain their complete owner chains legacy;
 - production-linked tests, build, game run and visual parity are outstanding.
 
-**Final disposition:** Governor Package 3E is accepted as a complete read-only audit. The analytical report is complete; the implementation gate remains closed pending the overall cross-package gate, the two residual operation decisions, consolidated test/dependency review and the project owner's separate authorization to implement.
+**Historical audit disposition (at the original read-only baseline):** Governor Package 3E was accepted as a complete read-only audit. At that point, implementation was intentionally gated pending the overall cross-package gate and the owner's separate authorization. The implementation follow-ups below supersede that historical status for C08, C02 and C09; they do not imply that the rest of Package 3E has been migrated.
+
+---
+
+## 13. C08 implementation/evidence follow-up — O53–O58
+
+**Integration baseline:** main at 16205b6c7868f75785c568713a9e73cf1c77a65c; C08 production logic and operation trace are carried from the cumulative #150 implementation (which includes the #149 C08 work).  
+**Scope:** SpeakToLeader() RP_DancedWell jewelry request only. C09 (RP_GaveJewelry) and neighboring Governor chains remain separate.
+
+### 13.1 Production path
+
+The RP_DancedWell branch delegates to ShowGovernorJewelryRequest(stats, town). Its formatter owner builds the complete O53–O58 sequence with TownUtf8Chain only under the original gate:
+
+- g_textFormatter.m_language == LANGUAGE_RUSSIAN && !g_bTalkLikeAPirateDay.
+- O53 uses typed RANK ListIndex followed by validated PCNAME NameRecord.
+- O54 is its own literal append.
+- O55 is selected only when jewelry inventory is zero.
+- O56 is selected only when inventory equals one and uses APROP1 / IT_Jewelry.
+- O57 is selected only when inventory equals two and uses APROP2 / IT_Jewelry.
+- O58 follows the APROP selection for every nonzero inventory value.
+
+The production owner calls Wrap(56, 0) and Publish() once for the entire Russian chain, before pending flash, the ring-request animation or the choice box. The legacy callbacks contain only the original formatter calls and arguments. A staging, token/name conversion or bounded-copy failure discards the entire UTF-8 prefix and replays O53–O58 plus WordWrap(56, 0) through the complete original legacy sequence. No gameplay action is replayed.
+
+Non-Russian locales and Russian Pirate Day remain on the original legacy formatter path, preserving per-fragment OnTextFormatted behavior. The inventory tests remain separate equality checks; no else-if, clamping or normalization was introduced.
+
+### 13.2 Choice and gameplay ownership
+
+The original post-publication order remains: pending flash, ring-request animation, daughter choice box, StopTownDialogSounds, then the original GIVE condition. O59 remains a separate legacy message. On a successful GIVE, the original inventory count is snapshotted, romance progress, favor and score are updated once, inventory is decremented once, and only then the gift animation and gratitude box run. On decline or empty inventory, the original kept/hope animation, buffer clear, timed box, sound cleanup, ten-percent score penalty and scene-wait reset remain in place.
+
+A test-only choice-box capture is compiled only under PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING; production continues to call ShowGovernorBox. It captures the actual published g_strBuffer at the C08 consumer boundary and returns a configured test choice. It does not replace production formatter behavior.
+
+### 13.3 Production-linked tests
+
+The existing formatter_package_3e_governor_check target continues to compile the real Governor.cpp, TextFormat.cpp, StringTable.cpp, Utf8FormatName.cpp and TextWrap.cpp. Added cases cover inventory 0/1/2, exact APROP1/APROP2 selection and fragment order, GIVE/keep choices, non-Russian legacy, Pirate-Day legacy, early and final-fragment whole-chain fallback, and bounded UTF-8 staging-copy failure. The test-only message-box observer captures the actual wrapped string, position, timeout and choice; animation and sound stubs record execution order and snapshot inventory/romance/favor/score at the gift animation. A dedicated C08 source-contract test guards the Russian/Pirate-Day gate, formatter operation order, wrap/publish boundary and post-publication gameplay sequence.
+
+No translation/catalogue data, shared global status files, save format or neighboring dialogue chains are part of this change.
+
+### 13.4 CI evidence
+
+The C08 source-contract test and production-linked scenarios are registered in #156. The latest code/test integration adds the real C08 operation trace and is part of consolidated head 3935ce518ff4085188c3c2122a47c87e26b02449. A previous intermediate head passed Python/localization; the current full CI run is pending on this final test-integrated head. No Linux/Arch success is claimed here.
+
+
+---
+
+## 13.5 C02 implementation/evidence follow-up — O07–O18
+
+**Implementation branch:** consolidated in PR #156 (the original agent branch was task/governor-c08-c02-utf8).  
+**Implementation baseline:** upstream main at 16205b6c7868f75785c568713a9e73cf1c77a65c, with the complete C08 implementation from PR #149 carried forward.  
+**Scope:** the diplomatic war/treaty summary in SpeakToLeader() only. C03/C04 and the later nearest-enemy gameplay selection remain separate.
+
+### Production path
+
+The C02 formatter owner now stages the complete war/treaty summary with TownUtf8Chain for Russian non-Pirate-Day output. The original non-Russian, Pirate-Day and non-modern paths retain the complete legacy formatter sequence and WordWrap(48, 0).
+
+The staged chain preserves:
+- O07's four legacy layout/rank prefix variants and O13/O14's no-war replacement semantics.
+- The two-pass war count and ascending nation order, including atWarMask calculation in the first pass and enemies in the emission pass.
+- O08's final conjunction behavior in the legacy run-on route, plus the exact multiline bullet behavior.
+- O09–O12 nation descriptions and the original NAT_Pirate loop bound.
+- O15–O17 treaty heading/conjunction behavior and O18's typed NATIONALITY list index.
+- Direct comma, bullet, punctuation and final-newline writes as distinct staged literal operations with their original legacy callbacks.
+- WordWrap(48, 0) before the existing war animation and governor box.
+
+The formatter helper returns atWarMask and enemies through the same references consumed later by SpeakToLeader(). Animation, flash, message box and sound cleanup remain outside formatter callbacks. A failed staged operation is intended to discard the UTF-8 prefix and replay the complete legacy text chain once.
+
+### Production-linked coverage added
+
+The existing formatter_package_3e_governor_check target now includes:
+- Russian parity cases for empty, one-, multiple- and four-nation war/treaty lists, rank variants and mixed war/treaty states.
+- English run-on legacy coverage in two valid, disjoint diplomacy states: four simultaneous wars to verify the war-list commas/final conjunction, and three simultaneous peace treaties to verify the treaty-list commas/final conjunction. A nation is never configured as both at war and under treaty with the player.
+- Exact comparison against the original Russian legacy output after WordWrap(48, 0).
+- Atomic fallback cases for the opening fragment, O13/O14 no-war replacement, treaty heading, war-list separator/item, typed treaty nationality and final newline.
+- Assertions that atWarMask and enemies remain unchanged.
+- A bounded-copy capacity failure using an oversized CP1251 NATIONALITY value, proving that the complete legacy message is published rather than partial UTF-8.
+
+A dedicated C02 source-contract test checks the chain owner, typed nationality argument, first-pass war mask, legacy path, wrapping/publication boundary and placement before the existing war animation/box.
+
+### Validation status
+
+The C02 implementation and all four focused scenarios plus its source-contract test are registered in #156. The C02 English run-on oracle now normalizes WordWrap line breaks while preserving comma and final-conjunction assertions. The current full CI run on final test-integrated head 3935ce518ff4085188c3c2122a47c87e26b02449 is pending; no final Linux/Arch success is claimed yet.
+
+
+## C09 — fiancée challenge O60–O62
+
+Consolidated from the separate C09 implementation: the O60–O62 opening, attention and duel fragments are staged as one UTF-8 chain with atomic fallback. O63 remains the separate legacy message box. The production-linked tests verify Russian output, non-Russian and Pirate Day legacy paths, failure at each of the three fragments, box coordinates/timeouts, animation, sound-release order, screen flash and the original romance/flag side effects.
+
+
+## Current consolidated implementation status — PR #156
+
+PR #156 gathers the C08 jewelry request, C02 diplomatic summary and C09 fiancé challenge into one production source/test integration. C08 and C02 share the cumulative #150 implementation base; C09 is added from #151. The C08 duplicate #154 is not required.
+
+The C08 production-linked scenarios cover inventory 0/1/2, APROP1/APROP2 selection, GIVE/keep, legacy locale/Pirate-Day paths, early/final fragment failure and bounded-copy failure. C02 scenarios cover Russian parity, English run-on punctuation, atomic fallback and output capacity. C09 scenarios cover Russian output, legacy paths, each fragment failure and original animation/box/sound/romance effects.
+
+All three are registered in the single formatter_package_3e_governor_check target. The latest test-integrated source head is 3935ce518ff4085188c3c2122a47c87e26b02449; a fresh full CI run is pending on that exact head. Interactive game runtime and visual parity are not claimed.

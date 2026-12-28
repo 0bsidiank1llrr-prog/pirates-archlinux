@@ -83,7 +83,7 @@ target_include_directories(townmenu_visit_utf8_check PRIVATE
   ${CMAKE_CURRENT_LIST_DIR}/../miles/include
   ${CMAKE_CURRENT_LIST_DIR}/../bink/include)
 target_compile_definitions(townmenu_visit_utf8_check PRIVATE
-  PIRATES_MODERN PIRATES_BUGFIX PIRATES_TOWNMENU_VISIT_TESTING
+  PIRATES_MODERN PIRATES_BUGFIX PIRATES_TOWNMENU_VISIT_TESTING PIRATES_DIVIDE_LOOT_TESTING
   PIRATES_TOWNMENU_REAL_FORMATTER PIRATES_TOWNMENU_REAL_WORDWRAP
   PIRATES_TEST_SOURCE_DIR="${ROOT}")
 target_compile_options(townmenu_visit_utf8_check PRIVATE
@@ -108,7 +108,10 @@ foreach(case_name IN ITEMS
     notification_failure_fallback
     real_russian_catalogue
     non_russian_legacy_path
-    at_sea_side_effects)
+    at_sea_side_effects
+    divide_loot_production_morale_fix_enabled
+    divide_loot_production_morale_fix_disabled
+    divide_loot_production_new_voyage_rng)
   add_test(NAME game.formatter_package_3b.visit_town.${case_name}
     COMMAND townmenu_visit_utf8_check ${case_name})
   set_tests_properties(game.formatter_package_3b.visit_town.${case_name} PROPERTIES
@@ -263,7 +266,8 @@ target_include_directories(formatter_package_3a_check PRIVATE
   ${CMAKE_CURRENT_LIST_DIR}/../miles/include
   ${CMAKE_CURRENT_LIST_DIR}/../bink/include)
 target_compile_definitions(formatter_package_3a_check PRIVATE
-  PIRATES_MODERN PIRATES_BUGFIX PIRATES_FORMATTER_PACKAGE_3A_TEST PIRATES_LEGACY_CODEPAGE=1251
+  PIRATES_MODERN PIRATES_BUGFIX PIRATES_FORMATTER_PACKAGE_3A_TEST
+  PIRATES_TRADE_SCREEN_PRIZE_PANEL_TESTING PIRATES_LEGACY_CODEPAGE=1251
   PIRATES_PACKAGE3A_RU_TEXT_INI=\"${ROOT}/localization/ru/text.ini\"
   PIRATES_PACKAGE3A_RU_STRINGS_TSV=\"${ROOT}/localization/ru/strings.tsv\")
 target_compile_options(formatter_package_3a_check PRIVATE
@@ -282,6 +286,14 @@ foreach(case_name IN ITEMS
     trade_fleet_full_warning_merchant
     trade_fleet_full_warning_non_russian
     trade_fleet_full_warning_pirate_day
+    trade_prize_panel_crew_sufficient
+    trade_prize_panel_crew_shortfall
+    trade_prize_panel_damage_and_upgrades
+    trade_prize_panel_with_upgrades
+    trade_prize_panel_whole_chain_fallback
+    trade_prize_panel_pirate_day_legacy
+    trade_prize_panel_warning_requires_keep
+    trade_prize_panel_no_prize_gate
     trade_tooltips
     shipwright_standard
     shipwright_owned_upgrade
@@ -569,6 +581,23 @@ foreach(case_name IN ITEMS
     TIMEOUT 60)
 endforeach()
 
+foreach(case_name IN ITEMS
+    c08_inventory_0
+    c08_inventory_1
+    c08_inventory_2
+    c08_keep_choice
+    c08_non_russian_legacy
+    c08_pirate_day_legacy
+    c08_first_fragment_fallback
+    c08_late_fragment_fallback
+    c08_copy_capacity_fallback)
+  add_test(NAME game.formatter_package_3e.governor.${case_name}
+    COMMAND formatter_package_3e_governor_check ${case_name})
+  set_tests_properties(game.formatter_package_3e.governor.${case_name} PROPERTIES
+    LABELS "linux;unit;utf8;formatter;package3e;governor"
+    TIMEOUT 60)
+endforeach()
+
 add_test(NAME game.formatter_package_3e.governor.source_contract
   COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3e_governor_promotion.py)
 set_tests_properties(game.formatter_package_3e.governor.source_contract PROPERTIES
@@ -581,6 +610,51 @@ set_tests_properties(game.formatter_package_3e.governor.c07_source_contract PROP
   LABELS "linux;unit;utf8;formatter;package3e;governor"
   TIMEOUT 60)
 
+add_test(NAME game.formatter_package_3e.governor.c08_source_contract
+  COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3e_governor_c08.py)
+set_tests_properties(game.formatter_package_3e.governor.c08_source_contract PROPERTIES
+  LABELS "linux;unit;utf8;formatter;package3e;governor"
+  TIMEOUT 60)
+
+foreach(case_name IN ITEMS
+    c02_diplomacy_parity
+    c02_atomic_fallback
+    c02_english_run_on
+    c02_capacity_fallback)
+  add_test(NAME game.formatter_package_3e.governor.${case_name}
+    COMMAND formatter_package_3e_governor_check ${case_name})
+  set_tests_properties(game.formatter_package_3e.governor.${case_name} PROPERTIES
+    LABELS "linux;unit;utf8;formatter;package3e;governor"
+    TIMEOUT 60)
+endforeach()
+
+add_test(NAME game.formatter_package_3e.governor.c02_source_contract
+  COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3e_governor_c02.py)
+set_tests_properties(game.formatter_package_3e.governor.c02_source_contract PROPERTIES
+  LABELS "linux;unit;utf8;formatter;package3e;governor"
+  TIMEOUT 60)
+
+
+
+foreach(case_name IN ITEMS
+    c09_russian_output
+    c09_non_russian_legacy
+    c09_pirate_day_legacy
+    c09_first_fragment_fallback
+    c09_middle_fragment_fallback
+    c09_last_fragment_fallback)
+  add_test(NAME game.formatter_package_3e.governor.${case_name}
+    COMMAND formatter_package_3e_governor_check ${case_name})
+  set_tests_properties(game.formatter_package_3e.governor.${case_name} PROPERTIES
+    LABELS "linux;unit;utf8;formatter;package3e;governor"
+    TIMEOUT 60)
+endforeach()
+
+add_test(NAME game.formatter_package_3e.governor.c09_source_contract
+  COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3e_governor_c09.py)
+set_tests_properties(game.formatter_package_3e.governor.c09_source_contract PROPERTIES
+  LABELS "linux;unit;utf8;formatter;package3e;governor"
+  TIMEOUT 60)
 
 # Dedicated non-Headless production-linked coverage for Shipwright's pirate-haven refusal.
 # Do not define PIRATES_FORMATTER_PACKAGE_3A_TEST here: the target must compile the real Run() guard.

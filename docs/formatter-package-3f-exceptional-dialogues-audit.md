@@ -98,6 +98,28 @@ SetDivisionMorale() зависит от FIX_DivideLootMorale:
 
 Сериализация не требует изменений. Форматирование не должно повторно вызывать GetAgeLevel(), SetDivisionMorale(), RNG, начисление/перерасчёт денег, обновление флагов, выход из карьеры или переход к новому плаванию.
 
+### 4.5 Реализация Task 3 — UTF-8 migration
+
+**Статус:** реализация добавлена; окончательная приёмка зависит от Linux/Arch CI и результатов CTest.
+
+Все 20 исходных formatter call sites SetText / AppendText в DivideLoot переведены на отдельные typed UTF-8 formatting helpers для Modern/Russian-пути:
+- первоначальное предложение с пятью вариантами доли;
+- SHIPNAME, DIFFICULTY, SHARE и числовые аргументы;
+- оба health-текста, refit-фрагмент и все три ветви карьерных вариантов;
+- retirement override с последующим NUM;
+- обычное подтверждение retirement;
+- самостоятельное MONTH + NUM сообщение внутри месячного цикла.
+
+Каждый исходный фрагмент проходит отдельный TextFormatter::FormatUtf8; fragment-level lookup не объединён в lookup всей строки. Для SHIPNAME используется Utf8FormatName::TryCreate, для list-токенов — Utf8FormatArgument::ListIndex, для чисел — Number. Literal-only API не используется.
+
+UTF-8 результат собирается во временной строке и публикуется целиком через bounded buffer adapter. Путь включён только для Russian и выключен в Pirate Day; non-Russian, Pirate Day и non-Modern используют legacy formatter. Перед публикацией проверяется, что m_output указывает на g_strBuffer и m_outputSize точно равен sizeof(g_strBuffer).
+
+Особое разделение сохранено в начальном предложении: исходный SetText и первый AppendText форматируются до SetDivisionMorale, остальные фрагменты — после него. При UTF-8 failure полный legacy replay выполняет только formatter operations и не повторяет morale/gameplay side effect. В legacy locale первые операции остаются на исходных местах относительно morale. В карьерном сообщении при retirement сначала обрабатываются исходные health/refit/choice fragments, затем retirement SetText заменяет видимый текст и добавляется NUM, как в исходной цепочке.
+
+Формулы playerShare / crewShare, вычисление shareStep, выборы twoChoices, GetAgeLevel, SetDivisionMorale, принудительный retirement, RNG loop и его повторное вычисление условия не менялись. rand() остаётся в исходном for condition; helper-ы не вызывают RNG, GetAgeLevel или morale-функции.
+
+**Тестовая граница:** production-linked tests вызывают узкие production formatter helpers через PIRATES_TOWNMENU_VISIT_TESTING wrappers. Эта конфигурация исключает полную интерактивную DivideLoot(); тесты не заявляют выполнение всей игровой функции, сцены или визуальную parity. Существующий CTest scenario game.formatter_package_3b.visit_town.at_sea_side_effects расширен formatter-chain checks, а уже зарегистрированный Package 3F source-contract test проверяет call-site count, типы аргументов, порядок morale/formatting, возрастной выбор и RNG condition. linux/tests/CMakeLists.txt и число CTest registrations не менялись.
+
 ## 5. TradeScreen prize-ship panel — 10 операций
 
 ### 5.1 Захват и fleet invariant
@@ -206,4 +228,35 @@ Package 3F — принятый read-only аудит 33 formatter operations: Vi
 
 Два замечания к предыдущей редакции закрыты: непрерывность слотов доказана через инициализацию, добавление, все найденные пути удаления, MakeFlagship и разделение NPC slots; ошибочные bytes «Daile» удалены, для «Sail Damage: 1%» оставлены только правильные bytes и hash 3410C5D8.
 
-**Package 3F принят аналитически.** Код, тесты, ресурсы, конфигурация и runtime не изменялись. Runtime formatter checks, game run, automated tests и visual parity не выполнялись. Реализация не авторизована; общий аналитический gate проекта остаётся открытым до завершения Package 3E, disposition двух остаточных операций, межпакетной сверки и явного одобрения владельца проекта.
+**Исторический аналитический вывод (на baseline e5c2cc66):** Package 3F был принят как read-only аудит; на тот момент код и тесты не менялись, runtime formatter checks и visual parity не выполнялись, а реализация не была авторизована. Последующие implementation follow-ups ниже отражают более позднее состояние и supersede эту формулировку для мигрированных частей пакета.
+
+ 
+## Generic VisitMerchant NATIONALITY fallback
+
+Обе исходные ветки общего отказа «We do not trade with @NATIONALITY heretics.» используют отдельный typed UTF-8 helper. Аргумент allegiance передаётся как ListIndex; UTF-8 разрешён только для русского языка вне Pirate Day. При ошибке helper вызывает исходный SetText(source, allegiance), сохраняя legacy substitution. Шесть selected literal refusals остаются в отдельном helper. Тесты проверяют lookup каталога по hash развёрнутого предложения, substitution, formatter/copy fallback, non-Russian и Pirate Day.
+
+
+## TradeScreen prize-ship panel — реализация UTF-8
+
+### 5.4 Реализация UTF-8 и production-linked проверки
+
+Панель переведена на additive UTF-8 formatter без изменения английских source strings. Основная цепочка вступления, типа/вместимости и одной из двух crew-веток форматируется во временный буфер; она публикуется только после успешного форматирования всех трёх фрагментов. Ошибка любого фрагмента вызывает один полный replay исходной legacy-цепочки SetText/AppendText. SHIPTYPE передаётся как типизированный ListIndex, числовые параметры — как Number.
+
+Шесть независимых подписей панели форматируются отдельно: Keep her, Sink her, условное fleet-speed warning, Hull Damage, Sail Damage и No Upgrades. Pirate Day сохраняет legacy formatter hooks; не-русский язык также остаётся на legacy пути. Условия показа панели, prize index, расчёты crew, WordWrap(48, 0), HUD geometry, model/upgrade rendering и игровые state transitions не меняются.
+
+Production-linked target вызывает настоящий TradeScreen::Draw() с отдельным compile-time testing switch для выполнения prize-panel блока. Остальная часть экрана остаётся Headless; HUD text/measure/panel вызовы предоставляются test stubs, а вызов отрисовки 3D prize model остаётся renderer boundary. Сценарии покрывают fleetSize 2/4/6 и prize index = fleetSize - 1, обе crew-ветки, оба состояния fleet-speed warning (Keep/Sink), damage, no-upgrades/upgrades, полный legacy fallback при ошибке второго фрагмента, Pirate Day и отсутствие панели без prize. В fallback-тесте сравнивается fleet/cargo snapshot до и после Draw, чтобы форматирование не меняло игровое состояние.
+
+
+## DivideLoot production control-flow verification
+
+The production-linked `townmenu_visit_utf8_check` target now has a narrow `PIRATES_DIVIDE_LOOT_TESTING` switch that compiles the real `DivideLoot()` body while keeping unrelated VisitTown handlers headless. Two scenarios execute the age-7 forced-retirement path with a scripted `MBR_CANCELLED` result and verify exactly one age query, both scene lifecycles, the single player-share bank operation, retirement/quit state, both `FIX_DivideLootMorale` settings and the absence of new-voyage side effects. A third scenario executes the full new-voyage path and verifies PassTime, every OnNewMonth/ship-bell/message-box call, player reset/allocation, and the next RNG value after the loop so the original final condition draw is included. Formatter-helper cases remain supplemental coverage for all text fragments.
+
+
+## Текущий implementation status — PR #156
+
+В PR #156 сведены три направления Package 3F и отдельная R3 lifecycle regression:
+- VisitMerchant: шесть выбранных refusal strings и общий typed NATIONALITY fallback. Форматтерные helper-ы и fallback paths production-linked; source-contract тест проверяет реальные VisitMerchant call sites. Полный вход через VisitMerchant/leader scene в этом harness по-прежнему не исполняется.
+- DivideLoot: все 20 formatter operations переведены на typed UTF-8 chain. Узкий test switch включает настоящий DivideLoot() в TownMenu harness. Три runtime-сценария покрывают forced retirement с MBR_CANCELLED при обоих состояниях FIX_DivideLootMorale и полный new-voyage путь. Новый RNG-сценарий сравнивает число месяцев и следующее значение rand() после цикла с независимым эталонным циклом при том же seed, включая финальный вызов условия; дополнительно проверяются PassTime, число OnNewMonth/ship-bell/message-box вызовов, banked share, gold/food, ResetPlayer и crew/cargo allocation. OnNewMonth, звук, MessageBox, ResetPlayer и allocation являются узкими stubs: проверяется реальный production control flow и число/порядок boundary calls, но не внутреннее поведение этих engine-функций. Паритет RNG после искусственной ошибки форматирования отдельно не прогоняется end-to-end; formatter fallback/helper cases и source-contract checks остаются отдельной защитой.
+- TradeScreen prize panel: настоящий TradeScreen::Draw() исполняет prize-panel block под отдельным test switch; сценарии покрывают fleet sizes/prize index, обе crew ветки, Keep/Sink warning, damage/upgrades, atomic legacy fallback, Pirate Day и отсутствие панели без prize.
+
+The latest test-integrated source head is 3935ce518ff4085188c3c2122a47c87e26b02449; a fresh full CI run is pending on that exact head. Gameplay runtime and visual parity have not been verified interactively.
