@@ -1304,8 +1304,8 @@ void VerifySuitorAcceptedWin(const std::string& expected)
                 s_suitorStreamingResetCalls == 1 && s_fencingStopMansionCalls == 1 &&
                 s_fencingPopCameraCalls == 1 && s_fencingRestoreCameraCalls == 1 &&
                 s_suitorPushScreenCalls == 1 && s_fencingStartGovernorSoundsCalls == 1 &&
-                s_fencingMusicCalls == 1,
-            "each C10 accepted-duel scene/gameplay operation must execute exactly once");
+                s_fencingMusicCalls == 1 && s_fencingStopMansionArgument,
+            "each C10 accepted-duel scene/gameplay operation must execute exactly once with stopMusic=true");
     Require(s_fencingDuelStage == DST_GardenFountain,
             "the suitor duel must retain DST_GardenFountain; captured stage was " +
                 std::to_string(s_fencingDuelStage));
@@ -1392,8 +1392,8 @@ void VerifySuitorLossState(const std::string& invitationExpected, const std::str
     Require(s_fencingRestoreCameraCalls == 1 && s_suitorPushScreenCalls == 1 &&
                 s_fencingStartGovernorSoundsCalls == 1 && s_fencingMusicCalls == 1 &&
                 s_suitorPopScreenCalls == 1 && s_suitorStreamingResetCalls == 1 &&
-                s_fencingStopMansionCalls == 1 && s_fencingPopCameraCalls == 1 &&
-                s_fencingDuelCalls == 1,
+                s_fencingStopMansionCalls == 1 && s_fencingStopMansionArgument &&
+                s_fencingPopCameraCalls == 1 && s_fencingDuelCalls == 1,
             "C11 must preserve exactly-once camera, screen, streaming, sound, music and duel operations");
     Require(s_fianceEvents == SuitorLossEvents(),
             "C11 loss must preserve the complete C10/duel/C11 animation, box and cleanup order");
