@@ -57,6 +57,7 @@ Fallback не должен повторно запускать игровые д
 
 Production-linked helper scenarios:
 - Russian typed NATIONALITY substitution с русским значением списка, выбранным по allegiance игрока; fixture задаёт английскую allegiance игрока и проверяет подстановку соответствующего значения списка;
+- Russian catalogue lookup по hash уже расширенной строки `We do not trade with English heretics.\\n`, с отдельной переводной строкой в тестовой StringTable;
 - принудительный отказ UTF-8 с точным legacy replay и тем же индексом allegiance;
 - non-Russian legacy output;
 - Russian + Pirate Day legacy output с сохранением OnTextFormatted;
