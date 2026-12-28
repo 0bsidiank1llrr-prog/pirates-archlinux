@@ -555,9 +555,29 @@ foreach(case_name IN ITEMS
     TIMEOUT 60)
 endforeach()
 
+foreach(case_name IN ITEMS
+    c07_russian_output
+    c07_non_russian_legacy
+    c07_pirate_day_legacy
+    c07_first_fragment_fallback
+    c07_second_fragment_fallback
+    c07_condition_and_choice)
+  add_test(NAME game.formatter_package_3e.governor.${case_name}
+    COMMAND formatter_package_3e_governor_check ${case_name})
+  set_tests_properties(game.formatter_package_3e.governor.${case_name} PROPERTIES
+    LABELS "linux;unit;utf8;formatter;package3e;governor"
+    TIMEOUT 60)
+endforeach()
+
 add_test(NAME game.formatter_package_3e.governor.source_contract
   COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3e_governor_promotion.py)
 set_tests_properties(game.formatter_package_3e.governor.source_contract PROPERTIES
+  LABELS "linux;unit;utf8;formatter;package3e;governor"
+  TIMEOUT 60)
+
+add_test(NAME game.formatter_package_3e.governor.c07_source_contract
+  COMMAND ${Python3_EXECUTABLE} ${ROOT}/tests/test_formatter_package_3e_governor_fencing.py)
+set_tests_properties(game.formatter_package_3e.governor.c07_source_contract PROPERTIES
   LABELS "linux;unit;utf8;formatter;package3e;governor"
   TIMEOUT 60)
 
