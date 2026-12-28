@@ -486,34 +486,78 @@ static const char* DivideLootShareText(int shareStep)
     }
 }
 
-static bool PublishDivideLootOffer(const char* shareText, int crewShare, int difficulty, int playerShare)
+struct DivideLootOfferStaging {
+    std::string text;
+    bool utf8 = false;
+    bool legacyStarted = false;
+};
+
+static void BeginDivideLootOffer(DivideLootOfferStaging& staging)
 {
 #ifdef PIRATES_MODERN
     if (CanUseDivideLootUtf8()) {
+        staging.utf8 = AppendDivideLootUtf8Fragment(
+            staging.text, false, "With great anticipation, the loot is divided among the crew. ", {});
+        if (staging.utf8) {
+            return;
+        }
+    }
+#endif
+    g_textFormatter.SetText("With great anticipation, the loot is divided among the crew. ");
+    staging.legacyStarted = true;
+}
+
+static void AppendDivideLootOfferShare(
+    DivideLootOfferStaging& staging, const char* shareText, int crewShare)
+{
+#ifdef PIRATES_MODERN
+    if (staging.utf8) {
+        staging.utf8 = AppendDivideLootUtf8Fragment(
+            staging.text, true, shareText, {Utf8FormatArgument::Number(crewShare)});
+        return;
+    }
+#endif
+    if (staging.legacyStarted) {
+        g_textFormatter.AppendText(shareText, crewShare);
+    }
+}
+
+static bool FinishDivideLootOffer(
+    DivideLootOfferStaging& staging, const char* shareText,
+    int crewShare, int difficulty, int playerShare)
+{
+#ifdef PIRATES_MODERN
+    if (staging.utf8 && !s_forceDivideLootUtf8Failure) {
         const auto flagshipName = Utf8FormatName::TryCreate(g_playerShipNames[0]);
         if (flagshipName) {
-            std::string staged;
             const bool formatted =
-                AppendDivideLootUtf8Fragment(
-                    staged, false,
-                    "With great anticipation, the loot is divided among the crew. ", {}) &&
-                AppendDivideLootUtf8Fragment(staged, true, shareText,
-                    {Utf8FormatArgument::Number(crewShare)}) &&
-                AppendDivideLootUtf8Fragment(staged, true,
+                AppendDivideLootUtf8Fragment(staging.text, true,
                     "You'll be able to keep your flagship @SHIPNAME. ", {*flagshipName}) &&
-                AppendDivideLootUtf8Fragment(staged, true,
+                AppendDivideLootUtf8Fragment(staging.text, true,
                     "As @DIFFICULTY captain, your @SHARE percent share of the loot comes to @NUM \x01.\n",
                     {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty)),
                      Utf8FormatArgument::ListIndex(static_cast<std::size_t>(difficulty)),
                      Utf8FormatArgument::Number(playerShare)}) &&
-                AppendDivideLootUtf8Fragment(staged, true,
+                AppendDivideLootUtf8Fragment(staging.text, true,
                     " OK, sounds good.\n Never mind, we'll divide later.\n", {});
-            if (formatted && PublishDivideLootUtf8(staged)) {
+            if (formatted && PublishDivideLootUtf8(staging.text)) {
                 return true;
             }
         }
     }
 #endif
+    if (staging.legacyStarted) {
+        // Non-Russian and Pirate-Day paths have already executed the original
+        // SetText + first AppendText before the morale operation, as before.
+        g_textFormatter.AppendText("You'll be able to keep your flagship @SHIPNAME. ", g_playerShipNames[0]);
+        g_textFormatter.AppendText("As @DIFFICULTY captain, your @SHARE percent share of the loot comes to @NUM \x01.\n",
+                                    difficulty, difficulty, playerShare);
+        g_textFormatter.AppendText(" OK, sounds good.\n Never mind, we'll divide later.\n");
+        return false;
+    }
+
+    // A Russian UTF-8 failure replays the complete original chain, without
+    // repeating the morale operation that originally sat between its fragments.
     g_textFormatter.SetText("With great anticipation, the loot is divided among the crew. ");
     g_textFormatter.AppendText(shareText, crewShare);
     g_textFormatter.AppendText("You'll be able to keep your flagship @SHIPNAME. ", g_playerShipNames[0]);
@@ -649,7 +693,11 @@ bool TownMenuTestPublishDivideLootOffer(int shareStep, int crewShare, int diffic
 #ifdef PIRATES_MODERN
     s_forceDivideLootUtf8Failure = forceUtf8Failure;
 #endif
-    const bool published = PublishDivideLootOffer(DivideLootShareText(shareStep), crewShare, difficulty, playerShare);
+    DivideLootOfferStaging staging;
+    BeginDivideLootOffer(staging);
+    const char* shareText = DivideLootShareText(shareStep);
+    AppendDivideLootOfferShare(staging, shareText, crewShare);
+    const bool published = FinishDivideLootOffer(staging, shareText, crewShare, difficulty, playerShare);
 #ifdef PIRATES_MODERN
     s_forceDivideLootUtf8Failure = false;
 #endif
@@ -725,8 +773,10 @@ bool DivideLoot()
         int shareStep = g_player.stock[GT_Gold] / (g_player.crew + 1) / s_plunderGoldPerShareText;
 #endif
         const char* shareText = DivideLootShareText(shareStep);
+        DivideLootOfferStaging offerStaging;
+        BeginDivideLootOffer(offerStaging);
+        AppendDivideLootOfferShare(offerStaging, shareText, crewShare);
 
-#ifdef PIRATES_MODERN
         // Gameplay fix: the original sets the crew's morale from the division here, as the offer is shown, so merely
         // looking at it (and saying "divide later") moves the morale, usually down; the fix sets it once, when the
         // player agrees to divide.
@@ -738,7 +788,7 @@ bool DivideLoot()
             g_player.morale = (short)((g_player.stock[GT_Gold] / g_player.crew / 4 + g_player.morale) / 2);
         }
 #endif
-        PublishDivideLootOffer(shareText, crewShare, g_difficulty, playerShare);
+        FinishDivideLootOffer(offerStaging, shareText, crewShare, g_difficulty, playerShare);
         WordWrap(32, 0);
         BeginPlunderScene(PS_DIVIDE_PLUNDER_ASK, -1, false);
         g_pendingScreenFlash = s_townPlunderAnchor;
