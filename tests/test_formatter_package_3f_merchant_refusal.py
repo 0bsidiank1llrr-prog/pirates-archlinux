@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOWN_MENU = (ROOT / "src/town/TownMenu.cpp").read_text(encoding="utf-8")
 CHALLENGE = (ROOT / "src/game/Challenge.cpp").read_text(encoding="utf-8")
+HARNESS = (ROOT / "linux/tests/townmenu_visit_utf8.cpp").read_text(encoding="utf-8")
 
 
 def require(condition: bool, message: str) -> None:
