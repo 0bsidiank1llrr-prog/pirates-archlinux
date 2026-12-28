@@ -762,6 +762,19 @@ void TestRussianMerchantNationalityFormattingFallback()
             "generic fallback must retain the player's French allegiance token");
 }
 
+void TestMerchantNationalityPublicationFailure()
+{
+    InitializeGenericNationalityFormatter(false);
+    g_textFormatter.SetText("We do not trade with @NATIONALITY heretics.\n", NAT_Indian);
+    const std::string expectedLegacy(g_strBuffer);
+    g_strBuffer[0] = '\0';
+    const bool utf8Published =
+        TownMenuTestPublishMerchantNationalityRefusal(NAT_Indian, 1, false);
+    Require(!utf8Published, "an undersized generic NATIONALITY destination must reject UTF-8 publication");
+    Require(std::string(g_strBuffer) == expectedLegacy,
+            "generic UTF-8 publication failure must replay the full legacy SetText with the same allegiance");
+}
+
 void TestNonRussianMerchantNationalityLegacy()
 {
     InitializeGenericNationalityFormatter(false);
@@ -831,7 +844,7 @@ int main(int argc, char** argv) {
         else if (name == "non_russian_legacy_path") TestNonRussianLegacyPath();
         else if (name == "merchant_refusal_russian_literals") { TestRussianMerchantRefusalLiterals(); TestRussianMerchantNationalitySubstitution(); }
         else if (name == "merchant_refusal_utf8_failure") { TestRussianMerchantRefusalFormattingFallback(); TestRussianMerchantNationalityFormattingFallback(); }
-        else if (name == "merchant_refusal_copy_failure") TestRussianMerchantRefusalBufferCopyFallback();
+        else if (name == "merchant_refusal_copy_failure") { TestRussianMerchantRefusalBufferCopyFallback(); TestMerchantNationalityPublicationFailure(); }
         else if (name == "merchant_refusal_non_russian") { TestNonRussianMerchantRefusalLegacyPath(); TestNonRussianMerchantNationalityLegacy(); }
         else if (name == "merchant_refusal_pirate_day") { TestRussianMerchantRefusalPirateDayLegacyPath(); TestPirateDayMerchantNationalityLegacy(); }
         else if (name == "merchant_refusal_wrapped_boundary") TestRussianMerchantRefusalWrappedBoundary();
