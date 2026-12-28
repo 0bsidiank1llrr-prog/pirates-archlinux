@@ -38,16 +38,31 @@ Fallback не должен повторно запускать игровые д
 | Вражеский европейский город при состоянии войны | g_textMerchantEnemy | 9B5BBFE5 |
 | Остальной применимый европейский отказ | g_textMerchantVillain | A0C747A1 |
 
-Если конкретный отказ не выбран, используется общий fallback с NATIONALITY. Его аргумент — allegiance игрока, (int)g_player.allegiance, а не национальность текущего города. Испанская ветка heretics сохраняет отдельное условие исключения.
+Если конкретный отказ не выбран, используется общий fallback:
+`We do not trade with @NATIONALITY heretics.\n`. Его аргумент — allegiance игрока, `(int)g_player.allegiance`, а не национальность текущего города. Испанская ветка heretics сохраняет отдельное условие исключения.
 
-g_textIndianNoRisk не относится к VisitMerchant: он используется в TownLeaders::SpeakToIndianChief. Его нельзя добавлять в шесть вариантов VisitMerchant.
+`g_textIndianNoRisk` не относится к VisitMerchant: он используется в TownLeaders::SpeakToIndianChief. Его нельзя добавлять в шесть вариантов VisitMerchant.
 
-Для конкретного refusal вызывается SetText(refusal), затем WordWrap(48, 0); окно использует g_hudWidth / 16 и g_hudHeight / 16. Общий NATIONALITY fallback имеет другую геометрию: g_hudWidth / 4 и g_hudHeight / 12. Порядок сцены: BeginLeaderScene, настройка анимации, показ одного сообщения, TownMenuFadeOutScene, EndLeaderScene. Не менять callback UpdateLeaderScene, timeout, порядок cleanup и геометрию.
+Для конкретного refusal вызывается SetText(refusal), затем WordWrap(48, 0); окно использует `g_hudWidth / 16` и `g_hudHeight / 16`. Общий NATIONALITY fallback имеет другую геометрию: `g_hudWidth / 4` и `g_hudHeight / 12`. Порядок сцены: BeginLeaderScene, настройка анимации, показ одного сообщения, TownMenuFadeOutScene, EndLeaderScene. Не менять callback UpdateLeaderScene, timeout, порядок cleanup и геометрию.
 
 Если UTF-8 форматирование конкретного отказа не удалось, legacy replay должен повторить именно выбранный refusal. Переход к общему NATIONALITY сообщению допустим только в исходной ветке, где refusal == NULL; ошибка UTF-8 не должна менять смысл отказа.
 
 Шесть английских строк — статические литералы. Их hash значения вручную воспроизведены по алгоритму исходника; точных соответствующих строк в проверенных localization/ru/strings.tsv и strings-dynamic.tsv не найдено. Это не runtime lookup test и не утверждение о поведении всех возможных ресурсов или иных локалей.
 
+### 3.1 Две generic NATIONALITY fallback-операции — реализация и доказательства
+
+Оставшиеся два исходных вызова в Modern и non-Modern ветках теперь проходят через `PublishMerchantNationalityRefusal`. В Modern helper включает UTF-8 только при `LANGUAGE_RUSSIAN && !g_bTalkLikeAPirateDay` и использует `TryFormatUtf8TokensToBuffer` с типизированным `Utf8FormatArgument::ListIndex(allegiance)`. Это именно токен `NATIONALITY`; literal-only API не используется. Аргументом остаётся `(int)g_player.allegiance`.
+
+При отказе UTF-8 форматирования или публикации helper выполняет исходный `SetText(source, allegiance)` целиком. Для non-Russian, Pirate Day и non-Modern сборки выполняется тот же legacy SetText. Generic helper вызывается только из исходной ветки `refusal == NULL`; шесть выбранных refusal остаются в отдельном `PublishMerchantRefusalText`, и их отказ UTF-8 не может переключить текст на NATIONALITY.
+
+Production-linked helper scenarios:
+- Russian typed NATIONALITY substitution с русским значением списка, выбранным по allegiance игрока;
+- принудительный отказ UTF-8 с точным legacy replay и тем же индексом allegiance;
+- non-Russian legacy output;
+- Russian + Pirate Day legacy output с сохранением OnTextFormatted;
+- существующие сценарии шести selected refusal, включая fallback на тот же выбранный literal.
+
+**Граница доказательств:** конфигурация `PIRATES_TOWNMENU_VISIT_TESTING` исключает целиком интерактивную функцию `VisitMerchant`. Тесты вызывают production formatter helper через узкую тестовую обёртку; они не исполняют полную сцену, не доказывают фактический runtime выбор ветки в интерактивном VisitMerchant и не измеряют окно/scene callbacks. Геометрия, испанское условие, два call sites, порядок сцены и изоляция selected refusal от generic fallback проверяются source-contract assertion. Полный runtime scene test не заявляется.
 ## 4. TownMenu::DivideLoot — 20 операций и игровые переходы
 
 ### 4.1 Расчёт долей
