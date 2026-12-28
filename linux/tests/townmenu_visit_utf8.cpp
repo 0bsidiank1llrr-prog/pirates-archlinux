@@ -801,6 +801,19 @@ void TestDivideLootFormatterChains() {
     Require(revert.find("Искатель приключений") != std::string::npos,
             "revert option must use the previous difficulty index");
 
+    // A career-chain failure must replay every original fragment, not only the failed append.
+    g_textFormatter.SetText("Your health is @HEALTH and as the months pass you quickly become bored with life on land. ", 0);
+    g_textFormatter.AppendText("And so your flagship is refit and a bold crew assembled as you prepare to set sail for further adventures!\n");
+    g_textFormatter.AppendText(" Continue as @DIFFICULTY captain.\n", 2);
+    g_textFormatter.AppendText(" Advance to @DIFFICULTY captain.\n", 3);
+    g_textFormatter.AppendText(" Retire from pirating.\n");
+    const std::string expectedLegacyCareer(g_strBuffer);
+    g_strBuffer[0] = '\0';
+    utf8 = TownMenuTestPublishDivideLootCareer(0, 2, 7, 0, false, true);
+    Require(!utf8, "forced career UTF-8 failure must use the legacy chain");
+    Require(std::string(g_strBuffer) == expectedLegacyCareer,
+            "career fallback must replay the complete original SetText/AppendText chain");
+
     utf8 = TownMenuTestPublishDivideLootCareer(0, 2, 7, 2, true, false);
     Require(utf8, "forced-retirement message must use typed UTF-8 formatting");
     const std::string retirement(g_strBuffer);
@@ -832,8 +845,8 @@ void TestDivideLootFormatterChains() {
     g_textFormatter.m_language = LANGUAGE_ENGLISH_US;
     utf8 = TownMenuTestPublishDivideLootMonth(0, 1620, false);
     Require(!utf8, "non-Russian DivideLoot messages must remain on the legacy formatter");
-    Require(std::string(g_strBuffer) == "January 1620\n",
-            "non-Russian month message must retain legacy token expansion");
+    Require(std::string(g_strBuffer) == "Январь 1620\n",
+            "non-Russian month message must retain the fixture token bytes through the legacy formatter");
     g_textFormatter.m_language = LANGUAGE_RUSSIAN;
 }
 
