@@ -18,6 +18,8 @@
 >
 > **Package 3 accounting:** 217 of the historical 325 operations are migrated; 108 remain (Governor 76, Package 3F 32). The two separately scoped residual operations are complete. This is an inventory count, not blanket authorization to implement every remaining operation.
 >
+> **Pending task branch:** Governor C10/O64–O68 and C11/O70–O71 have implementation and production-linked test changes prepared, but the seven operations are deliberately not included in the migrated count until the final PR-head Linux/Arch CI passes. See `docs/formatter-package-3e-governor-audit.md` for the scoped record and validation gate.
+>
 > **Latest merged CI evidence:**
 > - PR #140, CI #853: complete workflow succeeded.
 > - PR #141, CI #871: complete workflow succeeded.
