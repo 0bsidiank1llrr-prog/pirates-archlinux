@@ -52,7 +52,7 @@ require("s_governorNearestEnemyLongNotice[]" in SOURCE and SHORT_PREFIX in SOURC
         "O38 long-distance source text must remain exact")
 require('static const char s_governorNearestEnemyRouteLabel[] = "Nearest Enemy City: @CITYNAME";' in SOURCE,
         "O39 route-label source must remain a separate CITYNAME format")
-require("O37/O38/O39" in SOURCE and "O39 is a route title, not a dialog box" in DISPLAY,
+require("O37/O38/O39" in SOURCE and "O39 is a route title, not a governor message box" in DISPLAY,
         "nearest-enemy message and route-label ownership must remain distinct")
 
 # O37/O38 argument order, typed domains, NameRecord validation, and atomic fallback.
