@@ -125,6 +125,14 @@ require(divide.index("BeginDivideLootOffer(offerStaging);")
         "the offer's fragment order and morale side-effect boundary changed")
 require(divide.count("GetAgeLevel()") == 1,
         "DivideLoot must compute age exactly once")
+require("playerShare = sharePercents[g_difficulty] * g_player.stock[GT_Gold] / 100;" in divide
+        and "crewShare = (g_player.stock[GT_Gold] - playerShare) / g_player.crew;" in divide
+        and "crewShare = 0;" in divide,
+        "the original player/crew share arithmetic and zero-crew branch must remain unchanged")
+require("IsFixEnabled(FIX_DivideLootMorale)" in divide
+        and "bool moraleDivided = false;" in divide
+        and "moraleDivided = true;" in divide,
+        "both DivideLoot morale-fix branches and their once-only guard must remain unchanged")
 require("choice = !twoChoices + 1;" in divide,
         "forced retirement choice remapping must remain unchanged")
 require("if (age == s_plunderAgeRetired)" in divide,
