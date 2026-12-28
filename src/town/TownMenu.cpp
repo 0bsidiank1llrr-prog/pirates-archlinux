@@ -461,12 +461,16 @@ static bool PublishDivideLootUtf8(const std::string& staged)
 
 static bool CanUseDivideLootUtf8()
 {
-#ifdef PIRATES_TOWNMENU_VISIT_TESTING
-    if (s_forceDivideLootUtf8Failure) {
-        return false;
-    }
-#endif
     return g_textFormatter.m_language == LANGUAGE_RUSSIAN && !g_bTalkLikeAPirateDay;
+}
+
+static bool ForceDivideLootUtf8Failure()
+{
+#ifdef PIRATES_TOWNMENU_VISIT_TESTING
+    return s_forceDivideLootUtf8Failure;
+#else
+    return false;
+#endif
 }
 #endif
 
@@ -527,7 +531,7 @@ static bool FinishDivideLootOffer(
     int crewShare, int difficulty, int playerShare)
 {
 #ifdef PIRATES_MODERN
-    if (staging.utf8 && !s_forceDivideLootUtf8Failure) {
+    if (staging.utf8 && !ForceDivideLootUtf8Failure()) {
         const auto flagshipName = Utf8FormatName::TryCreate(g_playerShipNames[0]);
         if (flagshipName) {
             const bool formatted =
@@ -577,7 +581,7 @@ static bool PublishDivideLootCareer(
     int age, int difficulty, int elapsedYears, eDivideLootChoiceText choiceText, bool retired)
 {
 #ifdef PIRATES_MODERN
-    if (CanUseDivideLootUtf8()) {
+    if (CanUseDivideLootUtf8() && !ForceDivideLootUtf8Failure()) {
         std::string staged;
         const char* healthText = age <= s_plunderHealthyAgeLevel
             ? "Your health is @HEALTH and as the months pass you quickly become bored with life on land. "
@@ -655,7 +659,7 @@ static bool PublishDivideLootCareer(
 static bool PublishDivideLootRetirementConfirmation()
 {
 #ifdef PIRATES_MODERN
-    if (CanUseDivideLootUtf8()) {
+    if (CanUseDivideLootUtf8() && !ForceDivideLootUtf8Failure()) {
         std::string staged;
         if (AppendDivideLootUtf8Fragment(staged, false,
                 "Are you sure you want to retire and end your career?\n No, adventure awaits.\n Yes, it is time.\n", {}) &&
@@ -672,7 +676,7 @@ static bool PublishDivideLootRetirementConfirmation()
 static bool PublishDivideLootMonth(int month, int year)
 {
 #ifdef PIRATES_MODERN
-    if (CanUseDivideLootUtf8()) {
+    if (CanUseDivideLootUtf8() && !ForceDivideLootUtf8Failure()) {
         std::string staged;
         if (AppendDivideLootUtf8Fragment(staged, false, "@MONTH @NUM\n",
                 {Utf8FormatArgument::ListIndex(static_cast<std::size_t>(month)),
