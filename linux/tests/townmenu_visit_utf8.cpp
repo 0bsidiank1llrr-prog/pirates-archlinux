@@ -738,8 +738,10 @@ void InitializeGenericNationalityFormatter(bool russianTokenValues)
 void TestRussianMerchantNationalitySubstitution()
 {
     InitializeGenericNationalityFormatter(true);
+    g_cityStats[0].nation = NAT_Spanish;
+    g_player.allegiance = NAT_English;
     const bool utf8Published =
-        TownMenuTestPublishMerchantNationalityRefusal(NAT_English, sizeof(g_strBuffer), false);
+        TownMenuTestPublishMerchantNationalityRefusal(g_player.allegiance, sizeof(g_strBuffer), false);
     Require(utf8Published, "Russian generic NATIONALITY refusal must use typed UTF-8 formatting");
     Require(std::string(g_strBuffer) == "We do not trade with Англия heretics.\n",
             "typed NATIONALITY must substitute the player's English allegiance, not the city's nation");
