@@ -1628,7 +1628,7 @@ void TestNearestEnemyRussianBoundary(int distance, bool shortDistance)
             "nearest-enemy selector must retain the selected enemy city and exact candidate distance");
     VerifyNearestEnemyEffects(notice, route);
     Require(notice.find("Мадрид") != std::string::npos &&
-                notice.find("Восток") != std::string::npos &&
+                notice.find("восток") != std::string::npos &&
                 notice.find("англий") != std::string::npos,
             "O37/O38 must substitute the validated city name, English nationality and east direction");
     Require(s_fallbackDiagnostics == 0,
