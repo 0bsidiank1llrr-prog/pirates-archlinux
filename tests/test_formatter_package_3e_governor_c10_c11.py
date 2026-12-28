@@ -26,6 +26,10 @@ C10_OWNER = body_after(
     "static int ShowGovernorSuitorInvitation",
     "static bool HandleGovernorSuitorDuelResult",
 )
+C10_CHOICE = body_after(
+    "static bool HandleGovernorSuitorInvitationChoice",
+    "#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING\nvoid GovernorPackage3ERecordSuitorPushTownScreenState",
+)
 C11_BUILD = body_after(
     "static void BuildGovernorSuitorLossText",
     "#endif\n\n#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING\nint GovernorPackage3ECaptureSuitorBox",
@@ -79,6 +83,14 @@ require(C10_OWNER.index("suitorText.Wrap(56, 0);") <
 require("GovernorPackage3ECaptureSuitorBox(" in C10_OWNER and
         "MESSAGE_BOX_NO_TIMEOUT" in C10_OWNER,
         "C10 must preserve the daughter choice box and no-timeout setting")
+require("if (choice == SUITOR_CHOICE_FIGHT)" in C10_CHOICE and
+        "return false;" in C10_CHOICE and
+        "PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL_REFUSED);" in C10_CHOICE,
+        "C10 must retain the fight choice mapping and original refusal animation")
+require("g_sceneEndsBoxWait = 1;" in C10_CHOICE and
+        "g_sceneEndsBoxWait = 0;" in C10_CHOICE and
+        "s_governorWaitTimeout" in C10_CHOICE,
+        "C10 refusal must preserve the wait-box state and timeout")
 
 require("text.SetTokens(opening," in C11_BUILD and
         "text.AppendLiteral(farewell," in C11_BUILD,
