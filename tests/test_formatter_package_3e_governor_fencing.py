@@ -74,6 +74,7 @@ owner = section(
     "\n#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING\nbool GovernorTestRunFencingMasterOffer",
 )
 ordered = [
+    "const bool useUtf8 = g_textFormatter.m_language == LANGUAGE_RUSSIAN && !g_bTalkLikeAPirateDay;",
     "SetGovernorFencingMasterInvitation(fencingMasterText, useUtf8);",
     "AppendGovernorFencingMasterChoices(fencingMasterText, useUtf8);",
     "PlayTownSceneAnimation(GOVERNOR_ANIM_PLUCK_PRIZES);",
@@ -115,6 +116,7 @@ require(
 for scenario in (
     "c07_russian_output",
     "c07_non_russian_legacy",
+    "c07_pirate_day_legacy",
     "c07_first_fragment_fallback",
     "c07_second_fragment_fallback",
     "c07_condition_and_choice",
