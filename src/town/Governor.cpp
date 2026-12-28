@@ -1454,10 +1454,12 @@ static bool RunGovernorSuitorDuel(int cityIndex, CityStats& stats, City& town, i
 }
 
 #ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
-bool GovernorTestRunSuitorDuel(int cityIndex, int choice, int duelResult, int failOperation)
+bool GovernorTestRunSuitorDuel(int cityIndex, int choice, int duelResult,
+                                int invitationFailure, int lossFailure)
 {
     s_governorSuitorInvitationTestChoice = choice;
-    s_governorSuitorInvitationTestFailure = failOperation;
+    s_governorSuitorInvitationTestFailure = invitationFailure;
+    s_governorSuitorLossTestFailure = lossFailure;
     GovernorPackage3ESetSuitorDuelResult(duelResult);
     const bool shouldLeave = RunGovernorSuitorDuel(
         cityIndex, g_cityStats[cityIndex], g_cities[cityIndex],
