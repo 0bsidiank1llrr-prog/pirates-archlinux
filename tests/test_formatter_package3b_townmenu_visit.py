@@ -154,7 +154,7 @@ class FormatterPackage3BTownMenuTests(unittest.TestCase):
         loot_end = SOURCE.index("void BuildTownCardScene", loot_start)
         loot = SOURCE[loot_start:loot_end]
         helper_start = SOURCE.index("static bool AppendDivideLootUtf8Fragment(")
-        helper_end = SOURCE.index("#ifndef PIRATES_TOWNMENU_VISIT_TESTING\\nbool DivideLoot()", helper_start)
+        helper_end = SOURCE.index("#ifndef PIRATES_TOWNMENU_VISIT_TESTING\nbool DivideLoot()", helper_start)
         helpers = SOURCE[helper_start:helper_end]
         # VisitMerchant's selected refusal helper is separate; its generic NATIONALITY
         # fallback remains legacy until the follow-up migration is merged.
