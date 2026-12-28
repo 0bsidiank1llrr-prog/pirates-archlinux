@@ -1403,23 +1403,62 @@ static bool HandleGovernorSuitorDuelResult(int cityIndex, CityStats& stats, City
 }
 
 #ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
-int GovernorTestRunSuitorInvitation(int cityIndex, int choice, int failOperation)
+void GovernorPackage3ERecordSuitorPopScreenState();
+void GovernorPackage3ERecordSuitorLandscapeStreaming();
+void GovernorPackage3ESetSuitorDuelResult(int result);
+#endif
+
+static bool RunGovernorSuitorDuel(int cityIndex, CityStats& stats, City& town, int beauty)
+{
+    const int choice = ShowGovernorSuitorInvitation(stats);
+    if (HandleGovernorSuitorInvitationChoice(choice)) {
+        return true;
+    }
+
+    PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL_ACCEPTED);
+    g_strBuffer[0] = '\\0';
+    g_sceneEndsBoxWait = 1;
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    GovernorPackage3ECaptureSuitorBox(
+        g_hudWidth / 4, 16, s_governorWaitTimeout, g_strBuffer, 0);
+#else
+    ShowGovernorBox(g_hudWidth / 4, 16, s_governorWaitTimeout);
+#endif
+    StopTownDialogSounds();
+    PopScreenState();
+    g_sceneEndsBoxWait = 0;
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    GovernorPackage3ERecordSuitorLandscapeStreaming();
+    GovernorPackage3ERecordFencingStopMansionSounds(true);
+    GovernorPackage3ERecordFencingPopCamera();
+#else
+    g_pLandscapeManager->m_framesSinceStreaming = s_governorLandscapeStreamingInterval;
+    StopMansionSounds(true);
+    PopCamera();
+#endif
+    g_textFormatter.SetText("Fiance");
+    DuelOutcome result;
+    DuelOutcome outcome =
+        *Duel(DST_GardenFountain, &result, s_governorDuelNoCrew, s_governorDuelPlayerLevel, s_governorDuelNoCrew,
+              s_fianceBaseLevel + beauty, stats.nation, V_None, s_governorDuelNoPirateCaptain, NULL, NULL);
+    if (HandleGovernorSuitorDuelResult(cityIndex, stats, town, outcome)) {
+        return true;
+    }
+    town.romanceProgress++;
+    town.playerFavor++;
+    return false;
+}
+
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+bool GovernorTestRunSuitorDuel(int cityIndex, int choice, int duelResult, int failOperation)
 {
     s_governorSuitorInvitationTestChoice = choice;
     s_governorSuitorInvitationTestFailure = failOperation;
-    const int result = ShowGovernorSuitorInvitation(g_cityStats[cityIndex]);
-    HandleGovernorSuitorInvitationChoice(result);
+    GovernorPackage3ESetSuitorDuelResult(duelResult);
+    const bool shouldLeave = RunGovernorSuitorDuel(
+        cityIndex, g_cityStats[cityIndex], g_cities[cityIndex],
+        g_cities[cityIndex].daughterBeauty % 4);
     s_governorSuitorInvitationTestFailure = 0;
-    return result;
-}
-
-bool GovernorTestRunSuitorLossResponse(int cityIndex, int failOperation)
-{
-    s_governorSuitorLossTestFailure = failOperation;
-    DuelOutcome outcome = {};
-    outcome.wonLost = static_cast<decltype(outcome.wonLost)>(DO_Won == 0 ? 1 : 0);
-    const bool shouldLeave = HandleGovernorSuitorDuelResult(
-        cityIndex, g_cityStats[cityIndex], g_cities[cityIndex], outcome);
     s_governorSuitorLossTestFailure = 0;
     return shouldLeave;
 }
@@ -2040,33 +2079,11 @@ fencingMaster:
     } else if (romance == RP_GaveJewelry) {
         ShowGovernorFianceChallenge(stats, town);
     } else if (romance == RP_WonDuel) {
-        // C10 (O64–O68) publishes the complete invitation and both choices before its animation.
-        const int choice = ShowGovernorSuitorInvitation(stats);
-        if (HandleGovernorSuitorInvitationChoice(choice)) {
+        // C10/O64–O68 and C11/O70–O71 retain the original suitor duel state machine.
+        if (RunGovernorSuitorDuel(cityIndex, stats, town, beauty)) {
             farewell = GOVERNOR_FAREWELL_NONE;
             goto sayFarewell;
         }
-        PlayTownSceneAnimation(DAUGHTER_ANIM_DUEL_ACCEPTED);
-        g_strBuffer[0] = '\0';
-        g_sceneEndsBoxWait = 1;
-        ShowGovernorBox(g_hudWidth / 4, 16, s_governorWaitTimeout);
-        StopTownDialogSounds();
-        PopScreenState();
-        g_sceneEndsBoxWait = 0;
-        g_pLandscapeManager->m_framesSinceStreaming = s_governorLandscapeStreamingInterval;
-        StopMansionSounds(true);
-        PopCamera();
-        g_textFormatter.SetText("Fiance");
-        DuelOutcome result;
-        DuelOutcome outcome =
-            *Duel(DST_GardenFountain, &result, s_governorDuelNoCrew, s_governorDuelPlayerLevel, s_governorDuelNoCrew,
-                  s_fianceBaseLevel + beauty, stats.nation, V_None, s_governorDuelNoPirateCaptain, NULL, NULL);
-        if (HandleGovernorSuitorDuelResult(cityIndex, stats, town, outcome)) {
-            farewell = GOVERNOR_FAREWELL_NONE;
-            goto sayFarewell;
-        }
-        town.romanceProgress++;
-        town.playerFavor++;
     } else if (romance == RP_Kidnapped) {
         // Mendoza has taken her: the plea is in g_strBuffer.
         CreateMendozaQuest(cityIndex);
