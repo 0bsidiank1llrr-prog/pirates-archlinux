@@ -1414,7 +1414,7 @@ static void ShowGovernorFencingMasterOffer(CityStats& stats)
                 instructorSource = "\xC0"; // Deliberately invalid UTF-8 to exercise O44-only fallback.
             }
 #endif
-            instructorLabel.SetLiteral(instructorSource, "Instructor");
+            instructorLabel.SetLiteral(instructorSource, [] { g_textFormatter.SetText("Instructor"); });
             instructorLabel.Publish();
         } else {
             g_textFormatter.SetText("Instructor");

@@ -106,9 +106,9 @@ instructor = section(
 )
 require("if (useUtf8)" in instructor and "TownUtf8Chain instructorLabel;" in instructor,
         "O44 must stage a separate typed UTF-8 label only on the Russian non-Pirate-Day path")
-require('instructorLabel.SetLiteral(instructorSource, "Instructor");' in instructor and
+require('instructorLabel.SetLiteral(instructorSource, [] { g_textFormatter.SetText("Instructor"); });' in instructor and
         "instructorLabel.Publish();" in instructor,
-        "O44 must publish its one literal at the existing Duel consumer boundary")
+        "O44 must publish its one literal and use only the original SetText operation for fallback")
 require('g_textFormatter.SetText("Instructor");' in instructor,
         "O44 must retain the original SetText operation for legacy locales and fallback")
 require('s_governorFencingMasterTestFailure == 3' in instructor and
