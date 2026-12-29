@@ -44,6 +44,16 @@ public:
 #endif
     }
 
+    // Stage a plain literal and retain the original SetText as a text-only
+    // callback for atomic fallback.
+    void SetLiteral(const char* source, const char* legacySource) {
+#ifdef PIRATES_MODERN
+        m_chain.SetLiteral(source, [legacySource] { g_textFormatter.SetText(legacySource); });
+#else
+        g_textFormatter.SetText(legacySource);
+#endif
+    }
+
     template <class A1>
     void SetText(const char* format, const A1& a1) {
 #ifdef PIRATES_MODERN
@@ -117,6 +127,16 @@ public:
 #endif
     }
 
+    // Stage formatter text that has no tokens, preserving the original
+    // AppendText call (not a raw strcat) for atomic fallback.
+    void AppendLiteral(const char* source, const char* legacySource) {
+#ifdef PIRATES_MODERN
+        m_chain.AppendLiteral(source, [legacySource] { g_textFormatter.AppendText(legacySource); });
+#else
+        g_textFormatter.AppendText(legacySource);
+#endif
+    }
+
     template <class A1>
     void AppendText(const char* format, const A1& a1) {
 #ifdef PIRATES_MODERN
@@ -181,6 +201,16 @@ public:
         WordWrap(width, indent);
 #endif
     }
+
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+    const char* RawTextForTesting() const {
+#ifdef PIRATES_MODERN
+        return m_chain.RawTextForTesting();
+#else
+        return NULL;
+#endif
+    }
+#endif
 
     void WrapToThreeLines(int width) {
 #ifdef PIRATES_MODERN
