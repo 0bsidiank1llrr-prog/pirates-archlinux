@@ -99,8 +99,30 @@ require("WordWrap(48, 0);" in owner,
         "the non-Russian legacy path must retain WordWrap(48, 0)")
 require("Duel(" in owner and owner.count("Duel(") == 1,
         "the C07 practice choice must retain exactly one original Duel call")
-require('g_textFormatter.SetText("Instructor");' in owner,
-        "the separate O44 Instructor label must remain on the legacy path")
+instructor = section(
+    owner,
+    "if (choice == FENCING_CHOICE_PRACTICE) {",
+    "        DuelOutcome result;",
+)
+require("if (useUtf8)" in instructor and "TownUtf8Chain instructorLabel;" in instructor,
+        "O44 must stage a separate typed UTF-8 label only on the Russian non-Pirate-Day path")
+require('instructorLabel.SetLiteral(instructorSource, "Instructor");' in instructor and
+        "instructorLabel.Publish();" in instructor,
+        "O44 must publish its one literal at the existing Duel consumer boundary")
+require('g_textFormatter.SetText("Instructor");' in instructor,
+        "O44 must retain the original SetText operation for legacy locales and fallback")
+require('s_governorFencingMasterTestFailure == 3' in instructor and
+        'instructorSource = "\\xC0";' in instructor,
+        "O44 failure injection must invalidate only the typed label source")
+require("WordWrap" not in instructor and ".Wrap(" not in instructor and
+        "ShowGovernorBox" not in instructor and "PlayTownSceneAnimation" not in instructor and
+        "StopTownDialogSounds" not in instructor and "Duel(" not in instructor,
+        "O44 text handling must not add wrapping, dialog, scene, audio or Duel side effects")
+require("void RunO44InstructorScenario" in HARNESS and
+        '"Инструктор"' in HARNESS and
+        "s_fencingDuelPlayerCrew == -1" in HARNESS and
+        "s_fencingDuelOpponentLevel == 2" in HARNESS,
+        "the production-linked O44 harness must assert UTF-8 text and unchanged Duel arguments")
 require(owner.count("g_gameFlags |= GF_Practice;") == 1 and
         owner.count("g_gameFlags &= ~GF_Practice;") == 1,
         "GF_Practice must be toggled exactly as in the original C07 owner")

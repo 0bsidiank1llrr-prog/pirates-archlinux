@@ -161,6 +161,15 @@ unsigned int s_fencingFlagsAtDuel = 0;
 std::string s_fencingTextAtDuel;
 int s_fencingDuelStage = -1;
 int s_fencingDuelNation = -1;
+int s_fencingDuelPlayerCrew = 0;
+int s_fencingDuelPlayerLevel = 0;
+int s_fencingDuelOpponentCrew = 0;
+int s_fencingDuelOpponentLevel = 0;
+int s_fencingDuelVillain = 0;
+int s_fencingDuelPirateCaptain = 0;
+bool s_fencingDuelOutcomePointerPresent = false;
+bool s_fencingDuelTavernInterfaceNull = false;
+bool s_fencingDuelOptionsNull = false;
 int s_suitorPushScreenCalls = 0;
 int s_suitorPopScreenCalls = 0;
 int s_suitorStreamingResetCalls = 0;
@@ -289,6 +298,15 @@ void ResetEffects()
     s_fencingTextAtDuel.clear();
     s_fencingDuelStage = -1;
     s_fencingDuelNation = -1;
+    s_fencingDuelPlayerCrew = 0;
+    s_fencingDuelPlayerLevel = 0;
+    s_fencingDuelOpponentCrew = 0;
+    s_fencingDuelOpponentLevel = 0;
+    s_fencingDuelVillain = 0;
+    s_fencingDuelPirateCaptain = 0;
+    s_fencingDuelOutcomePointerPresent = false;
+    s_fencingDuelTavernInterfaceNull = false;
+    s_fencingDuelOptionsNull = false;
     s_suitorPushScreenCalls = 0;
     s_suitorPopScreenCalls = 0;
     s_suitorStreamingResetCalls = 0;
@@ -1324,53 +1342,93 @@ void TestC02AtomicFallback()
                           NAT_Pirate, R_None, 8);
 }
 
+std::string LegacyFencingInstructorLabel()
+{
+    char saved[sizeof(g_strBuffer)];
+    std::memcpy(saved, g_strBuffer, sizeof(saved));
+    g_textFormatter.SetText("Instructor");
+    const std::string expected(g_strBuffer);
+    std::memcpy(g_strBuffer, saved, sizeof(saved));
+    return expected;
+}
+
+void VerifyO44DuelConsumer(const std::string& expectedLabel, bool expectFallback)
+{
+    VerifyFencingMasterPromptEffects();
+    Require(s_fencingDuelCalls == 1 && s_fencingDuelStage == DST_GardenPool &&
+                s_fencingDuelNation == NAT_Spanish,
+            "O44 must reach the original fencing-master Duel consumer exactly once");
+    Require(s_fencingTextAtDuel == expectedLabel,
+            "O44 must publish the complete Instructor label before Duel reads g_strBuffer");
+    Require(s_fencingFlagsAtDuel == (GF_LostDuel | GF_InTownScene | GF_Practice),
+            "Duel must observe the original lost-duel, in-town and practice flags");
+    Require(s_fencingDuelOutcomePointerPresent &&
+                s_fencingDuelPlayerCrew == -1 && s_fencingDuelPlayerLevel == 4 &&
+                s_fencingDuelOpponentCrew == -1 && s_fencingDuelOpponentLevel == 2 &&
+                s_fencingDuelVillain == static_cast<int>(V_None) &&
+                s_fencingDuelPirateCaptain == -1 &&
+                s_fencingDuelTavernInterfaceNull && s_fencingDuelOptionsNull,
+            "O44 must preserve every original Duel argument, including null scene/options pointers");
+    Require(s_fencingStopMansionCalls == 1 && s_fencingStopMansionArgument,
+            "the original mansion sound cleanup must execute once with stopMusic=true");
+    Require(s_fencingPopCameraCalls == 1 && s_fencingRestoreCameraCalls == 1,
+            "the original camera pop/restore pair must execute exactly once");
+    Require(s_fencingStartGovernorSoundsCalls == 1 && s_fencingMusicCalls == 1,
+            "the original governor scene sounds and music must each restart exactly once");
+    Require(g_gameFlags == GF_InTownScene,
+            "the won-duel result must clear practice/lost-duel and preserve the unrelated town flag");
+    Require(s_fallbackDiagnostics == (expectFallback ? 1 : 0),
+            "only an injected O44 UTF-8 failure may emit one legacy fallback diagnostic");
+}
+
+void RunO44InstructorScenario(int language, bool pirateDay, bool failO44)
+{
+    InitializeFencingMaster(language);
+    g_bTalkLikeAPirateDay = pirateDay;
+    const bool useUtf8 = language == LANGUAGE_RUSSIAN && !pirateDay;
+    const bool expectUtf8 = useUtf8 && !failO44;
+    const std::string expectedLabel = expectUtf8
+        ? std::string("Инструктор")
+        : LegacyFencingInstructorLabel();
+
+    Require(GovernorTestRunFencingMasterOffer(
+                0, GF_LostDuel | GF_InTownScene, DIF_Apprentice, 1, failO44 ? 3 : 0),
+            "the fencing-master practice choice must execute the production O44 path");
+    Require(s_fencingTextAtDuel == expectedLabel,
+            "O44 consumer-boundary label differs from the expected locale/fallback output");
+    if (expectUtf8) {
+        Require(Utf8Text::IsValid(s_fencingTextAtDuel) && s_fencingTextAtDuel == "Инструктор",
+                "Russian non-Pirate-Day O44 must deliver the exact UTF-8 catalogue translation");
+    } else if (language == LANGUAGE_RUSSIAN) {
+        Require(!Utf8Text::IsValid(s_fencingTextAtDuel),
+                "Russian legacy/Pirate-Day/fallback O44 must remain CP1251, not partial UTF-8");
+    }
+    VerifyO44DuelConsumer(expectedLabel, failO44);
+}
+
 void TestFencingMasterConditionAndPracticeChoice()
 {
     InitializeFencingMaster();
     Require(!GovernorTestRunFencingMasterOffer(0, GF_InTownScene, DIF_Journeyman, 1, 0),
             "C07 must not run without GF_LostDuel");
     Require(s_animationCalls == 0 && s_fencingBoxCalls == 0 && s_releaseSpeechCalls == 0 &&
-            g_gameFlags == GF_InTownScene,
+                g_gameFlags == GF_InTownScene,
             "the absent-lost-duel path must not run scene, sound or game-state actions");
 
     InitializeFencingMaster();
     Require(!GovernorTestRunFencingMasterOffer(0, GF_LostDuel, DIF_Adventurer, 1, 0),
             "C07 must not run at or above DIF_Adventurer");
     Require(s_animationCalls == 0 && s_fencingBoxCalls == 0 && s_releaseSpeechCalls == 0 &&
-            g_gameFlags == GF_LostDuel,
+                g_gameFlags == GF_LostDuel,
             "the high-difficulty path must leave the lost-duel state untouched");
 
-    InitializeFencingMaster();
-    char savedInstructorBuffer[sizeof(g_strBuffer)];
-    std::memcpy(savedInstructorBuffer, g_strBuffer, sizeof(savedInstructorBuffer));
-    g_textFormatter.SetText("Instructor");
-    const std::string expectedInstructorLabel(g_strBuffer);
-    std::memcpy(g_strBuffer, savedInstructorBuffer, sizeof(savedInstructorBuffer));
-
-    Require(GovernorTestRunFencingMasterOffer(0, GF_LostDuel | GF_InTownScene,
-                                               DIF_Apprentice, 1, 0),
-            "the practice choice must run inside the original C07 condition");
-    VerifyFencingMasterPromptEffects();
-    Require(s_fencingDuelCalls == 1 && s_fencingDuelStage == DST_GardenPool &&
-            s_fencingDuelNation == NAT_Spanish,
-            "the practice choice must call the original fencing-master duel exactly once");
-    Require((s_fencingFlagsAtDuel & GF_LostDuel) != 0 &&
-            (s_fencingFlagsAtDuel & GF_Practice) != 0,
-            "GF_LostDuel and GF_Practice must retain their original state when Duel starts");
-    Require(s_fencingTextAtDuel == expectedInstructorLabel,
-            "the separate legacy Instructor label must retain its original formatter output");
-    Require(s_fencingStopMansionCalls == 1 && s_fencingStopMansionArgument,
-            "the mansion sound cleanup must run exactly once with stopMusic=true");
-    Require(s_fencingPopCameraCalls == 1 && s_fencingRestoreCameraCalls == 1,
-            "the camera must be popped and restored exactly once around the duel");
-    Require(s_fencingStartGovernorSoundsCalls == 1 && s_fencingMusicCalls == 1,
-            "the governor scene sounds and music must each restart exactly once");
-    Require((g_gameFlags & GF_Practice) == 0 && (g_gameFlags & GF_LostDuel) == 0 &&
-            (g_gameFlags & GF_InTownScene) != 0,
-            "the practice and lost-duel flags must be cleared without disturbing unrelated flags");
-    Require(s_fallbackDiagnostics == 0,
-            "the valid Russian C07 chain must not fall back while handling the practice choice");
+    // O44: real practice-choice -> label publication -> production Duel consumer.
+    RunO44InstructorScenario(LANGUAGE_RUSSIAN, false, false);
+    RunO44InstructorScenario(LANGUAGE_ENGLISH_US, false, false);
+    RunO44InstructorScenario(LANGUAGE_RUSSIAN, true, false);
+    RunO44InstructorScenario(LANGUAGE_RUSSIAN, false, true);
 }
+
 const char kFianceOpening[] =
     "'@RANK @PCNAME, I was so hoping you would return. ";
 const char kFianceAttention[] =
@@ -2918,6 +2976,15 @@ DuelOutcome* Duel(int stage, DuelOutcome* pOutcome, int playerCrew, int playerLe
     s_fencingTextAtDuel = g_strBuffer;
     s_fencingDuelStage = stage;
     s_fencingDuelNation = nation;
+    s_fencingDuelPlayerCrew = playerCrew;
+    s_fencingDuelPlayerLevel = playerLevel;
+    s_fencingDuelOpponentCrew = opponentCrew;
+    s_fencingDuelOpponentLevel = opponentLevel;
+    s_fencingDuelVillain = static_cast<int>(villain);
+    s_fencingDuelPirateCaptain = pirateCaptain;
+    s_fencingDuelOutcomePointerPresent = pOutcome != nullptr;
+    s_fencingDuelTavernInterfaceNull = tavernInterface == nullptr;
+    s_fencingDuelOptionsNull = options == nullptr;
     pOutcome->wonLost = static_cast<decltype(pOutcome->wonLost)>(s_suitorDuelResult);
     return pOutcome;
 }

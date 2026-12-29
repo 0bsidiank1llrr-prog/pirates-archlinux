@@ -1404,7 +1404,24 @@ static void ShowGovernorFencingMasterOffer(CityStats& stats)
         StopMansionSounds(true);
         PopCamera();
 #endif
+#ifdef PIRATES_MODERN
+        if (useUtf8) {
+            // O44 is consumed synchronously by Duel through g_strBuffer; it is not a dialog.
+            TownUtf8Chain instructorLabel;
+            const char* instructorSource = "Instructor";
+#ifdef PIRATES_FORMATTER_PACKAGE_3E_GOVERNOR_TESTING
+            if (s_governorFencingMasterTestFailure == 3) {
+                instructorSource = "\xC0"; // Deliberately invalid UTF-8 to exercise O44-only fallback.
+            }
+#endif
+            instructorLabel.SetLiteral(instructorSource, "Instructor");
+            instructorLabel.Publish();
+        } else {
+            g_textFormatter.SetText("Instructor");
+        }
+#else
         g_textFormatter.SetText("Instructor");
+#endif
         DuelOutcome result;
         DuelOutcome outcome =
             *Duel(DST_GardenPool, &result, s_governorDuelNoCrew, s_governorDuelPlayerLevel, s_governorDuelNoCrew,
